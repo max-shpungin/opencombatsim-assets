@@ -1105,8 +1105,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       boundsMax: [-Infinity, -Infinity, -Infinity],
       center: [0, 0.5, 0],
       radius: 1.5,
-      pilotSeatPos: null,
-      wsoSeatPos: null,
+      pilotSeatBounds: null,
+      wsoSeatBounds: null,
       hudPos: null,
       totalTris: 0,
       primCount: 0,
@@ -1114,16 +1114,11 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 
     updateSceneWorldMatrices(scene);
     for (const nd of scene.nodes) {{
-      if (nd.name.toLowerCase().includes("pilot") && nd.name.toLowerCase().includes("seat")) {{
-        scene.pilotSeatPos = [nd.worldMat[12], nd.worldMat[13], nd.worldMat[14]];
-      }}
-      if (nd.name.toLowerCase().includes("wso") && nd.name.toLowerCase().includes("seat")) {{
-        scene.wsoSeatPos = [nd.worldMat[12], nd.worldMat[13], nd.worldMat[14]];
-      }}
       if (nd.name.toLowerCase().includes("hud")) {{
         scene.hudPos = [nd.worldMat[12], nd.worldMat[13], nd.worldMat[14]];
       }}
       if (nd.mesh >= 0) {{
+        let nMin = [Infinity, Infinity, Infinity], nMax = [-Infinity, -Infinity, -Infinity];
         for (const pr of scene.meshes[nd.mesh]) {{
           scene.totalTris += pr.triCount;
           scene.primCount += 1;
@@ -1138,8 +1133,17 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
             for (let k = 0; k < 3; k++) {{
               if (wp[k] < scene.boundsMin[k]) scene.boundsMin[k] = wp[k];
               if (wp[k] > scene.boundsMax[k]) scene.boundsMax[k] = wp[k];
+              if (wp[k] < nMin[k]) nMin[k] = wp[k];
+              if (wp[k] > nMax[k]) nMax[k] = wp[k];
             }}
           }}
+        }}
+        const lname = nd.name.toLowerCase();
+        if (lname.includes("pilot") && lname.includes("seat") && Number.isFinite(nMin[0])) {{
+          scene.pilotSeatBounds = {{ min: nMin, max: nMax }};
+        }}
+        if (lname.includes("wso") && lname.includes("seat") && Number.isFinite(nMin[0])) {{
+          scene.wsoSeatBounds = {{ min: nMin, max: nMax }};
         }}
       }}
     }}
@@ -1206,18 +1210,29 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       state.dirty = true;
       return;
     }}
-    if (preset === "pilot" && sc.pilotSeatPos) {{
-      const targetZ = sc.hudPos ? sc.hudPos[2] : sc.pilotSeatPos[2] - 0.75;
-      const targetY = sc.hudPos ? sc.hudPos[1] - 0.12 : sc.pilotSeatPos[1] + 0.35;
-      state.target = [0, targetY, targetZ];
-      state.orbitYaw = 0.0;
-      state.orbitPitch = 0.08;
-      state.orbitDist = Math.max(0.55, Math.abs(sc.pilotSeatPos[2] - targetZ) + 0.1);
-    }} else if (preset === "wso" && sc.wsoSeatPos) {{
-      state.target = [0, sc.wsoSeatPos[1] + 0.25, sc.wsoSeatPos[2] - 0.65];
-      state.orbitYaw = 0.0;
-      state.orbitPitch = 0.12;
-      state.orbitDist = 0.72;
+    const setEyeLook = (eye, tgt) => {{
+      const dx = eye[0] - tgt[0], dy = eye[1] - tgt[1], dz = eye[2] - tgt[2];
+      const dist = Math.max(0.15, Math.hypot(dx, dy, dz));
+      state.target = [...tgt];
+      state.orbitDist = dist;
+      state.orbitPitch = Math.asin(Math.max(-0.98, Math.min(0.98, dy / dist)));
+      state.orbitYaw = Math.atan2(dx, dz);
+    }};
+    if (preset === "pilot" && sc.pilotSeatBounds) {{
+      const b = sc.pilotSeatBounds;
+      const cx = 0.5 * (b.min[0] + b.max[0]);
+      // Place eye strictly forward of the seat box at seated head height looking across HUD & MFDs
+      const eye = [cx, b.max[1] - 0.08, b.min[2] - 0.02];
+      const tgt = sc.hudPos
+        ? [sc.hudPos[0], sc.hudPos[1] - 0.24, sc.hudPos[2] + 0.10]
+        : [cx, b.max[1] - 0.24, b.min[2] - 0.50];
+      setEyeLook(eye, tgt);
+    }} else if (preset === "wso" && sc.wsoSeatBounds) {{
+      const b = sc.wsoSeatBounds;
+      const cx = 0.5 * (b.min[0] + b.max[0]);
+      const eye = [cx, b.max[1] - 0.14, b.min[2] - 0.02];
+      const tgt = [cx, b.max[1] - 0.34, b.min[2] - 0.42];
+      setEyeLook(eye, tgt);
     }} else if (preset === "top") {{
       state.target = [...sc.center];
       state.orbitYaw = 0.0;
@@ -1632,7 +1647,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       state.target[2] + state.orbitDist * cp * cy,
     ];
     const view = mat4LookAt(eye, state.target, [0, 1, 0]);
-    const proj = mat4Perspective((50 * Math.PI) / 180, w / h, 0.02, 200.0);
+    const fovDeg = (state.camPreset === "pilot" || state.camPreset === "wso") ? 68 : 50;
+    const proj = mat4Perspective((fovDeg * Math.PI) / 180, w / h, 0.02, 200.0);
 
     gl.viewport(0, 0, w, h);
     gl.clearColor(0.035, 0.055, 0.08, 1.0);
