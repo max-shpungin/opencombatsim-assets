@@ -1,0 +1,103 @@
+<!--
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fulda · Runway 08 | Pilot eye</title>
+<style>
+body { margin:0 }
+#sightline {
+  position:fixed; inset:0; z-index:10; background:#091117; color:#eaf1f2; display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto; font:14px "Segoe UI",sans-serif;
+  --mint:#5ce1b2; --amber:#ffc064; --dim:#9caeb9; --rule:#2b3c46;
+}
+#sightline[hidden],#sightline [hidden] { display:none }
+#sightline * { box-sizing:border-box }
+#sightline .bar { display:flex; align-items:center; padding:12px 22px; gap:20px; flex-wrap:wrap }
+#sightline .brand08 { display:flex; align-items:center; gap:12px; margin-right:auto }
+#sightline h1 { font:600 18px/1.15 "Segoe UI",sans-serif; margin:0; letter-spacing:-.02em }
+#sightline small { display:block; color:var(--dim); margin-top:4px; font:11px Consolas,monospace; letter-spacing:.055em }
+#sightline svg { color:var(--mint) }
+#sightline button { font:600 13px "Segoe UI",sans-serif; cursor:pointer; padding:8px 14px;
+  color:#c1ced6; background:none; border:1px solid var(--rule); border-radius:6px }
+#sightline button:hover,#sightline button:focus-visible { color:white; border-color:var(--mint) }
+#sightline nav { display:flex }
+#sightline nav button { border-radius:0; margin-left:-1px }
+#sightline nav button:first-child { border-radius:6px 0 0 6px }
+#sightline nav button:last-child { border-radius:0 6px 6px 0 }
+#sightline button[aria-pressed="true"] { color:var(--mint); border-color:#337c69; background:#12352f; z-index:1 }
+#sightline #inspect { color:var(--amber) }
+#sightline .scene { position:relative; background:#101c25; overflow:hidden }
+#sightline canvas,#sightline img { display:block; width:100%; height:100%; touch-action:none; cursor:grab; object-fit:contain }
+#sightline canvas:active { cursor:grabbing }
+#sightline #message { position:absolute; left:12px; top:12px; padding:10px; background:#091117; color:var(--amber) }
+#sightline .readouts { font:12px Consolas,monospace; color:var(--dim); padding-block:15px }
+#sightline .readouts b { color:var(--mint); font-weight:500 }
+#sightline .readouts label { color:#eaf1f2 }
+#sightline output { color:var(--amber); display:inline-block; min-width:5ch; text-align:right }
+#sightline input { accent-color:var(--mint); cursor:pointer; width:clamp(96px,14vw,260px); margin:0 }
+#sightline .hint { margin-left:auto }
+#sightline .readouts button { padding:5px 12px }
+@media(max-width:1080px) { #sightline .hint {display:none} #sightline .bar {gap:12px} }
+@media(max-width:850px) {
+  #sightline .bar { padding:8px 12px; gap:8px }
+  #sightline .depth {display:none}
+  #sightline button { font-size:12px; padding:6px 9px }
+  #sightline h1 { font-size:16px }
+  #sightline #angles { margin-left:auto }
+}
+@media(max-width:590px) {
+  #sightline .brand08 {width:100%}
+  #sightline #angles {display:none}
+  #sightline .readouts {justify-content:space-between}
+  #sightline input {flex:1}
+}
+</style>
+</head>
+<body>
+<section id="sightline" aria-label="Pilot eye review">
+  <div class="bar">
+    <div class="brand08">
+      <svg width="34" height="36" viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 33 12 3h10l10 30M17 4v4m0 3v5m0 4v9M5 25h7m10 0h7"/>
+      </svg>
+      <div><h1>Fulda · Runway 08</h1><small>P-01 &nbsp; / &nbsp; RAMSTEIN &nbsp; · &nbsp; 3,015 × 45 M</small></div>
+    </div>
+    <nav aria-label="Render layers">
+      <button data-layer="both" aria-pressed="true">Pilot Eye</button>
+      <button data-layer="world" aria-pressed="false">Runway</button>
+      <button data-layer="cockpit" aria-pressed="false">Cockpit</button>
+    </nav>
+    <button id="inspect" hidden>Inspect model ↗</button>
+  </div>
+  <div class="scene">
+    <canvas id="scene08" aria-label="Canopy and glareshield over the runway. Drag or use arrow keys to look around."></canvas>
+    <img hidden id="still08" alt="Captured WebGL2 pilot sightline over runway 08">
+    <div id="message" role="status">Loading pilot view…</div>
+  </div>
+  <div class="bar readouts">
+    <label for="range08">Threshold <output id="distance08" for="range08">96 m</output></label>
+    <input type="range" id="range08" min="72" max="480" value="96">
+    <span class="depth"><b>OTW</b> 2.5–46,000 m</span>
+    <span class="depth"><b>Near</b> 0.04–8 m</span>
+    <span class="hint">Drag to look</span>
+    <span id="angles"></span>
+    <button id="reset08">Reset</button>
+  </div>
+</section>
+<script type="module">
+// Local file origins cannot import sibling modules. The packet embeds this view.
+if (location.protocol === "file:") {
+  location.replace("./review_packet.html");
+} else {
+  const { start } = await import("./sightline.js");
+  const response = await fetch("./cockpit_sightline_blockout.glb");
+  if (!response.ok) throw Error("Unable to read cockpit GLB");
+  start(await response.arrayBuffer());
+}
+</script>
+</body>
+</html>
