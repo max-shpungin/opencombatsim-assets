@@ -1,0 +1,142 @@
+# OpenCombatSim — Parallel Codex Asset Prototyping & Early UE5 Feasibility Queue
+# Consumed automatically by tools/proto/start_next_task.py and tools/proto/finish_task.py.
+# Strictly decoupled from Track A simulation waves (W2-2..W6-5b) and OCS-* parity counts.
+
+schema_version = 1
+batch = "Batch 1 (Early Look-Dev, Dual-Frustum Sightline & UE5 Feasibility)"
+
+[[tasks]]
+id = "P-01"
+slug = "cockpit_sightline_runway"
+dir = "prototypes/p01_cockpit_sightline_runway"
+title = "Browser Cockpit Sightline & Marked Runway Strip"
+asset_class = "cockpit"
+depends_on_proto = []
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Build a clean-room procedural cockpit glareshield/canopy-bow sightline blockout (.glb) and marked Fulda runway strip prototype composited through prototypes/browser_harness/dual_frustum_cockpit_pass.js (0.04..8.0 m depth-cleared over 2.5..46,000 m OTW), proving crisp sightlines, zero near-plane clipping, and zero z-fighting."
+deliverables = [
+  "prototypes/p01_cockpit_sightline_runway/generate_sightline_blockout.py",
+  "prototypes/p01_cockpit_sightline_runway/cockpit_sightline_blockout.glb",
+  "prototypes/p01_cockpit_sightline_runway/asset_manifest.toml",
+  "prototypes/p01_cockpit_sightline_runway/sightline_harness.html",
+  "prototypes/p01_cockpit_sightline_runway/review_packet.html",
+]
+acceptance_criteria = [
+  "Zero edits to web/console/flyable3d.js or any crates/** / modules/** file",
+  "cockpit_sightline_blockout.glb passes `ocs-runner check-asset --manifest prototypes/p01_cockpit_sightline_runway/asset_manifest.toml` with Gate 1D CC BY-NC 4.0 copyright",
+  "Dual-frustum pass clears DEPTH_BUFFER_BIT only between [2.5..46,000 m] OTW runway/terrain and [0.04..8.0 m] near cockpit",
+  "Self-contained review_packet.html (<= 20 MB, strict CSP) shows Pilot Eye sightline over marked runway threshold/centerline",
+]
+
+[[tasks]]
+id = "P-02"
+slug = "f5e_gear_flap_panel"
+dir = "prototypes/p02_f5e_gear_flap_panel"
+title = "F-5E Landing Gear & Flap Control Sub-Panel PBR / Concavity Test"
+asset_class = "cockpit"
+depends_on_proto = []
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Author a clean-room programmatic Blender script generating a hero-detail 0-MFD F-5E landing gear handle & flap control sub-panel (.glb) with beveled anodized metal faceplate, recessed screw wells, baked/procedural ORM + OpenGL +Y normal maps, interactive ocs_control_id extras, and optional mechanical switch foley one-shots."
+deliverables = [
+  "prototypes/p02_f5e_gear_flap_panel/generate_f5e_gear_flap_panel.py",
+  "prototypes/p02_f5e_gear_flap_panel/f5e_gear_flap_panel.glb",
+  "prototypes/p02_f5e_gear_flap_panel/asset_manifest.toml",
+  "prototypes/p02_f5e_gear_flap_panel/review_packet.html",
+]
+acceptance_criteria = [
+  "0-MFD cockpit manifest (`required_display_materials = []`) passes `ocs-runner check-asset` with >= 3 interactive ocs_control_id nodes (`gear_handle`, `flap_lever`, `gear_down_lamp_l`)",
+  "Embedded Gate 1D CC BY-NC 4.0 `asset.copyright` and texture dimensions within budget (<= 2048 px)",
+  "Normal-map concavity verified under Noon, Overcast, and raking Glint lighting in review_packet.html (recesses read concave, not inverted)",
+  "Any attached foley WAV passes `foley_audio` rules (48 kHz, <= 4 s, dry mechanical one-shot, zero loops)",
+]
+
+[[tasks]]
+id = "P-03"
+slug = "ue5_interchange_parity"
+dir = "prototypes/p03_ue5_interchange_parity"
+title = "UE5 Interchange .glb Import / Reimport Parity Harness"
+asset_class = "cockpit"
+depends_on_proto = ["P-02"]
+requires_review_packet = true
+requires_asset_manifest = false
+summary = "Establish the standalone UE5 Interchange harness under prototypes/ue5_harness/ importing assets/cockpits/generic_2seat_blockout.glb and P-02's F-5E sub-panel, proving 1 m = 100 UU scale, coordinate orientation, OCS_* material slot auto-binding, glTF extras preservation across reimport, and ORM/normal concavity parity vs Browser WebGL2."
+deliverables = [
+  "prototypes/ue5_harness/README.md",
+  "prototypes/p03_ue5_interchange_parity/interchange_import_report.json",
+  "prototypes/p03_ue5_interchange_parity/review_packet.html",
+]
+acceptance_criteria = [
+  "UE5 build caches remain ignored under prototypes/ue5_harness/{Binaries,Intermediate,DerivedDataCache,Saved}/",
+  "Automated Interchange import + reimport check confirms zero loss of ocs_control_id / ocs_control_kind / ocs_seat_id / ocs_axis / ocs_range_deg metadata",
+  "Side-by-side Browser WebGL2 (Slot A) vs UE5 Interchange (Slot B) screenshots embedded in review_packet.html confirm matching normal concavity and PBR roughness",
+]
+
+[[tasks]]
+id = "P-04"
+slug = "ue5_ffi_lwc_motion"
+dir = "prototypes/p04_ue5_ffi_lwc_motion"
+title = "UE5 Recorded + Live ocs_ffi.dll 64-Bit LWC Motion Proof"
+asset_class = "prop"
+depends_on_proto = ["P-03"]
+requires_review_packet = true
+requires_asset_manifest = false
+summary = "Compile ocs_ffi.dll (read-only against crates/ocs-ffi) and drive the UE5 harness camera/airframe first from a deterministic recorded pose tape and then live via ocs_unified_sim_create_from_manifest_path + ocs_sim_interpolate_pose(alpha), verifying jitter-free 60 -> 90/120 Hz 64-bit LWC motion and attitude quaternion parity."
+deliverables = [
+  "prototypes/p04_ue5_ffi_lwc_motion/lwc_motion_verification.json",
+  "prototypes/p04_ue5_ffi_lwc_motion/review_packet.html",
+]
+acceptance_criteria = [
+  "Zero edits to crates/ocs-ffi or include/ocs_ffi.h",
+  "Recorded pose tape and live ocs_ffi.dll loop both run panic-free (`OcsResultCode::Ok`) with verified prev/curr/alpha interpolation",
+  "Frame-time and quaternion-parity diagnostics documented in lwc_motion_verification.json and review_packet.html",
+]
+
+[[tasks]]
+id = "P-05"
+slug = "ue5_switch_roundtrip"
+dir = "prototypes/p05_ue5_switch_roundtrip"
+title = "UE5 Authoritative Switch & Indicator Round-Trip (Gated on W2-8a)"
+asset_class = "cockpit"
+depends_on_proto = ["P-04"]
+gate_wave = "W2-8a"
+gate_file = "crates/ocs-ffi/include/ocs_ffi.h"
+gate_regex = "ocs_unified_sim_queue_command|ocs_unified_sim_actuate_switch"
+requires_review_packet = true
+requires_asset_manifest = false
+summary = "Once W2-8a exposes authoritative command injection and switch/indicator readback in ocs_ffi.h, prove clicking an ocs_control_id mesh in UE5 sends (EntityId, SeatId, Tick, InputCommand) into Rust and drives lever animation and indicator lamps strictly from authoritative Rust state."
+deliverables = [
+  "prototypes/p05_ue5_switch_roundtrip/switch_roundtrip_trace.json",
+  "prototypes/p05_ue5_switch_roundtrip/review_packet.html",
+]
+acceptance_criteria = [
+  "Blocked automatically until W2-8a lands command-injection APIs in crates/ocs-ffi/include/ocs_ffi.h",
+  "Zero client-side state mutation: switch throw and indicator lamp illumination reflect authoritative Rust tick readback only",
+  "Round-trip latency and tick trace recorded in switch_roundtrip_trace.json and review_packet.html",
+]
+
+[[tasks]]
+id = "P-06"
+slug = "exterior_lod_terrain_patch"
+dir = "prototypes/p06_exterior_lod_terrain_patch"
+title = "Multi-LOD Exterior Fighter Proxy (LOD0..LOD3) & OCSWLD03 Terrain Patch"
+asset_class = "airframe"
+depends_on_proto = []
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Generate a clean-room programmatic multi-LOD exterior fighter proxy (LOD0..LOD3) with articulated control/gear pivots and PBR/ORM maps, paired with an OCSWLD03 Fulda corridor heightfield/building/runway visual patch check in both Browser WebGL2 and UE5."
+deliverables = [
+  "prototypes/p06_exterior_lod_terrain_patch/generate_fighter_proxy_lods.py",
+  "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod0.glb",
+  "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod1.glb",
+  "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod2.glb",
+  "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod3.glb",
+  "prototypes/p06_exterior_lod_terrain_patch/asset_manifest.toml",
+  "prototypes/p06_exterior_lod_terrain_patch/review_packet.html",
+]
+acceptance_criteria = [
+  "All 4 LOD .glb files pass `ocs-runner check-asset --manifest prototypes/p06_exterior_lod_terrain_patch/asset_manifest.toml` with strictly monotonic triangle reduction (LOD0 > LOD1 > LOD2 > LOD3) and Gate 1D copyright",
+  "Interactive LOD0..LOD3 switcher in review_packet.html shows crisp silhouette retention across distance tiers",
+  "OCSWLD03 corridor patch alignment notes and Browser/UE5 comparison slots populated in review_packet.html",
+]

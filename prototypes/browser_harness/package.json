@@ -1,0 +1,5 @@
+{
+  "name": "ocs-browser-harness",
+  "private": true,
+  "type": "module"
+}
