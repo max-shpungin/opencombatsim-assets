@@ -1,0 +1,173 @@
+# Clean-room dimensional & two-seat cockpit specification for Flagship #1 Northrop F-5F (F-2 / E-3 Analog/Optical SDK Proof, W5-1).
+schema_version = 1
+pack_id = "f5e_f2_full_cockpit_2seat"
+target_airframe = "Northrop F-5F Tiger II (Two-Seat) & F-5E Single-Seat Front Station"
+target_variant = "USAF 1986 E-3 / F-2 Analog & Lead-Computing Optical Sight Cockpit (0 MFDs)"
+modeling_strategy = "hybrid_parametric_loft"
+authoring_frame = "blender_metric_z_up_y_fwd"
+required_display_materials = []
+
+[mil_std_imports]
+console_rail = "MS25212_TYPE_I"
+lightplate = "MIL-DTL-7788_TYPE_III"
+typography = "MS33558"
+finishes = { tub = "FS_36231_DARK_GULL_GRAY", faceplate = "FS_37038_INSIGNIA_FLAT_BLACK", hazard = "FS_13538_ORANGE_YELLOW", guard_red = "FS_31136_INSIGNIA_RED" }
+hardware = ["MS33638_3ATI_PRIMARY", "MS33638_2ATI_SECONDARY", "MS24523_BAT_TOGGLE", "MS24659_LOCKING_TOGGLE", "MS25224_GUARD", "MS25041_PTT_LAMP", "MS25451_B8_STICK"]
+
+[[assemblies]]
+assembly_id = "front_cockpit_station_seat0"
+cockpit_offset_from_design_eye_m = [0.0, 0.35, -0.32]
+envelope_mm = { width_x = 920.0, depth_y = 1480.0, height_z = 1120.0, tol_mm = 35.0 }
+dimension_anchor = "Front Pilot (ocs_seat_id = 0) tub spanning MS25212 146.05 mm left/right side consoles, MS33638 3.125 in & 2.250 in main instrument panel, AN/ASG-31 optical sight, and Northrop Improved Ejection Seat"
+
+[[assemblies]]
+assembly_id = "rear_cockpit_station_seat1"
+cockpit_offset_from_design_eye_m = [0.0, -1.08, -0.19]
+envelope_mm = { width_x = 920.0, depth_y = 1420.0, height_z = 1150.0, tol_mm = 35.0 }
+dimension_anchor = "Rear Instructor/WSO (ocs_seat_id = 1) stepped-up (+130 mm) tandem station with intercockpit glare hood, duplicate flight/engine gauges, rear twin throttles/stick, and COMM/NAV override panel"
+
+[[controls]]
+id = "optical_sight_combiner_asg31"
+interactivity_tier = "static_detail_mandatory"
+required_node_names = ["OpticalSight_CombinerGlass", "RadarScope_APQ159"]
+hardware_archetype = "ASG31_OPTICAL_SIGHT_AND_APQ159_RADAR_HOOD"
+dash1_source = "T.O. 1F-5E-1 Fig 1-1 & Fig 1-12 #25 (0-MFD optical sight combiner & shrouded direct-view radar B-scope)"
+evidence_views = ["views/03_manual_fig1_12_e3_front_main_panel_300dpi.png", "views/09_photo_f5e_lampcheck_full_panel_pd.jpg"]
+
+[[controls]]
+id = "front_stick_pitch_roll"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 22.0
+hardware_archetype = "MS25451_B8_FLIGHT_STICK_F5E"
+dash1_source = "T.O. 1F-5E-1 Fig 1-54 (Front Pilot B-8 flight stick)"
+evidence_views = ["views/07_manual_fig1_54_stick_controls_300dpi.png", "views/09_photo_f5e_lampcheck_full_panel_pd.jpg", "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg"]
+
+[[controls]]
+id = "front_throttle_l"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 58.0
+ocs_detents = "0.78"
+hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_LEFT"
+dash1_source = "T.O. 1F-5E-1 Fig 1-24 & Fig 1-31 (Front Pilot Left #1 J85 throttle)"
+evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_photo_f5_twin_throttle_left_console.jpg"]
+
+[[controls]]
+id = "front_throttle_r"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 58.0
+ocs_detents = "0.78"
+hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_RIGHT"
+dash1_source = "T.O. 1F-5E-1 Fig 1-24 & Fig 1-31 (Front Pilot Right #2 J85 throttle)"
+evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_photo_f5_twin_throttle_left_console.jpg"]
+
+[[controls]]
+id = "gear_handle"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_2pos"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 42.0
+hardware_archetype = "MS25165_WHEEL_LEVER"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #1 (Front Pilot landing gear wheel lever)"
+evidence_views = ["views/03_manual_fig1_12_e3_front_main_panel_300dpi.png", "views/09_photo_f5e_lampcheck_full_panel_pd.jpg"]
+
+[[controls]]
+id = "flap_thumb_switch"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_3pos"
+ocs_seat_id = 0
+ocs_detents = "0.0,0.5,1.0"
+hardware_archetype = "NORTHROP_RIBBED_PHENOLIC_THUMB_SLIDER_3POS"
+dash1_source = "T.O. 1F-5E-1 Fig 1-52 #2 (Front Pilot E-3 UP/FXD/AUTO Auto-Flap thumb switch)"
+evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_photo_f5_twin_throttle_left_console.jpg"]
+
+[[controls]]
+id = "batt_master_sw"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_2pos"
+ocs_seat_id = 0
+hardware_archetype = "MS24523_BAT_TOGGLE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-26 & OCS-F5-019 (Right-console BATT master switch)"
+evidence_views = ["views/06_manual_fig1_26_e3_right_console_300dpi.png", "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg"]
+
+[[controls]]
+id = "uhf_function_knob"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "rotary"
+ocs_seat_id = 0
+ocs_detents = "0.0,0.33,0.67,1.0"
+hardware_archetype = "MS91528_SELECTOR_KNOB"
+dash1_source = "T.O. 1F-5E-1 Fig 1-60 (AN/ARC-164 UHF OFF/MAIN/BOTH/ADF mode selector)"
+evidence_views = ["views/06_manual_fig1_26_e3_right_console_300dpi.png", "views/08_manual_fig1_60_arc164_transfer_panel_300dpi.png"]
+
+[[controls]]
+id = "rear_stick_pitch_roll"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 1
+ocs_axis = "x"
+ocs_range_deg = 22.0
+hardware_archetype = "MS25451_B8_FLIGHT_STICK_F5F_REAR"
+dash1_source = "T.O. 1F-5E-1 Fig 1-8 & Fig 1-54 (Rear Instructor/WSO B-8 flight stick)"
+evidence_views = ["views/02_manual_fig1_8_f2_rear_cockpit_arr_300dpi.png", "views/04_manual_fig1_14_f2_rear_main_panel_300dpi.png"]
+
+[[controls]]
+id = "rear_throttle_l"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 1
+ocs_axis = "x"
+ocs_range_deg = 58.0
+ocs_detents = "0.78"
+hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_LEFT_REAR"
+dash1_source = "T.O. 1F-5E-1 Fig 1-8 (Rear Instructor/WSO Left #1 mechanically coupled J85 throttle)"
+evidence_views = ["views/02_manual_fig1_8_f2_rear_cockpit_arr_300dpi.png"]
+
+[[controls]]
+id = "rear_throttle_r"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 1
+ocs_axis = "x"
+ocs_range_deg = 58.0
+ocs_detents = "0.78"
+hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_RIGHT_REAR"
+dash1_source = "T.O. 1F-5E-1 Fig 1-8 & Fig 1-52 (Rear Instructor/WSO Right #2 J85 throttle)"
+evidence_views = ["views/02_manual_fig1_8_f2_rear_cockpit_arr_300dpi.png"]
+
+[[controls]]
+id = "rear_gear_handle"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_2pos"
+ocs_seat_id = 1
+ocs_axis = "x"
+ocs_range_deg = 42.0
+hardware_archetype = "MS25165_WHEEL_LEVER"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 (Rear cockpit landing gear lever)"
+evidence_views = ["views/02_manual_fig1_8_f2_rear_cockpit_arr_300dpi.png", "views/04_manual_fig1_14_f2_rear_main_panel_300dpi.png"]
+
+[[controls]]
+id = "rear_comm_nav_override_sw"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_2pos"
+ocs_seat_id = 1
+hardware_archetype = "MS24523_BAT_TOGGLE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-60 Sheets 1-2 (Rear cockpit COMM/NAV control override switch)"
+evidence_views = ["views/04_manual_fig1_14_f2_rear_main_panel_300dpi.png", "views/08_manual_fig1_60_arc164_transfer_panel_300dpi.png"]
+
+[[controls]]
+id = "tandem_canopy_frame_and_seats"
+interactivity_tier = "articulated_structural"
+required_node_names = ["TandemCanopy_Clamshell", "EjectionSeat_Front", "EjectionSeat_Rear"]
+hardware_archetype = "F5F_TANDEM_CANOPY_AND_EJECTION_SEATS"
+dash1_source = "T.O. 1F-5E-1 Fig 1-7, Fig 1-8 & dual mirrors/windshield arch"
+evidence_views = ["views/01_manual_fig1_7_e3_front_cockpit_arr_300dpi.png", "views/11_photo_f5e_ejection_seat_headbox_linkage.jpg", "views/13_photo_f5f_tandem_canopy_left.jpg", "views/14_photo_f5f_tandem_canopy_right.jpg"]

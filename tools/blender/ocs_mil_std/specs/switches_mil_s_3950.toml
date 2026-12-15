@@ -1,0 +1,31 @@
+# Clean-room MIL-DTL-3950, MS24523..24525, MS27407, MS24659 & MS25224 toggle switch & guard specs (17 U.S.C. § 105 facts).
+schema_version = 1
+standard_ids = ["MIL-DTL-3950", "MS24523", "MS24524", "MS27407", "MS24659", "MS25224"]
+
+[ms24523_bat_toggle]
+bushing_thread = "15/32-32 UNEF-2A"
+bushing_outer_diameter_mm = 11.91     # 0.469 in
+panel_cutout_diameter_mm = 12.45      # 0.490 in with keyway
+hex_nut_across_flats_mm = 14.29       # 9/16 in mounting nut
+bushing_protrusion_mm = 8.80
+bat_root_diameter_mm = 3.60
+bat_tip_diameter_mm = 6.10            # 0.240 in spherical tip
+bat_length_from_bushing_mm = 17.50    # 0.689 in actuator height
+throw_half_angle_deg = 17.0           # 34 deg total throw (2-pos: +/-17 deg; 3-pos: -17, 0, +17 deg)
+
+[ms24659_pull_to_unlock_toggle]
+bushing_outer_diameter_mm = 11.91
+locking_turret_diameter_mm = 11.20
+locking_turret_height_mm = 9.40
+cap_outer_diameter_mm = 9.80          # Knurled cylindrical pull-cap (used on Select Jettison, Fuel Autobalance, Master Arm)
+cap_length_mm = 15.20
+pull_unlock_travel_mm = 2.40
+throw_half_angle_deg = 18.0
+
+[ms25224_switch_guard]
+channel_width_mm = 17.40
+channel_length_mm = 44.50
+channel_height_closed_mm = 25.40
+wall_thickness_mm = 1.60
+hinge_pin_offset_z_mm = 4.20
+open_angle_deg = 105.0

@@ -1,0 +1,87 @@
+# Clean-room dimensional & articulated exterior specification for Northrop F-5E / F-5F Multi-LOD Airframe & 7-Station Stores.
+schema_version = 1
+pack_id = "f5e_f2_exterior_stores"
+target_airframe = "Northrop F-5E/F Tiger II"
+target_variant = "USAF 1986 Shark-Nose LEX Baseline (F-5E Single-Seat & F-5F Two-Seat)"
+modeling_strategy = "multi_lod_station_loft"
+authoring_frame = "blender_metric_z_up_y_fwd"
+
+[mil_std_imports]
+finishes = { cockpit_tub = "FS_36231_DARK_GULL_GRAY", radome_antiglare = "FS_37038_INSIGNIA_FLAT_BLACK" }
+
+[[assemblies]]
+assembly_id = "f5e_fuselage_wing_empennage"
+cockpit_offset_from_design_eye_m = [0.0, -3.85, -0.62]
+envelope_mm = { width_x = 8128.0, depth_y = 14681.0, height_z = 4064.0, tol_mm = 120.0 }
+dimension_anchor = "T.O. 1F-5E-1 p. 13 exact principal dimensions: Wingspan w/ tip rails = 26 ft 8 in (8128 mm), F-5E Length = 48 ft 2 in (14681 mm; F-5F = 51 ft 8 in / 15748 mm), Height = 13 ft 4 in (4064 mm)"
+
+[[assemblies]]
+assembly_id = "tricycle_landing_gear_and_stores"
+cockpit_offset_from_design_eye_m = [0.0, -3.85, -1.65]
+envelope_mm = { width_x = 8128.0, depth_y = 6450.0, height_z = 1850.0, tol_mm = 90.0 }
+dimension_anchor = "T.O. 1F-5E-1 p. 13 exact Main Gear Tread = 12 ft 6 in (3810 mm), F-5E Wheelbase = 16 ft 11 in (5156 mm; F-5F = 21 ft 2 in / 6452 mm)"
+
+[[loft_profiles]]
+part_id = "f5_shark_nose_and_lex"
+description = "Flattened elliptical 'Shark Nose' forebody cross-sections (NASA CR-158936 / AFFDL-TR-78-94 Fig 56), waisted area-rule fuselage, sharp wing Leading-Edge Extensions (LEX), side inlet ducts, CADC auxiliary intake louvers aft of wing root, and twin J85-GE-21 variable exhaust nozzles."
+wingspan_with_rails_m = 8.128
+length_f5e_m = 14.681
+length_f5f_m = 15.748
+height_m = 4.064
+main_gear_tread_m = 3.810
+
+[[controls]]
+id = "ext_leading_edge_flaps_lr"
+interactivity_tier = "articulated_structural"
+required_node_names = ["LeadingEdgeFlap_L", "LeadingEdgeFlap_R"]
+hardware_archetype = "HINGED_AERO_SURFACE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-2 #7 & Fig 1-53 (0 to 24 deg full down, bilateral L/R)"
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/04_affdl_tr78_94_p017_f5_planforms_300dpi.png"]
+
+[[controls]]
+id = "ext_trailing_edge_flaps_lr"
+interactivity_tier = "articulated_structural"
+required_node_names = ["TrailingEdgeFlap_L", "TrailingEdgeFlap_R"]
+hardware_archetype = "HINGED_AERO_SURFACE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-2 #10 & Fig 1-53 (0 to 20 deg full down, bilateral L/R)"
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/06_photo_usmc_vmft401_f5n_flightline_pd.jpg"]
+
+[[controls]]
+id = "ext_ailerons_lr"
+interactivity_tier = "articulated_structural"
+required_node_names = ["Aileron_L", "Aileron_R"]
+hardware_archetype = "HINGED_AERO_SURFACE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-2 #9 (35 deg up / 25 deg down, bilateral L/R)"
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/11_photo_f5e_main_gear_belly_speedbrakes.jpg"]
+
+[[controls]]
+id = "ext_all_movable_stabilators_lr"
+interactivity_tier = "articulated_structural"
+required_node_names = ["Stabilator_L", "Stabilator_R"]
+hardware_archetype = "ALL_MOVABLE_TAILPLANE"
+dash1_source = "T.O. 1F-5E-1 p. 91 (17-20 deg leading-edge down/nose-up to 5 deg nose-down, bilateral L/R)"
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/08_photo_usaf_f5f_2seat_stores_pd.jpg"]
+
+[[controls]]
+id = "ext_rudder"
+interactivity_tier = "articulated_structural"
+required_node_names = ["Rudder"]
+hardware_archetype = "HINGED_AERO_SURFACE"
+dash1_source = "T.O. 1F-5E-1 p. 90 (+/-30 deg)"
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/07_photo_usaf_527tftas_alconbury_f5e_pd.jpg"]
+
+[[controls]]
+id = "ext_tricycle_gear_and_speedbrakes"
+interactivity_tier = "articulated_structural"
+required_node_names = ["LandingGear_Nose", "LandingGear_Main_L", "LandingGear_Main_R", "SpeedBrake_L", "SpeedBrake_R"]
+hardware_archetype = "ARTICULATED_GEAR_AND_BELLY_SPEEDBRAKES"
+dash1_source = "T.O. 1F-5E-1 Fig 1-2 #28 & Section I Tricycle Gear / Twin Ventral Speed Brakes"
+evidence_views = ["views/06_photo_usmc_vmft401_f5n_flightline_pd.jpg", "views/11_photo_f5e_main_gear_belly_speedbrakes.jpg", "views/13_photo_f5e_hikeable_nose_gear_strut.jpg"]
+
+[[controls]]
+id = "ext_seven_hardpoint_stations"
+interactivity_tier = "articulated_structural"
+required_node_names = ["Station_Tip_L", "Station_Outbd_L", "Station_Inbd_L", "Station_CL", "Station_Inbd_R", "Station_Outbd_R", "Station_Tip_R"]
+hardware_archetype = "SEVEN_STATION_HARDPOINT_SPINE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-2 #8 & Fig 1-35 (2 wingtip AIM-9 rails + 4 underwing pylons + 1 centerline pylon)"
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/08_photo_usaf_f5f_2seat_stores_pd.jpg", "views/09_photo_f5f_rollout_chute_pd.jpg"]

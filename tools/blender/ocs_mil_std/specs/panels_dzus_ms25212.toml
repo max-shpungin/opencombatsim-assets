@@ -1,0 +1,30 @@
+# Clean-room MIL-DTL-7788H & MS25212 aircraft console panel & Dzus fastener dimensions (17 U.S.C. § 105 facts).
+schema_version = 1
+standard_ids = ["MS25212", "MIL-DTL-7788H", "MIL-F-25173A"]
+
+[ms25212_type_i]
+nominal_width_in = 5.750
+nominal_width_mm = 146.05
+actual_plate_width_mm = 145.67        # Clearance allowance between adjacent side-console bays
+dzus_vertical_pitch_in = 0.375
+dzus_vertical_pitch_mm = 9.525        # Panel heights MUST be integer multiples N * 9.525 mm
+first_notch_offset_in = 0.1875
+first_notch_offset_mm = 4.7625        # Top/bottom edge to first Dzus centerline (0.5 * pitch)
+rail_center_to_center_in = 5.375
+rail_center_to_center_mm = 136.525    # 0.1875 in inset from left/right outer panel edges
+corner_radius_mm = 3.175              # 1/8 in corner fillet
+
+[mil_dtl_7788_type_iii_lightplate]
+acrylic_faceplate_thickness_mm = 5.50
+aluminum_backplate_thickness_mm = 1.60
+backplate_edge_reveal_mm = 0.80       # Step inset around Dzus notches & perimeter
+outer_chamfer_mm = 1.15
+outer_chamfer_deg = 45.0
+bore_witness_groove_offset_mm = 0.75  # Milled white-core witness ring around instrument/switch cutouts
+
+[dzus_stud_aj5]
+head_diameter_mm = 9.50
+head_crown_height_mm = 1.15
+slot_width_mm = 1.40
+slot_depth_mm = 0.95
+grommet_outer_diameter_mm = 11.20

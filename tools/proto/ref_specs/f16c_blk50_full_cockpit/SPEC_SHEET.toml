@@ -1,0 +1,178 @@
+# Clean-room dimensional & digital cockpit specification for Flagship #2 F-16C Block 50 (W5-6, Single-Block 2010 Baseline).
+schema_version = 1
+pack_id = "f16c_blk50_full_cockpit"
+target_airframe = "General Dynamics / Lockheed Martin F-16C Block 50"
+target_variant = "USAF F-16CM Block 50 CCIP (2010 Spangdahlem 52nd FW / Shaw 20th FW Baseline)"
+modeling_strategy = "hybrid_parametric_loft"
+authoring_frame = "blender_metric_z_up_y_fwd"
+required_display_materials = ["OCS_HUD", "OCS_MFD_LEFT", "OCS_MFD_RIGHT", "OCS_DED", "OCS_RWR"]
+
+[mil_std_imports]
+console_rail = "MS25212_TYPE_I"
+lightplate = "MIL-DTL-7788_TYPE_III"
+typography = "MS33558"
+finishes = { tub = "FS_36231_DARK_GULL_GRAY", faceplate = "FS_37038_INSIGNIA_FLAT_BLACK", hazard = "FS_13538_ORANGE_YELLOW", guard_red = "FS_31136_INSIGNIA_RED", grip = "CAST_GRIP_WRINKLE_BLACK" }
+hardware = ["F16_CMFD_BEZEL_4X4IN", "MS33638_3ATI_PRIMARY", "MS33638_2ATI_SECONDARY", "MS24523_BAT_TOGGLE", "MS24659_LOCKING_TOGGLE", "MS25224_GUARD", "MS91528_ROTARY_KNOBS"]
+
+[[assemblies]]
+assembly_id = "upfront_icp_ded_hud_and_cmfds"
+cockpit_offset_from_design_eye_m = [0.0, 0.72, -0.14]
+envelope_mm = { width_x = 640.0, depth_y = 420.0, height_z = 540.0, tol_mm = 25.0 }
+dimension_anchor = "Dual 4.00x4.00 in (101.6x101.6 mm active / 139.7 mm outer bezel) Color MFDs (OCS_MFD_LEFT, OCS_MFD_RIGHT), Upfront ICP keypad, right-glareshield DED (OCS_DED), left-glareshield AN/ALR-56M RWR (OCS_RWR), and MIL-STD-1787B collimated HUD combiner (OCS_HUD)"
+
+[[assemblies]]
+assembly_id = "left_console_tqs_cmds_gear"
+cockpit_offset_from_design_eye_m = [-0.35, 0.36, -0.34]
+envelope_mm = { width_x = 185.0, depth_y = 1120.0, height_z = 260.0, tol_mm = 25.0 }
+dimension_anchor = "MS25212 5.750 in (146.05 mm) left-console rail bay + curved TQS throttle rail, ALE-47 digital CMDS, EPU/JFS/ELEC, digital AN/ARC-164 UHF backup, and Landing Gear / Stores Jettison sub-panel"
+
+[[assemblies]]
+assembly_id = "right_console_sidestick_snsr_avionics"
+cockpit_offset_from_design_eye_m = [0.35, 0.36, -0.34]
+envelope_mm = { width_x = 185.0, depth_y = 1120.0, height_z = 280.0, tol_mm = 25.0 }
+dimension_anchor = "MS25212 5.750 in (146.05 mm) right-console rail bay + adjustable forearm rest, force-sensing sidestick controller, SNSR PWR (LEFT HDPT / RIGHT HDPT / FCR / RDR ALT), AVIONICS POWER, KY-58/ECS/Lighting, and 30-deg reclined ACES II ejection seat"
+
+[[controls]]
+id = "icp_aa_mode_btn"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "momentary"
+ocs_seat_id = 0
+hardware_archetype = "F16_ICP_MODE_BUTTON"
+dash1_source = "AFMAN 11-2F-16 Vol 5 & MIL-STD-1787B (Upfront ICP A-A Master Mode pushbutton)"
+evidence_views = ["views/01_manual_afman_vol5_p107_hud_mfd_300dpi.png", "views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg"]
+
+[[controls]]
+id = "icp_ag_mode_btn"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "momentary"
+ocs_seat_id = 0
+hardware_archetype = "F16_ICP_MODE_BUTTON"
+dash1_source = "AFMAN 11-2F-16 Vol 5 & MIL-STD-1787B (Upfront ICP A-G Master Mode pushbutton)"
+evidence_views = ["views/01_manual_afman_vol5_p107_hud_mfd_300dpi.png", "views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg"]
+
+[[controls]]
+id = "icp_dcs_dobber"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_3pos"
+ocs_seat_id = 0
+ocs_detents = "0.0,0.5,1.0"
+hardware_archetype = "F16_ICP_4WAY_DOBBER_SWITCH"
+dash1_source = "OCS-F16A-002 (Upfront ICP RTN/SEQ/UP/DN Data Control Switch)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg"]
+
+[[controls]]
+id = "mfd_left_osb_01"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "momentary"
+ocs_seat_id = 0
+hardware_archetype = "F16_CMFD_OSB_PUSHBUTTON"
+dash1_source = "AFMAN 11-2F-16 Vol 5 & MIL-HDBK-87213A (Left CMFD OSB 1..20 tactile bezel ring)"
+evidence_views = ["views/03_manual_mil_hdbk_87213a_p054_displays_300dpi.png", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg", "views/06_photo_f16c_blk52_dual_cmfd_ded_pedestal.jpg"]
+
+[[controls]]
+id = "mfd_right_osb_01"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "momentary"
+ocs_seat_id = 0
+hardware_archetype = "F16_CMFD_OSB_PUSHBUTTON"
+dash1_source = "AFMAN 11-2F-16 Vol 5 & MIL-HDBK-87213A (Right CMFD OSB 1..20 tactile bezel ring)"
+evidence_views = ["views/03_manual_mil_hdbk_87213a_p054_displays_300dpi.png", "views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/06_photo_f16c_blk52_dual_cmfd_ded_pedestal.jpg"]
+
+[[controls]]
+id = "master_arm_sw"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_3pos"
+ocs_seat_id = 0
+ocs_detents = "0.0,0.5,1.0"
+hardware_archetype = "MS24523_BAT_TOGGLE"
+dash1_source = "OCS-F16A-029 (MASTER ARM / OFF / SIMULATE 3-position toggle below Left CMFD)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg", "views/06_photo_f16c_blk52_dual_cmfd_ded_pedestal.jpg"]
+
+[[controls]]
+id = "rwr_handoff_btn"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "momentary"
+ocs_seat_id = 0
+hardware_archetype = "ALR56M_THREAT_WARNER_PUSHLIGHT"
+dash1_source = "OCS-F16A-059 (Left-glareshield AN/ALR-56M RWR HANDOFF pushlight)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg", "views/10_photo_nmusaf_f16_tub_sightline_datum.jpg"]
+
+[[controls]]
+id = "sidestick_controller"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 4.0
+hardware_archetype = "F16C_MASON_FORCE_SENSING_SIDESTICK"
+dash1_source = "OCS-F16S-001 (Force-sensing sidestick with 2-stage trigger, WPN REL pickle, TMS, DMS, CMS, Trim & paddle)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/07_photo_f16_sidestick_right_console_macro.jpg", "views/08_photo_f16_aces_ii_reclined_seat_topdown.jpg"]
+
+[[controls]]
+id = "throttle_handle"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 52.0
+ocs_detents = "0.78"
+hardware_archetype = "F16C_TQS_THROTTLE_GRIP_AND_CUTOFF_GATE"
+dash1_source = "OCS-F16S-001 (Curved-rail TQS throttle grip with IDLE/AB gate, comms 4-way, RDR CURSOR, ANT ELEV, DOGFIGHT & SPD BRK)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg"]
+
+[[controls]]
+id = "gear_handle"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_2pos"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 45.0
+hardware_archetype = "MS25165_WHEEL_LEVER"
+dash1_source = "OCS-F16S-012 (Left auxiliary panel LG lever with DN LOCK REL button)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg"]
+
+[[controls]]
+id = "cmds_mode_knob"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "rotary"
+ocs_seat_id = 0
+ocs_detents = "0.0,0.2,0.4,0.6,0.8,1.0"
+hardware_archetype = "MS91528_SELECTOR_KNOB"
+dash1_source = "OCS-F16A-060 (AN/ALE-47 Digital CMDS OFF/STBY/MAN/SEMI/AUTO/BYP rotary mode knob)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg"]
+
+[[controls]]
+id = "jfs_start_sw"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_3pos"
+ocs_seat_id = 0
+ocs_detents = "0.0,0.5,1.0"
+hardware_archetype = "MS24659_PULL_TO_UNLOCK_TOGGLE"
+dash1_source = "OCS-F16S-007 (Left-console Jet Fuel Starter START 1 / OFF / START 2 switch)"
+evidence_views = ["views/04_photo_f16c_digital_cockpit_full_pd.jpg", "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg"]
+
+[[controls]]
+id = "snsr_pwr_left_hdpt_sw"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_2pos"
+ocs_seat_id = 0
+hardware_archetype = "MS24523_BAT_TOGGLE"
+dash1_source = "OCS-F16S-030 (Right-console SNSR PWR LEFT HDPT power switch for Block 50 AN/ASQ-213 HTS pod)"
+evidence_views = ["views/07_photo_f16_sidestick_right_console_macro.jpg", "views/08_photo_f16_aces_ii_reclined_seat_topdown.jpg"]
+
+[[controls]]
+id = "snsr_pwr_fcr_sw"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "toggle_2pos"
+ocs_seat_id = 0
+hardware_archetype = "MS24523_BAT_TOGGLE"
+dash1_source = "OCS-F16S-030 (Right-console SNSR PWR FCR fire-control radar power switch)"
+evidence_views = ["views/07_photo_f16_sidestick_right_console_macro.jpg", "views/08_photo_f16_aces_ii_reclined_seat_topdown.jpg"]
+
+[[controls]]
+id = "aces_ii_30deg_ejection_seat_and_bubble_canopy"
+interactivity_tier = "articulated_structural"
+required_node_names = ["ACESII_Seat_30Deg", "BubbleCanopy_Frame"]
+hardware_archetype = "ACES_II_30DEG_RECLINED_SEAT_AND_FRAMELESS_FORWARD_CANOPY"
+dash1_source = "OCS-F16S-035 (30-deg tilt-back ACES II seat, center firing handle, left-sill canopy spider/yellow jettison T-handle, aft canopy bow)"
+evidence_views = ["views/07_photo_f16_sidestick_right_console_macro.jpg", "views/08_photo_f16_aces_ii_reclined_seat_topdown.jpg", "views/09_photo_f16c_aces_ii_rear_frame_pd.jpg"]

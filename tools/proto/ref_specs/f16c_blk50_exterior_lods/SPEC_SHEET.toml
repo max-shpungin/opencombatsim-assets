@@ -1,0 +1,54 @@
+# Clean-room dimensional & articulated exterior specification for F-16C/CM Block 50 Multi-LOD Airframe (MCID + F110-GE-129).
+schema_version = 1
+pack_id = "f16c_blk50_exterior_lods"
+target_airframe = "General Dynamics / Lockheed Martin F-16CM Block 50"
+target_variant = "USAF 2010 Block 50 (MCID Wide-Mouth Intake, F110-GE-129 Exhaust, ASQ-213 HTS 5L)"
+modeling_strategy = "multi_lod_station_loft"
+authoring_frame = "blender_metric_z_up_y_fwd"
+
+[mil_std_imports]
+finishes = { cockpit_tub = "FS_36231_DARK_GULL_GRAY", nozzle_carbon = "FS_37038_INSIGNIA_FLAT_BLACK" }
+
+[[assemblies]]
+assembly_id = "f16c_blk50_blended_wing_body"
+cockpit_offset_from_design_eye_m = [0.0, -4.12, -0.74]
+envelope_mm = { width_x = 9960.0, depth_y = 15060.0, height_z = 5090.0, tol_mm = 120.0 }
+dimension_anchor = "NASA TP-1538 p. 13 & p. 101 Fig 2 + USAF F-16C Block 50 fact sheet: Wingspan w/ LAU-129 tip rails = 32 ft 8 in (9960 mm; clean aerodynamic span 9.45 m), Length = 49 ft 5 in (15060 mm), Height = 16 ft 8.5 in (5090 mm)"
+
+[[assemblies]]
+assembly_id = "f16c_blk50_intake_nozzle_gear_pylons"
+cockpit_offset_from_design_eye_m = [0.0, -4.12, -1.82]
+envelope_mm = { width_x = 9960.0, depth_y = 9200.0, height_z = 2150.0, tol_mm = 100.0 }
+dimension_anchor = "Block 50 Modular Common Inlet Duct (MCID 'Big Mouth'), GE F110-GE-129 divergent turkey-feather nozzle, heavyweight landing gear, and Stations 1..9 + 5L/5R chin pods"
+
+[[controls]]
+id = "ext_leading_edge_flaps_and_flaperons"
+interactivity_tier = "articulated_structural"
+required_node_names = ["LeadingEdgeFlap_L", "LeadingEdgeFlap_R", "Flaperon_L", "Flaperon_R"]
+hardware_archetype = "HINGED_AERO_SURFACES_F16"
+dash1_source = "NASA TP-1538 Fig 2 (-2 to +25 deg automatic LEF, +/-21.5 deg flaperons, bilateral L/R)"
+evidence_views = ["views/01_nasa_tp1538_p101_f16_3view_300dpi.png", "views/02_photo_f16cm_52fw_spangdahlem_blk50_3q_pd.jpg", "views/03_photo_f16cm_52fw_91_0418_port_side.jpg"]
+
+[[controls]]
+id = "ext_stabilators_rudder_and_split_speedbrakes"
+interactivity_tier = "articulated_structural"
+required_node_names = ["Stabilator_L", "Stabilator_R", "Rudder", "SpeedBrake_Upper_L", "SpeedBrake_Lower_L", "SpeedBrake_Upper_R", "SpeedBrake_Lower_R"]
+hardware_archetype = "ALL_MOVABLE_STABILATORS_AND_CLAMSHELL_SPEEDBRAKES"
+dash1_source = "NASA TP-1538 Fig 2 (+/-25 deg differential/collective stabilators, +/-30 deg rudder, 60 deg aft split clamshell speedbrakes)"
+evidence_views = ["views/01_nasa_tp1538_p101_f16_3view_300dpi.png", "views/03_photo_f16cm_52fw_91_0418_port_side.jpg", "views/08_photo_f16_exhaust_nozzle_petals.jpg"]
+
+[[controls]]
+id = "ext_mcid_intake_and_f110_ge129_nozzle"
+interactivity_tier = "articulated_structural"
+required_node_names = ["Intake_MCID_WideMouth", "Nozzle_F110_GE129"]
+hardware_archetype = "MCID_WIDE_MOUTH_AND_GE129_VARIABLE_NOZZLE"
+dash1_source = "Block 50 mandatory propulsion identifiers (MCID wide-mouth intake + 12-flap GE F110 carbon/metallic nozzle)"
+evidence_views = ["views/02_photo_f16cm_52fw_spangdahlem_blk50_3q_pd.jpg", "views/06_photo_f16cm_f110_ge129_engine_pd.jpg", "views/07_photo_f16_chin_intake_diverter_nosegear.jpg", "views/08_photo_f16_exhaust_nozzle_petals.jpg"]
+
+[[controls]]
+id = "ext_heavyweight_gear_and_eleven_stations"
+interactivity_tier = "articulated_structural"
+required_node_names = ["LandingGear_Nose", "LandingGear_Main_L", "LandingGear_Main_R", "Station_1_Tip_L", "Station_2_L", "Station_3_L", "Station_4_L", "Station_5_CL", "Station_5L_HTS", "Station_5R_TGP", "Station_6_R", "Station_7_R", "Station_8_R", "Station_9_Tip_R"]
+hardware_archetype = "HEAVYWEIGHT_GEAR_AND_STATIONS_1_TO_9_PLUS_CHIN"
+dash1_source = "Stations 1/9 LAU-129 tip rails, 2/3/7/8 wing pylons, 4/6 wet 370-gal pylons, 5 CL 300-gal/ALQ-184, 5L ASQ-213 HTS, 5R Sniper/LANTIRN"
+evidence_views = ["views/02_photo_f16cm_52fw_spangdahlem_blk50_3q_pd.jpg", "views/03_photo_f16cm_52fw_91_0418_port_side.jpg", "views/07_photo_f16_chin_intake_diverter_nosegear.jpg"]

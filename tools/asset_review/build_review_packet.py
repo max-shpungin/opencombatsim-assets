@@ -93,7 +93,18 @@ def inspect_glb_header(glb_bytes: bytes) -> dict:
 
 
 def encode_image_data_uri(img_path: Path) -> str:
+    resolved = img_path.resolve()
+    norm_parts = {p.lower() for p in resolved.parts}
+    if "reference_docs" in norm_parts or "reference_repos" in norm_parts:
+        raise ValueError(
+            f"Clean-room firewall violation: refusing to embed reference_docs/ imagery `{img_path}` in review_packet.html"
+        )
     raw = img_path.read_bytes()
+    if b"OCS_REF_COMPARISON_SHEET" in raw:
+        raise ValueError(
+            f"Clean-room firewall violation: `{img_path}` is a side-by-side reference comparison sheet (`OCS_REF_COMPARISON_SHEET`); "
+            "pass strictly clean-room WebGL2/UE5 captures to --browser-shot / --ue5-shot."
+        )
     mime, _ = mimetypes.guess_type(img_path.name)
     if not mime or not mime.startswith("image/"):
         mime = "image/png"

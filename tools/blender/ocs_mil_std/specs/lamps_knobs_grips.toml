@@ -1,0 +1,30 @@
+# Clean-room MS25041 press-to-test lamps, MS91528 control knobs, MS25165 gear wheel & MS25451 (B-8) stick grip specs.
+schema_version = 1
+standard_ids = ["MS25041", "MIL-K-3926", "MS91528", "MS25165", "MS25451"]
+
+[ms25041_press_to_test_lamp]
+panel_cutout_diameter_mm = 19.45      # 49/64 in mounting hole
+knurled_collar_outer_diameter_mm = 22.20
+collar_height_mm = 7.80
+lens_dome_diameter_mm = 16.40
+lens_protrusion_from_collar_mm = 5.60
+press_travel_mm = 2.20
+
+[ms91528_rotary_knobs]
+round_knurled_1p_diameter_mm = 19.05  # 0.750 in
+pointer_bar_2p_skirt_diameter_mm = 22.86
+pointer_bar_2p_nose_radius_mm = 15.80
+knob_height_mm = 15.88                # 0.625 in
+
+[ms25165_landing_gear_wheel_knob]
+wheel_outer_diameter_mm = 36.50       # ~1.44 in translucent internally-lit tire/wheel knob
+wheel_thickness_mm = 13.80
+tread_rib_count = 18
+hub_recess_diameter_mm = 19.50
+
+[ms25451_b8_stick_grip_envelope]
+overall_height_mm = 171.5             # ~6.75 in molded right-hand grip height above adapter collar
+palm_barrel_major_mm = 44.0
+palm_barrel_minor_mm = 36.0
+forward_cant_deg = 11.0
+adapter_collar_diameter_mm = 30.2

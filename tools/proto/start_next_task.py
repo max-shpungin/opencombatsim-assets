@@ -14,6 +14,13 @@ import sys
 import tomllib
 from pathlib import Path
 
+THIS_DIR = Path(__file__).resolve().parent
+if str(THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(THIS_DIR))
+
+from sync_visual_refs import verify_pack_on_disk
+from ue5_env import resolve_ue5_root
+
 
 def run_git(repo: Path, args: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
@@ -48,11 +55,13 @@ def branch_has_receipt(repo: Path, branch_name: str, task_dir: str) -> tuple[boo
     return False, None
 
 
-def load_queue_toml(repo: Path, base_ref: str) -> dict:
+def load_queue_toml(repo: Path, base_ref: str, prefer_local: bool = False) -> dict:
+    local_q = repo / "prototypes" / "queue.toml"
+    if prefer_local and local_q.is_file():
+        return tomllib.loads(local_q.read_text(encoding="utf-8"))
     show = run_git(repo, ["show", f"{base_ref}:prototypes/queue.toml"], check=False)
     if show.returncode == 0 and show.stdout.strip():
         return tomllib.loads(show.stdout)
-    local_q = repo / "prototypes" / "queue.toml"
     if not local_q.is_file():
         raise FileNotFoundError(f"Missing prototypes/queue.toml on {base_ref} and locally")
     return tomllib.loads(local_q.read_text(encoding="utf-8"))
@@ -163,6 +172,8 @@ def main() -> int:
     parser.add_argument("--no-fetch", action="store_true", help="Skip `git fetch origin` (offline/local test mode)")
     parser.add_argument("--dry-run", action="store_true", help="Inspect queue and print next task without switching branches")
     parser.add_argument("--allow-dirty", action="store_true", help="Allow running with uncommitted local changes")
+    parser.add_argument("--skip-ref-check", action="store_true", help="Allow claiming even if visual_refs packs are not staged yet")
+    parser.add_argument("--local-queue", action="store_true", help="Read working-tree prototypes/queue.toml instead of base_ref (for local infra testing)")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON only")
     args = parser.parse_args()
 
@@ -194,7 +205,7 @@ def main() -> int:
         base_ref = "HEAD"
     base_sha = run_git(repo, ["rev-parse", "--short", base_ref]).stdout.strip()
 
-    queue = load_queue_toml(repo, base_ref)
+    queue = load_queue_toml(repo, base_ref, prefer_local=args.local_queue)
     statuses, _ = evaluate_queue(repo, base_ref, queue)
 
     selected = None
@@ -243,6 +254,28 @@ def main() -> int:
     prereqs = resolve_transitive_prereqs(statuses, task["id"])
     merged_prereqs: list[str] = []
 
+    ref_pack_ids = task.get("ref_packs", []) or []
+    resolved_ref_packs: list[dict] = []
+    missing_ref_errors: list[str] = []
+    for pid in ref_pack_ids:
+        ok, errs, pinfo = verify_pack_on_disk(repo, pid)
+        if not ok:
+            missing_ref_errors.extend([f"[{pid}] {e}" for e in errs])
+        else:
+            resolved_ref_packs.append(pinfo)
+
+    if missing_ref_errors and not args.skip_ref_check:
+        sync_flags = " ".join(f"--pack {pid}" for pid in ref_pack_ids)
+        print(
+            f"ERROR: Pre-staged 3D visual-reference pack(s) missing or incomplete for {task['id']}:\n  "
+            + "\n  ".join(missing_ref_errors)
+            + f"\nRun first: python tools/proto/sync_visual_refs.py {sync_flags}",
+            file=sys.stderr,
+        )
+        return 6
+
+    ue5_info = resolve_ue5_root() if task.get("requires_ue5") else None
+
     if not args.dry_run:
         run_git(repo, ["checkout", "-B", branch, base_ref])
         try:
@@ -257,6 +290,12 @@ def main() -> int:
     validation_cmd = (
         f"cargo run --release -p ocs-runner -- check-asset --manifest {task['dir']}/asset_manifest.toml"
         if task.get("requires_asset_manifest")
+        else None
+    )
+    ref_compare_cmd = (
+        f"python tools/blender/render_ref_comparison.py --glb {task['dir']}/<primary>.glb "
+        f"--pack {ref_pack_ids[0]} --out {task['dir']}/_renders/ref_vs_model_sheet.png"
+        if ref_pack_ids and task.get("requires_asset_manifest")
         else None
     )
     review_cmd = (
@@ -279,8 +318,12 @@ def main() -> int:
         "dir": task["dir"],
         "asset_class": task.get("asset_class"),
         "summary": task.get("summary"),
+        "ref_packs": resolved_ref_packs,
+        "ue5_scope": task.get("ue5_scope"),
+        "ue5_environment": ue5_info,
         "deliverables": task.get("deliverables", []),
         "acceptance_criteria": task.get("acceptance_criteria", []),
+        "ref_compare_cmd": ref_compare_cmd,
         "validation_cmd": validation_cmd,
         "review_cmd": review_cmd,
         "finish_cmd": finish_cmd,
@@ -300,12 +343,29 @@ def main() -> int:
         print(f"Directory:  {brief['dir']}")
         print(f"Class:      {brief['asset_class']}")
         print(f"Goal:       {brief['summary']}")
+        if resolved_ref_packs:
+            print("Visual & Dimensional Reference Packs (READ & INSPECT BEFORE MODELING):")
+            for rp in resolved_ref_packs:
+                print(f"  - [{rp['pack_id']}] SPEC_SHEET:        {rp['spec_sheet']}")
+                print(f"  - [{rp['pack_id']}] CONTROL_INVENTORY: {rp['control_inventory']}")
+                print(f"  - [{rp['pack_id']}] VIEWS ({rp['view_count']} imgs):   {rp['views_dir']}")
+        if ue5_info is not None:
+            print(f"UE5 Scope:  {task.get('ue5_scope', 'unspecified')}")
+            if ue5_info["found"]:
+                print(f"UE5 Root:   {ue5_info['ue5_root']} (via {ue5_info['source']})")
+                print(f"  - Editor: {ue5_info['editor_cmd']}")
+                print(f"  - Build:  {ue5_info['build_bat']}")
+                print(f"  - RunUAT: {ue5_info['run_uat_bat']}")
+            else:
+                print(f"UE5 Root:   NOT FOUND ({ue5_info['cli_policy']})")
         print("Deliverables:")
         for d in brief["deliverables"]:
             print(f"  - {d}")
         print("Acceptance Criteria:")
         for c in brief["acceptance_criteria"]:
             print(f"  - {c}")
+        if ref_compare_cmd:
+            print(f"Self-Check: {ref_compare_cmd}")
         if validation_cmd:
             print(f"Validate:   {validation_cmd}")
         print(f"Review UI:  {review_cmd}")

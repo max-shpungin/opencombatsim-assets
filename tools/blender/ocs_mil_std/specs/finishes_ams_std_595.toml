@@ -1,0 +1,59 @@
+# Clean-room AMS-STD-595A / FED-STD-595C military cockpit & exterior reference finishes (17 U.S.C. § 105 facts).
+schema_version = 1
+standard_ids = ["AMS-STD-595A", "FED-STD-595C", "MIL-DTL-7788H"]
+
+[finishes.FS_36231_DARK_GULL_GRAY]
+description = "Standard U.S. military cockpit structural tub, console rails, and instrument main sub-plate"
+srgb_hex = "#5A6065"
+linear_rgb = [0.104, 0.119, 0.133]
+roughness = 0.62
+metallic = 0.08
+
+[finishes.FS_37038_INSIGNIA_FLAT_BLACK]
+description = "MIL-DTL-7788 matte black integrally illuminated lightplate coat, instrument bezels, and glareshield"
+srgb_hex = "#1C1E21"
+linear_rgb = [0.012, 0.013, 0.015]
+roughness = 0.68
+metallic = 0.02
+
+[finishes.FS_37875_INSIGNIA_WHITE]
+description = "MIL-DTL-7788 engraved legend translucent white core (daytime diffuse / night backlit)"
+srgb_hex = "#ECEBE4"
+linear_rgb = [0.840, 0.831, 0.776]
+roughness = 0.48
+metallic = 0.00
+
+[finishes.FS_13538_ORANGE_YELLOW]
+description = "Cockpit warning/jettison/override diagonal hazard striping"
+srgb_hex = "#E5A114"
+linear_rgb = [0.784, 0.356, 0.007]
+roughness = 0.42
+metallic = 0.00
+
+[finishes.FS_31136_INSIGNIA_RED]
+description = "Guarded emergency switch covers (MS25224), fire pushlights, and downlock override plungers"
+srgb_hex = "#9E1B1E"
+linear_rgb = [0.342, 0.011, 0.013]
+roughness = 0.45
+metallic = 0.04
+
+[finishes.MOLDED_PHENOLIC_IVORY]
+description = "Northrop/USAF light-gray/ivory phenolic flap paddle, auto-flap thumb slider, and trim caps"
+srgb_hex = "#D4CCB8"
+linear_rgb = [0.658, 0.604, 0.479]
+roughness = 0.38
+metallic = 0.00
+
+[finishes.CAST_GRIP_WRINKLE_BLACK]
+description = "Cast magnesium/aluminum wrinkle-enamel or vulcanized grip finish on B-8, F-5E, and F-16C HOTAS grips"
+srgb_hex = "#232629"
+linear_rgb = [0.017, 0.019, 0.022]
+roughness = 0.58
+metallic = 0.14
+
+[finishes.CADMIUM_CHROMATE_STEEL]
+description = "Turned toggle switch bat levers, locking collars, and bushing hex nuts"
+srgb_hex = "#A8ADB0"
+linear_rgb = [0.392, 0.418, 0.434]
+roughness = 0.32
+metallic = 0.88

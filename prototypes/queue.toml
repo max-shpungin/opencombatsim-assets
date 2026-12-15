@@ -33,12 +33,13 @@ acceptance_criteria = [
 id = "P-02"
 slug = "f5e_gear_flap_panel"
 dir = "prototypes/p02_f5e_gear_flap_panel"
-title = "F-5E Landing Gear & Flap Control Sub-Panel PBR / Concavity Test"
+title = "F-5E (E-3) Landing Gear, Flap & Twin-Throttle Quadrant PBR / Concavity Test"
 asset_class = "cockpit"
 depends_on_proto = []
+ref_packs = ["f5e_e3_gear_flap_quadrant"]
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Author a clean-room programmatic Blender script generating a hero-detail 0-MFD F-5E landing gear handle & flap control sub-panel (.glb) with beveled anodized metal faceplate, recessed screw wells, baked/procedural ORM + OpenGL +Y normal maps, interactive ocs_control_id extras, and optional mechanical switch foley one-shots."
+summary = "Author a clean-room programmatic/lofted Blender script generating the variant-reconciled 0-MFD F-5E (E-3) landing gear sub-panel, flap indicator window, and sculpted twin-throttle quadrant (.glb) per f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml with MS25212/MIL-DTL-7788 beveled faceplates, MS33558 legends, baked ORM + OpenGL +Y normal maps, all 12 interactive ocs_control_id nodes plus 6 articulated throttle/grip sub-parts, and optional mechanical foley one-shots."
 deliverables = [
   "prototypes/p02_f5e_gear_flap_panel/generate_f5e_gear_flap_panel.py",
   "prototypes/p02_f5e_gear_flap_panel/f5e_gear_flap_panel.glb",
@@ -46,7 +47,7 @@ deliverables = [
   "prototypes/p02_f5e_gear_flap_panel/review_packet.html",
 ]
 acceptance_criteria = [
-  "0-MFD cockpit manifest (`required_display_materials = []`) passes `ocs-runner check-asset` with >= 3 interactive ocs_control_id nodes (`gear_handle`, `flap_lever`, `gear_down_lamp_l`)",
+  "0-MFD cockpit manifest (`required_display_materials = []`) passes `ocs-runner check-asset` and satisfies all 12 interactive `ocs_control_id` bindings and 6 articulated twin-throttle sub-part nodes in `f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml`",
   "Embedded Gate 1D CC BY-NC 4.0 `asset.copyright` and texture dimensions within budget (<= 2048 px)",
   "Normal-map concavity verified under Noon, Overcast, and raking Glint lighting in review_packet.html (recesses read concave, not inverted)",
   "Any attached foley WAV passes `foley_audio` rules (48 kHz, <= 4 s, dry mechanical one-shot, zero loops)",
@@ -59,6 +60,8 @@ dir = "prototypes/p03_ue5_interchange_parity"
 title = "UE5 Interchange .glb Import / Reimport Parity Harness"
 asset_class = "cockpit"
 depends_on_proto = ["P-02"]
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
 requires_review_packet = true
 requires_asset_manifest = false
 summary = "Establish the standalone UE5 Interchange harness under prototypes/ue5_harness/ importing assets/cockpits/generic_2seat_blockout.glb and P-02's F-5E sub-panel, proving 1 m = 100 UU scale, coordinate orientation, OCS_* material slot auto-binding, glTF extras preservation across reimport, and ORM/normal concavity parity vs Browser WebGL2."
@@ -80,6 +83,8 @@ dir = "prototypes/p04_ue5_ffi_lwc_motion"
 title = "UE5 Recorded + Live ocs_ffi.dll 64-Bit LWC Motion Proof"
 asset_class = "prop"
 depends_on_proto = ["P-03"]
+requires_ue5 = true
+ue5_scope = "cpp_ocs_ffi"
 requires_review_packet = true
 requires_asset_manifest = false
 summary = "Compile ocs_ffi.dll (read-only against crates/ocs-ffi) and drive the UE5 harness camera/airframe first from a deterministic recorded pose tape and then live via ocs_unified_sim_create_from_manifest_path + ocs_sim_interpolate_pose(alpha), verifying jitter-free 60 -> 90/120 Hz 64-bit LWC motion and attitude quaternion parity."
@@ -100,6 +105,8 @@ dir = "prototypes/p05_ue5_switch_roundtrip"
 title = "UE5 Authoritative Switch & Indicator Round-Trip (Gated on W2-8a)"
 asset_class = "cockpit"
 depends_on_proto = ["P-04"]
+requires_ue5 = true
+ue5_scope = "cpp_ocs_ffi"
 gate_wave = "W2-8a"
 gate_file = "crates/ocs-ffi/include/ocs_ffi.h"
 gate_regex = "ocs_unified_sim_queue_command|ocs_unified_sim_actuate_switch"
@@ -123,6 +130,9 @@ dir = "prototypes/p06_exterior_lod_terrain_patch"
 title = "Multi-LOD Exterior Fighter Proxy (LOD0..LOD3) & OCSWLD03 Terrain Patch"
 asset_class = "airframe"
 depends_on_proto = []
+ref_packs = ["f5e_f2_exterior_stores"]
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
 requires_review_packet = true
 requires_asset_manifest = true
 summary = "Generate a clean-room programmatic multi-LOD exterior fighter proxy (LOD0..LOD3) with articulated control/gear pivots and PBR/ORM maps, paired with an OCSWLD03 Fulda corridor heightfield/building/runway visual patch check in both Browser WebGL2 and UE5."

@@ -1,0 +1,31 @@
+# Clean-room MS33638, MS33639, MS28042 & SAE AS8034 aircraft instrument cutout & bezel specs (17 U.S.C. § 105 facts).
+schema_version = 1
+standard_ids = ["MS33638", "MS33639", "MS28042", "AS8034"]
+
+[three_inch_primary_3ati]
+nominal_dial_in = 3.125               # 3-1/8 in primary flight instruments (ASI, Altimeter, VVI, RWR scope)
+panel_cutout_diameter_mm = 80.10      # 3.154 in slip-fit bore
+bezel_outer_width_mm = 84.14          # 3.312 in square/chamfered flange
+mounting_bolt_circle_diameter_mm = 88.90 # 3.500 in 4-screw diagonal bolt circle (45 deg)
+screw_thread = "#6-32"
+bezel_protrusion_mm = 4.80
+glass_recess_depth_mm = 6.20
+
+[two_inch_secondary_2ati]
+nominal_dial_in = 2.250               # 2-1/4 in engine/system gauges (J85 RPM, EGT, Nozzle, Fuel Flow, Standby AI)
+panel_cutout_diameter_mm = 57.53      # 2.265 in slip-fit bore
+bezel_outer_width_mm = 60.33          # 2.375 in flange
+mounting_bolt_circle_diameter_mm = 66.68 # 2.625 in 4-screw diagonal bolt circle (45 deg)
+screw_thread = "#6-32"
+bezel_protrusion_mm = 3.80
+glass_recess_depth_mm = 5.00
+
+[f16_cmfd_bezel_4x4in]
+active_display_width_mm = 101.60      # 4.00 in x 4.00 in square active AMLCD area (OCS_MFD_LEFT / OCS_MFD_RIGHT)
+active_display_height_mm = 101.60
+bezel_outer_width_mm = 139.70         # 5.50 in overall CMFD bezel width
+bezel_outer_height_mm = 139.70
+osb_count = 20                        # 5 tactile option-select pushbuttons per edge
+osb_button_width_mm = 11.20
+osb_button_height_mm = 8.40
+osb_pitch_mm = 17.50

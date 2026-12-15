@@ -1,0 +1,16 @@
+# Clean-room MS33558 & MIL-DTL-7788H engraved cockpit legend & dial typography proportions (17 U.S.C. § 105 facts).
+schema_version = 1
+standard_ids = ["MS33558", "MIL-DTL-7788H"]
+
+[proportions]
+stroke_to_cap_height_ratio = 0.145    # Nominal ~1:7 stroke width to character height (day/night legibility)
+char_width_to_height_ratio = 0.72     # Standard wide open-aperture aerospace capitals (M/W = 0.88, I = 0.22)
+tracking_advance_ratio = 0.96         # Center-to-center character pitch relative to cap height
+line_pitch_ratio = 1.42               # Baseline-to-baseline vertical spacing for multi-line placards
+engrave_groove_depth_mm = 0.28        # Milled groove depth through black topcoat into white acrylic core
+
+[standard_sizes_mm]
+panel_title_cap_mm = 4.76             # 3/16 in (0.1875 in) section headers with border rule
+primary_function_cap_mm = 3.97        # 5/32 in (0.156 in) primary control legends (FLAPS, LG UP, MASTER ARM)
+switch_position_cap_mm = 3.18         # 1/8 in (0.125 in) switch detent labels (ON, OFF, AUTO, FXD, UP)
+sub_index_cap_mm = 2.38               # 3/32 in (0.094 in) dial graduation & grip transfer markings

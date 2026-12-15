@@ -7,12 +7,36 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
+import hashlib
+import io
 import json
+import re
+import struct
 import subprocess
 import sys
 import tomllib
 from pathlib import Path
+
+THIS_DIR = Path(__file__).resolve().parent
+if str(THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(THIS_DIR))
+
+from sync_visual_refs import compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+POLYFORM_NOTICE_EXTS = (".py", ".js", ".mjs", ".hlsl", ".cpp", ".h", ".hpp", ".html", ".htm")
+POLYFORM_REQUIRED_TOKENS = (
+    "Max Shpungin",
+    "PolyForm Noncommercial License 1.0.0",
+    "https://polyformproject.org/licenses/noncommercial/1.0.0",
+)
+LOOSE_IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tga", ".tif", ".tiff")
 
 SHARED_WRITABLE_PREFIXES = (
     "prototypes/browser_harness/",
@@ -128,6 +152,332 @@ def collect_touched_paths(repo: Path, base_ref: str) -> tuple[list[str], list[st
     return sorted(committed), sorted(working)
 
 
+def _parse_glb_chunks(glb_bytes: bytes) -> tuple[dict, bytes]:
+    if len(glb_bytes) < 20:
+        raise ValueError("Truncated GLB (< 20 bytes)")
+    magic, version, _tot, json_len, chunk_type = struct.unpack("<4sIIII", glb_bytes[:20])
+    if magic != b"glTF" or version != 2 or chunk_type != 0x4E4F534A or 20 + json_len > len(glb_bytes):
+        raise ValueError("Invalid GLB JSON chunk header")
+    doc = json.loads(glb_bytes[20 : 20 + json_len].decode("utf-8"))
+    bin_off = 20 + json_len
+    bin_blob = b""
+    if bin_off + 8 <= len(glb_bytes):
+        bin_len, bin_type = struct.unpack("<II", glb_bytes[bin_off : bin_off + 8])
+        if bin_type == 0x004E4942 and bin_off + 8 + bin_len <= len(glb_bytes):
+            bin_blob = glb_bytes[bin_off + 8 : bin_off + 8 + bin_len]
+    return doc, bin_blob
+
+
+def _extract_glb_embedded_images(glb_path: Path) -> list[tuple[str, bytes]]:
+    doc, bin_blob = _parse_glb_chunks(glb_path.read_bytes())
+    bviews = doc.get("bufferViews") or []
+    extracted: list[tuple[str, bytes]] = []
+    for idx, img in enumerate(doc.get("images") or []):
+        label = f"{glb_path.name}#image[{idx}:{img.get('name', 'unnamed')}]"
+        bv_idx = img.get("bufferView")
+        if isinstance(bv_idx, int) and 0 <= bv_idx < len(bviews):
+            bv = bviews[bv_idx]
+            off = int(bv.get("byteOffset", 0))
+            ln = int(bv.get("byteLength", 0))
+            if 0 <= off and off + ln <= len(bin_blob) and ln > 0:
+                extracted.append((label, bin_blob[off : off + ln]))
+        uri = img.get("uri")
+        if isinstance(uri, str) and uri.startswith("data:image/") and ";base64," in uri:
+            b64_part = uri.split(";base64,", 1)[1]
+            extracted.append((label, base64.b64decode(b64_part)))
+    return extracted
+
+
+def audit_polyform_required_notices(repo: Path, touched_rel_paths: list[str]) -> list[str]:
+    """Enforce column-1 PolyForm-Noncommercial-1.0.0 `Required Notice:` header on all touched code/shader/HTML files."""
+    errors: list[str] = []
+    for rel in sorted(set(touched_rel_paths)):
+        norm = rel.replace("\\", "/").lstrip("./")
+        if "/_renders/" in f"/{norm}" or not norm.lower().endswith(POLYFORM_NOTICE_EXTS):
+            continue
+        fp = repo / norm
+        if not fp.is_file():
+            continue
+        txt = fp.read_text(encoding="utf-8", errors="ignore")
+        has_col1_notice = False
+        for line in txt.splitlines():
+            if line.startswith("Required Notice:") and all(tok in line for tok in POLYFORM_REQUIRED_TOKENS):
+                has_col1_notice = True
+                break
+        if not has_col1_notice:
+            errors.append(
+                f"`{norm}` is missing a column-1 `Required Notice:` header citing `Max Shpungin` and `PolyForm Noncommercial License 1.0.0`"
+            )
+    return errors
+
+
+def _trim_uniform_letterbox(tile_im):
+    """Trim uniform solid-color header/letterbox bars around a pasted contact-sheet tile before dHash probing."""
+    gray = tile_im.convert("L")
+    tw, th = gray.size
+    if tw < 48 or th < 48:
+        return None
+    px = list(gray.get_flattened_data()) if hasattr(gray, "get_flattened_data") else list(gray.getdata())
+    # Skip 1px border outline drawn around tiles
+    inset = 2
+    col_active = []
+    for x in range(inset, tw - inset):
+        vals = [px[y * tw + x] for y in range(inset + 26, th - inset, max(1, (th - 30) // 32))]
+        if vals and (max(vals) - min(vals)) > 14:
+            col_active.append(x)
+    row_active = []
+    for y in range(inset + 26, th - inset):
+        vals = [px[y * tw + x] for x in range(inset, tw - inset, max(1, (tw - 4) // 32))]
+        if vals and (max(vals) - min(vals)) > 14:
+            row_active.append(y)
+    if not col_active or not row_active:
+        return None
+    x0, x1 = col_active[0], col_active[-1] + 1
+    y0, y1 = row_active[0], row_active[-1] + 1
+    if (x1 - x0) >= 48 and (y1 - y0) >= 48:
+        return tile_im.crop((x0, y0, x1, y1))
+    return None
+
+
+def _iter_contact_sheet_subregions(im) -> list[tuple[str, object]]:
+    """Extract candidate grid tiles from wide multi-panel images to catch composite contact sheets even if re-encoded."""
+    w, h = im.size
+    regions: list[tuple[str, object]] = []
+    if w >= 1024 and h >= 600:
+        for cols, rows in ((4, 2), (2, 2)):
+            tw, th = w // cols, h // rows
+            if tw < 180 or th < 140:
+                continue
+            for r in range(rows):
+                for c in range(cols):
+                    x0, y0 = c * tw, r * th
+                    tile = im.crop((x0, y0, x0 + tw, y0 + th))
+                    regions.append((f"grid_{cols}x{rows}[{r},{c}]", tile))
+                    trimmed = _trim_uniform_letterbox(tile)
+                    if trimmed is not None:
+                        regions.append((f"tile_unboxed_{cols}x{rows}[{r},{c}]", trimmed))
+    return regions
+
+
+def audit_zero_reference_photo_leak(
+    repo: Path,
+    task_dir: Path,
+    task: dict | None = None,
+    touched_rel_paths: list[str] | None = None,
+) -> list[str]:
+    """Ensure zero downloaded reference photo bytes, contact sheets, or perceptual dHashes leak into deliverables."""
+    ref_packs = list((task or {}).get("ref_packs") or [])
+    lock_path = repo / "reference_docs" / "visual_refs" / "MANIFEST.json"
+    violations: list[str] = []
+
+    if ref_packs:
+        if Image is None:
+            return ["Pillow (`PIL`) is required to enforce the Clean-Room Visual-Reference dHash Firewall when `ref_packs` is declared."]
+        if not lock_path.is_file():
+            return [f"Missing `{lock_path.as_posix()}` required to audit declared `ref_packs = {ref_packs}` (fail-closed)."]
+        for pid in ref_packs:
+            ok, verrs, _ = verify_pack_on_disk(repo, pid)
+            if not ok:
+                violations.extend([f"[{pid}] Pre-staged reference pack verification failed: {e}" for e in verrs])
+        if violations:
+            return violations
+
+    ref_sha_map: dict[str, str] = {}
+    ref_photo_dhashes: list[tuple[str, str]] = []
+    if lock_path.is_file():
+        try:
+            lock_doc = json.loads(lock_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            if ref_packs:
+                return [f"Corrupt `{lock_path.as_posix()}` ({exc}); refusing to bypass visual-reference leak audit."]
+            lock_doc = {}
+
+        for entry in [*(lock_doc.get("sources") or []), *(lock_doc.get("pack_views") or [])]:
+            sid = entry.get("source_id") or entry.get("local_rel_path") or "ref"
+            sha = entry.get("sha256")
+            if isinstance(sha, str) and len(sha) == 64:
+                ref_sha_map[sha.lower()] = sid
+            if entry.get("source_kind") == "photo" and float(entry.get("luma_std", 0.0)) >= 18.0:
+                dh = entry.get("dhash_hex")
+                if isinstance(dh, str) and len(dh) == 16:
+                    ref_photo_dhashes.append((sid, dh))
+
+    scan_files: set[Path] = set()
+    if task_dir.is_dir():
+        for p in task_dir.rglob("*"):
+            if p.is_file() and "_renders" not in p.parts:
+                scan_files.add(p.resolve())
+    for rel in touched_rel_paths or []:
+        p = (repo / rel).resolve()
+        if p.is_file() and "_renders" not in p.parts:
+            scan_files.add(p)
+
+    candidate_blobs: list[tuple[str, bytes]] = []
+    for fp in sorted(scan_files):
+        low = fp.name.lower()
+        try:
+            rel_label = fp.relative_to(repo.resolve()).as_posix()
+        except ValueError:
+            rel_label = fp.name
+        if low.endswith(".glb"):
+            candidate_blobs.extend(_extract_glb_embedded_images(fp))
+        elif low.endswith((".html", ".htm")):
+            html_txt = fp.read_text(encoding="utf-8", errors="ignore")
+            for idx, m in enumerate(re.finditer(r"data:image/[A-Za-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)", html_txt)):
+                try:
+                    candidate_blobs.append((f"{rel_label}#data_uri[{idx}]", base64.b64decode(m.group(1))))
+                except Exception:
+                    pass
+        elif low.endswith(LOOSE_IMAGE_EXTS):
+            candidate_blobs.append((rel_label, fp.read_bytes()))
+
+    for label, blob in candidate_blobs:
+        if b"OCS_REF_COMPARISON_SHEET" in blob:
+            violations.append(
+                f"{label} embeds a side-by-side reference comparison contact sheet (`OCS_REF_COMPARISON_SHEET`); "
+                "comparison sheets belong strictly inside `.gitignore`d `prototypes/<id>/_renders/`."
+            )
+            continue
+        digest = hashlib.sha256(blob).hexdigest()
+        if digest in ref_sha_map:
+            violations.append(
+                f"{label} embeds verbatim bytes of visual_refs item `{ref_sha_map[digest]}` (SHA-256={digest[:16]}...)"
+            )
+            continue
+        if Image is not None and ref_photo_dhashes:
+            try:
+                with Image.open(io.BytesIO(blob)) as im:
+                    if str(im.info.get("OCS_REF_COMPARISON_SHEET", "")) == "1":
+                        violations.append(f"{label} carries `OCS_REF_COMPARISON_SHEET=1` metadata.")
+                        continue
+                    probes = [("full", im), *_iter_contact_sheet_subregions(im)]
+                    matched = False
+                    for probe_tag, sub_im in probes:
+                        dh, std = compute_dhash_and_luma_std(sub_im)
+                        if std < 18.0:
+                            continue
+                        for rsid, rdh in ref_photo_dhashes:
+                            dist = dhash_hamming(dh, rdh)
+                            if dist <= 3 or (probe_tag == "full" and dist <= 4):
+                                violations.append(
+                                    f"{label} ({probe_tag}) perceptually matches reference photograph `{rsid}` "
+                                    f"(dHash distance={dist}); reference imagery is strictly for visual/dimensional study "
+                                    "and must NEVER be baked into textures or review packets."
+                                )
+                                matched = True
+                                break
+                        if matched:
+                            break
+            except Exception:
+                pass
+    return violations
+
+
+def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_partial: bool) -> list[str]:
+    """Verify exported primary .glb contains all mandatory geometry-backed controls, displays & structural nodes in SPEC_SHEET.toml."""
+    if allow_partial:
+        return []
+    ref_packs = task.get("ref_packs") or []
+    manifest_p = task_dir / "asset_manifest.toml"
+    if not ref_packs or not manifest_p.is_file():
+        return []
+    am = tomllib.loads(manifest_p.read_text(encoding="utf-8"))
+    primary_glb = task_dir / am.get("primary_file", "")
+    if not primary_glb.is_file() or primary_glb.suffix.lower() != ".glb":
+        return []
+
+    doc, _ = _parse_glb_chunks(primary_glb.read_bytes())
+    nodes = doc.get("nodes") or []
+    meshes = doc.get("meshes") or []
+    materials = doc.get("materials") or []
+
+    def node_has_geometry(n_idx: int, seen: set[int]) -> bool:
+        if n_idx in seen or not (0 <= n_idx < len(nodes)):
+            return False
+        seen.add(n_idx)
+        nd = nodes[n_idx]
+        m_idx = nd.get("mesh")
+        if isinstance(m_idx, int) and 0 <= m_idx < len(meshes) and (meshes[m_idx].get("primitives") or []):
+            return True
+        return any(node_has_geometry(int(c), seen) for c in (nd.get("children") or []) if isinstance(c, int))
+
+    used_material_names: set[str] = set()
+    for m in meshes:
+        for prim in m.get("primitives") or []:
+            mat_idx = prim.get("material")
+            if isinstance(mat_idx, int) and 0 <= mat_idx < len(materials):
+                mname = materials[mat_idx].get("name")
+                if isinstance(mname, str) and mname:
+                    used_material_names.add(mname)
+
+    found_controls: dict[str, dict] = {}
+    geometry_node_names: set[str] = set()
+    for idx, nd in enumerate(nodes):
+        has_geom = node_has_geometry(idx, set())
+        nname = nd.get("name")
+        if isinstance(nname, str) and nname and has_geom:
+            geometry_node_names.add(nname)
+        extras = nd.get("extras") or {}
+        if isinstance(extras, dict) and isinstance(extras.get("ocs_control_id"), str):
+            cid = extras["ocs_control_id"]
+            if has_geom:
+                found_controls[cid] = {
+                    "kind": extras.get("ocs_control_kind"),
+                    "seat_id": extras.get("ocs_seat_id"),
+                }
+
+    errors: list[str] = []
+    for pid in ref_packs:
+        spec_p = repo / "tools" / "proto" / "ref_specs" / pid / "SPEC_SHEET.toml"
+        if not spec_p.is_file():
+            continue
+        sp = tomllib.loads(spec_p.read_text(encoding="utf-8"))
+        req_displays = sp.get("required_display_materials")
+        if isinstance(req_displays, list) and task.get("asset_class") == "cockpit":
+            for dmat in req_displays:
+                if dmat not in used_material_names:
+                    errors.append(
+                        f"[{pid}/SPEC_SHEET.toml] Missing required mesh-bound display material `{dmat}` in {primary_glb.name}"
+                    )
+
+        for ctrl in sp.get("controls") or []:
+            cid = ctrl.get("id", "")
+            tier = ctrl.get("interactivity_tier")
+            if tier == "interactive_bound" and task.get("asset_class") == "cockpit":
+                if cid not in found_controls:
+                    errors.append(
+                        f"[{pid}/SPEC_SHEET.toml] Missing required geometry-backed interactive `ocs_control_id = \"{cid}\"` in {primary_glb.name}"
+                    )
+                else:
+                    fc = found_controls[cid]
+                    exp_kind = ctrl.get("ocs_control_kind")
+                    if isinstance(exp_kind, str) and fc.get("kind") != exp_kind:
+                        errors.append(
+                            f"[{pid}/SPEC_SHEET.toml] Control `{cid}` has `ocs_control_kind = \"{fc.get('kind')}\"` in {primary_glb.name}, expected `\"{exp_kind}\"`"
+                        )
+                    exp_seat = ctrl.get("ocs_seat_id")
+                    if isinstance(exp_seat, int) and int(fc.get("seat_id", -1)) != exp_seat:
+                        errors.append(
+                            f"[{pid}/SPEC_SHEET.toml] Control `{cid}` has `ocs_seat_id = {fc.get('seat_id')}` in {primary_glb.name}, expected `{exp_seat}`"
+                        )
+
+            req_nodes: list[str] = []
+            rn_single = ctrl.get("required_node_name")
+            if isinstance(rn_single, str) and rn_single:
+                req_nodes.append(rn_single)
+            rn_multi = ctrl.get("required_node_names")
+            if isinstance(rn_multi, list):
+                req_nodes.extend([str(x) for x in rn_multi if isinstance(x, str) and x])
+
+            for req_node in req_nodes:
+                if req_node not in geometry_node_names:
+                    errors.append(
+                        f"[{pid}/SPEC_SHEET.toml] Missing required geometry-backed sub-part node `{req_node}` (`{cid}`) in {primary_glb.name} "
+                        "(controls/features in SPEC_SHEET.toml must never be omitted, left as zero-mesh empties, or collapsed into blank caps)"
+                    )
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Validate prototype boundaries/deliverables, write completion receipt, and commit on proto/<id>."
@@ -137,6 +487,7 @@ def main() -> int:
     parser.add_argument("--notes", default="", help="Optional plain-English owner review notes or findings")
     parser.add_argument("--repo", type=Path, default=None, help="Repository/worktree root (defaults to git toplevel)")
     parser.add_argument("--skip-validator", action="store_true", help="Skip running `ocs-runner check-asset`")
+    parser.add_argument("--allow-partial-spec", action="store_true", help="Skip strict SPEC_SHEET.toml control/node completeness check")
     parser.add_argument("--push", action="store_true", help="Push the proto/<id> branch to origin after committing")
     parser.add_argument("--dry-run", action="store_true", help="Validate without writing receipt or committing")
     args = parser.parse_args()
@@ -195,6 +546,15 @@ def main() -> int:
         )
         for v in violations:
             print(f"  - {v}", file=sys.stderr)
+        return 3
+
+    # 1b. Enforce PolyForm-Noncommercial-1.0.0 column-1 `Required Notice:` header on touched code/HTML files
+    touched_for_checks = sorted(set(committed) | set(working))
+    notice_errors = audit_polyform_required_notices(repo, touched_for_checks)
+    if notice_errors:
+        print("ERROR: Licensing Firewall violation (missing PolyForm-Noncommercial-1.0.0 Required Notice header):", file=sys.stderr)
+        for ne in notice_errors:
+            print(f"  - {ne}", file=sys.stderr)
         return 3
 
     task_dir = repo / task["dir"]
@@ -258,6 +618,23 @@ def main() -> int:
         if "<select" in html_text.lower():
             print(f"ERROR: {review_path} must not use native <select> elements", file=sys.stderr)
             return 3
+
+    # 4. Enforce SPEC_SHEET.toml control/sub-part completeness & Zero Reference Photo Pixel Leak Firewall
+    spec_errors = audit_spec_sheet_completeness(repo, task, task_dir, allow_partial=args.allow_partial_spec)
+    if spec_errors:
+        print("ERROR: SPEC_SHEET.toml control/geometry completeness check failed:", file=sys.stderr)
+        for se in spec_errors:
+            print(f"  - {se}", file=sys.stderr)
+        return 4
+
+    leak_errors = audit_zero_reference_photo_leak(
+        repo, task_dir, task=task, touched_rel_paths=touched_for_checks
+    )
+    if leak_errors:
+        print("ERROR: Clean-Room Visual-Reference Firewall violation (reference imagery embedded in output):", file=sys.stderr)
+        for le in leak_errors:
+            print(f"  - {le}", file=sys.stderr)
+        return 3
 
     completed_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     all_touched = sorted(set(committed) | set(working) | {f"{task['dir']}/RECEIPT.json", f"{task['dir']}/RECEIPT.md"})
