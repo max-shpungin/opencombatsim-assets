@@ -1,0 +1,1012 @@
+{
+  "task": "P-03",
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "import": "InterchangeManager.import_asset then reimport_asset for every static mesh",
+  "mapping": "glTF (x,y,z) m -> baked (x,z,y) * 100 UU -> actor yaw +90 -> (-z,x,y) * 100 UU",
+  "bounds_tolerance_uu": 0.001,
+  "metadata": "Native INTERCHANGE.<mesh>.ocs_* strings. Numeric source values compared numerically.",
+  "assets": [
+    {
+      "file": "assets/cockpits/generic_2seat_blockout.glb",
+      "sha256": "39afa05c4d2f4c57bf86f18ec66af5a7b78e9414e82eace3663847d812fff4ff",
+      "translator": "InterchangeGLTFTranslator",
+      "mesh_imports": 23,
+      "mesh_reimports": 23,
+      "unchanged": true,
+      "max_bounds_error_uu": 3.23e-06,
+      "material_slots": 23,
+      "display_bindings": {
+        "HudCombinerGlass": "OCS_HUD",
+        "PilotMfdLeft": "OCS_MFD_LEFT",
+        "PilotMfdRight": "OCS_MFD_RIGHT",
+        "PilotRwrScope": "OCS_RWR",
+        "WsoMfdLeft": "OCS_MFD_LEFT",
+        "WsoMfdRight": "OCS_MFD_RIGHT"
+      },
+      "fields": {
+        "ocs_range_deg": 7,
+        "ocs_axis": 7,
+        "ocs_seat_id": 10,
+        "ocs_control_kind": 10,
+        "ocs_control_id": 10,
+        "ocs_detents": 1
+      },
+      "native_field_count": 45,
+      "textures": {},
+      "texture_parameters": {},
+      "nodes": {
+        "CockpitTubFloor": {
+          "bounds_uu": [
+            -165.0,
+            -48.0,
+            -4.0,
+            165.0,
+            48.0,
+            4.0
+          ],
+          "error_uu": 2.38e-06,
+          "slots": [
+            "OCS_COCKPIT_DARK"
+          ],
+          "native_tags": {}
+        },
+        "SideWallLeft": {
+          "bounds_uu": [
+            -162.5,
+            -51.0,
+            0.999999,
+            162.5,
+            -45.0,
+            63.0
+          ],
+          "error_uu": 1.14e-06,
+          "slots": [
+            "OCS_COCKPIT_DARK"
+          ],
+          "native_tags": {}
+        },
+        "SideWallRight": {
+          "bounds_uu": [
+            -162.5,
+            45.0,
+            0.999999,
+            162.5,
+            51.0,
+            63.0
+          ],
+          "error_uu": 1.14e-06,
+          "slots": [
+            "OCS_COCKPIT_DARK"
+          ],
+          "native_tags": {}
+        },
+        "FrontConsoleHood": {
+          "bounds_uu": [
+            101.0,
+            -44.0,
+            35.0,
+            149.0,
+            44.0,
+            77.0
+          ],
+          "error_uu": 8.9e-07,
+          "slots": [
+            "OCS_COCKPIT_DARK"
+          ],
+          "native_tags": {}
+        },
+        "RearConsoleHood": {
+          "bounds_uu": [
+            -57.0,
+            -44.0,
+            43.0,
+            -13.0,
+            44.0,
+            85.0
+          ],
+          "error_uu": 2.09e-06,
+          "slots": [
+            "OCS_COCKPIT_DARK"
+          ],
+          "native_tags": {}
+        },
+        "PilotEjectionSeat": {
+          "bounds_uu": [
+            18.999998,
+            -24.0,
+            2.000001,
+            65.0,
+            24.0,
+            86.0
+          ],
+          "error_uu": 1.55e-06,
+          "slots": [
+            "OCS_ACCENT_METAL"
+          ],
+          "native_tags": {}
+        },
+        "WsoEjectionSeat": {
+          "bounds_uu": [
+            -133.0,
+            -24.0,
+            10.000002,
+            -87.0,
+            24.0,
+            98.0
+          ],
+          "error_uu": 2.8e-06,
+          "slots": [
+            "OCS_ACCENT_METAL"
+          ],
+          "native_tags": {}
+        },
+        "HudCombinerGlass": {
+          "bounds_uu": [
+            110.439705,
+            -13.0,
+            80.716217,
+            125.56028,
+            13.0,
+            99.283775
+          ],
+          "error_uu": 2.85e-06,
+          "slots": [
+            "OCS_HUD"
+          ],
+          "native_tags": {}
+        },
+        "PilotMfdLeft": {
+          "bounds_uu": [
+            100.973366,
+            -30.5,
+            46.510567,
+            107.026627,
+            -13.5,
+            63.489437
+          ],
+          "error_uu": 1.49e-06,
+          "slots": [
+            "OCS_MFD_LEFT"
+          ],
+          "native_tags": {}
+        },
+        "PilotMfdRight": {
+          "bounds_uu": [
+            100.973366,
+            13.5,
+            46.510567,
+            107.026627,
+            30.5,
+            63.489437
+          ],
+          "error_uu": 1.49e-06,
+          "slots": [
+            "OCS_MFD_RIGHT"
+          ],
+          "native_tags": {}
+        },
+        "PilotRwrScope": {
+          "bounds_uu": [
+            101.820091,
+            -39.0,
+            66.906601,
+            106.179901,
+            -29.0,
+            77.093407
+          ],
+          "error_uu": 3.23e-06,
+          "slots": [
+            "OCS_RWR"
+          ],
+          "native_tags": {}
+        },
+        "WsoMfdLeft": {
+          "bounds_uu": [
+            -55.268551,
+            -29.5,
+            54.540268,
+            -48.731445,
+            -10.5,
+            73.459732
+          ],
+          "error_uu": 2.33e-06,
+          "slots": [
+            "OCS_MFD_LEFT"
+          ],
+          "native_tags": {}
+        },
+        "WsoMfdRight": {
+          "bounds_uu": [
+            -55.268551,
+            10.5,
+            54.540268,
+            -48.731445,
+            29.5,
+            73.459732
+          ],
+          "error_uu": 2.33e-06,
+          "slots": [
+            "OCS_MFD_RIGHT"
+          ],
+          "native_tags": {}
+        },
+        "MasterArmSwitch": {
+          "bounds_uu": [
+            95.5,
+            -35.5,
+            57.500004,
+            100.5,
+            -32.5,
+            62.500004
+          ],
+          "error_uu": 1.94e-06,
+          "slots": [
+            "OCS_SWITCH_WARN"
+          ],
+          "native_tags": {
+            "ocs_range_deg": "35",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "toggle_2pos",
+            "ocs_control_id": "master_arm_sw"
+          }
+        },
+        "LandingGearHandle": {
+          "bounds_uu": [
+            86.0,
+            -39.0,
+            42.0,
+            94.0,
+            -35.0,
+            46.0
+          ],
+          "error_uu": 2.47e-06,
+          "slots": [
+            "OCS_SWITCH_CAP"
+          ],
+          "native_tags": {
+            "ocs_range_deg": "40",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "toggle_2pos",
+            "ocs_control_id": "gear_handle"
+          }
+        },
+        "CanopyLatchLever": {
+          "bounds_uu": [
+            49.5,
+            -44.0,
+            52.000004,
+            60.5,
+            -40.0,
+            56.000004
+          ],
+          "error_uu": 1.71e-06,
+          "slots": [
+            "OCS_SWITCH_CAP"
+          ],
+          "native_tags": {
+            "ocs_range_deg": "45",
+            "ocs_axis": "y",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "toggle_2pos",
+            "ocs_control_id": "canopy_lever"
+          }
+        },
+        "PilotThrottleLever": {
+          "bounds_uu": [
+            58.0,
+            -39.5,
+            37.5,
+            70.0,
+            -32.5,
+            46.5
+          ],
+          "error_uu": 1.56e-06,
+          "slots": [
+            "OCS_ACCENT_METAL"
+          ],
+          "native_tags": {
+            "ocs_detents": "0.78",
+            "ocs_range_deg": "55",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "axis_lever",
+            "ocs_control_id": "throttle_lever"
+          }
+        },
+        "PilotControlStick": {
+          "bounds_uu": [
+            61.5,
+            32.5,
+            35.0,
+            66.5,
+            37.5,
+            57.0
+          ],
+          "error_uu": 1.47e-06,
+          "slots": [
+            "OCS_ACCENT_METAL"
+          ],
+          "native_tags": {
+            "ocs_range_deg": "24",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "axis_lever",
+            "ocs_control_id": "control_stick"
+          }
+        },
+        "IcpButton1": {
+          "bounds_uu": [
+            101.5,
+            -2.5,
+            70.0,
+            104.5,
+            2.5,
+            74.0
+          ],
+          "error_uu": 2.91e-06,
+          "slots": [
+            "OCS_SWITCH_CAP"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "momentary",
+            "ocs_control_id": "icp_1"
+          }
+        },
+        "HotasTmsUp": {
+          "bounds_uu": [
+            64.75,
+            33.75,
+            56.75,
+            67.25,
+            36.25,
+            59.25
+          ],
+          "error_uu": 2.64e-06,
+          "slots": [
+            "OCS_SWITCH_WARN"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "momentary",
+            "ocs_control_id": "hotas_tms_up"
+          }
+        },
+        "WsoSensorModeSwitch": {
+          "bounds_uu": [
+            -60.5,
+            -37.0,
+            54.0,
+            -55.5,
+            -33.0,
+            58.0
+          ],
+          "error_uu": 1.71e-06,
+          "slots": [
+            "OCS_SWITCH_CAP"
+          ],
+          "native_tags": {
+            "ocs_range_deg": "30",
+            "ocs_axis": "x",
+            "ocs_seat_id": "1",
+            "ocs_control_kind": "toggle_3pos",
+            "ocs_control_id": "wso_sensor_mode"
+          }
+        },
+        "WsoLaserArmSwitch": {
+          "bounds_uu": [
+            -70.5,
+            -36.5,
+            54.0,
+            -65.5,
+            -33.5,
+            58.0
+          ],
+          "error_uu": 7.5e-07,
+          "slots": [
+            "OCS_SWITCH_WARN"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "1",
+            "ocs_control_kind": "toggle_2pos",
+            "ocs_control_id": "wso_laser_arm"
+          }
+        },
+        "WsoHandController": {
+          "bounds_uu": [
+            -84.5,
+            32.5,
+            42.999996,
+            -79.5,
+            37.5,
+            61.0
+          ],
+          "error_uu": 1.55e-06,
+          "slots": [
+            "OCS_ACCENT_METAL"
+          ],
+          "native_tags": {
+            "ocs_range_deg": "20",
+            "ocs_axis": "y",
+            "ocs_seat_id": "1",
+            "ocs_control_kind": "axis_lever",
+            "ocs_control_id": "wso_tdc_stick"
+          }
+        }
+      }
+    },
+    {
+      "file": "prototypes/p02_f5e_gear_flap_panel/f5e_gear_flap_panel.glb",
+      "sha256": "785489f49e99f01a726d84e6b143194fa2e83390587b964427a80a838c24e808",
+      "translator": "InterchangeGLTFTranslator",
+      "mesh_imports": 22,
+      "mesh_reimports": 22,
+      "unchanged": true,
+      "max_bounds_error_uu": 3.67e-06,
+      "material_slots": 60,
+      "display_bindings": {},
+      "fields": {
+        "ocs_detents": 4,
+        "ocs_range_deg": 5,
+        "ocs_axis": 5,
+        "ocs_seat_id": 12,
+        "ocs_control_kind": 12,
+        "ocs_control_id": 12
+      },
+      "native_field_count": 50,
+      "textures": {
+        "Cast_Normal": {
+          "sRGB": false,
+          "flip_green_channel": true,
+          "normal_map": true
+        },
+        "Cast_ORM": {
+          "sRGB": false,
+          "flip_green_channel": false,
+          "normal_map": false
+        },
+        "P02_Color": {
+          "sRGB": true,
+          "flip_green_channel": false,
+          "normal_map": false
+        },
+        "P02_Normal": {
+          "sRGB": false,
+          "flip_green_channel": true,
+          "normal_map": true
+        },
+        "P02_ORM": {
+          "sRGB": false,
+          "flip_green_channel": false,
+          "normal_map": false
+        },
+        "Satin_Normal": {
+          "sRGB": false,
+          "flip_green_channel": true,
+          "normal_map": true
+        },
+        "Satin_ORM": {
+          "sRGB": false,
+          "flip_green_channel": false,
+          "normal_map": false
+        }
+      },
+      "texture_parameters": {
+        "MS33558_engraved_enamel": {
+          "NormalTexture": "P02_Normal",
+          "OcclusionTexture": "P02_ORM",
+          "MetallicRoughnessTexture": "P02_ORM",
+          "BaseColorTexture": "P02_Color"
+        },
+        "FS_37038_INSIGNIA_FLAT_BLACK": {
+          "NormalTexture": "Satin_Normal",
+          "OcclusionTexture": "Satin_ORM",
+          "MetallicRoughnessTexture": "Satin_ORM"
+        },
+        "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM": {
+          "NormalTexture": "Cast_Normal",
+          "OcclusionTexture": "Cast_ORM",
+          "MetallicRoughnessTexture": "Cast_ORM"
+        }
+      },
+      "nodes": {
+        "flap_position_window_bezel": {
+          "bounds_uu": [
+            67.782005,
+            -20.6,
+            -8.1,
+            70.949997,
+            -15.500001,
+            -3.9
+          ],
+          "error_uu": 3.41e-06,
+          "slots": [
+            "FS_36231_DARK_GULL_GRAY",
+            "Black_oxide",
+            "FS_37038_INSIGNIA_FLAT_BLACK",
+            "MS33558_engraved_enamel",
+            "SATIN_BLACK_PHENOLIC"
+          ],
+          "native_tags": {}
+        },
+        "flap_position_indicator": {
+          "bounds_uu": [
+            68.07,
+            -17.9,
+            -7.812093,
+            69.804901,
+            -15.9,
+            -5.987907
+          ],
+          "error_uu": 3.67e-06,
+          "slots": [
+            "Recess",
+            "MS33558_engraved_enamel"
+          ],
+          "native_tags": {
+            "ocs_detents": "0.0,0.25,0.5,0.75,1.0",
+            "ocs_range_deg": "288",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "rotary",
+            "ocs_control_id": "flap_position_indicator"
+          }
+        },
+        "landing_gear_subpanel": {
+          "bounds_uu": [
+            70.431992,
+            -28.9,
+            -29.4,
+            71.959991,
+            -20.099998,
+            -15.599998
+          ],
+          "error_uu": 2.68e-06,
+          "slots": [
+            "FS_36231_DARK_GULL_GRAY",
+            "Black_oxide",
+            "MS33558_engraved_enamel",
+            "FS_37038_INSIGNIA_FLAT_BLACK",
+            "CADMIUM_CHROMATE_STEEL",
+            "Worn_nickel",
+            "Recess",
+            "Slot"
+          ],
+          "native_tags": {}
+        },
+        "Gear_lens_l": {
+          "bounds_uu": [
+            69.909988,
+            -28.3545,
+            -19.8545,
+            71.249992,
+            -26.245501,
+            -17.745499
+          ],
+          "error_uu": 3.29e-06,
+          "slots": [
+            "Black_oxide",
+            "Gear_lens_l_LensMat"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "indicator_lamp",
+            "ocs_control_id": "gear_down_lamp_l"
+          }
+        },
+        "Gear_lens_n": {
+          "bounds_uu": [
+            69.909988,
+            -25.554499,
+            -18.254499,
+            71.249992,
+            -23.445499,
+            -16.145498
+          ],
+          "error_uu": 3.29e-06,
+          "slots": [
+            "Black_oxide",
+            "Gear_lens_n_LensMat"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "indicator_lamp",
+            "ocs_control_id": "gear_down_lamp_n"
+          }
+        },
+        "Gear_lens_r": {
+          "bounds_uu": [
+            69.909988,
+            -22.754499,
+            -19.8545,
+            71.249992,
+            -20.6455,
+            -17.745499
+          ],
+          "error_uu": 3.29e-06,
+          "slots": [
+            "Black_oxide",
+            "Gear_lens_r_LensMat"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "indicator_lamp",
+            "ocs_control_id": "gear_down_lamp_r"
+          }
+        },
+        "gear_downlock_override": {
+          "bounds_uu": [
+            70.801994,
+            -22.499998,
+            -26.399998,
+            71.249992,
+            -21.299997,
+            -25.199999
+          ],
+          "error_uu": 2.73e-06,
+          "slots": [
+            "FS_31136_INSIGNIA_RED"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "momentary",
+            "ocs_control_id": "gear_downlock_override"
+          }
+        },
+        "gear_flap_warning_silence": {
+          "bounds_uu": [
+            70.801994,
+            -27.799999,
+            -26.399998,
+            71.249992,
+            -26.599998,
+            -25.199999
+          ],
+          "error_uu": 2.73e-06,
+          "slots": [
+            "SATIN_BLACK_PHENOLIC"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "momentary",
+            "ocs_control_id": "gear_flap_warning_silence"
+          }
+        },
+        "gear_handle": {
+          "bounds_uu": [
+            64.986862,
+            -25.379999,
+            -26.521624,
+            72.149033,
+            -23.619997,
+            -22.200958
+          ],
+          "error_uu": 3.07e-06,
+          "slots": [
+            "SATIN_BLACK_PHENOLIC",
+            "Black_oxide",
+            "Amber_acrylic",
+            "Amber_ribs",
+            "Worn_nickel",
+            "MS33558_engraved_enamel"
+          ],
+          "native_tags": {
+            "ocs_range_deg": "42",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "toggle_2pos",
+            "ocs_control_id": "gear_handle"
+          }
+        },
+        "gear_warning_lamp": {
+          "bounds_uu": [
+            65.37751,
+            -24.919998,
+            -26.153946,
+            68.373398,
+            -24.08,
+            -23.158058
+          ],
+          "error_uu": 2.7e-06,
+          "slots": [
+            "Ruby_lamp"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "indicator_lamp",
+            "ocs_control_id": "gear_warning_lamp"
+          }
+        },
+        "throttle_quadrant_e3": {
+          "bounds_uu": [
+            26.499998,
+            -42.783497,
+            -42.749996,
+            49.477497,
+            -28.179998,
+            -33.601631
+          ],
+          "error_uu": 1.91e-06,
+          "slots": [
+            "FS_37038_INSIGNIA_FLAT_BLACK",
+            "FS_36231_DARK_GULL_GRAY",
+            "Black_oxide",
+            "MS33558_engraved_enamel",
+            "Recess",
+            "Slot"
+          ],
+          "native_tags": {}
+        },
+        "flap_lever": {
+          "bounds_uu": [
+            28.112206,
+            -41.298557,
+            -38.450001,
+            32.749996,
+            -39.601444,
+            -36.830177
+          ],
+          "error_uu": 1.71e-06,
+          "slots": [
+            "Slot",
+            "Graphite",
+            "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+          ],
+          "native_tags": {
+            "ocs_detents": "0.0,0.5,1.0",
+            "ocs_range_deg": "80",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "toggle_3pos",
+            "ocs_control_id": "flap_lever"
+          }
+        },
+        "ThrottleLever_L": {
+          "bounds_uu": [
+            36.886284,
+            -38.939999,
+            -37.400002,
+            41.160645,
+            -35.000759,
+            -26.3986
+          ],
+          "error_uu": 1.8e-06,
+          "slots": [
+            "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
+            "Black_oxide",
+            "MS33558_engraved_enamel",
+            "CADMIUM_CHROMATE_STEEL",
+            "Worn_nickel"
+          ],
+          "native_tags": {}
+        },
+        "ThrottleFingerLift_L": {
+          "bounds_uu": [
+            40.2127,
+            -37.993679,
+            -33.195381,
+            43.766666,
+            -35.006317,
+            -32.470001
+          ],
+          "error_uu": 8.6e-07,
+          "slots": [
+            "Worn_nickel",
+            "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+          ],
+          "native_tags": {}
+        },
+        "ThrottleLeft_MissileUncageSw": {
+          "bounds_uu": [
+            38.329998,
+            -39.279999,
+            -29.170002,
+            39.669998,
+            -38.799999,
+            -27.830002
+          ],
+          "error_uu": 1.13e-06,
+          "slots": [
+            "SATIN_BLACK_PHENOLIC"
+          ],
+          "native_tags": {}
+        },
+        "ThrottleLever_R": {
+          "bounds_uu": [
+            34.980251,
+            -34.400002,
+            -37.400002,
+            41.84391,
+            -29.949999,
+            -26.397264
+          ],
+          "error_uu": 1.48e-06,
+          "slots": [
+            "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
+            "Black_oxide",
+            "MS33558_engraved_enamel",
+            "CADMIUM_CHROMATE_STEEL"
+          ],
+          "native_tags": {}
+        },
+        "flap_thumb_switch": {
+          "bounds_uu": [
+            37.626663,
+            -30.195499,
+            -30.720242,
+            39.373337,
+            -29.6325,
+            -29.67976
+          ],
+          "error_uu": 1.29e-06,
+          "slots": [
+            "Black_oxide",
+            "Graphite"
+          ],
+          "native_tags": {
+            "ocs_detents": "0.0,0.5,1.0",
+            "ocs_range_deg": "0",
+            "ocs_axis": "x",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "toggle_3pos",
+            "ocs_control_id": "flap_thumb_switch"
+          }
+        },
+        "microphone_button": {
+          "bounds_uu": [
+            39.849998,
+            -30.199999,
+            -29.900002,
+            40.649998,
+            -29.569998,
+            -29.100002
+          ],
+          "error_uu": 1.12e-06,
+          "slots": [
+            "SATIN_BLACK_PHENOLIC"
+          ],
+          "native_tags": {
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "momentary",
+            "ocs_control_id": "microphone_button"
+          }
+        },
+        "speed_brake_switch": {
+          "bounds_uu": [
+            37.470261,
+            -30.299999,
+            -28.637501,
+            39.729736,
+            -29.604998,
+            -27.702501
+          ],
+          "error_uu": 1.72e-06,
+          "slots": [
+            "SATIN_BLACK_PHENOLIC"
+          ],
+          "native_tags": {
+            "ocs_detents": "0.0,0.5,1.0",
+            "ocs_range_deg": "12",
+            "ocs_axis": "y",
+            "ocs_seat_id": "0",
+            "ocs_control_kind": "toggle_3pos",
+            "ocs_control_id": "speed_brake_switch"
+          }
+        },
+        "ThrottleFingerLift_R": {
+          "bounds_uu": [
+            40.2127,
+            -33.594944,
+            -33.195381,
+            43.766666,
+            -31.205055,
+            -32.470001
+          ],
+          "error_uu": 8.6e-07,
+          "slots": [
+            "Worn_nickel",
+            "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+          ],
+          "native_tags": {}
+        },
+        "ThrottleRight_ChaffFlareBtn": {
+          "bounds_uu": [
+            35.088928,
+            -32.08757,
+            -30.550003,
+            36.403358,
+            -31.038252,
+            -29.250002
+          ],
+          "error_uu": 1.45e-06,
+          "slots": [
+            "Worn_nickel",
+            "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+          ],
+          "native_tags": {}
+        },
+        "ThrottleRight_SightCageSw": {
+          "bounds_uu": [
+            41.345001,
+            -31.184999,
+            -30.5,
+            41.855,
+            -30.555,
+            -29.1
+          ],
+          "error_uu": 1.35e-06,
+          "slots": [
+            "SATIN_BLACK_PHENOLIC"
+          ],
+          "native_tags": {}
+        }
+      }
+    }
+  ],
+  "views": {
+    "gear": [
+      [
+        -0.245,
+        -0.225,
+        -0.7
+      ],
+      0.035,
+      0.04,
+      0.198
+    ],
+    "groove": [
+      [
+        -0.245,
+        -0.196,
+        -0.7125
+      ],
+      0,
+      0,
+      0.06
+    ],
+    "hero": [
+      [
+        -0.355,
+        -0.367,
+        -0.39
+      ],
+      0.79,
+      0.54,
+      0.365
+    ]
+  },
+  "visual": {
+    "capture": "960 x 800, vertical FOV 50 degrees, P-02 WebGL2 Noon and UE SceneCapture2D",
+    "lighting": "Shared glTF key direction (0.46, 0.84, 0.32). UE uses two fill lights and its own tone curve.",
+    "geometry": "Nanite disabled for the transient panel render after reimport verification to avoid the reduced SM5 fallback.",
+    "test": "Mean 8-bit luma in 28 x 6 px strips starting at (466,418) and (466,433). Lower minus upper must exceed 10.",
+    "roughness": "Lens and paint luma deviations in 47 x 43 px patches at (340,209) and (327,305). Lens must exceed paint by 5. This tests visible contrast, not numerical roughness.",
+    "observations": "Both views retain glossy lenses and matte paint. UE shows stronger highlights and the amber cover appears more opaque.",
+    "captures": {
+      "web": {
+        "sha256": {
+          "gear": "5a5ac4cd5fd6aef1a8b4497c48478fcef2d8c254ad6644bf19809048ae5d381c",
+          "groove": "739af7e2c5286257189427587b45ad429af19cdf41177481652de56fb1c022cb",
+          "hero": "bf421440522545acfc4bd6528056e973d622357eb206f9834d6d3bbe376f31a8"
+        },
+        "lens_stddev": 14.2,
+        "paint_stddev": 0.49,
+        "upper": 30.07,
+        "lower": 61.78
+      },
+      "ue": {
+        "sha256": {
+          "gear": "81a0ae52ca5498e8f743b69c79bacacf83f9dc8c53825f6da192208676ac7f8e",
+          "groove": "a6a6465bdb41b5ec33c42a2b35294c073c2cd172fa1fe8eba2ccb3b3b8b90eb9",
+          "hero": "f4b21a1822bc86043d8781488458579f65280532a1eb8ada879a803713130593"
+        },
+        "lens_stddev": 23.11,
+        "paint_stddev": 3.62,
+        "upper": 0.79,
+        "lower": 72.33
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<!--
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+-->
+<nav id="topbar" aria-label="Review pages">
+  <div class="identity">
+    <svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M2 10 16 3 30 10 16 17Z M2 16 16 23 30 16 M2 22 16 29 30 22"/>
+    </svg>
+    <b>OpenCombatSim</b><span>P-03</span>
+  </div>
+  <div class="pages">
+    <button data-page="compare" aria-pressed="true">Compare renders</button>
+    <button data-page="audit" aria-pressed="false">Import checks</button>
+    <button data-page="blockout" aria-pressed="false">3D blockout</button>
+  </div>
+  <span id="pass"></span>
+</nav>
+<section id="compare" class="review">
+  <div class="strip">
+    <div><div class="eyebrow">F-5E &nbsp;/&nbsp; P-02</div><h1>Surface comparison</h1></div>
+    <div class="choices" aria-label="Camera">
+      <button data-view="groove" aria-pressed="true">Recess</button>
+      <button data-view="gear" aria-pressed="false">Gear panel</button>
+      <button data-view="hero" aria-pressed="false">Throttle quadrant</button>
+    </div>
+    <button id="wipe" aria-pressed="false">A/B wipe</button>
+  </div>
+  <div id="pair">
+    <figure><figcaption><b>A</b> Browser <span>WebGL2</span></figcaption><img id="web" alt="WebGL2 capture"></figure>
+    <figure><figcaption><b>B</b> Unreal Engine <span id="engine"></span></figcaption><img id="ue" alt="UE5 capture"></figure>
+  </div>
+  <label id="slider" hidden>WebGL2 <input type="range" aria-label="WebGL2 share" min="0" max="100" value="50"> UE5</label>
+  <div class="note"><div id="finding" aria-live="polite"></div><div id="measure"></div></div>
+  <p class="fine">Matched cameras · 960 × 800 · 50° vertical field of view · Noon key light · Renderer-specific fill and tone mapping</p>
+</section>
+<section id="audit" class="review" hidden>
+  <div class="eyebrow">P-03 &nbsp;/&nbsp; UE5 Interchange</div>
+  <h1>Import and reimport checks</h1>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>Meshes reimported</th><th>Controls</th><th>Fields retained</th><th>Material slots</th><th>Displays</th></tr></thead>
+    <tbody id="counts"></tbody>
+  </table></div>
+  <div class="audit-notes">
+    <div><h2>Scale and axes</h2>
+      <p>One meter maps to 100 UU. A +90° actor yaw places forward on +X, right on +Y and up on +Z.</p>
+      <p id="error"></p></div>
+    <div><h2>Surface response</h2>
+      <p>Interchange flipped green once on three linear normal maps. All three packed ORM maps stayed linear. The color atlas stayed sRGB.</p>
+      <p>The panel uses full mesh detail for these captures. The SM5 Nanite fallback softened the lamp rims.</p></div>
+    <div><h2>Native metadata</h2>
+      <p>The check reads INTERCHANGE tags on each mesh before and after reimport. Numeric strings are compared by value. No tags are added.</p>
+      <p>Display checks cover material assignments. Live display content is outside this test.</p></div>
+  </div>
+  <h2>Observed control fields</h2>
+  <div id="fields"></div>
+  <p class="fine" id="provenance"></p>
+</section>
