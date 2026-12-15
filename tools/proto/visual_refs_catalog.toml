@@ -58,7 +58,7 @@ exact_variant = "USAF F-5E (E-3 Front Main Instrument Panel, Fig 1-12)"
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p025_fig1_12.png"
 view_angle = "ortho_front"
 usable_zones = ["front_main_panel", "left_subpanel", "optical_sight_hud"]
-local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 25, dpi = 300 }
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 25, dpi = 500 }
 
 [[sources]]
 source_id = "to_1f5e_1_p027_fig1_14"
@@ -84,7 +84,7 @@ exact_variant = "USAF F-5E (E-3 Left Console Plan View, Fig 1-24)"
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p037_fig1_24.png"
 view_angle = "ortho_top"
 usable_zones = ["left_console", "throttle_quadrant"]
-local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 37, dpi = 300 }
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 37, dpi = 500 }
 
 [[sources]]
 source_id = "to_1f5e_1_p039_fig1_26"
@@ -107,11 +107,11 @@ license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
 allow_texture_baking = false
 airframe_family = "F-5"
 exact_variant = "USAF F-5E (Fig 1-31 Twin Throttle Grip Controls — union with Fig 1-52 for E-3)"
-variant_caveats = "Shows full grip switchology (Sight Cage, Missile Uncage, Chaff/Flare, Mic, Speed Brake, Fingerlifts); replace EM/CR/UP thumb placard with UP/FXD/AUTO from Fig 1-52 on E-3."
+variant_caveats = "Shows exact F-5E twin-grip switchology: Missile Uncage on Left (#1) outboard face; Speed Brake vertical-ribbed arch, aft CM Chaff/Flare boss, inboard Mic & Flap Thumb plate, and forward guarded Sight Cage rocker on Right (#2); forward Fingerlifts on both arms. Replace EM/CR/UP thumb placard with UP/FXD/AUTO from Fig 1-52 on E-3."
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p045_fig1_31.png"
 view_angle = "technical_plate"
 usable_zones = ["throttle_quadrant"]
-local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 45, dpi = 350 }
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 45, dpi = 500 }
 
 [[sources]]
 source_id = "to_1f5e_1_p046_fig1_32"
@@ -137,7 +137,7 @@ exact_variant = "USAF F-5E/F (Fig 1-50 Landing Gear Controls & Safe Lamps)"
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p078_fig1_50.png"
 view_angle = "ortho_front"
 usable_zones = ["left_subpanel"]
-local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 78, dpi = 350 }
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 78, dpi = 500 }
 
 [[sources]]
 source_id = "to_1f5e_1_p086_fig1_52"
@@ -151,7 +151,7 @@ variant_caveats = "Zoomed callout for E-3 UP/FXD/AUTO thumb switch; do NOT omit 
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p086_fig1_52.png"
 view_angle = "technical_plate"
 usable_zones = ["throttle_quadrant", "left_subpanel"]
-local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 86, dpi = 350 }
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 86, dpi = 500 }
 
 [[sources]]
 source_id = "to_1f5e_1_p089_fig1_54"
@@ -348,35 +348,7 @@ usable_zones = ["ejection_seat", "canopy_frame"]
 urls = ["https://upload.wikimedia.org/wikipedia/commons/d/d6/F-5_IMG_6150.jpg"]
 sha256 = "d5f4d4ec9a21eea3a89489f026004eda186ddb94e471a8fff9fd42aff531d197"
 
-[[sources]]
-source_id = "f5_cfb_borden_left_panel_2"
-authority = "WIKIMEDIA_COMMONS"
-license_tier = "TIER_3_OPEN_STUDY_ONLY"
-license_status = "CC BY 2.5 (User:Ve4cdu, Northrop CF-5 Cockpit Left Gear Panel & Stick — visual/dimensional study only)"
-allow_texture_baking = false
-airframe_family = "F-5"
-exact_variant = "Northrop CF-5A Left Landing Gear Wheel Lever, Flap Window & Armament Sub-Panel (2816x2112)"
-variant_caveats = "CF-5A shares Northrop cast LG DOWN wheel lever, vertical gear slot, 3 safe lamps, WARNING SILENCE, DOWN LOCK OVERRIDE hazard ring, FLAPS window, and B-8 stick with F-5E; use F-5E photos/Fig 1-12 for center radar & sight."
-dest_rel = "airframes/f5e_tiger_ii/cockpit_front_e3/f5_cfb_borden_left_panel_2.jpg"
-view_angle = "ortho_front"
-usable_zones = ["left_subpanel", "throttle_quadrant", "control_stick"]
-urls = ["https://upload.wikimedia.org/wikipedia/commons/b/be/CF-5_cockpit_CFB_Borden_2.jpg"]
-sha256 = "6310e3931dad828eea9dc8ca72258755f1053b6985817ae4c0a089be5f9e1fc4"
-
-[[sources]]
-source_id = "f5_cfb_borden_throttles_3"
-authority = "WIKIMEDIA_COMMONS"
-license_tier = "TIER_3_OPEN_STUDY_ONLY"
-license_status = "CC BY 2.5 (User:Ve4cdu, Northrop CF-5 Twin Throttle Quadrant Close-Up — visual/dimensional study only)"
-allow_texture_baking = false
-airframe_family = "F-5"
-exact_variant = "Northrop F-5 Family Arched POWER CONTROL Twin Throttle Quadrant & Sculpted Grips (2816x2112)"
-variant_caveats = "Shows exact 3D sculpted Northrop twin throttle grips, forward-inboard switch boss, ridged flap thumb switch, arched POWER CONTROL/IDLE/OFF drum, friction lever, and outboard flap gate; fuse with T.O. 1F-5E-1 Fig 1-31 + Fig 1-52 for F-5E (E-3) UP/FXD/AUTO switchology and outboard Chaff/Flare boss."
-dest_rel = "airframes/f5e_tiger_ii/cockpit_front_e3/f5_cfb_borden_throttles_3.jpg"
-view_angle = "close_macro"
-usable_zones = ["throttle_quadrant", "left_console", "control_stick"]
-urls = ["https://upload.wikimedia.org/wikipedia/commons/b/bb/CF-5_cockpit_CFB_Borden_3.jpg"]
-sha256 = "5d659d4265f41a1e2ec55eb013bdfcdab129da1ea39dd06df9c947b0c4eec01f"
+# (Non-F-5E retrofit/CF-5A stand-ins intentionally excluded; F-5E packs remain 100% pure Northrop F-5E/F.)
 
 [[sources]]
 source_id = "f5f_rocaf_nose_cockpit_left"
@@ -733,17 +705,16 @@ pack_id = "f5e_e3_gear_flap_quadrant"
 wave = "1a"
 title = "F-5E (E-3) Landing Gear Sub-Panel, Flap Indicator & Twin Throttle Quadrant"
 views = [
-  { out_rel = "views/01_manual_fig1_12_e3_front_panel_300dpi.png", from_source_id = "to_1f5e_1_p025_fig1_12", crop_norm = [0.04, 0.08, 0.56, 0.90], caption = "T.O. 1F-5E-1 Fig 1-12 E-3 front left sub-panel & flap window location" },
-  { out_rel = "views/02_manual_fig1_24_e3_left_console_300dpi.png", from_source_id = "to_1f5e_1_p037_fig1_24", crop_norm = [0.05, 0.08, 0.95, 0.92], caption = "T.O. 1F-5E-1 Fig 1-24 E-3 left console MS25212 bay & throttle quadrant plan" },
-  { out_rel = "views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", from_source_id = "to_1f5e_1_p045_fig1_31", crop_norm = [0.05, 0.06, 0.95, 0.56], caption = "T.O. 1F-5E-1 Fig 1-31 complete twin throttle grip controls (Sight Cage, Missile Uncage, Chaff/Flare, Mic, Speed Brake, Fingerlifts)" },
-  { out_rel = "views/04_manual_fig1_32_engine_fingerlifts_300dpi.png", from_source_id = "to_1f5e_1_p046_fig1_32", crop_norm = [0.05, 0.08, 0.95, 0.92], caption = "T.O. 1F-5E-1 Fig 1-32 engine controls & IDLE-to-OFF fingerlifts" },
-  { out_rel = "views/05_manual_fig1_50_landing_gear_panel_300dpi.png", from_source_id = "to_1f5e_1_p078_fig1_50", crop_norm = [0.06, 0.48, 0.96, 0.98], caption = "T.O. 1F-5E-1 Fig 1-50 Landing Gear wheel lever, 3 green safe lamps, Warning Silence & Downlock Override" },
-  { out_rel = "views/06_manual_fig1_52_e3_auto_flap_thumb_300dpi.png", from_source_id = "to_1f5e_1_p086_fig1_52", crop_norm = [0.05, 0.02, 0.97, 0.96], caption = "T.O. 1F-5E-1 Fig 1-52 E-3 UP/FXD/AUTO Auto-Flap thumb switch & 5-state Flap indicator" },
-  { out_rel = "views/07_photo_f5e_lampcheck_front_left_panel_pd.jpg", from_source_id = "f5e_swiss_cockpit_lampcheck_pd", crop_norm = [0.00, 0.35, 0.44, 0.98], caption = "Illuminated E-3 left landing gear panel & flap indicator window during lampcheck (Public Domain)" },
-  { out_rel = "views/08_photo_f5e_payerne_e3_left_gear_stick_oblique.jpg", from_source_id = "f5e_swiss_payerne_6147", crop_norm = [0.18, 0.24, 0.66, 0.88], caption = "Swiss F-5E (E-3) oblique interior showing LG DOWN wheel, left gear/flap sub-panel relief, left console & B-8 stick" },
-  { out_rel = "views/09_photo_f5_left_gear_panel_wheel_macro.jpg", from_source_id = "f5_cfb_borden_left_panel_2", crop_norm = [0.00, 0.18, 0.48, 1.00], caption = "Macro of Northrop LG DOWN wheel lever, vertical slot, safe lamps, Downlock Override hazard ring, Flaps window & grip top" },
-  { out_rel = "views/10_photo_f5_twin_throttle_quadrant_macro.jpg", from_source_id = "f5_cfb_borden_throttles_3", crop_norm = [0.18, 0.14, 0.72, 0.84], caption = "Direct 3D macro of Northrop arched POWER CONTROL twin throttle quadrant, sculpted grips, inboard buttons/thumb switch & friction lever" },
-  { out_rel = "views/11_photo_f5_throttles_left_console_stick.jpg", from_source_id = "f5_cfb_borden_throttles_3", crop_norm = [0.16, 0.02, 0.96, 0.88], caption = "Spatial layout of Northrop twin throttle quadrant, MS25212 left console panels, armament sub-panel & B-8 stick" },
+  { out_rel = "views/01_manual_fig1_12_e3_left_panel_spatial_500dpi.png", from_source_id = "to_1f5e_1_p025_fig1_12", crop_norm = [0.04, 0.30, 0.36, 0.64], view_angle = "ortho_front", caption = "T.O. 1F-5E-1 Fig 1-12 (500 DPI tight ortho): scale-true spatial placement of Landing Gear sub-panel, Drag Chute handle, and small circular FLAPS indicator above chute next to 3-1/8 in ALT & 2-1/4 in AOA gauges" },
+  { out_rel = "views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", from_source_id = "to_1f5e_1_p078_fig1_50", crop_norm = [0.12, 0.52, 0.44, 0.88], view_angle = "ortho_front", comparison_sheet = true, comparison_target = "gear_panel_front", caption = "T.O. 1F-5E-1 Fig 1-50 (500 DPI macro): Landing Gear sub-panel tight 3-lamp arc (no NOSE/LEFT/RIGHT text), LG UP, fluted backlit lever (#4/#5), WARNING SILENCE, and tight hazard DOWNLOCK OVERRIDE" },
+  { out_rel = "views/03_manual_fig1_52_e3_flap_indicator_500dpi.png", from_source_id = "to_1f5e_1_p086_fig1_52", crop_norm = [0.60, 0.08, 0.96, 0.32], view_angle = "ortho_front", comparison_sheet = true, comparison_target = "flap_indicator_front", caption = "T.O. 1F-5E-1 Fig 1-52 #4 (500 DPI macro): E-3 FLAPS compact clipped 2-screw diagonal lightplate & ~24 mm OD circular drum window (NOT a 2-1/4 in square instrument case)" },
+  { out_rel = "views/04_manual_fig1_52_e3_flap_drum_states_500dpi.png", from_source_id = "to_1f5e_1_p086_fig1_52", crop_norm = [0.06, 0.42, 0.96, 0.92], view_angle = "technical_plate", caption = "T.O. 1F-5E-1 Fig 1-52 (500 DPI): all 5 circular FLAPS indicator drum faces (UP, FXD, AUTO, FULL, BARBER POLE)" },
+  { out_rel = "views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", from_source_id = "to_1f5e_1_p037_fig1_24", crop_norm = [0.04, 0.16, 0.34, 0.50], view_angle = "ortho_top", caption = "T.O. 1F-5E-1 Fig 1-24 (500 DPI top-down ortho): MS25212 146.05 mm rail datum showing asymmetric Left (#1) vs longer Right (#2 + aft CM Chaff/Flare boss) grips, outboard Missile Uncage, forward fingerlifts, MAX/MIL/IDLE/OFF track & outboard Flap Lever" },
+  { out_rel = "views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png", from_source_id = "to_1f5e_1_p045_fig1_31", crop_norm = [0.10, 0.10, 0.55, 0.46], view_angle = "oblique_3q_rear_right", comparison_sheet = true, comparison_target = "throttle_quadrant_3q", caption = "T.O. 1F-5E-1 Fig 1-31 (500 DPI 3/4): arched twin-throttle drum, contoured outboard FLAPS gate & paddle, Left grip + outboard Missile Uncage, pivot clevises, and sculpted Right grip" },
+  { out_rel = "views/07_manual_fig1_31_right_grip_switches_500dpi.png", from_source_id = "to_1f5e_1_p045_fig1_31", crop_norm = [0.45, 0.08, 0.92, 0.46], view_angle = "ortho_right_inboard", comparison_sheet = true, comparison_target = "throttle_right_grip_inboard", caption = "T.O. 1F-5E-1 Fig 1-31 (500 DPI Right grip detail): arched SPEED BRAKE vertically-ribbed thumb wheel, aft CM Chaff/Flare shrouded boss, inboard MIC button, slanted FLAPS track (fuse with Fig 1-52 for E-3 AUTO/FXD/UP), forward guarded SIGHT CAGE rocker, and forward FINGER LIFT" },
+  { out_rel = "views/08_manual_fig1_52_e3_auto_flap_grip_500dpi.png", from_source_id = "to_1f5e_1_p086_fig1_52", crop_norm = [0.08, 0.10, 0.62, 0.42], view_angle = "oblique_3q_rear_right", caption = "T.O. 1F-5E-1 Fig 1-52 (500 DPI): E-3 Auto-Flap inboard thumb track (grip-local AUTO aft toward CM boss / FXD mid / UP fwd toward MIC; apparent slope tilts with throttle lever angle from IDLE to MIL) and sloped outboard FLAPS gate (EMER UP / THUMB SW / FULL)" },
+  { out_rel = "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg", from_source_id = "f5e_swiss_payerne_6147", crop_norm = [0.28, 0.25, 0.45, 0.65], view_angle = "oblique_pilot_eye", caption = "Real Swiss F-5E (E-3) 21 MP tight crop: exact 3-lamp gear sub-panel relief, tight hazard DOWNLOCK OVERRIDE, white CHUTE handle, and tiny clipped-plate circular FLAPS window above chute" },
+  { out_rel = "views/10_photo_f5e_lampcheck_colors_pd.jpg", from_source_id = "f5e_swiss_cockpit_lampcheck_pd", crop_norm = [0.00, 0.28, 0.48, 0.96], view_angle = "ortho_front", allow_low_res_archival = true, caption = "Real Swiss F-5E (E-3) lampcheck (Public Domain, archival motion-soft): use strictly for emerald-green MS25041 lamp emission and backlit ruby-red landing gear lever glow" },
 ]
 
 [[packs]]
@@ -757,13 +728,13 @@ views = [
   { out_rel = "views/04_affdl_tr78_94_p017_f5_planforms_300dpi.png", from_source_id = "affdl_tr78_94_p017_f5_planform", caption = "AFFDL-TR-78-94 Fig 1 F-5A/E/F planform & LEX overlay" },
   { out_rel = "views/05_affdl_tr78_94_p083_shark_nose_sections_300dpi.png", from_source_id = "affdl_tr78_94_p083_shark_sections", caption = "AFFDL-TR-78-94 Fig 56 Shark Nose cross-section geometry" },
   { out_rel = "views/06_photo_usmc_vmft401_f5n_flightline_pd.jpg", from_source_id = "f5n_usmc_vmft401_flightline_pd", caption = "USMC VMFT-401 F-5N Shark Nose, splitter plates & nose gear stance (17 U.S.C. § 105 PD)" },
-  { out_rel = "views/07_photo_usaf_527tftas_alconbury_f5e_pd.jpg", from_source_id = "f5e_usaf_527tftas_alconbury_pd", caption = "USAF 527th TFTAS RAF Alconbury European Aggressor F-5E side silhouette (17 U.S.C. § 105 PD)" },
+  { out_rel = "views/07_photo_usaf_527tftas_alconbury_f5e_pd.jpg", from_source_id = "f5e_usaf_527tftas_alconbury_pd", allow_low_res_archival = true, caption = "USAF 527th TFTAS RAF Alconbury European Aggressor F-5E side silhouette (1980s archival scan, 17 U.S.C. § 105 PD)" },
   { out_rel = "views/08_photo_usaf_f5f_2seat_stores_pd.jpg", from_source_id = "f5f_usaf_00889_ground_pd", caption = "USAF F-5F two-seat profile, tandem canopy & underwing/centerline stores (17 U.S.C. § 105 PD)" },
   { out_rel = "views/09_photo_f5f_rollout_chute_pd.jpg", from_source_id = "f5f_rokaf_taxiing_1996_pd", caption = "DoD F-5F rollout showing landing gear stance, centerline store & drag chute (17 U.S.C. § 105 PD)" },
   { out_rel = "views/10_photo_f5e_m39_nose_cannon_troughs.jpg", from_source_id = "f5e_swiss_payerne_6143_guns", caption = "5616x3744 macro of F-5E Shark-Nose upper deck & twin M39 20mm cannon barrels / gas deflector troughs" },
   { out_rel = "views/11_photo_f5e_main_gear_belly_speedbrakes.jpg", from_source_id = "f5e_swiss_payerne_6146_gear", caption = "5616x3744 close-up of F-5E main landing gear struts, belly speedbrakes & aft fuselage" },
   { out_rel = "views/12_photo_f5e_splitter_plate_lex_root.jpg", from_source_id = "f5e_rocaf_forward_fuselage", caption = "4608x2592 close-up of F-5E boundary-layer splitter plate, intake lip, LEX root & canopy sill" },
-  { out_rel = "views/13_photo_f5e_hikeable_nose_gear_strut.jpg", from_source_id = "f5e_nasa_ssbd_nose_gear", crop_norm = [0.22, 0.38, 0.72, 0.98], caption = "Macro of Northrop F-5E two-position hikeable nose landing gear strut, torque links & wheel fork (ignore upper SSBD test fairing)" },
+  { out_rel = "views/13_photo_f5e_hikeable_nose_gear_strut.jpg", from_source_id = "f5e_nasa_ssbd_nose_gear", crop_norm = [0.16, 0.30, 0.78, 0.99], reference_role = "secondary_family_context", allow_low_res_archival = true, caption = "Macro of Northrop F-5E two-position hikeable nose landing gear strut, torque links & wheel fork (ignore upper SSBD test fairing)" },
 ]
 
 [[packs]]
@@ -782,9 +753,10 @@ views = [
   { out_rel = "views/09_photo_f5e_lampcheck_full_panel_pd.jpg", from_source_id = "f5e_swiss_cockpit_lampcheck_pd", caption = "Full front instrument panel, ASG-29/31 optical sight & APQ-159 radar scope (Public Domain)" },
   { out_rel = "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg", from_source_id = "f5e_swiss_payerne_6148", caption = "3744x5616 vertical interior of Swiss F-5E (E-3): seat pan, B-8 stick, E-3 panels, radar, sight & engine gauges" },
   { out_rel = "views/11_photo_f5e_ejection_seat_headbox_linkage.jpg", from_source_id = "f5e_swiss_payerne_6150", caption = "5616x3744 macro of Northrop F-5E Improved Ejection Seat headbox & canopy thruster linkage" },
-  { out_rel = "views/12_photo_f5_twin_throttle_left_console.jpg", from_source_id = "f5_cfb_borden_throttles_3", caption = "Northrop F-5 twin throttle quadrant, left console & B-8 stick 3D reference" },
+  { out_rel = "views/12_manual_fig1_31_throttles_500dpi.png", from_source_id = "to_1f5e_1_p045_fig1_31", crop_norm = [0.08, 0.08, 0.94, 0.48], caption = "T.O. 1F-5E-1 Fig 1-31 (500 DPI) exact F-5E twin throttle quadrant & grip switchology" },
   { out_rel = "views/13_photo_f5f_tandem_canopy_left.jpg", from_source_id = "f5f_rocaf_nose_cockpit_left", crop_norm = [0.16, 0.08, 0.90, 0.68], caption = "Port view of F-5F tandem front/rear seats, intercockpit bulkhead & canopy sill" },
   { out_rel = "views/14_photo_f5f_tandem_canopy_right.jpg", from_source_id = "f5f_rocaf_nose_cockpit_right", crop_norm = [0.06, 0.08, 0.80, 0.68], caption = "Starboard view of F-5F tandem front/rear seats, canopy hinges & headrests" },
+  { out_rel = "views/15_manual_fig1_32_engine_controls_300dpi.png", from_source_id = "to_1f5e_1_p046_fig1_32", crop_norm = [0.04, 0.06, 0.96, 0.94], caption = "T.O. 1F-5E-1 Fig 1-32 Front & Rear J85 engine gauge clusters & throttle fingerlifts" },
 ]
 
 [[packs]]
@@ -796,12 +768,12 @@ views = [
   { out_rel = "views/02_manual_afman_vol5_p151_hud_symbology_300dpi.png", from_source_id = "afman_11_2f16_v5_p151_hud", caption = "AFMAN 11-2F-16 Vol 5 Fig 5.19 MIL-STD-1787B HUD frame" },
   { out_rel = "views/03_manual_mil_hdbk_87213a_p054_displays_300dpi.png", from_source_id = "mil_hdbk_87213a_p054_displays", caption = "MIL-HDBK-87213A display bezel & viewing-angle specification" },
   { out_rel = "views/04_photo_f16c_digital_cockpit_full_pd.jpg", from_source_id = "f16c_digital_cockpit_overview_pd", caption = "Public Domain 3072x2304 digital F-16C cockpit: upfront ICP, HUD stanchions, dual MFDs, left LG/CMDS panel, standby gauges & sidestick" },
-  { out_rel = "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg", from_source_id = "f16c_digital_cockpit_overview_pd", crop_norm = [0.06, 0.16, 0.66, 0.98], caption = "Zoomed macro of upfront ICP keypad/DCS Dobber, left 20-OSB Color MFD, landing gear handle & ALE-47 CMDS" },
-  { out_rel = "views/06_photo_f16c_blk52_dual_cmfd_ded_pedestal.jpg", from_source_id = "f16c_blk52_front_mfds_ded", crop_norm = [0.00, 0.34, 1.00, 0.98], caption = "Block 50/52 CCIP dual Color MFDs, DED bezel, Master Arm, center standby ADI/altimeter/airspeed & yellow ejection ring" },
+  { out_rel = "views/05_photo_f16c_icp_mfd_left_aux_macro_pd.jpg", from_source_id = "f16c_digital_cockpit_overview_pd", crop_norm = [0.06, 0.24, 0.58, 0.96], caption = "Zoomed macro of upfront ICP keypad/DCS Dobber, left 20-OSB Color MFD, landing gear handle & ALE-47 CMDS" },
+  { out_rel = "views/06_photo_f16c_blk52_dual_cmfd_ded_pedestal.jpg", from_source_id = "f16c_blk52_front_mfds_ded", crop_norm = [0.00, 0.34, 1.00, 0.98], allow_low_res_archival = true, caption = "Block 50/52 CCIP dual Color MFDs, DED bezel, Master Arm, center standby ADI/altimeter/airspeed & yellow ejection ring" },
   { out_rel = "views/07_photo_f16_sidestick_right_console_macro.jpg", from_source_id = "f16_sidestick_right_console_efka", caption = "Close-up of F-16 force-sensing sidestick grip, transducer base, right console MS25212 panels & canopy lock spider" },
   { out_rel = "views/08_photo_f16_aces_ii_reclined_seat_topdown.jpg", from_source_id = "f16_aces_ii_cockpit_topdown", caption = "Top-down right-oblique view of ACES II 30-degree reclined ejection seat, green O2 bottle, harness, sidestick & HUD" },
   { out_rel = "views/09_photo_f16c_aces_ii_rear_frame_pd.jpg", from_source_id = "f16c_aces_ii_back_maint_pd", crop_norm = [0.50, 0.00, 1.00, 1.00], caption = "USAF Public Domain ACES II rear structural frame, guide rollers & sequencer detail" },
-  { out_rel = "views/10_photo_nmusaf_f16_tub_sightline_datum.jpg", from_source_id = "f16a_nmusaf_front_panel_wide", caption = "NMUSAF F-16 cockpit tub & HUD combiner sightline datum (note F-16A instrument caveat)" },
+  { out_rel = "views/10_photo_nmusaf_f16_tub_sightline_datum.jpg", from_source_id = "f16a_nmusaf_front_panel_wide", reference_role = "secondary_family_context", caption = "NMUSAF F-16 cockpit tub & HUD combiner sightline datum (note F-16A instrument caveat)" },
 ]
 
 [[packs]]

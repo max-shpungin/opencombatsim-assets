@@ -1,4 +1,5 @@
-# Clean-room dimensional & control specification for Northrop F-5E (E-3) Landing Gear Sub-Panel & Left-Console Throttle Quadrant.
+# Clean-room dimensional & control specification for Northrop F-5E (E-3) Landing Gear Sub-Panel, Circular Flap Indicator & Twin-Throttle Quadrant.
+# Visually verified against 500-DPI USAF T.O. 1F-5E-1 plates (Figs. 1-12, 1-24, 1-31, 1-50, 1-52) and Swiss F-5E (E-3) J-3098 21 MP cockpit photography.
 schema_version = 1
 pack_id = "f5e_e3_gear_flap_quadrant"
 target_airframe = "Northrop F-5E Tiger II"
@@ -9,42 +10,44 @@ required_display_materials = []
 
 [mil_std_imports]
 console_rail = "MS25212_TYPE_I"               # 5.750 in (146.05 mm) console width, 0.375 in (9.525 mm) Dzus pitch
-lightplate = "MIL-DTL-7788_TYPE_III"          # 5.50 mm acrylic lightplate over 1.60 mm aluminum backplate
-typography = "MS33558"                        # 3.97 mm primary / 3.18 mm detent engraved legends
-finishes = { tub = "FS_36231_DARK_GULL_GRAY", faceplate = "FS_37038_INSIGNIA_FLAT_BLACK", hazard = "FS_13538_ORANGE_YELLOW", guard_red = "FS_31136_INSIGNIA_RED", phenolic = "MOLDED_PHENOLIC_IVORY", grip = "CAST_GRIP_WRINKLE_BLACK" }
-hardware = ["MS25165_LANDING_GEAR_WHEEL_KNOB", "MS25041_PRESS_TO_TEST_LAMP", "MS33638_2ATI_BEZEL"]
+lightplate = "MIL-DTL-7788_TYPE_III"          # 5.50 mm satin-black acrylic lightplate over 1.60 mm aluminum backplate
+typography = "MS33558"                        # 3.97 mm primary / 3.18 mm detent engraved white legends
+finishes = { tub = "FS_36231_DARK_GULL_GRAY", faceplate = "FS_37038_INSIGNIA_FLAT_BLACK", hazard = "FS_13538_ORANGE_YELLOW", guard_red = "FS_31136_INSIGNIA_RED", phenolic = "MOLDED_PHENOLIC_IVORY", grip = "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM", switch_cap = "SATIN_BLACK_PHENOLIC" }
+hardware = ["MS25165_LANDING_GEAR_WHEEL_KNOB", "MS25041_PRESS_TO_TEST_LAMP"]
 
 [[assemblies]]
 assembly_id = "landing_gear_subpanel"
-cockpit_offset_from_design_eye_m = [-0.245, 0.685, -0.215]
-envelope_mm = { width_x = 112.0, depth_y = 74.0, height_z = 186.0, tol_mm = 12.0 }
-dimension_anchor = "Scaled photogrammetrically from MS25041 press-to-test lamp collar O.D. (22.20 mm) and MS25165 wheel knob O.D. (36.50 mm) in views 05, 07, 08, and 10"
+cockpit_offset_from_design_eye_m = [-0.245, 0.685, -0.225]
+envelope_mm = { width_x = 88.0, depth_y = 72.0, height_z = 138.0, tol_mm = 10.0 }
+dimension_anchor = "Scaled directly in Fig 1-12 (views/01) against adjacent 3-1/8 in (79.4 mm) Altimeter and 2-1/4 in (57.5 mm) AOA indicator, and verified in 21 MP Swiss F-5E photo (views/09): compact ~88x138 mm notched vertical MIL-DTL-7788 lightplate with tight 3-lamp arc across top"
 
 [[assemblies]]
 assembly_id = "flap_position_window_bezel"
-cockpit_offset_from_design_eye_m = [-0.158, 0.695, -0.175]
-envelope_mm = { width_x = 64.0, depth_y = 42.0, height_z = 64.0, tol_mm = 8.0 }
-dimension_anchor = "MS33639 / 2-1/4 in (57.5 mm bore, 60.3 mm flange) secondary instrument case with horizontal rectangular drum aperture"
+cockpit_offset_from_design_eye_m = [-0.180, 0.695, -0.060]
+envelope_mm = { width_x = 48.0, depth_y = 32.0, height_z = 42.0, tol_mm = 6.0 }
+dimension_anchor = "Fig 1-12 #3 (views/01), Fig 1-52 #4 (views/03), and Swiss F-5E photo (views/09): compact clipped diagonal 2-screw black lightplate (~48x42 mm) with FLAPS engraved above a small ~24 mm OD (~20 mm aperture) circular eyeball/drum window positioned high above the Drag Chute handle (+165 mm Z, +65 mm X from gear subpanel center; NOT a 2-1/4 in square instrument case)"
 
 [[assemblies]]
 assembly_id = "throttle_quadrant_e3"
 cockpit_offset_from_design_eye_m = [-0.355, 0.390, -0.345]
-envelope_mm = { width_x = 146.05, depth_y = 216.0, height_z = 172.0, tol_mm = 14.0 }
-dimension_anchor = "MS25212 Type I left-console bay width = 5.750 in (146.05 mm exact); twin-barrel grip span (~92 mm combined across split) & lever throw arc (R = 83 mm) scaled from rail datum in views 02, 03, 09"
+envelope_mm = { width_x = 146.05, depth_y = 216.0, height_z = 165.0, tol_mm = 14.0 }
+dimension_anchor = "MS25212 Type I left-console bay width = 5.750 in (146.05 mm exact) in Fig 1-24 top-down ortho (views/05); arched OFF/IDLE/MIL/MAX drum, contoured sloped outboard FLAPS gate, and asymmetric sculpted twin grips verified in Figs 1-31 & 1-52 (views/06, 07, 08)"
 
-# Loft cross-section guidance for sculpted twin throttle grips (replaces box-stacking)
+# Asymmetric sculpted loft guidance measured directly from Fig 1-24 (top ortho) + Fig 1-31 + Fig 1-52
 [[loft_profiles]]
 part_id = "f5e_twin_throttle_grips"
-description = "Contoured cast-metal twin barrel grips (outboard Left #1 + inboard Right #2) curving ergonomically under the left palm with forward overhang lip, arched crown speed-brake housing on Right #2, and outboard cylindrical Chaff/Flare switch boss on Left #1."
-total_span_across_both_grips_mm = 92.0
-inter_grip_split_gap_mm = 3.5
-left_grip_barrel_width_mm = 41.0
-right_grip_barrel_width_mm = 47.5
-palm_crown_radius_mm = 21.5
+description = "Asymmetric sculpted LIGHT-AIRCRAFT-GRAY painted cast-aluminum Northrop F-5E (E-3) twin grips (NOT black grips; only the arched drum, outboard FLAPS gate, and switch caps are satin/matte black): Left (#1) is a compact rounded-top light-gray palm cylinder with outboard (-X) Missile Uncage switch; Right (#2) is longer fore-aft with a swept light-gray cylinder crown recessing a curved BLACK vertically-ribbed Speed Brake thumb rocker, an aft (-Y) light-gray cylindrical CM boss with knurled gray Chaff/Flare pushbutton, a faceted light-gray angled inboard plate carrying black domed MIC button + dark metallic/phenolic slanted FLAPS thumb slider (grip-local AUTO aft toward CM boss w/ down arrow, FXD center dot, UP forward toward MIC w/ up arrow; apparent slope rotates with throttle lever angle from IDLE to MIL), and a forward (+Y) guarded black vertical Sight Cage rocker."
+total_span_across_both_grips_mm = 86.0
+inter_grip_split_gap_mm = 4.0
+left_grip_barrel_width_mm = 38.0
+left_grip_depth_y_mm = 42.0
+right_grip_barrel_width_mm = 44.0
+right_grip_depth_y_mm = 68.0
+palm_crown_radius_mm = 19.5
 throttle_arm_pivot_radius_mm = 83.0
 throttle_angular_throw_deg = 58.0             # OFF (-10 deg below IDLE stop) -> IDLE (0.0) -> MIL (0.78) -> MAX AB (1.0)
 
-# Exhaustive Variant-Reconciled E-3 Control Inventory (Fusing T.O. 1F-5E-1 Fig 1-31 + Fig 1-32 + Fig 1-50 + Fig 1-52)
+# Exhaustive Visually-Verified E-3 Control Inventory (Union of T.O. 1F-5E-1 Figs. 1-12, 1-24, 1-31, 1-50, 1-52)
 [[controls]]
 id = "gear_handle"
 interactivity_tier = "interactive_bound"
@@ -52,20 +55,20 @@ ocs_control_kind = "toggle_2pos"
 ocs_seat_id = 0
 ocs_axis = "x"
 ocs_range_deg = 42.0
-hardware_archetype = "MS25165_WHEEL_LEVER"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #1"
-placard_legends = ["LG UP", "LG DOWN"]
-evidence_views = ["views/05_manual_fig1_50_landing_gear_panel_300dpi.png", "views/07_photo_f5e_lampcheck_front_left_panel_pd.jpg", "views/08_photo_f5e_payerne_e3_left_gear_stick_oblique.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+hardware_archetype = "F5E_VERTICAL_TRANSLUCENT_WHEEL_LEVER"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #4/#5 & Fig 1-12 #32 (Slender black gear lever arm terminating in a vertically-mounted translucent clear/amber ribbed MS25165 wheel knob glowing bright ruby-red internally when unsafe; note Fig 1-50 #1 is the separate sidewall yellow emergency T-handle)"
+placard_legends = ["LG UP", "DOWN"]
+evidence_views = ["views/01_manual_fig1_12_e3_left_panel_spatial_500dpi.png", "views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg", "views/10_photo_f5e_lampcheck_colors_pd.jpg"]
 
 [[controls]]
 id = "gear_warning_lamp"
 interactivity_tier = "interactive_bound"
 ocs_control_kind = "indicator_lamp"
 ocs_seat_id = 0
-hardware_archetype = "INTERNAL_RED_WHEEL_HANDLE_LAMP"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #1 (Red light inside translucent wheel handle)"
+hardware_archetype = "INTERNAL_RED_GEAR_LEVER_LAMP"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #5 (Internal red warning light glowing through translucent gear handle head)"
 placard_legends = []
-evidence_views = ["views/05_manual_fig1_50_landing_gear_panel_300dpi.png", "views/07_photo_f5e_lampcheck_front_left_panel_pd.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+evidence_views = ["views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", "views/10_photo_f5e_lampcheck_colors_pd.jpg"]
 
 [[controls]]
 id = "gear_down_lamp_n"
@@ -73,9 +76,9 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "indicator_lamp"
 ocs_seat_id = 0
 hardware_archetype = "MS25041_GREEN_PTT_LAMP"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #2 (NOSE green safe indicator)"
-placard_legends = ["NOSE"]
-evidence_views = ["views/05_manual_fig1_50_landing_gear_panel_300dpi.png", "views/07_photo_f5e_lampcheck_front_left_panel_pd.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #2 (Center-top Nose green safe lamp in tight 3-lamp arc; NO printed NOSE text on panel)"
+placard_legends = []
+evidence_views = ["views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg", "views/10_photo_f5e_lampcheck_colors_pd.jpg"]
 
 [[controls]]
 id = "gear_down_lamp_l"
@@ -83,9 +86,9 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "indicator_lamp"
 ocs_seat_id = 0
 hardware_archetype = "MS25041_GREEN_PTT_LAMP"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #2 (LEFT green safe indicator)"
-placard_legends = ["LEFT"]
-evidence_views = ["views/05_manual_fig1_50_landing_gear_panel_300dpi.png", "views/07_photo_f5e_lampcheck_front_left_panel_pd.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #2 (Upper-left Main green safe lamp in tight 3-lamp arc; NO printed LEFT text on panel)"
+placard_legends = []
+evidence_views = ["views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg", "views/10_photo_f5e_lampcheck_colors_pd.jpg"]
 
 [[controls]]
 id = "gear_down_lamp_r"
@@ -93,9 +96,9 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "indicator_lamp"
 ocs_seat_id = 0
 hardware_archetype = "MS25041_GREEN_PTT_LAMP"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #2 (RIGHT green safe indicator)"
-placard_legends = ["RIGHT"]
-evidence_views = ["views/05_manual_fig1_50_landing_gear_panel_300dpi.png", "views/07_photo_f5e_lampcheck_front_left_panel_pd.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #2 (Upper-right Main green safe lamp in tight 3-lamp arc; NO printed RIGHT text on panel)"
+placard_legends = []
+evidence_views = ["views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg", "views/10_photo_f5e_lampcheck_colors_pd.jpg"]
 
 [[controls]]
 id = "gear_flap_warning_silence"
@@ -103,9 +106,9 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "momentary"
 ocs_seat_id = 0
 hardware_archetype = "FLUSH_SHROUDED_PUSHBUTTON"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #3 & Fig 1-52 #3"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #6 & Fig 1-52 #3 (Lower-left recessed black momentary pushbutton with WARNING above and SILENCE below)"
 placard_legends = ["WARNING", "SILENCE"]
-evidence_views = ["views/05_manual_fig1_50_landing_gear_panel_300dpi.png", "views/08_photo_f5e_payerne_e3_left_gear_stick_oblique.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+evidence_views = ["views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", "views/03_manual_fig1_52_e3_flap_indicator_500dpi.png", "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg"]
 
 [[controls]]
 id = "gear_downlock_override"
@@ -113,9 +116,9 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "momentary"
 ocs_seat_id = 0
 hardware_archetype = "HAZARD_STRIPED_SHROUDED_PUSHBUTTON"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #4 (Yellow/black hazard field)"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #3 (Lower-right shrouded pushbutton centered inside tight yellow/black diagonal hazard rectangle with DOWNLOCK OVERRIDE above)"
 placard_legends = ["DOWNLOCK", "OVERRIDE"]
-evidence_views = ["views/05_manual_fig1_50_landing_gear_panel_300dpi.png", "views/08_photo_f5e_payerne_e3_left_gear_stick_oblique.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+evidence_views = ["views/02_manual_fig1_50_gear_subpanel_macro_500dpi.png", "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg"]
 
 [[controls]]
 id = "flap_position_indicator"
@@ -123,10 +126,10 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "rotary"
 ocs_seat_id = 0
 ocs_detents = "0.0,0.25,0.5,0.75,1.0"
-hardware_archetype = "DRUM_WINDOW_INDICATOR_5FACE"
-dash1_source = "T.O. 1F-5E-1 Fig 1-12 & Fig 1-52 #4 (Barber-pole, UP, AUTO/fraction, FULL)"
-placard_legends = ["FLAPS", "UP", "AUTO", "FXD", "FULL"]
-evidence_views = ["views/01_manual_fig1_12_e3_front_panel_300dpi.png", "views/06_manual_fig1_52_e3_auto_flap_thumb_300dpi.png", "views/07_photo_f5e_lampcheck_front_left_panel_pd.jpg", "views/09_photo_f5_left_gear_panel_wheel_macro.jpg"]
+hardware_archetype = "CIRCULAR_EYEBALL_DRUM_5FACE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-12 #3 & Fig 1-52 #4 (Small ~20 mm circular eyeball/drum window inside clipped 2-screw FLAPS lightplate showing UP, FXD, AUTO, FULL, and diagonal Barber-Pole)"
+placard_legends = ["FLAPS", "UP", "FXD", "AUTO", "FULL"]
+evidence_views = ["views/01_manual_fig1_12_e3_left_panel_spatial_500dpi.png", "views/03_manual_fig1_52_e3_flap_indicator_500dpi.png", "views/04_manual_fig1_52_e3_flap_drum_states_500dpi.png", "views/09_photo_f5e_payerne_e3_gear_flaps_macro.jpg"]
 
 [[controls]]
 id = "flap_lever"
@@ -136,46 +139,46 @@ ocs_seat_id = 0
 ocs_axis = "x"
 ocs_range_deg = 80.0
 ocs_detents = "0.0,0.5,1.0"
-hardware_archetype = "AIRFOIL_PHENOLIC_PADDLE_LEVER"
-dash1_source = "T.O. 1F-5E-1 Fig 1-24 & Fig 1-52 #1"
+hardware_archetype = "CONTOURED_OUTBOARD_FLAP_GATE_AND_PADDLE"
+dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-52 #1 (Sloped sheet-metal shroud hugging outboard left side of throttle drum with white detent dots and tapered paddle lever)"
 placard_legends = ["FLAPS", "EMER UP", "THUMB SW", "FULL"]
-evidence_views = ["views/02_manual_fig1_24_e3_left_console_300dpi.png", "views/06_manual_fig1_52_e3_auto_flap_thumb_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", "views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png", "views/08_manual_fig1_52_e3_auto_flap_grip_500dpi.png"]
 
 [[controls]]
 id = "throttle_lever_l"
 interactivity_tier = "articulated_structural"
 required_node_name = "ThrottleLever_L"
-hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_LEFT"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-32 #9 (OFF / IDLE / MIL / MAX)"
+hardware_archetype = "SCULPTED_CAST_PALM_THROTTLE_LEFT"
+dash1_source = "T.O. 1F-5E-1 Fig 1-24 & Fig 1-31 (Outboard Left #1 compact rounded palm grip on arched OFF/IDLE/MIL/MAX track)"
 placard_legends = ["OFF", "IDLE", "MIL", "MAX"]
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg", "views/11_photo_f5_throttles_left_console_stick.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", "views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png", "views/08_manual_fig1_52_e3_auto_flap_grip_500dpi.png"]
 
 [[controls]]
 id = "throttle_lever_r"
 interactivity_tier = "articulated_structural"
 required_node_name = "ThrottleLever_R"
-hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_RIGHT"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-32 #9 (OFF / IDLE / MIL / MAX)"
+hardware_archetype = "SCULPTED_CAST_MULTISWITCH_THROTTLE_RIGHT"
+dash1_source = "T.O. 1F-5E-1 Fig 1-24, Fig 1-31 & Fig 1-52 (Inboard Right #2 extended grip with Speed Brake crown, aft CM boss, inboard Flaps/Mic plate & forward Sight Cage)"
 placard_legends = ["OFF", "IDLE", "MIL", "MAX"]
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg", "views/11_photo_f5_throttles_left_console_stick.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", "views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png", "views/07_manual_fig1_31_right_grip_switches_500dpi.png", "views/08_manual_fig1_52_e3_auto_flap_grip_500dpi.png"]
 
 [[controls]]
 id = "finger_lift_l"
 interactivity_tier = "articulated_structural"
 required_node_name = "ThrottleFingerLift_L"
 hardware_archetype = "SPRING_LOADED_IDLE_CUTOFF_FINGERLIFT"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-32 #10 (Forward face of Left throttle arm)"
+dash1_source = "T.O. 1F-5E-1 p. 1-33, Fig 1-24 & Fig 1-31 (Forward-projecting hinged IDLE-to-OFF fingerlift paddle & visible pivot clevis on Left throttle arm)"
 placard_legends = []
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/04_manual_fig1_32_engine_fingerlifts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", "views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png"]
 
 [[controls]]
 id = "finger_lift_r"
 interactivity_tier = "articulated_structural"
 required_node_name = "ThrottleFingerLift_R"
 hardware_archetype = "SPRING_LOADED_IDLE_CUTOFF_FINGERLIFT"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-32 #10 (Forward face of Right throttle arm)"
+dash1_source = "T.O. 1F-5E-1 p. 1-33, Fig 1-24 & Fig 1-31 (Forward-projecting hinged IDLE-to-OFF fingerlift paddle & pivot clevis on Right throttle arm)"
 placard_legends = []
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/04_manual_fig1_32_engine_fingerlifts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", "views/07_manual_fig1_31_right_grip_switches_500dpi.png"]
 
 [[controls]]
 id = "flap_thumb_switch"
@@ -183,10 +186,10 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "toggle_3pos"
 ocs_seat_id = 0
 ocs_detents = "0.0,0.5,1.0"
-hardware_archetype = "NORTHROP_RIBBED_PHENOLIC_THUMB_SLIDER_3POS"
-dash1_source = "T.O. 1F-5E-1 Fig 1-52 #2 (E-3 Auto-Flap Block: UP / FXD / AUTO)"
+hardware_archetype = "NORTHROP_RIBBED_DARK_METAL_THUMB_SLIDER_3POS"
+dash1_source = "T.O. 1F-5E-1 Fig 1-52 #2 & real E-3 macro (Inboard track on Right #2 light-gray faceted plate: grip-local AUTO aft toward CM boss w/ down arrow, FXD center dot, UP forward toward MIC w/ up arrow, FLAPS curved below; reads UP fwd-high / AUTO aft-low at IDLE and rotates forward with the lever into MIL/MAX)"
 placard_legends = ["UP", "FXD", "AUTO", "FLAPS"]
-evidence_views = ["views/06_manual_fig1_52_e3_auto_flap_thumb_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg"]
+evidence_views = ["views/07_manual_fig1_31_right_grip_switches_500dpi.png", "views/08_manual_fig1_52_e3_auto_flap_grip_500dpi.png"]
 
 [[controls]]
 id = "microphone_button"
@@ -194,9 +197,9 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "momentary"
 ocs_seat_id = 0
 hardware_archetype = "DOMED_THUMB_PUSHBUTTON_INBOARD"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 (Inboard upper face of Right throttle grip)"
+dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-52 (Black domed pushbutton at upper-forward corner of Right #2 grip inboard switch plate, labeled MIC)"
 placard_legends = ["MIC"]
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/06_manual_fig1_52_e3_auto_flap_thumb_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg"]
+evidence_views = ["views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png", "views/07_manual_fig1_31_right_grip_switches_500dpi.png", "views/08_manual_fig1_52_e3_auto_flap_grip_500dpi.png"]
 
 [[controls]]
 id = "speed_brake_switch"
@@ -204,34 +207,34 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "toggle_3pos"
 ocs_seat_id = 0
 ocs_detents = "0.0,0.5,1.0"
-hardware_archetype = "RIBBED_ROCKER_SLIDER_3POS_CROWN"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 (Upper arched crown of Right throttle grip: OUT / CENTER / IN)"
+hardware_archetype = "VERTICALLY_RIBBED_ARCH_THUMB_SLIDER_3POS"
+dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-52 (Curved vertically-ribbed fore/aft 3-position thumb slider set into inboard face of Right #2 grip raised arch crown, SPEED BRAKE engraved directly above)"
 placard_legends = ["SPEED", "BRAKE"]
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg", "views/11_photo_f5_throttles_left_console_stick.jpg"]
+evidence_views = ["views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png", "views/07_manual_fig1_31_right_grip_switches_500dpi.png", "views/08_manual_fig1_52_e3_auto_flap_grip_500dpi.png"]
 
 [[controls]]
 id = "sight_cage_button"
 interactivity_tier = "articulated_structural"
-required_node_name = "ThrottleRight_SightCageBtn"
-hardware_archetype = "INDEX_FINGER_MOMENTARY_PUSHBUTTON"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 (Forward upper index-finger face of Right throttle grip)"
-placard_legends = []
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg", "views/11_photo_f5_throttles_left_console_stick.jpg"]
+required_node_name = "ThrottleRight_SightCageSw"
+hardware_archetype = "GUARDED_VERTICAL_ROCKER_SWITCH_FORWARD"
+dash1_source = "T.O. 1F-5E-1 Fig 1-31 (Vertical black momentary rocker/push-bar recessed inside protective channel on FORWARD +Y face of Right #2 grip under index finger; SIGHT CAGE labeled on adjacent forward edge of inboard plate)"
+placard_legends = ["SIGHT", "CAGE"]
+evidence_views = ["views/07_manual_fig1_31_right_grip_switches_500dpi.png"]
 
 [[controls]]
 id = "missile_uncage_switch"
 interactivity_tier = "articulated_structural"
-required_node_name = "ThrottleRight_MissileUncageSw"
-hardware_archetype = "SPRING_LOADED_FORWARD_BUTTON"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 (Forward middle-finger boss of Right throttle grip)"
+required_node_name = "ThrottleLeft_MissileUncageSw"
+hardware_archetype = "OUTBOARD_MOMENTARY_SWITCH_LEFT_GRIP"
+dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-24 (Momentary AIM-9 uncage switch projecting from OUTBOARD -X face of Left #1 throttle grip)"
 placard_legends = []
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg", "views/11_photo_f5_throttles_left_console_stick.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", "views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png"]
 
 [[controls]]
 id = "chaff_flare_release_button"
 interactivity_tier = "articulated_structural"
-required_node_name = "ThrottleLeft_ChaffFlareBtn"
-hardware_archetype = "RECESSED_SHROUDED_PUSHBUTTON_OUTBOARD"
-dash1_source = "T.O. 1F-5E-1 Fig 1-31 (Outboard cylindrical boss on Left throttle grip — ALE-40 chaff/flare dispense)"
+required_node_name = "ThrottleRight_ChaffFlareBtn"
+hardware_archetype = "RECESSED_SHROUDED_PUSHBUTTON_AFT_CM_BOSS"
+dash1_source = "T.O. 1F-5E-1 Fig 1-31 & Fig 1-24 (Shrouded cylindrical ALE-40 CM chaff/flare dispense pushbutton projecting AFT -Y from the rear boss of Right #2 throttle grip behind the Speed Brake arch)"
 placard_legends = []
-evidence_views = ["views/03_manual_fig1_31_throttles_full_callouts_300dpi.png", "views/10_photo_f5_twin_throttle_quadrant_macro.jpg", "views/11_photo_f5_throttles_left_console_stick.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_throttle_plan_500dpi.png", "views/06_manual_fig1_31_throttle_quadrant_3q_500dpi.png", "views/07_manual_fig1_31_right_grip_switches_500dpi.png"]

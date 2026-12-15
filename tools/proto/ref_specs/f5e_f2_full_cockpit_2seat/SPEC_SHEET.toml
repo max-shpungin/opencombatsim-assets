@@ -55,7 +55,7 @@ ocs_range_deg = 58.0
 ocs_detents = "0.78"
 hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_LEFT"
 dash1_source = "T.O. 1F-5E-1 Fig 1-24 & Fig 1-31 (Front Pilot Left #1 J85 throttle)"
-evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_photo_f5_twin_throttle_left_console.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_manual_fig1_31_throttles_500dpi.png"]
 
 [[controls]]
 id = "front_throttle_r"
@@ -67,7 +67,7 @@ ocs_range_deg = 58.0
 ocs_detents = "0.78"
 hardware_archetype = "SCULPTED_CAST_BARREL_THROTTLE_RIGHT"
 dash1_source = "T.O. 1F-5E-1 Fig 1-24 & Fig 1-31 (Front Pilot Right #2 J85 throttle)"
-evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_photo_f5_twin_throttle_left_console.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_manual_fig1_31_throttles_500dpi.png"]
 
 [[controls]]
 id = "gear_handle"
@@ -76,8 +76,8 @@ ocs_control_kind = "toggle_2pos"
 ocs_seat_id = 0
 ocs_axis = "x"
 ocs_range_deg = 42.0
-hardware_archetype = "MS25165_WHEEL_LEVER"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 #1 (Front Pilot landing gear wheel lever)"
+hardware_archetype = "F5E_VERTICAL_TRANSLUCENT_WHEEL_LEVER"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #4/#5 & Fig 1-12 #32 (Front Pilot vertical translucent wheel landing gear lever)"
 evidence_views = ["views/03_manual_fig1_12_e3_front_main_panel_300dpi.png", "views/09_photo_f5e_lampcheck_full_panel_pd.jpg"]
 
 [[controls]]
@@ -86,9 +86,9 @@ interactivity_tier = "interactive_bound"
 ocs_control_kind = "toggle_3pos"
 ocs_seat_id = 0
 ocs_detents = "0.0,0.5,1.0"
-hardware_archetype = "NORTHROP_RIBBED_PHENOLIC_THUMB_SLIDER_3POS"
+hardware_archetype = "NORTHROP_RIBBED_DARK_METAL_THUMB_SLIDER_3POS"
 dash1_source = "T.O. 1F-5E-1 Fig 1-52 #2 (Front Pilot E-3 UP/FXD/AUTO Auto-Flap thumb switch)"
-evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_photo_f5_twin_throttle_left_console.jpg"]
+evidence_views = ["views/05_manual_fig1_24_e3_left_console_300dpi.png", "views/12_manual_fig1_31_throttles_500dpi.png"]
 
 [[controls]]
 id = "batt_master_sw"
@@ -151,8 +151,8 @@ ocs_control_kind = "toggle_2pos"
 ocs_seat_id = 1
 ocs_axis = "x"
 ocs_range_deg = 42.0
-hardware_archetype = "MS25165_WHEEL_LEVER"
-dash1_source = "T.O. 1F-5E-1 Fig 1-50 (Rear cockpit landing gear lever)"
+hardware_archetype = "F5E_VERTICAL_TRANSLUCENT_WHEEL_LEVER"
+dash1_source = "T.O. 1F-5E-1 Fig 1-50 #4/#5 (Rear cockpit landing gear lever)"
 evidence_views = ["views/02_manual_fig1_8_f2_rear_cockpit_arr_300dpi.png", "views/04_manual_fig1_14_f2_rear_main_panel_300dpi.png"]
 
 [[controls]]

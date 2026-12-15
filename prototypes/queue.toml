@@ -39,7 +39,7 @@ depends_on_proto = []
 ref_packs = ["f5e_e3_gear_flap_quadrant"]
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Author a clean-room programmatic/lofted Blender script generating the variant-reconciled 0-MFD F-5E (E-3) landing gear sub-panel, flap indicator window, and sculpted twin-throttle quadrant (.glb) per f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml with MS25212/MIL-DTL-7788 beveled faceplates, MS33558 legends, baked ORM + OpenGL +Y normal maps, all 12 interactive ocs_control_id nodes plus 6 articulated throttle/grip sub-parts, and optional mechanical foley one-shots."
+summary = "Author a clean-room programmatic/lofted Blender script generating the visually-verified 0-MFD F-5E (E-3) landing gear sub-panel, compact circular flap indicator lightplate, and asymmetric sculpted twin-throttle quadrant (.glb) per f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml with MS25212/MIL-DTL-7788 beveled faceplates, MS33558 legends, baked ORM + OpenGL +Y normal maps, all 12 interactive ocs_control_id nodes plus 7 articulated throttle/grip sub-parts, and optional mechanical foley one-shots."
 deliverables = [
   "prototypes/p02_f5e_gear_flap_panel/generate_f5e_gear_flap_panel.py",
   "prototypes/p02_f5e_gear_flap_panel/f5e_gear_flap_panel.glb",
@@ -47,7 +47,7 @@ deliverables = [
   "prototypes/p02_f5e_gear_flap_panel/review_packet.html",
 ]
 acceptance_criteria = [
-  "0-MFD cockpit manifest (`required_display_materials = []`) passes `ocs-runner check-asset` and satisfies all 12 interactive `ocs_control_id` bindings and 6 articulated twin-throttle sub-part nodes in `f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml`",
+  "0-MFD cockpit manifest (`required_display_materials = []`) passes `ocs-runner check-asset` and satisfies all 12 interactive `ocs_control_id` bindings and 7 articulated twin-throttle sub-part nodes in `f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml`",
   "Embedded Gate 1D CC BY-NC 4.0 `asset.copyright` and texture dimensions within budget (<= 2048 px)",
   "Normal-map concavity verified under Noon, Overcast, and raking Glint lighting in review_packet.html (recesses read concave, not inverted)",
   "Any attached foley WAV passes `foley_audio` rules (48 kHz, <= 4 s, dry mechanical one-shot, zero loops)",

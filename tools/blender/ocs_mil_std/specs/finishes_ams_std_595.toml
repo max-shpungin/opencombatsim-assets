@@ -45,11 +45,25 @@ roughness = 0.38
 metallic = 0.00
 
 [finishes.CAST_GRIP_WRINKLE_BLACK]
-description = "Cast magnesium/aluminum wrinkle-enamel or vulcanized grip finish on B-8, F-5E, and F-16C HOTAS grips"
+description = "Cast magnesium/aluminum wrinkle-enamel or vulcanized grip finish on B-8 flight sticks and F-16C HOTAS grips"
 srgb_hex = "#232629"
 linear_rgb = [0.017, 0.019, 0.022]
 roughness = 0.58
 metallic = 0.14
+
+[finishes.FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM]
+description = "Northrop F-5E/F painted light-aircraft-gray cast aluminum twin throttle grips, faceted switch housing, and outboard flap paddle"
+srgb_hex = "#AEB2B5"
+linear_rgb = [0.423, 0.445, 0.462]
+roughness = 0.46
+metallic = 0.12
+
+[finishes.SATIN_BLACK_PHENOLIC]
+description = "Satin-black anodized/phenolic throttle switch caps (SPEED BRAKE curved rocker, MIC pushbutton, SIGHT CAGE rocker, and dark gunmetal FLAPS thumb slider)"
+srgb_hex = "#1E2023"
+linear_rgb = [0.013, 0.014, 0.017]
+roughness = 0.40
+metallic = 0.06
 
 [finishes.CADMIUM_CHROMATE_STEEL]
 description = "Turned toggle switch bat levers, locking collars, and bushing hex nuts"

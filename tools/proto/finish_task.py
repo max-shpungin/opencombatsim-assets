@@ -23,7 +23,7 @@ THIS_DIR = Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
-from sync_visual_refs import compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
+from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
 
 try:
     from PIL import Image
@@ -36,7 +36,20 @@ POLYFORM_REQUIRED_TOKENS = (
     "PolyForm Noncommercial License 1.0.0",
     "https://polyformproject.org/licenses/noncommercial/1.0.0",
 )
-LOOSE_IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tga", ".tif", ".tiff")
+LOOSE_IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tga", ".tif", ".tiff")
+MIN_DHASH_LUMA_STD = 8.0
+MIN_DHASH_BIT_COUNT = 6
+MAX_DHASH_BIT_COUNT = 58
+
+
+def _is_informative_dhash(dhash_hex: str, luma_std: float) -> bool:
+    if luma_std < MIN_DHASH_LUMA_STD or not isinstance(dhash_hex, str) or len(dhash_hex) != 16:
+        return False
+    try:
+        bc = int(dhash_hex, 16).bit_count()
+    except ValueError:
+        return False
+    return MIN_DHASH_BIT_COUNT <= bc <= MAX_DHASH_BIT_COUNT
 
 SHARED_WRITABLE_PREFIXES = (
     "prototypes/browser_harness/",
@@ -284,23 +297,53 @@ def audit_zero_reference_photo_leak(
 
     ref_sha_map: dict[str, str] = {}
     ref_photo_dhashes: list[tuple[str, str]] = []
+    seen_dhash_keys: set[tuple[str, str]] = set()
+
+    def _register_dhash(sid: str, dh: str, std: float) -> None:
+        if _is_informative_dhash(dh, std) and (sid, dh) not in seen_dhash_keys:
+            seen_dhash_keys.add((sid, dh))
+            ref_photo_dhashes.append((sid, dh))
+
     if lock_path.is_file():
         try:
             lock_doc = json.loads(lock_path.read_text(encoding="utf-8"))
         except Exception as exc:
-            if ref_packs:
-                return [f"Corrupt `{lock_path.as_posix()}` ({exc}); refusing to bypass visual-reference leak audit."]
-            lock_doc = {}
+            return [f"Corrupt `{lock_path.as_posix()}` ({exc}); refusing to bypass visual-reference leak audit."]
 
         for entry in [*(lock_doc.get("sources") or []), *(lock_doc.get("pack_views") or [])]:
             sid = entry.get("source_id") or entry.get("local_rel_path") or "ref"
             sha = entry.get("sha256")
             if isinstance(sha, str) and len(sha) == 64:
                 ref_sha_map[sha.lower()] = sid
-            if entry.get("source_kind") == "photo" and float(entry.get("luma_std", 0.0)) >= 18.0:
+            if entry.get("source_kind") == "photo":
                 dh = entry.get("dhash_hex")
-                if isinstance(dh, str) and len(dh) == 16:
-                    ref_photo_dhashes.append((sid, dh))
+                std = float(entry.get("luma_std", 0.0))
+                if isinstance(dh, str):
+                    _register_dhash(sid, dh, std)
+
+    # Unconditionally hash all local .gitignore'd owner_study images on disk (fail closed across all tasks).
+    owner_study_root = repo / "reference_docs" / "visual_refs" / "owner_study"
+    if owner_study_root.is_dir():
+        owner_imgs = sorted(
+            fp for fp in owner_study_root.rglob("*")
+            if fp.is_file() and fp.suffix.lower() in IMAGE_EXTS
+        )
+        if owner_imgs:
+            if Image is None:
+                return [
+                    "Pillow (`PIL`) is required to enforce the Clean-Room Visual-Reference dHash Firewall "
+                    f"for {len(owner_imgs)} local `owner_study` image(s) under `{owner_study_root.as_posix()}`."
+                ]
+            for ofp in owner_imgs:
+                rel_id = f"owner_study/{ofp.relative_to(owner_study_root).as_posix()}"
+                raw_o = ofp.read_bytes()
+                ref_sha_map[hashlib.sha256(raw_o).hexdigest()] = rel_id
+                try:
+                    with Image.open(io.BytesIO(raw_o)) as oim:
+                        odh, ostd = compute_dhash_and_luma_std(oim)
+                        _register_dhash(rel_id, odh, ostd)
+                except Exception as exc:
+                    return [f"Failed to decode local `owner_study` image `{rel_id}` for dHash firewall ({exc}); failing closed."]
 
     scan_files: set[Path] = set()
     if task_dir.is_dir():
@@ -354,7 +397,7 @@ def audit_zero_reference_photo_leak(
                     matched = False
                     for probe_tag, sub_im in probes:
                         dh, std = compute_dhash_and_luma_std(sub_im)
-                        if std < 18.0:
+                        if not _is_informative_dhash(dh, std):
                             continue
                         for rsid, rdh in ref_photo_dhashes:
                             dist = dhash_hamming(dh, rdh)
