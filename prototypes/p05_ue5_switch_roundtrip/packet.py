@@ -25,8 +25,8 @@ def renderer(script):
     core = (part("(() => {", "  function applyCameraPreset") +
             part("  function lightingParams", "  function updateHud") +
             part("  function drawFrame", '  applyCameraPreset("hero");'))
-    core = core.replace("updateHud();", "").replace("opaquePass === m.alphaBlend",
-                                                    "opaquePass === Boolean(m.alphaBlend)")
+    core = re.sub(r"^ +updateHud\(\);\n", "", core, flags=re.MULTILINE)
+    core = core.replace("opaquePass === m.alphaBlend", "opaquePass === Boolean(m.alphaBlend)")
     core = core.replace(part("    // Subtle reference floor grid", "    const light = lightingParams();"), "")
     core = core.replace("gl.clearColor(0.035, 0.055, 0.08, 1.0)", "gl.clearColor(0, 0, 0, 0)")
     # Front fill keeps the plate legends legible in the isolated close-up.
