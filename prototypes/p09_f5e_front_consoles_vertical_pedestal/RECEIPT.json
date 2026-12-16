@@ -5,11 +5,11 @@
   "asset_class": "cockpit",
   "branch": "proto/p-09",
   "base_main_sha": "270c37c",
-  "completed_utc": "2026-12-16T20:20:31+00:00",
+  "completed_utc": "2026-12-16T20:21:33+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
-  "review_packet_bytes": 7274833,
+  "review_packet_bytes": 7274829,
   "summary": "Built the F-5E front consoles, vertical panels and 1986 USAF rotary radio pedestal. Reused the P-02 assembly at 23,862 triangles and verified all seven required controls in the offline WebGL2 viewer.",
   "owner_notes": "Two Blender runs produced identical GLBs. The full module uses 51,458 triangles and six textures. The gear and flap inserts sit at the reserved P-08 locations. The gear slot reads as recessed under Glint lighting. The comparison sheet stays local. UE5 import was outside P-09.",
   "validator_summary": {

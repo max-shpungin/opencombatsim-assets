@@ -750,4 +750,3 @@ def build_front_consoles_pedestal(scratch, parent=None, preset="assembly"):
     finally:
         window.scene = destination
         bpy.data.scenes.remove(workspace)
-

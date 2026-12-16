@@ -177,6 +177,7 @@ def adapt(raw):
     change(">Web vs UE5<", ">Capture<")
     change("Check the recess", "P-09 · Assembly view</strong><br>The gear panel and flap window sit in the open bays for the main panel from P-08.<br><br><strong>Inspect the engraving")
     change("</style>", STYLE+"</style>")
+    html = re.sub(r"[ \t]+$", "", html, flags=re.MULTILINE)
     change(old_script, base.digest(html.split("<script>")[1].split("</script>")[0]))
     change(old_style, base.digest(html.split("<style>")[1].split("</style>")[0]))
     assert not re.search(r"<select\b|(?:href|src)=[\"']https?:|unsafe-inline", html, re.I)
@@ -196,4 +197,3 @@ if __name__ == "__main__":
     packet = adapt(path.read_text(encoding="utf8"))
     path.write_text(packet, encoding="utf8", newline="\n")
     print(f"Sealed P-09 packet, {path.stat().st_size:,} bytes")
-
