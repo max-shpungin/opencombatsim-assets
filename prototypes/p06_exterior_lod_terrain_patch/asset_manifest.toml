@@ -1,0 +1,37 @@
+asset_id = "f5e_exterior_proxy"
+asset_class = "airframe"
+display_name = "F-5E  /  Exterior study"
+primary_file = "fighter_proxy_lod0.glb"
+generator_script = "generate_fighter_proxy_lods.py"
+license = "CC BY-NC 4.0"
+max_triangles = 150000
+max_file_bytes = 20971520
+max_texture_dim = 1024
+max_textures = 3
+required_node_names = [
+  "LeadingEdgeFlap_L", "LeadingEdgeFlap_R", "TrailingEdgeFlap_L", "TrailingEdgeFlap_R",
+  "Aileron_L", "Aileron_R", "Stabilator_L", "Stabilator_R", "Rudder",
+  "LandingGear_Nose", "LandingGear_Main_L", "LandingGear_Main_R", "SpeedBrake_L", "SpeedBrake_R",
+  "Station_Tip_L", "Station_Outbd_L", "Station_Inbd_L", "Station_CL",
+  "Station_Inbd_R", "Station_Outbd_R", "Station_Tip_R"
+]
+
+[[lods]]
+level = 0
+file = "fighter_proxy_lod0.glb"
+max_triangles = 150000
+
+[[lods]]
+level = 1
+file = "fighter_proxy_lod1.glb"
+max_triangles = 65000
+
+[[lods]]
+level = 2
+file = "fighter_proxy_lod2.glb"
+max_triangles = 25000
+
+[[lods]]
+level = 3
+file = "fighter_proxy_lod3.glb"
+max_triangles = 9000

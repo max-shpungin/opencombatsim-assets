@@ -1,0 +1,1439 @@
+{
+  "schema_version": 1,
+  "task_id": "P-06",
+  "title": "Multi-LOD Exterior Fighter Proxy (LOD0..LOD3) & OCSWLD03 Terrain Patch",
+  "asset_class": "airframe",
+  "branch": "proto/p-06",
+  "base_main_sha": "65cbf10",
+  "completed_utc": "2026-12-16T04:58:34+00:00",
+  "status": "completed",
+  "manifest_validated": true,
+  "review_packet_path": "prototypes/p06_exterior_lod_terrain_patch/review_packet.html",
+  "review_packet_bytes": 10776777,
+  "summary": "Built and validated four F-5E exterior detail levels with 14 movable parts and compared a 6 km Fulda terrain patch in WebGL2 and UE5.",
+  "owner_notes": "Claimed at 97d463a. The automated receipt records the current origin/main, which advanced during the session. All tiers preserve the single-seat envelope. Gear rotation is illustrative. UE 5.9 imported LOD0 and the patch at 100 UU/m with a maximum bounds difference of 0.15625 mm. Interchange baked transforms and omitted array tags. The ocs_motion text copy preserved all 14 pivots, axes and ranges. WebGL2 looks darker and cooler than UE5. See BUILD.md for reproduction.",
+  "validator_summary": {
+    "asset_id": "f5e_exterior_proxy",
+    "asset_class": "airframe",
+    "display_name": "F-5E  /  Exterior study",
+    "primary_file": "fighter_proxy_lod0.glb",
+    "file_bytes": 2685612,
+    "copyright_ok": true,
+    "gltf": {
+      "displays": {},
+      "controls": {},
+      "parts": [
+        {
+          "name": "Aileron_L",
+          "translation": [
+            -2.282,
+            1.6061313,
+            2.7096431
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        },
+        {
+          "name": "Aileron_R",
+          "translation": [
+            2.282,
+            1.6061313,
+            2.7096431
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 9172
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.44,
+            0.5,
+            0.55,
+            1.0
+          ],
+          "material_name": "Titanium",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 1052
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 48232
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.025,
+            0.105,
+            0.16,
+            1.0
+          ],
+          "material_name": "BlueQuartz",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 590
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.057,
+            0.115,
+            0.18,
+            1.0
+          ],
+          "material_name": "DeepOcean",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 628
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.98,
+            0.47,
+            0.04,
+            1.0
+          ],
+          "material_name": "Saffron",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 136
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.78,
+            0.84,
+            0.86,
+            1.0
+          ],
+          "material_name": "Ice",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 6,
+          "triangle_count": 216
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 7,
+          "triangle_count": 1168
+        },
+        {
+          "name": "LandingGear_Main_L",
+          "translation": [
+            -1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.019,
+            0.024,
+            0.03,
+            1.0
+          ],
+          "material_name": "Tyre",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 860
+        },
+        {
+          "name": "LandingGear_Main_L",
+          "translation": [
+            -1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.44,
+            0.5,
+            0.55,
+            1.0
+          ],
+          "material_name": "Titanium",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 248
+        },
+        {
+          "name": "LandingGear_Main_L",
+          "translation": [
+            -1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 308
+        },
+        {
+          "name": "LandingGear_Main_L",
+          "translation": [
+            -1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.78,
+            0.84,
+            0.86,
+            1.0
+          ],
+          "material_name": "Ice",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 428
+        },
+        {
+          "name": "LandingGear_Main_L",
+          "translation": [
+            -1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 160
+        },
+        {
+          "name": "LandingGear_Main_L",
+          "translation": [
+            -1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 12
+        },
+        {
+          "name": "LandingGear_Main_R",
+          "translation": [
+            1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.019,
+            0.024,
+            0.03,
+            1.0
+          ],
+          "material_name": "Tyre",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 860
+        },
+        {
+          "name": "LandingGear_Main_R",
+          "translation": [
+            1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.44,
+            0.5,
+            0.55,
+            1.0
+          ],
+          "material_name": "Titanium",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 248
+        },
+        {
+          "name": "LandingGear_Main_R",
+          "translation": [
+            1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 308
+        },
+        {
+          "name": "LandingGear_Main_R",
+          "translation": [
+            1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.78,
+            0.84,
+            0.86,
+            1.0
+          ],
+          "material_name": "Ice",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 428
+        },
+        {
+          "name": "LandingGear_Main_R",
+          "translation": [
+            1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 160
+        },
+        {
+          "name": "LandingGear_Main_R",
+          "translation": [
+            1.71,
+            1.59,
+            1.7
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 12
+        },
+        {
+          "name": "LandingGear_Nose",
+          "translation": [
+            0.0,
+            1.23,
+            -3.456
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.019,
+            0.024,
+            0.03,
+            1.0
+          ],
+          "material_name": "Tyre",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 860
+        },
+        {
+          "name": "LandingGear_Nose",
+          "translation": [
+            0.0,
+            1.23,
+            -3.456
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.44,
+            0.5,
+            0.55,
+            1.0
+          ],
+          "material_name": "Titanium",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 248
+        },
+        {
+          "name": "LandingGear_Nose",
+          "translation": [
+            0.0,
+            1.23,
+            -3.456
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 308
+        },
+        {
+          "name": "LandingGear_Nose",
+          "translation": [
+            0.0,
+            1.23,
+            -3.456
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.78,
+            0.84,
+            0.86,
+            1.0
+          ],
+          "material_name": "Ice",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 428
+        },
+        {
+          "name": "LandingGear_Nose",
+          "translation": [
+            0.0,
+            1.23,
+            -3.456
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 160
+        },
+        {
+          "name": "LandingGear_Nose",
+          "translation": [
+            0.0,
+            1.23,
+            -3.456
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 12
+        },
+        {
+          "name": "LeadingEdgeFlap_L",
+          "translation": [
+            -1.255,
+            1.6086749,
+            0.58792853
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 20
+        },
+        {
+          "name": "LeadingEdgeFlap_R",
+          "translation": [
+            1.255,
+            1.6086749,
+            0.58792853
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 20
+        },
+        {
+          "name": "Rudder",
+          "translation": [
+            0.0,
+            2.14,
+            5.9
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        },
+        {
+          "name": "SpeedBrake_L",
+          "translation": [
+            -0.192,
+            1.19,
+            -0.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.057,
+            0.115,
+            0.18,
+            1.0
+          ],
+          "material_name": "DeepOcean",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        },
+        {
+          "name": "SpeedBrake_R",
+          "translation": [
+            0.192,
+            1.19,
+            -0.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.057,
+            0.115,
+            0.18,
+            1.0
+          ],
+          "material_name": "DeepOcean",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        },
+        {
+          "name": "Stabilator_L",
+          "translation": [
+            -0.645,
+            1.556,
+            5.64
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 16
+        },
+        {
+          "name": "Stabilator_R",
+          "translation": [
+            0.645,
+            1.556,
+            5.64
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 16
+        },
+        {
+          "name": "Station_CL",
+          "translation": [
+            0.0,
+            1.143,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        },
+        {
+          "name": "Station_Inbd_L",
+          "translation": [
+            -1.39,
+            1.5560253,
+            1.9015756
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 16
+        },
+        {
+          "name": "Station_Inbd_R",
+          "translation": [
+            1.39,
+            1.5560253,
+            1.9015756
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 16
+        },
+        {
+          "name": "Station_Outbd_L",
+          "translation": [
+            -2.88,
+            1.5695137,
+            2.1545987
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 16
+        },
+        {
+          "name": "Station_Outbd_R",
+          "translation": [
+            2.88,
+            1.5695137,
+            2.1545987
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "Gull",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 16
+        },
+        {
+          "name": "Station_Tip_L",
+          "translation": [
+            -4.001,
+            1.602,
+            2.21
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.057,
+            0.115,
+            0.18,
+            1.0
+          ],
+          "material_name": "DeepOcean",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 124
+        },
+        {
+          "name": "Station_Tip_R",
+          "translation": [
+            4.001,
+            1.602,
+            2.21
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.057,
+            0.115,
+            0.18,
+            1.0
+          ],
+          "material_name": "DeepOcean",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 124
+        },
+        {
+          "name": "TrailingEdgeFlap_L",
+          "translation": [
+            -0.811,
+            1.6097746,
+            2.6483893
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        },
+        {
+          "name": "TrailingEdgeFlap_R",
+          "translation": [
+            0.811,
+            1.6097746,
+            2.6483893
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Glacier",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 12
+        }
+      ],
+      "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
+      "total_triangles": 67722,
+      "texture_count": 3,
+      "max_texture_dim": 512,
+      "node_names": [
+        "Aileron_L",
+        "Aileron_R",
+        "Airframe",
+        "LandingGear_Main_L",
+        "LandingGear_Main_R",
+        "LandingGear_Nose",
+        "LeadingEdgeFlap_L",
+        "LeadingEdgeFlap_R",
+        "Rudder",
+        "SpeedBrake_L",
+        "SpeedBrake_R",
+        "Stabilator_L",
+        "Stabilator_R",
+        "Station_CL",
+        "Station_Inbd_L",
+        "Station_Inbd_R",
+        "Station_Outbd_L",
+        "Station_Outbd_R",
+        "Station_Tip_L",
+        "Station_Tip_R",
+        "TrailingEdgeFlap_L",
+        "TrailingEdgeFlap_R"
+      ]
+    },
+    "lod_reports": [
+      {
+        "level": 0,
+        "file": "fighter_proxy_lod0.glb",
+        "file_bytes": 2685612,
+        "total_triangles": 67722,
+        "texture_count": 3,
+        "max_texture_dim": 512,
+        "copyright_ok": true
+      },
+      {
+        "level": 1,
+        "file": "fighter_proxy_lod1.glb",
+        "file_bytes": 1059936,
+        "total_triangles": 19354,
+        "texture_count": 3,
+        "max_texture_dim": 512,
+        "copyright_ok": true
+      },
+      {
+        "level": 2,
+        "file": "fighter_proxy_lod2.glb",
+        "file_bytes": 568672,
+        "total_triangles": 7070,
+        "texture_count": 3,
+        "max_texture_dim": 512,
+        "copyright_ok": true
+      },
+      {
+        "level": 3,
+        "file": "fighter_proxy_lod3.glb",
+        "file_bytes": 374088,
+        "total_triangles": 3882,
+        "texture_count": 3,
+        "max_texture_dim": 512,
+        "copyright_ok": true
+      }
+    ],
+    "foley": null
+  },
+  "touched_files": [
+    "prototypes/p06_exterior_lod_terrain_patch/BUILD.md",
+    "prototypes/p06_exterior_lod_terrain_patch/RECEIPT.json",
+    "prototypes/p06_exterior_lod_terrain_patch/RECEIPT.md",
+    "prototypes/p06_exterior_lod_terrain_patch/asset_manifest.toml",
+    "prototypes/p06_exterior_lod_terrain_patch/browser.mjs",
+    "prototypes/p06_exterior_lod_terrain_patch/build_review.py",
+    "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod0.glb",
+    "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod1.glb",
+    "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod2.glb",
+    "prototypes/p06_exterior_lod_terrain_patch/fighter_proxy_lod3.glb",
+    "prototypes/p06_exterior_lod_terrain_patch/generate_fighter_proxy_lods.py",
+    "prototypes/p06_exterior_lod_terrain_patch/interchange.py",
+    "prototypes/p06_exterior_lod_terrain_patch/make_patch.py",
+    "prototypes/p06_exterior_lod_terrain_patch/review.css",
+    "prototypes/p06_exterior_lod_terrain_patch/review.js",
+    "prototypes/p06_exterior_lod_terrain_patch/review_fragment.html",
+    "prototypes/p06_exterior_lod_terrain_patch/review_packet.html",
+    "prototypes/p06_exterior_lod_terrain_patch/run_ue.py",
+    "prototypes/p06_exterior_lod_terrain_patch/sample_patch.py",
+    "prototypes/p06_exterior_lod_terrain_patch/sample_patch.rs",
+    "prototypes/p06_exterior_lod_terrain_patch/views.json"
+  ]
+}
