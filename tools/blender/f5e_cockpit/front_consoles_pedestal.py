@@ -398,15 +398,33 @@ class Panel:
                          (0.0, -10.5), (-4.0, -18.5), (-1.6, -18.5)]
             g.plate(part, "Guard arrow", (0, 0, top+.14), arrow_pts, .28, g.BONE)
         if hazard:
-            # Crisp black diagonal hazard stripes across top bridge per owner_19 ALE-40 FLARE JETTISON guard.
-            bw = w - 2*wall - .6
-            for sy in (-30.0, -21.5, -13.0):
-                stripe_pts = [(-bw/2, sy-2.0), (bw/2, sy+2.0), (bw/2, sy+4.8), (-bw/2, sy+.8)]
-                g.plate(part, "Hazard stripe", (0, 0, top+.12), stripe_pts, .24, g.SATIN)
+            # Split the enamel at the colour boundaries. One set of parallel
+            # planes in the parent's frame registers the print across all
+            # three pieces, including the rolled edges and the sloped end.
+            normal = Vector((.84, -1, .63))
+            pitch, ink = 12.7 * MM, 4.85 * MM
+            for piece in part.children:
+                mesh = piece.data
+                mesh.materials.append(g.SATIN)
+                bm = bmesh.new()
+                bm.from_mesh(mesh)
+                offset = normal.dot(piece.location) + 1.87 * MM
+                limits = [normal.dot(v.co) + offset for v in bm.verts]
+                for i in range(int(min(limits)//pitch), ceil(max(limits)/pitch)):
+                    for phase in (0, ink):
+                        plane = normal * ((i*pitch + phase - offset)/normal.length_squared)
+                        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces],
+                                               plane_co=plane, plane_no=normal, dist=1e-7)
+                for f in bm.faces:
+                    f.material_index = int((normal.dot(f.calc_center_median()) + offset) % pitch < ink)
+                assert all(e.is_manifold for e in bm.edges)
+                bm.to_mesh(mesh)
+                bm.free()
+                mesh.update()
         g.turn(self.root, "Hinge", hinge, [(1.75, -12), (1.75, 12)], g.STEEL, g.SIDE, 12)
 
     def bar_knob(self, x, y, angle=0, r=10.8, mat=None, key=None, span=120, stops=None):
-        """Chunky square-topped gray bar selector knob (AN/APQ-159 RANGE / MODE)."""
+        """Rounded cast bar with a dished skirt and a paint-filled groove."""
         g = self.g
         self.seat(x, y, r+1)
         parent = self.root
@@ -415,13 +433,144 @@ class Panel:
             bind(parent, key, "rotary", "z", span, stops or "0.0,1.0",
                  "rotary_detent" if stops else "rotary_smooth")
             x = y = 0
-        paint = mat or g.TUB
-        g.turn(parent, "Bar skirt", (x, y, 0), [(r, 0), (r, 3.8), (r*.86, 5.2)], paint, n=16)
+        if mat is None:
+            if not hasattr(self, "bar_paint"):
+                self.bar_paint = g.plain("Satin gray casting", (.204, .212, .222), .345, .26)
+            mat = self.bar_paint
+        g.turn(parent, "Bar skirt", (x, y, 0),
+               [(r+1, .1), (r+1.55, .52), (r+1.55, 2.5), (r+1.3, 2.96),
+                (r+.86, 3.15), (r+.25, 3.15), (r-.4, 2.75), (r-1.6, 2.75)], mat, n=24)
+        # Each cross-section is a soft rectangle with bowed ends. Two
+        # support loops roll the top over into a flat crown. Continue the
+        # same surface down into the recessed index to avoid a decal seam.
         basis = twist(angle)
-        bar = [(-5.8, -10.5), (5.8, -10.5), (6.2, 4.5), (4.2, 11.2), (-4.2, 11.2), (-6.2, 4.5)]
-        g.plate(parent, "Bar body", (x, y, 12.2), bar, 14.5, paint, 1.35, basis)
-        loc = Vector((x, y, 19.6)) + basis.col[1]*4.4
-        g.block(parent, "Bar index", loc, (1.45, 9.5, .28), g.BONE, basis=basis)
+        rings = [
+            # half width, half length, rise, end radius, forward offset
+            (7.2, 9.68, 2.1, 4.6, 0), (7.05, 9.68, 3.6, 4.5, 0),
+            (6.28, 9.58, 5.2, 4, 0), (5.83, 9.58, 15.9, 3.7, 0),
+            (5.94, 9.7, 18.42, 3.7, 0), (5.82, 9.6, 19.12, 3.6, 0),
+            (5.45, 9.25, 19.48, 3.35, 0), (4.86, 8.65, 19.56, 3.0, 0),
+            (.82, 3.92, 19.56, .68, 4.2), (.61, 3.71, 19.29, .47, 4.2)]
+        coords = []
+        for width, length, height, radius, shift in rings:
+            for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+                for a in (0, 30, 60, 90):
+                    arc = radians(90*i+a)
+                    u = sx*(width-radius) + radius*cos(arc)
+                    v = sy*(length-radius) + radius*sin(arc)
+                    coords.append(basis @ Vector((u*(1-.065*v/length), v+shift, height)))
+        ridge = g.mesh_part(parent, "Cast ridge", (x, y, 0), coords,
+                            g.strip_faces(16, len(rings)), mat, smooth=True)
+        ridge.data.materials.append(g.BONE)
+        for face in ridge.data.polygons:
+            if min(face.vertices) >= len(coords)-32:
+                face.use_smooth = False
+                face.material_index = int(min(face.vertices) >= len(coords)-16)
+
+    def palm_casting(self, ctrl):
+        """Loft transverse stations with the wheel well in the cage itself."""
+        g = self.g
+        wheel = (16.5, 29.0, 36.5)
+        # Width stations, fore/aft fullness, crown height, pocket depth.
+        # Tighter pairs support the end fillets and the two rolled lips.
+        stations = [
+            (-26.0, .72, .60, 0), (-25.8, .911, .81, 0), (-23.6, .981, .96, 0),
+            (-17, 1.004, 1.043, 0), (-4, 1.018, 1.088, 0), (6, 1.012, 1.069, 0),
+            (10.9, 1.005, 1.044, 0), (12.0, 1.003, 1.037, 0), (12.1, 1.003, 1.036, 1),
+            (12.9, 1.001, 1.030, 1), (20.1, .983, .967, 1), (20.9, .981, .958, 1),
+            (21.0, .98, .957, 0), (22.1, .976, .945, 0), (24.8, .945, .90, 0),
+            (26.1, .848, .80, 0), (26.2, .66, .62, 0)]
+        # Coordinates along the bevel and normal to it. The two sides of
+        # the recess share the same transverse sections as the palm dome.
+        well = [(-13.2, 0), (-11.65, 0), (-11.45, 4), (-9.25, 8.1),
+                (-5.4, 11.25), (0, 12.6), (5.4, 11.25), (9.25, 8.1),
+                (11.45, 4), (11.65, 0), (13.2, 0)]
+        rings = []
+        for x, fullness, crown, recess in stations:
+            section = [(-35, .12), (-39.5, .24), (-41, 4), (-41.6, 21),
+                       (-38, 33), (-28, 43.2), (-14, 48), (4, 49.6), (15, 48.5)]
+            for along, depth in well:
+                inset = depth * recess
+                section.append((wheel[1]+(along-inset)*2**-.5, wheel[2]-(along+inset)*2**-.5))
+            section.extend([(39.8, 21.8), (40.3, 5), (39.2, .2), (34, .12)])
+            ring = []
+            for y, z in section:
+                flank = x*(1-.075*max(0, 1-z/18) - .042*max(0, -y/40)**2)
+                ring.append(Vector((flank, y*fullness, 22+(z-22)*crown))*MM)
+            rings.append(ring)
+        enamel = g.plain("Palm casting enamel", (.012, .0135, .016), .44, .17)
+        palm = loft_station_profiles("Palm housing", rings, subd_levels=1, material=enamel, parent=ctrl)
+        g.project(palm)
+
+        # Small polished breaks separate the dark seat, hex flats and
+        # turned lip. All details stay in the original local pivot frames.
+        def lathe(name, center, profile, paint, hollow=False):
+            # Spend 24 segments on the highlights visible in this close-up.
+            # The shared assembly tessellator caps small fittings at 12.
+            verts = [(depth, r*cos(radians(a)), r*sin(radians(a)))
+                     for r, depth in profile for a in range(0, 360, 15)]
+            return g.mesh_part(ctrl, name, center, verts, g.strip_faces(24, len(profile), hollow),
+                               paint, smooth=True)
+
+        socket = (25.2, 6.0, 27.0)
+        g.turn(ctrl, "Socket seat", socket, [(7.45, -.9), (7.45, .8), (7.13, 1.2)],
+               g.RUBBER, g.SIDE, 16)
+        nut = g.turn(ctrl, "Bezel flats", socket,
+                     [(6.97, 1.06), (6.97, 2.18), (6.48, 2.58)], g.STEEL, g.SIDE, 6)
+        for face in nut.data.polygons:
+            face.use_smooth = False
+        lathe("Turned bezel", socket, [(5.8, 2.43), (5.8, 3.36), (5.61, 3.73),
+              (5.32, 3.89), (4.47, 3.89), (4.21, 3.64), (4.21, 2.43)], g.NICKEL, hollow=True)
+        red = g.plain("Satin red cap", (.54, .014, .009), .32, .04)
+        acq = lathe("radar_acq_btn", (27.6, 6.0, 27.0),
+                    [(3.92, -.8), (3.92, 3.75), (3.82, 4.16), (3.49, 4.49),
+                     (2.74, 4.72), (1.36, 4.9), (.35, 4.94)], red)
+        acq["ocs_travel_mm"] = -1.8
+        bind(acq, "radar_acq_btn", "momentary", "x", 0, "0.0,1.0", "pushbutton_momentary")
+        elev = self.thumbwheel(ctrl, wheel, n=32, tooth=.28)
+        bind(elev, "radar_elev_wheel", "rotary", "x", 180.0, "0.0,1.0", "rotary_smooth")
+
+    def thumbwheel(self, ctrl, center, *, n, tooth):
+        # Keep each end perfectly circular. Only the central tread gets
+        # a valley halfway between consecutive stations of the rim.
+        g = self.g
+        vertices, faces = [], []
+
+        def ring(x, radius, fluted=False):
+            count = 2*n if fluted else n
+            start = len(vertices)
+            for i in range(count):
+                a = radians(360*i/count)
+                r = radius - (tooth if fluted and i%2 else 0)
+                vertices.append((x, r*cos(a), r*sin(a)))
+            return [start+i for i in range(count)]
+
+        def end_face(side):
+            inner = ring(side*3.37, 6.85)
+            lip = ring(side*3.6, 7.36)
+            edge = ring(side*3.6, 8.94)
+            tread = ring(side*3.0, 9.65, True)
+            faces.append(inner)
+            for i in range(n):
+                j = (i+1) % n
+                faces.extend([(inner[i], inner[j], lip[j], lip[i]),
+                              (lip[i], lip[j], edge[j], edge[i]),
+                              (edge[i], edge[j], tread[2*i+1]),
+                              (edge[i], tread[2*i+1], tread[2*i]),
+                              (edge[j], tread[2*j], tread[2*i+1])])
+            return tread
+
+        left, right = end_face(-1), end_face(1)
+        for i in range(2*n):
+            j = (i+1) % (2*n)
+            faces.append((left[i], left[j], right[j], right[i]))
+        gray = g.plain("Knurled gray aluminum", (.165, .181, .197), .35, .44)
+        wheel = g.mesh_part(ctrl, "radar_elev_wheel", center, vertices, faces, gray)
+        # Smooth the triangular transition to the circular end faces only.
+        # Keep a sharp normal break between consecutive flutes.
+        for face in wheel.data.polygons:
+            face.use_smooth = len(face.vertices) == 3
+        return wheel
 
     def knob(self, x, y, angle=0, r=11.43, mat=None, key=None, ticks=0, span=250, stops=None):
         g = self.g
@@ -543,16 +692,7 @@ def consoles(atlas):
             p.box(-29, 0, 2.0, 56, 86, 4.0, g.RUBBER, 1.2)
             ctrl = bind(g.pivot("radar_tdc_hand_ctrl", p.root, (-29, 0, 4.0)),
                         "radar_tdc_hand_ctrl", "axis_lever", "x", 16.0, "0.0,0.5,1.0", "axis_mechanical")
-            palm_profile = [(-39, 0), (-41, 22), (-26, 44), (10, 49), (37, 23), (39, 0)]
-            g.plate(ctrl, "Palm housing", (0, 0, 0), palm_profile, 51.0, g.SATIN, 3.6, g.SIDE)
-            g.turn(ctrl, "ACQ collar", (25.2, 6.0, 27.0), [(6.0, -1.5), (6.0, 2.4), (5.0, 3.6)], g.STEEL, g.SIDE, 16)
-            acq = g.turn(ctrl, "radar_acq_btn", (27.6, 6.0, 27.0),
-                         [(4.0, -1.0), (4.0, 4.2), (3.4, 4.8)], g.RED, g.SIDE, 14)
-            acq["ocs_travel_mm"] = -1.8
-            bind(acq, "radar_acq_btn", "momentary", "x", 0, "0.0,1.0", "pushbutton_momentary")
-            elev = g.turn(ctrl, "radar_elev_wheel", (16.5, 29.0, 36.5),
-                          [(10.2, -3.6), (10.2, 3.6)], g.TUB, g.SIDE, 20, tooth=.72)
-            bind(elev, "radar_elev_wheel", "rotary", "x", 180.0, "0.0,1.0", "rotary_smooth")
+            p.palm_casting(ctrl)
             p.finish()
             p = next_panel("Programmer", 8)
             p.label("CHAFF", -38, 32, 3.3)

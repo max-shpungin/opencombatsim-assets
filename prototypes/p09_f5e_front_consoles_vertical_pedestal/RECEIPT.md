@@ -1,17 +1,17 @@
 # Prototype Completion Receipt — P-09: Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-09` (base `main` @ `eb01d21`)
-- **Completed (UTC)**: `2026-12-16T22:33:56+00:00`
+- **Branch**: `proto/p-09` (base `main` @ `716fb9f`)
+- **Completed (UTC)**: `2026-12-16T22:49:16+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (5718.0 KB)
+- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6481.4 KB)
 
 ## Plain-English Summary
-Completed F-5E front consoles, vertical panels, and 1986 USAF pedestal with all 5 hollow 105-deg MS25224 guards over separate toggles (including GUNS MSL & CAMR with white arrow and striped ALE-40 FLARE JETTISON), chunky AN/APQ-159 palm hand controller with ACQ/ELEV and square-topped RANGE/MODE bar knobs, full Left Vertical armament & MISSILE VOLUME wiring, 20 individual caution tiles, +30 mm vertical-panel clearance ahead of Console_left, 141 interactive controls, 28 static primitives, and 4.31 MB GLB.
+Sculpted the palm housing and recessed wheel pocket, refined the knurl, bezel and selector bars, and replaced floating stripes with flush two-tone enamel.
 
 ## Owner Notes & Findings
-All 141 controls wired and click-pickable in review_packet.html (zero blocklists). 25,970 sampled BVHTree pose pairs confirmed all 5 hollow guards clear their inner bats and Console_left. 58,910 tris, 28 static primitives, 4,310,204 bytes (Console_Normal 2048px, Console_Color 4096px), 15/15 mating transforms preserved.
+Only six meshes changed across the three requested assemblies. All 141 control bindings, 160 node transforms, five hollow guards, six texture images and click-picking code are preserved from 75547f9. Blender passed 25,970 clearance samples. The GLB uses 64,706 triangles, 28 static primitives and 4,460,332 bytes. The offline packet includes a WebGL close-up. This was a visual pass with no UE5 or FFI changes.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

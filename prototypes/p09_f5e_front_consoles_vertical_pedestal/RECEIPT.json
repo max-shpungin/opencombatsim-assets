@@ -4,20 +4,20 @@
   "title": "Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)",
   "asset_class": "cockpit",
   "branch": "proto/p-09",
-  "base_main_sha": "eb01d21",
-  "completed_utc": "2026-12-16T22:33:56+00:00",
+  "base_main_sha": "716fb9f",
+  "completed_utc": "2026-12-16T22:49:16+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
-  "review_packet_bytes": 5855201,
-  "summary": "Completed F-5E front consoles, vertical panels, and 1986 USAF pedestal with all 5 hollow 105-deg MS25224 guards over separate toggles (including GUNS MSL & CAMR with white arrow and striped ALE-40 FLARE JETTISON), chunky AN/APQ-159 palm hand controller with ACQ/ELEV and square-topped RANGE/MODE bar knobs, full Left Vertical armament & MISSILE VOLUME wiring, 20 individual caution tiles, +30 mm vertical-panel clearance ahead of Console_left, 141 interactive controls, 28 static primitives, and 4.31 MB GLB.",
-  "owner_notes": "All 141 controls wired and click-pickable in review_packet.html (zero blocklists). 25,970 sampled BVHTree pose pairs confirmed all 5 hollow guards clear their inner bats and Console_left. 58,910 tris, 28 static primitives, 4,310,204 bytes (Console_Normal 2048px, Console_Color 4096px), 15/15 mating transforms preserved.",
+  "review_packet_bytes": 6636957,
+  "summary": "Sculpted the palm housing and recessed wheel pocket, refined the knurl, bezel and selector bars, and replaced floating stripes with flush two-tone enamel.",
+  "owner_notes": "Only six meshes changed across the three requested assemblies. All 141 control bindings, 160 node transforms, five hollow guards, six texture images and click-picking code are preserved from 75547f9. Blender passed 25,970 clearance samples. The GLB uses 64,706 triangles, 28 static primitives and 4,460,332 bytes. The offline packet includes a WebGL close-up. This was a visual pass with no UE5 or FFI changes.",
   "validator_summary": {
     "asset_id": "f5e_front_consoles_pedestal",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 \u00b7 Front consoles and pedestal \u00b7 USAF 1986",
     "primary_file": "f5e_front_consoles_pedestal.glb",
-    "file_bytes": 4310204,
+    "file_bytes": 4460332,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -4321,7 +4321,7 @@
           "control_id": "flare_jettison_guard",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 228
+          "triangle_count": 404
         },
         {
           "name": "flare_jettison_guard",
@@ -4351,7 +4351,7 @@
           "control_id": "flare_jettison_guard",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 36
+          "triangle_count": 300
         },
         {
           "name": "flare_jettison_sw",
@@ -7012,16 +7012,16 @@
             1.0
           ],
           "color_rgba": [
-            0.104,
-            0.119,
-            0.133,
+            0.204,
+            0.212,
+            0.222,
             1.0
           ],
-          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "material_name": "Satin gray casting",
           "control_id": "radar_mode_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 152
+          "triangle_count": 682
         },
         {
           "name": "radar_mode_knob",
@@ -7051,7 +7051,7 @@
           "control_id": "radar_mode_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 12
+          "triangle_count": 14
         },
         {
           "name": "radar_range_knob",
@@ -7072,16 +7072,16 @@
             1.0
           ],
           "color_rgba": [
-            0.104,
-            0.119,
-            0.133,
+            0.204,
+            0.212,
+            0.222,
             1.0
           ],
-          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "material_name": "Satin gray casting",
           "control_id": "radar_range_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 152
+          "triangle_count": 682
         },
         {
           "name": "radar_range_knob",
@@ -7111,7 +7111,7 @@
           "control_id": "radar_range_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 12
+          "triangle_count": 14
         },
         {
           "name": "radar_acq_btn",
@@ -7132,16 +7132,16 @@
             1.0
           ],
           "color_rgba": [
-            0.342,
-            0.011,
-            0.013,
+            0.54,
+            0.014,
+            0.009,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
+          "material_name": "Satin red cap",
           "control_id": "radar_acq_btn",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 68
+          "triangle_count": 332
         },
         {
           "name": "radar_elev_wheel",
@@ -7162,16 +7162,16 @@
             1.0
           ],
           "color_rgba": [
-            0.104,
-            0.119,
-            0.133,
+            0.165,
+            0.181,
+            0.197,
             1.0
           ],
-          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "material_name": "Knurled gray aluminum",
           "control_id": "radar_elev_wheel",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 76
+          "triangle_count": 636
         },
         {
           "name": "radar_tdc_hand_ctrl",
@@ -7193,15 +7193,45 @@
           ],
           "color_rgba": [
             0.012,
-            0.013,
-            0.015,
+            0.0135,
+            0.016,
             1.0
           ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
+          "material_name": "Palm casting enamel",
           "control_id": "radar_tdc_hand_ctrl",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 68
+          "triangle_count": 3168
+        },
+        {
+          "name": "radar_tdc_hand_ctrl",
+          "translation": [
+            -0.38400003,
+            -0.5064,
+            -0.19473751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.004,
+            0.005,
+            0.007,
+            1.0
+          ],
+          "material_name": "Black rubber",
+          "control_id": "radar_tdc_hand_ctrl",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 92
         },
         {
           "name": "radar_tdc_hand_ctrl",
@@ -7230,8 +7260,38 @@
           "material_name": "CADMIUM_CHROMATE_STEEL",
           "control_id": "radar_tdc_hand_ctrl",
           "seat_id": 0,
-          "primitive_index": 1,
-          "triangle_count": 92
+          "primitive_index": 2,
+          "triangle_count": 32
+        },
+        {
+          "name": "radar_tdc_hand_ctrl",
+          "translation": [
+            -0.38400003,
+            -0.5064,
+            -0.19473751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.46,
+            0.43,
+            0.37,
+            1.0
+          ],
+          "material_name": "Turned nickel",
+          "control_id": "radar_tdc_hand_ctrl",
+          "seat_id": 0,
+          "primitive_index": 3,
+          "triangle_count": 336
         },
         {
           "name": "cabin_press_guard",
@@ -8735,7 +8795,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 58910,
+      "total_triangles": 64706,
       "texture_count": 6,
       "max_texture_dim": 4096,
       "node_names": [
