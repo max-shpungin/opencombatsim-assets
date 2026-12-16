@@ -103,19 +103,29 @@ def build_ms24523_toggle(
     axis: str = "x",
     parent=None,
     sound_profile: str | None = "bat_toggle_snap",
+    exposed_bushing_mm: float = 4.2,
 ):
-    """Build an exact-dimension MS24523 / MS27407 bushing + hex nut + hinge-pivoted bat actuator."""
+    """Build an exact-dimension MS24523 / MS27407 flat hex nut + smooth round collar + hinge-pivoted bat actuator."""
     import bpy
 
     sw = load_mil_std_specs()["switches_mil_s_3950"]["ms24523_bat_toggle"]
     steel_mat = make_ams_std_595_material("CADMIUM_CHROMATE_STEEL")
 
-    # Static bushing + 9/16 in hex mounting nut
+    # Static 9/16 in flat hex mounting nut (segs=6) + separate smooth round threaded collar (segs=12)
     r_bush = float(sw["bushing_outer_diameter_mm"]) * 0.5
-    h_bush = float(sw["bushing_protrusion_mm"])
+    h_bush = max(3.2, float(exposed_bushing_mm))
+    h_nut = min(2.0, h_bush * 0.5)
     r_nut = float(sw["hex_nut_across_flats_mm"]) * 0.55
-    bm_base = _lathe_profile_bmesh([(r_nut, 0.0), (r_nut, 2.4), (r_bush, 2.5), (r_bush, h_bush), (r_bush * 0.55, h_bush)], segs=6)
+    bm_base = _lathe_profile_bmesh([(r_nut, 0.0), (r_nut, h_nut - 0.25), (r_nut * 0.94, h_nut), (r_bush * 0.95, h_nut)], segs=6, cap_top=False)
+    for f in bm_base.faces:
+        f.smooth = False
+    bm_collar = _lathe_profile_bmesh([(r_bush, h_nut - 0.1), (r_bush, h_bush - 0.2), (r_bush * 0.92, h_bush), (r_bush * 0.55, h_bush)], segs=12, cap_top=True)
     base_mesh = bpy.data.meshes.new(f"{name}_BushingMesh")
+    collar_mesh = bpy.data.meshes.new(f"{name}_CollarTmp")
+    bm_collar.to_mesh(collar_mesh)
+    bm_collar.free()
+    bm_base.from_mesh(collar_mesh)
+    bpy.data.meshes.remove(collar_mesh)
     bm_base.to_mesh(base_mesh)
     bm_base.free()
     base_obj = bpy.data.objects.new(f"{name}_Bushing", base_mesh)
@@ -138,7 +148,7 @@ def build_ms24523_toggle(
             (r_tip, h_bat - r_tip * 0.45),
             (r_tip * 0.62, h_bat - r_tip * 0.08),
         ],
-        segs=20,
+        segs=12,
         cap_top=True,
         cap_bot=True,
     )

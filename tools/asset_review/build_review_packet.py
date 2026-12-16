@@ -318,6 +318,15 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     width: 100%; accent-color: var(--emerald); cursor: pointer; margin: 4px 0;
   }}
   .ctrl-pills {{ display: flex; gap: 5px; flex-wrap: wrap; }}
+  .ctrl-filter-bar {{
+    display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }}
+  .ctrl-search {{
+    width: 100%; padding: 5px 8px; border-radius: 5px; border: 1px solid var(--border);
+    background: var(--bg-0); color: var(--text-0); font-family: var(--font-mono); font-size: 11px;
+  }}
+  .ctrl-search:focus {{ outline: none; border-color: var(--emerald); }}
   .kv-grid {{
     display: grid; grid-template-columns: 118px 1fr; gap: 5px 8px; font-size: 11px;
   }}
@@ -440,6 +449,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           <h3 class="section-title" style="margin:0;">Interactive ocs_control_id</h3>
           <button type="button" class="pill" id="btn-reset-controls">Reset All</button>
         </div>
+        <div id="controls-filter"></div>
         <div id="controls-list"></div>
       </div>
 
@@ -944,6 +954,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     target: [0, 0.55, 0],
     selectedControlId: null,
     controlValues: {{}},
+    controlFilterKind: "all",
+    controlSearch: "",
     compareMode: "split",
     slotAImg: PAYLOAD.browser_shot || null,
     slotBImg: PAYLOAD.ue5_shot || null,
@@ -1174,6 +1186,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
 
   function updateSceneWorldMatrices(scene) {{
+    if (!scene) return;
     const visit = (idx, parentMat) => {{
       const nd = scene.nodes[idx];
       let local;
@@ -1187,9 +1200,20 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           const val = state.controlValues[cid];
           const kind = nd.extras.ocs_control_kind || "momentary";
           const axis = nd.extras.ocs_axis || "x";
-          const rangeDeg = Number(nd.extras.ocs_range_deg ?? (kind === "momentary" ? 0 : 35));
+          const rawRange = nd.extras.ocs_range_deg;
+          const hasExplicitRange = rawRange !== undefined && rawRange !== null && rawRange !== "" && Number.isFinite(Number(rawRange));
+          const defaultRange = kind === "momentary" ? 0 : kind === "guard" ? 105 : 35;
+          const rangeDeg = hasExplicitRange ? Number(rawRange) : defaultRange;
           if (kind === "momentary") {{
-            t[2] += val > 0.5 ? 0.012 : 0.0;
+            if (hasExplicitRange && rangeDeg !== 0) {{
+              const dq = quatFromAxisAngle(axis, (val * rangeDeg * Math.PI) / 180);
+              q = quatMul(q, dq);
+            }} else {{
+              t[2] += val > 0.5 ? 0.012 : 0.0;
+            }}
+          }} else if (kind === "guard" && rangeDeg !== 0) {{
+            const dq = quatFromAxisAngle(axis, (val * rangeDeg * Math.PI) / 180);
+            q = quatMul(q, dq);
           }} else if (kind !== "indicator_lamp" && rangeDeg !== 0) {{
             const norm = kind === "toggle_3pos" ? (val - 1.0) : (val - 0.5) * 2.0;
             const dq = quatFromAxisAngle(axis, (norm * rangeDeg * 0.5 * Math.PI) / 180);
@@ -1284,6 +1308,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     btn.addEventListener("click", () => {{
       state.lodIndex = idx;
       lodGroup.querySelectorAll("button.pill").forEach((b, j) => b.classList.toggle("active", j === idx));
+      updateSceneWorldMatrices(activeScene());
       state.dirty = true;
       updateHud();
     }});
@@ -1322,6 +1347,65 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }});
 
   // Interactive ocs_control_id panel
+  function controlFilterMatches(ctrl) {{
+    const fk = state.controlFilterKind;
+    if (fk === "switches" && !["toggle_2pos", "toggle_3pos", "momentary"].includes(ctrl.control_kind)) return false;
+    if (fk === "knobs" && ctrl.control_kind !== "rotary") return false;
+    if (fk === "guards" && ctrl.control_kind !== "guard") return false;
+    if (fk === "levers" && ctrl.control_kind !== "axis_lever") return false;
+    if (fk === "lamps" && ctrl.control_kind !== "indicator_lamp") return false;
+    const q = (state.controlSearch || "").trim().toLowerCase();
+    if (q && !String(ctrl.control_id || "").toLowerCase().includes(q) && !String(ctrl.control_kind || "").toLowerCase().includes(q)) return false;
+    return true;
+  }}
+
+  function renderControlsFilter() {{
+    const fhost = document.getElementById("controls-filter");
+    if (!fhost) return;
+    if (PAYLOAD.controls.length <= 15) {{
+      fhost.innerHTML = "";
+      return;
+    }}
+    fhost.innerHTML = "";
+    const bar = document.createElement("div");
+    bar.className = "ctrl-filter-bar";
+    const search = document.createElement("input");
+    search.type = "text";
+    search.className = "ctrl-search";
+    search.placeholder = `Filter ${{PAYLOAD.controls.length}} controls...`;
+    search.value = state.controlSearch;
+    search.addEventListener("input", () => {{
+      state.controlSearch = search.value;
+      renderControlsPanel();
+    }});
+    bar.appendChild(search);
+    const pills = document.createElement("div");
+    pills.className = "ctrl-pills";
+    const cats = [
+      ["all", "All"],
+      ["switches", "Switches"],
+      ["knobs", "Knobs"],
+      ["guards", "Guards"],
+      ["levers", "Levers"],
+      ["lamps", "Lamps"],
+    ];
+    for (const [key, lbl] of cats) {{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (state.controlFilterKind === key ? " active" : "");
+      b.textContent = lbl;
+      b.addEventListener("click", () => {{
+        state.controlFilterKind = key;
+        pills.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        renderControlsPanel();
+      }});
+      pills.appendChild(b);
+    }}
+    bar.appendChild(pills);
+    fhost.appendChild(bar);
+  }}
+
   function renderControlsPanel() {{
     const host = document.getElementById("controls-list");
     host.innerHTML = "";
@@ -1329,16 +1413,21 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       host.innerHTML = '<div class="card"><div class="ctrl-meta">Zero interactive <code>ocs_control_id</code> nodes declared on this asset class.</div></div>';
       return;
     }}
-    const seats = [...new Set(PAYLOAD.controls.map((c) => c.seat_id))].sort((a, b) => a - b);
+    const visibleControls = PAYLOAD.controls.filter(controlFilterMatches);
+    if (!visibleControls.length) {{
+      host.innerHTML = '<div class="card"><div class="ctrl-meta">No controls match the active filter.</div></div>';
+      return;
+    }}
+    const seats = [...new Set(visibleControls.map((c) => c.seat_id))].sort((a, b) => a - b);
     for (const seat of seats) {{
       const sec = document.createElement("div");
       sec.className = "section-title";
       sec.style.marginTop = "8px";
       sec.textContent = seat === 0 ? "Seat 0 · Pilot" : seat === 1 ? "Seat 1 · WSO / RIO" : `Seat ${{seat}}`;
       host.appendChild(sec);
-      for (const ctrl of PAYLOAD.controls.filter((c) => c.seat_id === seat)) {{
+      for (const ctrl of visibleControls.filter((c) => c.seat_id === seat)) {{
         if (!Object.prototype.hasOwnProperty.call(state.controlValues, ctrl.control_id)) {{
-          state.controlValues[ctrl.control_id] = ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary" ? 0.5 : 0;
+          state.controlValues[ctrl.control_id] = defaultControlValue(ctrl);
         }}
         const row = document.createElement("div");
         row.className = "ctrl-row" + (state.selectedControlId === ctrl.control_id ? " selected" : "");
@@ -1405,7 +1494,11 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         }} else {{
           const pills = document.createElement("div");
           pills.className = "ctrl-pills";
-          const labels = ctrl.control_kind === "indicator_lamp" ? ["OFF", "LIT"] : ["OFF / 0", "ON / 1"];
+          const labels = ctrl.control_kind === "indicator_lamp"
+            ? ["OFF", "LIT"]
+            : ctrl.control_kind === "guard"
+              ? ["CLOSED", "OPEN"]
+              : ["OFF / 0", "ON / 1"];
           labels.forEach((lbl, val) => {{
             const b = document.createElement("button");
             b.type = "button";
@@ -1425,7 +1518,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
   document.getElementById("btn-reset-controls").addEventListener("click", () => {{
     for (const c of PAYLOAD.controls) {{
-      state.controlValues[c.control_id] = c.control_kind === "axis_lever" || c.control_kind === "rotary" ? 0.5 : 0;
+      state.controlValues[c.control_id] = defaultControlValue(c);
     }}
     state.selectedControlId = null;
     updateSceneWorldMatrices(activeScene());
@@ -1716,15 +1809,32 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         if (nd.mesh < 0) continue;
         const cid = nd.extras?.ocs_control_id;
         const isSel = cid && cid === state.selectedControlId ? 1.0 : 0.0;
-        const isLampLit = cid && nd.extras?.ocs_control_kind === "indicator_lamp" && state.controlValues[cid] > 0.5;
+        const isLamp = cid && nd.extras?.ocs_control_kind === "indicator_lamp";
+        const isLampLit = isLamp && state.controlValues[cid] > 0.5;
+        const prims = sc.meshes[nd.mesh];
+        const hasEmissivePrim = isLamp && prims.some((p) => Math.max(p.material.emissive[0], p.material.emissive[1], p.material.emissive[2]) > 0.05);
+        const hasBrightPrim = isLamp && !hasEmissivePrim && prims.some((p) => Math.max(p.material.baseColor[0], p.material.baseColor[1], p.material.baseColor[2]) > 0.12);
         gl.uniformMatrix4fv(locModel, false, nd.worldMat);
-        for (const pr of sc.meshes[nd.mesh]) {{
+        for (const pr of prims) {{
           const m = pr.material;
           if (opaquePass === m.alphaBlend) continue;
           gl.uniform4fv(locBase, m.baseColor);
           gl.uniform1f(locMetal, m.metallic);
           gl.uniform1f(locRough, m.roughness);
-          const emis = isLampLit ? [0.25, 0.95, 0.55] : m.emissive;
+          const eMax = Math.max(m.emissive[0], m.emissive[1], m.emissive[2]);
+          const bMax = Math.max(m.baseColor[0], m.baseColor[1], m.baseColor[2]);
+          const isLens = isLamp && (hasEmissivePrim ? eMax > 0.05 : hasBrightPrim ? bMax > 0.12 : prims.length === 1);
+          let emis = isLens && !isLampLit ? [m.emissive[0] * 0.12, m.emissive[1] * 0.12, m.emissive[2] * 0.12] : m.emissive;
+          if (isLens && isLampLit) {{
+            if (eMax > 0.05) {{
+              const gain = Math.max(1.0, 1.35 / eMax);
+              emis = [Math.min(1.5, m.emissive[0] * gain), Math.min(1.5, m.emissive[1] * gain), Math.min(1.5, m.emissive[2] * gain)];
+            }} else if (bMax > 0.12) {{
+              emis = [m.baseColor[0] * 1.15, m.baseColor[1] * 1.15, m.baseColor[2] * 1.15];
+            }} else {{
+              emis = [0.95, 0.72, 0.18];
+            }}
+          }}
           gl.uniform3fv(locEmis, emis);
           gl.uniform1f(locHi, isSel);
           gl.uniform1f(locHasTan, pr.hasTangent ? 1.0 : 0.0);
@@ -1772,8 +1882,21 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     requestAnimationFrame(loop);
   }}
 
+  function defaultControlValue(ctrl) {{
+    if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") return 0.5;
+    if (ctrl.control_kind === "toggle_3pos") return 1;
+    return 0;
+  }}
+  for (const c of PAYLOAD.controls) {{
+    state.controlValues[c.control_id] = defaultControlValue(c);
+  }}
+  for (const sc of state.scenes) {{
+    updateSceneWorldMatrices(sc);
+  }}
+
   window.addEventListener("resize", () => {{ state.dirty = true; }});
   applyCameraPreset("hero");
+  renderControlsFilter();
   renderControlsPanel();
   renderCompareStage();
   renderAudioPanel();
