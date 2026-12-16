@@ -1,0 +1,47 @@
+"""Shared clean-room modular Blender package and canonical datum constants for Northrop F-5E / F-5F cockpits.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+
+Each Batch 2 modular cockpit task (`P-08`, `P-09`, `P-10`, `P-11`) authors its own dedicated submodule
+here (`front_main_panel.py`, `front_consoles_pedestal.py`, `tub_canopy_seat.py`, `rear_station_f5f.py`)
+WITHOUT modifying this `__init__.py` so parallel prototype branches merge cleanly into `P-11`.
+
+Authoring Frame: Blender metric (`1 BU = 1.0 m`), `+X` Right, `+Y` Forward, `+Z` Up.
+Datum Origin `(0.0, 0.0, 0.0)`: Front Pilot Design Eye (`ocs_seat_id = 0`).
+"""
+
+from __future__ import annotations
+
+# Canonical Seat Design-Eye Datums (meters, relative to Front Pilot Design Eye)
+DESIGN_EYE_FRONT_M: tuple[float, float, float] = (0.0, 0.0, 0.0)
+DESIGN_EYE_REAR_M: tuple[float, float, float] = (0.0, -1.430, 0.130)
+REAR_STATION_OFFSET_M: tuple[float, float, float] = (0.0, -1.430, 0.130)
+
+# Canonical Front Cockpit Sub-Assembly Origins (exact match with P-02 f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml)
+GEAR_SUBPANEL_ORIGIN_M: tuple[float, float, float] = (-0.245, 0.685, -0.225)
+FLAP_WINDOW_ORIGIN_M: tuple[float, float, float] = (-0.180, 0.695, -0.060)
+THROTTLE_QUADRANT_ORIGIN_M: tuple[float, float, float] = (-0.355, 0.390, -0.345)
+
+# Reserved Main-Panel Cutout Half-Extents (X, Z in meters) owned by P-09 (P-08 leaves these bays open for P-11)
+GEAR_SUBPANEL_CUTOUT_HALF_XZ_M: tuple[float, float] = (0.046, 0.071)
+FLAP_WINDOW_CUTOUT_HALF_XZ_M: tuple[float, float] = (0.026, 0.023)
+
+# Canonical Front Cockpit Reference Planes & Bay Datums (meters)
+MAIN_PANEL_Y_M: float = 0.700
+GLARESHIELD_LIP_Z_M: float = -0.105
+CONSOLE_LEFT_X_M: float = -0.355
+CONSOLE_RIGHT_X_M: float = 0.355
+CONSOLE_TOP_Z_M: float = -0.345
+CONSOLE_RAIL_WIDTH_M: float = 0.14605  # Exact MS25212 Type I 5.750 in rail width
+PEDESTAL_ORIGIN_M: tuple[float, float, float] = (0.0, 0.560, -0.420)
+FRONT_STICK_PIVOT_M: tuple[float, float, float] = (0.0, 0.295, -0.620)
+RUDDER_PEDAL_PLANE_Y_M: float = 0.840
+SEAT_SRP_FRONT_M: tuple[float, float, float] = (0.0, -0.040, -0.670)
+
+# Per-Module Asset Ceilings (preserving ocs-sdk AssetClass::Cockpit ceiling: <= 250k tris, <= 24 textures, <= 20 MB)
+MODULE_BUDGETS: dict[str, dict[str, int]] = {
+    "P-08": {"max_triangles": 45_000, "max_textures": 6, "max_file_bytes": 4 * 1024 * 1024},
+    "P-09": {"max_triangles": 65_000, "max_textures": 6, "max_file_bytes": 5 * 1024 * 1024},
+    "P-10": {"max_triangles": 45_000, "max_textures": 3, "max_file_bytes": 3 * 1024 * 1024},
+    "P-11": {"max_triangles": 250_000, "max_textures": 24, "max_file_bytes": 20 * 1024 * 1024},
+}

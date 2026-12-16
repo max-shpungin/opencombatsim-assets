@@ -318,6 +318,7 @@ def main() -> int:
         "dir": task["dir"],
         "asset_class": task.get("asset_class"),
         "summary": task.get("summary"),
+        "spec_control_ids": task.get("spec_control_ids"),
         "ref_packs": resolved_ref_packs,
         "ue5_scope": task.get("ue5_scope"),
         "ue5_environment": ue5_info,
@@ -343,6 +344,8 @@ def main() -> int:
         print(f"Directory:  {brief['dir']}")
         print(f"Class:      {brief['asset_class']}")
         print(f"Goal:       {brief['summary']}")
+        if brief.get("spec_control_ids"):
+            print(f"Spec Scope: {', '.join(brief['spec_control_ids'])}")
         if resolved_ref_packs:
             print("Visual & Dimensional Reference Packs (READ & INSPECT BEFORE MODELING):")
             for rp in resolved_ref_packs:

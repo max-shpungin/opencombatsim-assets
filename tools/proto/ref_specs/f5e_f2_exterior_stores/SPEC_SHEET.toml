@@ -13,22 +13,68 @@ finishes = { cockpit_tub = "FS_36231_DARK_GULL_GRAY", radome_antiglare = "FS_370
 assembly_id = "f5e_fuselage_wing_empennage"
 cockpit_offset_from_design_eye_m = [0.0, -3.85, -0.62]
 envelope_mm = { width_x = 8128.0, depth_y = 14681.0, height_z = 4064.0, tol_mm = 120.0 }
-dimension_anchor = "T.O. 1F-5E-1 p. 13 exact principal dimensions: Wingspan w/ tip rails = 26 ft 8 in (8128 mm), F-5E Length = 48 ft 2 in (14681 mm; F-5F = 51 ft 8 in / 15748 mm), Height = 13 ft 4 in (4064 mm)"
+dimension_anchor = "T.O. 1F-5E-1 p. 13 & NASA CR-158936 Fig 2/3 exact principal dimensions: Wingspan w/ tip rails = 26 ft 8 in (8128 mm), F-5E Length = 48 ft 2 in (14681 mm; F-5F = 51 ft 8 in / 15748 mm), Height = 13 ft 4 in (4064 mm; F-5F = 4020 mm), Stabilator span = 4310 mm, Wing Area = 17.30 m^2, MAC = 2.46 m, Taper Ratio = 0.19, Aspect Ratio = 3.82"
 
 [[assemblies]]
 assembly_id = "tricycle_landing_gear_and_stores"
 cockpit_offset_from_design_eye_m = [0.0, -3.85, -1.65]
 envelope_mm = { width_x = 8128.0, depth_y = 6450.0, height_z = 1850.0, tol_mm = 90.0 }
-dimension_anchor = "T.O. 1F-5E-1 p. 13 exact Main Gear Tread = 12 ft 6 in (3810 mm), F-5E Wheelbase = 16 ft 11 in (5156 mm; F-5F = 21 ft 2 in / 6452 mm)"
+dimension_anchor = "T.O. 1F-5E-1 p. 13 & NASA CR-158936 Fig 2/3 exact Main Gear Tread = 12 ft 6 in (3810 mm), F-5E Wheelbase = 16 ft 11 in (5156 mm; NASA 5170 mm), F-5F Wheelbase = 21 ft 2 in (6452 mm; NASA 6440 mm)"
 
 [[loft_profiles]]
 part_id = "f5_shark_nose_and_lex"
-description = "Flattened elliptical 'Shark Nose' forebody cross-sections (NASA CR-158936 / AFFDL-TR-78-94 Fig 56), waisted area-rule fuselage, sharp wing Leading-Edge Extensions (LEX), side inlet ducts, CADC auxiliary intake louvers aft of wing root, and twin J85-GE-21 variable exhaust nozzles."
+description = "Flattened elliptical 'Shark Nose' forebody cross-sections (NASA CR-158936 Figs 2/3/13 & AFFDL-TR-78-94 Fig 56), razor-slim needle nose (3.75 m from radome tip to windscreen on F-5E, +1.07 m forebody stretch on F-5F), waisted area-rule fuselage, sharp wing Leading-Edge Extensions (LEX) blending cleanly into side D-inlets, CADC auxiliary intake louvers aft of wing root, low-set stabilators below exhaust centerline, and twin J85-GE-21 variable exhaust nozzles."
 wingspan_with_rails_m = 8.128
 length_f5e_m = 14.681
 length_f5f_m = 15.748
-height_m = 4.064
+height_f5e_m = 4.064
+height_f5f_m = 4.020
+stabilator_span_m = 4.310
 main_gear_tread_m = 3.810
+wheelbase_f5e_m = 5.156
+wheelbase_f5f_m = 6.452
+# Measured orthographic fuselage-hull station anchors from owner_01_f5e_3view_7station_stores.png + NASA CR-158936 Fig 3
+# (F-5E, Blender +Y fwd, Z=0 ground plane, Y=+7.3405 pitot tip, Y=-7.3405 exhaust exit).
+# IMPORTANT: `z_spine_or_crown_m` tracks strictly the fuselage / canopy dorsal crown (NOT the vertical tail fin).
+# Format: [dist_from_pitot_m, y_blender_m, hull_half_width_m, z_belly_m, z_spine_or_crown_m, note]
+f5e_ortho_stations = [
+  [0.00,  7.34, 0.015, 1.20, 1.20, "pitot_tip"],
+  [0.55,  6.79, 0.040, 1.17, 1.22, "radome_apex_shark_nose"],
+  [1.00,  6.34, 0.140, 1.11, 1.30, "radome_mid_elliptical"],
+  [1.60,  5.74, 0.280, 1.03, 1.42, "radome_base_m39_ports"],
+  [2.20,  5.14, 0.380, 1.00, 1.53, "fwd_gun_bay"],
+  [2.80,  4.54, 0.440, 1.00, 1.66, "fwd_gun_bay_nose_gear_well_fwd"],
+  [3.40,  3.94, 0.480, 1.00, 1.78, "fwd_glare_deck"],
+  [4.04,  3.30, 0.490, 1.00, 1.93, "f5e_nose_gear_axle_station"],
+  [4.30,  3.04, 0.490, 1.00, 1.99, "windscreen_base"],
+  [4.75,  2.59, 0.490, 1.00, 2.20, "windscreen_bow"],
+  [5.40,  1.94, 0.490, 1.00, 2.49, "canopy_crown"],
+  [6.10,  1.24, 0.720, 1.01, 2.49, "inlet_lip_splitter_and_lex_start"],
+  [6.40,  0.94, 0.880, 1.02, 2.49, "canopy_aft_spine_and_inlet_fairing"],
+  [7.20,  0.14, 0.860, 1.02, 2.44, "wing_root_le_and_coke_waist"],
+  [8.20, -0.86, 0.820, 1.03, 2.36, "mid_wing_box_and_speedbrakes"],
+  [9.20, -1.86, 0.800, 1.06, 2.30, "main_gear_station_and_wing_te"],
+  [10.20, -2.86, 0.780, 1.11, 2.22, "aft_wing_root_aux_louvers"],
+  [11.20, -3.86, 0.780, 1.11, 2.20, "vertical_fin_root_le_fuselage_spine"],
+  [12.20, -4.86, 0.750, 1.16, 2.16, "aft_fuselage_stabilator_le_spine"],
+  [13.00, -5.66, 0.680, 1.23, 2.10, "aft_fuselage_fin_mid_spine"],
+  [13.80, -6.46, 0.600, 1.33, 2.04, "aft_fuselage_stabilator_hinge_spine"],
+  [14.30, -6.96, 0.540, 1.39, 1.96, "twin_j85_nozzle_shroud"],
+  [14.68, -7.34, 0.460, 1.47, 1.86, "twin_j85_nozzle_exit_center_z166"],
+]
+# Dedicated vertical tail fin & rudder orthographic profile (author separately from fuselage dorsal spine loft):
+# Format: [dist_from_pitot_m, y_blender_m, fin_half_thickness_m, z_fin_root_m, z_fin_top_m, note]
+vertical_fin_stations = [
+  [11.20, -3.86, 0.055, 2.20, 2.24, "vertical_fin_root_le"],
+  [12.20, -4.86, 0.050, 2.16, 3.45, "vertical_fin_mid_le"],
+  [13.00, -5.66, 0.032, 2.10, 4.064, "vertical_fin_tip_peak"],
+  [13.80, -6.46, 0.025, 2.04, 3.03, "rudder_te_upper"],
+  [14.05, -6.71, 0.020, 2.00, 2.02, "rudder_te_root"],
+]
+# F-5F two-seat stretch relative to F-5E (NASA CR-158936 Fig 2 & Fig 13):
+# Aft of fuselage station ST 365.78 (wing/inlet/tail) is identical; forward fuselage stretches +1.067 m (+42.5 in, fineness 6.0D vs 4.8D),
+# wheelbase increases from 5.156 m to 6.452 m (+1.296 m forward nose gear shift), single left M39 gun only, tandem two-seat canopy.
+f5f_stretch_forward_m = 1.067
 
 [[controls]]
 id = "ext_leading_edge_flaps_lr"
@@ -36,7 +82,7 @@ interactivity_tier = "articulated_structural"
 required_node_names = ["LeadingEdgeFlap_L", "LeadingEdgeFlap_R"]
 hardware_archetype = "HINGED_AERO_SURFACE"
 dash1_source = "T.O. 1F-5E-1 Fig 1-2 #7 & Fig 1-53 (0 to 24 deg full down, bilateral L/R)"
-evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/04_affdl_tr78_94_p017_f5_planforms_300dpi.png"]
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/03_nasa_cr158936_p049_f5e_3view_300dpi.png", "views/05_affdl_tr78_94_p018_f5_planforms_300dpi.png"]
 
 [[controls]]
 id = "ext_trailing_edge_flaps_lr"
@@ -44,7 +90,7 @@ interactivity_tier = "articulated_structural"
 required_node_names = ["TrailingEdgeFlap_L", "TrailingEdgeFlap_R"]
 hardware_archetype = "HINGED_AERO_SURFACE"
 dash1_source = "T.O. 1F-5E-1 Fig 1-2 #10 & Fig 1-53 (0 to 20 deg full down, bilateral L/R)"
-evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/06_photo_usmc_vmft401_f5n_flightline_pd.jpg"]
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/03_nasa_cr158936_p049_f5e_3view_300dpi.png", "views/07_photo_usmc_vmft401_f5n_flightline_pd.jpg"]
 
 [[controls]]
 id = "ext_ailerons_lr"
@@ -52,15 +98,15 @@ interactivity_tier = "articulated_structural"
 required_node_names = ["Aileron_L", "Aileron_R"]
 hardware_archetype = "HINGED_AERO_SURFACE"
 dash1_source = "T.O. 1F-5E-1 Fig 1-2 #9 (35 deg up / 25 deg down, bilateral L/R)"
-evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/11_photo_f5e_main_gear_belly_speedbrakes.jpg"]
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/03_nasa_cr158936_p049_f5e_3view_300dpi.png", "views/12_photo_f5e_main_gear_belly_speedbrakes.jpg"]
 
 [[controls]]
 id = "ext_all_movable_stabilators_lr"
 interactivity_tier = "articulated_structural"
 required_node_names = ["Stabilator_L", "Stabilator_R"]
 hardware_archetype = "ALL_MOVABLE_TAILPLANE"
-dash1_source = "T.O. 1F-5E-1 p. 91 (17-20 deg leading-edge down/nose-up to 5 deg nose-down, bilateral L/R)"
-evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/08_photo_usaf_f5f_2seat_stores_pd.jpg"]
+dash1_source = "T.O. 1F-5E-1 p. 91 (17-20 deg leading-edge down/nose-up to 5 deg nose-down, bilateral L/R; low-set below exhaust centerline)"
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/02_nasa_cr158936_p048_f5f_3view_300dpi.png", "views/09_photo_usaf_f5f_2seat_stores_pd.jpg"]
 
 [[controls]]
 id = "ext_rudder"
@@ -68,7 +114,7 @@ interactivity_tier = "articulated_structural"
 required_node_names = ["Rudder"]
 hardware_archetype = "HINGED_AERO_SURFACE"
 dash1_source = "T.O. 1F-5E-1 p. 90 (+/-30 deg)"
-evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/07_photo_usaf_527tftas_alconbury_f5e_pd.jpg"]
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/03_nasa_cr158936_p049_f5e_3view_300dpi.png", "views/08_photo_usaf_527tftas_alconbury_f5e_pd.jpg"]
 
 [[controls]]
 id = "ext_tricycle_gear_and_speedbrakes"
@@ -76,7 +122,7 @@ interactivity_tier = "articulated_structural"
 required_node_names = ["LandingGear_Nose", "LandingGear_Main_L", "LandingGear_Main_R", "SpeedBrake_L", "SpeedBrake_R"]
 hardware_archetype = "ARTICULATED_GEAR_AND_BELLY_SPEEDBRAKES"
 dash1_source = "T.O. 1F-5E-1 Fig 1-2 #28 & Section I Tricycle Gear / Twin Ventral Speed Brakes"
-evidence_views = ["views/06_photo_usmc_vmft401_f5n_flightline_pd.jpg", "views/11_photo_f5e_main_gear_belly_speedbrakes.jpg", "views/13_photo_f5e_hikeable_nose_gear_strut.jpg"]
+evidence_views = ["views/07_photo_usmc_vmft401_f5n_flightline_pd.jpg", "views/12_photo_f5e_main_gear_belly_speedbrakes.jpg", "views/13_photo_f5e_splitter_plate_lex_root.jpg"]
 
 [[controls]]
 id = "ext_seven_hardpoint_stations"
@@ -84,4 +130,4 @@ interactivity_tier = "articulated_structural"
 required_node_names = ["Station_Tip_L", "Station_Outbd_L", "Station_Inbd_L", "Station_CL", "Station_Inbd_R", "Station_Outbd_R", "Station_Tip_R"]
 hardware_archetype = "SEVEN_STATION_HARDPOINT_SPINE"
 dash1_source = "T.O. 1F-5E-1 Fig 1-2 #8 & Fig 1-35 (2 wingtip AIM-9 rails + 4 underwing pylons + 1 centerline pylon)"
-evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/08_photo_usaf_f5f_2seat_stores_pd.jpg", "views/09_photo_f5f_rollout_chute_pd.jpg"]
+evidence_views = ["views/01_manual_fig1_2_general_arrangement_300dpi.png", "views/09_photo_usaf_f5f_2seat_stores_pd.jpg", "views/10_photo_f5f_rollout_chute_pd.jpg"]

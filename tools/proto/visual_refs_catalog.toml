@@ -74,17 +74,69 @@ usable_zones = ["rear_cockpit"]
 local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 27, dpi = 300 }
 
 [[sources]]
+source_id = "to_1f5e_1_p031_fig1_18"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5E (E-1/E-3 Front Left & Right Vertical Panels: Armament, Engine Start, Fuel, ECS, BATT/GEN, Fig 1-18)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p031_fig1_18.png"
+view_angle = "ortho_front"
+usable_zones = ["left_subpanel", "right_console", "front_main_panel"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 31, dpi = 300 }
+
+[[sources]]
+source_id = "to_1f5e_1_p032_fig1_19"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5F (F-1/F-2 Front Left & Right Vertical Panels, Fig 1-19)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p032_fig1_19.png"
+view_angle = "ortho_front"
+usable_zones = ["left_subpanel", "right_console", "front_main_panel"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 32, dpi = 300 }
+
+[[sources]]
+source_id = "to_1f5e_1_p033_fig1_20"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5F (F-1/F-2 Rear Left & Right Vertical Panels: Override, Engine Start, Fuel/Oil/Hyd, Fig 1-20)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p033_fig1_20.png"
+view_angle = "ortho_front"
+usable_zones = ["rear_cockpit"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 33, dpi = 300 }
+
+[[sources]]
 source_id = "to_1f5e_1_p037_fig1_24"
 authority = "USAF"
 license_tier = "TIER_1_USGOV_PD"
 license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
 allow_texture_baking = false
 airframe_family = "F-5"
-exact_variant = "USAF F-5E (E-3 Left Console Plan View, Fig 1-24)"
+exact_variant = "USAF F-5E (E-1/E-3 Front Left & Right Side Console Panels, Fig 1-24)"
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p037_fig1_24.png"
 view_angle = "ortho_top"
-usable_zones = ["left_console", "throttle_quadrant"]
+usable_zones = ["left_console", "right_console", "throttle_quadrant"]
 local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 37, dpi = 500 }
+
+[[sources]]
+source_id = "to_1f5e_1_p038_fig1_25"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5F (F-1/F-2 Front Left & Right Side Console Panels w/ Control Transfer, Fig 1-25)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p038_fig1_25.png"
+view_angle = "ortho_top"
+usable_zones = ["left_console", "right_console", "throttle_quadrant"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 38, dpi = 300 }
 
 [[sources]]
 source_id = "to_1f5e_1_p039_fig1_26"
@@ -93,11 +145,37 @@ license_tier = "TIER_1_USGOV_PD"
 license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
 allow_texture_baking = false
 airframe_family = "F-5"
-exact_variant = "USAF F-5E (E-3 Right Console Plan View, Fig 1-26)"
+exact_variant = "USAF F-5F (F-1/F-2 Rear Left & Right Side Console Panels, Fig 1-26)"
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p039_fig1_26.png"
 view_angle = "ortho_top"
-usable_zones = ["right_console"]
+usable_zones = ["rear_cockpit", "left_console", "right_console"]
 local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 39, dpi = 300 }
+
+[[sources]]
+source_id = "to_1f5e_1_p040_fig1_27"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5E (Center Pedestal Panels: UHF, TACAN, Rudder Pedal Adj, 28V DC CBs, Fig 1-27)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p040_fig1_27.png"
+view_angle = "ortho_front"
+usable_zones = ["front_main_panel", "control_stick"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 40, dpi = 300 }
+
+[[sources]]
+source_id = "to_1f5e_1_p041_fig1_28"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5F (Front & Rear Pedestal Panels: UHF, TACAN, Control Transfer, Ejection Sequence Selector, Fig 1-28)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p041_fig1_28.png"
+view_angle = "ortho_front"
+usable_zones = ["front_main_panel", "rear_cockpit"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 41, dpi = 300 }
 
 [[sources]]
 source_id = "to_1f5e_1_p045_fig1_31"
@@ -176,47 +254,86 @@ airframe_family = "F-5"
 exact_variant = "USAF F-5E/F (Fig 1-60 AN/ARC-164 UHF & Intercockpit Transfer Panel)"
 dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p105_fig1_60.png"
 view_angle = "ortho_front"
-usable_zones = ["right_console", "rear_cockpit"]
+usable_zones = ["front_main_panel", "rear_cockpit"]
 local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 105, dpi = 300 }
 
 [[sources]]
-source_id = "nasa_cr158936_p011_f5f_geom"
+source_id = "to_1f5e_1_p133_fig1_68"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5E/F (Fig 1-68 Canopy Controls, Frame & Emergency Jettison)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p133_fig1_68.png"
+view_angle = "technical_plate"
+usable_zones = ["canopy_frame", "rear_cockpit"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 133, dpi = 300 }
+
+[[sources]]
+source_id = "to_1f5e_1_p137_fig1_70"
+authority = "USAF"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (USAF T.O. 1F-5E-1, 1984)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "USAF F-5E/F (Fig 1-70 Northrop Improved Ejection Seat Front & Rear)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/to_1f5e_1_p137_fig1_70.png"
+view_angle = "technical_plate"
+usable_zones = ["ejection_seat", "rear_cockpit"]
+local_pdf_extract = { category = "papers", pdf_filename = "USAF-TO-1F-5E-1-1984.pdf", page = 137, dpi = 300 }
+
+[[sources]]
+source_id = "nasa_cr158936_p048_f5f_3view"
 authority = "NASA"
 license_tier = "TIER_1_USGOV_PD"
 license_status = "17 U.S.C. § 105 Public Domain (NASA CR-158936, 1978)"
 allow_texture_baking = false
 airframe_family = "F-5"
-exact_variant = "Northrop F-5F Shark-Nose Two-Seat Geometry"
-dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/nasa_cr158936_p011_f5f_geom.png"
+exact_variant = "Northrop F-5F Clean Configuration Engineering 3-View w/ Metric & Inch Stations (Fig 2)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/nasa_cr158936_p048_f5f_3view.png"
 view_angle = "technical_plate"
 usable_zones = ["exterior_ortho_3view", "exterior_nose_lex"]
-local_pdf_extract = { category = "papers", pdf_filename = "NASA-CR-158936-F5F-Shark-Nose-1978.pdf", page = 11, dpi = 300 }
+local_pdf_extract = { category = "papers", pdf_filename = "NASA-CR-158936-F5F-Shark-Nose-1978.pdf", page = 48, dpi = 300 }
 
 [[sources]]
-source_id = "nasa_cr158936_p016_shark_nose"
+source_id = "nasa_cr158936_p049_f5e_3view"
 authority = "NASA"
 license_tier = "TIER_1_USGOV_PD"
 license_status = "17 U.S.C. § 105 Public Domain (NASA CR-158936, 1978)"
 allow_texture_baking = false
 airframe_family = "F-5"
-exact_variant = "Northrop F-5E/F Flattened Shark-Nose Forebody Contours"
-dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/nasa_cr158936_p016_shark_nose.png"
+exact_variant = "Northrop F-5E Centerline Tank Configuration Engineering 3-View w/ Metric & Inch Stations (Fig 3)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/nasa_cr158936_p049_f5e_3view.png"
 view_angle = "technical_plate"
-usable_zones = ["exterior_nose_lex"]
-local_pdf_extract = { category = "papers", pdf_filename = "NASA-CR-158936-F5F-Shark-Nose-1978.pdf", page = 16, dpi = 300 }
+usable_zones = ["exterior_ortho_3view", "exterior_nose_lex"]
+local_pdf_extract = { category = "papers", pdf_filename = "NASA-CR-158936-F5F-Shark-Nose-1978.pdf", page = 49, dpi = 300 }
 
 [[sources]]
-source_id = "affdl_tr78_94_p017_f5_planform"
+source_id = "nasa_cr158936_p079_fineness"
+authority = "NASA"
+license_tier = "TIER_1_USGOV_PD"
+license_status = "17 U.S.C. § 105 Public Domain (NASA CR-158936, 1978)"
+allow_texture_baking = false
+airframe_family = "F-5"
+exact_variant = "Northrop F-5A vs F-5E (4.8D) vs F-5F (6.0D) Forebody Fineness Ratio Comparison (Fig 13)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/nasa_cr158936_p079_fineness.png"
+view_angle = "ortho_top"
+usable_zones = ["exterior_nose_lex"]
+local_pdf_extract = { category = "papers", pdf_filename = "NASA-CR-158936-F5F-Shark-Nose-1978.pdf", page = 79, dpi = 300 }
+
+[[sources]]
+source_id = "affdl_tr78_94_p018_f5_planform"
 authority = "USAF"
 license_tier = "TIER_1_USGOV_PD"
 license_status = "17 U.S.C. § 105 Public Domain (AFFDL-TR-78-94 Vol I, 1978)"
 allow_texture_baking = false
 airframe_family = "F-5"
-exact_variant = "Northrop F-5A vs F-5E vs F-5F Planform & LEX Overlay (Fig 1)"
-dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/affdl_tr78_94_p017_f5_planform.png"
+exact_variant = "Northrop F-5A vs F-5E vs F-5F Configuration Genealogy Planforms (Fig 1)"
+dest_rel = "airframes/f5e_tiger_ii/manual_plates_300dpi/affdl_tr78_94_p018_f5_planform.png"
 view_angle = "ortho_top"
 usable_zones = ["exterior_ortho_3view", "exterior_nose_lex"]
-local_pdf_extract = { category = "papers", pdf_filename = "ADA069646-AFFDL-TR-78-94-Vol1-High-AoA-1978.pdf", page = 17, dpi = 300 }
+local_pdf_extract = { category = "papers", pdf_filename = "ADA069646-AFFDL-TR-78-94-Vol1-High-AoA-1978.pdf", page = 18, dpi = 300 }
 
 [[sources]]
 source_id = "affdl_tr78_94_p083_shark_sections"
@@ -464,20 +581,7 @@ usable_zones = ["exterior_landing_gear", "exterior_intake_nozzle"]
 urls = ["https://upload.wikimedia.org/wikipedia/commons/e/ef/F-5_IMG_6146.jpg"]
 sha256 = "7c778ac48b7ec0eb5c44f9ffeff7560bb76b6c2c585c92e524a9068ccd01d41b"
 
-[[sources]]
-source_id = "f5e_nasa_ssbd_nose_gear"
-authority = "WIKIMEDIA_COMMONS"
-license_tier = "TIER_3_OPEN_STUDY_ONLY"
-license_status = "CC BY 2.0 (Valder137, NASA/DARPA F-5E Forward Fuselage & Nose Gear — visual/dimensional study only)"
-allow_texture_baking = false
-airframe_family = "F-5"
-exact_variant = "Northrop F-5E Forward Fuselage, Canopy Frame & Two-Position Hikeable Nose Gear Strut"
-variant_caveats = "SSBD shaped-boom lower glove fairing is non-standard; use strictly for standard F-5E canopy framing, splitter plate, and hikeable nose strut geometry."
-dest_rel = "airframes/f5e_tiger_ii/exterior_walkaround/f5e_nasa_ssbd_nose_gear.jpg"
-view_angle = "ortho_left_outboard"
-usable_zones = ["exterior_landing_gear", "canopy_frame"]
-urls = ["https://upload.wikimedia.org/wikipedia/commons/8/85/Northrop_F-5E_Tiger_II_NASA_DARPA_Shaped_Sonic_Boom_Demonstrator_Cockpit_TICO_13March2010_%2814412930159%29.jpg"]
-sha256 = "9fd21bb1ef1b5462de338cb0807507021c877ff8558e9b0aef0e55d5c1ba4a49"
+# (DARPA SSBD F-5E photo excluded: its non-standard sonic-boom belly glove obscures the real nose gear strut; standard nose struts are shown in VMFT-401, ROCAF port/starboard, and owner_02 scale plates.)
 
 [[sources]]
 source_id = "f5e_rocaf_forward_fuselage"
@@ -723,18 +827,18 @@ wave = "1b"
 title = "Northrop F-5E/F Multi-LOD Exterior Airframe, Shark Nose, LEX & 7-Station Stores"
 views = [
   { out_rel = "views/01_manual_fig1_2_general_arrangement_300dpi.png", from_source_id = "to_1f5e_1_p015_fig1_2", caption = "T.O. 1F-5E-1 Fig 1-2 external general arrangement" },
-  { out_rel = "views/02_nasa_cr158936_p011_f5f_geometry_300dpi.png", from_source_id = "nasa_cr158936_p011_f5f_geom", caption = "NASA CR-158936 p. 11 F-5F two-seat engineering 3-view" },
-  { out_rel = "views/03_nasa_cr158936_p016_shark_nose_300dpi.png", from_source_id = "nasa_cr158936_p016_shark_nose", caption = "NASA CR-158936 p. 16 Shark Nose forebody contours" },
-  { out_rel = "views/04_affdl_tr78_94_p017_f5_planforms_300dpi.png", from_source_id = "affdl_tr78_94_p017_f5_planform", caption = "AFFDL-TR-78-94 Fig 1 F-5A/E/F planform & LEX overlay" },
-  { out_rel = "views/05_affdl_tr78_94_p083_shark_nose_sections_300dpi.png", from_source_id = "affdl_tr78_94_p083_shark_sections", caption = "AFFDL-TR-78-94 Fig 56 Shark Nose cross-section geometry" },
-  { out_rel = "views/06_photo_usmc_vmft401_f5n_flightline_pd.jpg", from_source_id = "f5n_usmc_vmft401_flightline_pd", caption = "USMC VMFT-401 F-5N Shark Nose, splitter plates & nose gear stance (17 U.S.C. § 105 PD)" },
-  { out_rel = "views/07_photo_usaf_527tftas_alconbury_f5e_pd.jpg", from_source_id = "f5e_usaf_527tftas_alconbury_pd", allow_low_res_archival = true, caption = "USAF 527th TFTAS RAF Alconbury European Aggressor F-5E side silhouette (1980s archival scan, 17 U.S.C. § 105 PD)" },
-  { out_rel = "views/08_photo_usaf_f5f_2seat_stores_pd.jpg", from_source_id = "f5f_usaf_00889_ground_pd", caption = "USAF F-5F two-seat profile, tandem canopy & underwing/centerline stores (17 U.S.C. § 105 PD)" },
-  { out_rel = "views/09_photo_f5f_rollout_chute_pd.jpg", from_source_id = "f5f_rokaf_taxiing_1996_pd", caption = "DoD F-5F rollout showing landing gear stance, centerline store & drag chute (17 U.S.C. § 105 PD)" },
-  { out_rel = "views/10_photo_f5e_m39_nose_cannon_troughs.jpg", from_source_id = "f5e_swiss_payerne_6143_guns", caption = "5616x3744 macro of F-5E Shark-Nose upper deck & twin M39 20mm cannon barrels / gas deflector troughs" },
-  { out_rel = "views/11_photo_f5e_main_gear_belly_speedbrakes.jpg", from_source_id = "f5e_swiss_payerne_6146_gear", caption = "5616x3744 close-up of F-5E main landing gear struts, belly speedbrakes & aft fuselage" },
-  { out_rel = "views/12_photo_f5e_splitter_plate_lex_root.jpg", from_source_id = "f5e_rocaf_forward_fuselage", caption = "4608x2592 close-up of F-5E boundary-layer splitter plate, intake lip, LEX root & canopy sill" },
-  { out_rel = "views/13_photo_f5e_hikeable_nose_gear_strut.jpg", from_source_id = "f5e_nasa_ssbd_nose_gear", crop_norm = [0.16, 0.30, 0.78, 0.99], reference_role = "secondary_family_context", allow_low_res_archival = true, caption = "Macro of Northrop F-5E two-position hikeable nose landing gear strut, torque links & wheel fork (ignore upper SSBD test fairing)" },
+  { out_rel = "views/02_nasa_cr158936_p048_f5f_3view_300dpi.png", from_source_id = "nasa_cr158936_p048_f5f_3view", caption = "NASA CR-158936 Fig 2 (p. 48) F-5F two-seat engineering 3-view with metric & inch fuselage stations" },
+  { out_rel = "views/03_nasa_cr158936_p049_f5e_3view_300dpi.png", from_source_id = "nasa_cr158936_p049_f5e_3view", caption = "NASA CR-158936 Fig 3 (p. 49) F-5E single-seat engineering 3-view with metric & inch fuselage stations" },
+  { out_rel = "views/04_nasa_cr158936_p079_forebody_fineness_300dpi.png", from_source_id = "nasa_cr158936_p079_fineness", caption = "NASA CR-158936 Fig 13 (p. 79) F-5A vs F-5E (4.8D) vs F-5F (6.0D) forebody fineness ratio comparison" },
+  { out_rel = "views/05_affdl_tr78_94_p018_f5_planforms_300dpi.png", from_source_id = "affdl_tr78_94_p018_f5_planform", caption = "AFFDL-TR-78-94 Fig 1 (p. 18) F-5A vs F-5E vs F-5F configuration genealogy planforms" },
+  { out_rel = "views/06_affdl_tr78_94_p083_shark_nose_sections_300dpi.png", from_source_id = "affdl_tr78_94_p083_shark_sections", caption = "AFFDL-TR-78-94 Fig 56 (p. 83) Shark Nose cross-section ellipticity geometry" },
+  { out_rel = "views/07_photo_usmc_vmft401_f5n_flightline_pd.jpg", from_source_id = "f5n_usmc_vmft401_flightline_pd", caption = "USMC VMFT-401 F-5N Shark Nose, splitter plates & nose gear stance (17 U.S.C. § 105 PD)" },
+  { out_rel = "views/08_photo_usaf_527tftas_alconbury_f5e_pd.jpg", from_source_id = "f5e_usaf_527tftas_alconbury_pd", allow_low_res_archival = true, caption = "USAF 527th TFTAS RAF Alconbury European Aggressor F-5E side silhouette (1980s archival scan, 17 U.S.C. § 105 PD)" },
+  { out_rel = "views/09_photo_usaf_f5f_2seat_stores_pd.jpg", from_source_id = "f5f_usaf_00889_ground_pd", caption = "USAF F-5F two-seat profile, tandem canopy & underwing/centerline stores (17 U.S.C. § 105 PD)" },
+  { out_rel = "views/10_photo_f5f_rollout_chute_pd.jpg", from_source_id = "f5f_rokaf_taxiing_1996_pd", caption = "DoD F-5F rollout showing landing gear stance, centerline store & drag chute (17 U.S.C. § 105 PD)" },
+  { out_rel = "views/11_photo_f5e_m39_nose_cannon_troughs.jpg", from_source_id = "f5e_swiss_payerne_6143_guns", caption = "5616x3744 macro of F-5E Shark-Nose upper deck & twin M39 20mm cannon barrels / gas deflector troughs" },
+  { out_rel = "views/12_photo_f5e_main_gear_belly_speedbrakes.jpg", from_source_id = "f5e_swiss_payerne_6146_gear", caption = "5616x3744 close-up of F-5E main landing gear struts, belly speedbrakes & aft fuselage" },
+  { out_rel = "views/13_photo_f5e_splitter_plate_lex_root.jpg", from_source_id = "f5e_rocaf_forward_fuselage", caption = "4608x2592 close-up of F-5E boundary-layer splitter plate, intake lip, LEX root, canopy sill & nose gear strut" },
 ]
 
 [[packs]]
@@ -745,18 +849,26 @@ views = [
   { out_rel = "views/01_manual_fig1_7_e3_front_cockpit_arr_300dpi.png", from_source_id = "to_1f5e_1_p020_fig1_7", caption = "T.O. 1F-5E-1 Fig 1-7 Front cockpit arrangement" },
   { out_rel = "views/02_manual_fig1_8_f2_rear_cockpit_arr_300dpi.png", from_source_id = "to_1f5e_1_p021_fig1_8", caption = "T.O. 1F-5E-1 Fig 1-8 Rear cockpit arrangement" },
   { out_rel = "views/03_manual_fig1_12_e3_front_main_panel_300dpi.png", from_source_id = "to_1f5e_1_p025_fig1_12", caption = "T.O. 1F-5E-1 Fig 1-12 E-3 front main instrument panel" },
-  { out_rel = "views/04_manual_fig1_14_f2_rear_main_panel_300dpi.png", from_source_id = "to_1f5e_1_p027_fig1_14", caption = "T.O. 1F-5E-1 Fig 1-14 F-2 rear main instrument panel" },
-  { out_rel = "views/05_manual_fig1_24_e3_left_console_300dpi.png", from_source_id = "to_1f5e_1_p037_fig1_24", caption = "T.O. 1F-5E-1 Fig 1-24 E-3 left console" },
-  { out_rel = "views/06_manual_fig1_26_e3_right_console_300dpi.png", from_source_id = "to_1f5e_1_p039_fig1_26", caption = "T.O. 1F-5E-1 Fig 1-26 E-3 right console" },
-  { out_rel = "views/07_manual_fig1_54_stick_controls_300dpi.png", from_source_id = "to_1f5e_1_p089_fig1_54", caption = "T.O. 1F-5E-1 Fig 1-54 B-8 flight stick switchology" },
-  { out_rel = "views/08_manual_fig1_60_arc164_transfer_panel_300dpi.png", from_source_id = "to_1f5e_1_p105_fig1_60", caption = "T.O. 1F-5E-1 Fig 1-60 AN/ARC-164 UHF & COMM/NAV transfer panel" },
-  { out_rel = "views/09_photo_f5e_lampcheck_full_panel_pd.jpg", from_source_id = "f5e_swiss_cockpit_lampcheck_pd", caption = "Full front instrument panel, ASG-29/31 optical sight & APQ-159 radar scope (Public Domain)" },
-  { out_rel = "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg", from_source_id = "f5e_swiss_payerne_6148", caption = "3744x5616 vertical interior of Swiss F-5E (E-3): seat pan, B-8 stick, E-3 panels, radar, sight & engine gauges" },
+  { out_rel = "views/04_manual_fig1_14_f2_rear_main_panel_300dpi.png", from_source_id = "to_1f5e_1_p027_fig1_14", caption = "T.O. 1F-5E-1 Fig 1-14 F-2 rear main instrument panel (includes #16 rear radar repeater scope)" },
+  { out_rel = "views/05_manual_fig1_24_e3_consoles_300dpi.png", from_source_id = "to_1f5e_1_p037_fig1_24", caption = "T.O. 1F-5E-1 Fig 1-24 E-1/E-3 Front Left & Right side console panels" },
+  { out_rel = "views/06_manual_fig1_26_f2_rear_consoles_300dpi.png", from_source_id = "to_1f5e_1_p039_fig1_26", caption = "T.O. 1F-5E-1 Fig 1-26 F-1/F-2 Rear Left & Right side console panels" },
+  { out_rel = "views/07_manual_fig1_54_stick_controls_300dpi.png", from_source_id = "to_1f5e_1_p089_fig1_54", caption = "T.O. 1F-5E-1 Fig 1-54 B-8 flight stick switchology, rudder pedal adjust & SAS panel" },
+  { out_rel = "views/08_manual_fig1_60_arc164_transfer_panel_300dpi.png", from_source_id = "to_1f5e_1_p105_fig1_60", caption = "T.O. 1F-5E-1 Fig 1-60 AN/ARC-164 UHF & intercockpit COMM/NAV transfer panel" },
+  { out_rel = "views/09_photo_f5e_lampcheck_full_panel_pd.jpg", from_source_id = "f5e_swiss_cockpit_lampcheck_pd", caption = "Full front instrument panel, ASG-29/31 optical sight & APQ-159 radar scope (Public Domain; Swiss radio keypad on pedestal — use owner_01/Fig 1-60 for USAF ARC-164)" },
+  { out_rel = "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg", from_source_id = "f5e_swiss_payerne_6148", caption = "3744x5616 vertical interior of Swiss F-5E (E-3): seat pan, B-8 stick, E-3 panels, radar, sight & engine gauges (Swiss pedestal radios — use owner_01 for USAF ARC-164)" },
   { out_rel = "views/11_photo_f5e_ejection_seat_headbox_linkage.jpg", from_source_id = "f5e_swiss_payerne_6150", caption = "5616x3744 macro of Northrop F-5E Improved Ejection Seat headbox & canopy thruster linkage" },
   { out_rel = "views/12_manual_fig1_31_throttles_500dpi.png", from_source_id = "to_1f5e_1_p045_fig1_31", crop_norm = [0.08, 0.08, 0.94, 0.48], caption = "T.O. 1F-5E-1 Fig 1-31 (500 DPI) exact F-5E twin throttle quadrant & grip switchology" },
   { out_rel = "views/13_photo_f5f_tandem_canopy_left.jpg", from_source_id = "f5f_rocaf_nose_cockpit_left", crop_norm = [0.16, 0.08, 0.90, 0.68], caption = "Port view of F-5F tandem front/rear seats, intercockpit bulkhead & canopy sill" },
   { out_rel = "views/14_photo_f5f_tandem_canopy_right.jpg", from_source_id = "f5f_rocaf_nose_cockpit_right", crop_norm = [0.06, 0.08, 0.80, 0.68], caption = "Starboard view of F-5F tandem front/rear seats, canopy hinges & headrests" },
   { out_rel = "views/15_manual_fig1_32_engine_controls_300dpi.png", from_source_id = "to_1f5e_1_p046_fig1_32", crop_norm = [0.04, 0.06, 0.96, 0.94], caption = "T.O. 1F-5E-1 Fig 1-32 Front & Rear J85 engine gauge clusters & throttle fingerlifts" },
+  { out_rel = "views/16_manual_fig1_18_e3_front_vertical_panels_300dpi.png", from_source_id = "to_1f5e_1_p031_fig1_18", caption = "T.O. 1F-5E-1 Fig 1-18 E-1/E-3 Front Left & Right Vertical Panels (Armament, Engine Start, Fuel Shutoff, ECS, Fuel Boost, Canopy Jettison, BATT & L/R GEN)" },
+  { out_rel = "views/17_manual_fig1_19_f2_front_vertical_panels_300dpi.png", from_source_id = "to_1f5e_1_p032_fig1_19", caption = "T.O. 1F-5E-1 Fig 1-19 F-1/F-2 Front Left & Right Vertical Panels" },
+  { out_rel = "views/18_manual_fig1_20_f2_rear_vertical_panels_300dpi.png", from_source_id = "to_1f5e_1_p033_fig1_20", caption = "T.O. 1F-5E-1 Fig 1-20 F-1/F-2 Rear Left & Right Vertical Panels (Radar/Comm Override, Engine Start, Fuel Shutoff, Fuel/Oil/Hyd Gauges, Canopy Jettison)" },
+  { out_rel = "views/19_manual_fig1_25_f2_front_consoles_300dpi.png", from_source_id = "to_1f5e_1_p038_fig1_25", caption = "T.O. 1F-5E-1 Fig 1-25 F-1/F-2 Front Left & Right Side Console Panels (with AOA MANUV & Control Transfer)" },
+  { out_rel = "views/20_manual_fig1_27_e_pedestal_panels_300dpi.png", from_source_id = "to_1f5e_1_p040_fig1_27", caption = "T.O. 1F-5E-1 Fig 1-27 F-5E Center Pedestal Panels (UHF, TACAN, Rudder Pedal Adjust, 28V DC Armament CBs)" },
+  { out_rel = "views/21_manual_fig1_28_f_pedestal_panels_300dpi.png", from_source_id = "to_1f5e_1_p041_fig1_28", caption = "T.O. 1F-5E-1 Fig 1-28 F-5F Front & Rear Pedestal Panels (UHF, TACAN, Intercom, Control Transfer, Ejection Sequence Selector, CBs)" },
+  { out_rel = "views/22_manual_fig1_68_canopy_controls_300dpi.png", from_source_id = "to_1f5e_1_p133_fig1_68", caption = "T.O. 1F-5E-1 Fig 1-68 F-5E/F Canopy Controls, Frame Arch & Emergency Jettison" },
+  { out_rel = "views/23_manual_fig1_70_improved_ejection_seat_300dpi.png", from_source_id = "to_1f5e_1_p137_fig1_70", caption = "T.O. 1F-5E-1 Fig 1-70 Northrop Improved Ejection Seat (Front & Rear geometry, canopy piercers, leg braces, survival kit, harnesses)" },
 ]
 
 [[packs]]

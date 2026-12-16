@@ -3,7 +3,7 @@
 # Strictly decoupled from Track A simulation waves (W2-2..W6-5b) and OCS-* parity counts.
 
 schema_version = 1
-batch = "Batch 1 (Early Look-Dev, Dual-Frustum Sightline & UE5 Feasibility)"
+batch = "Batch 1 (P-01..P-06 Archived) + Batch 2 (P-07..P-13 Production F-5E/F Cockpit & Exterior)"
 
 [[tasks]]
 id = "P-01"
@@ -149,4 +149,216 @@ acceptance_criteria = [
   "All 4 LOD .glb files pass `ocs-runner check-asset --manifest prototypes/p06_exterior_lod_terrain_patch/asset_manifest.toml` with strictly monotonic triangle reduction (LOD0 > LOD1 > LOD2 > LOD3) and Gate 1D copyright",
   "Interactive LOD0..LOD3 switcher in review_packet.html shows crisp silhouette retention across distance tiers",
   "OCSWLD03 corridor patch alignment notes and Browser/UE5 comparison slots populated in review_packet.html",
+]
+
+# ===========================================================================
+# Batch 2 (P-07..P-13): Production Northrop F-5E / F-5F Cockpit & Exterior
+# ===========================================================================
+
+[[tasks]]
+id = "P-07"
+slug = "ue5_interchange_pivot_click"
+dir = "prototypes/p07_ue5_interchange_pivot_click"
+title = "UE5 Interchange ImportScene Articulated-Pivot & Live Click-to-FFI Bridge"
+asset_class = "cockpit"
+depends_on_proto = ["P-05"]
+requires_ue5 = true
+ue5_scope = "cpp_ocs_ffi"
+requires_review_packet = true
+requires_asset_manifest = false
+summary = "Close P-05's ProceduralMeshComponent caveat by upgrading prototypes/ue5_harness/Motion/ to import P-02's real f5e_gear_flap_panel.glb via UE5 Interchange ImportScene (preserving per-control scene hierarchy, articulated local pivots, PBR/ORM materials, and INTERCHANGE.*.ocs_control_id / ocs_control_kind / ocs_seat_id / ocs_axis / ocs_range_deg plus optional ocs_sound_profile when present in AssetUserData) and prove live click-raycast -> ocs_ffi.dll -> authoritative Rust readback drives real Interchange component pivot rotation and indicator lamp emissive."
+deliverables = [
+  "prototypes/p07_ue5_interchange_pivot_click/interchange_pivot_click_trace.json",
+  "prototypes/p07_ue5_interchange_pivot_click/review_packet.html",
+]
+acceptance_criteria = [
+  "Zero edits to crates/ocs-ffi or include/ocs_ffi.h; zero edits to prototypes/p02_f5e_gear_flap_panel/",
+  "Imports P-02 f5e_gear_flap_panel.glb directly through UE5 Interchange ImportScene (zero ProceduralMeshComponent fallback for interactive cockpit controls) with verified per-control articulated pivot nodes and INTERCHANGE.* glTF extras (reading optional ocs_sound_profile when present without failing on P-02 controls that omit it)",
+  "Live click/raycast on P-02 controls (`gear_handle`, `flap_thumb_switch` / `flap_lever`, and `speed_brake_switch`) dispatches into ocs_ffi.dll and animates real Interchange scene component pivots + lamp emissives strictly from authoritative Rust readback",
+  "interchange_pivot_click_trace.json and self-contained strict-CSP review_packet.html (<= 20 MB) document pivot transforms, metadata preservation, and before/after UE5 renders",
+]
+
+[[tasks]]
+id = "P-08"
+slug = "f5e_front_main_panel_sight"
+dir = "prototypes/p08_f5e_front_main_panel_sight"
+title = "Production F-5E Front Main Instrument Panel & AN/ASG-31 Optical Sight"
+asset_class = "cockpit"
+depends_on_proto = []
+ref_packs = ["f5e_f2_full_cockpit_2seat"]
+spec_control_ids = [
+  "optical_sight_combiner_asg31",
+  "sight_mode_selector",
+  "drag_chute_handle",
+  "arresting_hook_btn",
+]
+enforce_spec_displays = true
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Build a clean-room production-grade F-5E (USAF 1986 E-3, 0-MFD with OCS_HUD optical sight combiner) front main instrument panel, shrouded direct-view AN/APQ-159 radar B-scope hood, AN/ASG-31 lead-computing optical sight combiner (material OCS_HUD) & gun camera, MS33638 3-ATI/2-ATI flight & twin-J85 engine gauges, white DRAG CHUTE T-handle, guarded red HOOK PUSH button, AoA indexer, and standby compass in tools/blender/f5e_cockpit/front_main_panel.py (<= 45,000 tris, <= 6 textures, <= 4 MB), importing canonical datums from tools/blender/f5e_cockpit/__init__.py and leaving clean cutouts for P-09's gear sub-panel and flap window."
+deliverables = [
+  "tools/blender/f5e_cockpit/front_main_panel.py",
+  "prototypes/p08_f5e_front_main_panel_sight/generate_f5e_front_main_panel.py",
+  "prototypes/p08_f5e_front_main_panel_sight/f5e_front_main_panel.glb",
+  "prototypes/p08_f5e_front_main_panel_sight/asset_manifest.toml",
+  "prototypes/p08_f5e_front_main_panel_sight/review_packet.html",
+]
+acceptance_criteria = [
+  "Do not modify tools/blender/f5e_cockpit/__init__.py; import canonical datums (`DESIGN_EYE_FRONT_M`, `MAIN_PANEL_Y_M`, `GEAR_SUBPANEL_ORIGIN_M`, `FLAP_WINDOW_ORIGIN_M`, `GEAR_SUBPANEL_CUTOUT_HALF_XZ_M`, `FLAP_WINDOW_CUTOUT_HALF_XZ_M`) and leave open the lower-left gear sub-panel and flap window cutouts owned by P-09 (zero duplicate/Z-fighting geometry in P-11)",
+  "0-MFD manifest (`required_display_materials = [\"OCS_HUD\"]`, `max_triangles = 45000`, `max_textures = 6`, `max_file_bytes = 4194304`) binds `OpticalSight_CombinerGlass` to mesh material `OCS_HUD`, passes `ocs-runner check-asset`, and satisfies all 4 scoped SPEC_SHEET.toml entries (`optical_sight_combiner_asg31`, `sight_mode_selector`, `drag_chute_handle`, `arresting_hook_btn`) with matching `ocs_sound_profile` extras",
+  "All 1986 USAF E-3 front main gauges match T.O. 1F-5E-1 Fig 1-12 and the staged cockpit views (zero invented MFDs; translucent `OCS_HUD` combiner glass + shrouded APQ-159 B-scope hood)",
+  "Side-by-side `_renders/ref_vs_model_sheet.png` inspected visually (kept untracked) and self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies Noon/Overcast/Glint PBR and +Y normal concavity",
+]
+
+[[tasks]]
+id = "P-09"
+slug = "f5e_front_consoles_vertical_pedestal"
+dir = "prototypes/p09_f5e_front_consoles_vertical_pedestal"
+title = "Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)"
+asset_class = "cockpit"
+depends_on_proto = ["P-02"]
+ref_packs = ["f5e_f2_full_cockpit_2seat"]
+spec_control_ids = [
+  "front_throttle_l",
+  "front_throttle_r",
+  "gear_handle",
+  "flap_thumb_switch",
+  "master_arm_sw",
+  "batt_master_sw",
+  "uhf_function_knob",
+]
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Parametrically refactor P-02's production-grade gear/flap/twin-throttle quadrant geometry into tools/blender/f5e_cockpit/front_consoles_pedestal.py with an 'assembly' tessellation preset (~20-25k tris, zero visual remake), and complete the 1986 USAF E-3 front left/right MS25212 side consoles (radar control, stability augmenter, oxygen regulator, caution light panel, IFF/SIF, lighting, map case), left/right front vertical panels (Fig 1-18: armament/master arm, fuel shutoff, EMER ALL JETT, BATT/GEN/LOX, cabin press/fuel), and 1986 USAF center pedestal (Fig 1-27/1-60: AN/ARC-164 UHF + TACAN + rudder adjust + CB panel, NOT Swiss keypad) within <= 65,000 tris total."
+deliverables = [
+  "tools/blender/f5e_cockpit/front_consoles_pedestal.py",
+  "prototypes/p09_f5e_front_consoles_vertical_pedestal/generate_f5e_front_consoles.py",
+  "prototypes/p09_f5e_front_consoles_vertical_pedestal/f5e_front_consoles_pedestal.glb",
+  "prototypes/p09_f5e_front_consoles_vertical_pedestal/asset_manifest.toml",
+  "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
+]
+acceptance_criteria = [
+  "Do not modify prototypes/p02_f5e_gear_flap_panel/ or tools/blender/f5e_cockpit/__init__.py; import canonical origins (`GEAR_SUBPANEL_ORIGIN_M`, `FLAP_WINDOW_ORIGIN_M`, `THROTTLE_QUADRANT_ORIGIN_M`, `CONSOLE_LEFT_X_M`, `CONSOLE_RIGHT_X_M`, `CONSOLE_TOP_Z_M`, `PEDESTAL_ORIGIN_M`) and preserve P-02's visual fidelity with a clean 'assembly' tessellation preset (~20-25k tris for the P-02 gear/flap/quadrant unit)",
+  "0-MFD sub-assembly manifest (`required_display_materials = []`, `max_triangles = 65000`, `max_textures = 6`, `max_file_bytes = 5242880`) passes `ocs-runner check-asset` and satisfies all 7 scoped SPEC_SHEET.toml controls (`front_throttle_l`, `front_throttle_r`, `gear_handle`, `flap_thumb_switch`, `master_arm_sw`, `batt_master_sw`, `uhf_function_knob`) with matching `ocs_sound_profile` extras",
+  "Center pedestal matches 1986 USAF T.O. 1F-5E-1 Fig 1-27 & Fig 1-60 (AN/ARC-164 UHF rotary drums + TACAN, omitting late-era Swiss digital keypad) and vertical panels match Fig 1-18 (red-guarded GUNS MSL & CAMR, BATT/L GEN/R GEN)",
+  "Side-by-side `_renders/ref_vs_model_sheet.png` inspected visually (kept untracked) and self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies interactive throws and +Y normal concavity",
+]
+
+[[tasks]]
+id = "P-10"
+slug = "f5e_tub_canopy_stick_seat"
+dir = "prototypes/p10_f5e_tub_canopy_stick_seat"
+title = "Production F-5E Cockpit Tub, Canopy Frame, B-8 Stick, Pedals & Improved Ejection Seat"
+asset_class = "cockpit"
+depends_on_proto = []
+ref_packs = ["f5e_f2_full_cockpit_2seat"]
+spec_control_ids = [
+  "front_stick_pitch_roll",
+  "canopy_lever",
+  "front_ejection_seat_and_tub",
+]
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Build the clean-room production F-5E front cockpit tub, sculpted glareshield & coaming, windscreen/canopy bow & sidewall canopy actuating handle (Fig 1-68), rudder pedals, Catmull-Clark lofted MS25451 B-8 flight stick (Fig 1-54), and Northrop Improved Ejection Seat with headbox, canopy piercers, drogue gun, leg guards, and yellow/black ejection handgrips (Fig 1-70) in a reusable module tools/blender/f5e_cockpit/tub_canopy_seat.py (<= 45,000 tris) anchored cleanly to canonical front pilot design_eye."
+deliverables = [
+  "tools/blender/f5e_cockpit/tub_canopy_seat.py",
+  "prototypes/p10_f5e_tub_canopy_stick_seat/generate_f5e_tub_canopy_seat.py",
+  "prototypes/p10_f5e_tub_canopy_stick_seat/f5e_tub_canopy_seat.glb",
+  "prototypes/p10_f5e_tub_canopy_stick_seat/asset_manifest.toml",
+  "prototypes/p10_f5e_tub_canopy_stick_seat/review_packet.html",
+]
+acceptance_criteria = [
+  "Do not modify tools/blender/f5e_cockpit/__init__.py; import canonical datums (`DESIGN_EYE_FRONT_M`, `GLARESHIELD_LIP_Z_M`, `FRONT_STICK_PIVOT_M`, `RUDDER_PEDAL_PLANE_Y_M`, `SEAT_SRP_FRONT_M`) and expose clean reusable tub, canopy, stick/pedal, and seat builders in tools/blender/f5e_cockpit/tub_canopy_seat.py so P-11 instantiates seat 0 and seat 1 without geometry duplication",
+  "0-MFD sub-assembly manifest (`required_display_materials = []`, `max_triangles = 45000`, `max_textures = 3`, `max_file_bytes = 3145728`) passes `ocs-runner check-asset` and satisfies all 3 scoped SPEC_SHEET.toml entries (`front_stick_pitch_roll`, `canopy_lever`, `front_ejection_seat_and_tub` including `EjectionSeat_Front` and `CockpitTub_Front`) with matching `ocs_sound_profile` extras",
+  "Sculpted B-8 stick grip, seat cushions, headbox, and curved canopy/glareshield coaming use smooth Catmull-Clark/station-loft geometry via tools/blender/ocs_loft/ with unobstructed forward over-the-nose sightline from design_eye",
+  "Side-by-side `_renders/ref_vs_model_sheet.png` inspected visually (kept untracked) and self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies Pilot Eye sightline, stick/canopy animation, and PBR/normal concavity",
+]
+
+[[tasks]]
+id = "P-11"
+slug = "f5f_rear_station_assembled_2seat"
+dir = "prototypes/p11_f5f_rear_station_assembled_2seat"
+title = "Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)"
+asset_class = "cockpit"
+depends_on_proto = ["P-07", "P-08", "P-09", "P-10"]
+ref_packs = ["f5e_f2_full_cockpit_2seat"]
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Author the F-5F (F-2) stepped-up (+130 mm) rear instructor/WSO cockpit station (ocs_seat_id = 1: Fig 1-14 rear main panel with APQ-159 radar repeater & rear gear lever, Fig 1-20 rear vertical panels with guarded COMM/NAV & RADAR/RECON override switches, Fig 1-26 rear consoles & twin throttles, Fig 1-28 rear pedestal, rear B-8 stick, intercockpit glare arch, TandemCanopy_Clamshell, and EjectionSeat_Rear) and assemble it with P-08, P-09, and P-10 modules into production f5f_2seat.glb (<= 250,000 tris, <= 20 MB) verified end-to-end in Browser WebGL2 and UE5 Interchange ImportScene."
+deliverables = [
+  "tools/blender/f5e_cockpit/rear_station_f5f.py",
+  "prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py",
+  "prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb",
+  "prototypes/p11_f5f_rear_station_assembled_2seat/asset_manifest.toml",
+  "prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json",
+  "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
+]
+acceptance_criteria = [
+  "Imports P-08/P-09/P-10 builders from tools/blender/f5e_cockpit/ without duplicating front-cockpit geometry, aligned to `DESIGN_EYE_FRONT_M` & `DESIGN_EYE_REAR_M`, staying <= 250,000 tris, <= 24 textures, and <= 20 MB total",
+  "0-MFD 2-seat manifest (`seat_count = 2`, `required_display_materials = [\"OCS_HUD\"]`, matching `ocs-sdk` `f5e_tiger_ii_reference()`) passes `ocs-runner check-asset` and 100% of all 20 controls & structural nodes in `f5e_f2_full_cockpit_2seat/SPEC_SHEET.toml` (both `ocs_seat_id = 0` and `ocs_seat_id = 1`, `OpticalSight_CombinerGlass` bound to `OCS_HUD`, `TandemCanopy_Clamshell`, `EjectionSeat_Front`, `EjectionSeat_Rear`, and matching `ocs_sound_profile` extras)",
+  "UE5 Interchange ImportScene headless check verifies 1 m = 100 UU scale, seat 0 & seat 1 design_eye alignment, zero lost ocs_control_id / ocs_sound_profile extras, and matching normal concavity vs Browser WebGL2",
+  "Side-by-side `_renders/ref_vs_model_sheet.png` inspected visually (kept untracked) and self-contained strict-CSP `review_packet.html` (<= 20 MB) includes Seat 0 + Seat 1 camera views, interactive switch testing, and Browser-vs-UE5 renders",
+]
+
+[[tasks]]
+id = "P-12"
+slug = "f5e_production_exterior_lods"
+dir = "prototypes/p12_f5e_production_exterior_lods"
+title = "Production F-5E Single-Seat Multi-LOD Exterior (LOD0..LOD3) & 7-Station Stores"
+asset_class = "airframe"
+depends_on_proto = []
+ref_packs = ["f5e_f2_exterior_stores"]
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Build a clean-room production-grade Northrop F-5E single-seat exterior airframe (LOD0..LOD3) via a shared parametric station-loft package tools/blender/f5e_exterior/ anchored directly to f5e_f2_exterior_stores/SPEC_SHEET.toml (`f5e_ortho_stations`, 14.681 m length, 8.128 m span w/ wingtip rails, 4.064 m height, 5.156 m wheelbase, 3.810 m tread, shark-nose flattened ellipse, area-rule waist, sharp LEX + D-inlets, twin M39A2 nose gun troughs, low-set stabilators, twin J85 nozzles, tricycle gear, twin ventral speedbrakes, and 7 hardpoint stations w/ AIM-9P tip rails & centerline/wing stores), verified via orthographic silhouette overlay against the primary 3-views plus Browser WebGL2 and UE5 Interchange."
+deliverables = [
+  "tools/blender/f5e_exterior/airframe_builder.py",
+  "prototypes/p12_f5e_production_exterior_lods/generate_f5e_exterior_lods.py",
+  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod0.glb",
+  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod1.glb",
+  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod2.glb",
+  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod3.glb",
+  "prototypes/p12_f5e_production_exterior_lods/asset_manifest.toml",
+  "prototypes/p12_f5e_production_exterior_lods/ue5_import_report.json",
+  "prototypes/p12_f5e_production_exterior_lods/review_packet.html",
+]
+acceptance_criteria = [
+  "Mandatory orthographic silhouette check `_renders/ortho_overlay_check.png` (side/top/front ortho renders overlaid against `owner_01_f5e_3view_7station_stores.png` when staged locally, falling back to `03_nasa_cr158936_p049_f5e_3view_300dpi.png`, kept untracked) confirms needle-nose taper, shark-nose planform, canopy crown, LEX/inlet waist, wing sweep, separate `vertical_fin_stations` tail profile, low stabilator height, and landing gear wheelbase/tread within SPEC_SHEET tolerances",
+  "All 4 LOD .glb files pass `ocs-runner check-asset` with strictly monotonic triangle reduction (`LOD0 <= 120k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k`), Gate 1D CC BY-NC 4.0 copyright, and 100% of SPEC_SHEET.toml articulated aero surfaces, gear, speedbrakes, and 7 hardpoint station nodes",
+  "Shared parametric builder in tools/blender/f5e_exterior/ cleanly parameterizes the forward fuselage & canopy stations so P-13 derives the stretched F-5F without duplicating aft wing/inlet/tail geometry",
+  "UE5 Interchange ImportScene check and self-contained strict-CSP `review_packet.html` (<= 20 MB) confirm LOD switcher, articulated surface pivots, PBR/ORM panel seams, and Browser-vs-UE5 parity",
+]
+
+[[tasks]]
+id = "P-13"
+slug = "f5f_production_exterior_lods"
+dir = "prototypes/p13_f5f_production_exterior_lods"
+title = "Production F-5F Two-Seat Multi-LOD Exterior Variant (LOD0..LOD3)"
+asset_class = "airframe"
+depends_on_proto = ["P-12"]
+ref_packs = ["f5e_f2_exterior_stores"]
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Extend P-12's parametric tools/blender/f5e_exterior/ builder to generate the clean-room production Northrop F-5F two-seat exterior (LOD0..LOD3) matching NASA CR-158936 Fig 2 & Fig 13 exact dimensions (15.748 m length / +1.067 m forward stretch, 6.0D forebody fineness, 8.128 m span, 4.020 m height, 6.452 m wheelbase, single left M39A2 gun trough only, elongated tandem clamshell canopy & dorsal spine transition, identical aft wing/inlet/tail/7-station stores), verified via orthographic silhouette overlay against NASA CR-158936 Fig 2 plus Browser WebGL2 and UE5 Interchange."
+deliverables = [
+  "prototypes/p13_f5f_production_exterior_lods/generate_f5f_exterior_lods.py",
+  "prototypes/p13_f5f_production_exterior_lods/f5f_exterior_lod0.glb",
+  "prototypes/p13_f5f_production_exterior_lods/f5f_exterior_lod1.glb",
+  "prototypes/p13_f5f_production_exterior_lods/f5f_exterior_lod2.glb",
+  "prototypes/p13_f5f_production_exterior_lods/f5f_exterior_lod3.glb",
+  "prototypes/p13_f5f_production_exterior_lods/asset_manifest.toml",
+  "prototypes/p13_f5f_production_exterior_lods/ue5_import_report.json",
+  "prototypes/p13_f5f_production_exterior_lods/review_packet.html",
+]
+acceptance_criteria = [
+  "Reuses P-12's shared parametric builder in tools/blender/f5e_exterior/ for aft wing/inlet/tail/gear/stores geometry while accurately stretching the forebody +1.067 m (15.748 m total length, 6.452 m wheelbase, single left M39A2 gun trough, tandem two-seat canopy)",
+  "Mandatory orthographic silhouette check `_renders/ortho_overlay_check.png` overlaid against `02_nasa_cr158936_p048_f5f_3view_300dpi.png` (kept untracked) confirms F-5F tandem silhouette and nose/wheelbase proportions",
+  "All 4 LOD .glb files pass `ocs-runner check-asset` with strictly monotonic triangle reduction (`LOD0 <= 125k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k`), Gate 1D CC BY-NC 4.0 copyright, and 100% of SPEC_SHEET.toml articulated nodes",
+  "UE5 Interchange ImportScene check and self-contained strict-CSP `review_packet.html` (<= 20 MB) confirm LOD switcher, tandem canopy & gear pivots, and Browser-vs-UE5 parity",
 ]

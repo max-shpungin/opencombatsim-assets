@@ -20,9 +20,12 @@ import tomllib
 from pathlib import Path
 
 THIS_DIR = Path(__file__).resolve().parent
-if str(THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(THIS_DIR))
+BLENDER_TOOLS_DIR = THIS_DIR.parent / "blender"
+for _p in (str(THIS_DIR), str(BLENDER_TOOLS_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
+from ocs_mil_std.controls import VALID_OCS_SOUND_PROFILES
 from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
 
 try:
@@ -417,12 +420,10 @@ def audit_zero_reference_photo_leak(
 
 
 def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_partial: bool) -> list[str]:
-    """Verify exported primary .glb contains all mandatory geometry-backed controls, displays & structural nodes in SPEC_SHEET.toml."""
-    if allow_partial:
-        return []
+    """Verify exported primary .glb sound-profile allowlist and mandatory geometry-backed controls, displays & structural nodes in SPEC_SHEET.toml."""
     ref_packs = task.get("ref_packs") or []
     manifest_p = task_dir / "asset_manifest.toml"
-    if not ref_packs or not manifest_p.is_file():
+    if not manifest_p.is_file():
         return []
     am = tomllib.loads(manifest_p.read_text(encoding="utf-8"))
     primary_glb = task_dir / am.get("primary_file", "")
@@ -455,28 +456,47 @@ def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_
 
     found_controls: dict[str, dict] = {}
     geometry_node_names: set[str] = set()
+    sound_profile_errors: list[str] = []
     for idx, nd in enumerate(nodes):
         has_geom = node_has_geometry(idx, set())
         nname = nd.get("name")
         if isinstance(nname, str) and nname and has_geom:
             geometry_node_names.add(nname)
         extras = nd.get("extras") or {}
+        if isinstance(extras, dict):
+            sprof = extras.get("ocs_sound_profile")
+            if sprof is not None and (not isinstance(sprof, str) or sprof not in VALID_OCS_SOUND_PROFILES):
+                sound_profile_errors.append(
+                    f"Node `{nname or idx}` in {primary_glb.name} has invalid `ocs_sound_profile = {sprof!r}` "
+                    f"(expected one of {sorted(VALID_OCS_SOUND_PROFILES)})"
+                )
         if isinstance(extras, dict) and isinstance(extras.get("ocs_control_id"), str):
             cid = extras["ocs_control_id"]
             if has_geom:
                 found_controls[cid] = {
                     "kind": extras.get("ocs_control_kind"),
                     "seat_id": extras.get("ocs_seat_id"),
+                    "sound_profile": extras.get("ocs_sound_profile"),
                 }
 
-    errors: list[str] = []
+    errors: list[str] = list(sound_profile_errors)
+    if allow_partial or not ref_packs:
+        return errors
+    spec_scope_raw = task.get("spec_control_ids")
+    spec_scope: set[str] | None = (
+        {str(x) for x in spec_scope_raw if isinstance(x, str) and x}
+        if isinstance(spec_scope_raw, list) and spec_scope_raw
+        else None
+    )
+    matched_scope_ids: set[str] = set()
     for pid in ref_packs:
         spec_p = repo / "tools" / "proto" / "ref_specs" / pid / "SPEC_SHEET.toml"
         if not spec_p.is_file():
             continue
         sp = tomllib.loads(spec_p.read_text(encoding="utf-8"))
         req_displays = sp.get("required_display_materials")
-        if isinstance(req_displays, list) and task.get("asset_class") == "cockpit":
+        enforce_displays = spec_scope is None or bool(task.get("enforce_spec_displays", False))
+        if enforce_displays and isinstance(req_displays, list) and task.get("asset_class") == "cockpit":
             for dmat in req_displays:
                 if dmat not in used_material_names:
                     errors.append(
@@ -485,6 +505,10 @@ def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_
 
         for ctrl in sp.get("controls") or []:
             cid = ctrl.get("id", "")
+            if spec_scope is not None:
+                if cid not in spec_scope:
+                    continue
+                matched_scope_ids.add(cid)
             tier = ctrl.get("interactivity_tier")
             if tier == "interactive_bound" and task.get("asset_class") == "cockpit":
                 if cid not in found_controls:
@@ -499,9 +523,18 @@ def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_
                             f"[{pid}/SPEC_SHEET.toml] Control `{cid}` has `ocs_control_kind = \"{fc.get('kind')}\"` in {primary_glb.name}, expected `\"{exp_kind}\"`"
                         )
                     exp_seat = ctrl.get("ocs_seat_id")
-                    if isinstance(exp_seat, int) and int(fc.get("seat_id", -1)) != exp_seat:
+                    actual_seat = fc.get("seat_id")
+                    if isinstance(exp_seat, int) and (
+                        not isinstance(actual_seat, int) or isinstance(actual_seat, bool) or actual_seat != exp_seat
+                    ):
                         errors.append(
-                            f"[{pid}/SPEC_SHEET.toml] Control `{cid}` has `ocs_seat_id = {fc.get('seat_id')}` in {primary_glb.name}, expected `{exp_seat}`"
+                            f"[{pid}/SPEC_SHEET.toml] Control `{cid}` has `ocs_seat_id = {actual_seat}` in {primary_glb.name}, expected `{exp_seat}`"
+                        )
+                    exp_sprof = ctrl.get("ocs_sound_profile")
+                    actual_sprof = fc.get("sound_profile")
+                    if isinstance(exp_sprof, str) and actual_sprof != exp_sprof:
+                        errors.append(
+                            f"[{pid}/SPEC_SHEET.toml] Control `{cid}` has `ocs_sound_profile = {actual_sprof!r}` in {primary_glb.name}, expected `{exp_sprof}`"
                         )
 
             req_nodes: list[str] = []
@@ -518,6 +551,12 @@ def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_
                         f"[{pid}/SPEC_SHEET.toml] Missing required geometry-backed sub-part node `{req_node}` (`{cid}`) in {primary_glb.name} "
                         "(controls/features in SPEC_SHEET.toml must never be omitted, left as zero-mesh empties, or collapsed into blank caps)"
                     )
+    if spec_scope is not None:
+        unmatched = sorted(spec_scope - matched_scope_ids)
+        if unmatched:
+            errors.append(
+                f"Task `{task.get('id')}` declares `spec_control_ids` not present in declared `ref_packs`: {unmatched}"
+            )
     return errors
 
 

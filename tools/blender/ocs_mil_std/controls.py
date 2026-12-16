@@ -20,6 +20,21 @@ VALID_OCS_CONTROL_KINDS = {
     "indicator_lamp",
 }
 
+VALID_OCS_SOUND_PROFILES = {
+    "bat_toggle_snap",
+    "locking_toggle_pull",
+    "guard_cover_flip",
+    "pushbutton_momentary",
+    "rotary_detent",
+    "rotary_smooth",
+    "gear_handle_clunk",
+    "flap_lever_detent",
+    "throttle_detent",
+    "canopy_latch_heavy",
+    "axis_mechanical",
+    "silent_lamp",
+}
+
 
 def stamp_ocs_control_extras(
     obj,
@@ -29,10 +44,13 @@ def stamp_ocs_control_extras(
     axis: str | None = None,
     range_deg: float | None = None,
     detents: str | None = None,
+    sound_profile: str | None = None,
 ):
     """Attach convention-validated OpenCombatSim glTF custom properties (`ARCHITECTURE.md` Section 3.3)."""
     if control_kind not in VALID_OCS_CONTROL_KINDS:
         raise ValueError(f"Invalid ocs_control_kind `{control_kind}` (expected {sorted(VALID_OCS_CONTROL_KINDS)})")
+    if sound_profile is not None and sound_profile not in VALID_OCS_SOUND_PROFILES:
+        raise ValueError(f"Invalid ocs_sound_profile `{sound_profile}` (expected {sorted(VALID_OCS_SOUND_PROFILES)})")
     obj["ocs_control_id"] = str(control_id)
     obj["ocs_control_kind"] = str(control_kind)
     obj["ocs_seat_id"] = int(seat_id)
@@ -42,6 +60,8 @@ def stamp_ocs_control_extras(
         obj["ocs_range_deg"] = float(range_deg)
     if detents is not None:
         obj["ocs_detents"] = str(detents)
+    if sound_profile is not None:
+        obj["ocs_sound_profile"] = str(sound_profile)
     return obj
 
 
@@ -82,6 +102,7 @@ def build_ms24523_toggle(
     rot_deg: tuple[float, float, float] = (0.0, 0.0, 0.0),
     axis: str = "x",
     parent=None,
+    sound_profile: str | None = "bat_toggle_snap",
 ):
     """Build an exact-dimension MS24523 / MS27407 bushing + hex nut + hinge-pivoted bat actuator."""
     import bpy
@@ -132,7 +153,16 @@ def build_ms24523_toggle(
 
     total_throw = float(sw["throw_half_angle_deg"]) * 2.0
     detents = "0.0,0.5,1.0" if control_kind == "toggle_3pos" else "0.0,1.0"
-    stamp_ocs_control_extras(bat_obj, control_id, control_kind, seat_id=seat_id, axis=axis, range_deg=total_throw, detents=detents)
+    stamp_ocs_control_extras(
+        bat_obj,
+        control_id,
+        control_kind,
+        seat_id=seat_id,
+        axis=axis,
+        range_deg=total_throw,
+        detents=detents,
+        sound_profile=sound_profile,
+    )
     return base_obj, bat_obj
 
 
@@ -144,6 +174,7 @@ def build_ms25041_ptt_lamp(
     location_m: tuple[float, float, float] = (0.0, 0.0, 0.0),
     rot_deg: tuple[float, float, float] = (0.0, 0.0, 0.0),
     parent=None,
+    sound_profile: str | None = "silent_lamp",
 ):
     """Build an MS25041 knurled press-to-test indicator lamp assembly."""
     import bpy
@@ -192,7 +223,7 @@ def build_ms25041_ptt_lamp(
     obj.rotation_euler = tuple(math.radians(a) for a in rot_deg)
     if parent is not None:
         obj.parent = parent
-    stamp_ocs_control_extras(obj, control_id, "indicator_lamp", seat_id=seat_id)
+    stamp_ocs_control_extras(obj, control_id, "indicator_lamp", seat_id=seat_id, sound_profile=sound_profile)
     return obj
 
 
