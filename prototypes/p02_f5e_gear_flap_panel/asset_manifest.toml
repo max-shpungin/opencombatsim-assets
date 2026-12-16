@@ -1,0 +1,24 @@
+asset_id = "f5e_gear_flap_panel"
+asset_class = "cockpit"
+display_name = "F-5E E-3 · Landing gear, flap indicator & twin throttles"
+primary_file = "f5e_gear_flap_panel.glb"
+generator_script = "generate_f5e_gear_flap_panel.py"
+license = "CC BY-NC 4.0"
+seat_count = 1
+required_display_materials = []
+min_interactive_controls = 12
+required_control_ids = [
+    "gear_handle", "gear_warning_lamp",
+    "gear_down_lamp_n", "gear_down_lamp_l", "gear_down_lamp_r",
+    "gear_flap_warning_silence", "gear_downlock_override",
+    "flap_position_indicator", "flap_lever", "flap_thumb_switch",
+    "microphone_button", "speed_brake_switch",
+]
+required_node_names = [
+    "ThrottleLever_L", "ThrottleLever_R", "ThrottleFingerLift_L", "ThrottleFingerLift_R",
+    "ThrottleRight_SightCageSw", "ThrottleLeft_MissileUncageSw", "ThrottleRight_ChaffFlareBtn",
+]
+max_triangles = 100000
+max_file_bytes = 12582912
+max_texture_dim = 2048
+max_textures = 8
