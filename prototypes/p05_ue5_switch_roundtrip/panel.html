@@ -1,0 +1,81 @@
+<!--
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+-->
+<header>
+  <div class="brand"><svg width="32" height="31" viewBox="0 0 32 31" aria-hidden="true">
+    <path fill="currentColor" d="M16 1 31 28 16 20 1 28Zm0 8-6 11 6-3 6 3Z" fill-rule="evenodd"/>
+    <path d="M16 24v6" stroke="currentColor" stroke-width="2"/>
+  </svg>OpenCombatSim</div>
+  <div class="eyebrow">Track B <span>/</span> P‑05 <span>/</span> UE <b id="engine"></b></div>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Gear handle round trip</h1>
+      <p>The lever and lamps stayed in place until Rust applied each click on the next tick.</p>
+    </div>
+    <div class="pass"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="m3 9 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>12 / 12 passed</div>
+  </div>
+  <section class="test">
+    <section class="viewer" aria-label="Recorded gear panel">
+      <canvas id="gl-canvas" aria-label="P-02 landing gear panel in the recorded pose. Drag to rotate."></canvas>
+      <div class="view-top">
+        <span class="eyebrow">P-02 <span>/</span> Replay</span>
+        <div class="group" aria-label="Viewing angle">
+          <button data-view="front">Front</button><button data-view="angled" aria-pressed="true">Angled</button><button data-view="side">Side</button>
+        </div>
+      </div>
+      <div class="view-bottom">
+        <div><small>Lever</small><strong id="position"></strong></div>
+        <p id="hud-metrics">Drag to rotate</p>
+        <div><small class="lamp-names"><span>N</span><span>L</span><span>R</span></small><div id="lights"><i></i><i></i><i></i></div></div>
+      </div>
+    </section>
+    <section class="readout" aria-label="Trace explorer">
+      <div class="row">
+        <span class="eyebrow" id="index"></span>
+        <div class="group"><button id="prev" aria-label="Previous trial">←</button><button id="next" aria-label="Next trial">→</button></div>
+      </div>
+      <h2 id="action"></h2>
+      <div class="phases" aria-label="Measurement phase">
+        <button data-phase="before"><span>Before</span><small></small></button>
+        <button data-phase="queued"><span>Queued</span><small></small></button>
+        <button data-phase="applied" aria-pressed="true"><span>Applied</span><small></small></button>
+      </div>
+      <div aria-live="polite">
+        <p id="explain"></p>
+        <dl class="signals">
+          <div><dt>Rust switch</dt><dd id="sw"></dd></div>
+          <div><dt>UE pitch</dt><dd id="pitch"></dd></div>
+          <div><dt>Lights on</dt><dd id="lit"></dd></div>
+        </dl>
+      </div>
+      <div class="command"><small id="route"></small><code id="intent"></code></div>
+      <p class="fine">The three lamps share one Rust <code>gear_down</code> reading. The API exposes no individual wheel states.</p>
+    </section>
+  </section>
+  <section class="timing">
+    <div class="row">
+      <h2>Click to readback</h2>
+      <div class="stats">Median <b id="median"></b> Peak <b id="peak"></b></div>
+    </div>
+    <p class="fine">Choose a bar to inspect that click. Each measurement includes the UE raycast, command, Rust step and component checks.</p>
+    <div id="chart" aria-label="CPU time by click"></div>
+    <div class="row bottom">
+      <span id="sample"></span>
+      <button id="miss">Inspect the miss</button>
+    </div>
+  </section>
+  <details id="evidence">
+    <summary>Tick trace and repeat checks</summary>
+    <p>Two independent UE processes matched on all 13 steps, including the off-target ray. The handle stayed still immediately after every callback and through the second read before stepping. The simulation hash is recorded after each step.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Trial</th><th>Ticks</th><th>Face</th><th>Requested</th><th>Queued</th><th>Applied</th><th>Pitch</th><th>Lights</th><th>CPU ms</th><th>Repeat ms</th><th>Hash · both runs</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <h3>Scope of the test</h3>
+    <p>The UE5 commandlet aimed a visibility ray at the P-02 mesh and dispatched a left click through the component’s native event. Pilot seat 0 was claimed on step 1. Tick numbers count successful Rust steps from creation. The C API schedules input for the next step.</p>
+    <p>The unpaced CPU measurements exclude mouse hardware, rendering and display delay. This offline WebGL2 replay uses the recorded UE pitch and light mask on the source panel. No live simulation runs in the browser.</p>
+    <details><summary>Full JSON trace</summary><pre id="json"></pre></details>
+  </details>
+  <footer><p id="credit"></p></footer>
+</main>
