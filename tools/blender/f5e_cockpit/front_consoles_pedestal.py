@@ -1,0 +1,753 @@
+"""F-5E front console module, including the P-02 three-piece assembly.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+
+Call build_front_consoles_pedestal(scratch) from a metric Blender scene.
+Only the new geometry is batched. All dimensions inside a panel are mm,
+with +X right, +Y towards the top of the lettering and +Z out of the face.
+"""
+from importlib.util import module_from_spec, spec_from_file_location
+from math import ceil, cos, radians, sin
+from pathlib import Path
+import tomllib
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+from ocs_loft.subd_cage import loft_station_profiles
+from ocs_mil_std.controls import build_ms24523_toggle, stamp_ocs_control_extras
+from ocs_mil_std.panels import (
+    build_mil_dtl_7788_lightplate, make_ams_std_595_material, ms25212_panel_dimensions_mm,
+)
+from ocs_mil_std.typography import draw_rounded_segment_mm
+from . import (
+    GEAR_SUBPANEL_ORIGIN_M, FLAP_WINDOW_ORIGIN_M, THROTTLE_QUADRANT_ORIGIN_M,
+    MAIN_PANEL_BOTTOM_Z_M, MAIN_PANEL_Y_M, CONSOLE_LEFT_X_M, CONSOLE_RIGHT_X_M,
+    CONSOLE_TOP_Z_M, CONSOLE_RAIL_WIDTH_M, PEDESTAL_ORIGIN_M,
+)
+
+REPO = Path(__file__).resolve().parents[3]
+P02 = REPO / "prototypes/p02_f5e_gear_flap_panel/generate_f5e_gear_flap_panel.py"
+SPEC_FILE = REPO / "tools/proto/ref_specs/f5e_f2_full_cockpit_2seat/SPEC_SHEET.toml"
+SPEC = {c["id"]: c for c in tomllib.loads(SPEC_FILE.read_text("utf8"))["controls"]}
+ORIGINS = dict(landing_gear_subpanel=GEAR_SUBPANEL_ORIGIN_M,
+               flap_position_window_bezel=FLAP_WINDOW_ORIGIN_M,
+               throttle_quadrant_e3=THROTTLE_QUADRANT_ORIGIN_M)
+MM = .001
+UP = Matrix.Identity(3)
+
+
+def stamp(node, key, axis=None, span=None):
+    row = SPEC[key]
+    return stamp_ocs_control_extras(
+        node, key, row["ocs_control_kind"], row["ocs_seat_id"],
+        row.get("ocs_axis", axis), row.get("ocs_range_deg", span),
+        row.get("ocs_detents"), row["ocs_sound_profile"])
+
+
+def configure_p02(scratch, preset):
+    """Use a private instance so presets never mutate P-02 or shared builders."""
+    spec = spec_from_file_location("front_console_p02", P02)
+    g = module_from_spec(spec)
+    spec.loader.exec_module(g)
+    g.SCRATCH = Path(scratch).resolve()
+    # Retain the complete original masks, grooves and wear. Limit uncorrelated
+    # dust which otherwise dominates the size of the three lossless images.
+    class Enamel(g.Tile):
+        def bake(self, ink=g.WHITE, grain=1):
+            super().bake(ink, grain * .31)
+    g.Tile = Enamel
+    (g.GEAR, g.FLAP, g.FACES, g.GRIP, g.GATE, g.SCALE, g.HEAD, g.BEZEL) = g.bake_plates()
+    g.INK = g.plain("Quadrant and gear legends", (1, 1, 1), 1, 1)
+    map_atlas(g, "Quadrant")
+    for attr, code in dict(TUB="FS_36231_DARK_GULL_GRAY", SATIN="FS_37038_INSIGNIA_FLAT_BLACK",
+                           CAST="FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
+                           CAP="SATIN_BLACK_PHENOLIC", STEEL="CADMIUM_CHROMATE_STEEL",
+                           RED="FS_31136_INSIGNIA_RED", GOLD="FS_13538_ORANGE_YELLOW",
+                           BONE="MOLDED_PHENOLIC_IVORY").items():
+        setattr(g, attr, make_ams_std_595_material(code))
+    g.VOID = g.plain("Deep slots", (.001, .001, .002), .92)
+    g.RUBBER = g.plain("Black rubber", (.004, .005, .007), .83)
+    g.DARK = g.plain("Black oxide steel", (.033, .036, .041), .38, .61)
+    g.GRAPHITE = g.plain("Graphite", (.12, .105, .095), .31, .78)
+    g.NICKEL = g.plain("Turned nickel", (.46, .43, .37), .34, .81)
+    g.AMBER = g.plain("Amber acrylic", (.73, .42, .12), .17)
+    g.HONEY = g.plain("Amber ribs", (.56, .32, .073), .21)
+    for mat, opacity in ((g.AMBER, .42), (g.HONEY, .29)):
+        g.shader(mat).inputs["Alpha"].default_value = opacity
+        mat.surface_render_method = "BLENDED"
+    g.RUBY = g.plain("Ruby lamp", (.19, .003, .002), .24)
+    g.shader(g.RUBY).inputs["Emission Color"].default_value = (.65, .003, .002, 1)
+    g.shader(g.RUBY).inputs["Emission Strength"].default_value = .06
+    if preset == "assembly":
+        assembly_tessellation(g)
+    elif preset != "detail":
+        raise ValueError("Expected assembly or detail")
+    return g
+
+
+def assembly_tessellation(g):
+    """Preserve P-02's authored cages, profiles, articulated parts and UVs."""
+    original_turn = g.turn
+    original_mesh = g.mesh_part
+
+    def reduced_loft(*args, **kw):
+        kw["subd_levels"] = 1
+        return loft_station_profiles(*args, **kw)
+
+    def turned(parent, name, center, profile, mat, basis=UP, n=40, bore=False, tooth=0, tile=None):
+        sides = 32 if tooth else 24 if profile[0][0] > 10 else 16 if profile[0][0] >= 6 else 12
+        return original_turn(parent, name, center, profile, mat, basis, min(n, sides), bore, tooth, tile)
+
+    def lip(parent, center, r, inner, h, mat, basis=UP, n=32):
+        b = min((r-inner)*.32, h*.3, .55)
+        return original_turn(parent, "Rolled lip", center,
+                             [(r, 0), (r, h-b), (r-b, h), (inner, h), (inner, 0)],
+                             mat, basis, min(n, 24 if r >= 8 else 16), True)
+
+    def screw(parent, center, basis=UP, angle=0, r=3.6):
+        basis = basis @ Matrix.Rotation(radians(angle), 3, "Z")
+        original_turn(parent, "Recessed screw", center, [(r+.25, 0), (r, .8), (r*.78, 1.3)],
+                      g.INK, basis, 10, tile=g.HEAD)
+
+    def chamfer(parent, name, center, verts, faces, mat, bevel=0, smooth=False, uv=None):
+        if not bevel:
+            return original_mesh(parent, name, center, verts, faces, mat, smooth=smooth, uv=uv)
+        # Break only hard edges. Long continuous arcs should not acquire
+        # extra loops on every station when the rim is chamfered.
+        bm = bmesh.new()
+        points = [bm.verts.new(v) for v in verts]
+        for f in faces:
+            bm.faces.new([points[i] for i in f])
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        bm.normal_update()
+        edges = [e for e in bm.edges if e.calc_face_angle(0) > radians(24)]
+        bmesh.ops.bevel(bm, geom=edges, offset=bevel, segments=1, affect="EDGES", clamp_overlap=True)
+        bm.verts.index_update()
+        coords = [v.co.copy() for v in bm.verts]
+        indices = [[v.index for v in f.verts] for f in bm.faces]
+        bm.free()
+        return original_mesh(parent, name, center, coords, indices, mat, smooth=smooth, uv=uv)
+
+    def arc(root, name, x0, x1, r, depth, mat, angle=55, scale=False):
+        count = 21 if angle > 30 else 15
+        verts = [(x, radius*sin(a), radius*cos(a))
+                 for a in np.linspace(-radians(angle), radians(angle), count)
+                 for x, radius in ((x0, r-depth), (x1, r-depth), (x1, r), (x0, r))]
+
+        def uv(face, v):
+            return g.SCALE.uv(v.x-(x0+x1)/2, r*g.atan2(v.y, v.z)) if abs(face.normal.x) < .01 else None
+
+        part = g.mesh_part(root, name, (0, 0, -124), verts, g.strip_faces(4, count), mat,
+                           uv=uv if scale else None)
+        if scale:
+            part.data.materials.append(g.INK)
+        for f in part.data.polygons:
+            if f.index < 4*(count-1) and f.index % 2 == 0:
+                f.use_smooth = True
+                f.material_index = int(scale and f.index % 4 == 2)
+
+    g.loft_station_profiles = reduced_loft
+    g.turn, g.collar, g.screw, g.mesh_part, g.arch = turned, lip, screw, chamfer, arc
+
+
+def build_quadrant(g):
+    gear, window, power = [g.pivot(name, None, Vector(pos)/MM) for name, pos in ORIGINS.items()]
+    g.gear_assembly(gear)
+    g.flap_window(window)
+    g.quadrant(power)
+    g.grips(power)
+    for obj in power.children:
+        if obj.name in ("ThrottleLever_L", "ThrottleLever_R"):
+            stamp(obj, "front_throttle_" + obj.name[-1].lower())
+    for obj in (gear, power):
+        for item in obj.children_recursive:
+            key = item.get("ocs_control_id")
+            if key in ("gear_handle", "flap_thumb_switch"):
+                stamp(item, key, "x", 0)
+    g.consolidate()
+    g.check_flap_travel()
+    count = sum(len(o.data.polygons) for o in bpy.context.scene.objects if o.type == "MESH")
+    print(f"P-02 tessellation {count:,} triangles")
+    return count
+
+def map_atlas(g, name):
+    # AO, roughness and metalness vary slowly. Average these in linear
+    # space while retaining every texel of the legends and relief normals.
+    color, orm, normal = g.ATLAS
+    packed = orm.reshape(g.SIZE//2, 2, g.SIZE//2, 2, 3).mean((1, 3), dtype=np.float32)
+    packed[:, :, 0] = 255 - 4 * np.rint((255-packed[:, :, 0])/4)
+    g.map_materials([g.INK], name, color, packed, normal)
+
+
+class Atlas:
+    """Four strips in one shared set of base colour, ORM and normal images."""
+    def __init__(self, g):
+        self.g = g
+        g.SIZE = 4096
+        g.ATLAS = np.empty((3, g.SIZE, g.SIZE, 3), dtype=np.uint8)
+        g.ATLAS[0], g.ATLAS[1], g.ATLAS[2] = g.BLACK, (255, 149, 6), (128, 128, 255)
+        g.INK = g.plain("Console engraved faces", (1, 1, 1), 1, 1)
+        self.strips = dict(right=[0, 0, 738, 4096, 4.65], left=[738, 0, 1640, 4096, 5.75],
+                           upper=[1640, 0, 4096, 1500, 6.5], center=[1640, 1500, 2780, 4096, 7.4],
+                           lower=[2780, 1500, 4096, 4096, 7.1])
+        self.slot = self.tile("lower", 12, 12, (86, 89, 93), .38, .68)
+        s = self.slot
+        s.relief_cut(np.maximum(abs(s.x)-3.7, abs(s.z)-.7), .95, .56)
+        s.ao *= np.clip(1+s.relief, .16, 1)
+        s.bake(grain=0)
+
+    def tile(self, strip, w, h, color, rough=.58, metal=.025):
+        left, top, end, bottom, density = self.strips[strip]
+        width, height = ceil(w*density)+12, ceil(h*density)+12
+        assert left+width <= end and top+height <= bottom, (strip, width, top+height)
+        self.strips[strip][1] += height
+        return self.g.Tile(left, top, width, height, density, color, rough, metal)
+
+    def finish(self):
+        map_atlas(self.g, "Console")
+
+
+def twist(degrees):
+    return Matrix.Rotation(radians(degrees), 3, "Z")
+
+
+class Panel:
+    """Physical face, legends and panel-local fittings batched into a rigid mesh."""
+    def __init__(self, atlas, strip, name, center, units, *, size=None, light=False, tilt=0):
+        self.g = g = atlas.g
+        self.root = g.pivot(name, None, center)
+        self.root.rotation_euler.x = radians(tilt)
+        self.light = light
+        if size:
+            w, h = size
+            studs = [(i*(w/2-6), j*(h/2-6)) for i in (-1, 1) for j in (-1, 1)]
+        else:
+            w, h, studs = ms25212_panel_dimensions_mm(units)
+        self.w, self.h = w, h
+        self.t = t = atlas.tile(strip, w, h, (110, 118, 121) if light else g.BLACK)
+        face = build_mil_dtl_7788_lightplate(name+" plate", w, h, (0, 0, -.0055),
+                                             face_material=g.TUB if light else g.SATIN,
+                                             backplate_material=g.TUB, parent=self.root)
+        face.data.materials.append(g.INK)
+        face.data.update()
+        for poly in face.data.polygons:
+            if poly.normal.z > .999 and poly.center.z > .005:
+                poly.material_index = 3
+        g.project(face, lambda f, v: t.uv(v.x, v.y) if f.material_index == 3 else None)
+        for x, y in studs:
+            a = 19*x+7*y
+            g.turn(self.root, "Dzus", (x, y, -.14), [(4.75, 0), (4.7, .7), (4.1, 1.29)],
+                   g.INK, twist(a), 10, tile=atlas.slot)
+            self.seat(x, y, 4.7)
+        # A broken bright edge where paint has rubbed off on the exposed bevel.
+        d = np.minimum(w/2-abs(t.x), h/2-abs(t.z))
+        wear = (d > 1.95) & (d < 2.3) & (np.sin(t.x*.46+t.z*.15) > .71)
+        t.color[wear & (g.RNG.random(d.shape) < .42)] = (133, 131, 119)
+        self.metal = wear & (t.color[:, :, 0] == 133)
+
+    def finish(self):
+        t = self.t
+        t.mask[:] = np.round(t.mask*8)/8
+        t.ao[:] = np.round(t.ao*16)/16
+        t.bake(ink=(22, 24, 28) if self.light else self.g.WHITE, grain=0)
+        t.dest[1, :, :, 2][self.metal] = 150
+
+    def label(self, text, x, y, h=3.18):
+        self.t.legend(text, x, y, h)
+
+    def line(self, x, y, u, v, width=.57):
+        t = self.t
+        draw_rounded_segment_mm(t.mask, t.x, t.z, (x, y), (u, v), width, t.density, t.width, t.height)
+
+    def ring(self, x, y, radius, width=.52):
+        t = self.t
+        distance = abs(np.hypot(t.x-x, t.z-y)-radius)
+        np.maximum(t.mask, np.clip((width/2-distance)*t.density+.5, 0, 1), out=t.mask)
+
+    def seat(self, x, y, r):
+        t = self.t
+        # Localize the AO and milled witness groove for each fitting.
+        a, b = t.density, r+6
+        ix, iy = (x+t.width/2)*a, (t.height/2-y)*a
+        clip = np.s_[max(0, int(iy-b*a)):int(iy+b*a), max(0, int(ix-b*a)):int(ix+b*a)]
+        d = np.hypot(t.x[clip]-x, t.z[clip]-y)-r
+        t.ao[clip] *= 1-.78*np.exp(-np.maximum(d, 0)/1.85)
+        t.relief[clip] -= .18*np.clip(1.4-abs(d-.46)*3.2, 0, 1)
+
+    def box(self, x, y, z, w, h, depth, mat, bevel=0, angle=0):
+        return self.g.block(self.root, "Fitting", (x, y, z), (w, h, depth), mat, bevel, twist(angle))
+
+    def disc(self, x, y, r, height, mat, z=0, n=14):
+        return self.g.turn(self.root, "Cap", (x, y, z), [(r, 0), (r, height-.6), (r-.55, height)], mat, n=n)
+
+    def button(self, x, y, r=6, mat=None, height=6):
+        g = self.g
+        self.seat(x, y, r+1.6)
+        self.disc(x, y, r+1.7, 3, g.GRAPHITE)
+        self.disc(x, y, r, height, mat or g.CAP, 2.8)
+        self.ring(x, y, r+2.8)
+
+    def toggle(self, x, y, angle=15, tip=None, key=None):
+        g = self.g
+        self.seat(x, y, 7.8)
+        if key:
+            base, bat = build_ms24523_toggle(key, key, SPEC[key]["ocs_control_kind"],
+                                             location_m=(x*MM, y*MM, 0), parent=self.root,
+                                             sound_profile=SPEC[key]["ocs_sound_profile"])
+            g.project(base)
+            g.project(bat)
+            stamp(bat, key, "x", 34)
+            return
+        sw = g.STD["switches_mil_s_3950"]["ms24523_bat_toggle"]
+        h = sw["bushing_protrusion_mm"]
+        nut = g.turn(self.root, "Hex nut", (x, y, 0), [(7.86, 0), (7.86, 2.4), (5.95, 2.6),
+                                               (5.95, h), (3.3, h)], g.GRAPHITE, n=6)
+        for face in nut.data.polygons:
+            face.use_smooth = False
+        self.ring(x, y, 8.36, .43)
+        g.turn(self.root, "Bat", (x, y, h), [(1.8, 0), (2.78, 14.3), (3.05, 16), (1.89, 17.26)],
+               tip or g.STEEL, Matrix.Rotation(radians(angle), 3, "X"), 8)
+
+    def cover(self, x, y, key=None):
+        g = self.g
+        spec = g.STD["switches_mil_s_3950"]["ms25224_switch_guard"]
+        w, h = spec["channel_width_mm"], spec["channel_length_mm"]
+        self.box(x, y, 1.5, w+3, h+3, 3, g.DARK, .95)
+        parent = self.root
+        if key:
+            parent = stamp(g.pivot(key, self.root, (x, y+h/2-3, 4.2)), key, "x", 30)
+            x, y = 0, -h/2+3
+        outline = [(-h/2, 2), (-h/2, 15), (-h/2+5, 20), (h/2-8, 20), (h/2, 7), (h/2, 2)]
+        g.plate(parent, "Enamel cover", (x, y, 0), outline, w, g.RED, 1.1, g.SIDE)
+        g.turn(parent, "Pin", (x, y+h/2-3, 5), [(2.9, -11), (2.9, 11)], g.STEEL, g.SIDE, 10)
+
+    def knob(self, x, y, angle=0, r=11.43, mat=None, key=None, ticks=0):
+        g = self.g
+        self.seat(x, y, r+1)
+        if ticks:
+            for a in np.linspace(-128, 128, ticks):
+                v = twist(a).col[1]
+                self.line(x+v.x*(r+2), y+v.y*(r+2), x+v.x*(r+4), y+v.y*(r+4), .85)
+        parent = self.root
+        if key:
+            parent = stamp(g.pivot(key, self.root, (x, y, 0)), key, "z", 120)
+            x = y = 0
+        paint = mat or g.TUB
+        size = r/11.43
+        g.turn(parent, "Skirt", (x, y, 0), [(r, 0), (r, 5*size), (.8*r, 7*size), (.73*r, 11*size)],
+               paint, n=16)
+        basis = twist(angle)
+        pointer = [(-4, -10), (4, -10), (5, -5), (3.1, 10), (0, 15.8), (-3.1, 10), (-5, -5)]
+        g.plate(parent, "Pointer", (x, y, size*10), [(a*size, b*size) for a, b in pointer],
+                11.76*size, paint, .86*size, basis)
+        loc = Vector((x, y, size*15.94)) + basis.col[1]*(size*6.2)
+        g.block(parent, "Index", loc, (size*1.35, size*11.5, .24), g.BONE, basis=basis)
+
+    def gauge(self, x, y, radius, label):
+        g = self.g
+        self.seat(x, y, radius)
+        g.collar(self.root, (x, y, 0), radius, radius-3, 5.4, g.DARK, n=32)
+        t = self.t
+        t.color[np.hypot(t.x-x, t.z-y) < radius-2] = (13, 15, 18)
+        r = radius-4
+        for k, a in enumerate(np.linspace(128, -128, 41)):
+            v = twist(a).col[1]
+            inner = r-(3 if k % 5 == 0 else 1.6)
+            self.line(x+v.x*r, y+v.y*r, x+v.x*inner, y+v.y*inner, .55)
+            if k % 10 == 0:
+                self.label(str(k//5), x+v.x*(r-5.5), y+v.y*(r-5.5), min(3, r*.21))
+        self.label(label, x, y-r*.46, min(3.18, r*.17))
+        self.disc(x, y, 2.5, 2.5, g.GRAPHITE)
+        g.plate(self.root, "Needle", (x, y, 1.1), [(-1, -3), (1, -3), (.45, r-1), (-.45, r-1)],
+                .6, g.BONE, basis=twist(-37))
+
+
+def breakers(p, title, rows, cols):
+    g = p.g
+    p.label(title, 0, p.h/2-7, 3.8)
+    p.line(-55, p.h/2-12, 55, p.h/2-12)
+    for j, y in enumerate(np.linspace(p.h/2-24, -p.h/2+12, rows)):
+        for i, x in enumerate(np.linspace(-49, 49, cols)):
+            p.seat(x, y, 6.2)
+            g.turn(p.root, "Breaker", (x, y, 0), [(6.3, 0), (6, 4), (4.6, 5), (4.6, 12), (4, 13)],
+                   g.CAP, n=10)
+            p.ring(x, y, 6.95, .42)
+            p.label(f"{j*cols+i+1:02}", x+10, y, 2.6)
+    p.finish()
+
+
+def consoles(atlas):
+    g = atlas.g
+    pitch = g.STD["panels_dzus_ms25212"]["ms25212_type_i"]["dzus_vertical_pitch_mm"]
+    deck = THROTTLE_QUADRANT_ORIGIN_M[2]/MM-75.4
+    rail_top = CONSOLE_TOP_Z_M/MM
+    front = THROTTLE_QUADRANT_ORIGIN_M[1]/MM + (11+12)*pitch
+    length = 86*pitch
+    width = CONSOLE_RAIL_WIDTH_M/MM
+    for side, x in (("left", CONSOLE_LEFT_X_M), ("right", CONSOLE_RIGHT_X_M)):
+        base = g.pivot("Console_"+side, None, (x/MM, front-length/2, rail_top))
+        section = [(-width/2, -2.5), (-width/2, -55), (-width/2+12, -76),
+                   (width/2-12, -76), (width/2, -57), (width/2, -2.5)]
+        g.plate(base, "Console well", (0, 0, 0), section, length, g.TUB, 2, g.FRONT)
+        for sign in (-1, 1):
+            g.block(base, "Rolled rail", (sign*(width/2-2), 0, -5), (6, length, 10), g.DARK, 1)
+            g.block(base, "Return", (sign*width/2, 0, -27), (1.6, length-14, 15), g.TUB, .45)
+        y = front
+
+        def next_panel(name, units, light=False):
+            nonlocal y
+            y -= units*pitch
+            return Panel(atlas, side, name, (x/MM, y+units*pitch/2, deck), units, light=light)
+
+        if side == "left":
+            p = next_panel("Forward stowage", 12, True)
+            p.box(0, 0, 1, 109, 96, 2, g.TUB, .95)
+            p.box(0, 1, 2.4, 93, 74, 2, g.DARK, .85)
+            p.box(0, 1, 3.5, 89, 70, 2, g.TUB, .88)
+            for u in (-32, 32):
+                p.box(u, 39, 5, 17, 6, 6, g.GRAPHITE, 1.2)
+            p.box(0, -27, 6, 24, 14, 5, g.NICKEL, 1.1)
+            p.box(0, -27, 9, 15, 3, 3, g.DARK)
+            p.finish()
+            y -= 23*pitch  # mounting tray, original P-02 half-pitch offset
+            p = next_panel("Nose strut", 3)
+            p.toggle(27, 0)
+            p.label("NOSE STRUT", -19, 0, 4)
+            p.label("EXTEND", 48, 5, 2.65)
+            p.label("RETRACT", 48, -5, 2.65)
+            p.finish()
+            p = next_panel("Radar console", 11)
+            p.label("RADAR", 31, 44, 3.97)
+            p.line(2, -45, 2, 45)
+            p.label("RANGE", 31, 35)
+            p.knob(31, 19, -46, 10.5, ticks=7)
+            p.knob(31, -23, 32, ticks=5)
+            p.label("MODE", 31, -43)
+            p.box(-30, 0, 4, 48, 84, 8, g.RUBBER, 3)
+            for i in range(4):
+                p.disc(-30, 2, 21-i*3, 4, g.CAP, 7+i*3)
+            g.turn(p.root, "Acquisition stick", (-30, 2, 18),
+                   [(5, 0), (4.5, 10), (10, 14), (11, 34), (9, 38)], g.DARK,
+                   Matrix.Rotation(.17, 3, "X"), 16)
+            p.disc(-30, -4, 4, 5, g.RED, 54)
+            p.finish()
+            p = next_panel("Programmer", 8)
+            for u, title in ((-36, "CHAFF"), (4, "FLARE")):
+                p.label(title, u, 29, 3.6)
+                p.knob(u, 6, 32 if u < 0 else -17, 9, ticks=5)
+                p.label("00", u, -20, 5)
+                p.line(u-9, -26, u+9, -26)
+            p.t.stripe(40, -8, 24, 35, 9, g.YELLOW)
+            p.label("ALE-40", 40, 23)
+            p.button(40, -7, 6, g.CAP)
+            p.finish()
+            p = next_panel("Stability augmenter", 8)
+            p.label("DAMPER", -27, 29, 3.97)
+            p.label("RUDDER TRIM", 32, 29, 3.18)
+            p.toggle(-42, 4, -14)
+            p.toggle(-14, 4, -14)
+            p.label("PITCH", -42, -14)
+            p.label("YAW", -14, -14)
+            p.line(3, -29, 3, 30)
+            p.knob(32, 0, 0, 14, g.CAP, ticks=15)
+            p.label("L     0     R", 32, -25)
+            p.finish()
+            next_panel("Blanking plate", 5, True).finish()
+            p = next_panel("Anti G test", 6)
+            p.button(0, 3, 9, g.BONE)
+            p.label("ANTI-G TEST", 0, -17)
+            p.finish()
+            breakers(next_panel("Left breakers", 10), "28 VOLT DC", 3, 5)
+        else:
+            p = next_panel("Oxygen regulator", 9)
+            p.label("OXYGEN REGULATOR", -18, 34, 3.9)
+            p.label("PRESSURE DEMAND", -18, 27, 2.75)
+            p.gauge(26, 15, 18, "PSI")
+            p.button(-40, 10, 5.5)
+            p.label("FLOW", -18, 10)
+            for u, title, mat in ((-43, "EMERGENCY", g.RED), (-7, "DILUTER", g.BONE), (39, "SUPPLY", g.TUB)):
+                p.box(u, -14, 1.5, 12, 20, 3, g.DARK, .8)
+                p.box(u, -16, 6, 7, 18, 11, mat, 1.5)
+                p.box(u, -22, 12, 11, 8, 6, mat, 1.1)
+                p.label(title, u, -33, 2.54)
+            p.finish()
+            p = next_panel("Caution lights", 8)
+            legends = ("L GEN", "R GEN", "L FUEL", "R FUEL", "OXY LOW", "CANOPY", "HYD 1", "HYD 2",
+                       "L OIL", "R OIL", "FLAPS", "TRIM", "PITCH", "YAW", "CABIN", "ICE",
+                       "L INLET", "R INLET", "FUEL", "DC BUS")
+            for j, text in enumerate(legends):
+                u, v = (j%4-1.5)*30, (2-j//4)*13
+                t = p.t
+                d = np.maximum(abs(t.x-u)-14.4, abs(t.z-v)-5.95)
+                t.relief_cut(abs(d)-.32)
+                t.color[d < 0] = (64, 52, 35)
+                p.label(text, u, v, 2.67)
+                t.mask[d < 0] *= .47
+            p.finish()
+            p = next_panel("IFF SIF", 14)
+            p.label("IFF / SIF", 0, 57, 4.25)
+            for u in (-44, 0, 44):
+                p.knob(u, 33, u+30, 10.3, g.CAP, ticks=7)
+            p.line(-58, 13, 58, 13)
+            for i, u in enumerate(range(-50, 51, 20)):
+                p.toggle(u, -6, -14 if i < 2 else 14)
+                p.label(("M1", "M2", "M3", "C", "TEST", "MON")[i], u, 7, 2.6)
+            for i in range(6):
+                u = (i-2.5)*15
+                p.label("102400"[i], u, -31, 6.3)
+                p.box(u, -45, 3, 10, 11, 6, g.DARK, 1)
+                for v in (-3, 0, 3):
+                    p.box(u, -45+v, 6, 9, 1, 1.2, g.GRAPHITE)
+            p.label("MODE 1           MODE 3/A", 0, -58, 2.65)
+            p.finish()
+            p = next_panel("Compass", 5)
+            p.toggle(-42, 0, 0)
+            p.label("COMPASS", -12, 7)
+            p.label("DIR GYRO", -12, -3, 2.6)
+            p.label("MAG", -12, -10, 2.6)
+            p.line(6, -16, 6, 16)
+            p.button(25, 0, 6)
+            p.label("FUEL", 47, 6, 2.6)
+            p.label("OXY", 47, 0, 2.6)
+            p.label("TEST", 47, -6, 2.6)
+            p.finish()
+            p = next_panel("Lighting", 18)
+            p.label("LIGHTING CONTROL", 0, 75, 4.45)
+            p.line(-57, 66, 57, 66)
+            for i, label in enumerate(("FLOOD", "FLT INSTR", "NAV", "INTERIOR", "ENG INSTR",
+                                       "FORMATION", "WARNING", "CONSOLE", "BEACON")):
+                u, v = (i%3-1)*41, 46-(i//3)*48
+                if i in (3, 6, 8):
+                    p.toggle(u, v)
+                else:
+                    p.knob(u, v, (i*41)%119-64, 10.7, ticks=9)
+                p.label(label, u, v-20, 3.1)
+            p.line(21, -74, 21, 63)
+            p.finish()
+            p = next_panel("Map case", 21, True)
+            for u in (-52, 52):
+                p.box(u, 0, 2, 6, 166, 5, g.TUB, 1.7)
+            p.box(0, 45, 1.1, 70, 54, 2.2, g.DARK, .8)
+            p.box(0, 45, 2.3, 64, 48, 2, g.TUB, .8)
+            p.box(0, 26, 5, 28, 5, 6, g.GRAPHITE, .95)
+            p.label("MAP CASE", 0, -26, 7)
+            p.label("NO STEP", 0, -46, 5)
+            p.finish()
+            next_panel("Service cover", 3, True).finish()
+            breakers(next_panel("Right breakers", 8), "115 / 200 V AC", 2, 4)
+        assert abs(front-y-length) < .001
+
+
+def vertical_panels(atlas):
+    g = atlas.g
+    y = MAIN_PANEL_Y_M/MM-48
+    z = MAIN_PANEL_BOTTOM_Z_M/MM
+    # Stepped carrier cheeks leave open foot wells either side of the pedestal.
+    for side in (-1, 1):
+        contour = [(74, -1), (396, -1), (422, -91), (427, -202), (364, -225),
+                   (278, -208), (278, -137), (255, -112), (74, -112)]
+        shell = g.pivot("Vertical carrier "+("L" if side < 0 else "R"), None, (0, y+27, z))
+        g.plate(shell, "Gull gray casting", (0, 0, 0), [(side*x, v) for x, v in contour],
+                40, g.TUB, 2.2, g.FRONT)
+        g.screw(shell, (side*352, 7, -213), g.FRONT)
+    p = Panel(atlas, "upper", "Left vertical", (-239, y, z-55), 0, size=(326, 106), tilt=90)
+    p.line(-114, 45, -114, -42)
+    p.label("LG DOWN", -134, 35)
+    p.disc(-135, 0, 11, 12, g.GRAPHITE)
+    p.box(-135, 0, 17, 14, 40, 10, g.GOLD, 2.2, -14)
+    p.label("INTERVAL", -93, 39)
+    p.toggle(-93, 19)
+    p.label("BOMBS ARM", -58, 39)
+    p.toggle(-58, 19, -17, g.BONE)
+    p.line(-39, 46, -39, -8)
+    p.cover(-22, 20, "master_arm_sw")
+    for j, text in enumerate(("GUNS MSL", "& CAMR", "OFF", "CAMR ONLY")):
+        p.label(text, 5, (38, 33, 19, 3)[j], 2.68)
+    p.line(23, 46, 23, -8)
+    p.label("EXTERNAL STORES", 62, 41)
+    p.knob(62, 17, 0, 13, ticks=7)
+    p.line(100, 46, 100, -42)
+    p.label("EMER ALL JETT", 130, 44, 2.65)
+    p.t.stripe(130, 18, 43, 41, 12, g.YELLOW)
+    p.button(130, 18, 14, g.GOLD, 9)
+    p.button(116, -27, 8, g.RED)
+    p.toggle(142, -27)
+    p.label("SELECT JETT", 128, -10, 2.65)
+    p.line(-105, -10, 91, -10)
+    p.line(-23, -10, -12, -3)
+    p.line(-12, -3, -1, -10)
+    for i in range(7):
+        u = -96+i*29
+        p.toggle(u, -28, 14, g.GOLD if i in (0, 3, 6) else None)
+        p.line(u, -9, u, -14)
+    p.label("ARMT POSITION SELECT", -9, -45, 2.8)
+    p.finish()
+    p = Panel(atlas, "lower", "Engine start", (-349, y, z-158.5), 0, size=(140, 99), tilt=90)
+    p.label("LDG & TAXI", -42, 40, 2.9)
+    p.toggle(-42, 22)
+    p.label("ENGINE START", 21, 41)
+    for i, text in ((1, "L"), (41, "R")):
+        p.button(i, 19, 9)
+        p.label(text, i-14, 29)
+    p.line(-63, 3, 60, 3)
+    for i in (-48, -22):
+        p.cover(i, -22)
+    p.label("FUEL SHUTOFF", -35, 8, 2.58)
+    p.label("ARMT LIGHT", 28, -5)
+    p.knob(28, -26, -36, ticks=7)
+    p.finish()
+
+    p = Panel(atlas, "upper", "Right vertical", (239, y, z-55), 0, size=(326, 106), tilt=90)
+    p.label("CABIN PRESS", -131, 42)
+    p.cover(-140, 14)
+    p.label("CABIN TEMP", -76, 42)
+    p.toggle(-102, 20, 0)
+    p.knob(-62, 18, 32, 12, ticks=7)
+    p.knob(-120, -27, 45, 11, ticks=7)
+    p.label("CANOPY DEFOG", -120, -46, 2.7)
+    p.line(-35, 48, -35, -47)
+    for u, text in ((-87, "PITOT"), (-54, "ENGINE")):
+        p.label(text, u, -11, 2.84)
+        p.toggle(u, -25)
+    p.label("ANTI-ICE", -70, -45, 2.8)
+    p.label("EXT FUEL", -13, 42)
+    p.line(-34, 6, 149, 6)
+    for u, text in ((-9, "CL"), (31, "PYLONS"), (111, "AUTO BALANCE")):
+        p.toggle(u, 22, 13)
+        p.label(text, u, 36, 2.6)
+    p.label("INT FUEL BOOST PUMPS", 32, -3)
+    for u, text in ((-9, "LEFT"), (33, "CROSSFEED"), (75, "RIGHT")):
+        p.toggle(u, -21, 15 if u == 33 else -15)
+        p.label(text, u, -38, 2.88)
+    p.t.stripe(127, -24, 42, 42, 12, g.YELLOW)
+    p.disc(127, -24, 15, 10, g.RED)
+    p.box(127, -24, 15, 29, 8, 10, g.RED, 1.5, 28)
+    p.finish()
+    p = Panel(atlas, "lower", "Generators and oxygen", (349, y, z-158.5), 0, size=(140, 99), tilt=90)
+    p.toggle(-38, 18, key="batt_master_sw")
+    p.label("BATT", -38, 36, 3.9)
+    for u, text in ((-52, "L GEN"), (-22, "R GEN")):
+        p.toggle(u, -19)
+        p.label(text, u, -4)
+    dial = g.STD["instruments_ms33638"]["two_inch_secondary_2ati"]
+    p.gauge(31, -17, dial["panel_cutout_diameter_mm"]/2, "LOX")
+    p.disc(30, 28, 17, 3, g.VOID, n=24)
+    g.collar(p.root, (30, 28, 0), 18, 15, 6, g.DARK, n=28)
+    for k in range(-3, 4):
+        length = 2*(15**2-(4*k)**2)**.5
+        p.box(30+4*k, 28, 4, .8, length, 1.8, g.GRAPHITE)
+        p.box(30, 28+4*k, 4.8, length, .8, 1.1, g.GRAPHITE)
+    p.finish()
+
+
+def pedestal(atlas):
+    g = atlas.g
+    origin = Vector(PEDESTAL_ORIGIN_M)/MM
+    angle = 76
+    local = Matrix.Rotation(radians(angle), 3, "X")
+    top = (MAIN_PANEL_BOTTOM_Z_M/MM-origin.z-1)/local.col[1].z
+    pitch = g.STD["panels_dzus_ms25212"]["ms25212_type_i"]["dzus_vertical_pitch_mm"]
+    support = g.pivot("Center pedestal", None, origin)
+    support.rotation_euler.x = radians(angle)
+    height = 34*pitch
+    g.block(support, "Pedestal body", (0, top-height/2, -55), (146, height, 95.8), g.TUB, 3)
+    for u in (-73.4, 73.4):
+        g.block(support, "Pedestal rail", (u, top-height/2, -7), (2.3, height, 13), g.DARK, .84)
+    y = top
+
+    def row(name, units, light=False):
+        nonlocal y
+        y -= units*pitch
+        location = origin + local.col[1]*(y+units*pitch/2)
+        return Panel(atlas, "center", name, location, units, tilt=angle, light=light)
+
+    p = row("AN ARC-164 UHF", 12)
+    p.label("UHF", -43, 49, 4)
+    p.label("PRESET", 30, 49, 2.88)
+    p.label("CHAN", 48, 28, 2.9)
+    p.knob(48, 8, -30, 9)
+    # Individual cylindrical drum windows with a shared engraved texture.
+    # Arc length across the cylinder keeps the numbers evenly spaced.
+    for i, digit in enumerate("25100"):
+        u = -45+i*14
+        p.box(u, 33, 2.2, 13.9, 23, 4.4, g.GRAPHITE, .48)
+        p.box(u, 33, 4.5, 12.3, 21, 1.2, g.RUBBER)
+        for side in (-1, 1):
+            p.box(u, 33+side*8, 7.4, 13.85, 5.5, 3.6, g.DARK, .45)
+        tile = atlas.tile("lower", 13, 23, (226, 219, 195), .45)
+        tile.legend(digit, 0, 0, 6.65)
+        tile.bake(ink=(23, 24, 27), grain=0)
+        verts = [(x, 16*sin(a), 16*cos(a)) for a in np.linspace(-.65, .65, 11) for x in (-5.5, 5.5)]
+        faces = [(k, k+1, k+3, k+2) for k in range(0, 20, 2)]
+        drum = g.mesh_part(p.root, "Tuning drum", (u, 33, -7.6), verts, faces, g.INK, smooth=True,
+                           uv=lambda f, v: tile.uv(v.x, 16*g.atan2(v.y, v.z)))
+        if drum.data.polygons[0].normal.z < 0:
+            drum.data.flip_normals()
+        p.knob(u, 9, 12, 5.6, g.TUB)
+    p.label("04", 30, 36, 6.2)
+    p.ring(30, 36, 9)
+    p.label("MHZ", -17, -3, 2.4)
+    p.line(-58, -8, 57, -8)
+    p.knob(-40, -33, 0, key="uhf_function_knob")
+    for a, text in zip((60, 20, -20, -60), ("OFF", "MAIN", "BOTH", "ADF")):
+        v = twist(a).col[1]
+        p.line(-40+v.x*14, -33+v.y*14, -40+v.x*17, -33+v.y*17, .9)
+        p.label(text, -40+v.x*23, -33+v.y*21, 2.54)
+    p.knob(1, -32, 28, 8.5, g.CAP)
+    p.label("VOL", 1, -48)
+    p.knob(41, -33, -42, ticks=5)
+    p.label("FREQ MODE", 41, -13, 2.77)
+    p.finish()
+    p = row("AN ARN-118 TACAN", 7)
+    p.label("TACAN", -39, 24, 3.8)
+    p.label("0 8 3 X", -32, 9, 6.5)
+    for x, v, w, h in ((-32, 17, 56, 2), (-32, 1, 56, 2), (-59, 9, 2, 16), (-5, 9, 2, 16)):
+        p.box(x, v, 1.5, w, h, 3, g.GRAPHITE)
+    for u in (-48, -16):
+        p.knob(u, -16, u, 7.6)
+    p.label("CHANNEL", -32, -28, 2.55)
+    p.knob(15, -11, -60, 8, g.CAP, ticks=6)
+    p.label("VOL", 15, -26, 2.6)
+    p.knob(45, 1, 32, 11, ticks=5)
+    p.label("MODE", 45, 23)
+    p.finish()
+    p = row("Rudder adjustment", 5, True)
+    p.label("RUDDER PEDAL ADJ", 0, 15, 3.6)
+    p.box(0, -3, 3, 71, 21, 6, g.GRAPHITE, 2)
+    p.disc(0, -3, 6, 22, g.STEEL)
+    p.box(0, -3, 24, 52, 14, 10, g.CAP, 3.5)
+    p.finish()
+    breakers(row("Pedestal breakers", 10), "28 VOLT DC", 4, 3)
+    assert abs(y-top+height) < .001
+
+
+def build_front_consoles_pedestal(scratch, parent=None, preset="assembly"):
+    """Add this module to an existing cockpit, preserving the caller's scene."""
+    window = bpy.context.window
+    destination = window.scene
+    workspace = bpy.data.scenes.new("P09 build")
+    window.scene = workspace
+    try:
+        g = configure_p02(scratch, preset)
+        count = build_quadrant(g)
+        if preset == "assembly":
+            assert 20000 <= count <= 25000, count
+        atlas = Atlas(g)
+        consoles(atlas)
+        vertical_panels(atlas)
+        pedestal(atlas)
+        atlas.finish()
+        g.consolidate()
+        objects = list(workspace.objects)
+        for obj in objects:
+            destination.collection.objects.link(obj)
+            if obj.parent is None and parent is not None:
+                obj.parent = parent
+        return objects
+    finally:
+        window.scene = destination
+        bpy.data.scenes.remove(workspace)
+
