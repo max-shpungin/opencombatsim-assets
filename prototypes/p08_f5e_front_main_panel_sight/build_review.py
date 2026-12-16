@@ -9,10 +9,51 @@ import hashlib
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BUILDER = HERE.parents[1] / 'tools' / 'asset_review' / 'build_review_packet.py'
+
+
+def comparison():
+    """Run the shared, marked reference sheet separately from the public review."""
+    from unittest.mock import patch
+    sys.path.insert(0, str(HERE.parents[1] / 'tools' / 'blender'))
+    import render_ref_comparison as renderer
+
+    def select_views(pack):
+        refs, shots = [], []
+        for prefix, preset in [('owner_01', 'front_ortho'), ('owner_02', 'pilot_eye'),
+                               ('03_manual', 'three_quarter'), ('owner_09', 'side_profile')]:
+            path, = (pack / 'views').glob(prefix + '_*')
+            refs.append((path, 'REF  ' + path.name))
+            shots.append(dict(slug=preset, camera_preset=preset))
+        return refs, shots
+
+    # The generic "ortho_front" helper uses perspective. Match the two
+    # orthographic review views and use the design eye for the seated view.
+    camera = """    cam_data.type = 'PERSP'
+    cam_data.lens = 32
+    if preset in ('front_ortho', 'side_profile'):
+        cam_data.type = 'ORTHO'
+        cam_data.ortho_scale = .82 if preset == 'front_ortho' else .68
+        cam_obj.location = c + Vector((0, -1, 0) if preset == 'front_ortho' else (1, 0, 0))
+    elif preset == 'pilot_eye':
+        cam_obj.location = Vector((0, 0, 0))
+        c.x = 0
+    else:
+        cam_obj.location = c + Vector((.51, -.74, .26))"""
+    helper = renderer.BLENDER_HELPER_CODE.replace('    cam_obj.location = c + dir_v * s', camera)
+    assert helper != renderer.BLENDER_HELPER_CODE
+    renders = HERE / '_renders'
+    renders.mkdir(exist_ok=True)
+    argv = ['render_ref_comparison.py', '--glb', str(HERE / 'f5e_front_main_panel.glb'),
+            '--pack', 'f5e_f2_full_cockpit_2seat', '--out', str(renders / 'ref_vs_model_sheet.png')]
+    with (patch.object(sys, 'argv', argv), patch.object(tempfile, 'tempdir', str(renders)),
+          patch.object(renderer, 'select_comparison_refs', select_views),
+          patch.object(renderer, 'BLENDER_HELPER_CODE', helper)):
+        return renderer.main()
 
 
 def specialize(page):
@@ -23,25 +64,33 @@ def specialize(page):
             raise ValueError(f'Review template changed near {old!r}')
         page = page.replace(old, new)
 
-    replace('data-cam="wso">WSO / Aft', 'data-cam="panel">Front Ortho')
+    replace('data-cam="hero">3/4 Hero', 'data-cam="panel">Front Ortho')
+    replace('data-cam="wso">WSO / Aft', 'data-cam="hero">3/4')
+    replace('data-cam="top">Top', 'data-cam="side">Side')
     replace('applyCameraPreset("hero")', 'applyCameraPreset("panel")')
     seats = page.index('if (preset === "pilot" && sc.pilotSeatBounds) {')
     top = page.index('} else if (preset === "top") {', seats)
-    replace(page[seats:top], """if (preset === "panel") {
+    replace(page[seats:top], """if (preset === "panel" || preset === "side") {
       const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-      const halfWidth = Math.max(-sc.boundsMin[0], sc.boundsMax[0]);
+      const side = preset === "side";
+      const halfWidth = side ? (sc.boundsMax[2] - sc.boundsMin[2]) / 2
+                             : Math.max(-sc.boundsMin[0], sc.boundsMax[0]);
       const halfHeight = (sc.boundsMax[1] - sc.boundsMin[1]) / 2;
-      const distance = Math.max(halfHeight, halfWidth / aspect) * 2.65;
+      const distance = Math.max(halfHeight, halfWidth / aspect) * 2.45;
       const target = [0, sc.center[1], sc.center[2]];
-      setEyeLook([0, target[1], target[2] + distance], target);
+      setEyeLook(side ? [distance, target[1], target[2]]
+                      : [0, target[1], target[2] + distance], target);
     } else if (preset === "pilot") {
       setEyeLook([0, 0, 0], [0, sc.center[1], sc.center[2]]);
     """)
+    replace('? 68 : 50;', '? 49 : 50;')
+    replace('state.orbitDist = sc.radius * 2.15;', 'state.orbitDist = sc.radius * 1.87;')
     # In front elevation equal X coordinates must project to the same pixel at
     # every depth. Keep perspective on the pilot, detail and three-quarter views.
     perspective = 'mat4Perspective((fovDeg * Math.PI) / 180, w / h, 0.02, 200.0)'
     replace('const proj = ' + perspective + ';', """const scale = 1 / (state.orbitDist * Math.tan(fovDeg * Math.PI / 360));
-    const proj = state.camPreset === "panel" ? new Float32Array([
+    const ortho = state.camPreset === "panel" || state.camPreset === "side";
+    const proj = ortho ? new Float32Array([
       scale * h / w, 0, 0, 0,
       0, scale, 0, 0,
       0, 0, -1, 0,
@@ -53,6 +102,10 @@ def specialize(page):
     replace(page[grid:lighting], '')
     # The glTF default multiplier on a base-color texture is white.
     replace('pbr.baseColorFactor || [0.55, 0.58, 0.62, 1.0]', 'pbr.baseColorFactor || [1, 1, 1, 1]')
+    # Expose the recessed printing for inspection. Leave the combiner clear
+    # of the generic digital display sample while retaining its GLB binding.
+    replace('col = col / (col + vec3(1.0));', 'col = col / (col + vec3(0.58));')
+    replace('if (isDisp) {', 'if (isDisp && name !== "OCS_HUD") {')
     # Reveal the recessed dial printing beneath the glass in the normals pass.
     replace('if (opaquePass === m.alphaBlend) continue;', '''if (opaquePass === m.alphaBlend) continue;
           if (state.shadeMode === "normal" && m.name === "Domed instrument crystal") continue;''')
@@ -98,7 +151,10 @@ def seal(page):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--browser-shot', type=Path)
+    parser.add_argument('--comparison', action='store_true', help='Render only the ignored study sheet')
     args = parser.parse_args()
+    if args.comparison:
+        raise SystemExit(comparison())
     result = HERE / 'review_packet.html'
     cmd = [sys.executable, str(BUILDER), '--manifest', str(HERE / 'asset_manifest.toml'),
            '--out', str(result)]
