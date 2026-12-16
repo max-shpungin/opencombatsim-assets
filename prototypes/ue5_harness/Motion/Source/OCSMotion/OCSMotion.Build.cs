@@ -10,7 +10,9 @@ public class OCSMotion : ModuleRules
     public OCSMotion(ReadOnlyTargetRules Target) : base(Target)
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-        PrivateDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine" });
+        PrivateDependencyModuleNames.AddRange(new[] {
+            "Core", "CoreUObject", "Engine", "InputCore", "Json", "ProceduralMeshComponent"
+        });
         PrivateIncludePaths.Add(Path.GetFullPath(Path.Combine(ModuleDirectory,
             "../../../../../crates/ocs-ffi/include")));
     }
