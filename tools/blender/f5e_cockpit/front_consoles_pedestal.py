@@ -357,12 +357,19 @@ class Panel:
         bat = g.turn(self.root, "Bat", (x, y, h), [(1.8, -.6), (2.78, 14.3), (3.05, 16), (1.89, 17.26)],
                      tip or g.STEEL, Matrix.Rotation(radians(rest), 3, "X"), 10)
         if key:
-            bind(bat, key, "toggle_3pos" if three else "toggle_2pos", axis,
-                 2*sw["throw_half_angle_deg"], "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
+            if key in SPEC:
+                row = SPEC[key]
+                bind(bat, key, row["ocs_control_kind"], row.get("ocs_axis", axis),
+                     row.get("ocs_range_deg", 2*sw["throw_half_angle_deg"]),
+                     row.get("ocs_detents") or ("0.0,0.5,1.0" if three else "0.0,1.0"),
+                     row["ocs_sound_profile"])
+            else:
+                bind(bat, key, "toggle_3pos" if three else "toggle_2pos", axis,
+                     2*sw["throw_half_angle_deg"], "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
         return bat
 
-    def cover(self, x, y, key, switch, three=False):
-        """Channel over a separate bat on the fuel and cabin panels."""
+    def cover(self, x, y, key, switch, three=False, *, arrow=False, hazard=False):
+        """Hollow MS25224 switch guard channel hinged over a separate interactive toggle."""
         g = self.g
         spec = g.STD["switches_mil_s_3950"]["ms25224_switch_guard"]
         w, length, high, wall, pin = (spec[k] for k in
@@ -377,27 +384,44 @@ class Panel:
         low, top, end = 2.2-pin, high-pin, 3-length
         profile = [(end, low), (end, top-3), (end+3, top), (-7, top),
                    (3, 3), (3, low)]
+        shell_mat = g.GOLD if hazard else g.RED
         for side in (-1, 1):
-            g.plate(part, "Channel cheek", (side*(w-wall)/2, 0, 0), profile, wall, g.RED, .26, g.SIDE)
+            g.plate(part, "Channel cheek", (side*(w-wall)/2, 0, 0), profile, wall, shell_mat, .26, g.SIDE)
             self.box(x+side*(w/2+1.4), hinge[1], pin*.75, 2.3, 7, pin*1.5, g.DARK, .55)
         # The bridge follows the sloped nose. No bottom or interior fill.
         bridge = [*profile[1:5], (3-wall, 3), (-7.9, top-wall), (end+3.6, top-wall),
                   (end+wall, top-3.6)]
-        g.plate(part, "Bridge", (0, 0, 0), bridge, w-2*wall+.08, g.RED, .18, g.SIDE)
+        g.plate(part, "Bridge", (0, 0, 0), bridge, w-2*wall+.08, shell_mat, .18, g.SIDE)
+        if arrow:
+            # Crisp white upward arrow per T.O. 1F-5E-1 / owner_14 GUNS MSL & CAMR guard.
+            arrow_pts = [(-1.6, -31.5), (1.6, -31.5), (1.6, -18.5), (4.0, -18.5),
+                         (0.0, -10.5), (-4.0, -18.5), (-1.6, -18.5)]
+            g.plate(part, "Guard arrow", (0, 0, top+.14), arrow_pts, .28, g.BONE)
+        if hazard:
+            # Crisp black diagonal hazard stripes across top bridge per owner_19 ALE-40 FLARE JETTISON guard.
+            bw = w - 2*wall - .6
+            for sy in (-30.0, -21.5, -13.0):
+                stripe_pts = [(-bw/2, sy-2.0), (bw/2, sy+2.0), (bw/2, sy+4.8), (-bw/2, sy+.8)]
+                g.plate(part, "Hazard stripe", (0, 0, top+.12), stripe_pts, .24, g.SATIN)
         g.turn(self.root, "Hinge", hinge, [(1.75, -12), (1.75, 12)], g.STEEL, g.SIDE, 12)
 
-    def fixed_trim(self, x, y, key=None):
+    def bar_knob(self, x, y, angle=0, r=10.8, mat=None, key=None, span=120, stops=None):
+        """Chunky square-topped gray bar selector knob (AN/APQ-159 RANGE / MODE)."""
         g = self.g
-        spec = g.STD["switches_mil_s_3950"]["ms25224_switch_guard"]
-        w, h = spec["channel_width_mm"], spec["channel_length_mm"]
-        self.box(x, y, 1.5, w+3, h+3, 3, g.DARK, .95)
+        self.seat(x, y, r+1)
         parent = self.root
         if key:
-            parent = stamp(g.pivot(key, self.root, (x, y+h/2-3, 4.2)), key, "x", 30)
-            x, y = 0, -h/2+3
-        outline = [(-h/2, 2), (-h/2, 15), (-h/2+5, 20), (h/2-8, 20), (h/2, 7), (h/2, 2)]
-        g.plate(parent, "Enamel cover", (x, y, 0), outline, w, g.RED, 1.1, g.SIDE)
-        g.turn(parent, "Pin", (x, y+h/2-3, 5), [(2.9, -11), (2.9, 11)], g.STEEL, g.SIDE, 10)
+            parent = g.pivot(key, self.root, (x, y, 0))
+            bind(parent, key, "rotary", "z", span, stops or "0.0,1.0",
+                 "rotary_detent" if stops else "rotary_smooth")
+            x = y = 0
+        paint = mat or g.TUB
+        g.turn(parent, "Bar skirt", (x, y, 0), [(r, 0), (r, 3.8), (r*.86, 5.2)], paint, n=16)
+        basis = twist(angle)
+        bar = [(-5.8, -10.5), (5.8, -10.5), (6.2, 4.5), (4.2, 11.2), (-4.2, 11.2), (-6.2, 4.5)]
+        g.plate(parent, "Bar body", (x, y, 12.2), bar, 14.5, paint, 1.35, basis)
+        loc = Vector((x, y, 19.6)) + basis.col[1]*4.4
+        g.block(parent, "Bar index", loc, (1.45, 9.5, .28), g.BONE, basis=basis)
 
     def knob(self, x, y, angle=0, r=11.43, mat=None, key=None, ticks=0, span=250, stops=None):
         g = self.g
@@ -500,29 +524,56 @@ def consoles(atlas):
             p.label("RETRACT", 48, -5, 2.65)
             p.finish()
             p = next_panel("Radar console", 11)
-            p.label("RADAR", 31, 44, 3.97)
-            p.line(2, -45, 2, 45)
-            p.label("RANGE", 31, 35)
-            p.knob(31, 19, -46, 10.5, ticks=7)
-            p.knob(31, -23, 32, ticks=5)
-            p.label("MODE", 31, -43)
-            p.box(-30, 0, 4, 48, 84, 8, g.RUBBER, 3)
-            for i in range(4):
-                p.disc(-30, 2, 21-i*3, 4, g.CAP, 7+i*3)
-            g.turn(p.root, "Acquisition stick", (-30, 2, 18),
-                   [(5, 0), (4.5, 10), (10, 14), (11, 34), (9, 38)], g.DARK,
-                   Matrix.Rotation(.17, 3, "X"), 16)
-            p.disc(-30, -4, 4, 5, g.RED, 54)
+            p.label("RADAR", 33, 46.5, 3.2)
+            p.line(3, -47, 3, 47)
+            p.label("RANGE", 33, 40.5, 2.55)
+            p.bar_knob(33, 15, 0, 10.0, key="radar_range_knob", span=120, stops="0.0,0.3333,0.6667,1.0")
+            for a, txt in zip((60, 20, -20, -60), ("5", "10", "20", "40")):
+                v = twist(a).col[1]
+                p.line(33+v.x*12.5, 15+v.y*12.5, 33+v.x*15, 15+v.y*15, .85)
+                p.label(txt, 33+v.x*20.0, 15+v.y*19.0, 2.3)
+            p.bar_knob(33, -24, 0, 10.0, key="radar_mode_knob", span=120, stops="0.0,0.3333,0.6667,1.0")
+            for a, txt in zip((60, 20, -20, -60), ("OFF", "STBY", "OPER", "TEST")):
+                v = twist(a).col[1]
+                p.line(33+v.x*12.5, -24+v.y*12.5, 33+v.x*15, -24+v.y*15, .85)
+                p.label(txt, 33+v.x*21.5, -24+v.y*19.5, 2.25)
+            p.label("MODE", 33, -44.5, 2.65)
+            # Chunky cast-black AN/APQ-159 palm hand controller (owner_20):
+            # ~52 mm wide x 82 mm long x 50 mm tall with inboard red ACQ button & forward-inboard gray ELEV wheel.
+            p.box(-29, 0, 2.0, 56, 86, 4.0, g.RUBBER, 1.2)
+            ctrl = bind(g.pivot("radar_tdc_hand_ctrl", p.root, (-29, 0, 4.0)),
+                        "radar_tdc_hand_ctrl", "axis_lever", "x", 16.0, "0.0,0.5,1.0", "axis_mechanical")
+            palm_profile = [(-39, 0), (-41, 22), (-26, 44), (10, 49), (37, 23), (39, 0)]
+            g.plate(ctrl, "Palm housing", (0, 0, 0), palm_profile, 51.0, g.SATIN, 3.6, g.SIDE)
+            g.turn(ctrl, "ACQ collar", (25.2, 6.0, 27.0), [(6.0, -1.5), (6.0, 2.4), (5.0, 3.6)], g.STEEL, g.SIDE, 16)
+            acq = g.turn(ctrl, "radar_acq_btn", (27.6, 6.0, 27.0),
+                         [(4.0, -1.0), (4.0, 4.2), (3.4, 4.8)], g.RED, g.SIDE, 14)
+            acq["ocs_travel_mm"] = -1.8
+            bind(acq, "radar_acq_btn", "momentary", "x", 0, "0.0,1.0", "pushbutton_momentary")
+            elev = g.turn(ctrl, "radar_elev_wheel", (16.5, 29.0, 36.5),
+                          [(10.2, -3.6), (10.2, 3.6)], g.TUB, g.SIDE, 20, tooth=.72)
+            bind(elev, "radar_elev_wheel", "rotary", "x", 180.0, "0.0,1.0", "rotary_smooth")
             p.finish()
             p = next_panel("Programmer", 8)
-            for u, title in ((-36, "CHAFF"), (4, "FLARE")):
-                p.label(title, u, 29, 3.6)
-                p.knob(u, 6, 32 if u < 0 else -17, 9, ticks=5)
-                p.label("00", u, -20, 5)
-                p.line(u-9, -26, u+9, -26)
-            p.t.stripe(40, -8, 24, 35, 9, g.YELLOW)
-            p.label("ALE-40", 40, 23)
-            p.button(40, -7, 6, g.CAP)
+            p.label("CHAFF", -38, 32, 3.3)
+            p.knob(-38, 4, 0, 8.8, key="ale40_chaff_knob", ticks=4, span=120, stops="0.0,0.3333,0.6667,1.0")
+            for a, txt in zip((60, 20, -20, -60), ("OFF", "SGL", "PRGM", "MULT")):
+                v = twist(a).col[1]
+                p.label(txt, -38+v.x*19.5, 4+v.y*19.0, 2.05)
+            p.label("00", -38, -21, 4.6)
+            p.line(-47, -27, -29, -27)
+            p.line(-17, -32, -17, 32)
+            p.label("FLARE", 3, 32, 3.3)
+            p.knob(3, 4, 0, 8.8, key="ale40_flare_knob", ticks=3, span=90, stops="0.0,0.5,1.0")
+            for a, txt in zip((45, 0, -45), ("OFF", "SGL", "PRGM")):
+                v = twist(a).col[1]
+                p.label(txt, 3+v.x*18.5, 4+v.y*18.5, 2.05)
+            p.label("00", 3, -21, 4.6)
+            p.line(-6, -27, 12, -27)
+            p.line(23, -32, 23, 32)
+            p.label("FLARE", 44, 30, 2.55)
+            p.label("JETT", 44, 24, 2.55)
+            p.cover(44, -6, "flare_jettison_guard", "flare_jettison_sw", hazard=True)
             p.finish()
             p = next_panel("Stability augmenter", 8)
             p.label("DAMPER", -27, 29, 3.97)
@@ -639,50 +690,69 @@ def consoles(atlas):
 
 def vertical_panels(atlas):
     g = atlas.g
-    y = MAIN_PANEL_Y_M/MM-48
+    # Seat vertical panels 18 mm aft of MAIN_PANEL_Y_M so lower fuel-shutoff guards
+    # clear Console_left by > 28 mm at full 105 deg open travel and stay visible from eye point.
+    y = MAIN_PANEL_Y_M/MM-18
     z = MAIN_PANEL_BOTTOM_Z_M/MM
     # Stepped carrier cheeks leave open foot wells either side of the pedestal.
     for side in (-1, 1):
         contour = [(74, -1), (396, -1), (422, -91), (427, -202), (364, -225),
                    (278, -208), (278, -137), (255, -112), (74, -112)]
-        shell = g.pivot("Vertical carrier "+("L" if side < 0 else "R"), None, (0, y+27, z))
+        shell = g.pivot("Vertical carrier "+("L" if side < 0 else "R"), None, (0, y+16, z))
         g.plate(shell, "Gull gray casting", (0, 0, 0), [(side*x, v) for x, v in contour],
-                40, g.TUB, 2.2, g.FRONT)
+                22, g.TUB, 2.2, g.FRONT)
         g.screw(shell, (side*352, 7, -213), g.FRONT)
     p = Panel(atlas, "upper", "Left vertical", (-239, y, z-55), 0, size=(326, 106), tilt=90)
     p.line(-114, 45, -114, -42)
-    p.label("LG DOWN", -134, 35)
-    p.disc(-135, 0, 11, 12, g.GRAPHITE)
-    release = press(g.pivot("Alternate gear pull", p.root, (-135, 0, 12)),
+    p.label("LG DOWN", -136, 42, 2.75)
+    p.disc(-136, 21, 9.5, 10, g.GRAPHITE)
+    release = press(g.pivot("Alternate gear pull", p.root, (-136, 21, 10)),
                     "alternate_gear_handle", "gear_handle_clunk", 10)
-    g.turn(release, "Stem", (0, 0, 0), [(4, -11), (4, 5)], g.STEEL, n=12)
-    g.block(release, "Handle", (0, 0, 5), (14, 40, 10), g.GOLD, 2.2, twist(-14))
-    p.label("INTERVAL", -93, 39)
-    p.toggle(-93, 19)
-    p.label("BOMBS ARM", -58, 39)
-    p.toggle(-58, 19, -17, g.BONE)
+    g.turn(release, "Stem", (0, 0, 0), [(3.6, -9), (3.6, 5)], g.STEEL, n=12)
+    g.block(release, "Handle", (0, 0, 5), (12, 30, 9), g.GOLD, 2.0, twist(-14))
+    p.label("MSL VOL", -136, -6, 2.55)
+    p.label("INC", -136, -13, 2.15)
+    msl_vol = g.turn(p.root, "missile_volume_knob", (-136, -29, 0),
+                     [(10.2, 0), (10.2, 3.2), (8.2, 4.0), (8.2, 13.5), (7.5, 14.2)], g.TUB, n=20, tooth=.48)
+    bind(msl_vol, "missile_volume_knob", "rotary", "z", 250.0, "0.0,1.0", "rotary_smooth")
+    p.label("INTERVAL", -93, 40, 2.8)
+    p.label(".06", -93, 33, 2.25)
+    p.label(".10", -79, 19, 2.25)
+    p.label(".14", -93, 5, 2.25)
+    p.toggle(-93, 19, key="armt_interval_sw", three=True)
+    p.label("BOMBS ARM", -58, 42, 2.7)
+    p.label("NOSE", -58, 34, 2.2)
+    p.label("TAIL", -58, 4, 2.2)
+    p.toggle(-58, 19, tip=g.BONE, key="bombs_arm_sw", three=True)
     p.line(-39, 46, -39, -8)
-    p.fixed_trim(-22, 20, "master_arm_sw")
+    p.cover(-22, 18, "master_arm_guard", "master_arm_sw", three=True, arrow=True)
     for j, text in enumerate(("GUNS MSL", "& CAMR", "OFF", "CAMR ONLY")):
         p.label(text, 5, (38, 33, 19, 3)[j], 2.68)
     p.line(23, 46, 23, -8)
-    p.label("EXTERNAL STORES", 62, 41)
-    p.knob(62, 17, 0, 13, ticks=7)
+    p.label("EXTERNAL STORES", 62, 43, 2.75)
+    p.label("SAFE", 62, 35, 2.3)
+    p.label("BOMB", 44, 29, 2.2)
+    p.label("RIPL", 38, 17, 2.2)
+    p.label("RKT", 82, 29, 2.2)
+    p.knob(62, 16, 0, 12.5, key="external_stores_knob", ticks=4, span=150, stops="0.0,0.3333,0.6667,1.0")
     p.line(100, 46, 100, -42)
     p.label("EMER ALL JETT", 130, 44, 2.65)
     p.t.stripe(130, 18, 43, 41, 12, g.YELLOW)
-    p.button(130, 18, 14, g.GOLD, 9)
-    p.button(116, -27, 8, g.RED)
-    p.toggle(142, -27)
-    p.label("SELECT JETT", 128, -10, 2.65)
+    p.button(130, 18, 14, g.GOLD, 9, key="emer_all_jett_btn")
+    g.collar(p.root, (116, -27, 0), 11.2, 9.2, 9.5, g.RED, n=20)
+    p.button(116, -27, 6.2, g.RED, 6.0, key="select_jett_btn")
+    p.toggle(142, -27, key="select_jett_sw", three=True)
+    p.label("SELECT JETT", 128, -9, 2.55)
+    p.label("ALL", 142, -45, 2.2)
     p.line(-105, -10, 91, -10)
     p.line(-23, -10, -12, -3)
     p.line(-12, -3, -1, -10)
     for i in range(7):
         u = -96+i*29
-        p.toggle(u, -28, 14, g.GOLD if i in (0, 3, 6) else None)
+        p.toggle(u, -28, tip=g.GOLD if i in (0, 3, 6) else None, key=f"armt_pos_{i+1}_sw")
         p.line(u, -9, u, -14)
-    p.label("ARMT POSITION SELECT", -9, -45, 2.8)
+        p.label("OFF", u, -40, 2.05)
+    p.label("ARMT POSITION SELECT", -9, -47, 2.65)
     p.finish()
     p = Panel(atlas, "lower", "Engine start", (-349, y, z-158.5), 0, size=(140, 99), tilt=90)
     # Center the bat between the two fuel guard sweep envelopes.
@@ -698,7 +768,7 @@ def vertical_panels(atlas):
         p.label(side, i, 7, 2.9)
     p.label("FUEL SHUTOFF", -35, 12, 2.65)
     p.label("ARMT LIGHT", 28, -5)
-    p.knob(28, -26, -36, ticks=7)
+    p.knob(28, -26, -36, key="armt_light_knob", ticks=7)
     p.finish()
 
     p = Panel(atlas, "upper", "Right vertical", (239, y, z-55), 0, size=(326, 106), tilt=90)

@@ -32,11 +32,17 @@ def verify_clearance(objects):
                                     [tuple(f.vertices) for f in obj.data.polygons])
 
     pairs = {
+        "master_arm_guard": ("master_arm_sw",),
         "fuel_shutoff_l_guard": ("fuel_shutoff_l_sw", "landing_taxi_light_sw"),
         "fuel_shutoff_r_guard": ("fuel_shutoff_r_sw", "landing_taxi_light_sw"),
         "cabin_press_guard": ("cabin_press_ram_dump_sw",),
+        "flare_jettison_guard": ("flare_jettison_sw",),
     }
     checks = 0
+    by_name = {o.name: o for o in objects}
+    console_l = by_name["Console_left"]
+    console_bvh = BVHTree.FromPolygons([console_l.matrix_world @ v.co for v in console_l.data.vertices],
+                                       [tuple(f.vertices) for f in console_l.data.polygons])
     for name, neighbours in pairs.items():
         guard = parts[name]
         assert guard["ocs_axis"] == "x" and guard["ocs_sound_profile"] == "guard_cover_flip"
@@ -46,10 +52,12 @@ def verify_clearance(objects):
             bats = [(a, pose(bat, a)) for a in np.linspace(-throw, throw, 1 + round(2*throw))]
             for angle in np.linspace(0, guard["ocs_range_deg"], 106):
                 cover = pose(guard, angle)
+                if name.startswith("fuel_shutoff_"):
+                    assert not cover.overlap(console_bvh), (name, angle, "Console_left")
                 for tilt, lever in bats:
                     assert not cover.overlap(lever), (name, angle, key, tilt)
                     checks += 1
-    print(f"Guard channels cleared the toggle bats in {checks:,} sampled pose pairs.")
+    print(f"All 5 guard channels cleared their toggle bats and Console_left in {checks:,} sampled pose pairs.")
 
 
 def pack_static_materials(path):

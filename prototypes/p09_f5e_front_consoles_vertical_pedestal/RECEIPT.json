@@ -4,24 +4,42 @@
   "title": "Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)",
   "asset_class": "cockpit",
   "branch": "proto/p-09",
-  "base_main_sha": "270c37c",
-  "completed_utc": "2026-12-16T21:52:21+00:00",
+  "base_main_sha": "eb01d21",
+  "completed_utc": "2026-12-16T22:33:56+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
-  "review_packet_bytes": 6144275,
-  "summary": "Revised the P-09 cockpit with hollow fuel and cabin guards, low-profile toggles, a striped canopy pull, updated radio panels and 20 independently lit caution tiles. Added part picking, search, filters and lamp test to the offline viewer.",
-  "owner_notes": "Visual previews only. The requested weapons, countermeasure and fire-control changes are excluded. All 15 mounting transforms were retained. The three guard channels cleared the switch bats across 18,550 sampled pose pairs. The GLB is 4,272,016 bytes with 29 static primitives and 116 control nodes. Browser checks covered each caution tile and all four gear lamps. No UE5 or FFI test was part of P-09.",
+  "review_packet_bytes": 5855201,
+  "summary": "Completed F-5E front consoles, vertical panels, and 1986 USAF pedestal with all 5 hollow 105-deg MS25224 guards over separate toggles (including GUNS MSL & CAMR with white arrow and striped ALE-40 FLARE JETTISON), chunky AN/APQ-159 palm hand controller with ACQ/ELEV and square-topped RANGE/MODE bar knobs, full Left Vertical armament & MISSILE VOLUME wiring, 20 individual caution tiles, +30 mm vertical-panel clearance ahead of Console_left, 141 interactive controls, 28 static primitives, and 4.31 MB GLB.",
+  "owner_notes": "All 141 controls wired and click-pickable in review_packet.html (zero blocklists). 25,970 sampled BVHTree pose pairs confirmed all 5 hollow guards clear their inner bats and Console_left. 58,910 tris, 28 static primitives, 4,310,204 bytes (Console_Normal 2048px, Console_Color 4096px), 15/15 mating transforms preserved.",
   "validator_summary": {
     "asset_id": "f5e_front_consoles_pedestal",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 \u00b7 Front consoles and pedestal \u00b7 USAF 1986",
     "primary_file": "f5e_front_consoles_pedestal.glb",
-    "file_bytes": 4272016,
+    "file_bytes": 4310204,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
       "controls": {
+        "ale40_chaff_knob": {
+          "node_name": "ale40_chaff_knob",
+          "control_id": "ale40_chaff_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 120.0,
+          "detents": "0.0,0.3333,0.6667,1.0"
+        },
+        "ale40_flare_knob": {
+          "node_name": "ale40_flare_knob",
+          "control_id": "ale40_flare_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 90.0,
+          "detents": "0.0,0.5,1.0"
+        },
         "alternate_gear_handle": {
           "node_name": "alternate_gear_handle",
           "control_id": "alternate_gear_handle",
@@ -40,6 +58,87 @@
           "range_deg": 0.0,
           "detents": "0.0,1.0"
         },
+        "armt_interval_sw": {
+          "node_name": "armt_interval_sw",
+          "control_id": "armt_interval_sw",
+          "control_kind": "toggle_3pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,0.5,1.0"
+        },
+        "armt_light_knob": {
+          "node_name": "armt_light_knob",
+          "control_id": "armt_light_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 250.0,
+          "detents": "0.0,1.0"
+        },
+        "armt_pos_1_sw": {
+          "node_name": "armt_pos_1_sw",
+          "control_id": "armt_pos_1_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
+        },
+        "armt_pos_2_sw": {
+          "node_name": "armt_pos_2_sw",
+          "control_id": "armt_pos_2_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
+        },
+        "armt_pos_3_sw": {
+          "node_name": "armt_pos_3_sw",
+          "control_id": "armt_pos_3_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
+        },
+        "armt_pos_4_sw": {
+          "node_name": "armt_pos_4_sw",
+          "control_id": "armt_pos_4_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
+        },
+        "armt_pos_5_sw": {
+          "node_name": "armt_pos_5_sw",
+          "control_id": "armt_pos_5_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
+        },
+        "armt_pos_6_sw": {
+          "node_name": "armt_pos_6_sw",
+          "control_id": "armt_pos_6_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
+        },
+        "armt_pos_7_sw": {
+          "node_name": "armt_pos_7_sw",
+          "control_id": "armt_pos_7_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
+        },
         "batt_master_sw": {
           "node_name": "batt_master_sw",
           "control_id": "batt_master_sw",
@@ -48,6 +147,15 @@
           "axis": "x",
           "range_deg": 34.0,
           "detents": "0.0,1.0"
+        },
+        "bombs_arm_sw": {
+          "node_name": "bombs_arm_sw",
+          "control_id": "bombs_arm_sw",
+          "control_kind": "toggle_3pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,0.5,1.0"
         },
         "cabin_press_guard": {
           "node_name": "cabin_press_guard",
@@ -310,6 +418,15 @@
           "range_deg": 34.0,
           "detents": "0.0,1.0"
         },
+        "emer_all_jett_btn": {
+          "node_name": "emer_all_jett_btn",
+          "control_id": "emer_all_jett_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
         "engine_heat_sw": {
           "node_name": "engine_heat_sw",
           "control_id": "engine_heat_sw",
@@ -355,6 +472,15 @@
           "range_deg": 34.0,
           "detents": "0.0,1.0"
         },
+        "external_stores_knob": {
+          "node_name": "external_stores_knob",
+          "control_id": "external_stores_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 150.0,
+          "detents": "0.0,0.3333,0.6667,1.0"
+        },
         "flap_lever": {
           "node_name": "flap_lever",
           "control_id": "flap_lever",
@@ -381,6 +507,24 @@
           "axis": "x",
           "range_deg": 0.0,
           "detents": "0.0,0.5,1.0"
+        },
+        "flare_jettison_guard": {
+          "node_name": "flare_jettison_guard",
+          "control_id": "flare_jettison_guard",
+          "control_kind": "guard",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": -105.0,
+          "detents": "0.0,1.0"
+        },
+        "flare_jettison_sw": {
+          "node_name": "flare_jettison_sw",
+          "control_id": "flare_jettison_sw",
+          "control_kind": "toggle_2pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,1.0"
         },
         "front_finger_lift_l": {
           "node_name": "ThrottleFingerLift_L",
@@ -796,13 +940,22 @@
           "range_deg": 34.0,
           "detents": "0.0,1.0"
         },
+        "master_arm_guard": {
+          "node_name": "master_arm_guard",
+          "control_id": "master_arm_guard",
+          "control_kind": "guard",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": -105.0,
+          "detents": "0.0,1.0"
+        },
         "master_arm_sw": {
           "node_name": "master_arm_sw",
           "control_id": "master_arm_sw",
           "control_kind": "toggle_3pos",
           "seat_id": 0,
           "axis": "x",
-          "range_deg": 30.0,
+          "range_deg": 34.0,
           "detents": "0.0,0.5,1.0"
         },
         "microphone_button": {
@@ -812,6 +965,15 @@
           "seat_id": 0,
           "axis": "x",
           "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "missile_volume_knob": {
+          "node_name": "missile_volume_knob",
+          "control_id": "missile_volume_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 250.0,
           "detents": "0.0,1.0"
         },
         "nose_strut_sw": {
@@ -877,6 +1039,51 @@
           "range_deg": 34.0,
           "detents": "0.0,1.0"
         },
+        "radar_acq_btn": {
+          "node_name": "radar_acq_btn",
+          "control_id": "radar_acq_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_elev_wheel": {
+          "node_name": "radar_elev_wheel",
+          "control_id": "radar_elev_wheel",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 180.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_mode_knob": {
+          "node_name": "radar_mode_knob",
+          "control_id": "radar_mode_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 120.0,
+          "detents": "0.0,0.3333,0.6667,1.0"
+        },
+        "radar_range_knob": {
+          "node_name": "radar_range_knob",
+          "control_id": "radar_range_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 120.0,
+          "detents": "0.0,0.3333,0.6667,1.0"
+        },
+        "radar_tdc_hand_ctrl": {
+          "node_name": "radar_tdc_hand_ctrl",
+          "control_id": "radar_tdc_hand_ctrl",
+          "control_kind": "axis_lever",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 16.0,
+          "detents": "0.0,0.5,1.0"
+        },
         "rudder_pedal_adjust": {
           "node_name": "rudder_pedal_adjust",
           "control_id": "rudder_pedal_adjust",
@@ -894,6 +1101,24 @@
           "axis": "z",
           "range_deg": 250.0,
           "detents": "0.0,1.0"
+        },
+        "select_jett_btn": {
+          "node_name": "select_jett_btn",
+          "control_id": "select_jett_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "z",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "select_jett_sw": {
+          "node_name": "select_jett_sw",
+          "control_id": "select_jett_sw",
+          "control_kind": "toggle_3pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,0.5,1.0"
         },
         "speed_brake_switch": {
           "node_name": "speed_brake_switch",
@@ -1068,6 +1293,126 @@
         }
       },
       "parts": [
+        {
+          "name": "ale40_chaff_knob",
+          "translation": [
+            -0.393,
+            -0.5104,
+            -0.10825001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "ale40_chaff_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 188
+        },
+        {
+          "name": "ale40_chaff_knob",
+          "translation": [
+            -0.393,
+            -0.5104,
+            -0.10825001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "ale40_chaff_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 12
+        },
+        {
+          "name": "ale40_flare_knob",
+          "translation": [
+            -0.35200003,
+            -0.5104,
+            -0.10825001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "ale40_flare_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 188
+        },
+        {
+          "name": "ale40_flare_knob",
+          "translation": [
+            -0.35200003,
+            -0.5104,
+            -0.10825001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "ale40_flare_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 12
+        },
         {
           "name": "uhf_channel_knob",
           "translation": [
@@ -2059,11 +2404,71 @@
           "triangle_count": 80
         },
         {
+          "name": "armt_light_knob",
+          "translation": [
+            -0.321,
+            -0.58250004,
+            -0.68200004
+          ],
+          "rotation": [
+            0.7071068,
+            0.0,
+            0.0,
+            0.7071068
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "armt_light_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 188
+        },
+        {
+          "name": "armt_light_knob",
+          "translation": [
+            -0.321,
+            -0.58250004,
+            -0.68200004
+          ],
+          "rotation": [
+            0.7071068,
+            0.0,
+            0.0,
+            0.7071068
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "armt_light_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 12
+        },
+        {
           "name": "batt_master_sw",
           "translation": [
             0.311,
             -0.5385,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -3473,7 +3878,7 @@
           "translation": [
             -0.34800002,
             -0.5375,
-            -0.6492
+            -0.67920005
           ],
           "rotation": [
             0.7071068,
@@ -3503,7 +3908,7 @@
           "translation": [
             -0.308,
             -0.5375,
-            -0.6492
+            -0.67920005
           ],
           "rotation": [
             0.7071068,
@@ -3556,7 +3961,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 4927
+          "triangle_count": 4527
         },
         {
           "name": "Fixed fittings",
@@ -3586,7 +3991,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 2850
+          "triangle_count": 1722
         },
         {
           "name": "Fixed fittings",
@@ -3616,7 +4021,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 9120
+          "triangle_count": 9080
         },
         {
           "name": "Fixed fittings",
@@ -3676,7 +4081,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 4,
-          "triangle_count": 3008
+          "triangle_count": 2992
         },
         {
           "name": "Fixed fittings",
@@ -3706,7 +4111,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 5088
+          "triangle_count": 5104
         },
         {
           "name": "Fixed fittings",
@@ -3736,7 +4141,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 6,
-          "triangle_count": 172
+          "triangle_count": 24
         },
         {
           "name": "Fixed fittings",
@@ -3796,37 +4201,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 8,
-          "triangle_count": 148
-        },
-        {
-          "name": "Fixed fittings",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.784,
-            0.356,
-            0.007,
-            1.0
-          ],
-          "material_name": "FS_13538_ORANGE_YELLOW",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 9,
-          "triangle_count": 308
+          "triangle_count": 200
         },
         {
           "name": "flap_position_indicator",
@@ -3919,6 +4294,96 @@
           "triangle_count": 120
         },
         {
+          "name": "flare_jettison_guard",
+          "translation": [
+            -0.31100002,
+            -0.5062,
+            -0.11750001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.784,
+            0.356,
+            0.007,
+            1.0
+          ],
+          "material_name": "FS_13538_ORANGE_YELLOW",
+          "control_id": "flare_jettison_guard",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 228
+        },
+        {
+          "name": "flare_jettison_guard",
+          "translation": [
+            -0.31100002,
+            -0.5062,
+            -0.11750001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
+          "control_id": "flare_jettison_guard",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 36
+        },
+        {
+          "name": "flare_jettison_sw",
+          "translation": [
+            -0.31100002,
+            -0.5062,
+            -0.09825001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "flare_jettison_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
           "name": "fuel_oxygen_gauge_test_btn",
           "translation": [
             0.38000003,
@@ -3953,7 +4418,7 @@
           "translation": [
             -0.398,
             -0.55825,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -3983,7 +4448,7 @@
           "translation": [
             -0.398,
             -0.57750005,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -4013,7 +4478,7 @@
           "translation": [
             -0.37,
             -0.55825,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -4043,7 +4508,7 @@
           "translation": [
             -0.37,
             -0.57750005,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -4073,7 +4538,7 @@
           "translation": [
             0.297,
             -0.5755,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -4103,7 +4568,7 @@
           "translation": [
             0.327,
             -0.5755,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -5153,7 +5618,7 @@
           "translation": [
             -0.384,
             -0.53150004,
-            -0.6478
+            -0.67780006
           ],
           "rotation": [
             0.7071068,
@@ -5181,9 +5646,9 @@
         {
           "name": "alternate_gear_handle",
           "translation": [
-            -0.135,
-            0.012000049,
-            0.0
+            -0.13599999,
+            0.0100000175,
+            -0.020999989
           ],
           "rotation": [
             0.0,
@@ -5211,9 +5676,9 @@
         {
           "name": "alternate_gear_handle",
           "translation": [
-            -0.135,
-            0.012000049,
-            0.0
+            -0.13599999,
+            0.0100000175,
+            -0.020999989
           ],
           "rotation": [
             0.0,
@@ -5239,11 +5704,371 @@
           "triangle_count": 44
         },
         {
-          "name": "master_arm_sw",
+          "name": "armt_interval_sw",
+          "translation": [
+            -0.09300001,
+            0.0042000087,
+            -0.018999984
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "armt_interval_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "armt_pos_1_sw",
+          "translation": [
+            -0.096,
+            0.004200005,
+            0.028000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.784,
+            0.356,
+            0.007,
+            1.0
+          ],
+          "material_name": "FS_13538_ORANGE_YELLOW",
+          "control_id": "armt_pos_1_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "armt_pos_2_sw",
+          "translation": [
+            -0.06699999,
+            0.004200005,
+            0.028000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "armt_pos_2_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "armt_pos_3_sw",
+          "translation": [
+            -0.038000003,
+            0.004200005,
+            0.028000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "armt_pos_3_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "armt_pos_4_sw",
+          "translation": [
+            -0.009000003,
+            0.004200005,
+            0.028000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.784,
+            0.356,
+            0.007,
+            1.0
+          ],
+          "material_name": "FS_13538_ORANGE_YELLOW",
+          "control_id": "armt_pos_4_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "armt_pos_5_sw",
+          "translation": [
+            0.019999996,
+            0.004200005,
+            0.028000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "armt_pos_5_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "armt_pos_6_sw",
+          "translation": [
+            0.04900001,
+            0.004200005,
+            0.028000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "armt_pos_6_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "armt_pos_7_sw",
+          "translation": [
+            0.077999994,
+            0.004200005,
+            0.028000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.784,
+            0.356,
+            0.007,
+            1.0
+          ],
+          "material_name": "FS_13538_ORANGE_YELLOW",
+          "control_id": "armt_pos_7_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "bombs_arm_sw",
+          "translation": [
+            -0.058000013,
+            0.0042000087,
+            -0.018999984
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "bombs_arm_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "emer_all_jett_btn",
+          "translation": [
+            0.13000001,
+            0.0028000146,
+            -0.018
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.784,
+            0.356,
+            0.007,
+            1.0
+          ],
+          "material_name": "FS_13538_ORANGE_YELLOW",
+          "control_id": "emer_all_jett_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 80
+        },
+        {
+          "name": "external_stores_knob",
+          "translation": [
+            0.062000006,
+            0.0,
+            -0.015999995
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "external_stores_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 188
+        },
+        {
+          "name": "external_stores_knob",
+          "translation": [
+            0.062000006,
+            0.0,
+            -0.015999995
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "external_stores_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 12
+        },
+        {
+          "name": "master_arm_guard",
           "translation": [
             -0.022,
             0.00420001,
-            -0.039250005
+            -0.037250005
           ],
           "rotation": [
             0.0,
@@ -5263,17 +6088,47 @@
             1.0
           ],
           "material_name": "FS_31136_INSIGNIA_RED",
-          "control_id": "master_arm_sw",
+          "control_id": "master_arm_guard",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 68
+          "triangle_count": 228
+        },
+        {
+          "name": "master_arm_guard",
+          "translation": [
+            -0.022,
+            0.00420001,
+            -0.037250005
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "master_arm_guard",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 24
         },
         {
           "name": "master_arm_sw",
           "translation": [
             -0.022,
-            0.00420001,
-            -0.039250005
+            0.004200008,
+            -0.017999997
           ],
           "rotation": [
             0.0,
@@ -5295,15 +6150,105 @@
           "material_name": "CADMIUM_CHROMATE_STEEL",
           "control_id": "master_arm_sw",
           "seat_id": 0,
-          "primitive_index": 1,
-          "triangle_count": 36
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "missile_volume_knob",
+          "translation": [
+            -0.13599999,
+            0.0,
+            0.029000022
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "missile_volume_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 196
+        },
+        {
+          "name": "select_jett_btn",
+          "translation": [
+            0.116000004,
+            0.002800011,
+            0.027000017
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.342,
+            0.011,
+            0.013,
+            1.0
+          ],
+          "material_name": "FS_31136_INSIGNIA_RED",
+          "control_id": "select_jett_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 80
+        },
+        {
+          "name": "select_jett_sw",
+          "translation": [
+            0.142,
+            0.004200005,
+            0.02700002
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "select_jett_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
         },
         {
           "name": "Left vertical",
           "translation": [
             -0.23900001,
             -0.453,
-            -0.652
+            -0.68200004
           ],
           "rotation": [
             0.7071068,
@@ -6049,11 +6994,251 @@
           "triangle_count": 76
         },
         {
+          "name": "radar_mode_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.1707375
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "radar_mode_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 152
+        },
+        {
+          "name": "radar_mode_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.1707375
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_mode_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 12
+        },
+        {
+          "name": "radar_range_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.20973751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "radar_range_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 152
+        },
+        {
+          "name": "radar_range_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.20973751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_range_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 12
+        },
+        {
+          "name": "radar_acq_btn",
+          "translation": [
+            0.02759999,
+            0.02700001,
+            -0.0059999973
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.342,
+            0.011,
+            0.013,
+            1.0
+          ],
+          "material_name": "FS_31136_INSIGNIA_RED",
+          "control_id": "radar_acq_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 68
+        },
+        {
+          "name": "radar_elev_wheel",
+          "translation": [
+            0.016499996,
+            0.036500007,
+            -0.029
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.104,
+            0.119,
+            0.133,
+            1.0
+          ],
+          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "control_id": "radar_elev_wheel",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "radar_tdc_hand_ctrl",
+          "translation": [
+            -0.38400003,
+            -0.5064,
+            -0.19473751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
+          "control_id": "radar_tdc_hand_ctrl",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 68
+        },
+        {
+          "name": "radar_tdc_hand_ctrl",
+          "translation": [
+            -0.38400003,
+            -0.5064,
+            -0.19473751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": "radar_tdc_hand_ctrl",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 92
+        },
+        {
           "name": "cabin_press_guard",
           "translation": [
             -0.143,
             0.0042000096,
-            -0.033249993
+            -0.033249997
           ],
           "rotation": [
             0.0,
@@ -6083,7 +7268,7 @@
           "translation": [
             -0.143,
             0.004200008,
-            -0.013999988
+            -0.01399999
           ],
           "rotation": [
             0.0,
@@ -6113,7 +7298,7 @@
           "translation": [
             -0.062000006,
             0.0,
-            -0.017999995
+            -0.018
           ],
           "rotation": [
             0.0,
@@ -6143,7 +7328,7 @@
           "translation": [
             -0.062000006,
             0.0,
-            -0.017999995
+            -0.018
           ],
           "rotation": [
             0.0,
@@ -6173,7 +7358,7 @@
           "translation": [
             -0.09900001,
             0.0042000087,
-            -0.02
+            -0.020000001
           ],
           "rotation": [
             0.0,
@@ -6203,7 +7388,7 @@
           "translation": [
             -0.120000005,
             0.0,
-            0.027000021
+            0.027000017
           ],
           "rotation": [
             0.0,
@@ -6233,7 +7418,7 @@
           "translation": [
             -0.120000005,
             0.0,
-            0.027000021
+            0.027000017
           ],
           "rotation": [
             0.0,
@@ -6263,7 +7448,7 @@
           "translation": [
             0.126,
             0.004800045,
-            0.026000004
+            0.026000002
           ],
           "rotation": [
             0.0,
@@ -6293,7 +7478,7 @@
           "translation": [
             0.126,
             0.004800045,
-            0.026000004
+            0.026000002
           ],
           "rotation": [
             0.0,
@@ -6323,7 +7508,7 @@
           "translation": [
             0.126,
             0.004800045,
-            0.026000004
+            0.026000002
           ],
           "rotation": [
             0.0,
@@ -6353,7 +7538,7 @@
           "translation": [
             0.033000007,
             0.0042000054,
-            0.021000009
+            0.021000007
           ],
           "rotation": [
             0.0,
@@ -6383,7 +7568,7 @@
           "translation": [
             -0.054000005,
             0.0042000054,
-            0.025000017
+            0.025000015
           ],
           "rotation": [
             0.0,
@@ -6413,7 +7598,7 @@
           "translation": [
             -0.009000003,
             0.0042000087,
-            -0.022000004
+            -0.022000005
           ],
           "rotation": [
             0.0,
@@ -6443,7 +7628,7 @@
           "translation": [
             0.031000003,
             0.0042000087,
-            -0.022000004
+            -0.022000005
           ],
           "rotation": [
             0.0,
@@ -6473,7 +7658,7 @@
           "translation": [
             0.11100002,
             0.0042000087,
-            -0.022000004
+            -0.022000005
           ],
           "rotation": [
             0.0,
@@ -6503,7 +7688,7 @@
           "translation": [
             -0.009000003,
             0.0042000054,
-            0.021000009
+            0.021000007
           ],
           "rotation": [
             0.0,
@@ -6533,7 +7718,7 @@
           "translation": [
             0.075,
             0.0042000054,
-            0.021000009
+            0.021000007
           ],
           "rotation": [
             0.0,
@@ -6563,7 +7748,7 @@
           "translation": [
             -0.087,
             0.0042000054,
-            0.025000017
+            0.025000015
           ],
           "rotation": [
             0.0,
@@ -6593,7 +7778,7 @@
           "translation": [
             0.23900001,
             -0.453,
-            -0.652
+            -0.68200004
           ],
           "rotation": [
             0.7071068,
@@ -7550,10 +8735,12 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 57770,
+      "total_triangles": 58910,
       "texture_count": 6,
       "max_texture_dim": 4096,
       "node_names": [
+        "ale40_chaff_knob",
+        "ale40_flare_knob",
         "uhf_channel_knob",
         "uhf_freq_mode_knob",
         "uhf_function_knob",
@@ -7574,6 +8761,7 @@
         "tacan_volume_knob",
         "AN ARN-118 TACAN",
         "anti_g_test_btn",
+        "armt_light_knob",
         "batt_master_sw",
         "caution_lamp_cabin",
         "caution_lamp_canopy",
@@ -7606,6 +8794,8 @@
         "Fixed fittings",
         "flap_position_indicator",
         "flap_position_window_bezel",
+        "flare_jettison_guard",
+        "flare_jettison_sw",
         "fuel_oxygen_gauge_test_btn",
         "fuel_shutoff_l_guard",
         "fuel_shutoff_l_sw",
@@ -7638,7 +8828,22 @@
         "landing_gear_subpanel",
         "landing_taxi_light_sw",
         "alternate_gear_handle",
+        "armt_interval_sw",
+        "armt_pos_1_sw",
+        "armt_pos_2_sw",
+        "armt_pos_3_sw",
+        "armt_pos_4_sw",
+        "armt_pos_5_sw",
+        "armt_pos_6_sw",
+        "armt_pos_7_sw",
+        "bombs_arm_sw",
+        "emer_all_jett_btn",
+        "external_stores_knob",
+        "master_arm_guard",
         "master_arm_sw",
+        "missile_volume_knob",
+        "select_jett_btn",
+        "select_jett_sw",
         "Left vertical",
         "lighting_beacon_sw",
         "lighting_console_knob",
@@ -7658,6 +8863,11 @@
         "Oxygen regulator",
         "Pedestal breakers",
         "pitch_damper_sw",
+        "radar_mode_knob",
+        "radar_range_knob",
+        "radar_acq_btn",
+        "radar_elev_wheel",
+        "radar_tdc_hand_ctrl",
         "cabin_press_guard",
         "cabin_press_ram_dump_sw",
         "cabin_temp_knob",
@@ -7709,6 +8919,507 @@
     "prototypes/p09_f5e_front_consoles_vertical_pedestal/f5e_front_consoles_pedestal.glb",
     "prototypes/p09_f5e_front_consoles_vertical_pedestal/generate_f5e_front_consoles.py",
     "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
+    "prototypes/ue5_harness/Config/DefaultInput.ini",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_ACCENT_METAL.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_COCKPIT_DARK.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_HUD.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_MFD_LEFT.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_MFD_RIGHT.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_RWR.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_SWITCH_CAP.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_SWITCH_WARN.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/CanopyLatchLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/CockpitTubFloor.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/FrontConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/HotasTmsUp.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/HudCombinerGlass.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/IcpButton1.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/LandingGearHandle.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/MasterArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotControlStick.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotRwrScope.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotThrottleLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/RearConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/SideWallLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/SideWallRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoHandController.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoLaserArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Probe/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoSensorModeSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Amber_acrylic.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Amber_ribs.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Black_oxide.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/CADMIUM_CHROMATE_STEEL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/FS_31136_INSIGNIA_RED.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/FS_36231_DARK_GULL_GRAY.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/FS_37038_INSIGNIA_FLAT_BLACK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Gear_lens_l_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Gear_lens_n_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Gear_lens_r_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Graphite.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/MS33558_engraved_enamel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Recess.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Ruby_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/SATIN_BLACK_PHENOLIC.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Slot.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Materials/Worn_nickel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/Gear_lens_l.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/Gear_lens_n.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/Gear_lens_r.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/ThrottleLeft_MissileUncageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_ChaffFlareBtn.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_SightCageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/flap_lever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/flap_position_indicator.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/flap_position_window_bezel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/flap_thumb_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/gear_downlock_override.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/gear_flap_warning_silence.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/gear_handle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/gear_warning_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/landing_gear_subpanel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/microphone_button.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/speed_brake_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/StaticMeshes/throttle_quadrant_e3.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Textures/Cast_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Textures/Cast_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Textures/P02_Color.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Textures/P02_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Textures/P02_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Textures/Satin_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/f5e_gear_flap_panel/Textures/Satin_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_ACCENT_METAL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_COCKPIT_DARK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_HUD.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_MFD_LEFT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_MFD_RIGHT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_RWR.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_SWITCH_CAP.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/Materials/OCS_SWITCH_WARN.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/CanopyLatchLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/CockpitTubFloor.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/FrontConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/HotasTmsUp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/HudCombinerGlass.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/IcpButton1.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/LandingGearHandle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/MasterArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/PilotControlStick.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/PilotEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/PilotMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/PilotMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/PilotRwrScope.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/PilotThrottleLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/RearConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/SideWallLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/SideWallRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/WsoEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/WsoHandController.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/WsoLaserArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/WsoMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/WsoMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_2b10429936/generic_2seat_blockout/StaticMeshes/WsoSensorModeSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Amber_acrylic.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Amber_ribs.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Black_oxide.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/CADMIUM_CHROMATE_STEEL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/FS_31136_INSIGNIA_RED.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/FS_36231_DARK_GULL_GRAY.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/FS_37038_INSIGNIA_FLAT_BLACK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Gear_lens_l_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Gear_lens_n_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Gear_lens_r_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Graphite.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/MS33558_engraved_enamel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Recess.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Ruby_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/SATIN_BLACK_PHENOLIC.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Slot.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Materials/Worn_nickel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/Gear_lens_l.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/Gear_lens_n.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/Gear_lens_r.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/ThrottleLeft_MissileUncageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_ChaffFlareBtn.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_SightCageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/flap_lever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/flap_position_indicator.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/flap_position_window_bezel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/flap_thumb_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/gear_downlock_override.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/gear_flap_warning_silence.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/gear_handle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/gear_warning_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/landing_gear_subpanel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/microphone_button.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/speed_brake_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/StaticMeshes/throttle_quadrant_e3.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Textures/Cast_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Textures/Cast_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Textures/P02_Color.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Textures/P02_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Textures/P02_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Textures/Satin_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/f5e_gear_flap_panel/Textures/Satin_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_ACCENT_METAL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_COCKPIT_DARK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_HUD.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_MFD_LEFT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_MFD_RIGHT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_RWR.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_SWITCH_CAP.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/Materials/OCS_SWITCH_WARN.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/CanopyLatchLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/CockpitTubFloor.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/FrontConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/HotasTmsUp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/HudCombinerGlass.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/IcpButton1.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/LandingGearHandle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/MasterArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/PilotControlStick.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/PilotEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/PilotMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/PilotMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/PilotRwrScope.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/PilotThrottleLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/RearConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/SideWallLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/SideWallRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/WsoEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/WsoHandController.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/WsoLaserArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/WsoMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/WsoMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_48695823b1/generic_2seat_blockout/StaticMeshes/WsoSensorModeSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Amber_acrylic.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Amber_ribs.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Black_oxide.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/CADMIUM_CHROMATE_STEEL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/FS_31136_INSIGNIA_RED.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/FS_36231_DARK_GULL_GRAY.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/FS_37038_INSIGNIA_FLAT_BLACK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Gear_lens_l_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Gear_lens_n_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Gear_lens_r_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Graphite.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/MS33558_engraved_enamel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Recess.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Ruby_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/SATIN_BLACK_PHENOLIC.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Slot.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Materials/Worn_nickel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/Gear_lens_l.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/Gear_lens_n.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/Gear_lens_r.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/ThrottleLeft_MissileUncageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_ChaffFlareBtn.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_SightCageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/flap_lever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/flap_position_indicator.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/flap_position_window_bezel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/flap_thumb_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/gear_downlock_override.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/gear_flap_warning_silence.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/gear_handle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/gear_warning_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/landing_gear_subpanel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/microphone_button.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/speed_brake_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/StaticMeshes/throttle_quadrant_e3.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Textures/Cast_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Textures/Cast_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Textures/P02_Color.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Textures/P02_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Textures/P02_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Textures/Satin_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/f5e_gear_flap_panel/Textures/Satin_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_ACCENT_METAL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_COCKPIT_DARK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_HUD.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_MFD_LEFT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_MFD_RIGHT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_RWR.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_SWITCH_CAP.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/Materials/OCS_SWITCH_WARN.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/CanopyLatchLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/CockpitTubFloor.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/FrontConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/HotasTmsUp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/HudCombinerGlass.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/IcpButton1.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/LandingGearHandle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/MasterArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/PilotControlStick.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/PilotEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/PilotMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/PilotMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/PilotRwrScope.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/PilotThrottleLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/RearConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/SideWallLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/SideWallRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/WsoEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/WsoHandController.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/WsoLaserArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/WsoMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/WsoMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_ad97688ed8/generic_2seat_blockout/StaticMeshes/WsoSensorModeSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Amber_acrylic.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Amber_ribs.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Black_oxide.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/CADMIUM_CHROMATE_STEEL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/FS_31136_INSIGNIA_RED.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/FS_36231_DARK_GULL_GRAY.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/FS_37038_INSIGNIA_FLAT_BLACK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Gear_lens_l_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Gear_lens_n_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Gear_lens_r_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Graphite.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/MS33558_engraved_enamel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Recess.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Ruby_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/SATIN_BLACK_PHENOLIC.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Slot.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Materials/Worn_nickel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/Gear_lens_l.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/Gear_lens_n.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/Gear_lens_r.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/ThrottleLeft_MissileUncageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_ChaffFlareBtn.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_SightCageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/flap_lever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/flap_position_indicator.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/flap_position_window_bezel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/flap_thumb_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/gear_downlock_override.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/gear_flap_warning_silence.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/gear_handle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/gear_warning_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/landing_gear_subpanel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/microphone_button.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/speed_brake_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/StaticMeshes/throttle_quadrant_e3.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Textures/Cast_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Textures/Cast_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Textures/P02_Color.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Textures/P02_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Textures/P02_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Textures/Satin_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/f5e_gear_flap_panel/Textures/Satin_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_ACCENT_METAL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_COCKPIT_DARK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_HUD.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_MFD_LEFT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_MFD_RIGHT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_RWR.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_SWITCH_CAP.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/Materials/OCS_SWITCH_WARN.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/CanopyLatchLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/CockpitTubFloor.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/FrontConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/HotasTmsUp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/HudCombinerGlass.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/IcpButton1.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/LandingGearHandle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/MasterArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/PilotControlStick.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/PilotEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/PilotMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/PilotMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/PilotRwrScope.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/PilotThrottleLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/RearConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/SideWallLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/SideWallRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/WsoEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/WsoHandController.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/WsoLaserArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/WsoMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/WsoMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_c3f7e52194/generic_2seat_blockout/StaticMeshes/WsoSensorModeSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Amber_acrylic.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Amber_ribs.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Black_oxide.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/CADMIUM_CHROMATE_STEEL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/FS_31136_INSIGNIA_RED.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/FS_36231_DARK_GULL_GRAY.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/FS_37038_INSIGNIA_FLAT_BLACK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Gear_lens_l_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Gear_lens_n_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Gear_lens_r_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Graphite.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/MS33558_engraved_enamel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Recess.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Ruby_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/SATIN_BLACK_PHENOLIC.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Slot.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Materials/Worn_nickel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/Gear_lens_l.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/Gear_lens_n.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/Gear_lens_r.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/ThrottleLeft_MissileUncageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_ChaffFlareBtn.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_SightCageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/flap_lever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/flap_position_indicator.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/flap_position_window_bezel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/flap_thumb_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/gear_downlock_override.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/gear_flap_warning_silence.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/gear_handle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/gear_warning_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/landing_gear_subpanel.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/microphone_button.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/speed_brake_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/StaticMeshes/throttle_quadrant_e3.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Textures/Cast_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Textures/Cast_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Textures/P02_Color.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Textures/P02_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Textures/P02_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Textures/Satin_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/f5e_gear_flap_panel/Textures/Satin_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_ACCENT_METAL.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_COCKPIT_DARK.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_HUD.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_MFD_LEFT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_MFD_RIGHT.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_RWR.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_SWITCH_CAP.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/Materials/OCS_SWITCH_WARN.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/CanopyLatchLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/CockpitTubFloor.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/FrontConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/HotasTmsUp.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/HudCombinerGlass.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/IcpButton1.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/LandingGearHandle.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/MasterArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/PilotControlStick.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/PilotEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/PilotMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/PilotMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/PilotRwrScope.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/PilotThrottleLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/RearConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/SideWallLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/SideWallRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/WsoEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/WsoHandController.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/WsoLaserArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/WsoMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/WsoMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Run_f6016babbb/generic_2seat_blockout/StaticMeshes/WsoSensorModeSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Amber_acrylic.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Amber_ribs.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Black_oxide.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/CADMIUM_CHROMATE_STEEL.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/FS_31136_INSIGNIA_RED.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/FS_36231_DARK_GULL_GRAY.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/FS_37038_INSIGNIA_FLAT_BLACK.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Gear_lens_l_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Gear_lens_n_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Gear_lens_r_LensMat.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Graphite.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/MS33558_engraved_enamel.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Recess.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Ruby_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/SATIN_BLACK_PHENOLIC.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Slot.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Materials/Worn_nickel.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/Gear_lens_l.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/Gear_lens_n.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/Gear_lens_r.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/ThrottleFingerLift_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/ThrottleLeft_MissileUncageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_L.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/ThrottleLever_R.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_ChaffFlareBtn.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/ThrottleRight_SightCageSw.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/flap_lever.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/flap_position_indicator.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/flap_position_window_bezel.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/flap_thumb_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/gear_downlock_override.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/gear_flap_warning_silence.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/gear_handle.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/gear_warning_lamp.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/landing_gear_subpanel.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/microphone_button.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/speed_brake_switch.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/StaticMeshes/throttle_quadrant_e3.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Textures/Cast_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Textures/Cast_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Textures/P02_Color.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Textures/P02_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Textures/P02_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Textures/Satin_Normal.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/f5e_gear_flap_panel/f5e_gear_flap_panel/Textures/Satin_ORM.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_ACCENT_METAL.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_COCKPIT_DARK.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_HUD.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_MFD_LEFT.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_MFD_RIGHT.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_RWR.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_SWITCH_CAP.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/Materials/OCS_SWITCH_WARN.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/CanopyLatchLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/CockpitTubFloor.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/FrontConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/HotasTmsUp.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/HudCombinerGlass.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/IcpButton1.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/LandingGearHandle.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/MasterArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotControlStick.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotRwrScope.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/PilotThrottleLever.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/RearConsoleHood.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/SideWallLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/SideWallRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoEjectionSeat.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoHandController.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoLaserArmSwitch.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoMfdLeft.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoMfdRight.uasset",
+    "prototypes/ue5_harness/Content/P03/Trial/generic_2seat_blockout/generic_2seat_blockout/StaticMeshes/WsoSensorModeSwitch.uasset",
+    "prototypes/ue5_harness/Motion/Config/DefaultInput.ini",
     "tools/blender/f5e_cockpit/front_consoles_pedestal.py"
   ]
 }

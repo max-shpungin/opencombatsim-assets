@@ -28,10 +28,11 @@ CAMERA = """
       hero:    [[0,-.498,-.257],.14,.71,1.27],
       left:    [[-.355,-.49,-.200],1.57,1.28,.72,leftBounds],
       right:   [[ .355,-.49,-.200],-1.57,1.28,.72,rightBounds],
-      upperL:  [[-.240,-.500,-.646],.08,.065,.286,[-.44,-.64,-.71,-.074,-.398,-.610]],
-      upperR:  [[ .240,-.500,-.646],-.08,.065,.286,[.074,-.64,-.71,.44,-.398,-.610]],
-      fuel:    [[-.351,-.551,-.643],.30,.17,.159,[-.44,-.64,-.71,-.26,-.504,-.610]],
-      cabin:   [[.155,-.449,-.643],.14,.20,.178,[.074,-.51,-.71,.202,-.398,-.610]],
+      upperL:  [[-.240,-.500,-.676],.08,.065,.286,[-.44,-.64,-.73,-.074,-.398,-.615]],
+      upperR:  [[ .240,-.500,-.676],-.08,.065,.286,[.074,-.64,-.73,.44,-.398,-.615]],
+      fuel:    [[-.351,-.551,-.673],.28,.16,.165,[-.44,-.64,-.73,-.26,-.504,-.615]],
+      cabin:   [[.155,-.449,-.673],.14,.20,.178,[.074,-.51,-.73,.202,-.398,-.615]],
+      radar:   [[-.355,-.492,-.158],.52,1.12,.225,leftBounds],
       lamps:   [[.355,-.508,-.486],0,1.43,.131,rightBounds],
       air:     [[.355,-.507,-.564],0,1.31,.151,rightBounds],
       trim:    [[-.355,-.505,.027],0,1.32,.249,leftBounds],
@@ -52,7 +53,7 @@ CAMERA = """
     state.orbitYaw = yaw;
     state.orbitPitch = pitch;
     const aspect = canvas.clientWidth / Math.max(1,canvas.clientHeight);
-    const span = ["left","right","upperL","upperR","lamps","fuel"].includes(preset) ? 1.39 : 1.10;
+    const span = ["left","right","upperL","upperR","lamps","fuel","radar"].includes(preset) ? 1.39 : 1.10;
     state.orbitDist = distance * Math.max(1,span/aspect);
 """
 
@@ -77,7 +78,8 @@ MOTION = """
             else if (cid === "gear_handle") fraction = -val;
             else if (cid === "flap_lever" || cid.startsWith("front_throttle_") ||
                      (kind === "toggle_2pos" && axis === "x") ||
-                     ["uhf_function_knob","uhf_freq_mode_knob","tacan_mode_knob"].includes(cid))
+                     ["uhf_function_knob","uhf_freq_mode_knob","tacan_mode_knob","radar_range_knob",
+                      "radar_mode_knob","ale40_chaff_knob","ale40_flare_knob","external_stores_knob"].includes(cid))
               fraction *= -1;
             const degrees = fraction * rangeDeg;
             const rotation = quatFromAxisAngle("xyz"[axisIndex], sign * degrees * Math.PI / 180);
@@ -110,7 +112,7 @@ PICKING = """
     const node = activeScene().nodes[pixel[0]-1];
     const key = node?.extras?.ocs_control_id;
     const ctrl = controlIndex.get(key);
-    if (!ctrl || key === "master_arm_sw") return;
+    if (!ctrl) return;
     const row = rows.get(key);
     if (row.hidden) {
       document.getElementById("part-search").value = "";
@@ -177,14 +179,15 @@ CONTROLS = """
     if (/^(iff_|compass_|fuel_oxygen)/.test(key)) return "comm";
     if (/^(pitch_|yaw_|rudder_trim|anti_g)/.test(key)) return "trim";
     if (key.startsWith("front_") || key==="nose_strut_sw") return "power";
-    if (/^(engine_start|fuel_shutoff|landing_taxi)/.test(key)) return "fuel";
+    if (/^(radar_|ale40_|flare_jettison_)/.test(key)) return "radar";
+    if (/^(engine_start|fuel_shutoff|landing_taxi|armt_light)/.test(key)) return "fuel";
     if (/^(cabin_|canopy_defog|engine_heat|pitot_)/.test(key)) return "cabin";
     if (/^(batt_|generator_|ext_fuel|fuel_|crossfeed|canopy_jettison)/.test(key)) return "upperR";
     if (/^(uhf_|tacan_)/.test(key)) return "radio";
     if (key==="rudder_pedal_adjust") return "stack";
     if (key==="flap_position_indicator") return "flaps";
     if (key==="flap_lever") return "gate";
-    if (key==="master_arm_sw" || key==="alternate_gear_handle") return "upperL";
+    if (/^(master_arm_|alternate_gear|armt_|bombs_arm|external_stores|emer_all_jett|select_jett|missile_volume)/.test(key)) return "upperL";
     return "grip";
   }
 
@@ -200,18 +203,27 @@ CONTROLS = """
         return [[0,"Off"],[1,"On"]];
       case "toggle_3pos": {
         const labels = key==="flap_thumb_switch" ? ["AUTO","FXD","UP"] :
+          key==="master_arm_sw" ? ["GUNS MSL","OFF","CAMR ONLY"] :
+          key==="armt_interval_sw" ? [".06",".10",".14"] :
+          key==="bombs_arm_sw" ? ["NOSE","SAFE","TAIL"] :
+          key==="select_jett_sw" ? ["SEL POS","OFF","ALL PYL"] :
           key==="cabin_press_ram_dump_sw" ? ["Ram dump","Normal","Defog"] :
           key==="cabin_temp_sw" ? ["Auto","Center","Man"] :
           key==="flap_lever" ? ["Full","Thumb","Emer up"] : ["1","Center","3"];
         return labels.map((label,index)=>[index,label]);
       }
       case "axis_lever":
-        if (key.startsWith("oxygen_")) return [[0,"1"],[.5,"Center"],[1,"3"]];
+        if (key.startsWith("oxygen_") || key==="radar_tdc_hand_ctrl") return [[0,"Aft"],[.5,"Center"],[1,"Fwd"]];
         return null;
       case "rotary":
         if (key==="uhf_function_knob") return [[0,"OFF"],[.33,"MAIN"],[.67,"BOTH"],[1,"ADF"]];
         if (key==="uhf_freq_mode_knob") return [[0,"Manual"],[.5,"Preset"],[1,"Guard"]];
         if (key==="tacan_mode_knob") return [[0,"OFF"],[.33,"REC"],[.67,"T/R"],[1,"A/A"]];
+        if (key==="radar_range_knob") return [[0,"5"],[.3333,"10"],[.6667,"20"],[1,"40"]];
+        if (key==="radar_mode_knob") return [[0,"OFF"],[.3333,"STBY"],[.6667,"OPER"],[1,"TEST"]];
+        if (key==="ale40_chaff_knob") return [[0,"OFF"],[.3333,"SGL"],[.6667,"PRGM"],[1,"MULT"]];
+        if (key==="ale40_flare_knob") return [[0,"OFF"],[.5,"SGL"],[1,"PRGM"]];
+        if (key==="external_stores_knob") return [[0,"RIPL"],[.3333,"BOMB"],[.6667,"SAFE"],[1,"RKT"]];
         if (key==="flap_position_indicator") return [[0,"UP"],[.25,"FXD"],[.5,"AUTO"],[.75,"FULL"],[1,"///"]];
         if (ctrl.detents.split(",").length>2)
           return ctrl.detents.split(",").map((v,i)=>[Number(v),String(i)]);
@@ -277,7 +289,9 @@ CONTROLS = """
 
   function renderControlsPanel() {
     const host=document.getElementById("controls-list");
-    const first=["caution_lamp_test_btn","cabin_press_guard","cabin_press_ram_dump_sw","fuel_shutoff_l_guard",
+    const first=["master_arm_guard","master_arm_sw","radar_tdc_hand_ctrl","radar_acq_btn","radar_elev_wheel",
+                 "radar_range_knob","radar_mode_knob","flare_jettison_guard","flare_jettison_sw",
+                 "caution_lamp_test_btn","cabin_press_guard","cabin_press_ram_dump_sw","fuel_shutoff_l_guard",
                  "fuel_shutoff_l_sw","fuel_shutoff_r_guard","fuel_shutoff_r_sw","canopy_jettison_handle",
                  "batt_master_sw","uhf_function_knob","front_throttle_l","front_throttle_r","gear_handle"];
     const rank=c=>first.includes(c.control_id) ? first.indexOf(c.control_id) : first.length;
@@ -349,7 +363,7 @@ CONTROLS = """
 """
 
 STYLE = """
-  #grp-camera {display:grid;width:100%;grid-template-columns:repeat(10,minmax(0,1fr));border:0;gap:4px;padding:0}
+  #grp-camera {display:grid;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));border:0;gap:4px;padding:0}
   #grp-camera .tool-label {display:none}
   .toolbar {padding:9px 12px;flex-wrap:wrap;gap:8px}
   .toolbar button.pill {padding:6px 4px;font-size:11px;white-space:nowrap}
@@ -409,9 +423,9 @@ def adapt(raw):
         change(html[first:html.index(end, first)], new)
 
     tabs = dict(hero="Assembly", left="Left rail", right="Right rail", upperL="Left panel",
-                upperR="Right panel", stack="Pedestal", radio="UHF", lamps="Caution", air="Oxygen",
-                comm="IFF", fuel="Fuel", cabin="Cabin", lights="Lighting", trim="Trim", power="Throttles",
-                grip="Grip", gate="Gate", gear="Gear", groove="Recess", flaps="Flaps")
+                upperR="Right panel", radar="Radar/ALE", stack="Pedestal", radio="UHF", lamps="Caution",
+                air="Oxygen", comm="IFF", fuel="Fuel", cabin="Cabin", lights="Lighting", trim="Trim",
+                power="Throttles", grip="Grip", gate="Gate", gear="Gear", groove="Recess", flaps="Flaps")
     replace_section('<button type="button" class="pill" data-cam=', '</div>', "".join(
         f'<button type="button" class="pill" data-cam="{key}">{title}</button>'
         for key, title in tabs.items()))
