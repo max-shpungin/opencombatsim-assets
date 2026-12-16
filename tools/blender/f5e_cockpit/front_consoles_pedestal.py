@@ -17,7 +17,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from ocs_loft.subd_cage import loft_station_profiles
-from ocs_mil_std.controls import build_ms24523_toggle, stamp_ocs_control_extras
+from ocs_mil_std.controls import stamp_ocs_control_extras
 from ocs_mil_std.panels import (
     build_mil_dtl_7788_lightplate, make_ams_std_595_material, ms25212_panel_dimensions_mm,
 )
@@ -45,6 +45,17 @@ def stamp(node, key, axis=None, span=None):
         node, key, row["ocs_control_kind"], row["ocs_seat_id"],
         row.get("ocs_axis", axis), row.get("ocs_range_deg", span),
         row.get("ocs_detents"), row["ocs_sound_profile"])
+
+
+def bind(obj, key, kind, axis, span, stops, sound):
+    """Ranges are signed end-to-end degrees in the part's Blender frame."""
+    obj.name = key
+    return stamp_ocs_control_extras(obj, key, kind, 0, axis, span, stops, sound)
+
+
+def press(obj, key, sound="pushbutton_momentary", travel=-1.8):
+    obj["ocs_travel_mm"] = travel
+    return bind(obj, key, "momentary", "z", 0, "0.0,1.0", sound)
 
 
 def configure_p02(scratch, preset):
@@ -167,8 +178,28 @@ def build_quadrant(g):
             key = item.get("ocs_control_id")
             if key in ("gear_handle", "flap_thumb_switch"):
                 stamp(item, key, "x", 0)
+            if item.name in ("ThrottleFingerLift_L", "ThrottleFingerLift_R"):
+                stamp_ocs_control_extras(item, "front_finger_lift_"+item.name[-1].lower(),
+                                         "axis_lever", 0, "x", 20, "0.0,1.0", "axis_mechanical")
     g.consolidate()
     g.check_flap_travel()
+    for obj in bpy.context.scene.objects:
+        key = obj.get("ocs_control_id")
+        if not key:
+            continue
+        kind = obj["ocs_control_kind"]
+        defaults = {"ocs_sound_profile": {"indicator_lamp": "silent_lamp", "rotary": "rotary_detent",
+                    "momentary": "pushbutton_momentary", "toggle_3pos": "bat_toggle_snap"}.get(kind),
+                    "ocs_axis": "x" if key == "microphone_button" else "y",
+                    "ocs_range_deg": 0.0, "ocs_detents": "0.0,1.0"}
+        for field, value in defaults.items():
+            if field not in obj:
+                assert value is not None, key
+                obj[field] = value
+        if kind == "momentary":
+            obj["ocs_travel_mm"] = -1.8 if key == "microphone_button" else 1.8
+        if key == "flap_thumb_switch":
+            obj["ocs_travel_mm"] = 8.4
     count = sum(len(o.data.polygons) for o in bpy.context.scene.objects if o.type == "MESH")
     print(f"P-02 tessellation {count:,} triangles")
     return count
@@ -179,6 +210,12 @@ def map_atlas(g, name):
     color, orm, normal = g.ATLAS
     packed = orm.reshape(g.SIZE//2, 2, g.SIZE//2, 2, 3).mean((1, 3), dtype=np.float32)
     packed[:, :, 0] = 255 - 4 * np.rint((255-packed[:, :, 0])/4)
+    if name == "Console":
+        # Filter the linear tangent vectors, then renormalize, never gamma-correct.
+        half = g.SIZE//2
+        vectors = normal.reshape(half, 2, half, 2, 3).mean((1, 3), dtype=np.float32) - 127.5
+        vectors /= np.maximum(np.linalg.norm(vectors, axis=2, keepdims=True), 1e-6)
+        normal = np.rint(127.5 + 127.5*vectors).astype(np.uint8)
     g.map_materials([g.INK], name, color, packed, normal)
 
 
@@ -186,6 +223,7 @@ class Atlas:
     """Four strips in one shared set of base colour, ORM and normal images."""
     def __init__(self, g):
         self.g = g
+        self.lenses = []
         g.SIZE = 4096
         g.ATLAS = np.empty((3, g.SIZE, g.SIZE, 3), dtype=np.uint8)
         g.ATLAS[0], g.ATLAS[1], g.ATLAS[2] = g.BLACK, (255, 149, 6), (128, 128, 255)
@@ -208,6 +246,16 @@ class Atlas:
 
     def finish(self):
         map_atlas(self.g, "Console")
+        # Copies share the same three image resources. Each tile still has
+        # its own material instance so clients can set emission independently.
+        for obj in self.lenses:
+            lens = self.g.INK.copy()
+            lens.name = obj["ocs_control_id"] + "_LensMat"
+            lens["ocs_lens_rgb"] = [1.0, .38, .035]
+            bs = self.g.shader(lens)
+            bs.inputs["Emission Color"].default_value = (1, .38, .035, 1)
+            bs.inputs["Emission Strength"].default_value = .002
+            obj.data.materials[1] = lens
 
 
 def twist(degrees):
@@ -240,7 +288,7 @@ class Panel:
         for x, y in studs:
             a = 19*x+7*y
             g.turn(self.root, "Dzus", (x, y, -.14), [(4.75, 0), (4.7, .7), (4.1, 1.29)],
-                   g.INK, twist(a), 10, tile=atlas.slot)
+                   g.INK, twist(a), 8, tile=atlas.slot)
             self.seat(x, y, 4.7)
         # A broken bright edge where paint has rubbed off on the exposed bevel.
         d = np.minimum(w/2-abs(t.x), h/2-abs(t.z))
@@ -283,35 +331,62 @@ class Panel:
     def disc(self, x, y, r, height, mat, z=0, n=14):
         return self.g.turn(self.root, "Cap", (x, y, z), [(r, 0), (r, height-.6), (r-.55, height)], mat, n=n)
 
-    def button(self, x, y, r=6, mat=None, height=6):
+    def button(self, x, y, r=6, mat=None, height=6, key=None):
         g = self.g
         self.seat(x, y, r+1.6)
         self.disc(x, y, r+1.7, 3, g.GRAPHITE)
-        self.disc(x, y, r, height, mat or g.CAP, 2.8)
+        cap = self.disc(x, y, r, height, mat or g.CAP, 2.8)
+        if key:
+            press(cap, key)
         self.ring(x, y, r+2.8)
 
-    def toggle(self, x, y, angle=15, tip=None, key=None):
+    def toggle(self, x, y, angle=15, tip=None, key=None, three=False, axis="x"):
         g = self.g
         self.seat(x, y, 7.8)
-        if key:
-            base, bat = build_ms24523_toggle(key, key, SPEC[key]["ocs_control_kind"],
-                                             location_m=(x*MM, y*MM, 0), parent=self.root,
-                                             sound_profile=SPEC[key]["ocs_sound_profile"])
-            g.project(base)
-            g.project(bat)
-            stamp(bat, key, "x", 34)
-            return
         sw = g.STD["switches_mil_s_3950"]["ms24523_bat_toggle"]
-        h = sw["bushing_protrusion_mm"]
-        nut = g.turn(self.root, "Hex nut", (x, y, 0), [(7.86, 0), (7.86, 2.4), (5.95, 2.6),
-                                               (5.95, h), (3.3, h)], g.GRAPHITE, n=6)
+        h = 4.2
+        r = sw["hex_nut_across_flats_mm"] / 3**.5
+        nut = g.turn(self.root, "Hex nut", (x, y, 0), [(r, 0), (r, 1.56), (r-.56, 2.0)],
+                     g.GRAPHITE, n=6)
         for face in nut.data.polygons:
             face.use_smooth = False
+        g.turn(self.root, "Round collar", (x, y, 2), [(5.95, 0), (5.95, .75), (5.62, .92),
+               (5.95, 1.1), (5.95, 1.85), (5.56, 2.2), (3.1, 2.2)], g.STEEL, n=12)
         self.ring(x, y, 8.36, .43)
-        g.turn(self.root, "Bat", (x, y, h), [(1.8, 0), (2.78, 14.3), (3.05, 16), (1.89, 17.26)],
-               tip or g.STEEL, Matrix.Rotation(radians(angle), 3, "X"), 8)
+        rest = 0 if key else angle
+        bat = g.turn(self.root, "Bat", (x, y, h), [(1.8, -.6), (2.78, 14.3), (3.05, 16), (1.89, 17.26)],
+                     tip or g.STEEL, Matrix.Rotation(radians(rest), 3, "X"), 10)
+        if key:
+            bind(bat, key, "toggle_3pos" if three else "toggle_2pos", axis,
+                 2*sw["throw_half_angle_deg"], "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
+        return bat
 
-    def cover(self, x, y, key=None):
+    def cover(self, x, y, key, switch, three=False):
+        """Channel over a separate bat on the fuel and cabin panels."""
+        g = self.g
+        spec = g.STD["switches_mil_s_3950"]["ms25224_switch_guard"]
+        w, length, high, wall, pin = (spec[k] for k in
+            ("channel_width_mm", "channel_length_mm", "channel_height_closed_mm",
+             "wall_thickness_mm", "hinge_pin_offset_z_mm"))
+        self.toggle(x, y, key=switch, three=three)
+        hinge = (x, y+length/2-3, pin)
+        part = bind(g.pivot(key, self.root, hinge), key, "guard", "x", -spec["open_angle_deg"],
+                    "0.0,1.0", "guard_cover_flip")
+        # The 14.29 mm nut is wider across corners than the inside of
+        # the channel. Leave clearance over the 2 mm mounting flange.
+        low, top, end = 2.2-pin, high-pin, 3-length
+        profile = [(end, low), (end, top-3), (end+3, top), (-7, top),
+                   (3, 3), (3, low)]
+        for side in (-1, 1):
+            g.plate(part, "Channel cheek", (side*(w-wall)/2, 0, 0), profile, wall, g.RED, .26, g.SIDE)
+            self.box(x+side*(w/2+1.4), hinge[1], pin*.75, 2.3, 7, pin*1.5, g.DARK, .55)
+        # The bridge follows the sloped nose. No bottom or interior fill.
+        bridge = [*profile[1:5], (3-wall, 3), (-7.9, top-wall), (end+3.6, top-wall),
+                  (end+wall, top-3.6)]
+        g.plate(part, "Bridge", (0, 0, 0), bridge, w-2*wall+.08, g.RED, .18, g.SIDE)
+        g.turn(self.root, "Hinge", hinge, [(1.75, -12), (1.75, 12)], g.STEEL, g.SIDE, 12)
+
+    def fixed_trim(self, x, y, key=None):
         g = self.g
         spec = g.STD["switches_mil_s_3950"]["ms25224_switch_guard"]
         w, h = spec["channel_width_mm"], spec["channel_length_mm"]
@@ -324,7 +399,7 @@ class Panel:
         g.plate(parent, "Enamel cover", (x, y, 0), outline, w, g.RED, 1.1, g.SIDE)
         g.turn(parent, "Pin", (x, y+h/2-3, 5), [(2.9, -11), (2.9, 11)], g.STEEL, g.SIDE, 10)
 
-    def knob(self, x, y, angle=0, r=11.43, mat=None, key=None, ticks=0):
+    def knob(self, x, y, angle=0, r=11.43, mat=None, key=None, ticks=0, span=250, stops=None):
         g = self.g
         self.seat(x, y, r+1)
         if ticks:
@@ -333,7 +408,12 @@ class Panel:
                 self.line(x+v.x*(r+2), y+v.y*(r+2), x+v.x*(r+4), y+v.y*(r+4), .85)
         parent = self.root
         if key:
-            parent = stamp(g.pivot(key, self.root, (x, y, 0)), key, "z", 120)
+            parent = g.pivot(key, self.root, (x, y, 0))
+            if key in SPEC:
+                stamp(parent, key, "z", 120)
+            else:
+                bind(parent, key, "rotary", "z", span, stops or "0.0,1.0",
+                     "rotary_detent" if stops else "rotary_smooth")
             x = y = 0
         paint = mat or g.TUB
         size = r/11.43
@@ -372,8 +452,8 @@ def breakers(p, title, rows, cols):
     for j, y in enumerate(np.linspace(p.h/2-24, -p.h/2+12, rows)):
         for i, x in enumerate(np.linspace(-49, 49, cols)):
             p.seat(x, y, 6.2)
-            g.turn(p.root, "Breaker", (x, y, 0), [(6.3, 0), (6, 4), (4.6, 5), (4.6, 12), (4, 13)],
-                   g.CAP, n=10)
+            g.turn(p.root, "Breaker", (x, y, 0), [(6.3, 0), (6, 4), (4.6, 4.5), (4.6, 13)],
+                   g.CAP, n=8)
             p.ring(x, y, 6.95, .42)
             p.label(f"{j*cols+i+1:02}", x+10, y, 2.6)
     p.finish()
@@ -414,7 +494,7 @@ def consoles(atlas):
             p.finish()
             y -= 23*pitch  # mounting tray, original P-02 half-pitch offset
             p = next_panel("Nose strut", 3)
-            p.toggle(27, 0)
+            p.toggle(27, 0, key="nose_strut_sw")
             p.label("NOSE STRUT", -19, 0, 4)
             p.label("EXTEND", 48, 5, 2.65)
             p.label("RETRACT", 48, -5, 2.65)
@@ -447,17 +527,17 @@ def consoles(atlas):
             p = next_panel("Stability augmenter", 8)
             p.label("DAMPER", -27, 29, 3.97)
             p.label("RUDDER TRIM", 32, 29, 3.18)
-            p.toggle(-42, 4, -14)
-            p.toggle(-14, 4, -14)
+            p.toggle(-42, 4, key="pitch_damper_sw")
+            p.toggle(-14, 4, key="yaw_damper_sw")
             p.label("PITCH", -42, -14)
             p.label("YAW", -14, -14)
             p.line(3, -29, 3, 30)
-            p.knob(32, 0, 0, 14, g.CAP, ticks=15)
+            p.knob(32, 0, 0, 14, g.CAP, key="rudder_trim_knob", ticks=15)
             p.label("L     0     R", 32, -25)
             p.finish()
             next_panel("Blanking plate", 5, True).finish()
             p = next_panel("Anti G test", 6)
-            p.button(0, 3, 9, g.BONE)
+            p.button(0, 3, 9, g.BONE, key="anti_g_test_btn")
             p.label("ANTI-G TEST", 0, -17)
             p.finish()
             breakers(next_panel("Left breakers", 10), "28 VOLT DC", 3, 5)
@@ -466,50 +546,65 @@ def consoles(atlas):
             p.label("OXYGEN REGULATOR", -18, 34, 3.9)
             p.label("PRESSURE DEMAND", -18, 27, 2.75)
             p.gauge(26, 15, 18, "PSI")
-            p.button(-40, 10, 5.5)
+            p.button(-40, 10, 5.5, key="oxygen_flow_btn")
             p.label("FLOW", -18, 10)
             for u, title, mat in ((-43, "EMERGENCY", g.RED), (-7, "DILUTER", g.BONE), (39, "SUPPLY", g.TUB)):
                 p.box(u, -14, 1.5, 12, 20, 3, g.DARK, .8)
-                p.box(u, -16, 6, 7, 18, 11, mat, 1.5)
-                p.box(u, -22, 12, 11, 8, 6, mat, 1.1)
+                key = "oxygen_"+title.lower()+"_lever"
+                handle = bind(g.pivot(key, p.root, (u, -11, 3)), key, "axis_lever", "x", 35,
+                              "0.0,0.5,1.0", "axis_mechanical")
+                g.block(handle, "Paddle", (0, -5, 3), (7, 18, 11), mat, 1.5)
+                g.block(handle, "Finger pad", (0, -11, 9), (11, 8, 6), mat, 1.1)
                 p.label(title, u, -33, 2.54)
             p.finish()
             p = next_panel("Caution lights", 8)
+            p.label("CAUTION", -42, 28, 3.75)
+            p.label("LAMP TEST", 17, 28)
+            p.button(45, 28, 4.4, g.BONE, 4.4, key="caution_lamp_test_btn")
             legends = ("L GEN", "R GEN", "L FUEL", "R FUEL", "OXY LOW", "CANOPY", "HYD 1", "HYD 2",
                        "L OIL", "R OIL", "FLAPS", "TRIM", "PITCH", "YAW", "CABIN", "ICE",
                        "L INLET", "R INLET", "FUEL", "DC BUS")
             for j, text in enumerate(legends):
-                u, v = (j%4-1.5)*30, (2-j//4)*13
+                u, v = (j%4-1.5)*30, 14.5-(j//4)*10.65
                 t = p.t
-                d = np.maximum(abs(t.x-u)-14.4, abs(t.z-v)-5.95)
+                d = np.maximum(abs(t.x-u)-14.45, abs(t.z-v)-4.95)
                 t.relief_cut(abs(d)-.32)
-                t.color[d < 0] = (64, 52, 35)
+                t.color[d < 0] = (44, 38, 29)
                 p.label(text, u, v, 2.67)
                 t.mask[d < 0] *= .47
+                key = "caution_lamp_"+text.lower().replace(" ", "_")
+                lens = g.plate(p.root, key, (u, v, .85), g.rect(29.05, 10.05), 1.7,
+                               g.CAP, .36, tile=t, offset=(u, v))
+                bind(lens, key, "indicator_lamp", "z", 0, "0.0,1.0", "silent_lamp")
+                atlas.lenses.append(lens)
             p.finish()
             p = next_panel("IFF SIF", 14)
             p.label("IFF / SIF", 0, 57, 4.25)
             for u in (-44, 0, 44):
-                p.knob(u, 33, u+30, 10.3, g.CAP, ticks=7)
+                p.knob(u, 33, u+30, 10.3, g.CAP, key=f"iff_selector_{u//44+2}", ticks=7,
+                       stops="0.0,0.17,0.33,0.5,0.67,0.83,1.0")
             p.line(-58, 13, 58, 13)
             for i, u in enumerate(range(-50, 51, 20)):
-                p.toggle(u, -6, -14 if i < 2 else 14)
-                p.label(("M1", "M2", "M3", "C", "TEST", "MON")[i], u, 7, 2.6)
+                title = ("M1", "M2", "M3", "C", "TEST", "MON")[i]
+                p.toggle(u, -6, key="iff_"+title.lower()+"_sw")
+                p.label(title, u, 7, 2.6)
             for i in range(6):
                 u = (i-2.5)*15
                 p.label("102400"[i], u, -31, 6.3)
-                p.box(u, -45, 3, 10, 11, 6, g.DARK, 1)
-                for v in (-3, 0, 3):
-                    p.box(u, -45+v, 6, 9, 1, 1.2, g.GRAPHITE)
+                key = f"iff_digit_wheel_{i+1}"
+                wheel = g.turn(p.root, key, (u, -45, 0), [(6.3, -5), (6.3, 5)], g.GRAPHITE,
+                               g.SIDE, 20, tooth=.84)
+                bind(wheel, key, "rotary", "x", 315, "0.0,0.143,0.286,0.429,0.571,0.714,0.857,1.0",
+                     "rotary_detent")
             p.label("MODE 1           MODE 3/A", 0, -58, 2.65)
             p.finish()
             p = next_panel("Compass", 5)
-            p.toggle(-42, 0, 0)
+            p.toggle(-42, 0, key="compass_mode_sw", three=True)
             p.label("COMPASS", -12, 7)
             p.label("DIR GYRO", -12, -3, 2.6)
             p.label("MAG", -12, -10, 2.6)
             p.line(6, -16, 6, 16)
-            p.button(25, 0, 6)
+            p.button(25, 0, 6, key="fuel_oxygen_gauge_test_btn")
             p.label("FUEL", 47, 6, 2.6)
             p.label("OXY", 47, 0, 2.6)
             p.label("TEST", 47, -6, 2.6)
@@ -520,10 +615,11 @@ def consoles(atlas):
             for i, label in enumerate(("FLOOD", "FLT INSTR", "NAV", "INTERIOR", "ENG INSTR",
                                        "FORMATION", "WARNING", "CONSOLE", "BEACON")):
                 u, v = (i%3-1)*41, 46-(i//3)*48
+                key = "lighting_"+label.lower().replace(" ", "_")
                 if i in (3, 6, 8):
-                    p.toggle(u, v)
+                    p.toggle(u, v, key=key+"_sw")
                 else:
-                    p.knob(u, v, (i*41)%119-64, 10.7, ticks=9)
+                    p.knob(u, v, (i*41)%119-64, 10.7, key=key+"_knob", ticks=9)
                 p.label(label, u, v-20, 3.1)
             p.line(21, -74, 21, 63)
             p.finish()
@@ -557,13 +653,16 @@ def vertical_panels(atlas):
     p.line(-114, 45, -114, -42)
     p.label("LG DOWN", -134, 35)
     p.disc(-135, 0, 11, 12, g.GRAPHITE)
-    p.box(-135, 0, 17, 14, 40, 10, g.GOLD, 2.2, -14)
+    release = press(g.pivot("Alternate gear pull", p.root, (-135, 0, 12)),
+                    "alternate_gear_handle", "gear_handle_clunk", 10)
+    g.turn(release, "Stem", (0, 0, 0), [(4, -11), (4, 5)], g.STEEL, n=12)
+    g.block(release, "Handle", (0, 0, 5), (14, 40, 10), g.GOLD, 2.2, twist(-14))
     p.label("INTERVAL", -93, 39)
     p.toggle(-93, 19)
     p.label("BOMBS ARM", -58, 39)
     p.toggle(-58, 19, -17, g.BONE)
     p.line(-39, 46, -39, -8)
-    p.cover(-22, 20, "master_arm_sw")
+    p.fixed_trim(-22, 20, "master_arm_sw")
     for j, text in enumerate(("GUNS MSL", "& CAMR", "OFF", "CAMR ONLY")):
         p.label(text, 5, (38, 33, 19, 3)[j], 2.68)
     p.line(23, 46, 23, -8)
@@ -586,52 +685,69 @@ def vertical_panels(atlas):
     p.label("ARMT POSITION SELECT", -9, -45, 2.8)
     p.finish()
     p = Panel(atlas, "lower", "Engine start", (-349, y, z-158.5), 0, size=(140, 99), tilt=90)
-    p.label("LDG & TAXI", -42, 40, 2.9)
-    p.toggle(-42, 22)
+    # Center the bat between the two fuel guard sweep envelopes.
+    p.label("LDG & TAXI", -35, 40, 2.9)
+    p.toggle(-35, 25, key="landing_taxi_light_sw", three=True)
     p.label("ENGINE START", 21, 41)
     for i, text in ((1, "L"), (41, "R")):
-        p.button(i, 19, 9)
+        p.button(i, 19, 9, key="engine_start_"+text.lower()+"_btn")
         p.label(text, i-14, 29)
     p.line(-63, 3, 60, 3)
-    for i in (-48, -22):
-        p.cover(i, -22)
-    p.label("FUEL SHUTOFF", -35, 8, 2.58)
+    for i, side in ((-49, "l"), (-21, "r")):
+        p.cover(i, -21, "fuel_shutoff_"+side+"_guard", "fuel_shutoff_"+side+"_sw")
+        p.label(side, i, 7, 2.9)
+    p.label("FUEL SHUTOFF", -35, 12, 2.65)
     p.label("ARMT LIGHT", 28, -5)
     p.knob(28, -26, -36, ticks=7)
     p.finish()
 
     p = Panel(atlas, "upper", "Right vertical", (239, y, z-55), 0, size=(326, 106), tilt=90)
-    p.label("CABIN PRESS", -131, 42)
-    p.cover(-140, 14)
-    p.label("CABIN TEMP", -76, 42)
-    p.toggle(-102, 20, 0)
-    p.knob(-62, 18, 32, 12, ticks=7)
-    p.knob(-120, -27, 45, 11, ticks=7)
+    p.label("CABIN PRESS", -131, 43)
+    p.cover(-143, 14, "cabin_press_guard", "cabin_press_ram_dump_sw", three=True)
+    for v, label in ((31, "RAM"), (26, "DUMP"), (14, "NORMAL"), (2, "DEFOG"), (-3, "ONLY")):
+        p.label(label, -121, v, 2.52)
+    p.label("CABIN TEMP", -76, 43)
+    p.toggle(-99, 20, key="cabin_temp_sw", three=True)
+    p.label("AUTO", -99, 35, 2.57)
+    p.label("MAN", -99, 6, 2.57)
+    p.knob(-62, 18, 32, 12, key="cabin_temp_knob", ticks=7)
+    p.label("COLD", -78, 4, 2.48)
+    p.label("HOT", -45, 4, 2.48)
+    p.knob(-120, -27, 45, 11, key="canopy_defog_knob", ticks=7)
     p.label("CANOPY DEFOG", -120, -46, 2.7)
     p.line(-35, 48, -35, -47)
     for u, text in ((-87, "PITOT"), (-54, "ENGINE")):
         p.label(text, u, -11, 2.84)
-        p.toggle(u, -25)
+        p.toggle(u, -25, key=text.lower()+"_heat_sw")
     p.label("ANTI-ICE", -70, -45, 2.8)
-    p.label("EXT FUEL", -13, 42)
+    p.label("EXT FUEL", 10, 44)
     p.line(-34, 6, 149, 6)
-    for u, text in ((-9, "CL"), (31, "PYLONS"), (111, "AUTO BALANCE")):
-        p.toggle(u, 22, 13)
+    for u, text, key in ((-9, "CL", "ext_fuel_center"), (31, "PYLONS", "ext_fuel_pylons"),
+                         (111, "AUTO BAL", "fuel_auto_balance")):
+        p.toggle(u, 22, key=key+"_sw")
         p.label(text, u, 36, 2.6)
-    p.label("INT FUEL BOOST PUMPS", 32, -3)
-    for u, text in ((-9, "LEFT"), (33, "CROSSFEED"), (75, "RIGHT")):
-        p.toggle(u, -21, 15 if u == 33 else -15)
-        p.label(text, u, -38, 2.88)
-    p.t.stripe(127, -24, 42, 42, 12, g.YELLOW)
-    p.disc(127, -24, 15, 10, g.RED)
-    p.box(127, -24, 15, 29, 8, 10, g.RED, 1.5, 28)
+        p.label("OFF", u, 10, 2.35)
+    p.label("INT FUEL", 32, -2)
+    for u, text, key in ((-9, "L BOOST PUMP", "fuel_boost_l"), (33, "CROSSFEED", "crossfeed"),
+                         (75, "R BOOST PUMP", "fuel_boost_r")):
+        p.toggle(u, -21, key=key+"_sw")
+        p.label(text, u, -38, 2.6)
+    p.label("CANOPY JETTISON", 126, -2, 2.8)
+    p.disc(126, -26, 12, 4.8, g.DARK)
+    handle = press(g.pivot("Canopy pull", p.root, (126, -26, 4.8)),
+                   "canopy_jettison_handle", "canopy_latch_heavy", 9)
+    g.turn(handle, "Shank", (0, 0, 0), [(6.6, 0), (6.6, 16), (8, 18)], g.STEEL, n=12)
+    stripe = atlas.tile("lower", 49, 18, g.BLACK)
+    stripe.stripe(0, 0, 47, 16, 11, g.YELLOW)
+    stripe.bake(grain=0)
+    g.plate(handle, "Striped crossbar", (0, 0, 20), g.rect(46, 15), 11, g.GOLD, 1.8, tile=stripe)
     p.finish()
     p = Panel(atlas, "lower", "Generators and oxygen", (349, y, z-158.5), 0, size=(140, 99), tilt=90)
     p.toggle(-38, 18, key="batt_master_sw")
-    p.label("BATT", -38, 36, 3.9)
+    p.label("BATT", -38, 36, 4.2)
     for u, text in ((-52, "L GEN"), (-22, "R GEN")):
-        p.toggle(u, -19)
-        p.label(text, u, -4)
+        p.toggle(u, -19, key="generator_"+text[0].lower()+"_sw", three=True)
+        p.label(text, u, -4, 3.68)
     dial = g.STD["instruments_ms33638"]["two_inch_secondary_2ati"]
     p.gauge(31, -17, dial["panel_cutout_diameter_mm"]/2, "LOX")
     p.disc(30, 28, 17, 3, g.VOID, n=24)
@@ -665,10 +781,11 @@ def pedestal(atlas):
         return Panel(atlas, "center", name, location, units, tilt=angle, light=light)
 
     p = row("AN ARC-164 UHF", 12)
-    p.label("UHF", -43, 49, 4)
+    p.label("AN/ARC-164 UHF", -23, 49, 3.6)
     p.label("PRESET", 30, 49, 2.88)
     p.label("CHAN", 48, 28, 2.9)
-    p.knob(48, 8, -30, 9)
+    p.knob(48, 8, -30, 9, key="uhf_channel_knob",
+           stops=",".join(f"{i/19:.4f}" for i in range(20)))
     # Individual cylindrical drum windows with a shared engraved texture.
     # Arc length across the cylinder keeps the numbers evenly spaced.
     for i, digit in enumerate("25100"):
@@ -686,7 +803,8 @@ def pedestal(atlas):
                            uv=lambda f, v: tile.uv(v.x, 16*g.atan2(v.y, v.z)))
         if drum.data.polygons[0].normal.z < 0:
             drum.data.flip_normals()
-        p.knob(u, 9, 12, 5.6, g.TUB)
+        p.knob(u, 9, 12, 5.6, g.TUB, key=f"uhf_tuning_{i+1}_knob", span=324,
+               stops=",".join(f"{k/9:.4f}" for k in range(10)))
     p.label("04", 30, 36, 6.2)
     p.ring(30, 36, 9)
     p.label("MHZ", -17, -3, 2.4)
@@ -696,32 +814,121 @@ def pedestal(atlas):
         v = twist(a).col[1]
         p.line(-40+v.x*14, -33+v.y*14, -40+v.x*17, -33+v.y*17, .9)
         p.label(text, -40+v.x*23, -33+v.y*21, 2.54)
-    p.knob(1, -32, 28, 8.5, g.CAP)
-    p.label("VOL", 1, -48)
-    p.knob(41, -33, -42, ticks=5)
-    p.label("FREQ MODE", 41, -13, 2.77)
+    p.button(-16, -40, 4.3, key="uhf_tone_btn")
+    p.label("TONE", -16, -51, 2.6)
+    p.knob(-3, -22, 28, 7.5, g.CAP, key="uhf_volume_knob")
+    p.label("VOL", -3, -12, 2.6)
+    p.toggle(12, -37, key="uhf_squelch_sw", axis="y")
+    p.label("OFF", 3, -46, 2.4)
+    p.label("ON", 21, -46, 2.4)
+    p.label("SQUELCH", 12, -51, 2.6)
+    p.knob(41, -36, 0, 10.5, key="uhf_freq_mode_knob", span=100, stops="0.0,0.5,1.0")
+    for a, text in zip((50, 0, -50), ("MANUAL", "PRESET", "GUARD")):
+        v = twist(a).col[1]
+        p.line(41+v.x*13, -36+v.y*13, 41+v.x*16, -36+v.y*16, .9)
+        p.label(text, 41+v.x*20, -36+v.y*22, 2.46)
     p.finish()
     p = row("AN ARN-118 TACAN", 7)
-    p.label("TACAN", -39, 24, 3.8)
+    p.label("AN/ARN-118 TACAN", -32, 24, 3.2)
     p.label("0 8 3 X", -32, 9, 6.5)
     for x, v, w, h in ((-32, 17, 56, 2), (-32, 1, 56, 2), (-59, 9, 2, 16), (-5, 9, 2, 16)):
         p.box(x, v, 1.5, w, h, 3, g.GRAPHITE)
     for u in (-48, -16):
-        p.knob(u, -16, u, 7.6)
-    p.label("CHANNEL", -32, -28, 2.55)
-    p.knob(15, -11, -60, 8, g.CAP, ticks=6)
-    p.label("VOL", 15, -26, 2.6)
-    p.knob(45, 1, 32, 11, ticks=5)
-    p.label("MODE", 45, 23)
+        p.knob(u, -16, u, 7.6, key="tacan_channel_"+("tens" if u == -48 else "units"),
+               span=324, stops=",".join(f"{k/9:.4f}" for k in range(10)))
+    p.label("CHAN", -32, -4.3, 2.55)
+    p.button(-32, -16, 4, key="tacan_test_btn")
+    p.label("TEST", -32, -27, 2.6)
+    p.toggle(7, 12, key="tacan_band_sw")
+    p.label("X", 18, 18, 2.8)
+    p.label("Y", 18, 6, 2.8)
+    p.knob(31, 18, -60, 7, g.CAP, key="tacan_volume_knob")
+    p.label("VOL", 46, 18, 2.7)
+    p.knob(39, -16, 0, 10, key="tacan_mode_knob", span=120, stops="0.0,0.33,0.67,1.0")
+    for a, text in zip((60, 20, -20, -60), ("OFF", "REC", "T/R", "A/A")):
+        v = twist(a).col[1]
+        p.line(39+v.x*12, -16+v.y*12, 39+v.x*15, -16+v.y*15, .9)
+        p.label(text, 39+v.x*20, -16+v.y*20, 2.55)
     p.finish()
     p = row("Rudder adjustment", 5, True)
     p.label("RUDDER PEDAL ADJ", 0, 15, 3.6)
     p.box(0, -3, 3, 71, 21, 6, g.GRAPHITE, 2)
-    p.disc(0, -3, 6, 22, g.STEEL)
-    p.box(0, -3, 24, 52, 14, 10, g.CAP, 3.5)
+    pull = press(g.pivot("Rudder pull", p.root, (0, -3, 0)),
+                 "rudder_pedal_adjust", "axis_mechanical", 10)
+    g.turn(pull, "Stem", (0, 0, 0), [(6, 0), (6, 22)], g.STEEL, n=12)
+    g.block(pull, "Crossbar", (0, 0, 24), (52, 14, 10), g.CAP, 3.5)
     p.finish()
     breakers(row("Pedestal breakers", 10), "28 VOLT DC", 4, 3)
     assert abs(y-top+height) < .001
+
+
+def batch_fixed(g, required):
+    """Keep each datum's primary surface and share the remaining rigid parts.
+
+    The mesh-bearing roots retain their local frames. No descending through
+    a control: its entire moving subtree must survive, including the lenses.
+    """
+    scene = bpy.context.scene
+    bpy.context.view_layer.update()
+    roots = [o for o in scene.objects if o.parent is None and "ocs_control_id" not in o]
+    controls = {o: o.matrix_world.copy() for o in scene.objects if "ocs_control_id" in o}
+    surfaces = {name: g.INK for name in required}
+    for name in ORIGINS:
+        surfaces[name] = g.QUADRANT_INK
+    for name in ("Console_left", "Console_right", "Center pedestal"):
+        surfaces[name] = g.TUB
+    assert required <= {o.name for o in roots}
+    # Near-black, low-gloss finishes share a single static draw. Moving
+    # parts retain their authored materials, including all lamp instances.
+    palette = {g.CAP: g.SATIN, g.VOID: g.RUBBER, g.NICKEL: g.STEEL}
+    combined = bpy.data.objects.new("Fixed fittings", bpy.data.meshes.new("Fixed fittings"))
+    scene.collection.objects.link(combined)
+    pieces = []
+
+    def subset(mesh, index, keep):
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        discard = [f for f in bm.faces if (f.material_index == index) != keep]
+        bmesh.ops.delete(bm, geom=discard, context="FACES")
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.update()
+        assert len(mesh.polygons)
+
+    for obj in roots:
+        if obj.name in required:
+            index = list(obj.data.materials).index(surfaces[obj.name])
+            part = bpy.data.objects.new("Hardware", obj.data.copy())
+            scene.collection.objects.link(part)
+            part.matrix_world = obj.matrix_world.copy()
+            subset(obj.data, index, True)
+            subset(part.data, index, False)
+        else:
+            for child in list(obj.children):
+                world = child.matrix_world.copy()
+                child.parent = None
+                child.matrix_world = world
+            part = obj
+        for slot in part.material_slots:
+            if slot.material in palette:
+                slot.material = palette[slot.material]
+        pieces.append(part)
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.update()
+    bpy.context.view_layer.objects.active = combined
+    for obj in [combined, *pieces]:
+        obj.select_set(True)
+    bpy.ops.object.join()
+    combined.select_set(False)
+    # Joining into an initially empty mesh can leave the render UV unset
+    # in Blender. In that case glTF would export an invalid texCoord of -1.
+    assert len(combined.data.uv_layers) == 1
+    combined.data.uv_layers.active_index = 0
+    combined.data.uv_layers[0].active_render = True
+    bpy.context.view_layer.update()
+    for obj, matrix in controls.items():
+        assert np.allclose(obj.matrix_world, matrix, atol=1e-6), obj.name
+    print(f"Preserved {len(controls)} complete pivot transforms and {len(required)} mating surfaces.")
 
 
 def build_front_consoles_pedestal(scratch, parent=None, preset="assembly"):
@@ -735,12 +942,15 @@ def build_front_consoles_pedestal(scratch, parent=None, preset="assembly"):
         count = build_quadrant(g)
         if preset == "assembly":
             assert 20000 <= count <= 25000, count
+        g.QUADRANT_INK = g.INK
         atlas = Atlas(g)
         consoles(atlas)
         vertical_panels(atlas)
         pedestal(atlas)
         atlas.finish()
         g.consolidate()
+        card = REPO / "prototypes/p09_f5e_front_consoles_vertical_pedestal/asset_manifest.toml"
+        batch_fixed(g, set(tomllib.loads(card.read_text("utf8"))["required_node_names"]))
         objects = list(workspace.objects)
         for obj in objects:
             destination.collection.objects.link(obj)
