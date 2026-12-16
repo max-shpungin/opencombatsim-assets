@@ -5,19 +5,19 @@
   "asset_class": "cockpit",
   "branch": "proto/p-08",
   "base_main_sha": "df7fd3e",
-  "completed_utc": "2026-12-16T17:43:55+00:00",
+  "completed_utc": "2026-12-16T19:02:03+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p08_f5e_front_main_panel_sight/review_packet.html",
-  "review_packet_bytes": 3964808,
-  "summary": "Built the reusable F-5E front panel with analog instruments, a translucent combiner and three controls. Verified both P-09 openings and the offline WebGL review.",
-  "owner_notes": "The needles show illustrative readings. Both reserved bays are intentionally empty. The front view shows the panel under Noon light in Slot A. Use build_review.py to rebuild the strict-CSP packet. UE5 was outside this task. Track B checked out de5820c. The origin/main reference advanced during the build.",
+  "review_packet_bytes": 3860892,
+  "summary": "Aligned the front panel stack to the pilot and stick, mirrored the FIRE bars, and removed the compass and stalk from the standalone panel. Added exported geometry checks and a front orthographic review.",
+  "owner_notes": "The windscreen bow owns future compass placement. To preserve both P-09 openings, the flight bezels are scaled to 65 mm and the hook button is above the gear opening. The nine center meshes share X = 0. The minimum checked lateral gap is 2.30 mm. The Front Ortho and Pilot Eye views share the cockpit axis. The gauges show illustrative readings. UE5 was outside this revision. The branch started at de5820c.",
   "validator_summary": {
     "asset_id": "f5e_front_main_panel",
     "asset_class": "cockpit",
     "display_name": "F-5E   /   Front instrument panel   \u00b7   USAF 1986",
     "primary_file": "f5e_front_main_panel.glb",
-    "file_bytes": 2593196,
+    "file_bytes": 2524072,
     "copyright_ok": true,
     "gltf": {
       "displays": {
@@ -61,8 +61,8 @@
         {
           "name": "AOA_Indexer",
           "translation": [
-            0.0,
-            0.0,
+            -0.083,
+            0.025,
             0.0
           ],
           "rotation": [
@@ -91,8 +91,8 @@
         {
           "name": "AOA_Indexer",
           "translation": [
-            0.0,
-            0.0,
+            -0.083,
+            0.025,
             0.0
           ],
           "rotation": [
@@ -121,8 +121,8 @@
         {
           "name": "AOA_Indexer",
           "translation": [
-            0.0,
-            0.0,
+            -0.083,
+            0.025,
             0.0
           ],
           "rotation": [
@@ -151,8 +151,8 @@
         {
           "name": "AOA_Indexer",
           "translation": [
-            0.0,
-            0.0,
+            -0.083,
+            0.025,
             0.0
           ],
           "rotation": [
@@ -181,8 +181,8 @@
         {
           "name": "AOA_Indexer",
           "translation": [
-            0.0,
-            0.0,
+            -0.083,
+            0.025,
             0.0
           ],
           "rotation": [
@@ -211,8 +211,8 @@
         {
           "name": "AOA_Indexer",
           "translation": [
-            0.0,
-            0.0,
+            -0.083,
+            0.025,
             0.0
           ],
           "rotation": [
@@ -241,8 +241,8 @@
         {
           "name": "ArrestingHook_Plunger",
           "translation": [
-            -0.1874,
-            -0.21,
+            -0.214,
+            -0.137,
             0.009000003
           ],
           "rotation": [
@@ -361,8 +361,8 @@
         {
           "name": "DragChute_T_Handle",
           "translation": [
-            -0.22,
-            -0.117,
+            -0.24,
+            -0.106,
             0.014999986
           ],
           "rotation": [
@@ -391,8 +391,8 @@
         {
           "name": "DragChute_T_Handle",
           "translation": [
-            -0.22,
-            -0.117,
+            -0.24,
+            -0.106,
             0.014999986
           ],
           "rotation": [
@@ -421,8 +421,8 @@
         {
           "name": "DragChute_T_Handle",
           "translation": [
-            -0.22,
-            -0.117,
+            -0.24,
+            -0.106,
             0.014999986
           ],
           "rotation": [
@@ -686,67 +686,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 28
-        },
-        {
-          "name": "E3_Annunciators",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 904
-        },
-        {
-          "name": "E3_Annunciators",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.342,
-            0.011,
-            0.013,
-            1.0
-          ],
-          "material_name": "FS_31136_INSIGNIA_RED",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 88
+          "triangle_count": 24
         },
         {
           "name": "E3_Annunciators",
@@ -775,7 +715,7 @@
           "material_name": "CAST_GRIP_WRINKLE_BLACK",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 2,
+          "primitive_index": 0,
           "triangle_count": 44
         },
         {
@@ -805,8 +745,38 @@
           "material_name": "Parkerized steel",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 3,
+          "primitive_index": 1,
           "triangle_count": 560
+        },
+        {
+          "name": "E3_Annunciators",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 816
         },
         {
           "name": "E3_Annunciators",
@@ -835,8 +805,158 @@
           "material_name": "FS_37875_INSIGNIA_WHITE",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 4,
+          "primitive_index": 3,
           "triangle_count": 88
+        },
+        {
+          "name": "E3_CameraBridge_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 4
+        },
+        {
+          "name": "E3_CameraBridge",
+          "translation": [
+            0.0,
+            -0.024,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.017,
+            0.019,
+            0.022,
+            1.0
+          ],
+          "material_name": "CAST_GRIP_WRINKLE_BLACK",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "E3_CameraBridge",
+          "translation": [
+            0.0,
+            -0.024,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.048,
+            0.052,
+            0.059,
+            1.0
+          ],
+          "material_name": "Blue black anodized edges",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 44
+        },
+        {
+          "name": "E3_CameraBridge",
+          "translation": [
+            0.0,
+            -0.024,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 44
+        },
+        {
+          "name": "E3_CameraBridge",
+          "translation": [
+            0.0,
+            -0.024,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 132
         },
         {
           "name": "E3_Fasteners_Insert",
@@ -866,7 +986,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 744
+          "triangle_count": 704
         },
         {
           "name": "E3_Fasteners",
@@ -896,13 +1016,13 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 3720
+          "triangle_count": 3520
         },
         {
           "name": "E3_LampCarrier",
           "translation": [
-            0.194,
-            -0.128,
+            0.098,
+            -0.13,
             0.0016000271
           ],
           "rotation": [
@@ -931,8 +1051,8 @@
         {
           "name": "E3_LampCarrier",
           "translation": [
-            0.194,
-            -0.128,
+            0.098,
+            -0.13,
             0.0016000271
           ],
           "rotation": [
@@ -957,6 +1077,126 @@
           "seat_id": null,
           "primitive_index": 1,
           "triangle_count": 12
+        },
+        {
+          "name": "E3_LowerStrip_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 4
+        },
+        {
+          "name": "E3_LowerStrip",
+          "translation": [
+            0.0,
+            -0.146,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 420
+        },
+        {
+          "name": "E3_LowerStrip",
+          "translation": [
+            0.0,
+            -0.146,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.048,
+            0.052,
+            0.059,
+            1.0
+          ],
+          "material_name": "Blue black anodized edges",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 44
+        },
+        {
+          "name": "E3_LowerStrip",
+          "translation": [
+            0.0,
+            -0.146,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 120
         },
         {
           "name": "E3_MainPanelCasting",
@@ -986,7 +1226,97 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 752
+          "triangle_count": 616
+        },
+        {
+          "name": "E3_RetIntKnob",
+          "translation": [
+            0.0,
+            -0.089,
+            0.06800002
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "E3_RetIntKnob",
+          "translation": [
+            0.0,
+            -0.089,
+            0.06800002
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 188
+        },
+        {
+          "name": "E3_RetIntKnob",
+          "translation": [
+            0.0,
+            -0.089,
+            0.06800002
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 44
         },
         {
           "name": "E3_RubberHood",
@@ -1046,13 +1376,13 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 16
+          "triangle_count": 8
         },
         {
           "name": "E3_UpperHousing",
           "translation": [
             0.0,
-            0.0,
+            -0.087,
             0.0
           ],
           "rotation": [
@@ -1082,7 +1412,7 @@
           "name": "E3_UpperHousing",
           "translation": [
             0.0,
-            0.0,
+            -0.087,
             0.0
           ],
           "rotation": [
@@ -1106,103 +1436,13 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 88
+          "triangle_count": 44
         },
         {
           "name": "E3_UpperHousing",
           "translation": [
             0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 796
-        },
-        {
-          "name": "E3_UpperHousing",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 132
-        },
-        {
-          "name": "E3_UpperHousing",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 372
-        },
-        {
-          "name": "E3_UpperHousing",
-          "translation": [
-            0.0,
-            0.0,
+            -0.087,
             0.0
           ],
           "rotation": [
@@ -1225,14 +1465,104 @@
           "material_name": "FS_37875_INSIGNIA_WHITE",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 748
+          "primitive_index": 2,
+          "triangle_count": 704
         },
         {
           "name": "E3_UpperHousing",
           "translation": [
             0.0,
+            -0.087,
+            0.0
+          ],
+          "rotation": [
             0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 60
+        },
+        {
+          "name": "E3_UpperHousing",
+          "translation": [
+            0.0,
+            -0.087,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 188
+        },
+        {
+          "name": "E3_UpperHousing",
+          "translation": [
+            0.0,
+            -0.087,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.048,
+            0.052,
+            0.059,
+            1.0
+          ],
+          "material_name": "Blue black anodized edges",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 44
+        },
+        {
+          "name": "E3_UpperHousing",
+          "translation": [
+            0.0,
+            -0.087,
             0.0
           ],
           "rotation": [
@@ -1259,7 +1589,7 @@
           "triangle_count": 76
         },
         {
-          "name": "E3_UpperHousing",
+          "name": "FireBar_L_Insert",
           "translation": [
             0.0,
             0.0,
@@ -1277,15 +1607,165 @@
             1.0
           ],
           "color_rgba": [
-            0.392,
-            0.418,
-            0.434,
+            1.0,
+            1.0,
+            1.0,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "F5E engraved instrument artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 7,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "FireBar_L",
+          "translation": [
+            -0.055,
+            -0.197,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "FireBar_L",
+          "translation": [
+            -0.055,
+            -0.197,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.342,
+            0.011,
+            0.013,
+            1.0
+          ],
+          "material_name": "FS_31136_INSIGNIA_RED",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 44
+        },
+        {
+          "name": "FireBar_R_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "FireBar_R",
+          "translation": [
+            0.055,
+            -0.197,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "FireBar_R",
+          "translation": [
+            0.055,
+            -0.197,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.342,
+            0.011,
+            0.013,
+            1.0
+          ],
+          "material_name": "FS_31136_INSIGNIA_RED",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
           "triangle_count": 44
         },
         {
@@ -1321,8 +1801,8 @@
         {
           "name": "Gauge_Accel",
           "translation": [
-            0.193,
-            -0.292,
+            0.087,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -1351,8 +1831,8 @@
         {
           "name": "Gauge_Accel",
           "translation": [
-            0.193,
-            -0.292,
+            0.087,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -1381,8 +1861,8 @@
         {
           "name": "Gauge_Accel",
           "translation": [
-            0.193,
-            -0.292,
+            0.087,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -1411,8 +1891,8 @@
         {
           "name": "Gauge_Accel",
           "translation": [
-            0.193,
-            -0.292,
+            0.087,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -1441,8 +1921,8 @@
         {
           "name": "Gauge_Accel",
           "translation": [
-            0.193,
-            -0.292,
+            0.087,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -1501,8 +1981,8 @@
         {
           "name": "Gauge_Airspeed",
           "translation": [
-            -0.134,
-            -0.129,
+            -0.1635,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -1531,8 +2011,8 @@
         {
           "name": "Gauge_Airspeed",
           "translation": [
-            -0.134,
-            -0.129,
+            -0.1635,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -1561,8 +2041,8 @@
         {
           "name": "Gauge_Airspeed",
           "translation": [
-            -0.134,
-            -0.129,
+            -0.1635,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -1591,8 +2071,8 @@
         {
           "name": "Gauge_Airspeed",
           "translation": [
-            -0.134,
-            -0.129,
+            -0.1635,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -1621,8 +2101,8 @@
         {
           "name": "Gauge_Airspeed",
           "translation": [
-            -0.134,
-            -0.129,
+            -0.1635,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -1651,8 +2131,8 @@
         {
           "name": "Gauge_Airspeed",
           "translation": [
-            -0.134,
-            -0.129,
+            -0.1635,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -1711,8 +2191,8 @@
         {
           "name": "Gauge_Altimeter",
           "translation": [
-            -0.134,
-            -0.216,
+            -0.1635,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -1741,8 +2221,8 @@
         {
           "name": "Gauge_Altimeter",
           "translation": [
-            -0.134,
-            -0.216,
+            -0.1635,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -1771,8 +2251,8 @@
         {
           "name": "Gauge_Altimeter",
           "translation": [
-            -0.134,
-            -0.216,
+            -0.1635,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -1801,8 +2281,8 @@
         {
           "name": "Gauge_Altimeter",
           "translation": [
-            -0.134,
-            -0.216,
+            -0.1635,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -1831,8 +2311,8 @@
         {
           "name": "Gauge_Altimeter",
           "translation": [
-            -0.134,
-            -0.216,
+            -0.1635,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -1861,8 +2341,8 @@
         {
           "name": "Gauge_Altimeter",
           "translation": [
-            -0.134,
-            -0.216,
+            -0.1635,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -1921,8 +2401,8 @@
         {
           "name": "Gauge_AOA",
           "translation": [
-            -0.165,
-            -0.292,
+            -0.173,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -1951,8 +2431,8 @@
         {
           "name": "Gauge_AOA",
           "translation": [
-            -0.165,
-            -0.292,
+            -0.173,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -1981,8 +2461,8 @@
         {
           "name": "Gauge_AOA",
           "translation": [
-            -0.165,
-            -0.292,
+            -0.173,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2011,8 +2491,8 @@
         {
           "name": "Gauge_AOA",
           "translation": [
-            -0.165,
-            -0.292,
+            -0.173,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2041,8 +2521,8 @@
         {
           "name": "Gauge_AOA",
           "translation": [
-            -0.165,
-            -0.292,
+            -0.173,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2101,8 +2581,8 @@
         {
           "name": "Gauge_Attitude",
           "translation": [
-            -0.047,
-            -0.129,
+            -0.0955,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -2131,8 +2611,8 @@
         {
           "name": "Gauge_Attitude",
           "translation": [
-            -0.047,
-            -0.129,
+            -0.0955,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -2161,8 +2641,8 @@
         {
           "name": "Gauge_Attitude",
           "translation": [
-            -0.047,
-            -0.129,
+            -0.0955,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -2191,8 +2671,8 @@
         {
           "name": "Gauge_Attitude",
           "translation": [
-            -0.047,
-            -0.129,
+            -0.0955,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -2221,8 +2701,8 @@
         {
           "name": "Gauge_Attitude",
           "translation": [
-            -0.047,
-            -0.129,
+            -0.0955,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -2251,8 +2731,8 @@
         {
           "name": "Gauge_Attitude",
           "translation": [
-            -0.047,
-            -0.129,
+            -0.0955,
+            -0.135,
             0.0
           ],
           "rotation": [
@@ -2311,8 +2791,8 @@
         {
           "name": "Gauge_Cabin",
           "translation": [
-            0.403,
-            -0.292,
+            0.273,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2341,8 +2821,8 @@
         {
           "name": "Gauge_Cabin",
           "translation": [
-            0.403,
-            -0.292,
+            0.273,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2371,8 +2851,8 @@
         {
           "name": "Gauge_Cabin",
           "translation": [
-            0.403,
-            -0.292,
+            0.273,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2401,8 +2881,8 @@
         {
           "name": "Gauge_Cabin",
           "translation": [
-            0.403,
-            -0.292,
+            0.273,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2431,8 +2911,8 @@
         {
           "name": "Gauge_Cabin",
           "translation": [
-            0.403,
-            -0.292,
+            0.273,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -2491,8 +2971,8 @@
         {
           "name": "Gauge_Clock",
           "translation": [
-            0.19,
-            -0.062,
+            0.099,
+            -0.073,
             0.0
           ],
           "rotation": [
@@ -2521,8 +3001,8 @@
         {
           "name": "Gauge_Clock",
           "translation": [
-            0.19,
-            -0.062,
+            0.099,
+            -0.073,
             0.0
           ],
           "rotation": [
@@ -2551,8 +3031,8 @@
         {
           "name": "Gauge_Clock",
           "translation": [
-            0.19,
-            -0.062,
+            0.099,
+            -0.073,
             0.0
           ],
           "rotation": [
@@ -2581,8 +3061,8 @@
         {
           "name": "Gauge_Clock",
           "translation": [
-            0.19,
-            -0.062,
+            0.099,
+            -0.073,
             0.0
           ],
           "rotation": [
@@ -2611,8 +3091,8 @@
         {
           "name": "Gauge_Clock",
           "translation": [
-            0.19,
-            -0.062,
+            0.099,
+            -0.073,
             0.0
           ],
           "rotation": [
@@ -2641,8 +3121,8 @@
         {
           "name": "Gauge_Clock",
           "translation": [
-            0.19,
-            -0.062,
+            0.099,
+            -0.073,
             0.0
           ],
           "rotation": [
@@ -2701,8 +3181,8 @@
         {
           "name": "Gauge_EGT_L",
           "translation": [
-            0.277,
-            -0.166,
+            0.167,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2731,8 +3211,8 @@
         {
           "name": "Gauge_EGT_L",
           "translation": [
-            0.277,
-            -0.166,
+            0.167,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2761,8 +3241,8 @@
         {
           "name": "Gauge_EGT_L",
           "translation": [
-            0.277,
-            -0.166,
+            0.167,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2791,8 +3271,8 @@
         {
           "name": "Gauge_EGT_L",
           "translation": [
-            0.277,
-            -0.166,
+            0.167,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2821,8 +3301,8 @@
         {
           "name": "Gauge_EGT_L",
           "translation": [
-            0.277,
-            -0.166,
+            0.167,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2881,8 +3361,8 @@
         {
           "name": "Gauge_EGT_R",
           "translation": [
-            0.34,
-            -0.166,
+            0.22,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2911,8 +3391,8 @@
         {
           "name": "Gauge_EGT_R",
           "translation": [
-            0.34,
-            -0.166,
+            0.22,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2941,8 +3421,8 @@
         {
           "name": "Gauge_EGT_R",
           "translation": [
-            0.34,
-            -0.166,
+            0.22,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -2971,8 +3451,8 @@
         {
           "name": "Gauge_EGT_R",
           "translation": [
-            0.34,
-            -0.166,
+            0.22,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -3001,8 +3481,8 @@
         {
           "name": "Gauge_EGT_R",
           "translation": [
-            0.34,
-            -0.166,
+            0.22,
+            -0.162,
             0.0
           ],
           "rotation": [
@@ -3061,8 +3541,8 @@
         {
           "name": "Gauge_FuelFlow",
           "translation": [
-            0.277,
-            -0.292,
+            0.167,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3091,8 +3571,8 @@
         {
           "name": "Gauge_FuelFlow",
           "translation": [
-            0.277,
-            -0.292,
+            0.167,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3121,8 +3601,8 @@
         {
           "name": "Gauge_FuelFlow",
           "translation": [
-            0.277,
-            -0.292,
+            0.167,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3151,8 +3631,8 @@
         {
           "name": "Gauge_FuelFlow",
           "translation": [
-            0.277,
-            -0.292,
+            0.167,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3181,8 +3661,8 @@
         {
           "name": "Gauge_FuelFlow",
           "translation": [
-            0.277,
-            -0.292,
+            0.167,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3241,8 +3721,8 @@
         {
           "name": "Gauge_FuelQty",
           "translation": [
-            0.34,
-            -0.292,
+            0.22,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3271,8 +3751,8 @@
         {
           "name": "Gauge_FuelQty",
           "translation": [
-            0.34,
-            -0.292,
+            0.22,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3301,8 +3781,8 @@
         {
           "name": "Gauge_FuelQty",
           "translation": [
-            0.34,
-            -0.292,
+            0.22,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3331,8 +3811,8 @@
         {
           "name": "Gauge_FuelQty",
           "translation": [
-            0.34,
-            -0.292,
+            0.22,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3361,8 +3841,8 @@
         {
           "name": "Gauge_FuelQty",
           "translation": [
-            0.34,
-            -0.292,
+            0.22,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -3421,8 +3901,8 @@
         {
           "name": "Gauge_HSI",
           "translation": [
-            -0.047,
-            -0.216,
+            -0.0955,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -3451,8 +3931,8 @@
         {
           "name": "Gauge_HSI",
           "translation": [
-            -0.047,
-            -0.216,
+            -0.0955,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -3481,8 +3961,8 @@
         {
           "name": "Gauge_HSI",
           "translation": [
-            -0.047,
-            -0.216,
+            -0.0955,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -3511,8 +3991,8 @@
         {
           "name": "Gauge_HSI",
           "translation": [
-            -0.047,
-            -0.216,
+            -0.0955,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -3541,8 +4021,8 @@
         {
           "name": "Gauge_HSI",
           "translation": [
-            -0.047,
-            -0.216,
+            -0.0955,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -3571,8 +4051,8 @@
         {
           "name": "Gauge_HSI",
           "translation": [
-            -0.047,
-            -0.216,
+            -0.0955,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -3631,8 +4111,8 @@
         {
           "name": "Gauge_Hydraulic_L",
           "translation": [
-            0.252,
-            -0.052,
+            0.153,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3661,8 +4141,8 @@
         {
           "name": "Gauge_Hydraulic_L",
           "translation": [
-            0.252,
-            -0.052,
+            0.153,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3691,8 +4171,8 @@
         {
           "name": "Gauge_Hydraulic_L",
           "translation": [
-            0.252,
-            -0.052,
+            0.153,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3721,8 +4201,8 @@
         {
           "name": "Gauge_Hydraulic_L",
           "translation": [
-            0.252,
-            -0.052,
+            0.153,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3751,8 +4231,8 @@
         {
           "name": "Gauge_Hydraulic_L",
           "translation": [
-            0.252,
-            -0.052,
+            0.153,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3811,8 +4291,8 @@
         {
           "name": "Gauge_Hydraulic_R",
           "translation": [
-            0.288,
-            -0.052,
+            0.184,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3841,8 +4321,8 @@
         {
           "name": "Gauge_Hydraulic_R",
           "translation": [
-            0.288,
-            -0.052,
+            0.184,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3871,8 +4351,8 @@
         {
           "name": "Gauge_Hydraulic_R",
           "translation": [
-            0.288,
-            -0.052,
+            0.184,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3901,8 +4381,8 @@
         {
           "name": "Gauge_Hydraulic_R",
           "translation": [
-            0.288,
-            -0.052,
+            0.184,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3931,8 +4411,8 @@
         {
           "name": "Gauge_Hydraulic_R",
           "translation": [
-            0.288,
-            -0.052,
+            0.184,
+            -0.06,
             0.0
           ],
           "rotation": [
@@ -3991,8 +4471,8 @@
         {
           "name": "Gauge_Nozzle_L",
           "translation": [
-            0.277,
-            -0.229,
+            0.167,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4021,8 +4501,8 @@
         {
           "name": "Gauge_Nozzle_L",
           "translation": [
-            0.277,
-            -0.229,
+            0.167,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4051,8 +4531,8 @@
         {
           "name": "Gauge_Nozzle_L",
           "translation": [
-            0.277,
-            -0.229,
+            0.167,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4081,8 +4561,8 @@
         {
           "name": "Gauge_Nozzle_L",
           "translation": [
-            0.277,
-            -0.229,
+            0.167,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4111,8 +4591,8 @@
         {
           "name": "Gauge_Nozzle_L",
           "translation": [
-            0.277,
-            -0.229,
+            0.167,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4171,8 +4651,8 @@
         {
           "name": "Gauge_Nozzle_R",
           "translation": [
-            0.34,
-            -0.229,
+            0.22,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4201,8 +4681,8 @@
         {
           "name": "Gauge_Nozzle_R",
           "translation": [
-            0.34,
-            -0.229,
+            0.22,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4231,8 +4711,8 @@
         {
           "name": "Gauge_Nozzle_R",
           "translation": [
-            0.34,
-            -0.229,
+            0.22,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4261,8 +4741,8 @@
         {
           "name": "Gauge_Nozzle_R",
           "translation": [
-            0.34,
-            -0.229,
+            0.22,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4291,8 +4771,8 @@
         {
           "name": "Gauge_Nozzle_R",
           "translation": [
-            0.34,
-            -0.229,
+            0.22,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4351,8 +4831,8 @@
         {
           "name": "Gauge_Oil",
           "translation": [
-            0.403,
-            -0.229,
+            0.273,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4381,8 +4861,8 @@
         {
           "name": "Gauge_Oil",
           "translation": [
-            0.403,
-            -0.229,
+            0.273,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4411,8 +4891,8 @@
         {
           "name": "Gauge_Oil",
           "translation": [
-            0.403,
-            -0.229,
+            0.273,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4441,8 +4921,8 @@
         {
           "name": "Gauge_Oil",
           "translation": [
-            0.403,
-            -0.229,
+            0.273,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4471,8 +4951,8 @@
         {
           "name": "Gauge_Oil",
           "translation": [
-            0.403,
-            -0.229,
+            0.273,
+            -0.215,
             0.0
           ],
           "rotation": [
@@ -4531,8 +5011,8 @@
         {
           "name": "Gauge_RPM_L",
           "translation": [
-            0.277,
-            -0.103,
+            0.167,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4561,8 +5041,8 @@
         {
           "name": "Gauge_RPM_L",
           "translation": [
-            0.277,
-            -0.103,
+            0.167,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4591,8 +5071,8 @@
         {
           "name": "Gauge_RPM_L",
           "translation": [
-            0.277,
-            -0.103,
+            0.167,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4621,8 +5101,8 @@
         {
           "name": "Gauge_RPM_L",
           "translation": [
-            0.277,
-            -0.103,
+            0.167,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4651,8 +5131,8 @@
         {
           "name": "Gauge_RPM_L",
           "translation": [
-            0.277,
-            -0.103,
+            0.167,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4711,8 +5191,8 @@
         {
           "name": "Gauge_RPM_R",
           "translation": [
-            0.34,
-            -0.103,
+            0.22,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4741,8 +5221,8 @@
         {
           "name": "Gauge_RPM_R",
           "translation": [
-            0.34,
-            -0.103,
+            0.22,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4771,8 +5251,8 @@
         {
           "name": "Gauge_RPM_R",
           "translation": [
-            0.34,
-            -0.103,
+            0.22,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4801,8 +5281,8 @@
         {
           "name": "Gauge_RPM_R",
           "translation": [
-            0.34,
-            -0.103,
+            0.22,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4831,8 +5311,8 @@
         {
           "name": "Gauge_RPM_R",
           "translation": [
-            0.34,
-            -0.103,
+            0.22,
+            -0.109,
             0.0
           ],
           "rotation": [
@@ -4891,8 +5371,8 @@
         {
           "name": "Gauge_RWR",
           "translation": [
-            0.203,
-            -0.209,
+            0.1,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -4921,8 +5401,8 @@
         {
           "name": "Gauge_RWR",
           "translation": [
-            0.203,
-            -0.209,
+            0.1,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -4951,8 +5431,8 @@
         {
           "name": "Gauge_RWR",
           "translation": [
-            0.203,
-            -0.209,
+            0.1,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -4981,8 +5461,8 @@
         {
           "name": "Gauge_RWR",
           "translation": [
-            0.203,
-            -0.209,
+            0.1,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -5011,8 +5491,8 @@
         {
           "name": "Gauge_RWR",
           "translation": [
-            0.203,
-            -0.209,
+            0.1,
+            -0.205,
             0.0
           ],
           "rotation": [
@@ -5071,8 +5551,8 @@
         {
           "name": "Gauge_Standby",
           "translation": [
-            -0.102,
-            -0.292,
+            -0.125,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5101,8 +5581,8 @@
         {
           "name": "Gauge_Standby",
           "translation": [
-            -0.102,
-            -0.292,
+            -0.125,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5131,8 +5611,8 @@
         {
           "name": "Gauge_Standby",
           "translation": [
-            -0.102,
-            -0.292,
+            -0.125,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5161,8 +5641,8 @@
         {
           "name": "Gauge_Standby",
           "translation": [
-            -0.102,
-            -0.292,
+            -0.125,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5191,8 +5671,8 @@
         {
           "name": "Gauge_Standby",
           "translation": [
-            -0.102,
-            -0.292,
+            -0.125,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5221,8 +5701,8 @@
         {
           "name": "Gauge_Standby",
           "translation": [
-            -0.102,
-            -0.292,
+            -0.125,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5281,8 +5761,8 @@
         {
           "name": "Gauge_Trim",
           "translation": [
-            -0.063,
-            -0.056,
+            -0.08,
+            -0.069,
             0.0
           ],
           "rotation": [
@@ -5311,8 +5791,8 @@
         {
           "name": "Gauge_Trim",
           "translation": [
-            -0.063,
-            -0.056,
+            -0.08,
+            -0.069,
             0.0
           ],
           "rotation": [
@@ -5341,8 +5821,8 @@
         {
           "name": "Gauge_Trim",
           "translation": [
-            -0.063,
-            -0.056,
+            -0.08,
+            -0.069,
             0.0
           ],
           "rotation": [
@@ -5371,8 +5851,8 @@
         {
           "name": "Gauge_Trim",
           "translation": [
-            -0.063,
-            -0.056,
+            -0.08,
+            -0.069,
             0.0
           ],
           "rotation": [
@@ -5401,8 +5881,8 @@
         {
           "name": "Gauge_Trim",
           "translation": [
-            -0.063,
-            -0.056,
+            -0.08,
+            -0.069,
             0.0
           ],
           "rotation": [
@@ -5461,8 +5941,8 @@
         {
           "name": "Gauge_VSI",
           "translation": [
-            -0.039,
-            -0.292,
+            -0.077,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5491,8 +5971,8 @@
         {
           "name": "Gauge_VSI",
           "translation": [
-            -0.039,
-            -0.292,
+            -0.077,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5521,8 +6001,8 @@
         {
           "name": "Gauge_VSI",
           "translation": [
-            -0.039,
-            -0.292,
+            -0.077,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5551,8 +6031,8 @@
         {
           "name": "Gauge_VSI",
           "translation": [
-            -0.039,
-            -0.292,
+            -0.077,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5581,8 +6061,8 @@
         {
           "name": "Gauge_VSI",
           "translation": [
-            -0.039,
-            -0.292,
+            -0.077,
+            -0.268,
             0.0
           ],
           "rotation": [
@@ -5611,9 +6091,9 @@
         {
           "name": "Needle_Accel_0",
           "translation": [
-            0.193,
-            -0.292,
-            0.004159987
+            0.087,
+            -0.268,
+            0.003437996
           ],
           "rotation": [
             0.0,
@@ -5641,9 +6121,9 @@
         {
           "name": "Needle_Accel_1",
           "translation": [
-            0.193,
-            -0.292,
-            0.004769981
+            0.087,
+            -0.268,
+            0.00404799
           ],
           "rotation": [
             0.0,
@@ -5671,9 +6151,9 @@
         {
           "name": "Needle_Airspeed_0",
           "translation": [
-            -0.134,
-            -0.129,
-            0.005159974
+            -0.1635,
+            -0.135,
+            0.0040680766
           ],
           "rotation": [
             0.0,
@@ -5701,9 +6181,9 @@
         {
           "name": "Needle_Altimeter_0",
           "translation": [
-            -0.134,
-            -0.216,
-            0.005159974
+            -0.1635,
+            -0.205,
+            0.0040680766
           ],
           "rotation": [
             0.0,
@@ -5731,9 +6211,9 @@
         {
           "name": "Needle_AOA_0",
           "translation": [
-            -0.165,
-            -0.292,
-            0.004159987
+            -0.173,
+            -0.268,
+            0.0032100081
           ],
           "rotation": [
             0.0,
@@ -5761,9 +6241,9 @@
         {
           "name": "Needle_Cabin_0",
           "translation": [
-            0.403,
-            -0.292,
-            0.004159987
+            0.273,
+            -0.268,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -5791,9 +6271,9 @@
         {
           "name": "Needle_Cabin_1",
           "translation": [
-            0.403,
-            -0.292,
-            0.004769981
+            0.273,
+            -0.268,
+            0.0040860176
           ],
           "rotation": [
             0.0,
@@ -5821,9 +6301,9 @@
         {
           "name": "Needle_Clock_0",
           "translation": [
-            0.19,
-            -0.062,
-            0.004159987
+            0.099,
+            -0.073,
+            0.003437996
           ],
           "rotation": [
             0.0,
@@ -5851,9 +6331,9 @@
         {
           "name": "Needle_Clock_1",
           "translation": [
-            0.19,
-            -0.062,
-            0.004769981
+            0.099,
+            -0.073,
+            0.00404799
           ],
           "rotation": [
             0.0,
@@ -5881,9 +6361,9 @@
         {
           "name": "Needle_EGT_L_0",
           "translation": [
-            0.277,
-            -0.166,
-            0.004159987
+            0.167,
+            -0.162,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -5911,9 +6391,9 @@
         {
           "name": "Needle_EGT_R_0",
           "translation": [
-            0.34,
-            -0.166,
-            0.004159987
+            0.22,
+            -0.162,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -5941,9 +6421,9 @@
         {
           "name": "Needle_FuelFlow_0",
           "translation": [
-            0.277,
-            -0.292,
-            0.004159987
+            0.167,
+            -0.268,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -5971,9 +6451,9 @@
         {
           "name": "Needle_FuelFlow_1",
           "translation": [
-            0.277,
-            -0.292,
-            0.004769981
+            0.167,
+            -0.268,
+            0.0040860176
           ],
           "rotation": [
             0.0,
@@ -6001,9 +6481,9 @@
         {
           "name": "Needle_FuelQty_0",
           "translation": [
-            0.34,
-            -0.292,
-            0.004159987
+            0.22,
+            -0.268,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -6031,9 +6511,9 @@
         {
           "name": "Needle_FuelQty_1",
           "translation": [
-            0.34,
-            -0.292,
-            0.004769981
+            0.22,
+            -0.268,
+            0.0040860176
           ],
           "rotation": [
             0.0,
@@ -6061,9 +6541,9 @@
         {
           "name": "Needle_HSI_0",
           "translation": [
-            -0.047,
-            -0.216,
-            0.005159974
+            -0.0955,
+            -0.205,
+            0.0040680766
           ],
           "rotation": [
             0.0,
@@ -6091,9 +6571,9 @@
         {
           "name": "Needle_Hydraulic_L_0",
           "translation": [
-            0.252,
-            -0.052,
-            0.002488017
+            0.153,
+            -0.06,
+            0.0021079779
           ],
           "rotation": [
             0.0,
@@ -6121,9 +6601,9 @@
         {
           "name": "Needle_Hydraulic_R_0",
           "translation": [
-            0.288,
-            -0.052,
-            0.002488017
+            0.184,
+            -0.06,
+            0.0021079779
           ],
           "rotation": [
             0.0,
@@ -6151,9 +6631,9 @@
         {
           "name": "Needle_Nozzle_L_0",
           "translation": [
-            0.277,
-            -0.229,
-            0.004159987
+            0.167,
+            -0.215,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -6181,9 +6661,9 @@
         {
           "name": "Needle_Nozzle_R_0",
           "translation": [
-            0.34,
-            -0.229,
-            0.004159987
+            0.22,
+            -0.215,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -6211,9 +6691,9 @@
         {
           "name": "Needle_Oil_0",
           "translation": [
-            0.403,
-            -0.229,
-            0.004159987
+            0.273,
+            -0.215,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -6241,9 +6721,9 @@
         {
           "name": "Needle_Oil_1",
           "translation": [
-            0.403,
-            -0.229,
-            0.004769981
+            0.273,
+            -0.215,
+            0.0040860176
           ],
           "rotation": [
             0.0,
@@ -6271,9 +6751,9 @@
         {
           "name": "Needle_RPM_L_0",
           "translation": [
-            0.277,
-            -0.103,
-            0.004159987
+            0.167,
+            -0.109,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -6301,9 +6781,9 @@
         {
           "name": "Needle_RPM_R_0",
           "translation": [
-            0.34,
-            -0.103,
-            0.004159987
+            0.22,
+            -0.109,
+            0.0034760237
           ],
           "rotation": [
             0.0,
@@ -6331,9 +6811,9 @@
         {
           "name": "Needle_Trim_0",
           "translation": [
-            -0.063,
-            -0.056,
-            0.0027160048
+            -0.08,
+            -0.069,
+            0.0023360252
           ],
           "rotation": [
             0.0,
@@ -6361,9 +6841,9 @@
         {
           "name": "Needle_VSI_0",
           "translation": [
-            -0.039,
-            -0.292,
-            0.004159987
+            -0.077,
+            -0.268,
+            0.0032100081
           ],
           "rotation": [
             0.0,
@@ -6416,13 +6896,13 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 82
+          "triangle_count": 70
         },
         {
           "name": "OpticalSight_CombinerGlass",
           "translation": [
-            0.045,
-            0.046,
+            0.0,
+            0.04,
             0.02700001
           ],
           "rotation": [
@@ -6446,7 +6926,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 39
+          "triangle_count": 33
         },
         {
           "name": "RadarScope_APQ159_Insert",
@@ -6481,8 +6961,8 @@
         {
           "name": "RadarScope_APQ159",
           "translation": [
-            0.076,
-            -0.247,
+            0.0,
+            -0.233,
             0.0
           ],
           "rotation": [
@@ -6511,8 +6991,8 @@
         {
           "name": "RadarScope_APQ159",
           "translation": [
-            0.076,
-            -0.247,
+            0.0,
+            -0.233,
             0.0
           ],
           "rotation": [
@@ -6541,8 +7021,8 @@
         {
           "name": "RadarScope_APQ159",
           "translation": [
-            0.076,
-            -0.247,
+            0.0,
+            -0.233,
             0.0
           ],
           "rotation": [
@@ -6571,8 +7051,8 @@
         {
           "name": "RadarScope_APQ159",
           "translation": [
-            0.076,
-            -0.247,
+            0.0,
+            -0.233,
             0.0
           ],
           "rotation": [
@@ -6602,7 +7082,7 @@
           "name": "SightCamera_Casing",
           "translation": [
             0.0,
-            0.0,
+            0.004,
             0.0
           ],
           "rotation": [
@@ -6632,7 +7112,7 @@
           "name": "SightCamera_Casing",
           "translation": [
             0.0,
-            0.0,
+            0.004,
             0.0
           ],
           "rotation": [
@@ -6662,7 +7142,7 @@
           "name": "SightCamera_Casing",
           "translation": [
             0.0,
-            0.0,
+            0.004,
             0.0
           ],
           "rotation": [
@@ -6692,7 +7172,7 @@
           "name": "SightCamera_Casing",
           "translation": [
             0.0,
-            0.0,
+            0.004,
             0.0
           ],
           "rotation": [
@@ -6721,7 +7201,7 @@
         {
           "name": "SightMode_Dial",
           "translation": [
-            0.027,
+            -0.033,
             -0.089,
             0.06800002
           ],
@@ -6751,7 +7231,7 @@
         {
           "name": "SightMode_Dial",
           "translation": [
-            0.027,
+            -0.033,
             -0.089,
             0.06800002
           ],
@@ -6781,7 +7261,7 @@
         {
           "name": "SightMode_Dial",
           "translation": [
-            0.027,
+            -0.033,
             -0.089,
             0.06800002
           ],
@@ -6807,190 +7287,10 @@
           "seat_id": 0,
           "primitive_index": 2,
           "triangle_count": 44
-        },
-        {
-          "name": "StandbyCompass_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 2
-        },
-        {
-          "name": "StandbyCompass",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.104,
-            0.119,
-            0.133,
-            1.0
-          ],
-          "material_name": "FS_36231_DARK_GULL_GRAY",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "StandbyCompass",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 140
-        },
-        {
-          "name": "StandbyCompass",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 44
-        },
-        {
-          "name": "StandbyCompass",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 44
-        },
-        {
-          "name": "StandbyCompass",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.658,
-            0.604,
-            0.479,
-            1.0
-          ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 44
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 41789,
+      "total_triangles": 41077,
       "texture_count": 3,
       "max_texture_dim": 2048,
       "node_names": [
@@ -7004,13 +7304,22 @@
         "E3_AncillaryHardware",
         "E3_Annunciators_Insert",
         "E3_Annunciators",
+        "E3_CameraBridge_Insert",
+        "E3_CameraBridge",
         "E3_Fasteners_Insert",
         "E3_Fasteners",
         "E3_LampCarrier",
+        "E3_LowerStrip_Insert",
+        "E3_LowerStrip",
         "E3_MainPanelCasting",
+        "E3_RetIntKnob",
         "E3_RubberHood",
         "E3_UpperHousing_Insert",
         "E3_UpperHousing",
+        "FireBar_L_Insert",
+        "FireBar_L",
+        "FireBar_R_Insert",
+        "FireBar_R",
         "Gauge_Accel_Insert",
         "Gauge_Accel",
         "Gauge_Airspeed_Insert",
@@ -7089,8 +7398,6 @@
         "RadarScope_APQ159",
         "SightCamera_Casing",
         "SightMode_Dial",
-        "StandbyCompass_Insert",
-        "StandbyCompass",
         "F5E_FrontMainPanel"
       ]
     },

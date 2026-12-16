@@ -2,16 +2,16 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-08` (base `main` @ `df7fd3e`)
-- **Completed (UTC)**: `2026-12-16T17:43:55+00:00`
+- **Completed (UTC)**: `2026-12-16T19:02:03+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p08_f5e_front_main_panel_sight/review_packet.html` (3871.9 KB)
+- **Review Packet**: `prototypes/p08_f5e_front_main_panel_sight/review_packet.html` (3770.4 KB)
 
 ## Plain-English Summary
-Built the reusable F-5E front panel with analog instruments, a translucent combiner and three controls. Verified both P-09 openings and the offline WebGL review.
+Aligned the front panel stack to the pilot and stick, mirrored the FIRE bars, and removed the compass and stalk from the standalone panel. Added exported geometry checks and a front orthographic review.
 
 ## Owner Notes & Findings
-The needles show illustrative readings. Both reserved bays are intentionally empty. The front view shows the panel under Noon light in Slot A. Use build_review.py to rebuild the strict-CSP packet. UE5 was outside this task. Track B checked out de5820c. The origin/main reference advanced during the build.
+The windscreen bow owns future compass placement. To preserve both P-09 openings, the flight bezels are scaled to 65 mm and the hook button is above the gear opening. The nine center meshes share X = 0. The minimum checked lateral gap is 2.30 mm. The Front Ortho and Pilot Eye views share the cockpit axis. The gauges show illustrative readings. UE5 was outside this revision. The branch started at de5820c.
 
 ## Files Recorded on Branch
 - `prototypes/p08_f5e_front_main_panel_sight/RECEIPT.json`

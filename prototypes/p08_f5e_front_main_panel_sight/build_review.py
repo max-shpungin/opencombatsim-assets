@@ -23,17 +23,30 @@ def specialize(page):
             raise ValueError(f'Review template changed near {old!r}')
         page = page.replace(old, new)
 
-    replace('data-cam="wso">WSO / Aft', 'data-cam="panel">Front')
+    replace('data-cam="wso">WSO / Aft', 'data-cam="panel">Front Ortho')
     replace('applyCameraPreset("hero")', 'applyCameraPreset("panel")')
     seats = page.index('if (preset === "pilot" && sc.pilotSeatBounds) {')
     top = page.index('} else if (preset === "top") {', seats)
     replace(page[seats:top], """if (preset === "panel") {
       const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-      const distance = Math.max(0.59, 0.91 / aspect) + 0.035;
-      setEyeLook([sc.center[0], sc.center[1], sc.center[2] + distance], sc.center);
+      const halfWidth = Math.max(-sc.boundsMin[0], sc.boundsMax[0]);
+      const halfHeight = (sc.boundsMax[1] - sc.boundsMin[1]) / 2;
+      const distance = Math.max(halfHeight, halfWidth / aspect) * 2.65;
+      const target = [0, sc.center[1], sc.center[2]];
+      setEyeLook([0, target[1], target[2] + distance], target);
     } else if (preset === "pilot") {
-      setEyeLook([0, 0, 0], sc.center);
+      setEyeLook([0, 0, 0], [0, sc.center[1], sc.center[2]]);
     """)
+    # In front elevation equal X coordinates must project to the same pixel at
+    # every depth. Keep perspective on the pilot, detail and three-quarter views.
+    perspective = 'mat4Perspective((fovDeg * Math.PI) / 180, w / h, 0.02, 200.0)'
+    replace('const proj = ' + perspective + ';', """const scale = 1 / (state.orbitDist * Math.tan(fovDeg * Math.PI / 360));
+    const proj = state.camPreset === "panel" ? new Float32Array([
+      scale * h / w, 0, 0, 0,
+      0, scale, 0, 0,
+      0, 0, -1, 0,
+      0, 0, -state.orbitDist, 1
+    ]) : """ + perspective + ';')
     # The stock world grid is at eye height and cuts through the instrument faces.
     grid = page.index('    // Subtle reference floor grid')
     lighting = page.index('    const light = lightingParams();', grid)

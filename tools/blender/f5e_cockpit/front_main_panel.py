@@ -19,7 +19,7 @@ import numpy as np
 from mathutils import Vector, geometry
 
 from f5e_cockpit import (
-    DESIGN_EYE_FRONT_M, MAIN_PANEL_Y_M,
+    DESIGN_EYE_FRONT_M, FRONT_STICK_PIVOT_M, MAIN_PANEL_Y_M,
     GEAR_SUBPANEL_ORIGIN_M, GEAR_SUBPANEL_CUTOUT_HALF_XZ_M,
     FLAP_WINDOW_ORIGIN_M, FLAP_WINDOW_CUTOUT_HALF_XZ_M,
 )
@@ -60,6 +60,12 @@ def cutout(origin, half):
 
 BAYS = (cutout(GEAR_SUBPANEL_ORIGIN_M, GEAR_SUBPANEL_CUTOUT_HALF_XZ_M),
         cutout(FLAP_WINDOW_ORIGIN_M, FLAP_WINDOW_CUTOUT_HALF_XZ_M))
+
+# Local X is relative to the front eye. Never derive this datum from the casting.
+X_CENTER = 1000 * (FRONT_STICK_PIVOT_M[0] - DESIGN_EYE_FRONT_M[0])
+CONTROL_HALF_WIDTH = 55.
+FIRE_HALF_WIDTH = 4.7
+SCOPE_HALF_WIDTH = 48.
 
 
 class Tile:
@@ -460,14 +466,13 @@ class Part:
 
 def backplate(root, materials):
     # CCW outline around the casting, followed by the two clockwise apertures.
-    outer = [(-303, -298), (-298, -306), (-200, -306), (-194, -326),
-             (-10, -326), (10, -333), (144, -333), (164, -326),
-             (429, -326), (440, -315), (440, -216), (435, -183),
-             (420, -136), (389, -92), (358, -59), (319, -30),
-             (287, -19), (218, -15), (161, -13), (134, -30),
-             (-14, -30), (-28, -14), (-109, -13), (-170, -19),
-             (-210, -28), (-238, -50), (-269, -91), (-298, -143),
-             (-303, -151)]
+    outer = [(-303, -297), (-295, -305), (-200, -305), (-191, -300),
+             (-62, -300), (-45, -305), (45, -305), (62, -300),
+             (297, -300), (306, -291), (306, -201), (300, -163),
+             (284, -127), (256, -88), (224, -56), (187, -30),
+             (158, -20), (85, -20), (60, -31), (-60, -31),
+             (-85, -20), (-159, -20), (-210, -28), (-245, -52),
+             (-272, -84), (-295, -128), (-303, -151)]
     loops = [outer] + [[(l-1, b-1), (l-1, t+1), (r+1, t+1), (r+1, b-1)]
                        for l, b, r, t in BAYS]
     verts, edges = [], []
@@ -609,56 +614,65 @@ class Panel:
         return p
 
     def instruments(self):
-        self.gauge('Airspeed', -134, -129, 111, primary=True)
-        self.gauge('Attitude', -47, -129, primary=True)
-        self.gauge('Altimeter', -134, -216, 52, primary=True)
-        self.gauge('HSI', -47, -216, 18, primary=True)
-        self.gauge('AOA', -165, -292, 127)
-        self.gauge('Standby', -102, -292)
-        self.gauge('VSI', -39, -292, -82)
-        self.gauge('Trim', -63, -56, -18, size=.62, flange=False)
-        self.gauge('Clock', 190, -62, 174, -53)
-        self.gauge('RWR', 203, -209, primary=True)
-        self.gauge('Accel', 193, -292, -46, -101)
+        # Fit two equal square flanges between the fixed gear bay and the fire
+        # bar, keeping the MS33638 proportions and a gap on each side.
+        left = BAYS[0][2] + 3.0
+        right = X_CENTER - CONTROL_HALF_WIDTH - FIRE_HALF_WIDTH - 3.3
+        width = (right - left - 3) / 2
+        primary = width / ATI['three_inch_primary_3ati']['bezel_outer_width_mm']
+        outer, inner = left + width/2, right - width/2
+        self.gauge('Airspeed', outer, -135, 111, primary=True, size=primary)
+        self.gauge('Attitude', inner, -135, primary=True, size=primary)
+        self.gauge('Altimeter', outer, -205, 52, primary=True, size=primary)
+        self.gauge('HSI', inner, -205, 18, primary=True, size=primary)
+        self.gauge('AOA', -173, -268, 127, size=.75)
+        self.gauge('Standby', -125, -268, size=.75)
+        self.gauge('VSI', -77, -268, -82, size=.75)
+        self.gauge('Trim', -80, -69, -18, size=.52, flange=False)
+        self.gauge('Clock', 99, -73, 174, -53, size=.81)
+        self.gauge('RWR', 100, -205, primary=True, size=primary)
+        self.gauge('Accel', 87, -268, -46, -101, size=.81)
+
+        # Paired engine rows share their columns with the two lower fuel dials.
         for i, side in enumerate(('_L', '_R')):
-            x = 277 + 63*i
-            self.gauge('Hydraulic', 252+36*i, -52, 53+i*3, side=side, size=.56, flange=False)
-            self.gauge('RPM', x, -103, 231+i*2, side=side, flange=False)
-            self.gauge('EGT', x, -166, 204-i*3, side=side, flange=False)
-            self.gauge('Nozzle', x, -229, 27+i*4, side=side, flange=False)
-        self.gauge('FuelFlow', 277, -292, 18, 177, flange=False)
-        self.gauge('FuelQty', 340, -292, 66, 61, flange=False)
-        self.gauge('Oil', 403, -229, 3, 181, flange=False)
-        self.gauge('Cabin', 403, -292, -61, 235, flange=False)
-        for x in (246, 308, 372, 430):
-            for z in (-134, -197, -260, -319):
-                if (x > 310 and z > -190) or (x > 420 and z > -210):
+            x = 167 + 53*i
+            self.gauge('Hydraulic', 153+31*i, -60, 53+i*3, side=side, size=.46, flange=False)
+            self.gauge('RPM', x, -109, 231+i*2, side=side, size=.82, flange=False)
+            self.gauge('EGT', x, -162, 204-i*3, side=side, size=.82, flange=False)
+            self.gauge('Nozzle', x, -215, 27+i*4, side=side, size=.82, flange=False)
+        self.gauge('FuelFlow', 167, -268, 18, 177, flange=False, size=.82)
+        self.gauge('FuelQty', 220, -268, 66, 61, flange=False, size=.82)
+        self.gauge('Oil', 273, -215, 3, 181, flange=False, size=.82)
+        self.gauge('Cabin', 273, -268, -61, 235, flange=False, size=.82)
+        for x in (140, 193, 247, 299):
+            for z in (-135, -188, -241, -292):
+                if (x == 247 and z == -135) or (x == 299 and z != -241):
                     continue
-                self.screw(x, z, 0)
+                self.screw(x, z, 0, 2.25)
         p = self.fixed
-        p.block(398, -165, 40, 57, -.25, 4.7, 'flat', 7)
-        self.label(p, 'AUX|INTAKE|DOORS', 398, -157, 34, 23, 4.8, 4.1)
-        p.disc(398, -180, 9, 4.6, 6.4, 'oxide')
+        p.block(270, -162, 37, 48, -.25, 4.7, 'flat', 7)
+        self.label(p, 'AUX|INTAKE|DOORS', 270, -156, 32, 20, 4.8, 3.6)
+        p.disc(270, -175, 8.5, 4.6, 6.4, 'oxide')
         drum = Tile(15, 15, 9)
         drum.rgb[(drum.x-drum.z) % 4 < 1.9] = INK
         self.tiles['drum'] = drum
-        p.graphic(drum, 398, -180, 15, 15, 6.45, 24)
-        self.screw(398, -142, 4.7)
-        self.label(p, 'FLT', 252, -29, 18, 7, .09, 3.6)
-        self.label(p, 'UTIL', 288, -29, 20, 7, .09, 3.6)
+        p.graphic(drum, 270, -175, 15, 15, 6.45, 24)
+        self.screw(270, -142, 4.7, 2.2)
+        self.label(p, 'FLT', 153, -40, 18, 7, .09, 3.6)
+        self.label(p, 'UTIL', 184, -40, 20, 7, .09, 3.6)
 
     def left_hardware(self):
         p = self.fixed
-        p.block(-118, -56, 59, 24, 0, 4, 'flat', 4)
-        self.label(p, 'RADIO CALL', -118, -51, 51, 7, 4.12, 3.4)
-        self.label(p, '0 1 7 4', -118, -61, 41, 9, 4.12, 4.7, PALE, BLACK)
-        for x in (-144, -92):
-            self.screw(x, -56, 4, 2)
-        p.block(-23, -58, 25, 28, 0, 3.6, 'flat', 2)
-        p.disc(-23, -55, 7.6, 3, 6, 'oxide')
-        p.disc(-23, -55, 5.8, 6, 11, 'knob')
-        self.label(p, 'FAST ERECT', -23, -68, 22, 5, 3.69, 2.08)
-        x, z = -220, -117
+        p.block(-124, -54, 51, 24, 0, 4, 'flat', 4)
+        self.label(p, 'RADIO CALL', -124, -49, 39, 7, 4.12, 3.4)
+        self.label(p, '0 1 7 4', -124, -59, 37, 9, 4.12, 4.7, PALE, BLACK)
+        for x in (-146, -102):
+            self.screw(x, -54, 4, 2)
+        p.block(-122, -85, 46, 21, 0, 3.6, 'flat', 2)
+        p.disc(-108, -85, 7.6, 3, 6, 'oxide')
+        p.disc(-108, -85, 5.8, 6, 11, 'knob')
+        self.label(p, 'FAST|ERECT', -130, -85, 22, 13, 3.69, 3.2)
+        x, z = -240, -106
         p.wheel(x, z, [(18, 0), (18, 3), (14, 9), (11, 12)], 'grip')
         p.disc(x, z, 9, 12, 15, 'oxide')
         handle = self.part('DragChute_T_Handle', (x, z, 15))
@@ -670,10 +684,11 @@ class Panel:
             u, v = rotate(24*sign, 0, -19)
             self.label(handle, word, x+u, z+v, 25, 10, 52.09, 4.8, INK, BLACK, -19)
         handle.wheel(x, z, [(10, 51), (9, 54), (6, 57), (3, 58)], 'ivory', 24)
-        x, z = -187.4, -210
-        p.block(x, z-6, 19.8, 73, 0, 5, 'flat', 2)
-        for dz in (25, -37):
-            self.screw(x, z+dz, 5, 2.15)
+        # The gear aperture owns the full height below this short return.
+        x, z = -214, -137
+        p.block(x-11, z, 46, 27, 0, 5, 'flat', 2)
+        for dz in (-9, 9):
+            self.screw(x-29, z+dz, 5, 1.8)
         for sign in (-1, 1):
             p.block(x, z+sign*10.8, 18, 4, 5, 19, 'rim', 1.3)
             p.block(x, z+sign*10.8, 15, 1.1, 18.95, 19.35, 'steel', .25)
@@ -681,155 +696,151 @@ class Panel:
         btn = self.part('ArrestingHook_Plunger', (x, z, 9))
         self.bindings[btn] = ('arresting_hook_btn', 'momentary', 'pushbutton_momentary', {})
         btn.wheel(x, z, [(7.5, -1), (7.5, 14), (6.3, 15.5), (4.5, 16)], 'red', 24)
-        self.label(p, 'HOOK|PUSH', x, z-24, 18, 14, 5.08, 3.91)
-        for x, z in ((-285, -144), (-249, -92), (-221, -53), (-158, -28),
-                     (-187, -142), (-82, -26), (-48, -25), (152, -37), (227, -35)):
+        self.label(p, 'HOOK|PUSH', x-22, z, 18, 14, 5.08, 3.9)
+        for x, z in ((-285, -144), (-255, -78), (-221, -53), (-158, -28),
+                     (-188, -92), (-113, -30), (110, -32), (135, -39), (209, -62)):
             self.screw(x, z, 0, 3.5)
 
     def annunciators(self):
+        for sign, side in ((-1, 'L'), (1, 'R')):
+            x = X_CENTER + sign*CONTROL_HALF_WIDTH
+            p = self.part('FireBar_' + side, (x, -197, 0))
+            p.block(x, -197, FIRE_HALF_WIDTH*2, 45, 0, 7, 'knob', 1)
+            p.block(x, -197, 7.6, 41, 7, 9, 'red', 1)
+            self.label(p, 'F|I|R|E', x, -197, 6.8, 36, 9.1, 4.5, (124, 31, 22), INK)
+
         p = self.part('E3_Annunciators')
-        for x in (1.5, 152):
-            p.block(x, -200, 11.6, 56, 0, 7, 'knob', 1)
-            p.block(x, -200, 9, 50, 7, 9, 'red', 1)
-            self.label(p, 'F|I|R|E', x, -200, 8, 37, 9.1, 5, (124, 31, 22), INK)
-        p.block(235, -292, 16, 58, 0, 6, 'grip')
-        self.label(p, 'C|A|U|T|I|O|N', 235, -292, 11, 52, 6.1, 4.4, BLACK, GOLD)
+        p.block(126, -268, 14, 49, 0, 6, 'grip')
+        self.label(p, 'C|A|U|T|I|O|N', 126, -268, 11, 44, 6.1, 3.85, BLACK, GOLD)
         plate = build_mil_dtl_7788_lightplate(
-            'E3_LampCarrier', 102, 56, location_m=xyz(194, -128, 1.6),
+            'E3_LampCarrier', 78, 48, location_m=xyz(98, -130, 1.6),
             rot_deg=(90, 0, 0), parent=self.root)
         plate.data.transform(plate.rotation_euler.to_matrix().to_4x4())
         plate.rotation_euler = (0, 0, 0)
         for row, words in enumerate([('MODE', 'SEARCH', 'HANDOFF', 'LAUNCH', 'LOW'),
                                      ('TEST', 'ALTITUDE', 'AUDIO', 'ACT/PWR', 'POWER')]):
+            z = -121-row*18
             for col, word in enumerate(words):
-                x, z = 155+col*16.7, -117-row*22
-                p.block(x, z, 16.2, 21, 7, 10, 'oxide', .9)
-                p.block(x, z, 14.4, 18.5, 10, 11, 'knob', .7)
-                self.label(p, word, x, z, 13.9, 9, 11.1, min(2.6, 13/len(word)), BLACK, PALE)
-            self.knob(p, 235, -117-row*22, 8, 5.8, 11, 'knob', True)
-        self.label(p, 'IP-1310/ALR', 202, -161, 47, 7, .1, 3.3)
-        for x, z in ((148, -104), (240, -152), (148, -152), (240, -104)):
-            self.screw(x, z, 7.1, 2)
+                x = 68+col*12.4
+                p.block(x, z, 12, 17.3, 7, 10, 'oxide', .9)
+                p.block(x, z, 11.3, 15.6, 10, 11, 'knob', .7)
+                self.label(p, word, x, z, 10.7, 9, 11.1, min(2.4, 10/len(word)), BLACK, PALE)
+            self.knob(p, 130, z, 7.2, 5.0, 11, 'knob', True)
+        self.label(p, 'IP-1310/ALR', 100, -163, 47, 7, .1, 3.3)
+        for x in (63, 133):
+            for z in (-109.7, -150.3):
+                self.screw(x, z, 7.1, 1.8)
 
     def scope(self):
-        x, z = 76, -247
+        x, z = X_CENTER, -233
         p = self.part('RadarScope_APQ159', (x, z, 0))
-        p.block(x, z, 136, 155, -.3, 12, 'rim', 10, 2.6)
-        p.block(x, z, 132, 150, 11, 16, 'grip', 12, 1.5)
+        w = SCOPE_HALF_WIDTH*2
+        p.block(x, z, w, 124, -.3, 12, 'rim', 8, 2.6)
+        p.block(x, z, w-4, 120, 11, 16, 'grip', 10, 1.5)
         t = self.tiles['Scope'] = face_art('Scope', True)
-        p.graphic(t, x, z+2, 109, 109, 16.2, 64)
-        p.wheel(x, z+2, [(59, 16), (59, 20), (56, 22), (54, 22), (53, 16.1)],
-                'oxide', 56, False)
+        scale = w/136
+        p.graphic(t, x, z, 109*scale, 109*scale, 16.2, 64)
+        p.wheel(x, z, [(r*scale, d) for r, d in ((59, 16), (59, 20), (56, 22),
+                                                  (54, 22), (53, 16.1))], 'oxide', 56, False)
         # Hollow rolled rubber shroud, with a deeper upper overhang.
         rings = []
         for radius, depth, slope in [(58, 17, 0), (59, 23, 0), (56, 32, 3),
                                      (58, 50, 14), (61, 54, 14), (60, 59, 14),
                                      (55, 59, 14), (54, 55, 14), (52, 30, 2),
                                      (53, 19, 0)]:
-            rings.append([xyz(x+radius*cos(a), z+2+radius*sin(a), depth+slope*sin(a))
+            r = radius*scale
+            rings.append([xyz(x+r*cos(a), z+r*sin(a), 16+scale*(depth-16+slope*sin(a)))
                           for a in (tau*i/28 for i in range(28))])
         loft_station_profiles('E3_RubberHood', rings, cap_ends=False, subd_levels=1,
                               parent=self.root, material=self.m['rubber'])
-        for dx, dz, word in [(-52, 59, 'PITCH'), (-54, -52, 'CURSOR'), (54, -52, 'BRIGHT'),
-                             (-33, -66, 'VIEW'), (33, -66, 'GAIN')]:
-            self.knob(p, x+dx, z+dz, 16, 7, 16, 'ivory')
-            self.label(p, word, x+dx, z+dz+(10 if dz > 0 else -10), 17, 4.5, 16.15, 2.7)
-        for a, b in ((-26, 65), (54, 55), (-60, 33), (60, 33), (-59, -32), (59, -32)):
-            self.screw(x+a, z+b, 16, 3)
-        self.label(p, 'RANGE', x, z+67, 29, 8, 16.14, 3.2)
+        for dx, dz, word in [(-35, 43, 'PITCH'), (-35, -40, 'CURSOR'), (35, -40, 'BRIGHT'),
+                             (-17, -48, 'VIEW'), (17, -48, 'GAIN')]:
+            self.knob(p, x+dx, z+dz, 16, 5.45, 13, 'ivory')
+            self.label(p, word, x+dx, z+dz+(9 if dz > 0 else -8), 15, 4.5, 16.15, 2.3)
+        for dx, dz in ((-18, 50), (36, 46), (-42, 25), (42, 25), (-42, -24), (42, -24)):
+            self.screw(x+dx, z+dz, 16, 2.35)
+        self.label(p, 'RANGE', x, z+50, 25, 8, 16.14, 3.2)
 
     def upper_housing(self):
-        p = self.part('E3_UpperHousing')
-        p.block(64, -96, 119, 134, -1, 53, 'flat', 7, 2)
-        p.block(64, -87, 126, 88, 52, 68, 'grip', 4, 1.8)
-        p.block(64, -146, 120, 29, 53, 64, 'knob', 3)
-        p.block(64, -146, 105, 19, 64, 65, 'rim')
-        for x, word in ((26, 'PNL LT'), (102, '1-BIT-2')):
-            self.knob(p, x, -152, 65, 5.9, 12)
-            self.label(p, word, x, -141, 26, 7, 65.1, 2.9, (68, 64, 56))
-        for x in (8, 120):
+        cx = X_CENTER
+        p = self.part('E3_UpperHousing', (cx, -87, 0))
+        p.block(cx, -96, 102, 134, -1, 53, 'flat', 7, 2)
+        p.block(cx, -87, 2*CONTROL_HALF_WIDTH, 88, 52, 68, 'grip', 4, 1.8)
+        strip = self.part('E3_LowerStrip', (cx, -146, 0))
+        strip.block(cx, -146, 104, 29, 53, 64, 'knob', 3)
+        strip.block(cx, -146, 96, 19, 64, 65, 'rim')
+        for dx, word in ((-32, 'PNL LT'), (32, '1-BIT-2')):
+            self.knob(strip, cx+dx, -152, 65, 5.9, 12)
+            self.label(strip, word, cx+dx, -141, 26, 7, 65.1, 2.9, (68, 64, 56))
+        for dx in (-48, 48):
             for z in (-52, -123):
-                self.screw(x, z, 68, 3)
-        for x, text in ((27, 'MODE'), (64, 'RET INT'), (101, 'DEPR')):
-            self.label(p, text, x, -111, 32, 9, 68.12, 3.5)
+                self.screw(cx+dx, z, 68, 3)
+        for dx, text in ((-33, 'MODE'), (0, 'RET INT'), (33, 'DEPR')):
+            x = cx+dx
+            self.label(p, text, x, -111, 31, 9, 68.12, 3.5)
             for a in (-60, -30, 0, 30, 60):
                 u, v = radial(a, 15)
                 p.block(x+u, -89+v, 1.1, 3.5, 68, 68.25, 'white', .3, .08, a)
-            if x == 27:
+            if dx < 0:
                 selector = self.part('SightMode_Dial', (x, -89, 68))
                 self.bindings[selector] = ('sight_mode_selector', 'rotary', 'rotary_detent',
                                            dict(axis='y', range_deg=120., detents='0.0,0.25,0.5,0.75,1.0'))
                 self.knob(selector, x, -89, 68, KNOB['pointer_bar_2p_skirt_diameter_mm']/2,
                           KNOB['knob_height_mm'], 'knob', True)
             else:
-                self.knob(p, x, -89, 68, 8.7, 14, 'knob', True)
-        p.block(64, -56, 38, 20, 68, 73, 'rim')
-        p.disc(64, -56, 8, 73, 77, 'lens')
-        self.label(p, '0 0 0', 101, -57, 18, 8, 68.1, 3.1)
-        # Upper bridge with inset camera drum, end cheeks and mounting rails.
-        p.block(54, -24, 205, 39, 2, 76, 'grip', 6, 2.1)
-        p.block(54, -24, 199, 31, 75, 78, 'rim', 3, 1.1)
-        p.block(54, -24, 40, 17, 78, 81, 'steel')
+                dial = self.part('E3_RetIntKnob', (cx, -89, 68)) if dx == 0 else p
+                self.knob(dial, x, -89, 68, 8.7, 14, 'knob', True)
+        p.block(cx, -56, 38, 20, 68, 73, 'rim')
+        p.disc(cx, -56, 8, 73, 77, 'lens')
+        self.label(p, '0 0 0', cx+33, -57, 18, 8, 68.1, 3.1)
+
+        bridge = self.part('E3_CameraBridge', (cx, -24, 0))
+        bridge.block(cx, -24, 180, 39, 2, 76, 'grip', 6, 2.1)
+        bridge.block(cx, -24, 174, 31, 75, 78, 'rim', 3, 1.1)
+        bridge.block(cx, -24, 40, 17, 78, 81, 'steel')
         for dz in (-4, 0, 4):
-            p.block(54, -24+dz, 34, 1.2, 81, 81.4, 'oxide', .4)
-        for x in (-40, 148):
-            self.screw(x, -24, 78, 3.1)
-        self.label(p, 'NO FILM', 114, -24, 34, 9, 78.16, 3.7, BLACK, ORANGE)
-        self.label(p, 'LOAD|LOCK', 17, -24, 24, 15, 78.1, 3.45)
-        c = self.part('SightCamera_Casing')
-        c.wheel(54, 4, [(13, 36), (13, 67), (12, 72), (10, 74)], 'flat', 28)
-        c.disc(54, 4, 8, 74, 76, 'oxide')
-        c.disc(54, 4, 6, 76, 76.5, 'lens')
+            bridge.block(cx, -24+dz, 34, 1.2, 81, 81.4, 'oxide', .4)
+        for dx in (-82, 82):
+            self.screw(cx+dx, -24, 78, 3.1)
+        self.label(bridge, 'NO FILM', cx+53, -24, 34, 9, 78.16, 3.7, BLACK, ORANGE)
+        self.label(bridge, 'LOAD|LOCK', cx-37, -24, 24, 15, 78.1, 3.45)
+        c = self.part('SightCamera_Casing', (cx, 4, 0))
+        c.wheel(cx, 4, [(13, 36), (13, 67), (12, 72), (10, 74)], 'flat', 28)
+        c.disc(cx, 4, 8, 74, 76, 'oxide')
+        c.disc(cx, 4, 6, 76, 76.5, 'lens')
         for a in range(-80, 81, 20):
             dx, dz = radial(a, 10.5)
-            c.block(54+dx, 4+dz, .8, 2.4, 74, 74.4, 'ivory', .2, .1, a)
+            c.block(cx+dx, 4+dz, .8, 2.4, 74, 74.4, 'ivory', .2, .1, a)
 
     def glass(self):
         # Plane has a curved crown and a dedicated full-range display UV set.
-        x, z = 45, -6
-        p = self.part('OpticalSight_CombinerGlass', (x, z+52, 27))
-        contour = [(-76, 0), (76, 0)] + [(u, 109-24*(u/76)**2) for u in range(76, -77, -4)]
+        x, z, half = X_CENTER, -6, 64
+        p = self.part('OpticalSight_CombinerGlass', (x, z+46, 27))
+        contour = [(-half, 0), (half, 0)] + [(u, 94-21*(u/half)**2) for u in range(half, -half-1, -4)]
         a, b = [p.points((x+u, z+v, 34-.14*v+dd) for u, v in contour) for dd in (-2, 2)]
-        p.face(b, 'hud', uv=(None, [(.5+u/152, v/109) for u, v in contour]))
+        p.face(b, 'hud', uv=(None, [(.5+u/(2*half), v/94) for u, v in contour]))
         p.bridge(a, b, 'edge')
         for sign in (-1, 1):
-            sx = x+sign*77
+            sx = x+sign*(half+1)
             bracket = self.part('CombinerClip_' + ('L' if sign < 0 else 'R'))
             for height, w, d in ((14, 11, 15), (40, 7, 11), (56, 5, 9)):
                 bracket.block(sx, z+height, w, 30 if height != 56 else 8, 21, 34+d, 'knob', 1)
             for h in (10, 42):
                 self.screw(sx, z+h, 45 if h == 42 else 49, 2.2)
-        p = self.part('AOA_Indexer')
-        p.block(-51, 25, 20, 64, 24, 42, 'grip', 4)
+        ix = x-half-19
+        p = self.part('AOA_Indexer', (ix, 25, 0))
+        p.block(ix, 25, 20, 64, 24, 42, 'grip', 4)
         for z, color in ((43, 'amber'), (25, 'green'), (7, 'red')):
-            p.disc(-51, z, 8, 42, 44, 'oxide')
-            p.disc(-51, z, 7, 44, 45, 'shadow')
+            p.disc(ix, z, 8, 42, 44, 'oxide')
+            p.disc(ix, z, 7, 44, 45, 'shadow')
             if z == 25:
-                p.wheel(-51, z, [(5, 45), (5, 45.6), (3, 45.6), (3, 45)], color, 20, False)
+                p.wheel(ix, z, [(5, 45), (5, 45.6), (3, 45.6), (3, 45)], color, 20, False)
             else:
                 for i in (-1, 1):
-                    p.block(-51+2.25*i, z, 1.9, 7.7, 45, 45.5, color, .4,
+                    p.block(ix+2.25*i, z, 1.9, 7.7, 45, 45.5, color, .4,
                             angle=i*(37 if z > 25 else -37))
         for h in (-3, 53):
-            self.screw(-51, h, 42, 1.6)
-
-    def compass(self):
-        p = self.part('StandbyCompass')
-        p.block(237, -10, 19, 64, -21, -14, 'case', 3)
-        p.disc(237, 22, 29, -14, 24, 'rim', 36)
-        p.block(237, 22, 64, 62, 21, 32, 'grip', 9)
-        p.block(237, 22, 56, 43, 32, 35, 'knob', 8)
-        t = self.tiles['compass'] = Tile(48, 26, 7, (12, 15, 17))
-        for j, word in enumerate(['21', 'S', '15']):
-            t.text(word, 16*(j-1), 3, 6.2)
-        for i in range(-8, 9):
-            t.line((i*2.65, -8), (i*2.65, -4 if i%3 else -1.5), .5)
-        t.ink()
-        p.graphic(t, 237, 22, 48, 26, 35.12)
-        p.block(237, 22, .9, 27, 35.3, 36, 'ivory', .35)
-        for x in (213, 261):
-            for z in (-1, 45):
-                self.screw(x, z, 32)
+            self.screw(ix, h, 42, 1.6)
 
 
 def build_front_main_panel(parent=None):
@@ -847,7 +858,7 @@ def build_front_main_panel(parent=None):
     panel.scope()
     panel.upper_housing()
     panel.glass()
-    panel.compass()
+    # The standby compass belongs to the separate windscreen bow.
     atlas(panel.tiles, materials['print'])
     for part in panel.parts:
         obj = part.emit(root, materials)

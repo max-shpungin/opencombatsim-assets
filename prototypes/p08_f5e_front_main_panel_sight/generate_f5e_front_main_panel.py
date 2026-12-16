@@ -13,7 +13,7 @@ import bpy
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'tools' / 'blender'))
 
-from f5e_cockpit import DESIGN_EYE_FRONT_M, MODULE_BUDGETS
+from f5e_cockpit import DESIGN_EYE_FRONT_M, FRONT_STICK_PIVOT_M, MODULE_BUDGETS
 from f5e_cockpit.front_main_panel import BAYS, build_front_main_panel
 from ocs_mil_std import ASSET_COPYRIGHT
 
@@ -45,6 +45,8 @@ def inspect_scene():
         assert tuple(obj.scale) == (1, 1, 1), obj.name
         points = [obj.matrix_world @ v.co for v in mesh.vertices]
         xz = [((p.x-DESIGN_EYE_FRONT_M[0])*1000, (p.z-DESIGN_EYE_FRONT_M[2])*1000) for p in points]
+        if any(x > 91 and z > 0 for x, z in xz):
+            raise ValueError(f'{obj.name} projects above the right coaming')
         for f in mesh.loop_triangles:
             tri = [xz[i] for i in f.vertices]
             for box in BAYS:
@@ -54,12 +56,60 @@ def inspect_scene():
     print(f'P-08 verified both open P-09 cutouts across {total} triangles.', flush=True)
 
 
+def check_layout(doc, nodes):
+    """Measure exported geometry, including child inserts, in front elevation (mm)."""
+    parents = {i: n for n in doc['nodes'] for i in n.get('children', [])}
+    indices = {n['name']: i for i, n in enumerate(doc['nodes'])}
+
+    def bounds(name):
+        node = nodes[name]
+        accessors = [doc['accessors'][p['attributes']['POSITION']]
+                     for p in doc['meshes'][node['mesh']]['primitives']]
+        origin = [0., 0.]
+        while node:
+            # P-08 applies all rotations and scales before export.
+            assert 'matrix' not in node and 'rotation' not in node and 'scale' not in node, name
+            offset = node.get('translation', (0, 0, 0))
+            for axis in (0, 1):
+                origin[axis] += offset[axis]
+            node = parents.get(indices[node['name']])
+        return tuple(1000 * (origin[i] + op(a[k][i] for a in accessors))
+                     for i in (0, 1) for k, op in (('min', min), ('max', max)))
+
+    def midpoint(name):
+        left, right, _, _ = bounds(name)
+        return (left + right) / 2
+
+    center = DESIGN_EYE_FRONT_M[0]*1000
+    assert abs(center - FRONT_STICK_PIVOT_M[0]*1000) < .01
+    stack = ('OpticalSight_CombinerGlass', 'E3_CameraBridge', 'SightCamera_Casing',
+             'E3_UpperHousing', 'E3_RetIntKnob', 'E3_LowerStrip', 'RadarScope_APQ159',
+             'RadarScope_APQ159_Insert', 'E3_RubberHood')
+    for name in stack:
+        assert abs(midpoint(name) - center) < .01, (name, midpoint(name))
+    left, right = bounds('FireBar_L'), bounds('FireBar_R')
+    plate = bounds('E3_UpperHousing')
+    assert abs(midpoint('FireBar_L') - plate[0]) < .01
+    assert abs(midpoint('FireBar_R') - plate[1]) < .01
+    mirrored = (2*center - left[1], 2*center - left[0], *left[2:])
+    assert all(abs(a-b) < .01 for a, b in zip(mirrored, right))
+    assert left[3] < bounds('E3_LowerStrip')[2]
+    scope = bounds('RadarScope_APQ159')
+    gaps = (left[0] - bounds('Gauge_HSI')[1], left[0] - bounds('Gauge_Attitude')[1],
+            bounds('Gauge_RWR')[0] - right[1], scope[0] - left[1], right[0] - scope[1])
+    assert min(gaps) > 2., gaps
+    assert not any('compass' in name.lower() for name in nodes)
+    print(f'P-08 verified {len(stack)} stack meshes at X={center:g} mm, mirrored fire bars, '
+          f'minimum lateral gap {min(gaps):.2f} mm and clear right coaming.', flush=True)
+
+
 def check_export(path):
     raw = path.read_bytes()
     size = struct.unpack_from('<I', raw, 12)[0]
     doc = json.loads(raw[20:20+size])
     assert doc['asset']['copyright'] == ASSET_COPYRIGHT
     nodes = {n['name']: n for n in doc['nodes']}
+    check_layout(doc, nodes)
     prims = doc['meshes'][nodes['OpticalSight_CombinerGlass']['mesh']]['primitives']
     hud = [p for p in prims if doc['materials'][p['material']]['name'] == 'OCS_HUD']
     assert len(hud) == 1 and 'TEXCOORD_0' in hud[0]['attributes']
