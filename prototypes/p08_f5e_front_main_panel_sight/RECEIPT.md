@@ -2,10 +2,10 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-08` (base `main` @ `df7fd3e`)
-- **Completed (UTC)**: `2026-12-16T17:42:58+00:00`
+- **Completed (UTC)**: `2026-12-16T17:43:55+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p08_f5e_front_main_panel_sight/review_packet.html` (3872.2 KB)
+- **Review Packet**: `prototypes/p08_f5e_front_main_panel_sight/review_packet.html` (3871.9 KB)
 
 ## Plain-English Summary
 Built the reusable F-5E front panel with analog instruments, a translucent combiner and three controls. Verified both P-09 openings and the offline WebGL review.

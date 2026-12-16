@@ -5,11 +5,11 @@
   "asset_class": "cockpit",
   "branch": "proto/p-08",
   "base_main_sha": "df7fd3e",
-  "completed_utc": "2026-12-16T17:42:58+00:00",
+  "completed_utc": "2026-12-16T17:43:55+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p08_f5e_front_main_panel_sight/review_packet.html",
-  "review_packet_bytes": 3965162,
+  "review_packet_bytes": 3964808,
   "summary": "Built the reusable F-5E front panel with analog instruments, a translucent combiner and three controls. Verified both P-09 openings and the offline WebGL review.",
   "owner_notes": "The needles show illustrative readings. Both reserved bays are intentionally empty. The front view shows the panel under Noon light in Slot A. Use build_review.py to rebuild the strict-CSP packet. UE5 was outside this task. Track B checked out de5820c. The origin/main reference advanced during the build.",
   "validator_summary": {

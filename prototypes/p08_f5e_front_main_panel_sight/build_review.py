@@ -27,8 +27,7 @@ def specialize(page):
     replace('applyCameraPreset("hero")', 'applyCameraPreset("panel")')
     seats = page.index('if (preset === "pilot" && sc.pilotSeatBounds) {')
     top = page.index('} else if (preset === "top") {', seats)
-    replace(page[seats:top], """
-    if (preset === "panel") {
+    replace(page[seats:top], """if (preset === "panel") {
       const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
       const distance = Math.max(0.59, 0.91 / aspect) + 0.035;
       setEyeLook([sc.center[0], sc.center[1], sc.center[2] + distance], sc.center);
@@ -36,7 +35,9 @@ def specialize(page):
       setEyeLook([0, 0, 0], sc.center);
     """)
     # The stock world grid is at eye height and cuts through the instrument faces.
-    replace('gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);', '')
+    grid = page.index('    // Subtle reference floor grid')
+    lighting = page.index('    const light = lightingParams();', grid)
+    replace(page[grid:lighting], '')
     # The glTF default multiplier on a base-color texture is white.
     replace('pbr.baseColorFactor || [0.55, 0.58, 0.62, 1.0]', 'pbr.baseColorFactor || [1, 1, 1, 1]')
     # Reveal the recessed dial printing beneath the glass in the normals pass.
