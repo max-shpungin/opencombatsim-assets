@@ -19,7 +19,7 @@ hardware = ["MS33638_3ATI_PRIMARY", "MS33638_2ATI_SECONDARY", "MS24523_BAT_TOGGL
 assembly_id = "front_cockpit_station_seat0"
 cockpit_offset_from_design_eye_m = [0.0, 0.35, -0.32]
 envelope_mm = { width_x = 920.0, depth_y = 1480.0, height_z = 1120.0, tol_mm = 35.0 }
-dimension_anchor = "Front Pilot (ocs_seat_id = 0) tub anchored to DESIGN_EYE_FRONT_M = (0,0,0) in tools/blender/f5e_cockpit/__init__.py; aligns exactly with P-02 origins (gear subpanel [-0.245, 0.685, -0.225], flap window [-0.180, 0.695, -0.060], throttle quadrant [-0.355, 0.390, -0.345]), MS25212 146.05 mm left/right side consoles, front vertical panels, 1986 USAF AN/ARC-164 + TACAN pedestal, MS33638 3-ATI/2-ATI main panel, AN/ASG-31 optical sight (OCS_HUD combiner), and Northrop Improved Ejection Seat"
+dimension_anchor = "Front Pilot (ocs_seat_id = 0) tub anchored to DESIGN_EYE_FRONT_M = (0,0,0) in tools/blender/f5e_cockpit/__init__.py; 1:1 MS33638 front-cockpit datums (main panel Z=[-0.398, -0.105] under GLARESHIELD_LIP_Z_M = -0.105, gear subpanel [-0.345, 0.685, -0.323], flap window [-0.299, 0.695, -0.157], throttle quadrant [-0.355, 0.390, -0.435], console rail top Z=-0.515, seat SRP [0, -0.040, -0.760]), MS25212 146.05 mm left/right side consoles, front vertical panels, 1986 USAF AN/ARC-164 + TACAN pedestal, MS33638 3-ATI/2-ATI main panel, AN/ASG-31 optical sight (OCS_HUD combiner), and Northrop Improved Ejection Seat"
 
 [[assemblies]]
 assembly_id = "rear_cockpit_station_seat1"

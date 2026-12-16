@@ -201,7 +201,7 @@ spec_control_ids = [
 enforce_spec_displays = true
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Build a clean-room production-grade F-5E (USAF 1986 E-3, 0-MFD with OCS_HUD optical sight combiner) front main instrument panel, shrouded direct-view AN/APQ-159 radar B-scope hood, AN/ASG-31 lead-computing optical sight combiner (material OCS_HUD) & gun camera, MS33638 3-ATI/2-ATI flight & twin-J85 engine gauges, white DRAG CHUTE T-handle, guarded red HOOK PUSH button, AoA indexer, and standby compass in tools/blender/f5e_cockpit/front_main_panel.py (<= 45,000 tris, <= 6 textures, <= 4 MB), importing canonical datums from tools/blender/f5e_cockpit/__init__.py and leaving clean cutouts for P-09's gear sub-panel and flap window."
+summary = "Build a clean-room production-grade F-5E (USAF 1986 E-3, 0-MFD with OCS_HUD optical sight combiner) front main instrument panel, shrouded direct-view AN/APQ-159 radar B-scope hood, AN/ASG-31 lead-computing optical sight combiner (material OCS_HUD) & gun camera, true 1:1 MS33638 3-ATI/2-ATI flight & twin-J85 engine gauges, white DRAG CHUTE T-handle, vertical guarded red HOOK PUSH button beside the altimeter, and AoA indexer in tools/blender/f5e_cockpit/front_main_panel.py (<= 45,000 tris, <= 6 textures, <= 4 MB), importing canonical datums from tools/blender/f5e_cockpit/__init__.py (main panel casting within [MAIN_PANEL_BOTTOM_Z_M, GLARESHIELD_LIP_Z_M]) and leaving clean cutouts for P-09's gear sub-panel and flap window (standby magnetic compass mounts on P-10's right windscreen arch)."
 deliverables = [
   "tools/blender/f5e_cockpit/front_main_panel.py",
   "prototypes/p08_f5e_front_main_panel_sight/generate_f5e_front_main_panel.py",
@@ -210,7 +210,7 @@ deliverables = [
   "prototypes/p08_f5e_front_main_panel_sight/review_packet.html",
 ]
 acceptance_criteria = [
-  "Do not modify tools/blender/f5e_cockpit/__init__.py; import canonical datums (`DESIGN_EYE_FRONT_M`, `MAIN_PANEL_Y_M`, `GEAR_SUBPANEL_ORIGIN_M`, `FLAP_WINDOW_ORIGIN_M`, `GEAR_SUBPANEL_CUTOUT_HALF_XZ_M`, `FLAP_WINDOW_CUTOUT_HALF_XZ_M`) and leave open the lower-left gear sub-panel and flap window cutouts owned by P-09 (zero duplicate/Z-fighting geometry in P-11)",
+  "Do not modify tools/blender/f5e_cockpit/__init__.py; import canonical datums (`DESIGN_EYE_FRONT_M`, `MAIN_PANEL_Y_M`, `GLARESHIELD_LIP_Z_M`, `MAIN_PANEL_BOTTOM_Z_M`, `GEAR_SUBPANEL_ORIGIN_M`, `FLAP_WINDOW_ORIGIN_M`, `GEAR_SUBPANEL_CUTOUT_HALF_XZ_M`, `FLAP_WINDOW_CUTOUT_HALF_XZ_M`), keep the main panel casting cleanly within `[MAIN_PANEL_BOTTOM_Z_M, GLARESHIELD_LIP_Z_M]`, use true 1:1 MS33638 3-ATI (84.14 mm) / 2-ATI (60.33 mm) gauge sizes, and leave open the lower-left gear sub-panel and flap window cutouts owned by P-09 (zero duplicate/Z-fighting geometry in P-11)",
   "0-MFD manifest (`required_display_materials = [\"OCS_HUD\"]`, `max_triangles = 45000`, `max_textures = 6`, `max_file_bytes = 4194304`) binds `OpticalSight_CombinerGlass` to mesh material `OCS_HUD`, passes `ocs-runner check-asset`, and satisfies all 4 scoped SPEC_SHEET.toml entries (`optical_sight_combiner_asg31`, `sight_mode_selector`, `drag_chute_handle`, `arresting_hook_btn`) with matching `ocs_sound_profile` extras",
   "All 1986 USAF E-3 front main gauges match T.O. 1F-5E-1 Fig 1-12 and the staged cockpit views (zero invented MFDs; translucent `OCS_HUD` combiner glass + shrouded APQ-159 B-scope hood)",
   "Side-by-side `_renders/ref_vs_model_sheet.png` inspected visually (kept untracked) and self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies Noon/Overcast/Glint PBR and +Y normal concavity",
@@ -244,7 +244,7 @@ deliverables = [
   "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
 ]
 acceptance_criteria = [
-  "Do not modify prototypes/p02_f5e_gear_flap_panel/ or tools/blender/f5e_cockpit/__init__.py; import canonical origins (`GEAR_SUBPANEL_ORIGIN_M`, `FLAP_WINDOW_ORIGIN_M`, `THROTTLE_QUADRANT_ORIGIN_M`, `CONSOLE_LEFT_X_M`, `CONSOLE_RIGHT_X_M`, `CONSOLE_TOP_Z_M`, `PEDESTAL_ORIGIN_M`) and preserve P-02's visual fidelity with a clean 'assembly' tessellation preset (~20-25k tris for the P-02 gear/flap/quadrant unit)",
+  "Do not modify prototypes/p02_f5e_gear_flap_panel/ or tools/blender/f5e_cockpit/__init__.py; import canonical origins (`GEAR_SUBPANEL_ORIGIN_M`, `FLAP_WINDOW_ORIGIN_M`, `THROTTLE_QUADRANT_ORIGIN_M`, `MAIN_PANEL_BOTTOM_Z_M`, `CONSOLE_LEFT_X_M`, `CONSOLE_RIGHT_X_M`, `CONSOLE_TOP_Z_M`, `PEDESTAL_ORIGIN_M`) and preserve P-02's visual fidelity with a clean 'assembly' tessellation preset (~20-25k tris for the P-02 gear/flap/quadrant unit)",
   "0-MFD sub-assembly manifest (`required_display_materials = []`, `max_triangles = 65000`, `max_textures = 6`, `max_file_bytes = 5242880`) passes `ocs-runner check-asset` and satisfies all 7 scoped SPEC_SHEET.toml controls (`front_throttle_l`, `front_throttle_r`, `gear_handle`, `flap_thumb_switch`, `master_arm_sw`, `batt_master_sw`, `uhf_function_knob`) with matching `ocs_sound_profile` extras",
   "Center pedestal matches 1986 USAF T.O. 1F-5E-1 Fig 1-27 & Fig 1-60 (AN/ARC-164 UHF rotary drums + TACAN, omitting late-era Swiss digital keypad) and vertical panels match Fig 1-18 (red-guarded GUNS MSL & CAMR, BATT/L GEN/R GEN)",
   "Side-by-side `_renders/ref_vs_model_sheet.png` inspected visually (kept untracked) and self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies interactive throws and +Y normal concavity",
@@ -265,7 +265,7 @@ spec_control_ids = [
 ]
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Build the clean-room production F-5E front cockpit tub, sculpted glareshield & coaming, windscreen/canopy bow & sidewall canopy actuating handle (Fig 1-68), rudder pedals, Catmull-Clark lofted MS25451 B-8 flight stick (Fig 1-54), and Northrop Improved Ejection Seat with headbox, canopy piercers, drogue gun, leg guards, and yellow/black ejection handgrips (Fig 1-70) in a reusable module tools/blender/f5e_cockpit/tub_canopy_seat.py (<= 45,000 tris) anchored cleanly to canonical front pilot design_eye."
+summary = "Build the clean-room production F-5E front cockpit tub, sculpted glareshield & coaming, windscreen/canopy bow (with right-arch standby magnetic compass & dual mirrors) & sidewall canopy actuating handle (Fig 1-68), rudder pedals, Catmull-Clark lofted MS25451 B-8 flight stick (Fig 1-54), and Northrop Improved Ejection Seat with headbox, canopy piercers, drogue gun, leg guards, and yellow/black ejection handgrips (Fig 1-70) in a reusable module tools/blender/f5e_cockpit/tub_canopy_seat.py (<= 45,000 tris) anchored cleanly to canonical front pilot design_eye."
 deliverables = [
   "tools/blender/f5e_cockpit/tub_canopy_seat.py",
   "prototypes/p10_f5e_tub_canopy_stick_seat/generate_f5e_tub_canopy_seat.py",

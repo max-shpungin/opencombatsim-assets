@@ -17,10 +17,10 @@ DESIGN_EYE_FRONT_M: tuple[float, float, float] = (0.0, 0.0, 0.0)
 DESIGN_EYE_REAR_M: tuple[float, float, float] = (0.0, -1.430, 0.130)
 REAR_STATION_OFFSET_M: tuple[float, float, float] = (0.0, -1.430, 0.130)
 
-# Canonical Front Cockpit Sub-Assembly Origins (exact match with P-02 f5e_e3_gear_flap_quadrant/SPEC_SHEET.toml)
-GEAR_SUBPANEL_ORIGIN_M: tuple[float, float, float] = (-0.245, 0.685, -0.225)
-FLAP_WINDOW_ORIGIN_M: tuple[float, float, float] = (-0.180, 0.695, -0.060)
-THROTTLE_QUADRANT_ORIGIN_M: tuple[float, float, float] = (-0.355, 0.390, -0.345)
+# Canonical Front Cockpit Sub-Assembly Origins (1:1 MS33638 centered front-cockpit datums; P-09 places refactored P-02 units here)
+GEAR_SUBPANEL_ORIGIN_M: tuple[float, float, float] = (-0.345, 0.685, -0.323)
+FLAP_WINDOW_ORIGIN_M: tuple[float, float, float] = (-0.299, 0.695, -0.157)
+THROTTLE_QUADRANT_ORIGIN_M: tuple[float, float, float] = (-0.355, 0.390, -0.435)
 
 # Reserved Main-Panel Cutout Half-Extents (X, Z in meters) owned by P-09 (P-08 leaves these bays open for P-11)
 GEAR_SUBPANEL_CUTOUT_HALF_XZ_M: tuple[float, float] = (0.046, 0.071)
@@ -29,14 +29,15 @@ FLAP_WINDOW_CUTOUT_HALF_XZ_M: tuple[float, float] = (0.026, 0.023)
 # Canonical Front Cockpit Reference Planes & Bay Datums (meters)
 MAIN_PANEL_Y_M: float = 0.700
 GLARESHIELD_LIP_Z_M: float = -0.105
+MAIN_PANEL_BOTTOM_Z_M: float = -0.398
 CONSOLE_LEFT_X_M: float = -0.355
 CONSOLE_RIGHT_X_M: float = 0.355
-CONSOLE_TOP_Z_M: float = -0.345
+CONSOLE_TOP_Z_M: float = -0.515
 CONSOLE_RAIL_WIDTH_M: float = 0.14605  # Exact MS25212 Type I 5.750 in rail width
-PEDESTAL_ORIGIN_M: tuple[float, float, float] = (0.0, 0.560, -0.420)
-FRONT_STICK_PIVOT_M: tuple[float, float, float] = (0.0, 0.295, -0.620)
+PEDESTAL_ORIGIN_M: tuple[float, float, float] = (0.0, 0.560, -0.495)
+FRONT_STICK_PIVOT_M: tuple[float, float, float] = (0.0, 0.295, -0.720)
 RUDDER_PEDAL_PLANE_Y_M: float = 0.840
-SEAT_SRP_FRONT_M: tuple[float, float, float] = (0.0, -0.040, -0.670)
+SEAT_SRP_FRONT_M: tuple[float, float, float] = (0.0, -0.040, -0.760)
 
 # Per-Module Asset Ceilings (preserving ocs-sdk AssetClass::Cockpit ceiling: <= 250k tris, <= 24 textures, <= 20 MB)
 MODULE_BUDGETS: dict[str, dict[str, int]] = {
