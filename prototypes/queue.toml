@@ -7,6 +7,7 @@ batch = "Batch 1 (P-01..P-06 Archived) + Batch 2 (P-07..P-13 Production F-5E/F C
 
 [[tasks]]
 id = "P-01"
+status = "done"
 slug = "cockpit_sightline_runway"
 dir = "prototypes/p01_cockpit_sightline_runway"
 title = "Browser Cockpit Sightline & Marked Runway Strip"
@@ -31,6 +32,7 @@ acceptance_criteria = [
 
 [[tasks]]
 id = "P-02"
+status = "done"
 slug = "f5e_gear_flap_panel"
 dir = "prototypes/p02_f5e_gear_flap_panel"
 title = "F-5E (E-3) Landing Gear, Flap & Twin-Throttle Quadrant PBR / Concavity Test"
@@ -55,6 +57,7 @@ acceptance_criteria = [
 
 [[tasks]]
 id = "P-03"
+status = "done"
 slug = "ue5_interchange_parity"
 dir = "prototypes/p03_ue5_interchange_parity"
 title = "UE5 Interchange .glb Import / Reimport Parity Harness"
@@ -78,6 +81,7 @@ acceptance_criteria = [
 
 [[tasks]]
 id = "P-04"
+status = "done"
 slug = "ue5_ffi_lwc_motion"
 dir = "prototypes/p04_ue5_ffi_lwc_motion"
 title = "UE5 Recorded + Live ocs_ffi.dll 64-Bit LWC Motion Proof"
@@ -100,6 +104,7 @@ acceptance_criteria = [
 
 [[tasks]]
 id = "P-05"
+status = "done"
 slug = "ue5_switch_roundtrip"
 dir = "prototypes/p05_ue5_switch_roundtrip"
 title = "UE5 Authoritative Switch & Indicator Round-Trip (Gated on W2-8a)"
@@ -125,6 +130,7 @@ acceptance_criteria = [
 
 [[tasks]]
 id = "P-06"
+status = "done"
 slug = "exterior_lod_terrain_patch"
 dir = "prototypes/p06_exterior_lod_terrain_patch"
 title = "Multi-LOD Exterior Fighter Proxy (LOD0..LOD3) & OCSWLD03 Terrain Patch"
