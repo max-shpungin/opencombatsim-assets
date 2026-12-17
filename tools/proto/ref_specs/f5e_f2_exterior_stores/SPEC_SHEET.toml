@@ -35,20 +35,26 @@ stabilator_span_m = 4.310
 main_gear_tread_m = 3.810
 wheelbase_f5e_m = 5.156
 wheelbase_f5f_m = 6.452
-# Measured orthographic fuselage-hull station anchors from owner_01_f5e_3view_7station_stores.png + NASA CR-158936 Fig 3
+# Measured orthographic fuselage-hull station anchors from NASA CR-158936 Fig 3 + owner_01_f5e_3view_7station_stores.png + 08_photo_usaf_527tftas_alconbury_f5e_pd.jpg
 # (F-5E, Blender +Y fwd, Z=0 ground plane, Y=+7.3405 pitot tip, Y=-7.3405 exhaust exit).
-# IMPORTANT: `z_spine_or_crown_m` tracks strictly the fuselage / canopy dorsal crown (NOT the vertical tail fin).
+# IMPORTANT:
+#  1. `z_spine_or_crown_m` tracks strictly the fuselage / canopy dorsal crown (NOT the vertical tail fin).
+#  2. Nose profile (d=0.59..4.30 m) MUST stay strictly convex-to-linear (slope ~0.24 -> 0.18, ZERO concave radome pinch and ZERO upward forehead hump before the windscreen).
+#  3. Cockpit opening (d=4.30..6.40 m) MUST be genuinely recessed (open cockpit tub bay — NEVER closed solid fuselage skin under transparent glass) with a wrap-around semi-elliptical windscreen collar and seamless continuous aft canopy-to-dorsal-spine blend.
+#  4. M39 cannon muzzles sit flush/recessed inside subtle teardropped blast troughs (views/11 — NEVER protruding pipes), and nose gear doors follow the slim flightline stance (views/07, views/08).
 # Format: [dist_from_pitot_m, y_blender_m, hull_half_width_m, z_belly_m, z_spine_or_crown_m, note]
 f5e_ortho_stations = [
   [0.00,  7.34, 0.015, 1.20, 1.20, "pitot_tip"],
-  [0.59,  6.75, 0.022, 1.17, 1.22, "radome_apex_shark_nose_st42_5"],
-  [1.00,  6.34, 0.112, 1.11, 1.30, "radome_mid_elliptical"],
-  [1.60,  5.74, 0.254, 1.03, 1.42, "radome_base_m39_ports"],
-  [2.20,  5.14, 0.364, 1.00, 1.53, "fwd_gun_bay"],
-  [2.80,  4.54, 0.427, 1.00, 1.66, "fwd_gun_bay_nose_gear_well_fwd"],
-  [3.40,  3.94, 0.460, 1.00, 1.78, "fwd_glare_deck"],
-  [4.24,  3.10, 0.475, 1.00, 1.97, "f5e_nose_gear_axle_station"],
-  [4.30,  3.04, 0.475, 1.00, 1.99, "windscreen_base"],
+  [0.59,  6.75, 0.022, 1.18, 1.22, "radome_apex_shark_nose_st42_5_convex"],
+  [1.00,  6.34, 0.115, 1.12, 1.32, "radome_mid_elliptical_convex"],
+  [1.40,  5.94, 0.210, 1.06, 1.41, "radome_aft_convex_transition"],
+  [1.80,  5.54, 0.295, 1.01, 1.49, "radome_base_st90_m39_ports"],
+  [2.20,  5.14, 0.364, 1.00, 1.57, "fwd_gun_bay_linear_ramp"],
+  [2.80,  4.54, 0.427, 1.00, 1.69, "fwd_gun_bay_nose_gear_well_fwd"],
+  [3.40,  3.94, 0.460, 1.00, 1.80, "fwd_glare_deck_sleek_wedge"],
+  [3.90,  3.44, 0.472, 1.00, 1.89, "fwd_glare_deck_pre_windscreen"],
+  [4.24,  3.10, 0.475, 1.00, 1.95, "f5e_nose_gear_axle_station"],
+  [4.30,  3.04, 0.475, 1.00, 1.96, "windscreen_base_collar_cutout_start"],
   [4.75,  2.59, 0.475, 1.00, 2.21, "windscreen_mid_slope"],
   [5.16,  2.18, 0.475, 1.00, 2.41, "windscreen_bow"],
   [5.65,  1.69, 0.480, 1.00, 2.49, "canopy_crown"],

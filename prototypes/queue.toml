@@ -338,34 +338,97 @@ acceptance_criteria = [
 ]
 
 [[tasks]]
-id = "P-12"
-slug = "f5e_production_exterior_lods"
-dir = "prototypes/p12_f5e_production_exterior_lods"
-title = "Production F-5E Single-Seat Multi-LOD Exterior (LOD0..LOD3) & 7-Station Stores"
+id = "P-12a"
+slug = "f5e_hero_fuselage_empennage"
+dir = "prototypes/p12a_f5e_hero_fuselage_empennage"
+title = "Hero F-5E Fuselage, Shark-Nose, Seamless Canopy/Spine Cutout, Intakes & Empennage"
 asset_class = "airframe"
-depends_on_proto = []
+depends_on_proto = ["P-10a"]
+ref_packs = ["f5e_f2_exterior_stores"]
+spec_control_ids = [
+  "ext_all_movable_stabilators_lr",
+  "ext_rudder",
+]
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Build the hero-grade modular Northrop F-5E fuselage, strictly convex-to-linear shark-nose & flush-recessed M39 cannon troughs, genuinely open recessed cockpit bay w/ wrap-around semi-elliptical windscreen collar matching P-10a, single continuous seamless canopy-to-dorsal-spine blend (zero jagged overlapping deck seams), sculpted D-inlets w/ recessed bleed-slot louver geometry, refined curved UHF/IFF antennas & smooth nav light housings, separate smooth symmetric-airfoil trapezoid vertical fin (0.70 m flat cap, straight TE, drag-chute cone), articulated rudder, and low-set all-movable stabilators in reusable tools/blender/f5e_exterior/ (<= 65,000 tris, 4096x4096 mirrored weathered skin 3-pack + crisp 2048 offset geometry decal cards for RESCUE/E/USAF/stars/tail markings, <= 9 MB .glb) plus empty PilotSocket_Front anchor."
+deliverables = [
+  "tools/blender/f5e_exterior/__init__.py",
+  "tools/blender/f5e_exterior/fuselage_empennage.py",
+  "prototypes/p12a_f5e_hero_fuselage_empennage/generate_f5e_hero_fuselage.py",
+  "prototypes/p12a_f5e_hero_fuselage_empennage/f5e_hero_fuselage.glb",
+  "prototypes/p12a_f5e_hero_fuselage_empennage/asset_manifest.toml",
+  "prototypes/p12a_f5e_hero_fuselage_empennage/review_packet.html",
+]
+acceptance_criteria = [
+  "Shared parametric builder in tools/blender/f5e_exterior/ (__init__.py canonical datums + fuselage_empennage.py) strictly follows f5e_f2_exterior_stores/SPEC_SHEET.toml (`f5e_ortho_stations`, `vertical_fin_stations`, `stabilator_planform_stations`) and parameterizes the forebody cleanly for P-13's +1.067 m F-5F stretch",
+  "Nose side profile (`d = 0.59..4.30 m`) is strictly convex-to-linear matching NASA CR-158936 Fig 3 & `08_photo_usaf_527tftas_alconbury_f5e_pd.jpg` (ZERO concave radome pinch, ZERO bulbous forehead hump before the windscreen, flush-recessed M39 troughs per `views/11` — never protruding pipes)",
+  "Cockpit bay (`d = 4.30..6.40 m`) is genuinely open/recessed (zero solid fuselage skin visible beneath transparent glazing), windscreen features a sculpted wrap-around semi-elliptical metal collar matching P-10a's windscreen contour and smooth high-subdivision glazing (zero faceted triangle striations or V-point nose), aft canopy deck transitions smoothly and continuously into the dorsal spine with ZERO jagged overlapping intersection seams, and D-inlet splitter plates feature real sculpted recessed bleed louvers (not flat painted rectangles) plus smooth high-detail nav light housings & airfoil blade antennas",
+  "Hero PBR manifest (`max_triangles = 65000`, `max_textures = 8`, `max_texture_dim = 4096`, `max_file_bytes = 9437184`) uses a mirrored 4096x4096 weathered skin PBR 3-pack (subtle panel tonal variation, streaks, ORM roughness contrast — not flat primer gray) paired with crisp 2048 offset geometry decal cards for `RESCUE`, `PULL`, red `E` triangle, `USAF`, stars-and-bars, and `49` / `01549` (razor-sharp at 20 cm Free-Fly close-up), passes `ocs-runner check-asset`, and satisfies scoped SPEC_SHEET.toml controls (`ext_all_movable_stabilators_lr`, `ext_rudder`)",
+  "Mandatory `_renders/ortho_overlay_check.png` plus Free-Fly close-up renders of nose profile, windscreen collar, aft canopy-to-spine join, intake louvers, and `E`/`RESCUE` decals (kept untracked) plus self-contained strict-CSP `review_packet.html` (<= 20 MB) verify hero close-up fidelity",
+]
+
+[[tasks]]
+id = "P-12b"
+slug = "f5e_hero_wings_gear_stores"
+dir = "prototypes/p12b_f5e_hero_wings_gear_stores"
+title = "Hero F-5E Wings, Articulated Control Surfaces, Gear Bays, Round-Hole Speedbrakes, J85s & Stores"
+asset_class = "airframe"
+depends_on_proto = ["P-12a"]
+ref_packs = ["f5e_f2_exterior_stores"]
+spec_control_ids = [
+  "ext_leading_edge_flaps_lr",
+  "ext_trailing_edge_flaps_lr",
+  "ext_ailerons_lr",
+  "ext_tricycle_gear_and_speedbrakes",
+  "ext_seven_hardpoint_stations",
+]
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Build the hero-grade modular Northrop F-5E thin supersonic wings & LEX, articulated LE/TE flaps & ailerons, detailed recessed nose & main wheel bays with realistic slim/flightline nose gear doors (`views/07`/`views/08`) & articulated struts/torque-links/brake-lines/grooved tires, true round-hole perforated ventral belly speedbrakes (`views/12`, NOT square cutouts), heat-tinted twin J85-GE-21 variable turkey-feather exhaust nozzles & flameholder internals, and 7-station stores (`Station_Tip_L/R` LAU-101 rails + AIM-9P w/ rollerons, 4 underwing pylons + sway braces + Mk-82 / drop tanks, centerline 275-gal tank) in tools/blender/f5e_exterior/wings_gear_stores.py (<= 70,000 tris, 4096 mirrored wing/LEX skin + 2048 gear/J85/stores PBR 3-pack, <= 8 MB .glb) fitted directly against P-12a's fuselage/LEX/bays."
+deliverables = [
+  "tools/blender/f5e_exterior/wings_gear_stores.py",
+  "prototypes/p12b_f5e_hero_wings_gear_stores/generate_f5e_hero_wings_gear_stores.py",
+  "prototypes/p12b_f5e_hero_wings_gear_stores/f5e_hero_wings_gear_stores.glb",
+  "prototypes/p12b_f5e_hero_wings_gear_stores/asset_manifest.toml",
+  "prototypes/p12b_f5e_hero_wings_gear_stores/review_packet.html",
+]
+acceptance_criteria = [
+  "Do not modify prototypes/p12a_f5e_hero_fuselage_empennage/; imports canonical datums from tools/blender/f5e_exterior/__init__.py and fits cleanly against P-12a's fuselage root, LEX shoulder, aft nozzle shroud, and belly wheel/speedbrake bays with ZERO gaps or floating joints",
+  "Hero PBR manifest (`max_triangles = 70000`, `max_textures = 8`, `max_texture_dim = 4096`, `max_file_bytes = 8388608`) passes `ocs-runner check-asset` and satisfies all 5 scoped SPEC_SHEET.toml controls (`ext_leading_edge_flaps_lr`, `ext_trailing_edge_flaps_lr`, `ext_ailerons_lr`, `ext_tricycle_gear_and_speedbrakes`, `ext_seven_hardpoint_stations` — all 18 articulated wing/gear/speedbrake/station nodes)",
+  "Ventral belly speedbrakes feature authentic circular/round perforations matching `views/12` (never square cutouts); nose gear doors follow the slim flightline stance (`views/07`/`views/08`, never giant boxy hanging slabs); main gear doors sit flush when stowed; twin J85 nozzles show overlapping heat-tinted turkey-feather petals and internal flameholder rings; all 7 store stations align within SPEC_SHEET tolerances (`8.128 m` rail span, `3.810 m` tread, `5.156 m` wheelbase)",
+  "Untracked `_renders/` close-ups verify wing/LEX root seam, round-hole speedbrakes, nose/main gear struts & doors, J85 exhaust internals, and AIM-9P/Mk-82/tank pylons, plus self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies interactive control/gear/speedbrake/stores motion and +Y normal concavity",
+]
+
+[[tasks]]
+id = "P-12c"
+slug = "f5e_production_exterior_lods"
+dir = "prototypes/p12c_f5e_production_exterior_lods"
+title = "Assembled Production F-5E Multi-LOD Exterior (LOD0..LOD3), Real Cockpit Integration & UE5 Interchange"
+asset_class = "airframe"
+depends_on_proto = ["P-11", "P-12a", "P-12b"]
 ref_packs = ["f5e_f2_exterior_stores"]
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Build a clean-room production-grade Northrop F-5E single-seat exterior airframe (LOD0..LOD3) via a shared parametric station-loft package tools/blender/f5e_exterior/ anchored directly to f5e_f2_exterior_stores/SPEC_SHEET.toml (`f5e_ortho_stations`, 14.681 m length, 8.128 m span w/ wingtip rails, 4.064 m height, 5.156 m wheelbase, 3.810 m tread, shark-nose flattened ellipse, area-rule waist, sharp LEX + D-inlets, twin M39A2 nose gun troughs, low-set stabilators, twin J85 nozzles, tricycle gear, twin ventral speedbrakes, and 7 hardpoint stations w/ AIM-9P tip rails & centerline/wing stores), verified via orthographic silhouette overlay against the primary 3-views plus Browser WebGL2 and UE5 Interchange."
+summary = "Assemble P-12a's hero fuselage/empennage, P-12b's hero wings/gear/speedbrakes/J85s/7-station stores, and a real decimated front cockpit proxy derived directly from Lane 1's tools/blender/f5e_cockpit/ (P-08 gauges/sight + P-09 consoles + P-10a tub/coaming/mirrors + P-10b B-8 stick & Northrop Improved Ejection Seat — ZERO marshmallow placeholder blobs) plus an empty named PilotSocket_Front H-point mount into production F-5E LOD0..LOD3 (LOD0 <= 145k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k, 4096 hero LOD0 skin + crisp decal cards, combined LOD0..LOD3 <= 13.5 MB so review_packet.html <= 20 MB), verified via _renders/ortho_overlay_check.png, Browser WebGL2, and UE5 5.9 Interchange ImportScene."
 deliverables = [
   "tools/blender/f5e_exterior/airframe_builder.py",
-  "prototypes/p12_f5e_production_exterior_lods/generate_f5e_exterior_lods.py",
-  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod0.glb",
-  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod1.glb",
-  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod2.glb",
-  "prototypes/p12_f5e_production_exterior_lods/f5e_exterior_lod3.glb",
-  "prototypes/p12_f5e_production_exterior_lods/asset_manifest.toml",
-  "prototypes/p12_f5e_production_exterior_lods/ue5_import_report.json",
-  "prototypes/p12_f5e_production_exterior_lods/review_packet.html",
+  "prototypes/p12c_f5e_production_exterior_lods/generate_f5e_exterior_lods.py",
+  "prototypes/p12c_f5e_production_exterior_lods/f5e_exterior_lod0.glb",
+  "prototypes/p12c_f5e_production_exterior_lods/f5e_exterior_lod1.glb",
+  "prototypes/p12c_f5e_production_exterior_lods/f5e_exterior_lod2.glb",
+  "prototypes/p12c_f5e_production_exterior_lods/f5e_exterior_lod3.glb",
+  "prototypes/p12c_f5e_production_exterior_lods/asset_manifest.toml",
+  "prototypes/p12c_f5e_production_exterior_lods/ue5_import_report.json",
+  "prototypes/p12c_f5e_production_exterior_lods/review_packet.html",
 ]
 acceptance_criteria = [
-  "Mandatory orthographic silhouette check `_renders/ortho_overlay_check.png` (side/top/front ortho renders overlaid against `owner_01_f5e_3view_7station_stores.png` when staged locally, falling back to `03_nasa_cr158936_p049_f5e_3view_300dpi.png`, kept untracked) confirms needle-nose taper, shark-nose planform, canopy crown, LEX/inlet waist, wing sweep, separate `vertical_fin_stations` tail profile, low stabilator height, and landing gear wheelbase/tread within SPEC_SHEET tolerances",
-  "All 4 LOD .glb files pass `ocs-runner check-asset` with strictly monotonic triangle reduction (`LOD0 <= 120k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k`), Gate 1D CC BY-NC 4.0 copyright, and 100% of SPEC_SHEET.toml articulated aero surfaces, gear, speedbrakes, and 7 hardpoint station nodes",
-  "Shared parametric builder in tools/blender/f5e_exterior/ cleanly parameterizes the forward fuselage & canopy stations so P-13 derives the stretched F-5F without duplicating aft wing/inlet/tail geometry",
-  "UE5 Interchange ImportScene check and self-contained strict-CSP `review_packet.html` (<= 20 MB) confirm LOD switcher, articulated surface pivots, PBR/ORM panel seams, and Browser-vs-UE5 parity",
+  "Reuses P-12a (`fuselage_empennage.py`), P-12b (`wings_gear_stores.py`), and a real decimated LOD of Lane 1's `tools/blender/f5e_cockpit/` (P-08/P-09/P-10a/P-10b) inside P-12a's recessed cockpit bay (zero marshmallow placeholder interior, full instrument panel/sight/consoles/mirrors/seat visible through the canopy glass) plus empty named `PilotSocket_Front` at the exact seat H-point",
+  "Mandatory orthographic silhouette check `_renders/ortho_overlay_check.png` (side/top/front ortho renders overlaid against `owner_01_f5e_3view_7station_stores.png` / `03_nasa_cr158936_p049_f5e_3view_300dpi.png`, kept untracked) confirms convex-to-linear nose profile, windscreen collar, canopy-to-spine fairing, LEX/inlet waist, wing sweep, `vertical_fin_stations`, low stabilators, and gear wheelbase/tread",
+  "All 4 LOD .glb files pass `ocs-runner check-asset` with strictly monotonic triangle reduction (`LOD0 <= 145k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k`), `max_texture_dim = 4096`, `max_textures = 16`, Gate 1D CC BY-NC 4.0 copyright, and 100% of all 21 SPEC_SHEET.toml articulated aero surfaces, gear, speedbrakes, and 7 hardpoint station nodes",
+  "UE5 5.9 Interchange ImportScene verification across all 4 LODs (zero lost pivots/nodes, 100 UU/m bounds parity, matched +Y normal concavity) and self-contained strict-CSP `review_packet.html` (<= 20 MB) with Free-Fly, LOD switcher, flight-control sliders, and full-window Browser-vs-UE5 comparison modal",
 ]
 
 [[tasks]]
@@ -374,13 +437,13 @@ slug = "f5f_production_exterior_lods"
 dir = "prototypes/p13_f5f_production_exterior_lods"
 title = "Production F-5F Two-Seat Multi-LOD Exterior Variant (LOD0..LOD3)"
 asset_class = "airframe"
-depends_on_proto = ["P-12"]
+depends_on_proto = ["P-12c"]
 ref_packs = ["f5e_f2_exterior_stores"]
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Extend P-12's parametric tools/blender/f5e_exterior/ builder to generate the clean-room production Northrop F-5F two-seat exterior (LOD0..LOD3) matching NASA CR-158936 Fig 2 & Fig 13 exact dimensions (15.748 m length / +1.067 m forward stretch, 6.0D forebody fineness, 8.128 m span, 4.020 m height, 6.452 m wheelbase, single left M39A2 gun trough only, elongated tandem clamshell canopy & dorsal spine transition, identical aft wing/inlet/tail/7-station stores), verified via orthographic silhouette overlay against NASA CR-158936 Fig 2 plus Browser WebGL2 and UE5 Interchange."
+summary = "Extend P-12a/P-12b/P-12c's modular tools/blender/f5e_exterior/ builder to generate the clean-room production Northrop F-5F two-seat exterior (LOD0..LOD3) matching NASA CR-158936 Fig 2 & Fig 13 exact dimensions (15.748 m length / +1.067 m forward stretch, 6.0D convex-to-linear shark-nose fineness, 8.128 m span, 4.020 m height, 6.452 m wheelbase, single left flush-recessed M39A2 gun trough only, elongated tandem clamshell canopy w/ seamless dorsal spine transition, mid-wing boundary-layer fences Fig 1-2 #23, external tail ballast Fig 1-2 #25, real decimated 2-seat P-11 cockpit inside the recessed tandem bay, PilotSocket_Front & PilotSocket_Rear H-point mounts, identical aft wing/inlet/tail/7-station stores), verified via orthographic silhouette overlay against NASA CR-158936 Fig 2 plus Browser WebGL2 and UE5 5.9 Interchange."
 deliverables = [
   "prototypes/p13_f5f_production_exterior_lods/generate_f5f_exterior_lods.py",
   "prototypes/p13_f5f_production_exterior_lods/f5f_exterior_lod0.glb",
@@ -392,8 +455,8 @@ deliverables = [
   "prototypes/p13_f5f_production_exterior_lods/review_packet.html",
 ]
 acceptance_criteria = [
-  "Reuses P-12's shared parametric builder in tools/blender/f5e_exterior/ for aft wing/inlet/tail/gear/stores geometry while accurately stretching the forebody +1.067 m (15.748 m total length, 6.452 m wheelbase, single left M39A2 gun trough, tandem two-seat canopy)",
+  "Reuses P-12a/P-12b/P-12c's shared modular builder in tools/blender/f5e_exterior/ plus a real decimated 2-seat P-11 cockpit proxy inside the recessed tandem bay and empty named `PilotSocket_Front` & `PilotSocket_Rear` H-point mounts while accurately stretching the forebody +1.067 m (15.748 m total length, 6.452 m wheelbase, single left flush M39A2 gun trough, tandem two-seat canopy, mid-wing fences, and tail ballast)",
   "Mandatory orthographic silhouette check `_renders/ortho_overlay_check.png` overlaid against `02_nasa_cr158936_p048_f5f_3view_300dpi.png` (kept untracked) confirms F-5F tandem silhouette and nose/wheelbase proportions",
-  "All 4 LOD .glb files pass `ocs-runner check-asset` with strictly monotonic triangle reduction (`LOD0 <= 125k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k`), Gate 1D CC BY-NC 4.0 copyright, and 100% of SPEC_SHEET.toml articulated nodes",
-  "UE5 Interchange ImportScene check and self-contained strict-CSP `review_packet.html` (<= 20 MB) confirm LOD switcher, tandem canopy & gear pivots, and Browser-vs-UE5 parity",
+  "All 4 LOD .glb files pass `ocs-runner check-asset` with strictly monotonic triangle reduction (`LOD0 <= 150k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k`), `max_texture_dim = 4096`, `max_textures = 16`, Gate 1D CC BY-NC 4.0 copyright, and 100% of all 21 SPEC_SHEET.toml articulated nodes",
+  "UE5 5.9 Interchange ImportScene check across all 4 LODs and self-contained strict-CSP `review_packet.html` (<= 20 MB) confirm Free-Fly, LOD switcher, tandem canopy & gear pivots, and full-window Browser-vs-UE5 comparison parity",
 ]
