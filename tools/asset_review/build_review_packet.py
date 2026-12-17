@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import datetime as dt
 import html
 import json
@@ -160,13 +161,14 @@ def build_html(payload: dict) -> str:
     title_esc = html.escape(payload["title"])
     payload_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
 
-    return f"""<!--
+    page = f"""<!--
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="__CSP__" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title_esc} — OpenCombatSim Visual Review Packet</title>
 <style>
@@ -375,6 +377,40 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     .workspace {{ grid-template-columns: 1fr; grid-template-rows: 58% 42%; }}
     aside.inspector {{ border-left: none; border-top: 1px solid var(--border); }}
   }}
+
+  [hidden] {{ display:none !important }}
+  .ctrl-heading,.large-head,.large-actions {{ display:flex;align-items:center;gap:10px;flex-wrap:wrap }}
+  .ctrl-heading {{ justify-content:space-between;margin-bottom:8px }}
+  .ctrl-heading h3 {{ margin:0 }}
+  .compare-stage img {{ cursor:zoom-in }}
+  .compare-stage .compare-tag {{ pointer-events:none }}
+  .right-tag {{ left:auto;right:5px }}
+  .space {{ margin-bottom:8px }}
+  #meta-copyright {{ line-height:1.45 }}
+  .expand {{ width:100%;margin-bottom:10px }}
+  button.pill.expand {{ padding:10px;border-color:var(--emerald);color:var(--emerald-bright) }}
+  #large {{ width:94vw;height:90vh;max-width:none;max-height:none;padding:16px;background:var(--bg-1);
+    color:var(--text-0);border:1px solid var(--border);border-radius:12px;box-shadow:0 25px 90px #0009 }}
+  #large[open] {{ display:flex;flex-direction:column;gap:12px }}
+  #large::backdrop {{ background:rgba(2,6,9,.84) }}
+  #large .large-head {{ justify-content:space-between }}
+  #pair {{ position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px }}
+  #pair figure {{ position:relative;margin:0;min-height:0;overflow:hidden;background:#0b1119;border:1px solid var(--border);border-radius:6px }}
+  #pair img {{ position:absolute;inset:0;width:100%;height:100%;object-fit:contain }}
+  #pair figcaption {{ position:absolute;top:14px;left:14px;padding:6px 10px;background:var(--bg-1);color:var(--emerald-bright);
+    font:12px var(--font-mono);border-radius:5px }}
+  #pair figure+figure figcaption {{ left:auto;right:14px;color:var(--amber-bright) }}
+  #pair:not(.split) figure {{ position:absolute;inset:0 }}
+  #pair.wipe {{ cursor:ew-resize;touch-action:none }}
+  #pair.wipe figure+figure {{ clip-path:inset(0 0 0 var(--cut,50%)) }}
+  #pair.wipe::after {{ content:'';position:absolute;inset:0 auto 0 var(--cut,50%);width:2px;background:var(--emerald-bright) }}
+  #pair.blink-a figure+figure,#pair.blink-b figure:first-child {{ visibility:hidden }}
+  #large-slider {{ width:100%;accent-color:var(--emerald) }}
+  .wipe-overlay {{ clip-path:inset(0 var(--right,50%) 0 0);border:0 }}
+  .flight-line {{ display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:8px;margin:12px 0;font-size:12px }}
+  .flight-line output {{ color:var(--emerald-bright);font:11px var(--font-mono);text-align:right }}
+  .flight-line input {{ width:100%;min-width:0;accent-color:var(--emerald) }}
+  .studio #gl-canvas {{ position:fixed;inset:0;z-index:10;width:100vw;height:100vh }}
 </style>
 </head>
 <body>
@@ -420,6 +456,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           <span class="tool-label">LOD</span>
         </div>
         <div class="tool-group">
+          <button type="button" class="pill amber" id="quick-compare" hidden>Compare Web/UE5</button>
           <button type="button" class="pill amber" id="btn-snap-slot-a">Snap -> Slot A</button>
           <button type="button" class="pill" id="btn-reset-cam">Reset View</button>
         </div>
@@ -432,7 +469,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           <div id="hud-metrics">Loading glTF 2.0 scene...</div>
           <div id="hud-active-ctrl">Control: none selected</div>
         </div>
-        <div class="viewport-help">Left-Drag: Orbit · Shift-Drag / Right-Drag: Pan · Wheel: Zoom</div>
+        <div class="viewport-help">Left-Drag: Orbit · Right-Drag: Pan · Wheel: Zoom · WASD: Fly · Q/E: Turn · Z/X: Up/Down · Shift/Alt: Speed</div>
       </div>
     </section>
 
@@ -445,8 +482,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       </div>
 
       <div class="tab-body active" id="tab-controls">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 class="section-title" style="margin:0;">Interactive ocs_control_id</h3>
+        <div class="ctrl-heading">
+          <h3 class="section-title">Interactive ocs_control_id</h3>
           <button type="button" class="pill" id="btn-reset-controls">Reset All</button>
         </div>
         <div id="controls-filter"></div>
@@ -455,13 +492,15 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 
       <div class="tab-body" id="tab-compare">
         <h3 class="section-title">Browser WebGL2 vs UE5 Interchange</h3>
-        <div class="ctrl-pills" style="margin-bottom:8px;">
+        <button class="pill expand" id="expand-large">Expand Large View</button>
+        <div class="ctrl-pills space">
           <button type="button" class="pill active" data-cmp="split">Side-by-Side</button>
           <button type="button" class="pill" data-cmp="wipe">A/B Wipe</button>
           <button type="button" class="pill amber" id="btn-snap-slot-a-2">Capture Live -> Slot A</button>
         </div>
         <div class="compare-stage" id="compare-stage"></div>
-        <div id="wipe-control" style="display:none;margin-bottom:8px;">
+        <button class="pill space" id="restore-pair">Restore studio pair</button>
+        <div id="wipe-control" class="space">
           <label class="ctrl-meta" for="wipe-slider">Wipe Split: <span id="wipe-pct">50%</span></label>
           <input class="ctrl-slider" id="wipe-slider" type="range" min="5" max="95" value="50" />
         </div>
@@ -494,7 +533,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         <div class="card" id="meta-displays"></div>
         <h3 class="section-title">glTF Copyright Metadata (Gate 1D)</h3>
         <div class="card">
-          <div class="ctrl-meta" id="meta-copyright" style="line-height:1.45;"></div>
+          <div class="ctrl-meta" id="meta-copyright"></div>
         </div>
       </div>
     </aside>
@@ -506,6 +545,24 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   </footer>
 </div>
 
+<dialog id="large" aria-labelledby="compare-title">
+  <div class="large-head">
+    <strong id="compare-title">WebGL2 / UE5 Interchange</strong>
+    <div class="large-actions">
+      <button class="pill" data-large="split">Side-by-Side</button>
+      <button class="pill" data-large="wipe">A/B Wipe</button>
+      <button class="pill" data-large="blink">Blink / Flip</button>
+      <button class="pill amber" id="flip" title="Flip with Space">A ↔ B</button>
+    </div>
+    <button class="pill" id="close-large">Close · Esc</button>
+  </div>
+  <div id="pair" class="split">
+    <figure><img alt="Browser WebGL2 capture"><figcaption>A · Browser WebGL2</figcaption></figure>
+    <figure><img alt="UE5 ImportScene capture"><figcaption>B · UE5 Interchange</figcaption></figure>
+  </div>
+  <input type="range" id="large-slider" aria-label="Comparison wipe position" min="0" max="100" value="50" hidden>
+  <div class="ctrl-meta" id="compare-hint" aria-live="polite"></div>
+</dialog>
 <script id="ocs-review-payload" type="application/json">{payload_json}</script>
 <script>
 (() => {{
@@ -882,7 +939,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     }}
 
     vec3 col = direct + amb + envSpec + emis + vec3(0.18, 0.25, 0.30) * fresnelRim;
-    col = col / (col + vec3(1.0));
+    col = col / (col + vec3(${{PAYLOAD.asset_class === "airframe" ? "0.91" : "1.0"}}));
     col = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
     out_color = vec4(col, alpha);
   }}`;
@@ -960,6 +1017,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     slotAImg: PAYLOAD.browser_shot || null,
     slotBImg: PAYLOAD.ue5_shot || null,
     scenes: [],
+    flight: {{}},
     dirty: true,
   }};
 
@@ -981,9 +1039,12 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     if (dataUri) {{
       const im = new Image();
       im.onload = () => {{
+        canvas.dataset.loaded = String(Number(canvas.dataset.loaded || 0)+1);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
         gl.generateMipmap(gl.TEXTURE_2D);
+        const af = gl.getExtension("EXT_texture_filter_anisotropic");
+        if (af) gl.texParameterf(gl.TEXTURE_2D, af.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         state.dirty = true;
@@ -1015,7 +1076,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       const hasOrmTex = typeof ormTexIdx === "number";
       return {{
         name,
-        baseColor: pbr.baseColorFactor || [0.55, 0.58, 0.62, 1.0],
+        baseColor: pbr.baseColorFactor || [1, 1, 1, 1],
         metallic: typeof pbr.metallicFactor === "number" ? pbr.metallicFactor : (hasOrmTex ? 1.0 : 0.15),
         roughness: typeof pbr.roughnessFactor === "number" ? pbr.roughnessFactor : (hasOrmTex ? 1.0 : 0.55),
         emissive: m.emissiveFactor || [0, 0, 0],
@@ -1116,6 +1177,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       rotation: n.rotation ? [...n.rotation] : [0, 0, 0, 1],
       scale: n.scale ? [...n.scale] : [1, 1, 1],
       extras: n.extras || {{}},
+      motion: typeof n.extras?.ocs_motion === "string" && PAYLOAD.asset_class === "airframe" && n.extras.ocs_motion.includes('"group"') ? JSON.parse(n.extras.ocs_motion) : null,
       worldMat: mat4Identity(),
     }}));
 
@@ -1220,6 +1282,17 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
             q = quatMul(q, dq);
           }}
         }}
+
+        if (nd.motion && nd.motion.group !== "Stores") {{
+          const {{group,axis,travel}} = nd.motion;
+          const t = state.flight.Gear || 0;
+          let value = state.flight[group] || 0;
+          if (group === "Gear") value = Math.min(1,Math.max(0,(t-.15)/.70));
+          if (group === "Doors") value = Math.min(1,t/.15,(1-t)/.15);
+          if (group === "NoseDoors") value = Math.max(0,(t-.85)/.15);
+          const a = Math.abs(value)*travel[value<0 ? 0 : 1]*Math.PI/360;
+          q = quatMul(q, [...axis.map(c => c*Math.sin(a)/Math.hypot(...axis)),Math.cos(a)]);
+        }}
         local = mat4FromTRS(t, q, nd.scale);
       }}
       nd.worldMat = mat4Mul(parentMat, local);
@@ -1253,7 +1326,14 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       state.orbitPitch = Math.asin(Math.max(-0.98, Math.min(0.98, dy / dist)));
       state.orbitYaw = Math.atan2(dx, dz);
     }};
-    if (preset === "pilot" && sc.pilotSeatBounds) {{
+    if (sc.nodes.some(n => n.motion?.group === "Slats")) {{
+      const views = {{
+        hero:[[-12.8,6.3,-10.3],[0,1.52,-.74]], pilot:[[-2.45,2.75,-3.33],[0,1.91,-1.85]],
+        wso:[[-4.6,3.3,11.9],[0,2.1,5.52]], top:[[.01,31,1.9],[0,1.4,0]],
+        closeup:[[-5.5,-2.1,-1.37],[0,1,1.1]]
+      }};
+      setEyeLook(...(location.hash === "#seam" ? [[-2.35,1.75,1.066],[0,1.75,1.066]] : views[preset]));
+    }} else if (preset === "pilot" && sc.pilotSeatBounds) {{
       const b = sc.pilotSeatBounds;
       const cx = 0.5 * (b.min[0] + b.max[0]);
       // Place eye strictly forward of the seat box at seated head height looking across HUD & MFDs
@@ -1315,6 +1395,14 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     lodGroup.appendChild(btn);
   }});
 
+  const tiger = activeScene()?.nodes.some(n => n.motion?.group === "Slats");
+  if (tiger) {{
+    document.querySelector('[data-cam="pilot"]').textContent = "Canopy";
+    document.querySelector('[data-cam="wso"]').textContent = "Tail";
+    document.querySelector('[data-cam="closeup"]').textContent = "Belly";
+    if (["#studio","#seam"].includes(location.hash)) document.body.classList.add("studio");
+    if (location.hash === "#seam") state.shadeMode = "normal";
+  }}
   // Camera / Lighting / View buttons
   document.querySelectorAll("#grp-camera button.pill").forEach((b) => {{
     b.addEventListener("click", () => applyCameraPreset(b.dataset.cam));
@@ -1406,9 +1494,62 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     fhost.appendChild(bar);
   }}
 
+
+  function renderFlight(host) {{
+    document.querySelector(".ctrl-heading h3").textContent = "Flight controls";
+    byId("hdr-controls").textContent = "7 stations";
+    byId("hud-active-ctrl").textContent = "Gear down · Stores fitted";
+    for (const [key,title,bipolar] of [["Slats","LE flaps"],["Flaps","TE flaps"],["Roll","Ailerons",1],["Pitch","Stabilators",1],["Yaw","Rudder",1],["Brakes","Speedbrakes"],["Gear","Gear retraction"]]) {{
+      const line = document.createElement("label");
+      line.className = "flight-line";
+      line.innerHTML = title + '<input type="range" max="100"><output>0%</output>';
+      const input = line.querySelector("input");
+      input.min = bipolar ? -100 : 0;
+      input.value = 100*(state.flight[key] || 0);
+      input.dataset.flight = key;
+      const update = () => {{
+        state.flight[key] = Number(input.value)/100;
+        line.lastChild.textContent = input.value + "%";
+        const action = host.querySelector('[data-action="'+key+'"]');
+        if (action) action.textContent = actions[key][Number(input.value !== "0")];
+        updateSceneWorldMatrices(activeScene());
+        byId("hud-active-ctrl").textContent = title + " · " + input.value + "%";
+        state.dirty = true;
+      }};
+      input.oninput = update;
+      host.appendChild(line);
+    }}
+    const loads = document.createElement("div");
+    const actions = {{ Gear: ["Gear up","Gear down"], Brakes: ["Brakes out","Brakes in"] }};
+    loads.className = "ctrl-pills";
+    for (const [key,title] of [["Gear","Gear up"],["Brakes","Brakes out"],["Stores","Clean wing"]]) {{
+      const btn = document.createElement("button");
+      btn.className = "pill";
+      btn.textContent = title;
+      btn.dataset.action = key;
+      btn.onclick = () => {{
+        const val = state.flight[key] ? 0 : 1;
+        if (key === "Stores") {{
+          state.flight.Stores = val;
+          btn.textContent = val ? "Fit stores" : "Clean wing";
+          state.dirty = true;
+          byId("hud-active-ctrl").textContent = val ? "Stores hidden" : "Stores fitted";
+        }} else {{
+          const input = host.querySelector('[data-flight="'+key+'"]');
+          input.value = val*100;
+          input.oninput();
+          btn.textContent = actions[key][val];
+        }}
+      }};
+      loads.appendChild(btn);
+    }}
+    host.appendChild(loads);
+  }}
+
   function renderControlsPanel() {{
     const host = document.getElementById("controls-list");
     host.innerHTML = "";
+    if (activeScene()?.nodes.some(n => n.motion?.group === "Slats")) return renderFlight(host);
     if (!PAYLOAD.controls.length) {{
       host.innerHTML = '<div class="card"><div class="ctrl-meta">Zero interactive <code>ocs_control_id</code> nodes declared on this asset class.</div></div>';
       return;
@@ -1521,6 +1662,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       state.controlValues[c.control_id] = defaultControlValue(c);
     }}
     state.selectedControlId = null;
+    state.flight = {{}};
     updateSceneWorldMatrices(activeScene());
     renderControlsPanel();
     document.getElementById("hud-active-ctrl").textContent = "Control: reset to defaults";
@@ -1528,6 +1670,66 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }});
 
   // ---------- Browser vs UE5 Comparison Panel ----------
+
+  const byId = id => document.getElementById(id);
+  const dialog = byId("large"), pair = byId("pair"), slider = byId("large-slider");
+  let second = false;
+  function setMode(mode) {{
+    pair.className = mode === "blink" ? (second ? "blink-b" : "blink-a") : mode;
+    dialog.querySelectorAll("[data-large]").forEach(b => {{
+      b.classList.toggle("active", b.dataset.large === mode);
+      b.setAttribute("aria-pressed", b.dataset.large === mode);
+    }});
+    slider.hidden = mode !== "wipe";
+    byId("compare-hint").textContent = mode === "blink"
+      ? (second ? "B · UE5" : "A · Browser") + "  /  Space to flip"
+      : mode === "wipe" ? "Drag across the image or use the slider. Space to flip." : "Space to flip between A and B";
+  }}
+  function expand() {{
+    if (!state.slotAImg) captureSlotA();
+    pair.querySelectorAll("img").forEach((img,i) => {{
+      img.src = (i ? state.slotBImg : state.slotAImg) || state.slotAImg;
+    }});
+    pair.lastElementChild.hidden = !state.slotBImg;
+    dialog.querySelector(".large-actions").hidden = !state.slotBImg;
+    second = false;
+    setMode(state.slotBImg ? state.compareMode : "blink");
+    if (!state.slotBImg) byId("compare-hint").textContent = "UE5 capture pending";
+    dialog.showModal();
+  }}
+  function flip() {{
+    if (!state.slotBImg) return;
+    second = !second;
+    setMode("blink");
+  }}
+  function setCut(value) {{
+    slider.value = value;
+    pair.style.setProperty("--cut", slider.value + "%");
+  }}
+  function dragCut(e) {{
+    if (!pair.classList.contains("wipe")) return;
+    const rect = pair.getBoundingClientRect();
+    setCut(100*(e.clientX-rect.left)/rect.width);
+  }}
+  pair.addEventListener("pointerdown", e => {{
+    e.preventDefault();
+    pair.setPointerCapture(e.pointerId);
+    dragCut(e);
+  }});
+  pair.addEventListener("pointermove", e => {{ if (pair.hasPointerCapture(e.pointerId)) dragCut(e); }});
+  slider.addEventListener("input", () => setCut(slider.value));
+  dialog.querySelectorAll("[data-large]").forEach(b => b.onclick = () => setMode(b.dataset.large));
+  byId("quick-compare").hidden = !state.slotBImg;
+  byId("quick-compare").onclick = byId("expand-large").onclick = expand;
+  byId("compare-stage").addEventListener("click", e => {{ if (e.target.closest("img,.compare-box,.wipe-wrap")) expand(); }});
+  byId("flip").onclick = flip;
+  byId("close-large").onclick = () => dialog.close();
+  dialog.addEventListener("keydown", e => {{
+    if (e.code === "Space" && !e.repeat) {{ e.preventDefault(); flip(); }}
+  }});
+  byId("restore-pair").hidden = !PAYLOAD.browser_shot;
+  byId("restore-pair").onclick = () => {{ state.slotAImg = PAYLOAD.browser_shot; renderCompareStage(); }};
+
   function renderCompareStage() {{
     const stage = document.getElementById("compare-stage");
     const wipeCtrl = document.getElementById("wipe-control");
@@ -1540,12 +1742,13 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       stage.innerHTML = `
         <div class="wipe-wrap">
           <img class="base" src="${{state.slotBImg}}" alt="UE5 Interchange Render" />
-          <div class="wipe-overlay" id="wipe-overlay" style="width:${{pct}}%;">
+          <div class="wipe-overlay" id="wipe-overlay">
             <img src="${{state.slotAImg}}" alt="Browser WebGL2 Render" />
           </div>
           <span class="compare-tag">Slot A · WebGL2</span>
-          <span class="compare-tag ue5" style="left:auto;right:5px;">Slot B · UE5</span>
+          <span class="compare-tag ue5 right-tag">Slot B · UE5</span>
         </div>`;
+      document.getElementById("wipe-overlay").style.setProperty("--right", (100-pct)+"%");
     }} else {{
       wipeCtrl.style.display = "none";
       const slotAHtml = state.slotAImg
@@ -1572,7 +1775,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     const pct = Number(e.target.value);
     document.getElementById("wipe-pct").textContent = `${{pct}}%`;
     const ov = document.getElementById("wipe-overlay");
-    if (ov) ov.style.width = `${{pct}}%`;
+    if (ov) ov.style.setProperty("--right", (100-pct)+"%");
   }});
   function captureSlotA() {{
     drawFrame();
@@ -1654,7 +1857,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     kv.innerHTML = rows.map(([k, v]) => `<div class="kv-k">${{k}}</div><div class="kv-v">${{v}}</div>`).join("");
     const dispEl = document.getElementById("meta-displays");
     dispEl.innerHTML = PAYLOAD.displays.length
-      ? PAYLOAD.displays.map((d) => `<span class="badge ok" style="margin:2px;">${{d}}</span>`).join("")
+      ? PAYLOAD.displays.map((d) => `<span class="badge ok">${{d}}</span>`).join("")
       : '<span class="ctrl-meta">0 display materials (valid for 0-MFD analog cockpits, sub-panels &amp; exterior assets)</span>';
     document.getElementById("meta-copyright").textContent = PAYLOAD.copyright || "(missing glTF asset.copyright)";
   }}
@@ -1688,12 +1891,108 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   canvas.addEventListener("wheel", (e) => {{
     e.preventDefault();
     const factor = e.deltaY > 0 ? 1.12 : 0.89;
-    state.orbitDist = Math.max(0.12, Math.min(80.0, state.orbitDist * factor));
+    state.orbitDist = Math.max(0.04, Math.min(80.0, state.orbitDist * factor));
     state.dirty = true;
   }}, {{ passive: false }});
 
+  // ---------- Free-Fly Keyboard Navigation (WASD / QE / ZX) ----------
+  const FLY_KEYS = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "KeyQ", "KeyE", "KeyZ", "KeyX"]);
+  const keysDown = new Set();
+  let flyShift = false;
+  let flyAlt = false;
+  let lastLoopMs = performance.now();
+
+  function isTypingTarget(el) {{
+    if (!el) return false;
+    if (el.isContentEditable) return true;
+    if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") return true;
+    if (el.tagName === "INPUT") {{
+      const t = (el.type || "text").toLowerCase();
+      return !["range", "checkbox", "radio", "button", "submit", "reset"].includes(t);
+    }}
+    return false;
+  }}
+
+  window.addEventListener("keydown", (e) => {{
+    flyShift = e.shiftKey;
+    flyAlt = e.altKey;
+    if (e.ctrlKey || e.metaKey) return;
+    if (dialog && dialog.open) return;
+    if (isTypingTarget(e.target)) return;
+    if (FLY_KEYS.has(e.code)) {{
+      e.preventDefault();
+      keysDown.add(e.code);
+    }}
+  }});
+  window.addEventListener("keyup", (e) => {{
+    flyShift = e.shiftKey;
+    flyAlt = e.altKey;
+    keysDown.delete(e.code);
+  }});
+  window.addEventListener("blur", () => {{
+    keysDown.clear();
+    flyShift = false;
+    flyAlt = false;
+  }});
+  document.addEventListener("visibilitychange", () => {{
+    if (document.hidden) {{
+      keysDown.clear();
+      flyShift = false;
+      flyAlt = false;
+    }}
+  }});
+
+  function stepFreeFly(dt) {{
+    if (!keysDown.size || !activeScene()) return;
+    if (dialog && dialog.open) {{
+      keysDown.clear();
+      return;
+    }}
+    const sc = activeScene();
+    const speedMult = flyShift ? 3.0 : (flyAlt ? 0.25 : 1.0);
+    const turnMult = flyShift ? 1.8 : (flyAlt ? 0.35 : 1.0);
+    const moveSpeed = Math.max(0.35, Math.min(8.0, (sc.radius || 2.0) * 0.65)) * speedMult;
+    const turnSpeed = 1.35 * turnMult;
+
+    const turnDir = (keysDown.has("KeyQ") ? 1 : 0) - (keysDown.has("KeyE") ? 1 : 0);
+    const cp = Math.cos(state.orbitPitch), sp = Math.sin(state.orbitPitch);
+    if (turnDir !== 0) {{
+      const cy0 = Math.cos(state.orbitYaw), sy0 = Math.sin(state.orbitYaw);
+      const eyeX = state.target[0] + state.orbitDist * cp * sy0;
+      const eyeY = state.target[1] + state.orbitDist * sp;
+      const eyeZ = state.target[2] + state.orbitDist * cp * cy0;
+      state.orbitYaw += turnDir * turnSpeed * dt;
+      const cy1 = Math.cos(state.orbitYaw), sy1 = Math.sin(state.orbitYaw);
+      state.target[0] = eyeX - state.orbitDist * cp * sy1;
+      state.target[1] = eyeY - state.orbitDist * sp;
+      state.target[2] = eyeZ - state.orbitDist * cp * cy1;
+      state.dirty = true;
+    }}
+
+    const fwdIn = (keysDown.has("KeyW") ? 1 : 0) - (keysDown.has("KeyS") ? 1 : 0);
+    const strafeIn = (keysDown.has("KeyD") ? 1 : 0) - (keysDown.has("KeyA") ? 1 : 0);
+    const vertIn = (keysDown.has("KeyZ") ? 1 : 0) - (keysDown.has("KeyX") ? 1 : 0);
+    if (fwdIn !== 0 || strafeIn !== 0 || vertIn !== 0) {{
+      const cy = Math.cos(state.orbitYaw), sy = Math.sin(state.orbitYaw);
+      const mx = (-cp * sy) * fwdIn + cy * strafeIn;
+      const my = (-sp) * fwdIn + vertIn;
+      const mz = (-cp * cy) * fwdIn + (-sy) * strafeIn;
+      const mlen = Math.hypot(mx, my, mz);
+      if (mlen > 1e-6) {{
+        const step = (moveSpeed * dt) / mlen;
+        state.target[0] += mx * step;
+        state.target[1] += my * step;
+        state.target[2] += mz * step;
+        state.dirty = true;
+      }}
+    }}
+  }}
+
   // ---------- Render Loop ----------
   function lightingParams() {{
+    if (tiger && state.lightMode === "noon") return {{
+      sunDir:[-.63,.78,-.39],sunCol:[2.76,2.7,2.65],skyCol:[.76,.83,.91],gndCol:[.39,.4,.42],glint:.25
+    }};
     if (state.lightMode === "overcast") {{
       return {{
         sunDir: [0.25, 0.95, 0.18], sunCol: [0.75, 0.80, 0.86],
@@ -1751,11 +2050,13 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       state.target[2] + state.orbitDist * cp * cy,
     ];
     const view = mat4LookAt(eye, state.target, [0, 1, 0]);
-    const fovDeg = (state.camPreset === "pilot" || state.camPreset === "wso") ? 68 : 50;
-    const proj = mat4Perspective((fovDeg * Math.PI) / 180, w / h, 0.02, 200.0);
+    const fovDeg = tiger ? Math.max(30, 2 * Math.atan(.476 * h/w) * 180/Math.PI) : (state.camPreset === "pilot" || state.camPreset === "wso") ? 68 : 50;
+    const zNear = (sc.radius && sc.radius < 2.5) ? 0.005 : 0.02;
+    const proj = mat4Perspective((fovDeg * Math.PI) / 180, w / h, zNear, 200.0);
 
     gl.viewport(0, 0, w, h);
-    gl.clearColor(0.035, 0.055, 0.08, 1.0);
+    if (tiger) gl.clearColor(.285,.34,.398,1);
+    else gl.clearColor(0.035, 0.055, 0.08, 1.0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LESS);
@@ -1766,7 +2067,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     gl.uniformMatrix4fv(gl.getUniformLocation(gridProg, "u_proj"), false, proj);
     gl.uniform4f(gl.getUniformLocation(gridProg, "u_col"), 0.14, 0.22, 0.28, 0.65);
     gl.bindVertexArray(gridVao);
-    gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
+    if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
 
     const light = lightingParams();
     gl.useProgram(pbrProg);
@@ -1806,7 +2107,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         gl.depthMask(false);
       }}
       for (const nd of sc.nodes) {{
-        if (nd.mesh < 0) continue;
+        if (nd.mesh < 0 || (state.flight.Stores && nd.motion?.group === "Stores")) continue;
         const cid = nd.extras?.ocs_control_id;
         const isSel = cid && cid === state.selectedControlId ? 1.0 : 0.0;
         const isLamp = cid && nd.extras?.ocs_control_kind === "indicator_lamp";
@@ -1874,7 +2175,11 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     updateHud();
   }}
 
-  function loop() {{
+  function loop(now) {{
+    const tNow = typeof now === "number" ? now : performance.now();
+    const dt = Math.min(0.05, Math.max(0.0, (tNow - lastLoopMs) / 1000));
+    lastLoopMs = tNow;
+    stepFreeFly(dt);
     if (state.dirty) {{
       state.dirty = false;
       drawFrame();
@@ -1912,6 +2217,12 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 </body>
 </html>
 """
+    def digest(tag):
+        source = page.split(f"<{tag}>", 1)[1].split(f"</{tag}>", 1)[0]
+        return base64.b64encode(hashlib.sha256(source.encode()).digest()).decode()
+    policy = ("default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; media-src data:; "
+              f"script-src 'sha256-{digest('script')}'; style-src 'sha256-{digest('style')}'")
+    return page.replace("__CSP__", policy, 1)
 
 
 def main() -> int:
