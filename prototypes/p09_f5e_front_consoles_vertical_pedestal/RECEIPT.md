@@ -2,16 +2,16 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-09` (base `main` @ `0f31eae`)
-- **Completed (UTC)**: `2026-12-17T04:49:17+00:00`
+- **Completed (UTC)**: `2026-12-17T04:56:26+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6633.0 KB)
+- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6498.5 KB)
 
 ## Plain-English Summary
-Reshaped the three oxygen switches with round hubs, slim straight blades, filleted shoulders and flush tips.
+Lowered the three oxygen switches by 4.6 mm and fitted their recesses so the hubs stay seated throughout travel.
 
 ## Owner Notes & Findings
-Only the three switch meshes changed from ab85f16. All other geometry, materials, textures, pivots and 145 control bindings are unchanged. All seven switch stops, three tip picks, 235 switch clearance checks and 25,970 guard checks passed. The GLB has 64,962 triangles, 26 static primitives, six textures and 4,489,152 bytes. Reviewed offline in the browser.
+The visible blade profiles, all 145 bindings and all 15 mounting transforms are preserved. Local pockets in the backing and right rail keep the drums clear. The flat underside remained at least 1.09 mm below the face across 1,163 sampled poses. All seven stops, three tip picks and 25,970 guard checks passed. The 4,498,824-byte GLB has 64,962 triangles, 26 static primitives and six textures. Reviewed offline in the browser.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

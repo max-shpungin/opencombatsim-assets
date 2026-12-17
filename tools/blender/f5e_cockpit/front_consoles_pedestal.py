@@ -668,55 +668,94 @@ class Panel:
                 .6, g.BONE, basis=twist(-37))
 
 
-def rocker_wells(p, centers):
-    """Replace the flat top polygon with a continuous face around three inset wells."""
-    g, mesh = p.g, p.face.data
+ROCKER_RADIUS = 12.65
+ROCKER_INSET = 4.15  # spindle depth below the engraved surface, mm
+
+
+def rocker_wells(p, console, slots):
+    """Fit the mouths to the drums and continue the wells through the hidden plates."""
+    g = p.g
+    # At the face, allow only a hairline seam. Below it the wall follows
+    # the tangent to the hub so its widest section can rotate freely.
+    chord = (ROCKER_RADIUS**2 - ROCKER_INSET**2)**.5
+    lip = chord + .05
+    throat = lip + 5.5*ROCKER_INSET/chord
+    for (x, y), width in slots:
+        d = np.maximum(abs(p.t.x-x)-width/2, abs(p.t.z-y)-lip)
+        p.t.ao *= 1-.76*np.exp(-np.maximum(d, 0)/1.25)
+
+    def rings(bm, z, half_length, offset):
+        return [[bm.verts.new((offset.x+(x+u)*MM, offset.y+(y+v)*MM, z))
+                 for u, v in g.rect(width+.1, 2*half_length)] for (x, y), width in slots]
+
+    def cut(bm, face, half_length, offset):
+        # Constrain the four corners of every opening. Only the exposed
+        # face needs its original engraving coordinates projected back.
+        index = face.material_index
+        outer = list(face.verts)
+        if face.normal.z < 0:
+            outer.reverse()
+        holes = rings(bm, outer[0].co.z, half_length, offset)
+        bm.faces.remove(face)
+        verts = outer + [v for hole in holes for v in hole]
+        rectangles = [list(range(i, i+4)) for i in range(0, len(verts), 4)]
+        _, _, triangles, sources, _, regions = delaunay_2d_cdt(
+            [v.co.xy for v in verts], [], rectangles, 0, 1e-7)
+        for tri, region in zip(triangles, regions):
+            if region != [0]:
+                continue
+            f = bm.faces.new([verts[sources[i][0]] for i in tri])
+            f.material_index = index
+            if index == 3:
+                for loop in f.loops:
+                    v = loop.vert.co
+                    loop[bm.loops.layers.uv.active].uv = p.t.uv(v.x/MM, v.y/MM)
+        return holes
+
+    def bridge(bm, upper, lower, material):
+        for a, b in zip(upper, lower):
+            for i in range(4):
+                bm.faces.new((a[i], a[i-1], b[i-1], b[i])).material_index = material
+
+    def finish(bm, mesh):
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        assert all(e.is_manifold for e in bm.edges)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.update()
+
+    mesh = p.face.data
     mesh.materials.append(g.DARK)
-    mesh.materials.append(g.RUBBER)
     bm = bmesh.new()
     bm.from_mesh(mesh)
-    top, = [face for face in bm.faces if face.material_index == 3]
-    plane = top.verts[0].co.z
-    outlines = [list(top.verts)]
-    bm.faces.remove(top)
-    for x, y in centers:
-        # A narrow bevel turns down into the throat above the recessed floor.
-        rings = [[bm.verts.new(((x+u)*MM, (y+v)*MM, plane+z*MM))
-                  for u, v in g.rect(w, h)]
-                 for w, h, z in ((12.4, 29, 0), (11.1, 27.7, -.65), (11.1, 27.7, -4.9))]
-        outlines.append(rings[0])
-        for a, b in zip(rings, rings[1:]):
-            for i in range(4):
-                bm.faces.new((a[i], a[i-1], b[i-1], b[i])).material_index = 4
-        bm.faces.new(rings[-1]).material_index = 5
-        d = np.maximum(abs(p.t.x-x)-6.2, abs(p.t.z-y)-14.5)
-        p.t.ao *= 1-.76*np.exp(-np.maximum(d, 0)/1.25)
-    uv = bm.loops.layers.uv.active
-    verts = [v for ring in outlines for v in ring]
-    # Constrain each rim so collinear corners on adjacent slots cannot
-    # produce zero-area triangles. Region zero is the original face.
-    rectangles = [list(range(i, i+4)) for i in range(0, len(verts), 4)]
-    _, _, triangles, sources, _, regions = delaunay_2d_cdt(
-        [v.co.xy for v in verts], [], rectangles, 0, 1e-7)
-    for tri, region in zip(triangles, regions):
-        if region != [0]:
-            continue
-        face = bm.faces.new([verts[sources[i][0]] for i in tri])
-        face.material_index = 3
-        for loop in face.loops:
-            v = loop.vert.co
-            loop[uv].uv = p.t.uv(v.x/MM, v.y/MM)
-    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
-    assert all(e.is_manifold for e in bm.edges)
-    bm.to_mesh(mesh)
-    bm.free()
-    mesh.update()
+    zero = Vector((0, 0, 0))
+    # Cut both skins independently so each remains a closed solid.
+    for top, bottom in ((3, 0), (1, 1)):
+        front, = [f for f in bm.faces if f.material_index == top and f.normal.z > .999]
+        back, = [f for f in bm.faces if f.material_index == bottom and f.normal.z < -.999]
+        upper = cut(bm, front, lip if top == 3 else throat, zero)
+        lower = cut(bm, back, throat, zero)
+        bridge(bm, upper, lower, 4)
+    finish(bm, mesh)
+
+    # The rail lies flush against the backing. Pocket just the three
+    # footprints underneath the switches, leaving the rail datum intact.
+    bm = bmesh.new()
+    bm.from_mesh(console.data)
+    offset = p.root.location - console.parent.location
+    deck = max((f for f in bm.faces if f.normal.z > .999), key=lambda f: f.calc_area())
+    upper = cut(bm, deck, throat, offset)
+    lower = rings(bm, offset.z-11.1*MM, throat, offset)
+    bridge(bm, upper, lower, 0)
+    for ring in lower:
+        bm.faces.new(ring)
+    finish(bm, console.data)
 
 
-def oxygen_rocker(p, center, paint, width, arm, reach, swing):
+def oxygen_rocker(p, center, paint, width, arm, reach):
     """One molded lever, extruded along the spindle through the round hub."""
     g = p.g
-    radius, fillet, tip = 12.65, 3.45, 1.15
+    radius, fillet, tip = ROCKER_RADIUS, 3.45, 1.15
     # The shoulder circle is tangent to the drum and the straight blade.
     cy = arm/2 + fillet
     angle = acos(cy/(radius+fillet))
@@ -724,14 +763,10 @@ def oxygen_rocker(p, center, paint, width, arm, reach, swing):
     seam = reach-2.55
 
     def outline(inset):
-        # Relieve the hidden back of the hub to clear the existing well
-        # floor at both stops. Round the return into the circular rim.
-        a = radians(swing)
-        back = (10.2*sin(a)-5.13)/cos(a)
-        half = [(2.5, -4.38+inset), (10.2-inset, back+inset),
-                (12.05-inset, back+.92+inset)]
-        half += [((radius-inset)*cos(a), (radius-inset)*sin(a))
-                 for a in np.linspace(radians(5), angle, 6)]
+        # Carry the round surface below the lip even at the 22 degree stop.
+        # Only the concealed chord across the back of the drum is flat.
+        arc = [radians(-8), *np.linspace(radians(5), angle, 6)]
+        half = [((radius-inset)*cos(a), (radius-inset)*sin(a)) for a in arc]
         half += [(cy-(fillet+inset)*cos(a), cz-(fillet+inset)*sin(a))
                  for a in (2*angle/3, angle/3, 0)]
         if paint != g.BONE:
@@ -754,7 +789,7 @@ def oxygen_rocker(p, center, paint, width, arm, reach, swing):
             faces.append(rim[cut:-cut])
             del rim[cut+1:-cut-1]
 
-    blade = g.mesh_part(p.root, "Rocker", (*center, .45), verts, faces, paint, smooth=True)
+    blade = g.mesh_part(p.root, "Rocker", (*center, -ROCKER_INSET), verts, faces, paint, smooth=True)
     if paint != g.BONE:
         blade.data.materials.append(g.BONE)
         for face in blade.data.polygons:
@@ -763,7 +798,7 @@ def oxygen_rocker(p, center, paint, width, arm, reach, swing):
     return blade
 
 
-def oxygen_regulator(p):
+def oxygen_regulator(p, console):
     g = p.g
     p.label("OXYGEN REGULATOR", -18, 34, 3.9)
     p.label("PRESSURE DEMAND", -18, 27, 2.75)
@@ -778,17 +813,16 @@ def oxygen_regulator(p):
     shutter["ocs_lens_rgb"] = [.92, .94, .90]
     g.turn(flow, "Flow window", (0, 0, 0), [(5.67, .08), (5.67, .36)], shutter, n=16)
 
-    centers = [(-55, -19), (-10, -19), (53, -19)]
-    rocker_wells(p, centers)
     green = g.plain("Oxygen supply green", (.014, .115, .072), .34, .05)
     # Body width, blade thickness and pivot-to-tip reach in millimetres.
-    switches = (("emergency", g.RED, 8.55, 4.9, 28.3),
-                ("diluter", g.BONE, 8.9, 5.3, 30.2),
-                ("supply", green, 9.2, 6.1, 29.4))
-    for center, (role, paint, width, arm, reach) in zip(centers, switches):
+    switches = (((-55, -19), "emergency", g.RED, 8.55, 4.9, 28.3),
+                ((-10, -19), "diluter", g.BONE, 8.9, 5.3, 30.2),
+                ((53, -19), "supply", green, 9.2, 6.1, 29.4))
+    rocker_wells(p, console, [(center, width) for center, _, _, width, _, _ in switches])
+    for center, role, paint, width, arm, reach in switches:
         three = role == "emergency"
         span = 44.0 if three else 36.0
-        blade = oxygen_rocker(p, center, paint, width, arm, reach, span/2)
+        blade = oxygen_rocker(p, center, paint, width, arm, reach)
         bind(blade, f"oxygen_{role}_lever", "toggle_3pos" if three else "toggle_2pos", "x",
              span, "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
 
@@ -840,7 +874,7 @@ def consoles(atlas):
         base = g.pivot("Console_"+side, None, (x/MM, front-length/2, rail_top))
         section = [(-width/2, -2.5), (-width/2, -55), (-width/2+12, -76),
                    (width/2-12, -76), (width/2, -57), (width/2, -2.5)]
-        g.plate(base, "Console well", (0, 0, 0), section, length, g.TUB, 2, g.FRONT)
+        well = g.plate(base, "Console well", (0, 0, 0), section, length, g.TUB, 2, g.FRONT)
         for sign in (-1, 1):
             g.block(base, "Rolled rail", (sign*(width/2-2), 0, -5), (6, length, 10), g.DARK, 1)
             g.block(base, "Return", (sign*width/2, 0, -27), (1.6, length-14, 15), g.TUB, .45)
@@ -927,7 +961,7 @@ def consoles(atlas):
             p.finish()
             breakers(next_panel("Left breakers", 10), "28 VOLT DC", 3, 5)
         else:
-            oxygen_regulator(next_panel("Oxygen regulator", 9))
+            oxygen_regulator(next_panel("Oxygen regulator", 9), well)
             p = next_panel("Caution lights", 8)
             p.label("CAUTION", -42, 28, 3.75)
             p.label("LAMP TEST", 17, 28)
