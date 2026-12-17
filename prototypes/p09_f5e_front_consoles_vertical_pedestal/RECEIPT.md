@@ -1,17 +1,17 @@
 # Prototype Completion Receipt — P-09: Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-09` (base `main` @ `716fb9f`)
-- **Completed (UTC)**: `2026-12-16T22:49:16+00:00`
+- **Branch**: `proto/p-09` (base `main` @ `ffd570f`)
+- **Completed (UTC)**: `2026-12-17T01:45:19+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6481.4 KB)
+- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6499.1 KB)
 
 ## Plain-English Summary
-Sculpted the palm housing and recessed wheel pocket, refined the knurl, bezel and selector bars, and replaced floating stripes with flush two-tone enamel.
+Recessed the outboard thumbwheel and added a separate fluted cap on the inboard side of the palm bevel. Adjusted the review camera so both parts are visible and independently selectable.
 
 ## Owner Notes & Findings
-Only six meshes changed across the three requested assemblies. All 141 control bindings, 160 node transforms, five hollow guards, six texture images and click-picking code are preserved from 75547f9. Blender passed 25,970 clearance samples. The GLB uses 64,706 triangles, 28 static primitives and 4,460,332 bytes. The offline packet includes a WebGL close-up. This was a visual pass with no UE5 or FFI changes.
+Verified 142 control nodes with all 141 existing bindings, five guards, 15 mating transforms, six textures and picking code preserved from 86c971a. The wheel projects 3.78 to 3.91 mm above the rounded lips. The final GLB has 64,490 triangles, 28 static primitives and 4,458,492 bytes. All 25,970 guard checks passed. The offline browser preview includes a grip close-up. No UE5 or FFI changes.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

@@ -32,7 +32,7 @@ CAMERA = """
       upperR:  [[ .240,-.500,-.676],-.08,.065,.286,[.074,-.64,-.73,.44,-.398,-.615]],
       fuel:    [[-.351,-.551,-.673],.28,.16,.165,[-.44,-.64,-.73,-.26,-.504,-.615]],
       cabin:   [[.155,-.449,-.673],.14,.20,.178,[.074,-.51,-.73,.202,-.398,-.615]],
-      radar:   [[-.355,-.492,-.158],.52,1.12,.225,leftBounds],
+      radar:   [[-.355,-.492,-.166],.14,1.48,.245,leftBounds],
       lamps:   [[.355,-.508,-.486],0,1.43,.131,rightBounds],
       air:     [[.355,-.507,-.564],0,1.31,.151,rightBounds],
       trim:    [[-.355,-.505,.027],0,1.32,.249,leftBounds],
@@ -76,7 +76,7 @@ MOTION = """
             let fraction = kind === "toggle_3pos" ? (val-1)*.5 : val-.5;
             if (kind === "guard") fraction = val;
             else if (cid === "gear_handle") fraction = -val;
-            else if (cid === "flap_lever" || cid.startsWith("front_throttle_") ||
+            else if (cid === "flap_lever" || cid === "radar_tdc_slew_cap" || cid.startsWith("front_throttle_") ||
                      (kind === "toggle_2pos" && axis === "x") ||
                      ["uhf_function_knob","uhf_freq_mode_knob","tacan_mode_knob","radar_range_knob",
                       "radar_mode_knob","ale40_chaff_knob","ale40_flare_knob","external_stores_knob"].includes(cid))
@@ -179,7 +179,8 @@ CONTROLS = """
     if (/^(iff_|compass_|fuel_oxygen)/.test(key)) return "comm";
     if (/^(pitch_|yaw_|rudder_trim|anti_g)/.test(key)) return "trim";
     if (key.startsWith("front_") || key==="nose_strut_sw") return "power";
-    if (/^(radar_|ale40_|flare_jettison_)/.test(key)) return "radar";
+    // The palm and its child controls share this inspection angle.
+    if (key.startsWith("radar_") || /^(ale40_|flare_jettison_)/.test(key)) return "radar";
     if (/^(engine_start|fuel_shutoff|landing_taxi|armt_light)/.test(key)) return "fuel";
     if (/^(cabin_|canopy_defog|engine_heat|pitot_)/.test(key)) return "cabin";
     if (/^(batt_|generator_|ext_fuel|fuel_|crossfeed|canopy_jettison)/.test(key)) return "upperR";
@@ -213,7 +214,8 @@ CONTROLS = """
         return labels.map((label,index)=>[index,label]);
       }
       case "axis_lever":
-        if (key.startsWith("oxygen_") || key==="radar_tdc_hand_ctrl") return [[0,"Aft"],[.5,"Center"],[1,"Fwd"]];
+        if (key.startsWith("oxygen_") || key==="radar_tdc_hand_ctrl" || key==="radar_tdc_slew_cap")
+          return [[0,"Aft"],[.5,"Center"],[1,"Fwd"]];
         return null;
       case "rotary":
         if (key==="uhf_function_knob") return [[0,"OFF"],[.33,"MAIN"],[.67,"BOTH"],[1,"ADF"]];
@@ -289,7 +291,8 @@ CONTROLS = """
 
   function renderControlsPanel() {
     const host=document.getElementById("controls-list");
-    const first=["master_arm_guard","master_arm_sw","radar_tdc_hand_ctrl","radar_acq_btn","radar_elev_wheel",
+    const first=["master_arm_guard","master_arm_sw","radar_tdc_hand_ctrl","radar_tdc_slew_cap",
+                 "radar_acq_btn","radar_elev_wheel",
                  "radar_range_knob","radar_mode_knob","flare_jettison_guard","flare_jettison_sw",
                  "caution_lamp_test_btn","cabin_press_guard","cabin_press_ram_dump_sw","fuel_shutoff_l_guard",
                  "fuel_shutoff_l_sw","fuel_shutoff_r_guard","fuel_shutoff_r_sw","canopy_jettison_handle",

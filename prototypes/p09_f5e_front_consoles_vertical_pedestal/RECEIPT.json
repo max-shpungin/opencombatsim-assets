@@ -4,20 +4,20 @@
   "title": "Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)",
   "asset_class": "cockpit",
   "branch": "proto/p-09",
-  "base_main_sha": "716fb9f",
-  "completed_utc": "2026-12-16T22:49:16+00:00",
+  "base_main_sha": "ffd570f",
+  "completed_utc": "2026-12-17T01:45:19+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
-  "review_packet_bytes": 6636957,
-  "summary": "Sculpted the palm housing and recessed wheel pocket, refined the knurl, bezel and selector bars, and replaced floating stripes with flush two-tone enamel.",
-  "owner_notes": "Only six meshes changed across the three requested assemblies. All 141 control bindings, 160 node transforms, five hollow guards, six texture images and click-picking code are preserved from 75547f9. Blender passed 25,970 clearance samples. The GLB uses 64,706 triangles, 28 static primitives and 4,460,332 bytes. The offline packet includes a WebGL close-up. This was a visual pass with no UE5 or FFI changes.",
+  "review_packet_bytes": 6655058,
+  "summary": "Recessed the outboard thumbwheel and added a separate fluted cap on the inboard side of the palm bevel. Adjusted the review camera so both parts are visible and independently selectable.",
+  "owner_notes": "Verified 142 control nodes with all 141 existing bindings, five guards, 15 mating transforms, six textures and picking code preserved from 86c971a. The wheel projects 3.78 to 3.91 mm above the rounded lips. The final GLB has 64,490 triangles, 28 static primitives and 4,458,492 bytes. All 25,970 guard checks passed. The offline browser preview includes a grip close-up. No UE5 or FFI changes.",
   "validator_summary": {
     "asset_id": "f5e_front_consoles_pedestal",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 \u00b7 Front consoles and pedestal \u00b7 USAF 1986",
     "primary_file": "f5e_front_consoles_pedestal.glb",
-    "file_bytes": 4460332,
+    "file_bytes": 4458492,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -1082,6 +1082,15 @@
           "seat_id": 0,
           "axis": "x",
           "range_deg": 16.0,
+          "detents": "0.0,0.5,1.0"
+        },
+        "radar_tdc_slew_cap": {
+          "node_name": "radar_tdc_slew_cap",
+          "control_id": "radar_tdc_slew_cap",
+          "control_kind": "axis_lever",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 14.0,
           "detents": "0.0,0.5,1.0"
         },
         "rudder_pedal_adjust": {
@@ -7146,9 +7155,9 @@
         {
           "name": "radar_elev_wheel",
           "translation": [
-            0.016499996,
-            0.036500007,
-            -0.029
+            -0.011000007,
+            0.032521993,
+            -0.025022
           ],
           "rotation": [
             0.0,
@@ -7171,7 +7180,37 @@
           "control_id": "radar_elev_wheel",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 636
+          "triangle_count": 284
+        },
+        {
+          "name": "radar_tdc_slew_cap",
+          "translation": [
+            0.0119999945,
+            0.037705094,
+            -0.0302051
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.165,
+            0.181,
+            0.197,
+            1.0
+          ],
+          "material_name": "Knurled gray aluminum",
+          "control_id": "radar_tdc_slew_cap",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 396
         },
         {
           "name": "radar_tdc_hand_ctrl",
@@ -7201,7 +7240,7 @@
           "control_id": "radar_tdc_hand_ctrl",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 3168
+          "triangle_count": 2784
         },
         {
           "name": "radar_tdc_hand_ctrl",
@@ -7292,6 +7331,36 @@
           "seat_id": 0,
           "primitive_index": 3,
           "triangle_count": 336
+        },
+        {
+          "name": "radar_tdc_hand_ctrl",
+          "translation": [
+            -0.38400003,
+            -0.5064,
+            -0.19473751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.033,
+            0.036,
+            0.041,
+            1.0
+          ],
+          "material_name": "Black oxide steel",
+          "control_id": "radar_tdc_hand_ctrl",
+          "seat_id": 0,
+          "primitive_index": 4,
+          "triangle_count": 124
         },
         {
           "name": "cabin_press_guard",
@@ -8795,7 +8864,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 64706,
+      "total_triangles": 64490,
       "texture_count": 6,
       "max_texture_dim": 4096,
       "node_names": [
@@ -8927,6 +8996,7 @@
         "radar_range_knob",
         "radar_acq_btn",
         "radar_elev_wheel",
+        "radar_tdc_slew_cap",
         "radar_tdc_hand_ctrl",
         "cabin_press_guard",
         "cabin_press_ram_dump_sw",

@@ -470,33 +470,47 @@ class Panel:
     def palm_casting(self, ctrl):
         """Loft transverse stations with the wheel well in the cage itself."""
         g = self.g
-        wheel = (16.5, 29.0, 36.5)
+        # One face frame for both pieces. Local Y runs down the slope,
+        # local Z points out of the casting, and X stays transverse.
+        bevel = Matrix.Rotation(radians(-45), 3, "X")
+        face_center = Vector((0, 29.3, 36.8))
+        # Subdivision rounds the two lips about 0.3 mm below this plane.
+        wheel_x, wheel_radius, exposure = -11.0, 9.65, 3.6
+        wheel = face_center + bevel @ Vector((wheel_x, 0, exposure-wheel_radius))
         # Width stations, fore/aft fullness, crown height, pocket depth.
         # Tighter pairs support the end fillets and the two rolled lips.
         stations = [
             (-26.0, .72, .60, 0), (-25.8, .911, .81, 0), (-23.6, .981, .96, 0),
-            (-17, 1.004, 1.043, 0), (-4, 1.018, 1.088, 0), (6, 1.012, 1.069, 0),
-            (10.9, 1.005, 1.044, 0), (12.0, 1.003, 1.037, 0), (12.1, 1.003, 1.036, 1),
-            (12.9, 1.001, 1.030, 1), (20.1, .983, .967, 1), (20.9, .981, .958, 1),
-            (21.0, .98, .957, 0), (22.1, .976, .945, 0), (24.8, .945, .90, 0),
+            (wheel_x-5.8, 1.004, 1.045, 0), (wheel_x-4.5, 1.006, 1.052, 0),
+            (wheel_x-4.4, 1.006, 1.053, 1), (wheel_x-3.5, 1.008, 1.058, 1),
+            (wheel_x+3.5, 1.017, 1.085, 1), (wheel_x+4.4, 1.017, 1.087, 1),
+            (wheel_x+4.5, 1.017, 1.087, 0), (wheel_x+5.8, 1.018, 1.088, 0),
+            (9.5, 1.008, 1.055, 0), (23.5, .967, .928, 0),
             (26.1, .848, .80, 0), (26.2, .66, .62, 0)]
-        # Coordinates along the bevel and normal to it. The two sides of
-        # the recess share the same transverse sections as the palm dome.
-        well = [(-13.2, 0), (-11.65, 0), (-11.45, 4), (-9.25, 8.1),
-                (-5.4, 11.25), (0, 12.6), (5.4, 11.25), (9.25, 8.1),
-                (11.45, 4), (11.65, 0), (13.2, 0)]
+        # Distance along the face, along the pocket, and into the pocket.
+        # Only the recessed stations widen beneath the rolled edge.
+        side = [(13.2, 13.2, 0), (9.65, 9.2, 0), (8.7, 11.2, 7.2),
+                (6.8, 9.6, 13.25), (3.7, 5.4, 16.4)]
+        well = [(-u, -v, d) for u, v, d in side] + [(0, 0, 17.5)] + side[::-1]
         rings = []
         for x, fullness, crown, recess in stations:
             section = [(-35, .12), (-39.5, .24), (-41, 4), (-41.6, 21),
                        (-38, 33), (-28, 43.2), (-14, 48), (4, 49.6), (15, 48.5)]
-            for along, depth in well:
-                inset = depth * recess
-                section.append((wheel[1]+(along-inset)*2**-.5, wheel[2]-(along+inset)*2**-.5))
+            # Blend the common face into the crown at its outer shoulders.
+            bevel_start = len(section)
+            for surface, pocket, depth in well:
+                along = pocket if recess else surface
+                _, y, z = face_center + bevel @ Vector((0, along, -depth*recess))
+                section.append((y, z))
             section.extend([(39.8, 21.8), (40.3, 5), (39.2, .2), (34, .12)])
             ring = []
-            for y, z in section:
+            for index, (y, z) in enumerate(section):
                 flank = x*(1-.075*max(0, 1-z/18) - .042*max(0, -y/40)**2)
-                ring.append(Vector((flank, y*fullness, 22+(z-22)*crown))*MM)
+                blend = 1.0
+                if bevel_start <= index < bevel_start+len(well):
+                    blend = max(0, (abs(x)-22)/4.2)
+                ring.append(Vector((flank, y + blend*y*(fullness-1),
+                                    z + blend*(z-22)*(crown-1)))*MM)
             rings.append(ring)
         enamel = g.plain("Palm casting enamel", (.012, .0135, .016), .44, .17)
         palm = loft_station_profiles("Palm housing", rings, subd_levels=1, material=enamel, parent=ctrl)
@@ -527,10 +541,37 @@ class Panel:
                      (2.74, 4.72), (1.36, 4.9), (.35, 4.94)], red)
         acq["ocs_travel_mm"] = -1.8
         bind(acq, "radar_acq_btn", "momentary", "x", 0, "0.0,1.0", "pushbutton_momentary")
-        elev = self.thumbwheel(ctrl, wheel, n=32, tooth=.28)
+        gray = g.plain("Knurled gray aluminum", (.165, .181, .197), .35, .44)
+        elev = self.thumbwheel(ctrl, wheel, gray, radius=wheel_radius, n=24, tooth=.28)
         bind(elev, "radar_elev_wheel", "rotary", "x", 180.0, "0.0,1.0", "rotary_smooth")
 
-    def thumbwheel(self, ctrl, center, *, n, tooth):
+        # The collar is part of the casting. Bake the slope into the
+        # disc vertices so its separate pivot retains the original X axis.
+        seat = face_center + Vector((12, 0, 0))
+        g.turn(ctrl, "Slew collar", seat, [(7.55, -1.4), (7.55, 1.06),
+               (5.3, 1.46), (4.5, 3.6)], g.DARK, bevel, n=16)
+        flutes = 20
+        count = 2*flutes
+        profile = [(7.25, 1.3, 0), (8, 1.96, .49), (8, 7.06, .49),
+                   (7.29, 7.8, 0), (2.9, 7.26, 0)]
+        vertices = []
+        for radius, height, relief in profile:
+            for i in range(count):
+                a = radians(360*i/count)
+                r = radius - (i%2)*relief
+                vertices.append(bevel @ Vector((r*cos(a), r*sin(a), height)))
+        cap = g.mesh_part(ctrl, "radar_tdc_slew_cap", seat + bevel.col[2]*1.28, vertices,
+                          g.strip_faces(count, len(profile)), gray, smooth=True)
+        # Keep flute highlights out of the shallow dish.
+        for face in cap.data.polygons:
+            if count <= min(face.vertices) < 2*count:
+                face.use_smooth = False
+        for edge in cap.data.edges:
+            if all(3*count <= v < 4*count for v in edge.vertices):
+                edge.use_edge_sharp = True
+        bind(cap, "radar_tdc_slew_cap", "axis_lever", "x", 14.0, "0.0,0.5,1.0", "axis_mechanical")
+
+    def thumbwheel(self, ctrl, center, gray, *, radius, n, tooth):
         # Keep each end perfectly circular. Only the central tread gets
         # a valley halfway between consecutive stations of the rim.
         g = self.g
@@ -546,16 +587,14 @@ class Panel:
             return [start+i for i in range(count)]
 
         def end_face(side):
-            inner = ring(side*3.37, 6.85)
-            lip = ring(side*3.6, 7.36)
+            # The deep well hides the hub. A single circular face meets
+            # the chamfer without the extra two rings of the exposed hub.
             edge = ring(side*3.6, 8.94)
-            tread = ring(side*3.0, 9.65, True)
-            faces.append(inner)
+            tread = ring(side*3.0, radius, True)
+            faces.append(edge)
             for i in range(n):
                 j = (i+1) % n
-                faces.extend([(inner[i], inner[j], lip[j], lip[i]),
-                              (lip[i], lip[j], edge[j], edge[i]),
-                              (edge[i], edge[j], tread[2*i+1]),
+                faces.extend([(edge[i], edge[j], tread[2*i+1]),
                               (edge[i], tread[2*i+1], tread[2*i]),
                               (edge[j], tread[2*j], tread[2*i+1])])
             return tread
@@ -564,7 +603,6 @@ class Panel:
         for i in range(2*n):
             j = (i+1) % (2*n)
             faces.append((left[i], left[j], right[j], right[i]))
-        gray = g.plain("Knurled gray aluminum", (.165, .181, .197), .35, .44)
         wheel = g.mesh_part(ctrl, "radar_elev_wheel", center, vertices, faces, gray)
         # Smooth the triangular transition to the circular end faces only.
         # Keep a sharp normal break between consecutive flutes.
