@@ -1,0 +1,755 @@
+"""F-5E front shell and running gear. All shop dimensions below are mm at the local eye.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+
+Use build_tub_canopy_pedals(parent, seat_id=0). For tandem layouts build a second
+station with seat_id=1 and reuse the first station's materials. The two bulkhead
+limits are local Y in metres. The rear station omits the single-seat windscreen
+and canopy by default so the tandem installation can supply its own glazing.
+"""
+from math import cos, sin, pi, radians, tau
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Vector
+
+from . import (DESIGN_EYE_FRONT_M, DESIGN_EYE_REAR_M, GLARESHIELD_LIP_Z_M,
+               MAIN_PANEL_Y_M, CONSOLE_LEFT_X_M, CONSOLE_RIGHT_X_M, CONSOLE_TOP_Z_M,
+               RUDDER_PEDAL_PLANE_Y_M)
+from ocs_loft.subd_cage import loft_station_profiles
+from ocs_mil_std import load_mil_std_specs
+from ocs_mil_std.controls import build_ms24523_toggle, stamp_ocs_control_extras
+from ocs_mil_std.panels import ms25212_panel_dimensions_mm
+from ocs_mil_std.pbr_bake import (heightfield_to_opengl_normal_rgb8, pack_orm_rgb8,
+                                  verify_normal_concavity, write_rgb8_png)
+from ocs_mil_std.typography import draw_ms33558_text
+
+MM = .001
+SILL = -218
+HINGE = -300
+JOINT = MAIN_PANEL_Y_M / MM - 148
+PEDAL = RUDDER_PEDAL_PLANE_Y_M / MM
+PLANE = MAIN_PANEL_Y_M / MM
+LIP = GLARESHIELD_LIP_Z_M / MM
+GRAY, BLACK, RUBBER, STEEL, ALLOY, GRIP, SHADOW, TRIM = range(8)
+# Each tile rectangle is inset by a further eight texels for its gutter.
+RECT = {i: (256*i, 0, 256, 256) for i in range(8)}
+RECT.update(fin=(0,256,752,816), placard=(752,256,768,368),
+            card=(1520,256,528,320), light=(1520,576,288,496),
+            screw=(1808,576,240,240), latch=(1808,816,240,256),
+            service=(752,624,768,448), floor=(0,1072,1088,976),
+            sheet=(1088,1072,960,976))
+
+
+def tile_uv(key, u, v):
+    x, y, w, h = RECT[key]
+    return ((x+9+(w-18)*u)/2048, 1-(y+h-9-(h-18)*v)/2048)
+
+
+def paint_atlas():
+    """Independent, edge-padded top-down tiles. Relief is signed millimetres."""
+    verify_normal_concavity()
+    rgb, orm, normal = [np.empty((2048, 2048, 3), 'B') for _ in range(3)]
+    finishes = load_mil_std_specs()['finishes_ams_std_595']['finishes']
+    def color(name):
+        return tuple(bytes.fromhex(finishes[name]['srgb_hex'][1:]))
+    gull, flat = color('FS_36231_DARK_GULL_GRAY'), color('FS_37038_INSIGNIA_FLAT_BLACK')
+    paint = [(gull,.62,.08), (flat,.68,.02), ((16,19,22),.83,.0), ((165,169,170),.33,.87),
+             ((150,154,155),.46,.54), ((30,27,28),.32,.04), ((40,45,49),.56,.26),
+             ((111,119,125),.52,.2)]
+    rng = np.random.default_rng(510)
+    fleck = rng.integers(-2,3,(8,8))
+    for key, (left, top, w, h) in RECT.items():
+        w, h = w-16, h-16
+        y,x = np.mgrid[:h,:w].astype('f')
+        x, z = x+.5-w/2, h/2-.5-y
+        c,r,m = paint[key] if isinstance(key, int) else paint[dict(
+            fin=ALLOY, card=BLACK, light=GRAY, screw=STEEL, latch=BLACK,
+            service=GRAY, floor=GRAY, sheet=GRAY, placard=TRIM)[key]]
+        base = np.full((h,w,3), c, 'f')
+        rough, metal, ao, depth = [np.full_like(x,val) for val in (r,m,1.,0.)]
+        # Tileable stipple keeps large stretches of enamel compressible.
+        grain = np.tile(fleck,(h//8+1,w//8+1))[:h,:w]
+        base += grain[:,:,None]
+        rough += grain*.009
+        if isinstance(key,int) or key=='fin':
+            depth += grain*.004
+        def ink(mask, tint=(225,224,209), lift=-.035, gloss=.57, bare=.04):
+            base[mask] = tint
+            depth[mask] += lift
+            rough[mask], metal[mask] = gloss, bare
+
+        def label(word, cx, cz, size, *style):
+            coverage = np.zeros_like(x)
+            draw_ms33558_text(coverage, x,z,word,cx,cz,size,1,w,h)
+            ink(coverage>.42, *style)
+
+        if key == 'fin':
+            # Swept cast emblem and raised foundry mark on the toe web.
+            t = np.clip((z+174)/442,0,1)
+            l = 45-216*t+65*np.sin(t*pi)
+            edge = 166-337*t+51*np.sin(t*pi)
+            motif = (z>-174)&(z<268)&(x>l)&(x<edge)
+            plinth = (abs(x)<258)&(z>-207)&(z<-174-15*(x/258)**4)
+            ink(motif|plinth,(53,59,64),.42,.42,.29)
+            label('NORTHROP',0,-273,63,(38,43,47),.38,.4,.3)
+            ink(z>291,(44,48,51),.1,.76)
+            ink((z>298)&((x.astype(int)+720)%15<5),(65,67,68),.25)
+            for i in range(170):
+                a,b = rng.uniform(-345,345),rng.uniform(-360,320)
+                ink((abs(z-b+.28*(x-a))<.83)&(abs(x-a)<rng.uniform(2,19)),
+                    (174,177,176),-.06,.32,.8)
+        elif key == 'placard':
+            ink(z<-18,(23,27,30))
+            ink((abs(x)<4)&(z<-18),(193,193,179))
+            for u,word in [(-187,'CLOSED'),(187,'OPEN')]:
+                for j,s in enumerate(('CANOPY',word,'AND LOCKED')):
+                    label(s,u,-48-j*47,33)
+            for j,s in enumerate(('CAUTION','MOVE CANOPY HANDLE','TO LOCKED POSITION','BEFORE FLIGHT')):
+                label(s,0,147-43*j,32,(97,43,33))
+        elif key == 'card':
+            ink(x==x,(10,15,18))
+            for i in range(-12,13):
+                a = i*20
+                ink((abs(x-a)<(3 if i%3==0 else 2))&(z>-68)&(z<(-20 if i%3==0 else -40)))
+            for i,s in enumerate(('21','S','15')):
+                label(s,(i-1)*180,41,71)
+            ink((abs(x-25)<3)&(abs(z)<131),(244,192,101),.1)
+        elif key == 'light':
+            label('LIGHT',0,178,43)
+            label('OFF',0,-172,44)
+        elif key == 'screw':
+            radius = np.hypot(x,z)
+            depth += np.round(np.maximum(0,1-(radius/109)**2)*16)*.045
+            ink((abs(x)<75)&(abs(z)<14),(57,61,63),-.42)
+            ink((abs(x)<14)&(abs(z)<75)&(abs(z)>=14),(57,61,63),-.42)
+        elif key == 'latch':
+            for i,s in enumerate(('CANOPY','LOCK','CHECK')):
+                label(s,0,66-i*65,33)
+        elif key == 'service':
+            for j,s in enumerate(('COMPASS CORRECTION','FOR MAGNETIC HEADING')):
+                label(s,0,158-45*j,30)
+            ink((abs(x)<327)&(abs(z+47)<127),(207,207,193))
+            ink((abs(x)<327)&(abs(z+47)<127)&(((x+327)%109<3)|((z+173)%63<3)),(52,64,70))
+            for i in range(6):
+                for j in range(4):
+                    label(str((i+6*(j//2))*30+(j%2)*((i%3)-1)), -272+i*109,49-63*j,26,(34,40,44))
+        elif key in ('sheet','floor'):
+            # Stamped returns, countersunk fasteners and uneven rubbed-through edges.
+            border = np.minimum(w/2-abs(x),h/2-abs(z))
+            ao -= np.maximum(0,22-border)*.011
+            seam = np.minimum(abs(abs(x)-(w/2-50)),abs(abs(z)-(h/2-50)))
+            inside = border>=46
+            groove = np.maximum(0,4-seam)*inside
+            depth -= groove*.175
+            ao -= groove*.09
+            ink((border<8)&(grain>0),(128,132,134),-.07,.36,.65)
+            for a,b in ((x,z),(z,x)):
+                d = np.hypot(np.abs(a)-(w/2 if a is x else h/2)+25,(b+32)%64-32)
+                ink(d<7,(58,64,69),-.21)
+                ink(d<5,(111,117,120),.46,.44,.44)
+            if key=='floor':
+                for _ in range(39):
+                    a,b = rng.normal(0,129),rng.uniform(-330,330)
+                    spots = ((x-a)/rng.uniform(3,26))**2+((z-b)/rng.uniform(4,16))**2
+                    ink(spots+.28*grain<1,(73,78,80),-.08,.47,.36)
+                    ink(spots-.13*grain<.27,(136,134,113),-.04,.4,.48)
+                for i in range(135):
+                    a,b = rng.normal(0,105),rng.uniform(-350,310)
+                    ink(((x-a+.16*(z-b))/rng.uniform(.6,3))**2+((z-b)/rng.uniform(4,54))**2<1,
+                        (116,120,121) if i%3 else (57,64,67),-.04,.44,.5)
+        packed = pack_orm_rgb8(ao,rough,metal)
+        relief = heightfield_to_opengl_normal_rgb8(depth, 2.0)
+        if key=='sheet':
+            assert relief[47,w//2,1]<126 and relief[52,w//2,1]>130
+        for dest,src in ((rgb,base),(orm,packed),(normal,relief)):
+            dest[top:top+h+16,left:left+w+16] = np.pad(src,((8,8),(8,8),(0,0)),mode='edge')
+    return rgb,orm,normal
+
+
+def materials(scratch):
+    def finish(name, rgba, rough, metal):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        p = m.node_tree.nodes['Principled BSDF'].inputs
+        p['Base Color'].default_value = rgba
+        p['Alpha'].default_value = rgba[-1]
+        p['Metallic'].default_value, p['Roughness'].default_value = metal,rough
+        if rgba[-1]<1:
+            m.surface_render_method = 'BLENDED'
+        return m
+
+    atlas = finish('F5E | Gull gray • castings and trim', (1,1,1,1),1,1)
+    tree = atlas.node_tree
+    p, connect = tree.nodes['Principled BSDF'].inputs, tree.links.new
+    with TemporaryDirectory(dir=scratch) as tmp:
+        maps = []
+        for name,data in zip(('Paint','ORM','Normal'),paint_atlas()):
+            file = write_rgb8_png(Path(tmp)/('E3_shell_'+name+'.png'), data)
+            node = tree.nodes.new('ShaderNodeTexImage')
+            node.image = bpy.data.images.load(str(file))
+            node.image.colorspace_settings.name = 'sRGB' if name=='Paint' else 'Non-Color'
+            node.image.pack()
+            maps.append(node.outputs[0])
+    connect(maps[0],p['Base Color'])
+    channels = tree.nodes.new('ShaderNodeSeparateColor')
+    connect(maps[1],channels.inputs[0])
+    connect(channels.outputs[1],p['Roughness'])
+    connect(channels.outputs[2],p['Metallic'])
+    output = tree.nodes.new('ShaderNodeGroup')
+    group = bpy.data.node_groups.get('glTF Material Output')
+    if group is None:
+        group = bpy.data.node_groups.new('glTF Material Output','ShaderNodeTree')
+        group.interface.new_socket(name='Occlusion', in_out='INPUT', socket_type='NodeSocketFloat')
+    output.node_tree = group
+    connect(channels.outputs[0],output.inputs['Occlusion'])
+    nm = tree.nodes.new('ShaderNodeNormalMap')
+    connect(maps[2],nm.inputs['Color'])
+    connect(nm.outputs[0],p['Normal'])
+    return [atlas, finish('Blown acrylic',(.24,.45,.54,.135),.1,.04),
+            finish('Silvered mirror',(.75,.85,.91,1),.085,.96)]
+
+
+class Batch:
+    """One rigid body. Group faces by function for the motion tests, not by draw call."""
+    def __init__(self, station, name, pivot=(0,0,0), parent=None):
+        self.s = station
+        self.name = name
+        self.pivot = Vector(pivot)
+        self.parent = parent
+        self.points, self.faces, self.props = [], [], []
+        self.group = 'fixed'
+        station.bodies.append(self)
+
+    def ring(self, pts):
+        start = len(self.points)
+        self.points.extend(Vector(p) for p in pts)
+        return list(range(start,len(self.points)))
+
+    def face(self, ids, key, uv=None):
+        self.faces.append(ids)
+        self.props.append((key,uv,self.group))
+
+    def bridge(self, a,b,key,closed=True):
+        for i in range(0 if closed else 1,len(a)):
+            self.face([a[i-1],a[i],b[i],b[i-1]],key)
+
+    def loft(self, profiles, key, cap=True, closed=True):
+        rings = [self.ring(r) for r in profiles]
+        # One continuous UV strip per loft, including the seam duplicate
+        # on closed profiles. Keep the two end maps independent.
+        n = len(rings[0]) if closed else len(rings[0])-1
+        for j,(a,b) in enumerate(zip(rings,rings[1:])):
+            self.bridge(a,b,key,closed)
+            for i in range(n):
+                u,v = i/n,j/(len(rings)-1)
+                p,q = (i+1)/n,(j+1)/(len(rings)-1)
+                self.props[i-n] = (key,[(u,v),(p,v),(p,q),(u,q)],self.group)
+        if cap:
+            self.face(rings[0][::-1], key)
+            self.face(rings[-1], key)
+        return rings
+
+    def block(self, center, size, key, radius=0, axis=1, front=None):
+        """Extruded rounded blank. Front maps the low end of the extrusion."""
+        u,v = ((1,2),(0,2),(0,1))[axis]
+        a,b = size[u]/2,size[v]/2
+        r = min(radius,a,b)
+        corners = [(1,1),(-1,1),(-1,-1),(1,-1)]
+        outline = [(sx*(a-r)+r*cos(i*pi/2+j*pi/4),sy*(b-r)+r*sin(i*pi/2+j*pi/4))
+                   for i,(sx,sy) in enumerate(corners) for j in range(3 if r else 1)]
+        self.plate(axis, center[axis]-size[axis]/2, center[axis]+size[axis]/2,
+                   [(x+center[u],y+center[v]) for x,y in outline],key,front)
+
+    def plate(self, axis, lo, hi, outline, key, front=None):
+        def row(t):
+            for a,b in outline:
+                p = [a,b]
+                p.insert(axis,t)
+                yield p
+        self.loft([row(lo),row(hi)],key)
+        if front:
+            self.props[-2] = (front,None,self.group)
+
+    def turn(self, center, axis, profile, key, n=12, head=None):
+        def section(t,r):
+            for i in range(n):
+                p = [r*cos(tau*i/n),r*sin(tau*i/n)]
+                p.insert(axis,t)
+                yield Vector(center)+Vector(p)
+        self.loft([section(t,r) for t,r in profile],key)
+        if head:
+            self.props[-1] = (head,None,self.group)
+
+    def screw(self, center, axis=1, sign=-1, r=4):
+        self.turn(center,axis,[(0,r),(sign*r*.23,r*.86)], STEEL,10,'screw')
+
+    def emit(self, binding=None):
+        mesh = bpy.data.meshes.new(self.name)
+        mesh.from_pydata([(v-self.pivot)*MM for v in self.points],[],self.faces)
+        used = sorted({{'glass':1,'mirror':2}.get(k,0) for k,_,_ in self.props})
+        for i in used:
+            mesh.materials.append(self.s.mats[i])
+        layer = mesh.uv_layers.new()
+        for face,(key,uv,_) in zip(mesh.polygons,self.props):
+            idx = {'glass':1,'mirror':2}.get(key,0)
+            face.material_index = used.index(idx)
+            if uv is None:
+                # Project along the dominant normal. Large dedicated panels use
+                # the entire tile, plain paint maintains scale across each blank.
+                axis = max(range(3),key=lambda i:abs(face.normal[i]))
+                x,y = ((1,2),(0,2),(0,1))[axis]
+                points = [self.points[i] for i in face.vertices]
+                def coords(a):
+                    vals = [p[a] for p in points]
+                    lo,hi = min(vals),max(vals)
+                    d = max(hi-lo,96 if isinstance(key,int) else .001)
+                    return [.5+(f-(hi+lo)*.5)/d for f in vals]
+                uv = zip(coords(x),coords(y))
+                if key in ('placard','latch'):
+                    uv = [(1-u,v) for u,v in uv]
+            for i,(u,v) in zip(face.loop_indices,uv):
+                layer.data[i].uv = tile_uv(0 if idx else key,u,v)
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        for face in bm.faces:
+            face.smooth = True
+        for edge in bm.edges:
+            edge.smooth = edge.calc_face_angle(pi)<radians(42)
+        bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
+        bm.to_mesh(mesh)
+        bm.free()
+        obj = bpy.data.objects.new(self.name,mesh)
+        bpy.context.collection.objects.link(obj)
+        obj.parent = self.parent.obj if self.parent else self.s.root
+        obj.location = (self.pivot-(self.parent.pivot if self.parent else Vector()))*MM
+        if binding:
+            control,kind,angle,profile,detents = binding
+            stamp_ocs_control_extras(obj,self.s.id(control),kind,self.s.seat,'x',angle,detents,profile)
+        self.obj = obj
+        return obj
+
+
+class Station:
+    def __init__(self, parent, seat_id, aft_m, forward_m, mats):
+        self.seat, self.mats = seat_id, mats
+        self.aft, self.forward = aft_m/MM,forward_m/MM
+        if seat_id not in (0,1) or self.aft>-330 or self.forward<1020:
+            raise ValueError('Insufficient hinge or pedal sweep room')
+        self.suffix = ('Front','Rear')[seat_id]
+        self.root = bpy.data.objects.new('Shell_'+self.suffix,None)
+        bpy.context.collection.objects.link(self.root)
+        self.root.parent = parent
+        self.root.location = (DESIGN_EYE_FRONT_M,DESIGN_EYE_REAR_M)[seat_id]
+        self.bodies = []
+
+    def id(self,key):
+        return key if not self.seat else 'rear_'+key.removeprefix('front_')
+
+
+def build_tub(s):
+    shell = Batch(s,'CockpitTub_'+s.suffix)
+    aft,fore = s.aft,s.forward
+    mid = (aft+fore)/2
+    # Pressed U-section, chamfered lower longerons and recessed transverse ribs.
+    shape = [(0,-857),(316,-857),(380,-824),(440,-695),(440,-236),
+             (459,-236),(459,-700),(393,-838),(321,-876),(0,-876)]
+    for sign,x in ((-1,CONSOLE_LEFT_X_M/MM),(1,CONSOLE_RIGHT_X_M/MM)):
+        shell.plate(1,aft,fore,[(sign*u,z) for u,z in shape],GRAY)
+        # Outer inspection skins with a rolled edge and flush fastener rows.
+        for lo,hi in ((aft+12,338),(345,fore-11)):
+            shell.block((sign*460,(lo+hi)/2,-461),(2,hi-lo,439),GRAY,16,0)
+            shell.props[-1 if sign==1 else -2] = ('sheet',None,'fixed')
+        shell.block((sign*453,mid,-711),(5,fore-aft-31,24),TRIM,4,0)
+        # Flanged sidewall liner with two arched inspection openings.
+        side = [(aft+12,-236),(721,-236),(721,-511),(660,-511),
+                (660,-410),(651,-380),(631,-362),(602,-355),(570,-362),(552,-382),
+                (546,-411),(546,-511),(258,-511),(258,-416),(246,-391),
+                (226,-380),(176,-380),(156,-391),(144,-417),(144,-511),(aft+12,-511)]
+        for y in (201,603):
+            shell.block((sign*438,y,-454),(4,117,177),SHADOW,24,0)
+        shell.plate(0,sign*435,sign*440,side,GRAY)
+        # Pressed edges around each inspection opening.
+        for path in (side[3:12],side[12:20]):
+            sections = []
+            for i,(y,z) in enumerate(path):
+                ty,tz = Vector(path[min(i+1,len(path)-1)])-Vector(path[max(0,i-1)])
+                dy,dz = Vector((tz,-ty)).normalized()*3
+                sections.append([(sign*u,y+dy*t,z+dz*t) for u,t in ((433,0),(433,1),(435,1),(435,0))])
+            shell.loft(sections,TRIM)
+        shell.block((sign*434,(aft+727)/2,-272),(2,694-aft,3),SHADOW)
+        for y in (-191,49,290,674):
+            shell.block((sign*429,y,-251),(9,51,17),SHADOW,4,0)
+            shell.block((sign*428,y,-251),(9,40,12),GRAY,3,0)
+            shell.screw((sign*423.5,y,-251),0,-sign,3)
+        shell.block((sign*430,mid,-253),(10,fore-aft-5,34),TRIM,5,0)
+        # Local relief for the 26 mm hinge eye. Continuous bearing lands
+        # resume on both sides of the pin.
+        for lo,hi in ((aft,HINGE-16),(HINGE+16,fore)):
+            shell.block((sign*439,(lo+hi)/2,-230),(40,hi-lo,12),TRIM)
+        for y in range(round(aft)+28,round(fore)-12,77):
+            shell.screw((sign*425,y,-249),0,-sign,3.35)
+        for y in (aft+64,-145,61,288,514,691):
+            shell.screw((sign*435,y,-285),0,-sign)
+        for y in (-65,248,626):
+            shell.block((sign*431,y,-282),(8,102,28),GRAY,9,0)
+        # Under-console stiffeners support the nominal 146.05 mm rail bays.
+        rail,_,_ = ms25212_panel_dimensions_mm(12)
+        top = CONSOLE_TOP_Z_M/MM - 76
+        # The lower pads bear against P-09 at its -591 mm seating plane.
+        shell.group = 'console seat'
+        shell.block((x,193,top-73),(rail-28,806,146),GRAY,9,1)
+        shell.group = 'fixed'
+        shell.block((x-sign*(rail/2-10),193,-727),(9,809,260),SHADOW,14,0)
+        shell.block((x-sign*69,193,-848),(22,817,18),GRAY,3,2)
+        for y in (-78,181,436):
+            shell.block((x-sign*68, y,-714),(5,175,170),GRAY,14,0)
+            shell.props[-2 if sign>0 else -1] = ('sheet',None,'fixed')
+        for y in (-180,22,235,447,578):
+            shell.block((x-sign*69,y,-721),(13,18,240),GRAY)
+        # Heel pans have raised side lips and longitudinal wear channels.
+        x = sign*176
+        shell.block((x,508,-854),(177,698,6),GRAY,23,2)
+        shell.block((x,508,-850),(166,678,2),TRIM,19,2)
+        shell.props[-1] = ('floor',None,'fixed')
+        for dx in (-87,87):
+            shell.block((x+dx,618,-848),(4,481,17),ALLOY,2,0)
+        for dx in (-57,-38,38,57):
+            shell.block((x+dx,705,-848),(5,275,2),SHADOW,2,2)
+        for dx in (-78,78):
+            for y in (208,467,799):
+                shell.screw((x+dx,y,-849),2,1,3)
+        for y in (aft+32,fore-29):
+            shell.block((sign*415,y,-479),(50,35,508),TRIM,9,1)
+    shell.block((0,(aft+HINGE+22)/2,-231),(790,HINGE+22-aft,14),GRAY)
+    # Bulkheads finish inside their assigned station envelope.
+    section = [(-440,-225),(-440,-695),(-380,-824),(-316,-857),(316,-857),
+               (380,-824),(440,-695),(440,-225)]
+    for y,direction in ((aft,1),(fore,-1)):
+        shell.plate(1,y,y+direction*14,section,GRAY)
+        for x in (-276,-82,82,276):
+            shell.block((x,y+direction*18,-540),(21,9,615),TRIM,6)
+        for z in (-263,-518,-806):
+            shell.block((0,y+direction*24,z),(750,12,21),SHADOW,6)
+        for x in (-174,174):
+            shell.block((x,y+direction*16,-391),(142,4,176),SHADOW,18,1,
+                        'sheet' if direction<0 else None)
+    shell.block((0,mid,-855),(166,fore-aft-35,4),GRAY)
+    shell.block((432,433,-313),(6,161,78),GRAY,3,0,'placard')
+    shell.block((432,354,-445),(6,52,51),SHADOW,3,0,'latch')
+    for i,y in enumerate((42,184)):
+        shell.block((-433,y,-325),(4,121,68),TRIM,4,0)
+        shell.props[-1] = ('service',None,'fixed')
+    return shell.emit()
+
+
+def build_glareshield(s):
+    """Rolled lip, both returns and the continuous skin behind the ASG-31 cassette."""
+    cowl = Batch(s,'Glareshield_'+s.suffix)
+    # Stations measured laterally from the optical centreline, shy of the
+    # asymmetric gear and chute bays on the left.
+    for side in (-1,1):
+        path = [(121,LIP+14),(126,-82),(140,-81),(167,-85),(211,-90),(252,-96),
+                (280,-101),(300,-106),(318,-110),(336,-115),(352,-131),
+                (369,-151),(386,-171),(398,-191),(406,-209),(412,-234)]
+        # Arc rolls into the square sight cutout. The skirt flares toward the sill.
+        def station(x,z):
+            y = PLANE-86+44*(x/412)**2
+            end = 950-165*(x/412)**3
+            return [(side*x,v,h) for v,h in (
+                (y,z-6),(y+2,z-2),(y+6,z),(y+16,z+1),(PLANE+22,z-1),
+                (end,min(-132,z-5)),(end,min(-132,z-5)-9),(PLANE+22,z-10),
+                (y+12,z-11),(y+5,z-11),(y+1,z-9))]
+        cowl.loft([station(x,z) for x,z in path],BLACK)
+        for row in (4,10):
+            sections = []
+            for x,z in path:
+                y = PLANE-86+44*(x/412)**2
+                sections.append([(side*x,y+row+1.4*cos(i*pi/4),z-1.2+1.6*sin(i*pi/4)) for i in range(8)])
+            cowl.loft(sections,GRIP)
+        # Riveted longitudinal foot under the lip.
+        cowl.block((side*417,718,-230),(28,187,19),BLACK,5,0)
+        for y in range(652,797,27):
+            cowl.screw((side*417,y,-220.5),2,1,3)
+    cowl.loft([[(x,y,z) for x,z in ((-121,h),(121,h),(121,h-10),(-121,h-10))]
+               for y,h in ((PLANE+69,-104),(817,-113),(950,-132))],BLACK)
+    # Close the forward avionics bay down to the pressure bulkhead.
+    cowl.plate(1,921,930,[(-401,-227),(-320,-172),(-216,-144),(-112,-135),
+                           (112,-135),(216,-144),(320,-172),(401,-227)],SHADOW)
+    cowl.block((0,968,-229),(867,140,10),BLACK,8,2)
+    # Hat-section stays behind the panel clear the camera and combiner.
+    for side in (-1,1):
+        cowl.plate(0,side*403,side*418,[(746,-228),(769,-268),(920,-268),
+                                        (927,-234),(918,-224)],SHADOW)
+        cowl.block((side*425,857,-234),(32,173,18),BLACK,5,0)
+        for y in (797,884):
+            cowl.screw((side*403,y,-250),0,-side)
+    cowl.block((0,917,-248),(825,15,30),SHADOW,5)
+    cowl.block((0,924,-292),(824,13,74),BLACK,6)
+    cowl.block((0,919,-331),(831,27,9),SHADOW,3)
+    return cowl.emit()
+
+
+def arch(body, profiles, key, steps=40):
+    """A common half ellipse for all meeting bows, gaskets and glazing stations."""
+    sections = []
+    for i in range(steps+1):
+        a = pi*i/steps
+        sections.append([(w*cos(a), y, SILL+h*sin(a)) for y,w,h in profiles])
+    body.loft(sections,key)
+
+
+def glazing(body, stations):
+    body.loft([[(width*cos(i*pi/40),y,SILL+h*sin(i*pi/40)) for i in range(41)]
+               for y,width,h in stations], 'glass', cap=False,closed=False)
+
+
+def build_windscreen(s):
+    bow = Batch(s,'WindscreenBow_'+s.suffix)
+    bow.group = 'bow seal'
+    arch(bow,[(JOINT,406,365),(JOINT,451,405),(558,453,407),(561,451,405),
+              (561,406,365),(558,404,363)],RUBBER)
+    bow.group = 'fixed'
+    arch(bow,[(561,406,365),(561,451,405),(565,456,410),(586,456,410),
+              (596,451,404),(600,443,395),(600,404,360),(595,398,354),
+              (565,398,354)],GRAY)
+    arch(bow,[(565,398,355),(595,398,355),(590,392,349),(568,392,349)],BLACK)
+    arch(bow,[(596,432,387),(596,449,402),(604,446,398),(605,435,388)],RUBBER)
+    glazing(bow,[(599,441,397),(639,440,384),(705,438,351),(770,436,311),
+                 (830,434,263),(887,432,213),(940,430,158),(997,429,95),(1046,428,31)])
+    arch(bow,[(1042,434,42),(1051,435,35),(1051,413,8),(1042,412,16)],BLACK)
+    for sign in (-1,1):
+        bow.block((sign*438,806,-218),(37,496,12),RUBBER,5,2)
+        bow.block((sign*442,804,-209),(34,492,10),GRAY,4,2)
+        bow.block((sign*420,588,-219),(59,59,11),BLACK,4,2)
+    return bow
+
+
+def mirrors(canopy):
+    # Crescent shells fitted to the two moving arch cheeks. Taper the upper
+    # tip and ease the lower corner instead of using rectangular mirror blanks.
+    for sign in (-1,1):
+        def outline(shrink, y):
+            for i in range(32):
+                t = tau*i/32
+                a = radians(32+15.8*(1-shrink)*sin(t))
+                r = (20-4*sin(t))*(1-shrink)*cos(t)
+                yield (sign*(410+r)*cos(a), y+5*sin(t), SILL+(366+r)*sin(a))
+        canopy.loft([outline(.04,497),outline(0,501),outline(0,509),outline(.09,513)],BLACK)
+        canopy.loft([outline(.13,495),outline(.10,497)],'mirror')
+        for a in (23,41):
+            x,z = sign*411*cos(radians(a)), SILL+367*sin(radians(a))
+            canopy.turn((x,508,z),1,[(0,7),(6,7),(8,5),(24,5)],SHADOW)
+            canopy.block((x,528,z),(16,7,17),TRIM,4)
+
+
+def build_canopy(s, shell):
+    pivot = (0,HINGE,SILL)
+    lid = Batch(s,'Clamshell_'+s.suffix,pivot)
+    lid.group = 'moving seal'
+    arch(lid,[(524,409,368),(524,446,403),(530,451,405),(JOINT,451,405),
+              (JOINT,406,365),(530,406,365)],TRIM)
+    lid.group = 'frame'
+    arch(lid,[(521,421,378),(521,440,398),(525,446,403),(525,416,374)],RUBBER)
+    arch(lid,[(525,413,370),(525,404,363),(530,401,360),(548,401,360),(548,407,366)],BLACK)
+    arch(lid,[(HINGE,425,393),(HINGE,448,422),(-294,451,427),(-256,452,433),
+              (-249,448,429),(-249,416,399),(-256,414,395)],GRAY)
+    arch(lid,[(-250,418,400),(-250,449,430),(-244,447,428),(-244,420,403)],RUBBER)
+    glazing(lid,[(-249,441,420),(-198,442,431),(-118,442,442),(-32,442,448),
+                 (61,442,448),(154,441,444),(252,441,437),(351,440,426),
+                 (450,439,410),(525,437,392)])
+    mirrors(lid)
+    # Rear diaphragm travels with the arch, flush to the hinge line.
+    diaphragm = [(431*cos(i*pi/40),SILL+399*sin(i*pi/40)) for i in range(1,40)]
+    diaphragm.extend([(-393,SILL+24),(-393,SILL),(393,SILL),(393,SILL+24)])
+    lid.plate(1,HINGE+1,HINGE+9,diaphragm,GRAY)
+    lid.block((0,HINGE+11,-202),(787,14,32),TRIM,6)
+    shell.group = 'sill seal'
+    shell.block((0,HINGE+11,-221),(789,17,6),RUBBER)
+    for sign in (-1,1):
+        lid.block((sign*193,HINGE+13,-64),(23,9,296),TRIM,7)
+        lid.block((sign*283,HINGE+12,-94),(99,6,131),GRAY,10)
+        lid.props[-1] = ('sheet',None,'frame')
+        for h in (-173,-91,53):
+            lid.screw((sign*193,HINGE+17.5,h),1,1)
+        for i in range(10):
+            a = radians(7+i*8.4)
+            lid.screw((sign*407*cos(a),HINGE+9,SILL+380*sin(a)),1,1,3.5)
+    for sign in (-1,1):
+        # The fixed hinge bosses straddle each eye. The pin runs through the
+        # centre of the rotating knuckle, above a relieved end of the sill.
+        shell.group = 'hinge'
+        for x in (402,455):
+            shell.block((sign*x,HINGE,-234),(8,42,31),GRAY,4,0)
+            shell.turn((sign*x,HINGE,SILL),0,[(-4,14),(4,14)],GRAY,20)
+        shell.turn((sign*430,HINGE,SILL),0,[(-35,6),(32,6)],STEEL,16)
+        shell.screw((sign*395,HINGE,SILL),0,-sign,7)
+        shell.group = 'sill seal'
+        shell.block((sign*435,134,-221),(39,836,6),RUBBER)
+        lid.group = 'knuckle'
+        lid.turn((sign*429,HINGE,SILL),0,[(-22,13),(21,13)],SHADOW,20)
+        lid.group = 'moving seal'
+        lid.plate(0,sign*412,sign*449,[(-291,-218),(552,-218),(552,-182),
+                                     (529,-191),(-263,-191),(-291,-198)],GRAY)
+        lid.group = 'frame'
+        lid.turn((sign*416,0,-194),1,[(-255,8),(525,8)],TRIM,16)
+        for y in (-197,362,402):
+            lid.turn((sign*416,y,-194),1,[(-7,9.2),(7,9.2)],SHADOW)
+            lid.screw((sign*407,y,-194),0,-sign,3)
+        for y in range(-220,515,83):
+            lid.screw((sign*412,y,-208),0,-sign,3)
+    return lid.emit(('front_canopy_clamshell','axis_lever',38.,'canopy_latch_heavy','0.0,1.0'))
+
+
+def build_compass(s, bow):
+    # The sloping return seats on the curved inside of the starboard frame.
+    x,z = 267,-42
+    bow.plate(1,564,570,[(282,-5),(305,8),(321,-6),(337,-31),(352,-62),
+                         (361,-86),(329,-91),(282,-74)],GRAY)
+    bow.plate(1,570,588,[(302,7),(311,10),(332,-18),(350,-52),
+                         (362,-84),(354,-87),(342,-56),(324,-23)],SHADOW)
+    bow.block((317,563,-52),(29,2,53),GRAY,1,1,'light')
+    for u,h in ((308,-9),(337,-80)):
+        bow.screw((u,564,h),r=3.6)
+    bow.turn((x,0,z),1,[(574,31),(579,32),(630,32),(638,29),(642,24)],SHADOW,32)
+    bow.turn((x,0,z),1,[(584,32.3),(610,32.3)],ALLOY,32)
+    bow.block((x,569,z),(71,11,75),BLACK,7)
+    for u in (-28,28):
+        for h in (-30,30):
+            bow.turn((x+u,564,z+h),1,[(0,4.2),(-2,4.2)],SHADOW)
+            bow.screw((x+u,562,z+h),r=3)
+    bow.turn((x,0,z),1,[(564,34),(558,34),(556,32)],GRIP,36)
+    bow.block((x,555,z),(53,3,36),BLACK,6,1,'card')
+    bow.face(bow.ring([(x+u,553.3,z+v) for u,v in ((-23,-17),(23,-17),(26,-13),(26,13),
+                  (23,17),(-23,17),(-26,13),(-26,-13))]),'glass')
+    for sign in (-1,1):
+        bow.block((x,552,z+sign*21),(48,10,5),BLACK,2)
+        for dx in (-19,19):
+            bow.screw((x+dx,547,z+sign*21),r=2.2)
+    # Reuse the exact MS24523 assembly. Bake its face-down orientation into
+    # each rigid body so +X remains the local glTF hinge after batching.
+    base,bat = build_ms24523_toggle('CompassLight',s.id('compass_light_sw'),
+                                    seat_id=s.seat,location_m=(.317,.562,-.052),rot_deg=(90,0,0))
+    bpy.context.view_layer.update()
+    moving = Batch(s,'CompassLight_'+s.suffix,bat.matrix_world.translation/MM)
+    for src,dest in ((base,bow),(bat,moving)):
+        rows = dest.ring(src.matrix_world @ v.co / MM for v in src.data.vertices)
+        dest.group = 'switch bearing'
+        for f in src.data.polygons:
+            dest.face([rows[i] for i in f.vertices],STEEL)
+    span = bat['ocs_range_deg']
+    for src in (bat,base):
+        bpy.data.objects.remove(src,do_unlink=True)
+    bow.group = 'fixed'
+    return moving.emit(('compass_light_sw','toggle_2pos',-span,'bat_toggle_snap','0.0,1.0'))
+
+
+def build_canopy_lever(s, mount):
+    y,z = 496,-398
+    mount.group = 'lever bearing'
+    mount.turn((0,y,z),0,[(435,20),(426,20),(424,15),(418,15)],SHADOW,20)
+    mount.turn((0,y,z),0,[(418,10),(414,10)],STEEL,16)
+    mount.group = 'fixed'
+    handle = Batch(s,'CanopyHandle_'+s.suffix,(406,y,z))
+    handle.turn((0,y,z),0,[(414,13),(400,13),(398,11)],ALLOY,20)
+    handle.turn((0,y,z),0,[(398,7),(395,7)],SHADOW)
+    handle.screw((395,y,z),0,-1,5)
+    # Constant shoulder at the pin, eased S-bend to the transverse palm grip.
+    sections = []
+    for dy,dz,w,h in ((-6,5,6,10),(-22,17,6,10),(-82,61,5,9),
+                      (-117,82,5,8),(-132,88,6,9),(-141,92,6,9)):
+        sections.append([(406+w*cos(tau*i/12),y+dy+h*.55*sin(tau*i/12),
+                          z+dz+h*.835*sin(tau*i/12)) for i in range(12)])
+    handle.loft(sections,ALLOY)
+    # The inner flange traps the blade end under the grip. No shaft exits
+    # the opposite side of the cap.
+    handle.turn((0,359,-308),0,[(402,11),(397,12),(394,12)],SHADOW,16)
+    rings = []
+    for x,dy,dz,a,b in [(400,0,0,9,9),(397,0,0,16,14),(385,-1,1,18,16),
+                         (362,1,1,17,15),(342,6,0,16,14),(332,11,-2,17,15),
+                         (326,13,-4,13,11),(324,13,-4,6,5)]:
+        rings.append([Vector((x,359+dy+a*cos(i*tau/10),-308+dz+b*sin(i*tau/10)))*MM
+                      for i in range(10)])
+    obj = loft_station_profiles('PalmBlank',rings,subd_levels=1)
+    ids = handle.ring(v.co/MM for v in obj.data.vertices)
+    for f in obj.data.polygons:
+        handle.face([ids[i] for i in f.vertices],GRIP)
+    bpy.data.objects.remove(obj,do_unlink=True)
+    return handle.emit(('canopy_lever','toggle_2pos',45.,'canopy_latch_heavy','0.0,1.0'))
+
+
+def build_rudder_pedals(s, mount):
+    for side,suffix in ((-1,'l'),(1,'r')):
+        x = side*176
+        foot = (x,PEDAL,-819)
+        hinge = (x,PEDAL,-741)
+        mount.group = 'pedal bearing'
+        mount.turn(foot,0,[(-104,8),(104,8)],STEEL,16)
+        for sign in (-1,1):
+            u = x+sign*98
+            mount.plate(0,u-5,u+5,[(PEDAL-29,-857),(PEDAL-12,-813),(PEDAL,-805),
+                                    (PEDAL+14,-814),(PEDAL+30,-857)],TRIM)
+            mount.screw((u+sign*6,PEDAL,-819),0,sign,6)
+        mount.group = 'fixed'
+        crank = Batch(s,'Rudder_'+s.suffix+'_'+suffix,foot)
+        crank.group = 'crank'
+        crank.turn(foot,0,[(-89,13),(-83,14),(83,14),(89,13)],SHADOW,20)
+        for sign in (-1,1):
+            u = x+sign*82
+            crank.plate(0,u-6,u+6,[(PEDAL-14,-819),(PEDAL-10,-741),
+                                    (PEDAL+10,-741),(PEDAL+14,-819)],TRIM)
+            crank.turn((u,PEDAL,-741),0,[(-7,12),(7,12)],TRIM,20)
+            crank.screw((u+sign*7,PEDAL,-741),0,sign,6)
+        crank.group = 'toe bearing'
+        crank.turn(hinge,0,[(-84,7),(84,7)],STEEL,16)
+        crank.emit(('front_rudder_pedal_'+suffix,'axis_lever',-32.,'axis_mechanical','0.0,0.5,1.0'))
+        toe = Batch(s,'Brake_'+s.suffix+'_'+suffix,hinge,crank)
+        toe.turn(hinge,0,[(-74,11),(74,11)],ALLOY,20)
+        # Curved web, radiused toe lip, splayed cheeks. Continuous UVs
+        # carry the casting across the changing rake without face seams.
+        rows = [(0,-9,70),(8,-13,70),(17,-10,69),(35,0,68),(64,12,67),
+                (98,19,65),(125,20,63),(143,17,62),(148,20,62)]
+        web = []
+        for h,dy,w in rows:
+            web.append([(x+u,PEDAL+dy+d,-741+h) for u,d in ((-w,0),(w,0),(w,6),(-w,6))])
+        toe.loft(web,ALLOY)
+        for i,((h0,_,_),(h1,_,_)) in enumerate(zip(rows,rows[1:])):
+            toe.props[-2-4*(len(rows)-1-i)+1] = ('fin',[(0,h0/148),(1,h0/148),
+                                                         (1,h1/148),(0,h1/148)],'fixed')
+        for sign in (-1,1):
+            sections = []
+            for h,dy,w in rows:
+                rim = min(25,9+sin(pi*h/148)*16)
+                sections.append([(x+sign*(w+u),PEDAL+dy+d,-741+h)
+                                 for u,d in ((-1,6),(-1,-rim+2),(1,-rim),(4,-rim+3),(4,6))])
+            toe.loft(sections,TRIM)
+        toe.emit(('front_toe_brake_'+suffix,'axis_lever',-13.,'axis_mechanical','0.0,1.0'))
+
+
+def build_tub_canopy_pedals(parent=None, *, seat_id=0, aft_m=-.37, forward_m=None,
+                            mats=None, scratch=None, enclosure=None):
+    if forward_m is None:
+        forward_m = 1.09 if seat_id==0 else 1.04
+    if enclosure is None:
+        enclosure = seat_id==0
+    if enclosure and forward_m<1.07:
+        raise ValueError('Single-seat windscreen requires 1.07 m forward clearance')
+    s = Station(parent,seat_id,aft_m,forward_m,mats or materials(scratch))
+    build_tub(s)
+    build_glareshield(s)
+    support = Batch(s,'SillFittings_'+s.suffix)
+    build_canopy_lever(s,support)
+    build_rudder_pedals(s,support)
+    if enclosure:
+        bow = build_windscreen(s)
+        build_compass(s,bow)
+        bow.emit()
+        build_canopy(s,support)
+    support.emit()
+    bpy.context.view_layer.update()
+    return s
+

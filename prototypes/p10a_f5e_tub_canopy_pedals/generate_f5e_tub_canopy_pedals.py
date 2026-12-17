@@ -1,0 +1,163 @@
+"""Headless build and mechanical checks for the F-5E front enclosure.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+"""
+import json
+from math import radians
+from pathlib import Path
+import struct
+import sys
+import tomllib
+
+import bpy
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+HERE = Path(__file__).resolve().parent
+SCRATCH = HERE / '_renders'
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE.parents[1]/'tools/blender'))
+from f5e_cockpit.tub_canopy_pedals import build_tub_canopy_pedals, MM
+from ocs_mil_std import ASSET_COPYRIGHT
+
+
+def export(s, manifest):
+    path = HERE/manifest['primary_file']
+    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_yup=True,
+                              export_extras=True,export_copyright=ASSET_COPYRIGHT,
+                              export_tangents=True)
+    data = path.read_bytes()
+    doc = json.loads(data[20:20+struct.unpack_from('<I',data,12)[0]])
+    print('GLB',len(data),'bytes',[(i['name'],doc['bufferViews'][i['bufferView']]['byteLength']) for i in doc['images']])
+    prims = [p for m in doc['meshes'] for p in m['primitives']]
+    tris = sum(doc['accessors'][p['indices']]['count']//3 for p in prims)
+    print(tris,'triangles',len(prims),'primitives')
+    assert doc['asset']['copyright']==ASSET_COPYRIGHT
+    assert len(doc['images'])==3
+    assert all('TANGENT' in p['attributes'] for p in prims)
+    assert tris<=manifest['max_triangles']
+    assert len(data)<=manifest['max_file_bytes']
+    controls = set()
+    for n in doc['nodes']:
+        e = n.get('extras',{})
+        if 'ocs_control_id' in e:
+            assert e['ocs_axis']=='x' and e['ocs_sound_profile'] and 'mesh' in n
+            assert e['ocs_control_id'] not in controls
+            controls.add(e['ocs_control_id'])
+        elif 'mesh' in n:
+            assert n['name'] in manifest['required_node_names']
+    assert controls==set(manifest['required_control_ids'])
+
+
+def rotation(p, angle):
+    return Matrix.Translation(p) @ Matrix.Rotation(radians(angle),4,'X') @ Matrix.Translation(-p)
+
+
+def inherited():
+    vertices,polygons = [],[]
+    for task in ('p08_', 'p09_'):
+        asset, = HERE.parent.glob(task+'*/*.glb')
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(asset))
+        bpy.context.view_layer.update()
+        for obj in set(bpy.data.objects)-before:
+            if obj.type=='MESH':
+                offset = len(vertices)
+                vertices.extend((obj.matrix_world @ v.co)/MM for v in obj.data.vertices)
+                polygons.extend(tuple(offset+i for i in f.vertices) for f in obj.data.polygons)
+    print('P-08 and P-09 obstacle triangles',len(polygons))
+    return BVHTree.FromPolygons(vertices,polygons,all_triangles=True), vertices, polygons
+
+
+def tree(body, matrix=None, omit=(), opaque=False):
+    faces = [f for f,(key,_,group) in zip(body.faces,body.props)
+             if group not in omit and (not opaque or key!='glass')]
+    if not faces:
+        return None
+    pts = body.points if matrix is None else [matrix @ v for v in body.points]
+    return BVHTree.FromPolygons(pts,faces)
+
+
+def verify(s):
+    controls = {b.obj['ocs_control_id']:b for b in s.bodies if 'ocs_control_id' in b.obj}
+    static = [b for b in s.bodies if 'ocs_control_id' not in b.obj]
+    # The importer creates a more extensive material-output interface than
+    # the single occlusion socket needed by the exporter. Keep them separate.
+    bpy.data.node_groups['glTF Material Output'].name = 'P10a export sockets'
+    panel,verts,faces = inherited()
+    # Sight cone through the center of the P-08 optical glass. Transparent
+    # windscreen and combiner are not solid sightline obstacles.
+    for b in s.bodies:
+        obstacle = tree(b,opaque=True)
+        for u in (-60,0,60):
+            for h in (-39,0,39):
+                assert obstacle.ray_cast(Vector(),Vector((u,660,h)))[0] is None, b.name
+    for b in static:
+        collisions = tree(b).overlap(panel)
+        if collisions:
+            print('Static fit',b.name,len(collisions),{(b.props[i][2],round(min(verts[k].z for k in faces[j]),3)) for i,j in collisions})
+            assert all(b.props[i][2]=='console seat' and min(verts[k].z for k in faces[j])>=-591.001
+                       for i,j in collisions)
+    errors = {}
+    counts = {}
+    def sweep(key, poses, omit, extra=None):
+        body = controls[key]
+        obstacles = {o.name:tree(o,omit=omit) for o in static}
+        obstacles['P-08/P-09'] = panel
+        for angle,parent in poses:
+            frame = parent @ rotation(body.pivot,angle)
+            moving = tree(body,frame)
+            if extra:
+                obstacles[extra.name] = tree(extra,parent,omit=('toe bearing',))
+            for name,ob in obstacles.items():
+                if ob is None:
+                    continue
+                hits = moving.overlap(ob)
+                if hits and (key,name) not in errors:
+                    errors[key,name] = (angle,tuple(round(v,2) for v in frame @ body.points[body.faces[hits[0][0]][0]]))
+            counts[key] = counts.get(key,0)+1
+    ident = Matrix.Identity(4)
+    sweep('canopy_lever',[(a,ident) for a in range(46)],('lever bearing',))
+    sweep('front_canopy_clamshell',[(a,ident) for a in range(39)],('hinge','bow seal','sill seal'))
+    sweep('compass_light_sw',[(a,ident) for a in range(-17,18)],('switch bearing',))
+    for suffix in ('l','r'):
+        rudder = 'front_rudder_pedal_'+suffix
+        brake = 'front_toe_brake_'+suffix
+        arm = controls[rudder]
+        sweep(rudder,[(a,ident) for a in range(-16,17)],('pedal bearing',))
+        sweep(brake,[(d,rotation(arm.pivot,a)) for a in range(-16,17) for d in range(-13,1)],(),arm)
+    print('BVH poses',counts,sum(counts.values()))
+    assert not errors,errors
+    # Signs at the actual tip, palm pad, free edge and pedal trunnion.
+    for cid,point,axis,sign in [('front_canopy_clamshell',(0,552,180),2,1),
+                                ('canopy_lever',(360,360,-308),1,-1),
+                                ('compass_light_sw',(317,540,-52),2,1),
+                                ('front_rudder_pedal_l',(-176,840,-741),1,1),
+                                ('front_toe_brake_l',(-176,860,-595),1,1)]:
+        b = controls[cid]
+        a = b.obj['ocs_range_deg']
+        v = Vector(point)
+        delta = rotation(b.pivot,a) @ v-v
+        gltf = Vector((delta.x,delta.z,-delta.y))
+        assert sign*delta[axis]>0
+        assert sign*(gltf.y if axis==2 else -gltf.z)>0
+    rear = build_tub_canopy_pedals(seat_id=1,mats=s.mats)
+    def bounds(st):
+        ys = [(b.obj.matrix_world @ v.co).y for b in st.bodies for v in b.obj.data.vertices]
+        return min(ys),max(ys)
+    gap = bounds(s)[0]-bounds(rear)[1]
+    assert gap>.019, gap
+    print('Tandem clearance mm',round(gap/MM,2))
+
+
+def main():
+    SCRATCH.mkdir(exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    manifest = tomllib.loads((HERE/'asset_manifest.toml').read_text(encoding='utf8'))
+    station = build_tub_canopy_pedals(scratch=SCRATCH)
+    export(station,manifest)
+    verify(station)
+
+
+if __name__=='__main__':
+    main()
