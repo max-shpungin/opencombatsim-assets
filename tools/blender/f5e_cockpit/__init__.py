@@ -2,8 +2,8 @@
 
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 
-Each Batch 2 modular cockpit task (`P-08`, `P-09`, `P-10`, `P-11`) authors its own dedicated submodule
-here (`front_main_panel.py`, `front_consoles_pedestal.py`, `tub_canopy_seat.py`, `rear_station_f5f.py`)
+Each Batch 2 modular cockpit task (`P-08`, `P-09`, `P-10a`, `P-10b`, `P-11`) authors its own dedicated submodule
+here (`front_main_panel.py`, `front_consoles_pedestal.py`, `tub_canopy_pedals.py`, `stick_and_seat.py`, `rear_station_f5f.py`)
 WITHOUT modifying this `__init__.py` so parallel prototype branches merge cleanly into `P-11`.
 
 Authoring Frame: Blender metric (`1 BU = 1.0 m`), `+X` Right, `+Y` Forward, `+Z` Up.
@@ -39,10 +39,11 @@ FRONT_STICK_PIVOT_M: tuple[float, float, float] = (0.0, 0.295, -0.720)
 RUDDER_PEDAL_PLANE_Y_M: float = 0.840
 SEAT_SRP_FRONT_M: tuple[float, float, float] = (0.0, -0.040, -0.760)
 
-# Per-Module Asset Ceilings (preserving ocs-sdk AssetClass::Cockpit ceiling: <= 250k tris, <= 24 textures, <= 20 MB)
+# Per-Module Asset Ceilings (preserving ocs-sdk AssetClass::Cockpit ceiling and <= 20 MB Base64 review_packet.html cap)
 MODULE_BUDGETS: dict[str, dict[str, int]] = {
     "P-08": {"max_triangles": 45_000, "max_textures": 6, "max_file_bytes": 4 * 1024 * 1024},
     "P-09": {"max_triangles": 65_000, "max_textures": 6, "max_file_bytes": 5 * 1024 * 1024},
-    "P-10": {"max_triangles": 45_000, "max_textures": 3, "max_file_bytes": 3 * 1024 * 1024},
-    "P-11": {"max_triangles": 250_000, "max_textures": 24, "max_file_bytes": 20 * 1024 * 1024},
+    "P-10a": {"max_triangles": 30_000, "max_textures": 3, "max_file_bytes": 2_621_440},
+    "P-10b": {"max_triangles": 30_000, "max_textures": 3, "max_file_bytes": 2_621_440},
+    "P-11": {"max_triangles": 250_000, "max_textures": 24, "max_file_bytes": 14 * 1024 * 1024},
 }

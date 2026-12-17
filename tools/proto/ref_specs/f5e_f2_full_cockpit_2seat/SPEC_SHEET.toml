@@ -153,19 +153,7 @@ hardware_archetype = "MS91528_SELECTOR_KNOB"
 dash1_source = "T.O. 1F-5E-1 Fig 1-27/1-28 Center Pedestal & Fig 1-60 (1986 USAF AN/ARC-164 UHF OFF/MAIN/BOTH/ADF mode selector)"
 evidence_views = ["views/20_manual_fig1_27_e_pedestal_panels_300dpi.png", "views/21_manual_fig1_28_f_pedestal_panels_300dpi.png", "views/08_manual_fig1_60_arc164_transfer_panel_300dpi.png"]
 
-# --- Front Tub, Canopy, Stick, Pedals & Ejection Seat (P-10) ---
-
-[[controls]]
-id = "front_stick_pitch_roll"
-interactivity_tier = "interactive_bound"
-ocs_control_kind = "axis_lever"
-ocs_seat_id = 0
-ocs_axis = "x"
-ocs_range_deg = 22.0
-ocs_sound_profile = "axis_mechanical"
-hardware_archetype = "MS25451_B8_FLIGHT_STICK_F5E"
-dash1_source = "T.O. 1F-5E-1 Fig 1-54 (Front Pilot B-8 flight stick)"
-evidence_views = ["views/07_manual_fig1_54_stick_controls_300dpi.png", "views/09_photo_f5e_lampcheck_full_panel_pd.jpg", "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg"]
+# --- Front Tub, Glareshield, Canopy, Compass, Lever & Pedals (P-10a) ---
 
 [[controls]]
 id = "canopy_lever"
@@ -176,16 +164,38 @@ ocs_axis = "x"
 ocs_range_deg = 45.0
 ocs_sound_profile = "canopy_latch_heavy"
 hardware_archetype = "F5E_CANOPY_ACTUATING_HANDLE"
-dash1_source = "T.O. 1F-5E-1 Fig 1-68 #2 (Right cockpit sidewall canopy operating handle)"
+dash1_source = "T.O. 1F-5E-1 Fig 1-68 #2 (Right cockpit sidewall palm-down canopy operating handle)"
 evidence_views = ["views/22_manual_fig1_68_canopy_controls_300dpi.png", "views/01_manual_fig1_7_e3_front_cockpit_arr_300dpi.png"]
 
 [[controls]]
-id = "front_ejection_seat_and_tub"
+id = "front_cockpit_tub_and_canopy"
 interactivity_tier = "articulated_structural"
-required_node_names = ["EjectionSeat_Front", "CockpitTub_Front"]
-hardware_archetype = "NORTHROP_IMPROVED_EJECTION_SEAT_AND_TUB"
-dash1_source = "T.O. 1F-5E-1 Fig 1-7 & Fig 1-70 (Northrop Improved Ejection Seat, glareshield, rudder pedals & front tub)"
-evidence_views = ["views/01_manual_fig1_7_e3_front_cockpit_arr_300dpi.png", "views/23_manual_fig1_70_improved_ejection_seat_300dpi.png", "views/11_photo_f5e_ejection_seat_headbox_linkage.jpg"]
+required_node_names = ["CockpitTub_Front", "WindscreenBow_Front"]
+hardware_archetype = "F5E_FRONT_TUB_GLARESHIELD_CANOPY_AND_PEDALS"
+dash1_source = "T.O. 1F-5E-1 Fig 1-7 & Fig 1-68 (Front cockpit tub, curved glareshield, windscreen glazing & bow with compass/mirrors, flush-sealed clamshell canopy, and cast NORTHROP rudder pedals)"
+evidence_views = ["views/01_manual_fig1_7_e3_front_cockpit_arr_300dpi.png", "views/22_manual_fig1_68_canopy_controls_300dpi.png", "views/13_photo_f5f_tandem_canopy_left.jpg"]
+
+# --- Front Hero B-8 Flight Stick & Northrop Improved Ejection Seat (P-10b) ---
+
+[[controls]]
+id = "front_stick_pitch_roll"
+interactivity_tier = "interactive_bound"
+ocs_control_kind = "axis_lever"
+ocs_seat_id = 0
+ocs_axis = "x"
+ocs_range_deg = 22.0
+ocs_sound_profile = "axis_mechanical"
+hardware_archetype = "MS25451_B8_FLIGHT_STICK_F5E"
+dash1_source = "T.O. 1F-5E-1 Fig 1-54 (Front Pilot B-8 flight stick & zippered canvas dust boot)"
+evidence_views = ["views/07_manual_fig1_54_stick_controls_300dpi.png", "views/09_photo_f5e_lampcheck_full_panel_pd.jpg", "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg"]
+
+[[controls]]
+id = "front_ejection_seat"
+interactivity_tier = "articulated_structural"
+required_node_names = ["EjectionSeat_Front"]
+hardware_archetype = "NORTHROP_IMPROVED_EJECTION_SEAT"
+dash1_source = "T.O. 1F-5E-1 Fig 1-70 (Northrop Improved Ejection Seat with asymmetric left drogue-chute headbox, low-profile canopy piercers, drogue gun, U-notched pan cushion, clamped spline hoses, harness & yellow/black handgrips)"
+evidence_views = ["views/23_manual_fig1_70_improved_ejection_seat_300dpi.png", "views/11_photo_f5e_ejection_seat_headbox_linkage.jpg", "views/10_photo_f5e_payerne_full_cockpit_vertical.jpg"]
 
 # --- Rear Cockpit Station & Full Tandem Canopy Integration (P-11) ---
 
