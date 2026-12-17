@@ -9,6 +9,8 @@ and canopy by default so the tandem installation can supply its own glazing.
 """
 from math import cos, sin, pi, radians, tau
 from pathlib import Path
+import struct
+import zlib
 from tempfile import TemporaryDirectory
 
 import bmesh
@@ -24,7 +26,7 @@ from ocs_mil_std import load_mil_std_specs
 from ocs_mil_std.controls import build_ms24523_toggle, stamp_ocs_control_extras
 from ocs_mil_std.panels import ms25212_panel_dimensions_mm
 from ocs_mil_std.pbr_bake import (heightfield_to_opengl_normal_rgb8, pack_orm_rgb8,
-                                  verify_normal_concavity, write_rgb8_png)
+                                  verify_normal_concavity)
 from ocs_mil_std.typography import draw_ms33558_text
 
 MM = .001
@@ -146,12 +148,33 @@ def paint_atlas():
             groove = np.maximum(0,4-seam)*inside
             depth -= groove*.175
             ao -= groove*.09
-            ink((border<8)&(grain>0),(128,132,134),-.07,.36,.65)
-            for a,b in ((x,z),(z,x)):
-                d = np.hypot(np.abs(a)-(w/2 if a is x else h/2)+25,(b+32)%64-32)
-                ink(d<7,(58,64,69),-.21)
-                ink(d<5,(111,117,120),.46,.44,.44)
-            if key=='floor':
+            if key=='sheet':
+                # Blend coverage into the colour, finish and height fields
+                # before computing normals, including the countersink ring.
+                def blend(alpha,tint,lift,gloss,bare):
+                    base[:] += (np.array(tint,'f')-base)*alpha[:,:,None]
+                    depth[:] += lift*alpha
+                    rough[:] += (gloss-rough)*alpha
+                    metal[:] += (bare-metal)*alpha
+
+                # Long irregular strokes run along the edge of the press.
+                # The enamel stipple does not determine where wear occurs.
+                rub = .45+.24*np.sin(.018*x+.032*z)+.17*np.sin(.043*x-.015*z)
+                rub += .11*np.cos(.092*x+.069*z)
+                wear = np.clip((8*rub-border)*.5,0,1)*np.clip(rub,0,1)
+                blend(wear,(142,146,147),-.045,.37,.62)
+                for a,b,extent in ((x,z,w/2),(z,x,h/2)):
+                    along = b-80*np.clip(np.rint(b/80),-5,5)
+                    distance = np.hypot(abs(a)-extent+27,along)
+                    blend(np.clip((9.3-distance)/1.6,0,1),(51,56,61),-.21,.57,.04)
+                    blend(np.clip((6.6-distance)/1.6,0,1),(126,132,135),.46,.44,.44)
+            else:
+                # Keep the original heel-pan scuffing and countersinks.
+                ink((border<8)&(grain>0),(128,132,134),-.07,.36,.65)
+                for a,b in ((x,z),(z,x)):
+                    d = np.hypot(np.abs(a)-(w/2 if a is x else h/2)+25,(b+32)%64-32)
+                    ink(d<7,(58,64,69),-.21)
+                    ink(d<5,(111,117,120),.46,.44,.44)
                 for _ in range(39):
                     a,b = rng.normal(0,129),rng.uniform(-330,330)
                     spots = ((x-a)/rng.uniform(3,26))**2+((z-b)/rng.uniform(4,16))**2
@@ -168,6 +191,22 @@ def paint_atlas():
         for dest,src in ((rgb,base),(orm,packed),(normal,relief)):
             dest[top:top+h+16,left:left+w+16] = np.pad(src,((8,8),(8,8),(0,0)),mode='edge')
     return rgb,orm,normal
+
+
+def write_atlas_png(path, pixels):
+    """Lossless RGB8 PNG. The Up filter compresses long vertical rivet rows."""
+    def chunk(name, payload):
+        return (struct.pack('>I',len(payload))+name+payload+
+                struct.pack('>I',zlib.crc32(name+payload)))
+    h,w,_ = pixels.shape
+    rows = np.empty((h,w*3+1),dtype=np.uint8)
+    rows[:,0] = 2
+    rows[0,1:] = pixels[0].ravel()
+    rows[1:,1:] = (pixels[1:]-pixels[:-1]).reshape(h-1,w*3)
+    header = struct.pack('>IIBBBBB',w,h,8,2,0,0,0)
+    path.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',header)+
+                     chunk(b'IDAT',zlib.compress(rows.tobytes(),9))+chunk(b'IEND',b''))
+    return path
 
 
 def materials(scratch):
@@ -188,7 +227,7 @@ def materials(scratch):
     with TemporaryDirectory(dir=scratch) as tmp:
         maps = []
         for name,data in zip(('Paint','ORM','Normal'),paint_atlas()):
-            file = write_rgb8_png(Path(tmp)/('E3_shell_'+name+'.png'), data)
+            file = write_atlas_png(Path(tmp)/('E3_shell_'+name+'.png'), data)
             node = tree.nodes.new('ShaderNodeTexImage')
             node.image = bpy.data.images.load(str(file))
             node.image.colorspace_settings.name = 'sRGB' if name=='Paint' else 'Non-Color'
@@ -354,8 +393,8 @@ class Station:
 # Stations of the glazing footprint. The nested curves share the same
 # parameter, so the foot rail, seal and deck also share actual mesh edges.
 BOW, RUN, HALF_SPAN, RISE = 590, 750, 441, 397
-NOSE_RADIUS = 90
-OGIVE = 1-(NOSE_RADIUS*RUN)**.5/HALF_SPAN
+OGIVE = 0.0
+NOSE_RADIUS = HALF_SPAN**2/RUN
 CROWN = 15
 # Match the value and first derivative of the sloping pane at the bow.
 EXPONENT = (BOW-CROWN)*RISE/((448-RISE)*RUN)
@@ -368,7 +407,9 @@ def roof(y):
 
 
 def footprint(t, offset=0):
-    scale = (1-t*t)**.5*(1-OGIVE*t**4)
+    scale = (1-t*t)**.5
+    if OGIVE:
+        scale *= 1-OGIVE*t**4
     return (HALF_SPAN+offset)*scale, BOW+(RUN+offset)*t
 
 
@@ -381,7 +422,7 @@ def screen_stations(fore):
     # and pedal bulkhead. Reduce the spacing as we turn around the nose.
     bulkhead = (fore-BOW)/(RUN+18)
     lip = [d/DECK_RUN for d in (0,34,68,80,94)]
-    nose = [.30,.36,.42,.48,.54,.60,.71,.77,.83,.88,.92,.95,.973,.988,.997]
+    nose = [.30,.36,.42,.48,.54,.60,.71,.77,.83,.88,.92,.95,.973,.988,.997,.9992]
     return lip+[SIGHT_BACK,132/DECK_RUN,180/DECK_RUN]+sorted({*nose,bulkhead,1})
 
 
@@ -403,6 +444,25 @@ def forebody(shell, s):
     tip, = shell.ring([(0,BOW+RUN+18,-224)])
     for i,v in enumerate(rings[-1]):
         shell.face([rings[-1][i-1],v,tip],GRAY)
+
+
+def cover(shell, sign, seat, y, z, width, height, radius):
+    """Form a radiused sheet with a shallow bevel seated against the liner."""
+    def outline(inset):
+        for i,(sy,sz) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+            for j in range(5):
+                a = i*pi/2+j*pi/8
+                yield (sign*(seat-inset),y+sy*(width/2-radius)+(radius-inset)*cos(a),
+                       z+sz*(height/2-radius)+(radius-inset)*sin(a))
+    _,face = shell.loft([outline(0),outline(1.6)],GRAY,cap=False)
+    shell.face(face,'sheet')
+
+
+def flush_head(shell, sign, x, y, z, radius):
+    # The atlas supplies the recessed cross and crown. An almost coplanar
+    # disc avoids hidden stems and back caps against the continuous liner.
+    shell.face(shell.ring([(sign*(x-.08),y+radius*cos(i*pi/5),z+radius*sin(i*pi/5))
+                           for i in range(10)]),'screw')
 
 
 def build_tub(s):
@@ -433,36 +493,29 @@ def build_tub(s):
             shell.block((sign*460,(lo+hi)/2,-461),(2,hi-lo,439),GRAY,16,0)
             shell.props[-1 if sign==1 else -2] = ('sheet',None,'fixed')
         shell.block((sign*453,mid,-711),(5,end-aft-31,24),TRIM,4,0)
-        # Flanged sidewall liner with two arched inspection openings.
-        side = [(aft+12,-236),(721,-236),(721,-511),(660,-511),
-                (660,-410),(651,-380),(631,-362),(602,-355),(570,-362),(552,-382),
-                (546,-411),(546,-511),(258,-511),(258,-416),(246,-391),
-                (226,-380),(176,-380),(156,-391),(144,-417),(144,-511),(aft+12,-511)]
+        # FS 36231 continuous liner. Keep the service cards, latch and
+        # lever bearing clear of the two flush, riveted access covers.
+        shell.plate(0,sign*435,sign*440,[(aft+12,-236),(721,-236),
+                                        (721,-511),(aft+12,-511)],GRAY)
         for y in (201,603):
-            shell.block((sign*438,y,-454),(4,117,177),SHADOW,24,0)
-        shell.plate(0,sign*435,sign*440,side,GRAY)
-        # Pressed edges around each inspection opening.
-        for path in (side[3:12],side[12:20]):
-            sections = []
-            for i,(y,z) in enumerate(path):
-                ty,tz = Vector(path[min(i+1,len(path)-1)])-Vector(path[max(0,i-1)])
-                dy,dz = Vector((tz,-ty)).normalized()*3
-                sections.append([(sign*u,y+dy*t,z+dz*t) for u,t in ((433,0),(433,1),(435,1),(435,0))])
-            shell.loft(sections,TRIM)
+            cover(shell,sign,435,y,-433,152,126,15)
+            for dy in (-62,62):
+                for dz in (-49,49):
+                    flush_head(shell,sign,433.4,y+dy,-433+dz,3.1)
         shell.block((sign*434,(aft+727)/2,-272),(2,694-aft,3),SHADOW)
         for y in (-191,49,290,674):
             shell.block((sign*429,y,-251),(9,51,17),SHADOW,4,0)
             shell.block((sign*428,y,-251),(9,40,12),GRAY,3,0)
-            shell.screw((sign*423.5,y,-251),0,-sign,3)
+            flush_head(shell,sign,423.5,y,-251,3)
         shell.block((sign*430,mid,-253),(10,end-aft-5,34),TRIM,5,0)
         # Local relief for the 26 mm hinge eye. Continuous bearing lands
         # resume on both sides of the pin.
         for lo,hi in ((aft,HINGE-16),(HINGE+16,end)):
             shell.block((sign*439,(lo+hi)/2,-230),(40,hi-lo,12),TRIM)
         for y in range(round(aft)+28,round(end)-12,77):
-            shell.screw((sign*425,y,-249),0,-sign,3.35)
+            flush_head(shell,sign,425,y,-249,3.35)
         for y in (aft+64,-145,61,288,514,691):
-            shell.screw((sign*435,y,-285),0,-sign)
+            flush_head(shell,sign,435,y,-285,4)
         for y in (-65,248,626):
             shell.block((sign*431,y,-282),(8,102,28),GRAY,9,0)
         # Under-console stiffeners support the nominal 146.05 mm rail bays.
@@ -472,13 +525,22 @@ def build_tub(s):
         shell.group = 'console seat'
         shell.block((x,193,top-73),(rail-28,806,146),GRAY,9,1)
         shell.group = 'fixed'
-        shell.block((x-sign*(rail/2-10),193,-727),(9,809,260),SHADOW,14,0)
+        inner = abs(x)-rail/2
+        web = inner+5.5
+        shell.block((sign*(web+4.25),193,-727),(8.5,809,260),SHADOW,14,0)
         shell.block((x-sign*69,193,-848),(22,817,18),GRAY,3,2)
-        for y in (-78,181,436):
-            shell.block((x-sign*68, y,-714),(5,175,170),GRAY,14,0)
-            shell.props[-2 if sign>0 else -1] = ('sheet',None,'fixed')
-        for y in (-180,22,235,447,578):
-            shell.block((x-sign*69,y,-721),(13,18,240),GRAY)
+        bays = (-78,181,436)
+        for y in bays:
+            cover(shell,sign,web,y,-714,175,170,17)
+        # Rib centrelines bisect the gaps, with one end post at each end.
+        # Turn the leading corners in just behind the inner rail edge.
+        posts = [-187]+[(a+b)/2 for a,b in zip(bays,bays[1:])]+[560]
+        for y in posts:
+            assert min(abs(y-c) for c in bays)>175/2+9
+            profile = [(5.5,-9),(2.5,-9),(1.2,-8.4),(.6,-7),
+                       (.6,7),(1.2,8.4),(2.5,9),(5.5,9)]
+            shell.loft([[(sign*(inner+dx),y+dy,z) for dx,dy in profile]
+                        for z in (-839,-597)],GRAY)
         # Heel pans have raised side lips and longitudinal wear channels.
         x = sign*176
         shell.block((x,508,-854),(177,698,6),GRAY,23,2)
@@ -679,9 +741,17 @@ def build_windscreen(s):
             row = []
             for offset,z in section:
                 x,y = footprint(t,offset)
+                if offset in (-9,-3):
+                    # Feather the two inside ridges into the shallow pane.
+                    # Leave the exterior retaining lip at its full height.
+                    u = min(1,(1-t)/.16)
+                    tip = .37*roof(BOW+RUN+offset)
+                    z = tip+(z-tip)*u*u*(3-2*u)
                 row.append((side*x,y,SILL+z))
             runs.append(row)
-        bow.loft(runs,key)
+        rings = bow.loft(runs,key)
+        if key==RUBBER:
+            bow.inner_bead = [row[:4] for row in rings]
     bow.group = 'fixed'
     for sign in (-1,1):
         bow.block((sign*428,(BOW+JOINT)/2,-221),(62,BOW-JOINT,6),BLACK)
@@ -734,20 +804,66 @@ def mirrors(canopy):
             mid = (a+b)*.5
             tangent = (b-a).normalized()
             inward = Vector((-sign*tangent.z,0,sign*tangent.x))
-            shoe = []
-            for y,outer,inner,w in ((526,3,14,6),(530,2,15,9),(536,0,15,11),
-                                     (543,0,14,11),(545,0,12,9)):
-                shoe.append([mid+Vector((0,y,0))+inward*d+tangent*s
-                             for d,s in ((outer,-w),(outer,w),(inner-2,w),
-                                         (inner,w-2),(inner,2-w),(inner-2,-w))])
-            canopy.loft(shoe,TRIM)
-            # Swivel stem starts inside the rounded back. Compensate for
-            # the different stand lengths above and below the mirror axis.
+            # A 20-point racetrack flange with a flat land on the arch.
+            # The screw head is recessed into the machined top face.
+            def flange(d,r):
+                for k in (0,1):
+                    for q in range(10):
+                        a = (k-.5+q/9)*pi
+                        yield (mid+inward*d+tangent*((1-2*k)*7+r*cos(a))+
+                               Vector((0,540.5+r*sin(a),0)))
+
+            def recess(d,r):
+                for i in range(20):
+                    a = tau*(i-4.5)/20
+                    yield mid+inward*d+tangent*(r*cos(a))+Vector((0,540.7+r*sin(a),0))
+
+            canopy.group = 'arch clamp'
+            plate = canopy.loft([flange(0,4.5),flange(3.2,4.5),flange(4,3.7),
+                                 recess(4,3.1),recess(3.55,2.65)],ALLOY,cap=False)
+            canopy.face(plate[-1],'screw',[(.5+.49*cos(tau*i/20),.5+.49*sin(tau*i/20))
+                                           for i in range(20)])
+
+            # Mill a flat along the foot of the socket where it bears on
+            # the flange. Round the lip around the exposed half of the ball.
             pin = mid+inward*8.5
-            root = centre.y+(8-(pin.x-centre.x)*back.x)/back.y
-            canopy.turn(pin,1,[(root,4.8),(514,4.8),(515,4.2),(517,6),
-                               (520,6.8),(523,6),(525,4.2),(527,4.2)],SHADOW,10)
-            canopy.turn(pin,1,[(524,6),(525,7),(527,7)],ALLOY,10)
+            def socket(y,r):
+                for i in range(20):
+                    a = tau*i/20
+                    yield (pin+Vector((0,y,0))+tangent*(r*sin(a))+
+                           inward*max(-4.5 if y>=535 else -8,r*cos(a)))
+            canopy.group = 'swivel'
+            cup = canopy.loft([socket(y,r) for y,r in (
+                (525.5,5.9),(525.5,6.9),(526.4,7.7),(529,7.7),(535,7.5),(537.4,6.6))],
+                ALLOY,cap=False)
+            canopy.face(cup[-1],ALLOY)
+            canopy.turn(pin,1,[(518.4,2.2),(519.5,4.1),(521,5.35),(523,6.05),
+                               (524.5,6.2),(526,6)],STEEL,16)
+
+            # Root the boss on the back, well inside the curved bezel.
+            # Aim each stalk at its own ball to accommodate the pod yaw.
+            base = centre-across*12+along*(-39 if j==5 else 39)
+            def boss(d,r):
+                for i in range(16):
+                    a = tau*i/16
+                    yield base+back*d+(across*cos(a)+along*sin(a))*r
+            socket_base = canopy.loft([boss(d,r) for d,r in (
+                (10,8.5),(17,8.5),(19,7.6),(20,6.3))],BLACK,cap=False)
+            canopy.face(socket_base[-1],BLACK)
+            # Bury the entire oblique root inside the boss, including the
+            # high side of the upper stalk where the yaw is most apparent.
+            anchor = base+back*14
+            ball = pin+Vector((0,524.5,0))
+            axis = (ball-anchor).normalized()
+            u = axis.cross(along).normalized()
+            v = axis.cross(u)
+            def stem(p,r):
+                for i in range(16):
+                    a = tau*i/16
+                    yield p+(u*cos(a)+v*sin(a))*r
+            canopy.loft([stem(anchor,5.2),stem(ball-axis*7,4.1),stem(ball-axis*3,4.1)],
+                         SHADOW,cap=False)
+            canopy.group = 'frame'
 
 
 def build_canopy(s, shell):

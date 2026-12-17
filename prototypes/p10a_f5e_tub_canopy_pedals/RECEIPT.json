@@ -4,20 +4,20 @@
   "title": "Production F-5E Cockpit Tub, Glareshield, Flush-Sealed Canopy, Compass, Lever & NORTHROP Pedals",
   "asset_class": "cockpit",
   "branch": "proto/p-10a",
-  "base_main_sha": "b102183",
-  "completed_utc": "2026-12-17T18:07:27+00:00",
+  "base_main_sha": "d2e796c",
+  "completed_utc": "2026-12-17T19:37:56+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html",
-  "review_packet_bytes": 7788687,
-  "summary": "Reshaped the F-5E canopy mirrors with convex faces, thin bezels and short swivels seated flush against the moving arch.",
-  "owner_notes": "The reimported housings measure 60.8 by 154 mm with 16.5 degrees of inward cant. All four mounting pads meet the arch at Y 536 to 545 mm. The right mirror leaves the standby compass in view. All 1,110 poses cleared non-bearing geometry with P-08 and P-09 installed. Only mirror triangles changed from 98eba1a. The atlas, controls and 20 mm tandem gap are unchanged. All seven controls moved in WebGL2.",
+  "review_packet_bytes": 8539571,
+  "summary": "Broadened the F-5E windscreen, tucked the nose seal under the glass, fitted riveted liners and separated the console ribs from the covers. Added machined mirror clamps and smooth ball joints.",
+  "owner_notes": "The semi-ellipse has a 259.31 mm nose radius. All 300 inner bead triangles cleared the pane. The 27.89 degree rake and flush canopy joint are unchanged. Four clamps seat at Y 536 to 545 mm. The 60.8 x 154 mm mirror pods still clear the compass. All 1,110 poses cleared non-bearing geometry with P-08 and P-09 installed. Tandem clearance remains 20 mm. Only sheet tile pixels changed. All seven controls moved in offline WebGL2. The packet includes clamp, liner and rib close-ups.",
   "validator_summary": {
     "asset_id": "f5e_tub_canopy_pedals",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 - Cockpit tub, canopy and pedals",
     "primary_file": "f5e_tub_canopy_pedals.glb",
-    "file_bytes": 2495488,
+    "file_bytes": 2401368,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -145,7 +145,7 @@
           "control_id": "front_canopy_clamshell",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 7254
+          "triangle_count": 9214
         },
         {
           "name": "Clamshell_Front",
@@ -235,7 +235,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 7518
+          "triangle_count": 6282
         },
         {
           "name": "CompassLight_Front",
@@ -295,7 +295,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2260
+          "triangle_count": 2340
         },
         {
           "name": "Brake_Front_l",
@@ -475,7 +475,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 4414
+          "triangle_count": 4466
         },
         {
           "name": "WindscreenBow_Front",
@@ -505,11 +505,11 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 1886
+          "triangle_count": 1966
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 28888,
+      "total_triangles": 29824,
       "texture_count": 3,
       "max_texture_dim": 2048,
       "node_names": [

@@ -1,17 +1,17 @@
 # Prototype Completion Receipt — P-10A: Production F-5E Cockpit Tub, Glareshield, Flush-Sealed Canopy, Compass, Lever & NORTHROP Pedals
 
 - **Status**: `completed`
-- **Branch**: `proto/p-10a` (base `main` @ `b102183`)
-- **Completed (UTC)**: `2026-12-17T18:07:27+00:00`
+- **Branch**: `proto/p-10a` (base `main` @ `d2e796c`)
+- **Completed (UTC)**: `2026-12-17T19:37:56+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (7606.1 KB)
+- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (8339.4 KB)
 
 ## Plain-English Summary
-Reshaped the F-5E canopy mirrors with convex faces, thin bezels and short swivels seated flush against the moving arch.
+Broadened the F-5E windscreen, tucked the nose seal under the glass, fitted riveted liners and separated the console ribs from the covers. Added machined mirror clamps and smooth ball joints.
 
 ## Owner Notes & Findings
-The reimported housings measure 60.8 by 154 mm with 16.5 degrees of inward cant. All four mounting pads meet the arch at Y 536 to 545 mm. The right mirror leaves the standby compass in view. All 1,110 poses cleared non-bearing geometry with P-08 and P-09 installed. Only mirror triangles changed from 98eba1a. The atlas, controls and 20 mm tandem gap are unchanged. All seven controls moved in WebGL2.
+The semi-ellipse has a 259.31 mm nose radius. All 300 inner bead triangles cleared the pane. The 27.89 degree rake and flush canopy joint are unchanged. Four clamps seat at Y 536 to 545 mm. The 60.8 x 154 mm mirror pods still clear the compass. All 1,110 poses cleared non-bearing geometry with P-08 and P-09 installed. Tandem clearance remains 20 mm. Only sheet tile pixels changed. All seven controls moved in offline WebGL2. The packet includes clamp, liner and rib close-ups.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

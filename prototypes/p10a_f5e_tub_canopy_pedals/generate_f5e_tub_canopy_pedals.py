@@ -18,7 +18,8 @@ SCRATCH = HERE / '_renders'
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parents[1]/'tools/blender'))
 from f5e_cockpit.tub_canopy_pedals import (build_tub_canopy_pedals, MM, GRIP, BOW,
-                                            RUN, SILL, JOINT, roof, footprint)
+                                            RUN, SILL, JOINT, HALF_SPAN, NOSE_RADIUS,
+                                            roof, footprint)
 from ocs_mil_std import ASSET_COPYRIGHT
 
 
@@ -37,7 +38,7 @@ def export(s, manifest):
     assert len(doc['images'])==3
     assert all('TANGENT' in p['attributes'] for p in prims)
     assert tris<=manifest['max_triangles']
-    assert len(data)<=manifest['max_file_bytes']
+    assert len(data)<=min(2_500_000,manifest['max_file_bytes'])
     controls = set()
     for n in doc['nodes']:
         e = n.get('extras',{})
@@ -93,6 +94,16 @@ def verify_enclosure(s):
         return {tuple(body.points[i]) for f in group(body,name) for i in f}
     contact = {p for p in vertices(bow,'bow seal') if abs(p[1]-JOINT)<.001}
     assert len(contact)==82 and contact <= vertices(lid,'moving seal')
+    # The four machined lands sit on the moving black arch. Check all
+    # 20 perimeter points per flange against the actual faceted surface.
+    arch = BVHTree.FromPolygons(lid.points,group(lid,'frame'))
+    clamps = vertices(lid,'arch clamp')
+    for sign in (-1,1):
+        for upper in (False,True):
+            pad = [p for p in clamps if p[0]*sign>0 and (p[2]>-35)==upper]
+            foot = [p for p in pad if arch.find_nearest(Vector(p))[3]<.001]
+            assert len(foot)==20 and min(p[1] for p in foot)==536 and max(p[1] for p in foot)==545
+    print('Clamp contacts 4 x 20, seated at Y 536..545 mm')
     pane = vertices(bow,'windscreen')
     seal = vertices(bow,'base seal')
     deck = {tuple(p) for p in hood.points}
@@ -102,6 +113,41 @@ def verify_enclosure(s):
             for side in (-1,1):
                 point = tuple(Vector((side*x,y,SILL)))
                 assert point in seal and point in part, point
+
+    # Check the exported tessellation, including the intermediate spans
+    # where a ridge could cut a glass triangle despite clear endpoints.
+    assert .9992 in s.stations
+    for t in s.stations:
+        x,y = footprint(t)
+        assert abs((x/HALF_SPAN)**2+((y-BOW)/RUN)**2-1)<1e-8
+    mesh = bow.obj.data
+    mesh.calc_loop_triangles()
+    def triangles(indices):
+        return [tuple(f.vertices) for f in mesh.loop_triangles
+                if all(i in indices for i in f.vertices)]
+    pane_tris = triangles({i for f in group(bow,'windscreen') for i in f})
+    points = [v.co/MM for v in mesh.vertices]
+    inner = {i for row in bow.inner_bead for i in row}
+    # Exclude the two end caps at the bow.
+    bead_tris = [f for f in triangles(inner) if max(points[i].y for i in f)>BOW+.01]
+    assert pane_tris and len(bead_tris)==6*(len(bow.inner_bead)-1), (len(pane_tris),len(bead_tris))
+    pane_mesh = BVHTree.FromPolygons(points,pane_tris,all_triangles=True)
+    margin = []
+    for row in bow.inner_bead:
+        for i in row[1:3]:
+            p = points[i]
+            hit = pane_mesh.ray_cast(Vector((p.x,p.y,300)),Vector((0,0,-1)))[0]
+            assert hit is not None and p.z<=SILL+roof(p.y)
+            margin.append(hit.z-p.z)
+    assert min(margin)>0, min(margin)
+    # The zero-offset foot is shared. Lower the test copy by one micron
+    # to distinguish this exact contact from a crossing.
+    bead_mesh = BVHTree.FromPolygons([v-Vector((0,0,.001)) for v in points],
+                                     bead_tris,all_triangles=True)
+    crossings = pane_mesh.overlap(bead_mesh)
+    assert not crossings, crossings[:5]
+    print('Nose radius mm',round(NOSE_RADIUS,2),'inner bead triangles',len(bead_tris),
+          'crossings',len(crossings),'minimum ridge clearance mm',round(min(margin),3))
 
     slope = (roof(BOW-.01)-roof(BOW))/.01
     rake = degrees(atan(slope))

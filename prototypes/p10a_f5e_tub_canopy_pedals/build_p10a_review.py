@@ -16,7 +16,7 @@ BUILDER = HERE.parents[1]/'tools/asset_review/build_review_packet.py'
 VIEWS = {'hero':'Interior', 'pilot':'Pilot eye', 'shell':'Canopy',
          'nose':'Windscreen', 'plan':'Top', 'side':'Profile', 'seal':'Seal',
          'pin':'Hinge', 'compass':'Compass', 'lever':'Handle', 'pedals':'Pedals', 'toe':'Casting',
-         'seam':'Recess'}
+         'mount':'Clamps', 'liner':'Liner', 'ribs':'Ribs', 'seam':'Recess'}
 CAMERAS = """
     // Positions and targets in glTF metres. The eye is the station datum.
     const poses = {
@@ -32,7 +32,10 @@ CAMERAS = """
       lever: [[.052,-.251,-.421],[.416,-.37,-.426],39],
       pedals: [[.006,-.473,-.331],[0,-.696,-.84],44],
       toe: [[-.257,-.53,-.465],[-.176,-.676,-.84],35],
-      seam: [[.219,-.637,-.405],[.2845,-.638,-.405],32]
+      mount: [[-.158,-.069,-.508],[-.354,-.037,-.52],43],
+      liner: [[-.018,-.25,-.262],[.43,-.383,-.344],67],
+      ribs: [[-.141,-.63,-.15],[.287,-.717,-.194],76],
+      seam: [[.219,-.637,-.405],[.285875,-.638,-.405],32]
     };
     const [eye,target,lens] = poses[preset];
     const delta = eye.map((n,i) => n-target[i]);
@@ -154,7 +157,7 @@ def adapt(html):
         head.innerHTML = `<span class="ctrl-id">${name}</span><span class="ctrl-meta">${Math.abs(ctrl.range_deg)}°</span>`;
 """)
     change('state.selectedControlId = ctrl.control_id;',"""
-          const retain = view==="shell" && ["seal","pin","nose","plan","side"].includes(state.camPreset)
+          const retain = view==="shell" && ["seal","pin","nose","plan","side","mount"].includes(state.camPreset)
             || id.endsWith("_l") && ["pedals","toe"].includes(state.camPreset);
           if (!retain && state.camPreset!==view) applyCameraPreset(view);
           state.selectedControlId = id;""")
