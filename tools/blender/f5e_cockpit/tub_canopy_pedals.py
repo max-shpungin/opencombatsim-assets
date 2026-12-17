@@ -182,7 +182,7 @@ def materials(scratch):
             m.surface_render_method = 'BLENDED'
         return m
 
-    atlas = finish('F5E | Gull gray • castings and trim', (1,1,1,1),1,1)
+    atlas = finish('F5E | Gull gray - castings and trim', (1,1,1,1),1,1)
     tree = atlas.node_tree
     p, connect = tree.nodes['Principled BSDF'].inputs, tree.links.new
     with TemporaryDirectory(dir=scratch) as tmp:
@@ -351,20 +351,88 @@ class Station:
         return key if not self.seat else 'rear_'+key.removeprefix('front_')
 
 
+# Stations of the glazing footprint. The nested curves share the same
+# parameter, so the foot rail, seal and deck also share actual mesh edges.
+BOW, RUN, HALF_SPAN, RISE = 590, 750, 441, 397
+NOSE_RADIUS = 90
+OGIVE = 1-(NOSE_RADIUS*RUN)**.5/HALF_SPAN
+CROWN = 15
+# Match the value and first derivative of the sloping pane at the bow.
+EXPONENT = (BOW-CROWN)*RISE/((448-RISE)*RUN)
+
+
+def roof(y):
+    if y >= BOW:
+        return RISE*(1-(y-BOW)/RUN)
+    return 448-(448-RISE)*((y-CROWN)/(BOW-CROWN))**EXPONENT
+
+
+def footprint(t, offset=0):
+    scale = (1-t*t)**.5*(1-OGIVE*t**4)
+    return (HALF_SPAN+offset)*scale, BOW+(RUN+offset)*t
+
+
+DECK_RUN = RUN-12
+SIGHT_BACK = (708-BOW)/DECK_RUN
+
+
+def screen_stations(fore):
+    # Put samples exactly at the rolled coaming lip, panel back, sight bay
+    # and pedal bulkhead. Reduce the spacing as we turn around the nose.
+    bulkhead = (fore-BOW)/(RUN+18)
+    lip = [d/DECK_RUN for d in (0,34,68,80,94)]
+    nose = [.30,.36,.42,.48,.54,.60,.71,.77,.83,.88,.92,.95,.973,.988,.997]
+    return lip+[SIGHT_BACK,132/DECK_RUN,180/DECK_RUN]+sorted({*nose,bulkhead,1})
+
+
+def forebody(shell, s):
+    # The bottom of the overhang rises away from the pressure bulkhead.
+    # Match the outside of the tub and the machined land under the rail.
+    rows = []
+    for t in s.stations[:-1]:
+        x,y = footprint(t,18)
+        if y < s.forward-.001:
+            continue
+        depth = 12+141*((BOW+RUN+18-y)/(BOW+RUN+18-s.forward))**.85
+        rows.append([(-x,y,-224), (x,y,-224), (x,y,-224-.38*depth),
+                     (.83*x,y,-224-.84*depth), (.49*x,y,-224-depth),
+                     (-.49*x,y,-224-depth), (-.83*x,y,-224-.84*depth),
+                     (-x,y,-224-.38*depth)])
+    rings = shell.loft(rows,GRAY,cap=False)
+    shell.face(rings[0][::-1],GRAY)
+    tip, = shell.ring([(0,BOW+RUN+18,-224)])
+    for i,v in enumerate(rings[-1]):
+        shell.face([rings[-1][i-1],v,tip],GRAY)
+
+
 def build_tub(s):
     shell = Batch(s,'CockpitTub_'+s.suffix)
     aft,fore = s.aft,s.forward
-    mid = (aft+fore)/2
+    end = BOW if s.stations else fore
+    mid = (aft+end)/2
+    scale = 1
+    if s.stations:
+        wall = [footprint(t,18) for t in s.stations if footprint(t,18)[1]<=fore+.001]
+        scale = wall[-1][0]/459
+        forebody(shell,s)
     # Pressed U-section, chamfered lower longerons and recessed transverse ribs.
     shape = [(0,-857),(316,-857),(380,-824),(440,-695),(440,-236),
              (459,-236),(459,-700),(393,-838),(321,-876),(0,-876)]
     for sign,x in ((-1,CONSOLE_LEFT_X_M/MM),(1,CONSOLE_RIGHT_X_M/MM)):
-        shell.plate(1,aft,fore,[(sign*u,z) for u,z in shape],GRAY)
+        shell.plate(1,aft,end,[(sign*u,z) for u,z in shape],GRAY)
+        if s.stations:
+            shell.group = 'forward shell'
+            # Carry the full lower U-section through the heel pans. Leave
+            # the liner at full width beside the P-09 console rear corners.
+            profile = shape[:4]+[(440,-236),(419,-236),(419,-224),(459,-224)]+shape[6:]
+            shell.loft([[(sign*(min(440,w-14) if u==440 else u*w/459),y,z)
+                         for u,z in profile] for w,y in wall],GRAY)
+            shell.group = 'fixed'
         # Outer inspection skins with a rolled edge and flush fastener rows.
-        for lo,hi in ((aft+12,338),(345,fore-11)):
+        for lo,hi in ((aft+12,338),(345,end-11)):
             shell.block((sign*460,(lo+hi)/2,-461),(2,hi-lo,439),GRAY,16,0)
             shell.props[-1 if sign==1 else -2] = ('sheet',None,'fixed')
-        shell.block((sign*453,mid,-711),(5,fore-aft-31,24),TRIM,4,0)
+        shell.block((sign*453,mid,-711),(5,end-aft-31,24),TRIM,4,0)
         # Flanged sidewall liner with two arched inspection openings.
         side = [(aft+12,-236),(721,-236),(721,-511),(660,-511),
                 (660,-410),(651,-380),(631,-362),(602,-355),(570,-362),(552,-382),
@@ -386,12 +454,12 @@ def build_tub(s):
             shell.block((sign*429,y,-251),(9,51,17),SHADOW,4,0)
             shell.block((sign*428,y,-251),(9,40,12),GRAY,3,0)
             shell.screw((sign*423.5,y,-251),0,-sign,3)
-        shell.block((sign*430,mid,-253),(10,fore-aft-5,34),TRIM,5,0)
+        shell.block((sign*430,mid,-253),(10,end-aft-5,34),TRIM,5,0)
         # Local relief for the 26 mm hinge eye. Continuous bearing lands
         # resume on both sides of the pin.
-        for lo,hi in ((aft,HINGE-16),(HINGE+16,fore)):
+        for lo,hi in ((aft,HINGE-16),(HINGE+16,end)):
             shell.block((sign*439,(lo+hi)/2,-230),(40,hi-lo,12),TRIM)
-        for y in range(round(aft)+28,round(fore)-12,77):
+        for y in range(round(aft)+28,round(end)-12,77):
             shell.screw((sign*425,y,-249),0,-sign,3.35)
         for y in (aft+64,-145,61,288,514,691):
             shell.screw((sign*435,y,-285),0,-sign)
@@ -424,21 +492,23 @@ def build_tub(s):
             for y in (208,467,799):
                 shell.screw((x+dx,y,-849),2,1,3)
         for y in (aft+32,fore-29):
-            shell.block((sign*415,y,-479),(50,35,508),TRIM,9,1)
+            k = scale if y>0 else 1
+            shell.block((sign*415*k,y,-479),(50*k,35,508),TRIM,9,1)
     shell.block((0,(aft+HINGE+22)/2,-231),(790,HINGE+22-aft,14),GRAY)
     # Bulkheads finish inside their assigned station envelope.
     section = [(-440,-225),(-440,-695),(-380,-824),(-316,-857),(316,-857),
                (380,-824),(440,-695),(440,-225)]
     for y,direction in ((aft,1),(fore,-1)):
-        shell.plate(1,y,y+direction*14,section,GRAY)
+        k = scale if direction<0 else 1
+        shell.plate(1,y,y+direction*14,[(x*k,z) for x,z in section],GRAY)
         for x in (-276,-82,82,276):
-            shell.block((x,y+direction*18,-540),(21,9,615),TRIM,6)
+            shell.block((x*k,y+direction*18,-540),(21,9,615),TRIM,6)
         for z in (-263,-518,-806):
-            shell.block((0,y+direction*24,z),(750,12,21),SHADOW,6)
+            shell.block((0,y+direction*24,z),(750*k,12,21),SHADOW,6)
         for x in (-174,174):
-            shell.block((x,y+direction*16,-391),(142,4,176),SHADOW,18,1,
+            shell.block((x*k,y+direction*16,-391),(142*k,4,176),SHADOW,18,1,
                         'sheet' if direction<0 else None)
-    shell.block((0,mid,-855),(166,fore-aft-35,4),GRAY)
+    shell.block((0,(aft+fore)/2,-855),(166,fore-aft-35,4),GRAY)
     shell.block((432,433,-313),(6,161,78),GRAY,3,0,'placard')
     shell.block((432,354,-445),(6,52,51),SHADOW,3,0,'latch')
     for i,y in enumerate((42,184)):
@@ -448,6 +518,62 @@ def build_tub(s):
 
 
 def build_glareshield(s):
+    if not s.stations:
+        return rear_glareshield(s)
+    cowl = Batch(s,'Glareshield_'+s.suffix)
+    # One welded skin. Fit the cutout around the 234 mm ASG-31 cassette
+    # and ease the centre down under its projecting 32 mm camera barrel.
+    half = [(121,LIP+21),(128,-83),(140,-82),(167,-85),(211,-90),(252,-96),
+            (280,-101),(300,-106),(318,-110),(336,-115),(352,-131),
+            (369,-151),(386,-171),(398,-191),(406,-209)]
+    start = s.stations.index(SIGHT_BACK)
+    span,_ = footprint(s.stations[start],-12)
+    half.append((span,SILL))
+    meridian = [(0,-100),(25,-99),(47,-95),(75,-89),(97,-85)]+half
+    profile = [(-x,z) for x,z in meridian[:0:-1]]+meridian
+    rows = []
+    for t in s.stations[start:-1]:
+        w,y = footprint(t,-12)
+        u = (t-SIGHT_BACK)/(1-SIGHT_BACK)
+        lift = (1-u)*(1+.89*u)
+        # Fade the shoulder into a round section near the nose. Its height
+        # remains below the windscreen all the way to the rubber channel.
+        rows.append([(x*w/span,y,SILL+lift*((z-SILL)*(1-u*u)+
+                     u*u*118*(1-(x/span)**2))) for x,z in profile])
+    deck = cowl.loft(rows,BLACK,cap=False,closed=False)
+    tip, = cowl.ring([(0,BOW+RUN-12,SILL)])
+    for a,b in zip(deck[-1],deck[-1][1:]):
+        cowl.face([a,b,tip],BLACK)
+
+    # Run the two halves of the rolled lip directly into that first row.
+    # The end of each transverse row lands on a matching rubber profile.
+    n = len(half)
+    cutout = deck[0][n-1:1-n]
+    for side in (-1,1):
+        def lip_y(x):
+            return PLANE-86+44*(x/span)**2
+        sections = []
+        roll = [(0,-10),(0,-6),(2,-2),(6,0),(12,1)]
+        for t,(dy,dz) in zip(s.stations[:start],roll,strict=True):
+            w,y = footprint(t,-12)
+            sections.append([(side*x,lip_y(x)+dy,z+dz) for x,z in half[:-1]]+
+                            [(side*w,y,SILL)])
+        lip = cowl.loft(sections,BLACK,cap=False,closed=False)
+        edge = deck[0][:n][::-1] if side<0 else deck[0][-n:]
+        cowl.bridge(lip[-1],edge,BLACK,False)
+        sidewall = [row[0] for row in lip]
+        cutout = sidewall+cutout if side<0 else cutout+sidewall[::-1]
+        # Rolled piping follows the curve of the aft edge.
+        cowl.loft([[(side*x,lip_y(x)+4+1.5*cos(a*pi/3),z-1.4+1.6*sin(a*pi/3))
+                    for a in range(6)] for x,z in half[:-1]],GRIP)
+        cowl.block((side*414,675,-230),(24,170,16),BLACK,4,0)
+    # Fold down the sight recess without bridging over the optical bay.
+    inner = cowl.ring([(cowl.points[i].x,cowl.points[i].y,-102) for i in cutout])
+    cowl.bridge(cutout,inner,BLACK,False)
+    return cowl.emit()
+
+
+def rear_glareshield(s):
     """Rolled lip, both returns and the continuous skin behind the ASG-31 cassette."""
     cowl = Batch(s,'Glareshield_'+s.suffix)
     # Stations measured laterally from the optical centreline, shy of the
@@ -508,24 +634,57 @@ def glazing(body, stations):
                for y,width,h in stations], 'glass', cap=False,closed=False)
 
 
+def windscreen_skin(bow, stations):
+    # At the bow the pane is elliptical. Ease towards a shallower optical
+    # centre without a crease, keeping the crown on the same straight rake.
+    rows = []
+    for t in stations[:-1]:
+        w,y = footprint(t)
+        flat = .35*t*t*(3-2*t)
+        row = []
+        for i in range(41):
+            a = pi*i/40
+            row.append((w*cos(a),y,SILL+roof(y)*sin(a)*(1+flat*cos(a)**2)))
+        rows.append(row)
+    mesh = bow.loft(rows,'glass',cap=False,closed=False)
+    tip, = bow.ring([(0,BOW+RUN,SILL)])
+    for a,b in zip(mesh[-1],mesh[-1][1:]):
+        bow.face([a,b,tip],'glass')
+
+
 def build_windscreen(s):
     bow = Batch(s,'WindscreenBow_'+s.suffix)
     bow.group = 'bow seal'
-    arch(bow,[(JOINT,406,365),(JOINT,451,405),(558,453,407),(561,451,405),
-              (561,406,365),(558,404,363)],RUBBER)
+    arch(bow,[(JOINT,401,360),(JOINT,441,roof(JOINT)),(559,441,roof(559)),
+              (559,401,360)],RUBBER)
     bow.group = 'fixed'
-    arch(bow,[(561,406,365),(561,451,405),(565,456,410),(586,456,410),
-              (596,451,404),(600,443,395),(600,404,360),(595,398,354),
-              (565,398,354)],GRAY)
-    arch(bow,[(565,398,355),(595,398,355),(590,392,349),(568,392,349)],BLACK)
-    arch(bow,[(596,432,387),(596,449,402),(604,446,398),(605,435,388)],RUBBER)
-    glazing(bow,[(599,441,397),(639,440,384),(705,438,351),(770,436,311),
-                 (830,434,263),(887,432,213),(940,430,158),(997,429,95),(1046,428,31)])
-    arch(bow,[(1042,434,42),(1051,435,35),(1051,413,8),(1042,412,16)],BLACK)
+    arch(bow,[(559,401,360),(559,441,roof(559)),(572,441,roof(572)),
+              (585,441,roof(585)),(585,398,354),(568,398,354)],GRAY)
+    arch(bow,[(559,401,360),(568,398,354),(585,398,354),(582,392,349),
+              (566,392,349)],BLACK)
+    arch(bow,[(585,398,354),(585,441,roof(585)),(BOW,441,RISE),
+              (BOW,415,371)],RUBBER)
+    bow.group = 'windscreen'
+    windscreen_skin(bow,s.stations)
+    bow.group = 'base seal'
+    # Sweep once from port to starboard, with one shared apex section.
+    # The inner rubber lip lands on the coaming at -12. The glass seats
+    # at offset zero and the outer flange meets the shell at +18.
+    path = [(-1,t) for t in s.stations]+[(1,t) for t in s.stations[-2::-1]]
+    for key,section in (
+        (RUBBER,[(-12,0),(-9,5),(-3,6),(0,0),(5,6),(7,5),(7,-6),(-12,-6)]),
+        (GRAY,[(7,-6),(7,5),(12,6),(17,3),(18,-6)])):
+        runs = []
+        for side,t in path:
+            row = []
+            for offset,z in section:
+                x,y = footprint(t,offset)
+                row.append((side*x,y,SILL+z))
+            runs.append(row)
+        bow.loft(runs,key)
+    bow.group = 'fixed'
     for sign in (-1,1):
-        bow.block((sign*438,806,-218),(37,496,12),RUBBER,5,2)
-        bow.block((sign*442,804,-209),(34,492,10),GRAY,4,2)
-        bow.block((sign*420,588,-219),(59,59,11),BLACK,4,2)
+        bow.block((sign*428,(BOW+JOINT)/2,-221),(62,BOW-JOINT,6),BLACK)
     return bow
 
 
@@ -551,17 +710,18 @@ def build_canopy(s, shell):
     pivot = (0,HINGE,SILL)
     lid = Batch(s,'Clamshell_'+s.suffix,pivot)
     lid.group = 'moving seal'
-    arch(lid,[(524,409,368),(524,446,403),(530,451,405),(JOINT,451,405),
-              (JOINT,406,365),(530,406,365)],TRIM)
+    arch(lid,[(535,407,366),(535,441,roof(535)),(JOINT,441,roof(JOINT)),
+              (JOINT,401,360),(540,401,360)],TRIM)
     lid.group = 'frame'
-    arch(lid,[(521,421,378),(521,440,398),(525,446,403),(525,416,374)],RUBBER)
-    arch(lid,[(525,413,370),(525,404,363),(530,401,360),(548,401,360),(548,407,366)],BLACK)
+    arch(lid,[(530,415,375),(530,441,roof(530)),(535,441,roof(535)),
+              (535,407,366)],RUBBER)
+    arch(lid,[(531,415,375),(531,403,361),(536,399,358),(548,399,358),
+              (548,401,360),(540,401,360),(535,407,366)],BLACK)
     arch(lid,[(HINGE,425,393),(HINGE,448,422),(-294,451,427),(-256,452,433),
               (-249,448,429),(-249,416,399),(-256,414,395)],GRAY)
     arch(lid,[(-250,418,400),(-250,449,430),(-244,447,428),(-244,420,403)],RUBBER)
-    glazing(lid,[(-249,441,420),(-198,442,431),(-118,442,442),(-32,442,448),
-                 (61,442,448),(154,441,444),(252,441,437),(351,440,426),
-                 (450,439,410),(525,437,392)])
+    glazing(lid,[(-249,441,420),(-198,442,431),(-118,442,442),(-32,442,448)]+
+            [(y,441,roof(y)) for y in (CROWN,112,207,290,355,405,445,477,502,519,530)])
     mirrors(lid)
     # Rear diaphragm travels with the arch, flush to the hinge line.
     diaphragm = [(431*cos(i*pi/40),SILL+399*sin(i*pi/40)) for i in range(1,40)]
@@ -649,7 +809,7 @@ def build_compass(s, bow):
 
 
 def build_canopy_lever(s, mount):
-    y,z = 496,-398
+    y,z = (496,-398) if s.seat else (433,-444)
     mount.group = 'lever bearing'
     mount.turn((0,y,z),0,[(435,20),(426,20),(424,15),(418,15)],SHADOW,20)
     mount.turn((0,y,z),0,[(418,10),(414,10)],STEEL,16)
@@ -660,19 +820,32 @@ def build_canopy_lever(s, mount):
     handle.screw((395,y,z),0,-1,5)
     # Constant shoulder at the pin, eased S-bend to the transverse palm grip.
     sections = []
-    for dy,dz,w,h in ((-6,5,6,10),(-22,17,6,10),(-82,61,5,9),
-                      (-117,82,5,8),(-132,88,6,9),(-141,92,6,9)):
-        sections.append([(406+w*cos(tau*i/12),y+dy+h*.55*sin(tau*i/12),
-                          z+dz+h*.835*sin(tau*i/12)) for i in range(12)])
+    if s.seat:
+        gy,gz = 359,-308
+        blade = [(-6,5,6,10),(-22,17,6,10),(-82,61,5,9),
+                 (-117,82,5,8),(-132,88,6,9),(-141,92,6,9)]
+        ny,nz = .55,.835
+    else:
+        # Bisect the 45 degree throw below the placard. Positive X takes
+        # the palm aft, across the top of the quadrant, to the open legend.
+        ny,nz = cos(radians(22.5)),-sin(radians(22.5))
+        gy,gz = y-80*nz,z+80*ny
+        blade = [(-l*nz, l*ny, w,h) for l,w,h in
+                 ((6,6,10),(18,6,9),(62,5,8),(76,6,9),(81,6,9))]
+    for dy,dz,w,h in blade:
+        sections.append([(406+w*cos(tau*i/12),y+dy+h*ny*sin(tau*i/12),
+                          z+dz+h*nz*sin(tau*i/12)) for i in range(12)])
     handle.loft(sections,ALLOY)
     # The inner flange traps the blade end under the grip. No shaft exits
     # the opposite side of the cap.
-    handle.turn((0,359,-308),0,[(402,11),(397,12),(394,12)],SHADOW,16)
+    handle.turn((0,gy,gz),0,[(402,11),(397,12),(394,12)],SHADOW,16)
     rings = []
     for x,dy,dz,a,b in [(400,0,0,9,9),(397,0,0,16,14),(385,-1,1,18,16),
                          (362,1,1,17,15),(342,6,0,16,14),(332,11,-2,17,15),
                          (326,13,-4,13,11),(324,13,-4,6,5)]:
-        rings.append([Vector((x,359+dy+a*cos(i*tau/10),-308+dz+b*sin(i*tau/10)))*MM
+        if not s.seat:
+            dy *= .32
+        rings.append([Vector((x,gy+dy+a*cos(i*tau/10),gz+dz+b*sin(i*tau/10)))*MM
                       for i in range(10)])
     obj = loft_station_profiles('PalmBlank',rings,subd_levels=1)
     ids = handle.ring(v.co/MM for v in obj.data.vertices)
@@ -736,9 +909,10 @@ def build_tub_canopy_pedals(parent=None, *, seat_id=0, aft_m=-.37, forward_m=Non
         forward_m = 1.09 if seat_id==0 else 1.04
     if enclosure is None:
         enclosure = seat_id==0
-    if enclosure and forward_m<1.07:
-        raise ValueError('Single-seat windscreen requires 1.07 m forward clearance')
+    if enclosure and not 1.07<=forward_m<(BOW+RUN+18)*MM:
+        raise ValueError('Pedal bulkhead must clear 1.07 m and lie aft of the fairing tip')
     s = Station(parent,seat_id,aft_m,forward_m,mats or materials(scratch))
+    s.stations = screen_stations(s.forward) if enclosure else []
     build_tub(s)
     build_glareshield(s)
     support = Batch(s,'SillFittings_'+s.suffix)

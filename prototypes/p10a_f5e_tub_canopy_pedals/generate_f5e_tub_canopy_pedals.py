@@ -3,7 +3,7 @@
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 """
 import json
-from math import radians
+from math import atan, degrees, radians
 from pathlib import Path
 import struct
 import sys
@@ -17,7 +17,8 @@ HERE = Path(__file__).resolve().parent
 SCRATCH = HERE / '_renders'
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parents[1]/'tools/blender'))
-from f5e_cockpit.tub_canopy_pedals import build_tub_canopy_pedals, MM
+from f5e_cockpit.tub_canopy_pedals import (build_tub_canopy_pedals, MM, GRIP, BOW,
+                                            RUN, SILL, JOINT, roof, footprint)
 from ocs_mil_std import ASSET_COPYRIGHT
 
 
@@ -78,7 +79,62 @@ def tree(body, matrix=None, omit=(), opaque=False):
     return BVHTree.FromPolygons(pts,faces)
 
 
+def verify_enclosure(s):
+    bodies = {b.name:b for b in s.bodies}
+    lid,bow = bodies['Clamshell_Front'],bodies['WindscreenBow_Front']
+    hood,tub = bodies['Glareshield_Front'],bodies['CockpitTub_Front']
+
+    def group(body,name):
+        return [f for f,(_,_,tag) in zip(body.faces,body.props) if tag==name]
+
+    # Both edges of the moving bow must mate with the gasket across all
+    # 41 arch sections. The sill plates can have extra vertices at JOINT.
+    def vertices(body,name):
+        return {tuple(body.points[i]) for f in group(body,name) for i in f}
+    contact = {p for p in vertices(bow,'bow seal') if abs(p[1]-JOINT)<.001}
+    assert len(contact)==82 and contact <= vertices(lid,'moving seal')
+    pane = vertices(bow,'windscreen')
+    seal = vertices(bow,'base seal')
+    deck = {tuple(p) for p in hood.points}
+    for t in s.stations:
+        for offset,part in ((0,pane),(-12,deck)):
+            x,y = footprint(t,offset)
+            for side in (-1,1):
+                point = tuple(Vector((side*x,y,SILL)))
+                assert point in seal and point in part, point
+
+    slope = (roof(BOW-.01)-roof(BOW))/.01
+    rake = degrees(atan(slope))
+    assert abs(slope-roof(BOW)/RUN)<.001 and 27<=rake<=29
+    assert 720<=RUN<=780 and max(p[1] for p in pane)==BOW+RUN
+    print('Roof rake degrees',round(rake,2),'run mm',RUN,'bow seal gap mm 0.00')
+
+    # Probe the full deck behind the cassette, up to 1 mm inside the
+    # faceted rubber edge. Test the skin against the actual glazed pane.
+    coaming = tree(hood)
+    glass = BVHTree.FromPolygons(bow.points,group(bow,'windscreen'))
+    assert not coaming.overlap(glass)
+    checks = 0
+    for t,u in zip(s.stations,s.stations[1:]):
+        w,y = footprint(t,-12)
+        v,z = footprint(u,-12)
+        if y<708:
+            continue
+        for j in range(-20,21):
+            p = Vector((((w+v)*.5-1)*j/20,(y+z)*.5,300))
+            hit = coaming.ray_cast(p,Vector((0,0,-1)))[0]
+            assert hit is not None and hit.z>=SILL-.01, p
+            checks += 1
+    print('Deck coverage rays',checks)
+    # Test the shell itself, excluding the raised heel channels and pedals.
+    hull = BVHTree.FromPolygons(tub.points,group(tub,'forward shell'))
+    for x in (-266,266):
+        for y in range(BOW+1,901):
+            assert hull.ray_cast(Vector((x,y,-590)),Vector((0,0,-1)),265)[0] is None
+
+
 def verify(s):
+    verify_enclosure(s)
     controls = {b.obj['ocs_control_id']:b for b in s.bodies if 'ocs_control_id' in b.obj}
     static = [b for b in s.bodies if 'ocs_control_id' not in b.obj]
     # The importer creates a more extensive material-output interface than
@@ -128,9 +184,20 @@ def verify(s):
         sweep(brake,[(d,rotation(arm.pivot,a)) for a in range(-16,17) for d in range(-13,1)],(),arm)
     print('BVH poses',counts,sum(counts.values()))
     assert not errors,errors
+    # Track the actual grip vertices through the stroke. Both positions
+    # must be above the pivot and under the correct half of the legend.
+    lever = controls['canopy_lever']
+    palm = {i for face,(k,_,_) in zip(lever.faces,lever.props) if k==GRIP for i in face}
+    closed = sum((lever.points[i] for i in palm),Vector())/len(palm)
+    path = [rotation(lever.pivot,a) @ closed for a in range(46)]
+    assert lever.pivot.y==433 and lever.pivot.z < -352
+    assert all(p.y>q.y for p,q in zip(path,path[1:]))
+    assert 450<closed.y<510 and 355<path[-1].y<416
+    assert all(-398<p.z<-352 for p in path)
+    print('Lever closed/open YZ mm',[(round(p.y,2),round(p.z,2)) for p in path[::45]])
     # Signs at the actual tip, palm pad, free edge and pedal trunnion.
     for cid,point,axis,sign in [('front_canopy_clamshell',(0,552,180),2,1),
-                                ('canopy_lever',(360,360,-308),1,-1),
+                                ('canopy_lever',closed,1,-1),
                                 ('compass_light_sw',(317,540,-52),2,1),
                                 ('front_rudder_pedal_l',(-176,840,-741),1,1),
                                 ('front_toe_brake_l',(-176,860,-595),1,1)]:
@@ -146,7 +213,7 @@ def verify(s):
         ys = [(b.obj.matrix_world @ v.co).y for b in st.bodies for v in b.obj.data.vertices]
         return min(ys),max(ys)
     gap = bounds(s)[0]-bounds(rear)[1]
-    assert gap>.019, gap
+    assert gap>=.020-1e-6, gap
     print('Tandem clearance mm',round(gap/MM,2))
 
 

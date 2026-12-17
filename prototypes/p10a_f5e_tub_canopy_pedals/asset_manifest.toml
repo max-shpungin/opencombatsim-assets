@@ -1,6 +1,6 @@
 asset_id = "f5e_tub_canopy_pedals"
 asset_class = "cockpit"
-display_name = "F-5E E-3 · Cockpit tub, canopy and pedals"
+display_name = "F-5E E-3 - Cockpit tub, canopy and pedals"
 primary_file = "f5e_tub_canopy_pedals.glb"
 generator_script = "generate_f5e_tub_canopy_pedals.py"
 license = "CC BY-NC 4.0"

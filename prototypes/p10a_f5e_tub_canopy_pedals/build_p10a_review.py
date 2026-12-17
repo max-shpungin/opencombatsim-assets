@@ -13,7 +13,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 BUILDER = HERE.parents[1]/'tools/asset_review/build_review_packet.py'
-VIEWS = {'hero':'Interior', 'pilot':'Pilot eye', 'shell':'Canopy', 'seal':'Seal',
+VIEWS = {'hero':'Interior', 'pilot':'Pilot eye', 'shell':'Canopy',
+         'nose':'Windscreen', 'plan':'Top', 'side':'Profile', 'seal':'Seal',
          'pin':'Hinge', 'compass':'Compass', 'lever':'Handle', 'pedals':'Pedals', 'toe':'Casting',
          'seam':'Recess'}
 CAMERAS = """
@@ -21,11 +22,14 @@ CAMERAS = """
     const poses = {
       hero: [[-.16,.07,.197],[.051,-.246,-.535],71],
       pilot: [[0,0,0],[0,-.166,-.67],66],
-      shell: [[-1.75,.70,1.15],[0,-.21,-.283],49],
+      shell: [[-1.98,.78,1.11],[0,-.21,-.385],48],
+      nose: [[-1.33,.86,-2.57],[0,-.293,-.716],34],
+      plan: [[0,2.62,-.937],[0,-.14,-.938],24],
+      side: [[-4,-.3,-.486],[0,-.3,-.486],21],
       seal: [[-.107,.026,-.067],[-.317,.009,-.53],40],
       pin: [[.622,-.137,.384],[.44,-.205,.301],33],
       compass: [[.184,-.04,-.34],[.29,-.042,-.567],35],
-      lever: [[.061,-.134,-.557],[.403,-.36,-.401],41],
+      lever: [[.052,-.251,-.421],[.416,-.37,-.426],39],
       pedals: [[.006,-.473,-.331],[0,-.696,-.84],44],
       toe: [[-.257,-.53,-.465],[-.176,-.676,-.84],35],
       seam: [[.219,-.637,-.405],[.2845,-.638,-.405],32]
@@ -150,7 +154,7 @@ def adapt(html):
         head.innerHTML = `<span class="ctrl-id">${name}</span><span class="ctrl-meta">${Math.abs(ctrl.range_deg)}°</span>`;
 """)
     change('state.selectedControlId = ctrl.control_id;',"""
-          const retain = view==="shell" && ["seal","pin"].includes(state.camPreset)
+          const retain = view==="shell" && ["seal","pin","nose","plan","side"].includes(state.camPreset)
             || id.endsWith("_l") && ["pedals","toe"].includes(state.camPreset);
           if (!retain && state.camPreset!==view) applyCameraPreset(view);
           state.selectedControlId = id;""")

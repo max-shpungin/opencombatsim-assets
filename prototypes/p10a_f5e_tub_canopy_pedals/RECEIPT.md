@@ -2,16 +2,16 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-10a` (base `main` @ `0e2b76b`)
-- **Completed (UTC)**: `2026-12-17T17:15:29+00:00`
+- **Completed (UTC)**: `2026-12-17T17:50:14+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (6290.7 KB)
+- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (6676.4 KB)
 
 ## Plain-English Summary
-Built the reusable F-5E cockpit tub, coaming, glazed canopy and seal, mirrors, compass, handle and independent rudder pedals with toe brakes.
+Tapered the F-5E windscreen and tub, closed the coaming around the sight, smoothed the canopy roof and aligned the handle with its placard.
 
 ## Owner Notes & Findings
-All seven controls moved in WebGL2. The pilot-eye sightline clears the P-08 sight bay. All 1,110 sampled poses cleared non-bearing geometry with P-08 and P-09 installed. The station bounds leave 20 mm between bulkheads. The 38 degree canopy, 32 degree pedal and 13 degree brake travel are prototype estimates. The 45 degree handle follows the specification. Noon, Overcast and Glint were checked in the offline viewer. UE5 was outside this task.
+The windscreen uses a 750 mm run, a 27.89 degree rake and a nominal 90 mm tip radius. Both edges of the canopy meet the bow seal with a 0.00 mm gap. The coaming passed 779 coverage probes. All 1,110 sampled poses cleared non-bearing geometry with P-08 and P-09 installed. The rear station retains 20 mm of clearance. All seven controls moved in offline WebGL2. The handle sweeps 45 degrees aft. The 38 degree canopy, 32 degree pedals and 13 degree toe brakes remain prototype estimates. The atlas is unchanged. UE5 was outside P-10a.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
