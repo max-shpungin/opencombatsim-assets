@@ -469,7 +469,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           <div id="hud-metrics">Loading glTF 2.0 scene...</div>
           <div id="hud-active-ctrl">Control: none selected</div>
         </div>
-        <div class="viewport-help">Left-Drag: Orbit · Right-Drag: Pan · Wheel: Zoom · WASD: Fly · Q/E: Turn · Z/X: Up/Down · Shift/Alt: Speed</div>
+        <div class="viewport-help">Left-Drag: Orbit · Right-Drag: Pan · Wheel: Zoom · WASD: Fly · Q/E: Turn · C/V: Look Up/Down · Z/X: Up/Down · Shift/Alt: Speed</div>
       </div>
     </section>
 
@@ -1895,8 +1895,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     state.dirty = true;
   }}, {{ passive: false }});
 
-  // ---------- Free-Fly Keyboard Navigation (WASD / QE / ZX) ----------
-  const FLY_KEYS = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "KeyQ", "KeyE", "KeyZ", "KeyX"]);
+  // ---------- Free-Fly Keyboard Navigation (WASD / QE / CV / ZX) ----------
+  const FLY_KEYS = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "KeyQ", "KeyE", "KeyC", "KeyV", "KeyZ", "KeyX"]);
   const keysDown = new Set();
   let flyShift = false;
   let flyAlt = false;
@@ -1955,19 +1955,23 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     const turnSpeed = 1.35 * turnMult;
 
     const turnDir = (keysDown.has("KeyQ") ? 1 : 0) - (keysDown.has("KeyE") ? 1 : 0);
-    const cp = Math.cos(state.orbitPitch), sp = Math.sin(state.orbitPitch);
-    if (turnDir !== 0) {{
+    const pitchDir = (keysDown.has("KeyV") ? 1 : 0) - (keysDown.has("KeyC") ? 1 : 0);
+    if (turnDir !== 0 || pitchDir !== 0) {{
+      const cp0 = Math.cos(state.orbitPitch), sp0 = Math.sin(state.orbitPitch);
       const cy0 = Math.cos(state.orbitYaw), sy0 = Math.sin(state.orbitYaw);
-      const eyeX = state.target[0] + state.orbitDist * cp * sy0;
-      const eyeY = state.target[1] + state.orbitDist * sp;
-      const eyeZ = state.target[2] + state.orbitDist * cp * cy0;
+      const eyeX = state.target[0] + state.orbitDist * cp0 * sy0;
+      const eyeY = state.target[1] + state.orbitDist * sp0;
+      const eyeZ = state.target[2] + state.orbitDist * cp0 * cy0;
       state.orbitYaw += turnDir * turnSpeed * dt;
+      state.orbitPitch = Math.max(-1.48, Math.min(1.48, state.orbitPitch + pitchDir * turnSpeed * dt));
+      const cp1 = Math.cos(state.orbitPitch), sp1 = Math.sin(state.orbitPitch);
       const cy1 = Math.cos(state.orbitYaw), sy1 = Math.sin(state.orbitYaw);
-      state.target[0] = eyeX - state.orbitDist * cp * sy1;
-      state.target[1] = eyeY - state.orbitDist * sp;
-      state.target[2] = eyeZ - state.orbitDist * cp * cy1;
+      state.target[0] = eyeX - state.orbitDist * cp1 * sy1;
+      state.target[1] = eyeY - state.orbitDist * sp1;
+      state.target[2] = eyeZ - state.orbitDist * cp1 * cy1;
       state.dirty = true;
     }}
+    const cp = Math.cos(state.orbitPitch), sp = Math.sin(state.orbitPitch);
 
     const fwdIn = (keysDown.has("KeyW") ? 1 : 0) - (keysDown.has("KeyS") ? 1 : 0);
     const strafeIn = (keysDown.has("KeyD") ? 1 : 0) - (keysDown.has("KeyA") ? 1 : 0);
