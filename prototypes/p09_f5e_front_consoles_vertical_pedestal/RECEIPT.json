@@ -5,19 +5,19 @@
   "asset_class": "cockpit",
   "branch": "proto/p-09",
   "base_main_sha": "0f31eae",
-  "completed_utc": "2026-12-17T04:29:41+00:00",
+  "completed_utc": "2026-12-17T04:49:17+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
-  "review_packet_bytes": 6631517,
-  "summary": "Fixed the palm rest, rigged the two-axis slew disc and three throttle buttons, and sculpted recessed oxygen rockers and a separate FLOW shutter.",
-  "owner_notes": "The offline viewer passed all nine slew poses, seven rocker stops, three button strokes and direct picking. Only the FLOW shutter changes when lit. All five guards cleared 25,970 checks. The model retains 20 caution tiles and 15 mating transforms, with 145 controls, 26 static primitives, 64,834 triangles, six textures and 4,476,236 GLB bytes. Browser review only. No UE5 capture.",
+  "review_packet_bytes": 6792209,
+  "summary": "Reshaped the three oxygen switches with round hubs, slim straight blades, filleted shoulders and flush tips.",
+  "owner_notes": "Only the three switch meshes changed from ab85f16. All other geometry, materials, textures, pivots and 145 control bindings are unchanged. All seven switch stops, three tip picks, 235 switch clearance checks and 25,970 guard checks passed. The GLB has 64,962 triangles, 26 static primitives, six textures and 4,489,152 bytes. Reviewed offline in the browser.",
   "validator_summary": {
     "asset_id": "f5e_front_consoles_pedestal",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 \u00b7 Front consoles and pedestal \u00b7 USAF 1986",
     "primary_file": "f5e_front_consoles_pedestal.glb",
-    "file_bytes": 4476236,
+    "file_bytes": 4489152,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -6907,7 +6907,7 @@
           "control_id": "oxygen_diluter_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 204
+          "triangle_count": 236
         },
         {
           "name": "oxygen_emergency_lever",
@@ -6937,7 +6937,7 @@
           "control_id": "oxygen_emergency_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 166
+          "triangle_count": 198
         },
         {
           "name": "oxygen_emergency_lever",
@@ -6967,7 +6967,7 @@
           "control_id": "oxygen_emergency_lever",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 38
+          "triangle_count": 54
         },
         {
           "name": "oxygen_flow_indicator",
@@ -7057,7 +7057,7 @@
           "control_id": "oxygen_supply_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 166
+          "triangle_count": 198
         },
         {
           "name": "oxygen_supply_lever",
@@ -7087,7 +7087,7 @@
           "control_id": "oxygen_supply_lever",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 38
+          "triangle_count": 54
         },
         {
           "name": "Oxygen regulator",
@@ -8921,7 +8921,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 64834,
+      "total_triangles": 64962,
       "texture_count": 6,
       "max_texture_dim": 4096,
       "node_names": [

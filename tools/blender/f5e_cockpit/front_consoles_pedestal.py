@@ -7,7 +7,7 @@ Only the new geometry is batched. All dimensions inside a panel are mm,
 with +X right, +Y towards the top of the lettering and +Z out of the face.
 """
 from importlib.util import module_from_spec, spec_from_file_location
-from math import ceil, cos, radians, sin
+from math import acos, ceil, cos, radians, sin
 from pathlib import Path
 import tomllib
 
@@ -713,6 +713,56 @@ def rocker_wells(p, centers):
     mesh.update()
 
 
+def oxygen_rocker(p, center, paint, width, arm, reach, swing):
+    """One molded lever, extruded along the spindle through the round hub."""
+    g = p.g
+    radius, fillet, tip = 12.65, 3.45, 1.15
+    # The shoulder circle is tangent to the drum and the straight blade.
+    cy = arm/2 + fillet
+    angle = acos(cy/(radius+fillet))
+    cz = (radius+fillet)*sin(angle)
+    seam = reach-2.55
+
+    def outline(inset):
+        # Relieve the hidden back of the hub to clear the existing well
+        # floor at both stops. Round the return into the circular rim.
+        a = radians(swing)
+        back = (10.2*sin(a)-5.13)/cos(a)
+        half = [(2.5, -4.38+inset), (10.2-inset, back+inset),
+                (12.05-inset, back+.92+inset)]
+        half += [((radius-inset)*cos(a), (radius-inset)*sin(a))
+                 for a in np.linspace(radians(5), angle, 6)]
+        half += [(cy-(fillet+inset)*cos(a), cz-(fillet+inset)*sin(a))
+                 for a in (2*angle/3, angle/3, 0)]
+        if paint != g.BONE:
+            half.append((arm/2-inset, seam))
+        half += [(arm/2-tip+(tip-inset)*cos(a), reach-tip+(tip-inset)*sin(a))
+                 for a in (0, radians(45), radians(90))]
+        return half + [(-y, z) for y, z in reversed(half)]
+
+    # Inset flat cheeks give the rim a thin, continuous edge highlight.
+    w, edge = width/2, .42
+    n = len(outline(0))
+    verts = [(x, y, z) for x, inset in ((-w, edge), (-w+edge, 0), (w-edge, 0), (w, edge))
+             for y, z in outline(inset)]
+    faces = g.strip_faces(n, 4)
+    if paint != g.BONE:
+        # The installed cheeks cover the axle. Split just the paint line
+        # so the ivory tip stays flush across the blade and its bevels.
+        for rim in faces[-2:]:
+            cut = next(i for i, v in enumerate(rim) if verts[v][2] >= seam)
+            faces.append(rim[cut:-cut])
+            del rim[cut+1:-cut-1]
+
+    blade = g.mesh_part(p.root, "Rocker", (*center, .45), verts, faces, paint, smooth=True)
+    if paint != g.BONE:
+        blade.data.materials.append(g.BONE)
+        for face in blade.data.polygons:
+            if all(verts[i][2] >= seam for i in face.vertices):
+                face.material_index = 1
+    return blade
+
+
 def oxygen_regulator(p):
     g = p.g
     p.label("OXYGEN REGULATOR", -18, 34, 3.9)
@@ -731,30 +781,16 @@ def oxygen_regulator(p):
     centers = [(-55, -19), (-10, -19), (53, -19)]
     rocker_wells(p, centers)
     green = g.plain("Oxygen supply green", (.014, .115, .072), .34, .05)
-    # Octagonal sections sweep from a rolling shoe through a bent neck
-    # into the rounded fingertip. Each row is height, sweep, width, depth.
-    profile = [(-4.8, 0, 8, 3), (-3.8, 0, 8.5, 8), (-2.3, 0, 8.8, 15.4),
-               (-.5, 0, 9, 20.6), (1.4, 0, 9.1, 22.6), (3.9, 0, 9.1, 20.4),
-               (6.2, -.25, 8.8, 14.8), (7.3, -1, 8.2, 8.4), (9.3, -2, 7.5, 5.5),
-               (12.8, -2.1, 7.45, 5.2), (19.1, -.6, 8.5, 6.6),
-               (21.9, 0, 8.55, 6.7), (22.7, .1, 7.25, 5.4)]
-    verts = []
-    for z, sweep, width, depth in profile:
-        a, b = width/2, depth/2
-        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            corner = [(sx*a, sy*(b-.85)), (sx*(a-.85), sy*b)]
-            verts.extend((x, y+sweep, z) for x, y in (corner if sx == sy else corner[::-1]))
-    for (x, y), role, paint in zip(centers, ("emergency", "diluter", "supply"), (g.RED, g.BONE, green)):
-        blade = g.mesh_part(p.root, "Rocker", (x, y, .45), verts,
-                            g.strip_faces(8, len(profile)), paint, smooth=True)
-        if paint != g.BONE:
-            blade.data.materials.append(g.BONE)
-            for f in blade.data.polygons:
-                if min(f.vertices) >= 8*(len(profile)-3):
-                    f.material_index = 1
+    # Body width, blade thickness and pivot-to-tip reach in millimetres.
+    switches = (("emergency", g.RED, 8.55, 4.9, 28.3),
+                ("diluter", g.BONE, 8.9, 5.3, 30.2),
+                ("supply", green, 9.2, 6.1, 29.4))
+    for center, (role, paint, width, arm, reach) in zip(centers, switches):
         three = role == "emergency"
+        span = 44.0 if three else 36.0
+        blade = oxygen_rocker(p, center, paint, width, arm, reach, span/2)
         bind(blade, f"oxygen_{role}_lever", "toggle_3pos" if three else "toggle_2pos", "x",
-             44.0 if three else 36.0, "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
+             span, "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
 
     for y, text in ((-8, "EMERGENCY"), (-19, "NORMAL"), (-30, "TEST MASK")):
         p.ring(-46, y, .39, .8)

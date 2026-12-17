@@ -2,16 +2,16 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-09` (base `main` @ `0f31eae`)
-- **Completed (UTC)**: `2026-12-17T04:29:41+00:00`
+- **Completed (UTC)**: `2026-12-17T04:49:17+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6476.1 KB)
+- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6633.0 KB)
 
 ## Plain-English Summary
-Fixed the palm rest, rigged the two-axis slew disc and three throttle buttons, and sculpted recessed oxygen rockers and a separate FLOW shutter.
+Reshaped the three oxygen switches with round hubs, slim straight blades, filleted shoulders and flush tips.
 
 ## Owner Notes & Findings
-The offline viewer passed all nine slew poses, seven rocker stops, three button strokes and direct picking. Only the FLOW shutter changes when lit. All five guards cleared 25,970 checks. The model retains 20 caution tiles and 15 mating transforms, with 145 controls, 26 static primitives, 64,834 triangles, six textures and 4,476,236 GLB bytes. Browser review only. No UE5 capture.
+Only the three switch meshes changed from ab85f16. All other geometry, materials, textures, pivots and 145 control bindings are unchanged. All seven switch stops, three tip picks, 235 switch clearance checks and 25,970 guard checks passed. The GLB has 64,962 triangles, 26 static primitives, six textures and 4,489,152 bytes. Reviewed offline in the browser.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
