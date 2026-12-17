@@ -4,20 +4,20 @@
   "title": "Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)",
   "asset_class": "cockpit",
   "branch": "proto/p-09",
-  "base_main_sha": "ffd570f",
-  "completed_utc": "2026-12-17T01:45:19+00:00",
+  "base_main_sha": "0f31eae",
+  "completed_utc": "2026-12-17T04:29:41+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
-  "review_packet_bytes": 6655058,
-  "summary": "Recessed the outboard thumbwheel and added a separate fluted cap on the inboard side of the palm bevel. Adjusted the review camera so both parts are visible and independently selectable.",
-  "owner_notes": "Verified 142 control nodes with all 141 existing bindings, five guards, 15 mating transforms, six textures and picking code preserved from 86c971a. The wheel projects 3.78 to 3.91 mm above the rounded lips. The final GLB has 64,490 triangles, 28 static primitives and 4,458,492 bytes. All 25,970 guard checks passed. The offline browser preview includes a grip close-up. No UE5 or FFI changes.",
+  "review_packet_bytes": 6631517,
+  "summary": "Fixed the palm rest, rigged the two-axis slew disc and three throttle buttons, and sculpted recessed oxygen rockers and a separate FLOW shutter.",
+  "owner_notes": "The offline viewer passed all nine slew poses, seven rocker stops, three button strokes and direct picking. Only the FLOW shutter changes when lit. All five guards cleared 25,970 checks. The model retains 20 caution tiles and 15 mating transforms, with 145 controls, 26 static primitives, 64,834 triangles, six textures and 4,476,236 GLB bytes. Browser review only. No UE5 capture.",
   "validator_summary": {
     "asset_id": "f5e_front_consoles_pedestal",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 \u00b7 Front consoles and pedestal \u00b7 USAF 1986",
     "primary_file": "f5e_front_consoles_pedestal.glb",
-    "file_bytes": 4458492,
+    "file_bytes": 4476236,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -397,6 +397,15 @@
           "control_kind": "indicator_lamp",
           "seat_id": 0,
           "axis": "z",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "chaff_flare_release_button": {
+          "node_name": "ThrottleRight_ChaffFlareBtn",
+          "control_id": "chaff_flare_release_button",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "x",
           "range_deg": 0.0,
           "detents": "0.0,1.0"
         },
@@ -967,6 +976,15 @@
           "range_deg": 0.0,
           "detents": "0.0,1.0"
         },
+        "missile_uncage_switch": {
+          "node_name": "ThrottleLeft_MissileUncageSw",
+          "control_id": "missile_uncage_switch",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
         "missile_volume_knob": {
           "node_name": "missile_volume_knob",
           "control_id": "missile_volume_knob",
@@ -988,25 +1006,25 @@
         "oxygen_diluter_lever": {
           "node_name": "oxygen_diluter_lever",
           "control_id": "oxygen_diluter_lever",
-          "control_kind": "axis_lever",
+          "control_kind": "toggle_2pos",
           "seat_id": 0,
           "axis": "x",
-          "range_deg": 35.0,
-          "detents": "0.0,0.5,1.0"
+          "range_deg": 36.0,
+          "detents": "0.0,1.0"
         },
         "oxygen_emergency_lever": {
           "node_name": "oxygen_emergency_lever",
           "control_id": "oxygen_emergency_lever",
-          "control_kind": "axis_lever",
+          "control_kind": "toggle_3pos",
           "seat_id": 0,
           "axis": "x",
-          "range_deg": 35.0,
+          "range_deg": 44.0,
           "detents": "0.0,0.5,1.0"
         },
-        "oxygen_flow_btn": {
-          "node_name": "oxygen_flow_btn",
-          "control_id": "oxygen_flow_btn",
-          "control_kind": "momentary",
+        "oxygen_flow_indicator": {
+          "node_name": "oxygen_flow_indicator",
+          "control_id": "oxygen_flow_indicator",
+          "control_kind": "indicator_lamp",
           "seat_id": 0,
           "axis": "z",
           "range_deg": 0.0,
@@ -1015,11 +1033,11 @@
         "oxygen_supply_lever": {
           "node_name": "oxygen_supply_lever",
           "control_id": "oxygen_supply_lever",
-          "control_kind": "axis_lever",
+          "control_kind": "toggle_2pos",
           "seat_id": 0,
           "axis": "x",
-          "range_deg": 35.0,
-          "detents": "0.0,0.5,1.0"
+          "range_deg": 36.0,
+          "detents": "0.0,1.0"
         },
         "pitch_damper_sw": {
           "node_name": "pitch_damper_sw",
@@ -1075,13 +1093,13 @@
           "range_deg": 120.0,
           "detents": "0.0,0.3333,0.6667,1.0"
         },
-        "radar_tdc_hand_ctrl": {
-          "node_name": "radar_tdc_hand_ctrl",
-          "control_id": "radar_tdc_hand_ctrl",
+        "radar_tdc_slew_az": {
+          "node_name": "radar_tdc_slew_az",
+          "control_id": "radar_tdc_slew_az",
           "control_kind": "axis_lever",
           "seat_id": 0,
-          "axis": "x",
-          "range_deg": 16.0,
+          "axis": "y",
+          "range_deg": 14.0,
           "detents": "0.0,0.5,1.0"
         },
         "radar_tdc_slew_cap": {
@@ -1128,6 +1146,15 @@
           "axis": "x",
           "range_deg": 34.0,
           "detents": "0.0,0.5,1.0"
+        },
+        "sight_cage_button": {
+          "node_name": "ThrottleRight_SightCageSw",
+          "control_id": "sight_cage_button",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
         },
         "speed_brake_switch": {
           "node_name": "speed_brake_switch",
@@ -4030,7 +4057,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 9080
+          "triangle_count": 9112
         },
         {
           "name": "Fixed fittings",
@@ -4090,7 +4117,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 4,
-          "triangle_count": 2992
+          "triangle_count": 2912
         },
         {
           "name": "Fixed fittings",
@@ -4120,7 +4147,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 5104
+          "triangle_count": 5020
         },
         {
           "name": "Fixed fittings",
@@ -4180,7 +4207,67 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 1028
+          "triangle_count": 1126
+        },
+        {
+          "name": "Fixed fittings",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.0135,
+            0.016,
+            1.0
+          ],
+          "material_name": "Palm casting enamel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 8,
+          "triangle_count": 2784
+        },
+        {
+          "name": "Fixed fittings",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.46,
+            0.43,
+            0.37,
+            1.0
+          ],
+          "material_name": "Turned nickel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 9,
+          "triangle_count": 336
         },
         {
           "name": "Fixed fittings",
@@ -4209,7 +4296,7 @@
           "material_name": "FS_31136_INSIGNIA_RED",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 8,
+          "primitive_index": 10,
           "triangle_count": 200
         },
         {
@@ -6795,9 +6882,9 @@
         {
           "name": "oxygen_diluter_lever",
           "translation": [
-            -0.0069999993,
-            0.003000021,
-            0.010999978
+            -0.00999999,
+            0.00045001507,
+            0.018999994
           ],
           "rotation": [
             0.0,
@@ -6820,14 +6907,14 @@
           "control_id": "oxygen_diluter_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 88
+          "triangle_count": 204
         },
         {
           "name": "oxygen_emergency_lever",
           "translation": [
-            -0.043000013,
-            0.003000021,
-            0.010999978
+            -0.055000007,
+            0.00045001507,
+            0.018999994
           ],
           "rotation": [
             0.0,
@@ -6850,14 +6937,14 @@
           "control_id": "oxygen_emergency_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 88
+          "triangle_count": 166
         },
         {
-          "name": "oxygen_flow_btn",
+          "name": "oxygen_emergency_lever",
           "translation": [
-            -0.03999999,
-            0.0027999878,
-            -0.00999999
+            -0.055000007,
+            0.00045001507,
+            0.018999994
           ],
           "rotation": [
             0.0,
@@ -6871,23 +6958,83 @@
             1.0
           ],
           "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
+            0.658,
+            0.604,
+            0.479,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": "oxygen_flow_btn",
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "oxygen_emergency_lever",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 38
+        },
+        {
+          "name": "oxygen_flow_indicator",
+          "translation": [
+            -0.041999996,
+            0.0,
+            -0.010999978
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.033,
+            0.036,
+            0.041,
+            1.0
+          ],
+          "material_name": "Black oxide steel",
+          "control_id": "oxygen_flow_indicator",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 68
+          "triangle_count": 160
+        },
+        {
+          "name": "oxygen_flow_indicator",
+          "translation": [
+            -0.041999996,
+            0.0,
+            -0.010999978
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.001,
+            0.001,
+            0.0015,
+            1.0
+          ],
+          "material_name": "Flow shutter",
+          "control_id": "oxygen_flow_indicator",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 44
         },
         {
           "name": "oxygen_supply_lever",
           "translation": [
-            0.039000005,
-            0.003000021,
-            0.010999978
+            0.053000003,
+            0.00045001507,
+            0.018999994
           ],
           "rotation": [
             0.0,
@@ -6901,16 +7048,46 @@
             1.0
           ],
           "color_rgba": [
-            0.104,
-            0.119,
-            0.133,
+            0.014,
+            0.115,
+            0.072,
             1.0
           ],
-          "material_name": "FS_36231_DARK_GULL_GRAY",
+          "material_name": "Oxygen supply green",
           "control_id": "oxygen_supply_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 88
+          "triangle_count": 166
+        },
+        {
+          "name": "oxygen_supply_lever",
+          "translation": [
+            0.053000003,
+            0.00045001507,
+            0.018999994
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "oxygen_supply_lever",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 38
         },
         {
           "name": "Oxygen regulator",
@@ -6940,7 +7117,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 178
+          "triangle_count": 196
         },
         {
           "name": "Pedestal breakers",
@@ -7003,131 +7180,11 @@
           "triangle_count": 76
         },
         {
-          "name": "radar_mode_knob",
-          "translation": [
-            -0.32200003,
-            -0.5104,
-            -0.1707375
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.204,
-            0.212,
-            0.222,
-            1.0
-          ],
-          "material_name": "Satin gray casting",
-          "control_id": "radar_mode_knob",
-          "seat_id": 0,
-          "primitive_index": 0,
-          "triangle_count": 682
-        },
-        {
-          "name": "radar_mode_knob",
-          "translation": [
-            -0.32200003,
-            -0.5104,
-            -0.1707375
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.658,
-            0.604,
-            0.479,
-            1.0
-          ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
-          "control_id": "radar_mode_knob",
-          "seat_id": 0,
-          "primitive_index": 1,
-          "triangle_count": 14
-        },
-        {
-          "name": "radar_range_knob",
-          "translation": [
-            -0.32200003,
-            -0.5104,
-            -0.20973751
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.204,
-            0.212,
-            0.222,
-            1.0
-          ],
-          "material_name": "Satin gray casting",
-          "control_id": "radar_range_knob",
-          "seat_id": 0,
-          "primitive_index": 0,
-          "triangle_count": 682
-        },
-        {
-          "name": "radar_range_knob",
-          "translation": [
-            -0.32200003,
-            -0.5104,
-            -0.20973751
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.658,
-            0.604,
-            0.479,
-            1.0
-          ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
-          "control_id": "radar_range_knob",
-          "seat_id": 0,
-          "primitive_index": 1,
-          "triangle_count": 14
-        },
-        {
           "name": "radar_acq_btn",
           "translation": [
-            0.02759999,
-            0.02700001,
-            -0.0059999973
+            -0.3564,
+            -0.4794,
+            -0.2007375
           ],
           "rotation": [
             0.0,
@@ -7155,9 +7212,9 @@
         {
           "name": "radar_elev_wheel",
           "translation": [
-            -0.011000007,
-            0.032521993,
-            -0.025022
+            -0.395,
+            -0.473878,
+            -0.21975951
           ],
           "rotation": [
             0.0,
@@ -7183,11 +7240,131 @@
           "triangle_count": 284
         },
         {
+          "name": "radar_mode_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.1707375
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.204,
+            0.212,
+            0.222,
+            1.0
+          ],
+          "material_name": "Satin gray casting",
+          "control_id": "radar_mode_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 682
+        },
+        {
+          "name": "radar_mode_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.1707375
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_mode_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 14
+        },
+        {
+          "name": "radar_range_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.20973751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.204,
+            0.212,
+            0.222,
+            1.0
+          ],
+          "material_name": "Satin gray casting",
+          "control_id": "radar_range_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 682
+        },
+        {
+          "name": "radar_range_knob",
+          "translation": [
+            -0.32200003,
+            -0.5104,
+            -0.20973751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_range_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 14
+        },
+        {
           "name": "radar_tdc_slew_cap",
           "translation": [
-            0.0119999945,
-            0.037705094,
-            -0.0302051
+            0.0,
+            0.00090509653,
+            -0.00090509653
           ],
           "rotation": [
             0.0,
@@ -7213,131 +7390,11 @@
           "triangle_count": 396
         },
         {
-          "name": "radar_tdc_hand_ctrl",
+          "name": "radar_tdc_slew_az",
           "translation": [
-            -0.38400003,
-            -0.5064,
-            -0.19473751
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.0135,
-            0.016,
-            1.0
-          ],
-          "material_name": "Palm casting enamel",
-          "control_id": "radar_tdc_hand_ctrl",
-          "seat_id": 0,
-          "primitive_index": 0,
-          "triangle_count": 2784
-        },
-        {
-          "name": "radar_tdc_hand_ctrl",
-          "translation": [
-            -0.38400003,
-            -0.5064,
-            -0.19473751
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.004,
-            0.005,
-            0.007,
-            1.0
-          ],
-          "material_name": "Black rubber",
-          "control_id": "radar_tdc_hand_ctrl",
-          "seat_id": 0,
-          "primitive_index": 1,
-          "triangle_count": 92
-        },
-        {
-          "name": "radar_tdc_hand_ctrl",
-          "translation": [
-            -0.38400003,
-            -0.5064,
-            -0.19473751
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.392,
-            0.418,
-            0.434,
-            1.0
-          ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
-          "control_id": "radar_tdc_hand_ctrl",
-          "seat_id": 0,
-          "primitive_index": 2,
-          "triangle_count": 32
-        },
-        {
-          "name": "radar_tdc_hand_ctrl",
-          "translation": [
-            -0.38400003,
-            -0.5064,
-            -0.19473751
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.46,
-            0.43,
-            0.37,
-            1.0
-          ],
-          "material_name": "Turned nickel",
-          "control_id": "radar_tdc_hand_ctrl",
-          "seat_id": 0,
-          "primitive_index": 3,
-          "triangle_count": 336
-        },
-        {
-          "name": "radar_tdc_hand_ctrl",
-          "translation": [
-            -0.38400003,
-            -0.5064,
-            -0.19473751
+            -0.372,
+            -0.4696,
+            -0.22403751
           ],
           "rotation": [
             0.0,
@@ -7357,9 +7414,9 @@
             1.0
           ],
           "material_name": "Black oxide steel",
-          "control_id": "radar_tdc_hand_ctrl",
+          "control_id": "radar_tdc_slew_az",
           "seat_id": 0,
-          "primitive_index": 4,
+          "primitive_index": 0,
           "triangle_count": 124
         },
         {
@@ -8257,8 +8314,8 @@
             1.0
           ],
           "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "missile_uncage_switch",
+          "seat_id": 0,
           "primitive_index": 0,
           "triangle_count": 124
         },
@@ -8617,8 +8674,8 @@
             1.0
           ],
           "material_name": "Turned nickel",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "chaff_flare_release_button",
+          "seat_id": 0,
           "primitive_index": 0,
           "triangle_count": 188
         },
@@ -8647,8 +8704,8 @@
             1.0
           ],
           "material_name": "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "chaff_flare_release_button",
+          "seat_id": 0,
           "primitive_index": 1,
           "triangle_count": 396
         },
@@ -8677,8 +8734,8 @@
             1.0
           ],
           "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "sight_cage_button",
+          "seat_id": 0,
           "primitive_index": 0,
           "triangle_count": 44
         },
@@ -8864,7 +8921,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 64490,
+      "total_triangles": 64834,
       "texture_count": 6,
       "max_texture_dim": 4096,
       "node_names": [
@@ -8987,17 +9044,17 @@
         "nose_strut_sw",
         "oxygen_diluter_lever",
         "oxygen_emergency_lever",
-        "oxygen_flow_btn",
+        "oxygen_flow_indicator",
         "oxygen_supply_lever",
         "Oxygen regulator",
         "Pedestal breakers",
         "pitch_damper_sw",
-        "radar_mode_knob",
-        "radar_range_knob",
         "radar_acq_btn",
         "radar_elev_wheel",
+        "radar_mode_knob",
+        "radar_range_knob",
         "radar_tdc_slew_cap",
-        "radar_tdc_hand_ctrl",
+        "radar_tdc_slew_az",
         "cabin_press_guard",
         "cabin_press_ram_dump_sw",
         "cabin_temp_knob",

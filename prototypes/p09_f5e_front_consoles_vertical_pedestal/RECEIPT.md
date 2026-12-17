@@ -1,17 +1,17 @@
 # Prototype Completion Receipt — P-09: Production F-5E Front Consoles, Vertical Panels & 1986 USAF Pedestal (P-02 Parametric Reuse)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-09` (base `main` @ `ffd570f`)
-- **Completed (UTC)**: `2026-12-17T01:45:19+00:00`
+- **Branch**: `proto/p-09` (base `main` @ `0f31eae`)
+- **Completed (UTC)**: `2026-12-17T04:29:41+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6499.1 KB)
+- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6476.1 KB)
 
 ## Plain-English Summary
-Recessed the outboard thumbwheel and added a separate fluted cap on the inboard side of the palm bevel. Adjusted the review camera so both parts are visible and independently selectable.
+Fixed the palm rest, rigged the two-axis slew disc and three throttle buttons, and sculpted recessed oxygen rockers and a separate FLOW shutter.
 
 ## Owner Notes & Findings
-Verified 142 control nodes with all 141 existing bindings, five guards, 15 mating transforms, six textures and picking code preserved from 86c971a. The wheel projects 3.78 to 3.91 mm above the rounded lips. The final GLB has 64,490 triangles, 28 static primitives and 4,458,492 bytes. All 25,970 guard checks passed. The offline browser preview includes a grip close-up. No UE5 or FFI changes.
+The offline viewer passed all nine slew poses, seven rocker stops, three button strokes and direct picking. Only the FLOW shutter changes when lit. All five guards cleared 25,970 checks. The model retains 20 caution tiles and 15 mating transforms, with 145 controls, 26 static primitives, 64,834 triangles, six textures and 4,476,236 GLB bytes. Browser review only. No UE5 capture.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

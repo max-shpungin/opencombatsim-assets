@@ -15,6 +15,7 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.geometry import delaunay_2d_cdt
 
 from ocs_loft.subd_cage import loft_station_profiles
 from ocs_mil_std.controls import stamp_ocs_control_extras
@@ -170,11 +171,21 @@ def build_quadrant(g):
     g.flap_window(window)
     g.quadrant(power)
     g.grips(power)
+    grip_buttons = {
+        "ThrottleLeft_MissileUncageSw": ("missile_uncage_switch", "x", 1.8),
+        "ThrottleRight_ChaffFlareBtn": ("chaff_flare_release_button", "x", -1.8),
+        "ThrottleRight_SightCageSw": ("sight_cage_button", "y", -1.8),
+    }
     for obj in power.children:
         if obj.name in ("ThrottleLever_L", "ThrottleLever_R"):
             stamp(obj, "front_throttle_" + obj.name[-1].lower())
     for obj in (gear, power):
         for item in obj.children_recursive:
+            if item.name in grip_buttons:
+                key, axis, travel = grip_buttons[item.name]
+                stamp_ocs_control_extras(item, key, "momentary", 0, axis, 0.0,
+                                         "0.0,1.0", "pushbutton_momentary")
+                item["ocs_travel_mm"] = travel
             key = item.get("ocs_control_id")
             if key in ("gear_handle", "flap_thumb_switch"):
                 stamp(item, key, "x", 0)
@@ -196,7 +207,7 @@ def build_quadrant(g):
             if field not in obj:
                 assert value is not None, key
                 obj[field] = value
-        if kind == "momentary":
+        if kind == "momentary" and "ocs_travel_mm" not in obj:
             obj["ocs_travel_mm"] = -1.8 if key == "microphone_button" else 1.8
         if key == "flap_thumb_switch":
             obj["ocs_travel_mm"] = 8.4
@@ -276,7 +287,7 @@ class Panel:
             w, h, studs = ms25212_panel_dimensions_mm(units)
         self.w, self.h = w, h
         self.t = t = atlas.tile(strip, w, h, (110, 118, 121) if light else g.BLACK)
-        face = build_mil_dtl_7788_lightplate(name+" plate", w, h, (0, 0, -.0055),
+        self.face = face = build_mil_dtl_7788_lightplate(name+" plate", w, h, (0, 0, -.0055),
                                              face_material=g.TUB if light else g.SATIN,
                                              backplate_material=g.TUB, parent=self.root)
         face.data.materials.append(g.INK)
@@ -545,11 +556,12 @@ class Panel:
         elev = self.thumbwheel(ctrl, wheel, gray, radius=wheel_radius, n=24, tooth=.28)
         bind(elev, "radar_elev_wheel", "rotary", "x", 180.0, "0.0,1.0", "rotary_smooth")
 
-        # The collar is part of the casting. Bake the slope into the
-        # disc vertices so its separate pivot retains the original X axis.
+        # The bevel is baked into both meshes. Keep the pivots aligned
+        # with the console axes, with pitch riding on the lateral collar.
         seat = face_center + Vector((12, 0, 0))
-        g.turn(ctrl, "Slew collar", seat, [(7.55, -1.4), (7.55, 1.06),
-               (5.3, 1.46), (4.5, 3.6)], g.DARK, bevel, n=16)
+        collar = g.turn(ctrl, "Slew collar", seat, [(7.55, -1.4), (7.55, 1.06),
+                        (5.3, 1.46), (4.5, 3.6)], g.DARK, bevel, n=16)
+        bind(collar, "radar_tdc_slew_az", "axis_lever", "y", 14.0, "0.0,0.5,1.0", "axis_mechanical")
         flutes = 20
         count = 2*flutes
         profile = [(7.25, 1.3, 0), (8, 1.96, .49), (8, 7.06, .49),
@@ -560,7 +572,7 @@ class Panel:
                 a = radians(360*i/count)
                 r = radius - (i%2)*relief
                 vertices.append(bevel @ Vector((r*cos(a), r*sin(a), height)))
-        cap = g.mesh_part(ctrl, "radar_tdc_slew_cap", seat + bevel.col[2]*1.28, vertices,
+        cap = g.mesh_part(collar, "radar_tdc_slew_cap", bevel.col[2]*1.28, vertices,
                           g.strip_faces(count, len(profile)), gray, smooth=True)
         # Keep flute highlights out of the shallow dish.
         for face in cap.data.polygons:
@@ -656,6 +668,116 @@ class Panel:
                 .6, g.BONE, basis=twist(-37))
 
 
+def rocker_wells(p, centers):
+    """Replace the flat top polygon with a continuous face around three inset wells."""
+    g, mesh = p.g, p.face.data
+    mesh.materials.append(g.DARK)
+    mesh.materials.append(g.RUBBER)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    top, = [face for face in bm.faces if face.material_index == 3]
+    plane = top.verts[0].co.z
+    outlines = [list(top.verts)]
+    bm.faces.remove(top)
+    for x, y in centers:
+        # A narrow bevel turns down into the throat above the recessed floor.
+        rings = [[bm.verts.new(((x+u)*MM, (y+v)*MM, plane+z*MM))
+                  for u, v in g.rect(w, h)]
+                 for w, h, z in ((12.4, 29, 0), (11.1, 27.7, -.65), (11.1, 27.7, -4.9))]
+        outlines.append(rings[0])
+        for a, b in zip(rings, rings[1:]):
+            for i in range(4):
+                bm.faces.new((a[i], a[i-1], b[i-1], b[i])).material_index = 4
+        bm.faces.new(rings[-1]).material_index = 5
+        d = np.maximum(abs(p.t.x-x)-6.2, abs(p.t.z-y)-14.5)
+        p.t.ao *= 1-.76*np.exp(-np.maximum(d, 0)/1.25)
+    uv = bm.loops.layers.uv.active
+    verts = [v for ring in outlines for v in ring]
+    # Constrain each rim so collinear corners on adjacent slots cannot
+    # produce zero-area triangles. Region zero is the original face.
+    rectangles = [list(range(i, i+4)) for i in range(0, len(verts), 4)]
+    _, _, triangles, sources, _, regions = delaunay_2d_cdt(
+        [v.co.xy for v in verts], [], rectangles, 0, 1e-7)
+    for tri, region in zip(triangles, regions):
+        if region != [0]:
+            continue
+        face = bm.faces.new([verts[sources[i][0]] for i in tri])
+        face.material_index = 3
+        for loop in face.loops:
+            v = loop.vert.co
+            loop[uv].uv = p.t.uv(v.x/MM, v.y/MM)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    assert all(e.is_manifold for e in bm.edges)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+
+
+def oxygen_regulator(p):
+    g = p.g
+    p.label("OXYGEN REGULATOR", -18, 34, 3.9)
+    p.label("PRESSURE DEMAND", -18, 27, 2.75)
+    p.gauge(26, 15, 18, "PSI")
+    p.seat(-42, 11, 8.2)
+    p.label("FLOW", -23, 11, 3.35)
+    flow = bind(g.pivot("Flow blinker", p.root, (-42, 11, 0)), "oxygen_flow_indicator",
+                "indicator_lamp", "z", 0, "0.0,1.0", "silent_lamp")
+    g.turn(flow, "Recessed bezel", (0, 0, 0),
+           [(8.2, -.2), (8.2, 2.1), (7.5, 2.8), (6.2, 2.8), (5.65, .25)], g.DARK, n=16, bore=True)
+    shutter = g.plain("Flow shutter", (.001, .001, .0015), .76, .95)
+    shutter["ocs_lens_rgb"] = [.92, .94, .90]
+    g.turn(flow, "Flow window", (0, 0, 0), [(5.67, .08), (5.67, .36)], shutter, n=16)
+
+    centers = [(-55, -19), (-10, -19), (53, -19)]
+    rocker_wells(p, centers)
+    green = g.plain("Oxygen supply green", (.014, .115, .072), .34, .05)
+    # Octagonal sections sweep from a rolling shoe through a bent neck
+    # into the rounded fingertip. Each row is height, sweep, width, depth.
+    profile = [(-4.8, 0, 8, 3), (-3.8, 0, 8.5, 8), (-2.3, 0, 8.8, 15.4),
+               (-.5, 0, 9, 20.6), (1.4, 0, 9.1, 22.6), (3.9, 0, 9.1, 20.4),
+               (6.2, -.25, 8.8, 14.8), (7.3, -1, 8.2, 8.4), (9.3, -2, 7.5, 5.5),
+               (12.8, -2.1, 7.45, 5.2), (19.1, -.6, 8.5, 6.6),
+               (21.9, 0, 8.55, 6.7), (22.7, .1, 7.25, 5.4)]
+    verts = []
+    for z, sweep, width, depth in profile:
+        a, b = width/2, depth/2
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            corner = [(sx*a, sy*(b-.85)), (sx*(a-.85), sy*b)]
+            verts.extend((x, y+sweep, z) for x, y in (corner if sx == sy else corner[::-1]))
+    for (x, y), role, paint in zip(centers, ("emergency", "diluter", "supply"), (g.RED, g.BONE, green)):
+        blade = g.mesh_part(p.root, "Rocker", (x, y, .45), verts,
+                            g.strip_faces(8, len(profile)), paint, smooth=True)
+        if paint != g.BONE:
+            blade.data.materials.append(g.BONE)
+            for f in blade.data.polygons:
+                if min(f.vertices) >= 8*(len(profile)-3):
+                    f.material_index = 1
+        three = role == "emergency"
+        bind(blade, f"oxygen_{role}_lever", "toggle_3pos" if three else "toggle_2pos", "x",
+             44.0 if three else 36.0, "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
+
+    for y, text in ((-8, "EMERGENCY"), (-19, "NORMAL"), (-30, "TEST MASK")):
+        p.ring(-46, y, .39, .8)
+        p.label(text, -43.6+len(text)*1.32, y, 2.75)
+    # MS33558's stencil has no percent sign. Draw it at the legend's cap height.
+    p.label("100", 5.5, -8, 2.9)
+    p.line(10.7, -9.45, 12.95, -6.55, .42)
+    p.ring(10.9, -7.09, .44, .39)
+    p.ring(12.82, -8.91, .44, .39)
+    p.label("OXY", 19.5, -8, 2.9)
+    p.label("NORMAL OXY", 12.5, -30, 2.75)
+    p.label("ON", 40, -8, 3)
+    p.label("OFF", 40, -30, 3)
+    p.label("SUPPLY", 29, -19, 2.94)
+    p.line(40, -15.4, 40, -22.6)
+    for s in (-1, 1):
+        tip, base = -19+7.3*s, -19+3.6*s
+        p.line(38.6, base, 41.4, base)
+        for x in (38.6, 41.4):
+            p.line(x, base, 40, tip)
+    p.finish()
+
+
 def breakers(p, title, rows, cols):
     g = p.g
     p.label(title, 0, p.h/2-7, 3.8)
@@ -725,12 +847,10 @@ def consoles(atlas):
                 p.line(33+v.x*12.5, -24+v.y*12.5, 33+v.x*15, -24+v.y*15, .85)
                 p.label(txt, 33+v.x*21.5, -24+v.y*19.5, 2.25)
             p.label("MODE", 33, -44.5, 2.65)
-            # Chunky cast-black AN/APQ-159 palm hand controller (owner_20):
-            # ~52 mm wide x 82 mm long x 50 mm tall with inboard red ACQ button & forward-inboard gray ELEV wheel.
+            # Consolidation folds the stationary casting into the console
+            # while retaining the wheel, button and nested slew pivots.
             p.box(-29, 0, 2.0, 56, 86, 4.0, g.RUBBER, 1.2)
-            ctrl = bind(g.pivot("radar_tdc_hand_ctrl", p.root, (-29, 0, 4.0)),
-                        "radar_tdc_hand_ctrl", "axis_lever", "x", 16.0, "0.0,0.5,1.0", "axis_mechanical")
-            p.palm_casting(ctrl)
+            p.palm_casting(g.pivot("Fixed palm rest", p.root, (-29, 0, 4.0)))
             p.finish()
             p = next_panel("Programmer", 8)
             p.label("CHAFF", -38, 32, 3.3)
@@ -771,21 +891,7 @@ def consoles(atlas):
             p.finish()
             breakers(next_panel("Left breakers", 10), "28 VOLT DC", 3, 5)
         else:
-            p = next_panel("Oxygen regulator", 9)
-            p.label("OXYGEN REGULATOR", -18, 34, 3.9)
-            p.label("PRESSURE DEMAND", -18, 27, 2.75)
-            p.gauge(26, 15, 18, "PSI")
-            p.button(-40, 10, 5.5, key="oxygen_flow_btn")
-            p.label("FLOW", -18, 10)
-            for u, title, mat in ((-43, "EMERGENCY", g.RED), (-7, "DILUTER", g.BONE), (39, "SUPPLY", g.TUB)):
-                p.box(u, -14, 1.5, 12, 20, 3, g.DARK, .8)
-                key = "oxygen_"+title.lower()+"_lever"
-                handle = bind(g.pivot(key, p.root, (u, -11, 3)), key, "axis_lever", "x", 35,
-                              "0.0,0.5,1.0", "axis_mechanical")
-                g.block(handle, "Paddle", (0, -5, 3), (7, 18, 11), mat, 1.5)
-                g.block(handle, "Finger pad", (0, -11, 9), (11, 8, 6), mat, 1.1)
-                p.label(title, u, -33, 2.54)
-            p.finish()
+            oxygen_regulator(next_panel("Oxygen regulator", 9))
             p = next_panel("Caution lights", 8)
             p.label("CAUTION", -42, 28, 3.75)
             p.label("LAMP TEST", 17, 28)
@@ -1158,7 +1264,8 @@ def batch_fixed(g, required):
                 child.matrix_world = world
             part = obj
         for slot in part.material_slots:
-            if slot.material in palette:
+            # Preserve the palm's polished bezel after static batching.
+            if slot.material in palette and not (slot.material == g.NICKEL and obj.name == "Radar console"):
                 slot.material = palette[slot.material]
         pieces.append(part)
     bpy.ops.object.select_all(action="DESELECT")

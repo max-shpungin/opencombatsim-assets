@@ -48,6 +48,7 @@ CAMERA = """
       flaps:   [[-.299,-.157,-.684],.07,.06,.065,[-.33,-.19,-.72,-.266,-.13,-.61]]
     };
     const [target, yaw, pitch, distance, crop] = cameras[preset];
+    state.detail = null;
     state.crop = crop || [-2,-2,-2,2,2,2];
     state.target = [...target];
     state.orbitYaw = yaw;
@@ -178,7 +179,8 @@ CONTROLS = """
     if (key.startsWith("lighting_")) return "lights";
     if (/^(iff_|compass_|fuel_oxygen)/.test(key)) return "comm";
     if (/^(pitch_|yaw_|rudder_trim|anti_g)/.test(key)) return "trim";
-    if (key.startsWith("front_") || key==="nose_strut_sw") return "power";
+    if (key==="chaff_flare_release_button" || key==="sight_cage_button") return "grip";
+    if (key.startsWith("front_") || key==="nose_strut_sw" || key==="missile_uncage_switch") return "power";
     // The palm and its child controls share this inspection angle.
     if (key.startsWith("radar_") || /^(ale40_|flare_jettison_)/.test(key)) return "radar";
     if (/^(engine_start|fuel_shutoff|landing_taxi|armt_light)/.test(key)) return "fuel";
@@ -198,12 +200,15 @@ CONTROLS = """
       case "guard": return [[0,"CLOSED"],[1,"OPEN"]];
       case "indicator_lamp": return [[0,"OFF"],[1,"LIT"]];
       case "toggle_2pos":
+        if (key==="oxygen_diluter_lever") return [[1,"100% OXY"],[0,"NORMAL OXY"]];
+        if (key==="oxygen_supply_lever") return [[1,"ON"],[0,"OFF"]];
         if (key==="gear_handle") return [[0,"Down"],[1,"Up"]];
         if (key==="tacan_band_sw") return [[0,"Y"],[1,"X"]];
         if (key==="nose_strut_sw") return [[0,"Retract"],[1,"Extend"]];
         return [[0,"Off"],[1,"On"]];
       case "toggle_3pos": {
         const labels = key==="flap_thumb_switch" ? ["AUTO","FXD","UP"] :
+          key==="oxygen_emergency_lever" ? ["EMERGENCY","NORMAL","TEST MASK"] :
           key==="master_arm_sw" ? ["GUNS MSL","OFF","CAMR ONLY"] :
           key==="armt_interval_sw" ? [".06",".10",".14"] :
           key==="bombs_arm_sw" ? ["NOSE","SAFE","TAIL"] :
@@ -214,8 +219,8 @@ CONTROLS = """
         return labels.map((label,index)=>[index,label]);
       }
       case "axis_lever":
-        if (key.startsWith("oxygen_") || key==="radar_tdc_hand_ctrl" || key==="radar_tdc_slew_cap")
-          return [[0,"Aft"],[.5,"Center"],[1,"Fwd"]];
+        if (key==="radar_tdc_slew_az") return [[0,"Left"],[.5,"Center"],[1,"Right"]];
+        if (key==="radar_tdc_slew_cap") return [[0,"Aft"],[.5,"Center"],[1,"Fwd"]];
         return null;
       case "rotary":
         if (key==="uhf_function_knob") return [[0,"OFF"],[.33,"MAIN"],[.67,"BOTH"],[1,"ADF"]];
@@ -259,10 +264,29 @@ CONTROLS = """
     }
   }
 
+  // The end and front faces are hidden from the standard grip view.
+  // Keep both slew axes in the same close-up when combining their poses.
+  const slew = {target:[-.383,-.471,-.232], yaw:.12, pitch:1.48, distance:.090};
+  const details = {
+    missile_uncage_switch:{yaw:-1.29, pitch:.23, distance:.107},
+    sight_cage_button:{yaw:2.52, pitch:.19, distance:.097},
+    radar_tdc_slew_az:slew, radar_tdc_slew_cap:slew
+  };
   function activate(ctrl,val,focus=true) {
     const key = ctrl.control_id, view = focusFor(key);
-    if (focus && view!==state.camPreset && !(view==="gear" && state.camPreset==="groove"))
+    const detail = details[key] || null;
+    if (focus && (view!==state.camPreset || state.detail!==detail) &&
+        !(view==="gear" && state.camPreset==="groove")) {
       applyCameraPreset(view);
+      if (detail) {
+        state.detail = detail;
+        const node = activeScene().nodes.find(n=>n.extras?.ocs_control_id===key);
+        state.target = detail.target ? [...detail.target] : Array.from(node.worldMat.slice(12,15));
+        state.orbitYaw = detail.yaw;
+        state.orbitPitch = detail.pitch;
+        state.orbitDist = detail.distance;
+      }
+    }
     rows.get(state.selectedControlId)?.classList.remove("selected");
     state.selectedControlId = key;
     rows.get(key).classList.add("selected");
@@ -291,7 +315,7 @@ CONTROLS = """
 
   function renderControlsPanel() {
     const host=document.getElementById("controls-list");
-    const first=["master_arm_guard","master_arm_sw","radar_tdc_hand_ctrl","radar_tdc_slew_cap",
+    const first=["master_arm_guard","master_arm_sw","radar_tdc_slew_az","radar_tdc_slew_cap",
                  "radar_acq_btn","radar_elev_wheel",
                  "radar_range_knob","radar_mode_knob","flare_jettison_guard","flare_jettison_sw",
                  "caution_lamp_test_btn","cabin_press_guard","cabin_press_ram_dump_sw","fuel_shutoff_l_guard",
