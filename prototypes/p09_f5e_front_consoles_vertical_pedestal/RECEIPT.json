@@ -5,19 +5,19 @@
   "asset_class": "cockpit",
   "branch": "proto/p-09",
   "base_main_sha": "0f31eae",
-  "completed_utc": "2026-12-17T04:56:26+00:00",
+  "completed_utc": "2026-12-17T05:11:46+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html",
-  "review_packet_bytes": 6654425,
-  "summary": "Lowered the three oxygen switches by 4.6 mm and fitted their recesses so the hubs stay seated throughout travel.",
-  "owner_notes": "The visible blade profiles, all 145 bindings and all 15 mounting transforms are preserved. Local pockets in the backing and right rail keep the drums clear. The flat underside remained at least 1.09 mm below the face across 1,163 sampled poses. All seven stops, three tip picks and 25,970 guard checks passed. The 4,498,824-byte GLB has 64,962 triangles, 26 static primitives and six textures. Reviewed offline in the browser.",
+  "review_packet_bytes": 6426499,
+  "summary": "Fixed clipping on open switch guards, fitted flush hinge pins and lowered the cabin guard and its toggle by 9.5 mm.",
+  "owner_notes": "All five hollow guards passed 25,970 clearance checks. The 2 mm diameter pins sit flush with the hinge ears. All 21 camera crops were checked through 105 degrees. The open cabin and master arm guards render intact and respond to clicks in all three affected views. All 145 bindings are preserved and the oxygen panel matches its previous render pixel for pixel. The GLB has 64,962 triangles, 26 static primitives and six textures in 4,488,852 bytes.",
   "validator_summary": {
     "asset_id": "f5e_front_consoles_pedestal",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 \u00b7 Front consoles and pedestal \u00b7 USAF 1986",
     "primary_file": "f5e_front_consoles_pedestal.glb",
-    "file_bytes": 4498824,
+    "file_bytes": 4488852,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -4057,7 +4057,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 9112
+          "triangle_count": 9122
         },
         {
           "name": "Fixed fittings",
@@ -4147,7 +4147,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 5020
+          "triangle_count": 5010
         },
         {
           "name": "Fixed fittings",
@@ -7423,8 +7423,8 @@
           "name": "cabin_press_guard",
           "translation": [
             -0.143,
-            0.0042000096,
-            -0.033249997
+            0.0042000087,
+            -0.023749998
           ],
           "rotation": [
             0.0,
@@ -7453,8 +7453,8 @@
           "name": "cabin_press_ram_dump_sw",
           "translation": [
             -0.143,
-            0.004200008,
-            -0.01399999
+            0.0042000073,
+            -0.0044999933
           ],
           "rotation": [
             0.0,

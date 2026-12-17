@@ -379,6 +379,28 @@ class Panel:
                      2*sw["throw_half_angle_deg"], "0.0,0.5,1.0" if three else "0.0,1.0", "bat_toggle_snap")
         return bat
 
+    def guard_hinge(self, hinge, w, wall):
+        """Seat a 2 mm steel pin flush in two rounded hinge ears."""
+        g = self.g
+        height = hinge[2]
+        radius, half_pin, n = 1.0, w/2 + 2.4, 9
+        # Use the exposed shaft between the moving cheeks. The concealed
+        # portions terminate in steel end faces sharing the ear's rim.
+        span = w/2 - wall
+        g.turn(self.root, "Hinge shaft", hinge, [(radius, -span), (radius, span)], g.STEEL, g.SIDE, n)
+        arc = [(2.65*cos(a), 2.65*sin(a)) for a in np.linspace(0, radians(180), n-2)]
+        outline = [(2.65, -height), *arc, (-2.65, -height)]
+        ring = [(radius*cos(a), radius*sin(a)) for a in (radians(360*i/n) for i in range(-2, n-2))]
+        for side in (-1, 1):
+            verts = [(side*x, y, z) for x, points in
+                     ((w/2, outline), (half_pin, outline), (half_pin, ring)) for y, z in points]
+            ear = g.mesh_part(self.root, "Hinge ear", hinge, verts, g.strip_faces(n, 3), g.DARK)
+            ear.data.materials.append(g.STEEL)
+            for f in ear.data.polygons:
+                f.use_smooth = f.index < n-1
+                if min(f.vertices) >= 2*n:
+                    f.material_index = 1
+
     def cover(self, x, y, key, switch, three=False, *, arrow=False, hazard=False):
         """Hollow MS25224 switch guard channel hinged over a separate interactive toggle."""
         g = self.g
@@ -398,7 +420,6 @@ class Panel:
         shell_mat = g.GOLD if hazard else g.RED
         for side in (-1, 1):
             g.plate(part, "Channel cheek", (side*(w-wall)/2, 0, 0), profile, wall, shell_mat, .26, g.SIDE)
-            self.box(x+side*(w/2+1.4), hinge[1], pin*.75, 2.3, 7, pin*1.5, g.DARK, .55)
         # The bridge follows the sloped nose. No bottom or interior fill.
         bridge = [*profile[1:5], (3-wall, 3), (-7.9, top-wall), (end+3.6, top-wall),
                   (end+wall, top-3.6)]
@@ -432,7 +453,7 @@ class Panel:
                 bm.to_mesh(mesh)
                 bm.free()
                 mesh.update()
-        g.turn(self.root, "Hinge", hinge, [(1.75, -12), (1.75, 12)], g.STEEL, g.SIDE, 12)
+        self.guard_hinge(hinge, w, wall)
 
     def bar_knob(self, x, y, angle=0, r=10.8, mat=None, key=None, span=120, stops=None):
         """Rounded cast bar with a dished skirt and a paint-filled groove."""
@@ -1126,10 +1147,11 @@ def vertical_panels(atlas):
     p.finish()
 
     p = Panel(atlas, "upper", "Right vertical", (239, y, z-55), 0, size=(326, 106), tilt=90)
-    p.label("CABIN PRESS", -131, 43)
-    p.cover(-143, 14, "cabin_press_guard", "cabin_press_ram_dump_sw", three=True)
-    for v, label in ((31, "RAM"), (26, "DUMP"), (14, "NORMAL"), (2, "DEFOG"), (-3, "ONLY")):
-        p.label(label, -121, v, 2.52)
+    p.label("CABIN PRESS", -116.5, 43)
+    cabin_y = 4.5
+    p.cover(-143, cabin_y, "cabin_press_guard", "cabin_press_ram_dump_sw", three=True)
+    for v, label in ((14, "RAM"), (9.5, "DUMP"), (0, "NORMAL"), (-8, "DEFOG"), (-12.5, "ONLY")):
+        p.label(label, -121, cabin_y+v, 2.52)
     p.label("CABIN TEMP", -76, 43)
     p.toggle(-99, 20, key="cabin_temp_sw", three=True)
     p.label("AUTO", -99, 35, 2.57)

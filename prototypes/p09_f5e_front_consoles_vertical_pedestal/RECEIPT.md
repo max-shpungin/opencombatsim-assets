@@ -2,16 +2,16 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-09` (base `main` @ `0f31eae`)
-- **Completed (UTC)**: `2026-12-17T04:56:26+00:00`
+- **Completed (UTC)**: `2026-12-17T05:11:46+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6498.5 KB)
+- **Review Packet**: `prototypes/p09_f5e_front_consoles_vertical_pedestal/review_packet.html` (6275.9 KB)
 
 ## Plain-English Summary
-Lowered the three oxygen switches by 4.6 mm and fitted their recesses so the hubs stay seated throughout travel.
+Fixed clipping on open switch guards, fitted flush hinge pins and lowered the cabin guard and its toggle by 9.5 mm.
 
 ## Owner Notes & Findings
-The visible blade profiles, all 145 bindings and all 15 mounting transforms are preserved. Local pockets in the backing and right rail keep the drums clear. The flat underside remained at least 1.09 mm below the face across 1,163 sampled poses. All seven stops, three tip picks and 25,970 guard checks passed. The 4,498,824-byte GLB has 64,962 triangles, 26 static primitives and six textures. Reviewed offline in the browser.
+All five hollow guards passed 25,970 clearance checks. The 2 mm diameter pins sit flush with the hinge ears. All 21 camera crops were checked through 105 degrees. The open cabin and master arm guards render intact and respond to clicks in all three affected views. All 145 bindings are preserved and the oxygen panel matches its previous render pixel for pixel. The GLB has 64,962 triangles, 26 static primitives and six textures in 4,488,852 bytes.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

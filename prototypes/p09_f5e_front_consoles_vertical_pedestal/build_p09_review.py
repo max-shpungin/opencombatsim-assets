@@ -28,10 +28,10 @@ CAMERA = """
       hero:    [[0,-.498,-.257],.14,.71,1.27],
       left:    [[-.355,-.49,-.200],1.57,1.28,.72,leftBounds],
       right:   [[ .355,-.49,-.200],-1.57,1.28,.72,rightBounds],
-      upperL:  [[-.240,-.500,-.676],.08,.065,.286,[-.44,-.64,-.73,-.074,-.398,-.615]],
-      upperR:  [[ .240,-.500,-.676],-.08,.065,.286,[.074,-.64,-.73,.44,-.398,-.615]],
+      upperL:  [[-.240,-.493,-.676],.08,.12,.295,[-.44,-.64,-.73,-.074,-.398,-.615]],
+      upperR:  [[ .240,-.493,-.676],-.08,.12,.295,[.074,-.64,-.73,.44,-.398,-.615]],
       fuel:    [[-.351,-.551,-.673],.28,.16,.165,[-.44,-.64,-.73,-.26,-.504,-.615]],
-      cabin:   [[.155,-.449,-.673],.14,.20,.178,[.074,-.51,-.73,.202,-.398,-.615]],
+      cabin:   [[.148,-.446,-.673],.25,.27,.178,[.074,-.51,-.73,.202,-.398,-.615]],
       radar:   [[-.355,-.492,-.166],.14,1.48,.245,leftBounds],
       lamps:   [[.355,-.508,-.486],0,1.43,.131,rightBounds],
       air:     [[.355,-.507,-.564],0,1.31,.151,rightBounds],
@@ -488,9 +488,10 @@ def adapt(raw):
     const cropMax = gl.getUniformLocation(pbrProg,"u_crop_max");
     const pickLocation = gl.getUniformLocation(pbrProg,"u_pick");""")
     change('        gl.uniformMatrix4fv(locModel, false, nd.worldMat);',
-           '''        // The open ends can swing past the rail cut plane.
-        const reach = nd.extras?.ocs_control_kind === "guard" ? .025 : 0;
-        gl.uniform3f(cropMax,state.crop[3],state.crop[4],state.crop[5]+reach);
+           '''        // A raised hood crosses the top of a vertical panel
+        // and the aft edge of a rail. Keep the same limits for picking.
+        const reach = nd.extras?.ocs_control_kind === "guard" ? .040 : 0;
+        gl.uniform3f(cropMax,state.crop[3],state.crop[4]+reach,state.crop[5]+reach);
         gl.uniform1i(pickLocation,picking ? nd.index+1 : 0);
         gl.uniformMatrix4fv(locModel, false, nd.worldMat);''')
     change('        emissive: m.emissiveFactor || [0, 0, 0],',
