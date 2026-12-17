@@ -7,10 +7,11 @@ import json
 import struct
 import sys
 from itertools import combinations
-from math import atan2, degrees
+from math import atan2, degrees, radians
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
@@ -20,7 +21,7 @@ from f5e_cockpit import (
     DESIGN_EYE_FRONT_M, FRONT_STICK_PIVOT_M, GLARESHIELD_LIP_Z_M,
     MAIN_PANEL_BOTTOM_Z_M, MODULE_BUDGETS,
 )
-from f5e_cockpit.front_main_panel import BAYS, build_front_main_panel
+from f5e_cockpit.front_main_panel import BAYS, batch_static, build_front_main_panel
 from ocs_mil_std import ASSET_COPYRIGHT
 
 
@@ -48,12 +49,17 @@ def inspect_scene():
         [casting.matrix_world @ v.co for v in casting.data.vertices],
         [f.vertices[:] for f in casting.data.loop_triangles], all_triangles=True)
     total = 0
+    unbatched = {}
     for obj in bpy.context.scene.objects:
         if obj.type != 'MESH':
             continue
         mesh = obj.data
         assert tuple(obj.scale) == (1, 1, 1), obj.name
         points = [obj.matrix_world @ v.co for v in mesh.vertices]
+        # Save individual bounds for fixed parts that will share one draw.
+        unbatched[obj.name] = tuple(op(v[axis] * scale for v in points)
+                                    for axis, scale in ((0, 1000), (2, 1000), (1, -1000))
+                                    for op in (min, max))
         if obj.name.startswith('Gauge_') or obj.name in ('AuxIntakeDoors', 'HookGuard'):
             for v in points:
                 if support.ray_cast((v.x, DESIGN_EYE_FRONT_M[1], v.z), (0, 1, 0))[0] is None:
@@ -66,14 +72,17 @@ def inspect_scene():
                     raise ValueError(f'{obj.name} enters reserved bay {box} at {tri}')
             total += 1
     print(f'P-08 verified both open P-09 cutouts across {total} triangles.', flush=True)
+    return unbatched, total
 
 
-def check_layout(doc, nodes, binary):
+def check_layout(doc, nodes, binary, unbatched):
     """Measure the exported GLB in world right, up, aft coordinates (mm)."""
     parents = {i: n for n in doc['nodes'] for i in n.get('children', [])}
     indices = {n['name']: i for i, n in enumerate(doc['nodes'])}
 
     def bounds(name):
+        if name not in nodes:
+            return unbatched[name]
         node = nodes[name]
         accessors = [doc['accessors'][p['attributes']['POSITION']]
                      for p in doc['meshes'][node['mesh']]['primitives']]
@@ -179,19 +188,122 @@ def check_layout(doc, nodes, binary):
           f'{mid:.2f} mm, 10 pairwise clearances and mirrored fire bars.', flush=True)
 
 
-def check_export(path):
+def check_controls(doc, binary):
+    """Exercise the exported pivots in glTF space, including the Blender Y sign flip."""
+    nodes, meshes = doc['nodes'], doc['meshes']
+    controls = {}
+    dynamic = set()
+
+    def subtree(i):
+        yield i
+        for child in nodes[i].get('children', []):
+            yield from subtree(child)
+
+    def primitives(node):
+        return meshes[node['mesh']]['primitives'] if 'mesh' in node else []
+
+    def positions(prim):
+        a = doc['accessors'][prim['attributes']['POSITION']]
+        v = doc['bufferViews'][a['bufferView']]
+        assert a['componentType'] == 5126 and a['type'] == 'VEC3'
+        return np.ndarray((a['count'], 3), '<f4', binary,
+                          v.get('byteOffset', 0)+a.get('byteOffset', 0),
+                          (v.get('byteStride', 12), 4)).astype(float)
+
+    needles = {n['name'] for n in nodes if n['name'].startswith('Needle_') and primitives(n)}
+    assert len(needles) == 24
+    for i, node in enumerate(nodes):
+        cid = node.get('extras', {}).get('ocs_control_id')
+        if cid:
+            assert cid not in controls and primitives(node), cid
+            controls[cid] = node
+            dynamic.update(subtree(i))
+        elif node['name'] in needles:
+            dynamic.update(subtree(i))
+    static = sum(len(primitives(n)) for i, n in enumerate(nodes) if i not in dynamic)
+    assert static <= 30, static
+
+    lenses = {'aoa_slow_lamp': 'green', 'aoa_onspeed_lamp': 'amber', 'aoa_fast_lamp': 'red',
+              'fire_warning_l_lamp': 'red', 'fire_warning_r_lamp': 'red'}
+    detented = {'sight_mode_selector', 'sight_reticle_depr_knob', 'clock_set_knob', 'clock_aux_knob'}
+    smooth = {'sight_reticle_int_knob', 'panel_light_knob', 'adi_pitch_trim_knob', 'stby_adi_cage_knob',
+              'hsi_hdg_knob', 'hsi_crs_knob', 'altimeter_baro_knob', 'airspeed_index_knob',
+              'rwr_int_knob', 'rwr_audio_knob', 'rwr_dim_knob', 'radar_pitch_knob', 'radar_scale_knob',
+              'radar_cursor_knob', 'radar_video_knob', 'radar_pers_knob', 'radar_bright_knob'}
+    buttons = {'arresting_hook_btn', 'master_caution_btn', 'adi_fast_erect_btn', 'rwr_pwr_btn',
+               'rwr_search_btn', 'rwr_handoff_btn', 'rwr_low_alt_btn', 'rwr_t_btn', 'rwr_sys_test_btn',
+               'rwr_unknown_btn', 'rwr_mode_btn', 'rwr_sep_btn', 'rwr_launch_btn'}
+    expected = {'panel_bit_test_sw': ('toggle_3pos', 'bat_toggle_snap'),
+                'drag_chute_handle': ('momentary', 'canopy_latch_heavy')}
+    expected.update(dict.fromkeys(buttons, ('momentary', 'pushbutton_momentary')))
+    expected.update(dict.fromkeys(detented, ('rotary', 'rotary_detent')))
+    expected.update(dict.fromkeys(smooth, ('rotary', 'rotary_smooth')))
+    expected.update(dict.fromkeys(lenses, ('indicator_lamp', 'silent_lamp')))
+    assert controls.keys() == expected.keys(), controls.keys() ^ expected.keys()
+    for cid, node in controls.items():
+        e = node['extras']
+        kind = e['ocs_control_kind']
+        assert (kind, e['ocs_sound_profile']) == expected[cid], cid
+        assert e['ocs_seat_id'] == 0 and e['ocs_axis'] == ('x' if kind == 'toggle_3pos' else 'y'), cid
+        assert not {'rotation', 'scale', 'matrix'}.intersection(node), cid
+        stops = list(map(float, e['ocs_detents'].split(',')))
+        assert stops == sorted(set(stops)) and stops[0] == 0 and stops[-1] == 1, cid
+        span = e['ocs_range_deg']
+        assert (0 < span <= 360 if kind in ('toggle_3pos', 'rotary') else span == 0), cid
+        points = np.vstack([positions(p) for p in primitives(node)])
+        if kind == 'rotary':
+            # The back hub and the fluted skirt are concentric rings. Check
+            # both after rotation so neither an offset nor a tilted pivot passes.
+            assert (len(stops) > 2) == (cid in detented), cid
+            depths = points[:, 2]
+            for depth in np.unique(depths)[:2]:
+                ring = np.unique(points[depths == depth], axis=0)
+                assert len(ring) >= 16, cid
+                for fraction in (0., .5, 1.):
+                    a = -radians(span)*(fraction-.5)
+                    c, s = np.cos(a), np.sin(a)
+                    moved = ring @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+                    assert np.allclose(moved.mean(axis=0), (0, 0, depth), atol=1e-7), cid
+                    assert np.allclose(moved[:, 2], ring[:, 2]), cid
+        elif kind == 'toggle_3pos':
+            assert stops == [0, .5, 1]
+        elif kind == 'momentary':
+            travel = -e['ocs_travel_mm'] / 1000
+            assert (travel > 0 if cid == 'drag_chute_handle' else travel < 0), cid
+            pressed = points + (0, 0, travel)
+            assert pressed[:, 2].max() > 0 and np.allclose(pressed[:, :2], points[:, :2]), cid
+        else:
+            name = e['ocs_lens_material']
+            lens, = [p['material'] for p in primitives(node) if doc['materials'][p['material']]['name'] == name]
+            assert sum(p['material'] == lens for n in nodes for p in primitives(n)) == 1, name
+            mat = doc['materials'][lens]
+            assert not any(mat.get('emissiveFactor', [])), name
+            r, g, b = mat['pbrMetallicRoughness']['baseColorFactor'][:3]
+            assert {'green': g > max(r, b), 'amber': r > g > 5*b,
+                    'red': r > 5*max(g, b)}[lenses[cid]], name
+    print(f'P-08 verified {len(controls)} pilot controls, {len(needles)} needles, '
+          f'{len(lenses)} unique lenses and {static} static primitives.', flush=True)
+
+
+def check_export(path, unbatched, total):
     raw = path.read_bytes()
     size = struct.unpack_from('<I', raw, 12)[0]
     doc = json.loads(raw[20:20+size])
     assert doc['asset']['copyright'] == ASSET_COPYRIGHT
     nodes = {n['name']: n for n in doc['nodes']}
+    for name in ('AOA_Indexer', 'E3_RetIntKnob', 'FireBar_L', 'FireBar_R',
+                 'RadarScope_APQ159', 'RadarScope_APQ159_Insert', 'OpticalSight_CombinerGlass',
+                 'OpticalSight_CombinerGlass_Insert', 'E3_MainPanelCasting', 'E3_RubberHood'):
+        assert 'mesh' in nodes[name], name
+    assert 'ocs_control_id' not in nodes['AOA_Indexer'].get('extras', {})
     assert raw[24+size:28+size] == b'BIN\x00'
-    check_layout(doc, nodes, memoryview(raw)[28+size:])
+    binary = memoryview(raw)[28+size:]
+    check_layout(doc, nodes, binary, unbatched)
+    check_controls(doc, binary)
     prims = doc['meshes'][nodes['OpticalSight_CombinerGlass']['mesh']]['primitives']
     hud = [p for p in prims if doc['materials'][p['material']]['name'] == 'OCS_HUD']
     assert len(hud) == 1 and 'TEXCOORD_0' in hud[0]['attributes']
     assert doc['materials'][hud[0]['material']]['alphaMode'] == 'BLEND'
-    assert 'mesh' in nodes['RadarScope_APQ159']
     assert not any(m['name'].startswith('OCS_MFD') for m in doc['materials'])
     count = 0
     for mesh in doc['meshes']:
@@ -203,19 +315,24 @@ def check_export(path):
             count += doc['accessors'][prim['indices']]['count'] // 3
     budget = MODULE_BUDGETS['P-08']
     print(f"P-08 exported {count} triangles, {len(doc['images'])} images, {len(raw)} bytes.", flush=True)
-    assert count <= budget['max_triangles']
+    assert count == total and count <= budget['max_triangles']
     assert len(raw) <= budget['max_file_bytes']
-    assert len(doc['images']) <= budget['max_textures']
+    assert max(len(doc['textures']), len(doc['images'])) <= budget['max_textures']
+    for image in doc['images']:
+        view = doc['bufferViews'][image['bufferView']]
+        assert image['mimeType'] == 'image/png'
+        assert max(struct.unpack_from('>II', binary, view.get('byteOffset', 0)+16)) <= 2048
 
 
 if __name__ == '__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.system = 'METRIC'
-    build_front_main_panel()
-    inspect_scene()
+    root = build_front_main_panel(batch=False)
+    unbatched, total = inspect_scene()
+    batch_static(root)
     path = HERE / 'f5e_front_main_panel.glb'
     bpy.ops.export_scene.gltf(
         filepath=str(path), export_format='GLB', export_yup=True, export_extras=True,
         export_copyright=ASSET_COPYRIGHT, export_tangents=True, export_animations=False,
         export_image_format='AUTO', export_materials='EXPORT')
-    check_export(path)
+    check_export(path, unbatched, total)

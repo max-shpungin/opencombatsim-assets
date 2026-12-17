@@ -1,17 +1,17 @@
 # Prototype Completion Receipt — P-08: Production F-5E Front Main Instrument Panel & AN/ASG-31 Optical Sight
 
 - **Status**: `completed`
-- **Branch**: `proto/p-08` (base `main` @ `270c37c`)
-- **Completed (UTC)**: `2026-12-16T19:47:13+00:00`
+- **Branch**: `proto/p-08` (base `main` @ `0f31eae`)
+- **Completed (UTC)**: `2026-12-17T05:34:00+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p08_f5e_front_main_panel_sight/review_packet.html` (3835.2 KB)
+- **Review Packet**: `prototypes/p08_f5e_front_main_panel_sight/review_packet.html` (3435.9 KB)
 
 ## Plain-English Summary
-Rebuilt the F-5E front panel around full-size instrument bezels, corrected the dial artwork and hardware placement, and verified the center stack and 40-degree glass in four views.
+Wired and verified 41 pilot controls and indicators on the approved F-5E panel, preserving its geometry, 24 needles, OCS_HUD combiner and APQ-159 scope. Rebuilt the offline review with search, category filters, mesh picking and independent lens lighting.
 
 ## Owner Notes & Findings
-The casting measures 760 by 293 mm. Both P-09 openings are clear. The glass midpoint is 4 mm above eye level. All nine center meshes and ten separation checks passed. Reviewed the local comparison sheet and tested the offline WebGL packet under Noon, Overcast and Glint. The compass remains with P-10.
+All 41 mesh picks passed in offline WebGL. Verified 21 face-normal rotations, 13 inward buttons, the aft chute pull, three BIT positions and five individual lens colors. The export has 41,545 triangles, 25 static primitives, three 2048 px textures and 2,577,124 bytes. The existing PNL LT and right clock knobs use panel_light_knob and clock_aux_knob. Clock set is on the left. The existing ACT/PWR and POWER caps map to rwr_sep_btn and rwr_pwr_btn respectively. Artwork is unchanged.
 
 ## Files Recorded on Branch
 - `prototypes/p08_f5e_front_main_panel_sight/RECEIPT.json`

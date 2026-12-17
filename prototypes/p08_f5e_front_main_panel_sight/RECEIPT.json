@@ -4,20 +4,20 @@
   "title": "Production F-5E Front Main Instrument Panel & AN/ASG-31 Optical Sight",
   "asset_class": "cockpit",
   "branch": "proto/p-08",
-  "base_main_sha": "270c37c",
-  "completed_utc": "2026-12-16T19:47:13+00:00",
+  "base_main_sha": "0f31eae",
+  "completed_utc": "2026-12-17T05:34:00+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p08_f5e_front_main_panel_sight/review_packet.html",
-  "review_packet_bytes": 3927252,
-  "summary": "Rebuilt the F-5E front panel around full-size instrument bezels, corrected the dial artwork and hardware placement, and verified the center stack and 40-degree glass in four views.",
-  "owner_notes": "The casting measures 760 by 293 mm. Both P-09 openings are clear. The glass midpoint is 4 mm above eye level. All nine center meshes and ten separation checks passed. Reviewed the local comparison sheet and tested the offline WebGL packet under Noon, Overcast and Glint. The compass remains with P-10.",
+  "review_packet_bytes": 3518375,
+  "summary": "Wired and verified 41 pilot controls and indicators on the approved F-5E panel, preserving its geometry, 24 needles, OCS_HUD combiner and APQ-159 scope. Rebuilt the offline review with search, category filters, mesh picking and independent lens lighting.",
+  "owner_notes": "All 41 mesh picks passed in offline WebGL. Verified 21 face-normal rotations, 13 inward buttons, the aft chute pull, three BIT positions and five individual lens colors. The export has 41,545 triangles, 25 static primitives, three 2048 px textures and 2,577,124 bytes. The existing PNL LT and right clock knobs use panel_light_knob and clock_aux_knob. Clock set is on the left. The existing ACT/PWR and POWER caps map to rwr_sep_btn and rwr_pwr_btn respectively. Artwork is unchanged.",
   "validator_summary": {
     "asset_id": "f5e_front_main_panel",
     "asset_class": "cockpit",
-    "display_name": "F-5E   /   Front instrument panel   \u00b7   USAF 1986",
+    "display_name": "F-5E   /   Front instrument panel   \u00c2\u00b7   USAF 1986",
     "primary_file": "f5e_front_main_panel.glb",
-    "file_bytes": 2562356,
+    "file_bytes": 2577124,
     "copyright_ok": true,
     "gltf": {
       "displays": {
@@ -29,23 +29,338 @@
         }
       },
       "controls": {
+        "adi_fast_erect_btn": {
+          "node_name": "adi_fast_erect_btn",
+          "control_id": "adi_fast_erect_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "adi_pitch_trim_knob": {
+          "node_name": "adi_pitch_trim_knob",
+          "control_id": "adi_pitch_trim_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "airspeed_index_knob": {
+          "node_name": "airspeed_index_knob",
+          "control_id": "airspeed_index_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "altimeter_baro_knob": {
+          "node_name": "altimeter_baro_knob",
+          "control_id": "altimeter_baro_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "aoa_fast_lamp": {
+          "node_name": "AOA_Fast",
+          "control_id": "aoa_fast_lamp",
+          "control_kind": "indicator_lamp",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "aoa_onspeed_lamp": {
+          "node_name": "AOA_Onspeed",
+          "control_id": "aoa_onspeed_lamp",
+          "control_kind": "indicator_lamp",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "aoa_slow_lamp": {
+          "node_name": "AOA_Slow",
+          "control_id": "aoa_slow_lamp",
+          "control_kind": "indicator_lamp",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
         "arresting_hook_btn": {
           "node_name": "ArrestingHook_Plunger",
           "control_id": "arresting_hook_btn",
           "control_kind": "momentary",
           "seat_id": 0,
-          "axis": null,
-          "range_deg": null,
-          "detents": null
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "clock_aux_knob": {
+          "node_name": "clock_aux_knob",
+          "control_id": "clock_aux_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,0.25,0.5,0.75,1.0"
+        },
+        "clock_set_knob": {
+          "node_name": "clock_set_knob",
+          "control_id": "clock_set_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,0.25,0.5,0.75,1.0"
         },
         "drag_chute_handle": {
           "node_name": "DragChute_T_Handle",
           "control_id": "drag_chute_handle",
           "control_kind": "momentary",
           "seat_id": 0,
-          "axis": null,
-          "range_deg": null,
-          "detents": null
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "fire_warning_l_lamp": {
+          "node_name": "FireBar_L",
+          "control_id": "fire_warning_l_lamp",
+          "control_kind": "indicator_lamp",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "fire_warning_r_lamp": {
+          "node_name": "FireBar_R",
+          "control_id": "fire_warning_r_lamp",
+          "control_kind": "indicator_lamp",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "hsi_crs_knob": {
+          "node_name": "hsi_crs_knob",
+          "control_id": "hsi_crs_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "hsi_hdg_knob": {
+          "node_name": "hsi_hdg_knob",
+          "control_id": "hsi_hdg_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "master_caution_btn": {
+          "node_name": "MasterCaution",
+          "control_id": "master_caution_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "panel_bit_test_sw": {
+          "node_name": "panel_bit_test_sw",
+          "control_id": "panel_bit_test_sw",
+          "control_kind": "toggle_3pos",
+          "seat_id": 0,
+          "axis": "x",
+          "range_deg": 34.0,
+          "detents": "0.0,0.5,1.0"
+        },
+        "panel_light_knob": {
+          "node_name": "panel_light_knob",
+          "control_id": "panel_light_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_bright_knob": {
+          "node_name": "radar_bright_knob",
+          "control_id": "radar_bright_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_cursor_knob": {
+          "node_name": "radar_cursor_knob",
+          "control_id": "radar_cursor_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_pers_knob": {
+          "node_name": "radar_pers_knob",
+          "control_id": "radar_pers_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_pitch_knob": {
+          "node_name": "radar_pitch_knob",
+          "control_id": "radar_pitch_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_scale_knob": {
+          "node_name": "radar_scale_knob",
+          "control_id": "radar_scale_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "radar_video_knob": {
+          "node_name": "radar_video_knob",
+          "control_id": "radar_video_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_audio_knob": {
+          "node_name": "rwr_audio_knob",
+          "control_id": "rwr_audio_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_dim_knob": {
+          "node_name": "rwr_dim_knob",
+          "control_id": "rwr_dim_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_handoff_btn": {
+          "node_name": "rwr_handoff_btn",
+          "control_id": "rwr_handoff_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_int_knob": {
+          "node_name": "rwr_int_knob",
+          "control_id": "rwr_int_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_launch_btn": {
+          "node_name": "rwr_launch_btn",
+          "control_id": "rwr_launch_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_low_alt_btn": {
+          "node_name": "rwr_low_alt_btn",
+          "control_id": "rwr_low_alt_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_mode_btn": {
+          "node_name": "rwr_mode_btn",
+          "control_id": "rwr_mode_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_pwr_btn": {
+          "node_name": "rwr_pwr_btn",
+          "control_id": "rwr_pwr_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_search_btn": {
+          "node_name": "rwr_search_btn",
+          "control_id": "rwr_search_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_sep_btn": {
+          "node_name": "rwr_sep_btn",
+          "control_id": "rwr_sep_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_sys_test_btn": {
+          "node_name": "rwr_sys_test_btn",
+          "control_id": "rwr_sys_test_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_t_btn": {
+          "node_name": "rwr_t_btn",
+          "control_id": "rwr_t_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
+        },
+        "rwr_unknown_btn": {
+          "node_name": "rwr_unknown_btn",
+          "control_id": "rwr_unknown_btn",
+          "control_kind": "momentary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 0.0,
+          "detents": "0.0,1.0"
         },
         "sight_mode_selector": {
           "node_name": "SightMode_Dial",
@@ -55,9 +370,336 @@
           "axis": "y",
           "range_deg": 120.0,
           "detents": "0.0,0.25,0.5,0.75,1.0"
+        },
+        "sight_reticle_depr_knob": {
+          "node_name": "sight_reticle_depr_knob",
+          "control_id": "sight_reticle_depr_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,0.25,0.5,0.75,1.0"
+        },
+        "sight_reticle_int_knob": {
+          "node_name": "E3_RetIntKnob",
+          "control_id": "sight_reticle_int_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
+        },
+        "stby_adi_cage_knob": {
+          "node_name": "stby_adi_cage_knob",
+          "control_id": "stby_adi_cage_knob",
+          "control_kind": "rotary",
+          "seat_id": 0,
+          "axis": "y",
+          "range_deg": 270.0,
+          "detents": "0.0,1.0"
         }
       },
       "parts": [
+        {
+          "name": "adi_fast_erect_btn",
+          "translation": [
+            -0.085,
+            -0.184,
+            0.0059999824
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "adi_fast_erect_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 76
+        },
+        {
+          "name": "adi_pitch_trim_knob",
+          "translation": [
+            -0.1098682,
+            -0.2281318,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "adi_pitch_trim_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 296
+        },
+        {
+          "name": "adi_pitch_trim_knob",
+          "translation": [
+            -0.1098682,
+            -0.2281318,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "adi_pitch_trim_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 44
+        },
+        {
+          "name": "airspeed_index_knob",
+          "translation": [
+            -0.19627921,
+            -0.22863664,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "airspeed_index_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "airspeed_index_knob",
+          "translation": [
+            -0.19627921,
+            -0.22863664,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "airspeed_index_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "airspeed_index_knob",
+          "translation": [
+            -0.19627921,
+            -0.22863664,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "airspeed_index_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
+          "triangle_count": 44
+        },
+        {
+          "name": "altimeter_baro_knob",
+          "translation": [
+            -0.25972077,
+            -0.31663665,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "altimeter_baro_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "altimeter_baro_knob",
+          "translation": [
+            -0.25972077,
+            -0.31663665,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "altimeter_baro_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "altimeter_baro_knob",
+          "translation": [
+            -0.25972077,
+            -0.31663665,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "altimeter_baro_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
+          "triangle_count": 44
+        },
+        {
+          "name": "AOA_Fast",
+          "translation": [
+            -0.098,
+            -0.034,
+            0.04100001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.342,
+            0.011,
+            0.013,
+            1.0
+          ],
+          "material_name": "AOA_Fast_Lens_red",
+          "control_id": "aoa_fast_lamp",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
         {
           "name": "AOA_Indexer",
           "translation": [
@@ -149,11 +791,11 @@
           "triangle_count": 228
         },
         {
-          "name": "AOA_Indexer",
+          "name": "AOA_Onspeed",
           "translation": [
             -0.098,
             -0.016,
-            0.0
+            0.04100001
           ],
           "rotation": [
             0.0,
@@ -172,18 +814,18 @@
             0.007,
             1.0
           ],
-          "material_name": "FS_13538_ORANGE_YELLOW",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 88
+          "material_name": "AOA_Onspeed_Lens_amber",
+          "control_id": "aoa_onspeed_lamp",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 120
         },
         {
-          "name": "AOA_Indexer",
+          "name": "AOA_Slow",
           "translation": [
             -0.098,
-            -0.016,
-            0.0
+            0.002,
+            0.04100001
           ],
           "rotation": [
             0.0,
@@ -202,40 +844,10 @@
             0.23,
             1.0
           ],
-          "material_name": "Jade lens",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 120
-        },
-        {
-          "name": "AOA_Indexer",
-          "translation": [
-            -0.098,
-            -0.016,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.342,
-            0.011,
-            0.013,
-            1.0
-          ],
-          "material_name": "FS_31136_INSIGNIA_RED",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 5,
+          "material_name": "AOA_Slow_Lens_green",
+          "control_id": "aoa_slow_lamp",
+          "seat_id": 0,
+          "primitive_index": 0,
           "triangle_count": 88
         },
         {
@@ -269,71 +881,11 @@
           "triangle_count": 188
         },
         {
-          "name": "AuxIntakeDoors_Insert",
+          "name": "clock_aux_knob",
           "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 24
-        },
-        {
-          "name": "AuxIntakeDoors",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "AuxIntakeDoors",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
+            0.15874441,
+            -0.16668408,
+            0.0048000216
           ],
           "rotation": [
             0.0,
@@ -353,17 +905,77 @@
             1.0
           ],
           "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 76
+          "control_id": "clock_aux_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
         },
         {
-          "name": "CollimatorBase",
+          "name": "clock_aux_knob",
           "translation": [
+            0.15874441,
+            -0.16668408,
+            0.0048000216
+          ],
+          "rotation": [
             0.0,
             0.0,
-            0.0
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "clock_aux_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "clock_aux_knob",
+          "translation": [
+            0.15874441,
+            -0.16668408,
+            0.0048000216
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "clock_aux_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
+          "triangle_count": 44
+        },
+        {
+          "name": "clock_set_knob",
+          "translation": [
+            0.11325559,
+            -0.16668408,
+            0.0048000216
           ],
           "rotation": [
             0.0,
@@ -383,47 +995,17 @@
             1.0
           ],
           "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "clock_set_knob",
+          "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 44
+          "triangle_count": 60
         },
         {
-          "name": "CollimatorBase",
+          "name": "clock_set_knob",
           "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 44
-        },
-        {
-          "name": "CombinerClip_L",
-          "translation": [
-            -0.078,
-            -0.051,
-            0.018999994
+            0.11325559,
+            -0.16668408,
+            0.0048000216
           ],
           "rotation": [
             0.0,
@@ -443,47 +1025,17 @@
             1.0
           ],
           "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "CombinerClip_L",
-          "translation": [
-            -0.078,
-            -0.051,
-            0.018999994
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "clock_set_knob",
+          "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 44
+          "triangle_count": 236
         },
         {
-          "name": "CombinerClip_R",
+          "name": "clock_set_knob",
           "translation": [
-            0.078,
-            -0.051,
-            0.018999994
+            0.11325559,
+            -0.16668408,
+            0.0048000216
           ],
           "rotation": [
             0.0,
@@ -497,45 +1049,15 @@
             1.0
           ],
           "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
+            0.84,
+            0.831,
+            0.776,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "CombinerClip_R",
-          "translation": [
-            0.078,
-            -0.051,
-            0.018999994
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "clock_set_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
           "triangle_count": 44
         },
         {
@@ -659,546 +1181,6 @@
           "triangle_count": 44
         },
         {
-          "name": "E3_AncillaryHardware_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 12
-        },
-        {
-          "name": "E3_AncillaryHardware",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 176
-        },
-        {
-          "name": "E3_AncillaryHardware",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 152
-        },
-        {
-          "name": "E3_AncillaryHardware",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 76
-        },
-        {
-          "name": "E3_AncillaryHardware",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 252
-        },
-        {
-          "name": "E3_Annunciators_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 26
-        },
-        {
-          "name": "E3_Annunciators",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "E3_Annunciators",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 560
-        },
-        {
-          "name": "E3_Annunciators",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 912
-        },
-        {
-          "name": "E3_Annunciators",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
-            1.0
-          ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 88
-        },
-        {
-          "name": "E3_CameraBridge_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 4
-        },
-        {
-          "name": "E3_CameraBridge",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 98
-        },
-        {
-          "name": "E3_CameraBridge",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 160
-        },
-        {
-          "name": "E3_CameraBridge",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.003,
-            0.004,
-            0.005,
-            1.0
-          ],
-          "material_name": "Instrument well",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 58
-        },
-        {
-          "name": "E3_CameraBridge",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 44
-        },
-        {
-          "name": "E3_CameraBridge",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.392,
-            0.418,
-            0.434,
-            1.0
-          ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 132
-        },
-        {
-          "name": "E3_Fasteners_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 736
-        },
-        {
-          "name": "E3_Fasteners",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 3680
-        },
-        {
           "name": "E3_LampCarrier",
           "translation": [
             0.132,
@@ -1259,126 +1241,6 @@
           "triangle_count": 12
         },
         {
-          "name": "E3_LowerStrip_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 4
-        },
-        {
-          "name": "E3_LowerStrip",
-          "translation": [
-            0.0,
-            -0.21625,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 516
-        },
-        {
-          "name": "E3_LowerStrip",
-          "translation": [
-            0.0,
-            -0.21625,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 44
-        },
-        {
-          "name": "E3_LowerStrip",
-          "translation": [
-            0.0,
-            -0.21625,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 120
-        },
-        {
           "name": "E3_MainPanelCasting",
           "translation": [
             0.0,
@@ -1433,8 +1295,8 @@
             1.0
           ],
           "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "sight_reticle_int_knob",
+          "seat_id": 0,
           "primitive_index": 0,
           "triangle_count": 60
         },
@@ -1463,8 +1325,8 @@
             1.0
           ],
           "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "sight_reticle_int_knob",
+          "seat_id": 0,
           "primitive_index": 1,
           "triangle_count": 236
         },
@@ -1493,8 +1355,8 @@
             1.0
           ],
           "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "sight_reticle_int_knob",
+          "seat_id": 0,
           "primitive_index": 2,
           "triangle_count": 44
         },
@@ -1529,7 +1391,7 @@
           "triangle_count": 2016
         },
         {
-          "name": "E3_UpperHousing_Insert",
+          "name": "E3_StaticArtwork",
           "translation": [
             0.0,
             0.0,
@@ -1556,13 +1418,43 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 22
+          "triangle_count": 1608
         },
         {
-          "name": "E3_UpperHousing",
+          "name": "E3_StaticHardware",
           "translation": [
             0.0,
-            -0.1495,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 6420
+        },
+        {
+          "name": "E3_StaticHardware",
+          "translation": [
+            0.0,
+            0.0,
             0.0
           ],
           "rotation": [
@@ -1585,44 +1477,14 @@
           "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "E3_UpperHousing",
-          "translation": [
-            0.0,
-            -0.1495,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 44
+          "triangle_count": 2404
         },
         {
-          "name": "E3_UpperHousing",
+          "name": "E3_StaticHardware",
           "translation": [
             0.0,
-            -0.1495,
+            0.0,
             0.0
           ],
           "rotation": [
@@ -1646,103 +1508,13 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 148
+          "triangle_count": 1756
         },
         {
-          "name": "E3_UpperHousing",
+          "name": "E3_StaticHardware",
           "translation": [
             0.0,
-            -0.1495,
-            0.0
-          ],
-          "rotation": [
             0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.003,
-            0.004,
-            0.005,
-            1.0
-          ],
-          "material_name": "Instrument well",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 44
-        },
-        {
-          "name": "E3_UpperHousing",
-          "translation": [
-            0.0,
-            -0.1495,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.658,
-            0.604,
-            0.479,
-            1.0
-          ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 44
-        },
-        {
-          "name": "E3_UpperHousing",
-          "translation": [
-            0.0,
-            -0.1495,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 148
-        },
-        {
-          "name": "E3_UpperHousing",
-          "translation": [
-            0.0,
-            -0.1495,
             0.0
           ],
           "rotation": [
@@ -1765,14 +1537,14 @@
           "material_name": "SATIN_BLACK_PHENOLIC",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 6,
-          "triangle_count": 236
+          "primitive_index": 3,
+          "triangle_count": 9672
         },
         {
-          "name": "E3_UpperHousing",
+          "name": "E3_StaticHardware",
           "translation": [
             0.0,
-            -0.1495,
+            0.0,
             0.0
           ],
           "rotation": [
@@ -1787,16 +1559,166 @@
             1.0
           ],
           "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
+            0.017,
+            0.019,
+            0.022,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "CAST_GRIP_WRINKLE_BLACK",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 834
+        },
+        {
+          "name": "E3_StaticHardware",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.003,
+            0.004,
+            0.005,
+            1.0
+          ],
+          "material_name": "Instrument well",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 146
+        },
+        {
+          "name": "E3_StaticHardware",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.392,
+            0.418,
+            0.434,
+            1.0
+          ],
+          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 6,
+          "triangle_count": 280
+        },
+        {
+          "name": "E3_StaticHardware",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 44
+          "triangle_count": 484
+        },
+        {
+          "name": "E3_StaticHardware",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.024,
+            0.048,
+            0.065,
+            0.1
+          ],
+          "material_name": "Domed instrument crystal",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 8,
+          "triangle_count": 4156
+        },
+        {
+          "name": "E3_StaticHardware",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.009,
+            0.044,
+            0.048,
+            1.0
+          ],
+          "material_name": "Smoked sapphire",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 9,
+          "triangle_count": 76
         },
         {
           "name": "FireBar_L_Insert",
@@ -1853,8 +1775,8 @@
             1.0
           ],
           "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "fire_warning_l_lamp",
+          "seat_id": 0,
           "primitive_index": 0,
           "triangle_count": 44
         },
@@ -1882,9 +1804,9 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
-          "control_id": null,
-          "seat_id": null,
+          "material_name": "FireBar_L_Lens_red",
+          "control_id": "fire_warning_l_lamp",
+          "seat_id": 0,
           "primitive_index": 1,
           "triangle_count": 44
         },
@@ -1943,8 +1865,8 @@
             1.0
           ],
           "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
+          "control_id": "fire_warning_r_lamp",
+          "seat_id": 0,
           "primitive_index": 0,
           "triangle_count": 44
         },
@@ -1972,4274 +1894,14 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
-          "control_id": null,
-          "seat_id": null,
+          "material_name": "FireBar_R_Lens_red",
+          "control_id": "fire_warning_r_lamp",
+          "seat_id": 0,
           "primitive_index": 1,
           "triangle_count": 44
         },
         {
-          "name": "Gauge_Accel_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Accel",
-          "translation": [
-            0.131,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Accel",
-          "translation": [
-            0.131,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Accel",
-          "translation": [
-            0.131,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Accel",
-          "translation": [
-            0.131,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Accel",
-          "translation": [
-            0.131,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Airspeed_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 46
-        },
-        {
-          "name": "Gauge_Airspeed",
-          "translation": [
-            -0.228,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Airspeed",
-          "translation": [
-            -0.228,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 776
-        },
-        {
-          "name": "Gauge_Airspeed",
-          "translation": [
-            -0.228,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 156
-        },
-        {
-          "name": "Gauge_Airspeed",
-          "translation": [
-            -0.228,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 238
-        },
-        {
-          "name": "Gauge_Airspeed",
-          "translation": [
-            -0.228,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Airspeed",
-          "translation": [
-            -0.228,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
-            1.0
-          ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Altimeter_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 46
-        },
-        {
-          "name": "Gauge_Altimeter",
-          "translation": [
-            -0.228,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Altimeter",
-          "translation": [
-            -0.228,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 776
-        },
-        {
-          "name": "Gauge_Altimeter",
-          "translation": [
-            -0.228,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 156
-        },
-        {
-          "name": "Gauge_Altimeter",
-          "translation": [
-            -0.228,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 238
-        },
-        {
-          "name": "Gauge_Altimeter",
-          "translation": [
-            -0.228,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Altimeter",
-          "translation": [
-            -0.228,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
-            1.0
-          ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_AOA_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_AOA",
-          "translation": [
-            -0.265835,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_AOA",
-          "translation": [
-            -0.265835,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_AOA",
-          "translation": [
-            -0.265835,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_AOA",
-          "translation": [
-            -0.265835,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_AOA",
-          "translation": [
-            -0.265835,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Attitude_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 46
-        },
-        {
-          "name": "Gauge_Attitude",
-          "translation": [
-            -0.141,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Attitude",
-          "translation": [
-            -0.141,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 480
-        },
-        {
-          "name": "Gauge_Attitude",
-          "translation": [
-            -0.141,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 392
-        },
-        {
-          "name": "Gauge_Attitude",
-          "translation": [
-            -0.141,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 238
-        },
-        {
-          "name": "Gauge_Attitude",
-          "translation": [
-            -0.141,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.658,
-            0.604,
-            0.479,
-            1.0
-          ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 220
-        },
-        {
-          "name": "Gauge_Attitude",
-          "translation": [
-            -0.141,
-            -0.197,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
-            1.0
-          ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Cabin_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Cabin",
-          "translation": [
-            0.335,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_Cabin",
-          "translation": [
-            0.335,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Cabin",
-          "translation": [
-            0.335,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Cabin",
-          "translation": [
-            0.335,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Cabin",
-          "translation": [
-            0.335,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Clock_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Clock",
-          "translation": [
-            0.136,
-            -0.144,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Clock",
-          "translation": [
-            0.136,
-            -0.144,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 892
-        },
-        {
-          "name": "Gauge_Clock",
-          "translation": [
-            0.136,
-            -0.144,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 192
-        },
-        {
-          "name": "Gauge_Clock",
-          "translation": [
-            0.136,
-            -0.144,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Clock",
-          "translation": [
-            0.136,
-            -0.144,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Clock",
-          "translation": [
-            0.136,
-            -0.144,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
-            1.0
-          ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 88
-        },
-        {
-          "name": "Gauge_EGT_L_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_EGT_L",
-          "translation": [
-            0.223,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_EGT_L",
-          "translation": [
-            0.223,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_EGT_L",
-          "translation": [
-            0.223,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_EGT_L",
-          "translation": [
-            0.223,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_EGT_L",
-          "translation": [
-            0.223,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_EGT_R_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_EGT_R",
-          "translation": [
-            0.279,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_EGT_R",
-          "translation": [
-            0.279,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_EGT_R",
-          "translation": [
-            0.279,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_EGT_R",
-          "translation": [
-            0.279,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_EGT_R",
-          "translation": [
-            0.279,
-            -0.252,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_FuelFlow_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_FuelFlow",
-          "translation": [
-            0.223,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_FuelFlow",
-          "translation": [
-            0.223,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_FuelFlow",
-          "translation": [
-            0.223,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_FuelFlow",
-          "translation": [
-            0.223,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_FuelFlow",
-          "translation": [
-            0.223,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_FuelQty_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_FuelQty",
-          "translation": [
-            0.279,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_FuelQty",
-          "translation": [
-            0.279,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_FuelQty",
-          "translation": [
-            0.279,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_FuelQty",
-          "translation": [
-            0.279,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_FuelQty",
-          "translation": [
-            0.279,
-            -0.364,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_HSI_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 6
-        },
-        {
-          "name": "Gauge_HSI",
-          "translation": [
-            -0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_HSI",
-          "translation": [
-            -0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_HSI",
-          "translation": [
-            -0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 120
-        },
-        {
-          "name": "Gauge_HSI",
-          "translation": [
-            -0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 472
-        },
-        {
-          "name": "Gauge_Hydraulic_L_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Hydraulic_L",
-          "translation": [
-            0.197,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_Hydraulic_L",
-          "translation": [
-            0.197,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Hydraulic_L",
-          "translation": [
-            0.197,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Hydraulic_L",
-          "translation": [
-            0.197,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Hydraulic_L",
-          "translation": [
-            0.197,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Hydraulic_R_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Hydraulic_R",
-          "translation": [
-            0.255,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_Hydraulic_R",
-          "translation": [
-            0.255,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Hydraulic_R",
-          "translation": [
-            0.255,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Hydraulic_R",
-          "translation": [
-            0.255,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Hydraulic_R",
-          "translation": [
-            0.255,
-            -0.149,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Nozzle_L_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Nozzle_L",
-          "translation": [
-            0.223,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_Nozzle_L",
-          "translation": [
-            0.223,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Nozzle_L",
-          "translation": [
-            0.223,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Nozzle_L",
-          "translation": [
-            0.223,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Nozzle_L",
-          "translation": [
-            0.223,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Nozzle_R_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Nozzle_R",
-          "translation": [
-            0.279,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_Nozzle_R",
-          "translation": [
-            0.279,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Nozzle_R",
-          "translation": [
-            0.279,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Nozzle_R",
-          "translation": [
-            0.279,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Nozzle_R",
-          "translation": [
-            0.279,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_Oil_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Oil",
-          "translation": [
-            0.335,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_Oil",
-          "translation": [
-            0.335,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Oil",
-          "translation": [
-            0.335,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Oil",
-          "translation": [
-            0.335,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Oil",
-          "translation": [
-            0.335,
-            -0.308,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_RPM_L_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_RPM_L",
-          "translation": [
-            0.223,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_RPM_L",
-          "translation": [
-            0.223,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_RPM_L",
-          "translation": [
-            0.223,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_RPM_L",
-          "translation": [
-            0.223,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_RPM_L",
-          "translation": [
-            0.223,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_RPM_R_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_RPM_R",
-          "translation": [
-            0.279,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_RPM_R",
-          "translation": [
-            0.279,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_RPM_R",
-          "translation": [
-            0.279,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_RPM_R",
-          "translation": [
-            0.279,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_RPM_R",
-          "translation": [
-            0.279,
-            -0.196,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_RWR_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 48
-        },
-        {
-          "name": "Gauge_RWR",
-          "translation": [
-            0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_RWR",
-          "translation": [
-            0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 716
-        },
-        {
-          "name": "Gauge_RWR",
-          "translation": [
-            0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 156
-        },
-        {
-          "name": "Gauge_RWR",
-          "translation": [
-            0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 238
-        },
-        {
-          "name": "Gauge_RWR",
-          "translation": [
-            0.141,
-            -0.285,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
-            1.0
-          ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Standby_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Standby",
-          "translation": [
-            -0.197465,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Standby",
-          "translation": [
-            -0.197465,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 360
-        },
-        {
-          "name": "Gauge_Standby",
-          "translation": [
-            -0.197465,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 368
-        },
-        {
-          "name": "Gauge_Standby",
-          "translation": [
-            -0.197465,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Standby",
-          "translation": [
-            -0.197465,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.658,
-            0.604,
-            0.479,
-            1.0
-          ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 220
-        },
-        {
-          "name": "Gauge_Standby",
-          "translation": [
-            -0.197465,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.84,
-            0.831,
-            0.776,
-            1.0
-          ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_Trim_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_Trim",
-          "translation": [
-            -0.141,
-            -0.131,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 140
-        },
-        {
-          "name": "Gauge_Trim",
-          "translation": [
-            -0.141,
-            -0.131,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_Trim",
-          "translation": [
-            -0.141,
-            -0.131,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_Trim",
-          "translation": [
-            -0.141,
-            -0.131,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_Trim",
-          "translation": [
-            -0.141,
-            -0.131,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "Gauge_VSI_Insert",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "F5E engraved instrument artwork",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 34
-        },
-        {
-          "name": "Gauge_VSI",
-          "translation": [
-            -0.129095,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.017,
-            0.019,
-            0.022,
-            1.0
-          ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "Gauge_VSI",
-          "translation": [
-            -0.129095,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.013,
-            0.014,
-            0.017,
-            1.0
-          ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 420
-        },
-        {
-          "name": "Gauge_VSI",
-          "translation": [
-            -0.129095,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.073,
-            0.078,
-            0.084,
-            1.0
-          ],
-          "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 72
-        },
-        {
-          "name": "Gauge_VSI",
-          "translation": [
-            -0.129095,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.024,
-            0.048,
-            0.065,
-            0.1
-          ],
-          "material_name": "Domed instrument crystal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 178
-        },
-        {
-          "name": "Gauge_VSI",
-          "translation": [
-            -0.129095,
-            -0.363,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 60
-        },
-        {
-          "name": "HookGuard_Insert",
+          "name": "hsi_crs_knob_Insert",
           "translation": [
             0.0,
             0.0,
@@ -6269,101 +1931,11 @@
           "triangle_count": 2
         },
         {
-          "name": "HookGuard",
+          "name": "hsi_crs_knob",
           "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 44
-        },
-        {
-          "name": "HookGuard",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.048,
-            0.052,
-            0.059,
-            1.0
-          ],
-          "material_name": "Blue black anodized edges",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 88
-        },
-        {
-          "name": "HookGuard",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.392,
-            0.418,
-            0.434,
-            1.0
-          ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 88
-        },
-        {
-          "name": "HookGuard",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
+            -0.111,
+            -0.315,
+            0.009060025
           ],
           "rotation": [
             0.0,
@@ -6383,10 +1955,190 @@
             1.0
           ],
           "material_name": "Parkerized steel",
+          "control_id": "hsi_crs_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "hsi_crs_knob",
+          "translation": [
+            -0.111,
+            -0.315,
+            0.009060025
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "hsi_crs_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "hsi_hdg_knob_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 76
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "hsi_hdg_knob",
+          "translation": [
+            -0.171,
+            -0.315,
+            0.009060025
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "hsi_hdg_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "hsi_hdg_knob",
+          "translation": [
+            -0.171,
+            -0.315,
+            0.009060025
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "hsi_hdg_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "MasterCaution_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "MasterCaution",
+          "translation": [
+            0.176,
+            -0.363,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.017,
+            0.019,
+            0.022,
+            1.0
+          ],
+          "material_name": "CAST_GRIP_WRINKLE_BLACK",
+          "control_id": "master_caution_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
         },
         {
           "name": "Needle_Accel_0",
@@ -7169,6 +2921,486 @@
           "triangle_count": 41
         },
         {
+          "name": "panel_bit_test_sw",
+          "translation": [
+            0.045,
+            -0.225,
+            0.06400001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "panel_bit_test_sw",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "panel_bit_test_sw",
+          "translation": [
+            0.045,
+            -0.225,
+            0.06400001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "panel_bit_test_sw",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "panel_light_knob",
+          "translation": [
+            -0.045,
+            -0.225,
+            0.061999977
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "panel_light_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "panel_light_knob",
+          "translation": [
+            -0.045,
+            -0.225,
+            0.061999977
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "panel_light_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "radar_bright_knob",
+          "translation": [
+            0.066,
+            -0.363,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "radar_bright_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "radar_bright_knob",
+          "translation": [
+            0.066,
+            -0.363,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_bright_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "radar_cursor_knob",
+          "translation": [
+            -0.066,
+            -0.363,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "radar_cursor_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "radar_cursor_knob",
+          "translation": [
+            -0.066,
+            -0.363,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_cursor_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "radar_pers_knob",
+          "translation": [
+            0.043,
+            -0.385,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "radar_pers_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "radar_pers_knob",
+          "translation": [
+            0.043,
+            -0.385,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_pers_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "radar_pitch_knob",
+          "translation": [
+            -0.066,
+            -0.278,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "radar_pitch_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "radar_pitch_knob",
+          "translation": [
+            -0.066,
+            -0.278,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_pitch_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "radar_scale_knob",
+          "translation": [
+            -0.043,
+            -0.255,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "radar_scale_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "radar_scale_knob",
+          "translation": [
+            -0.043,
+            -0.255,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_scale_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "radar_video_knob",
+          "translation": [
+            -0.043,
+            -0.385,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "radar_video_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "radar_video_knob",
+          "translation": [
+            -0.043,
+            -0.385,
+            0.038999975
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": "radar_video_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
           "name": "RadarScope_APQ159_Insert",
           "translation": [
             0.0,
@@ -7316,104 +3548,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 3,
-          "triangle_count": 808
+          "triangle_count": 448
         },
         {
-          "name": "RadarScope_APQ159",
+          "name": "rwr_audio_knob",
           "translation": [
-            0.0,
-            -0.32,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.658,
-            0.604,
-            0.479,
-            1.0
-          ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 1416
-        },
-        {
-          "name": "SightCamera_Casing",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.012,
-            0.013,
-            0.015,
-            1.0
-          ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 276
-        },
-        {
-          "name": "SightCamera_Casing",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.009,
-            0.044,
-            0.048,
-            1.0
-          ],
-          "material_name": "Smoked sapphire",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 76
-        },
-        {
-          "name": "SightCamera_Casing",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
+            0.178,
+            -0.2025,
+            0.007099986
           ],
           "rotation": [
             0.0,
@@ -7433,46 +3575,166 @@
             1.0
           ],
           "material_name": "Parkerized steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 140
-        },
-        {
-          "name": "SightCamera_Casing",
-          "translation": [
-            0.0,
-            -0.079,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.392,
-            0.418,
-            0.434,
-            1.0
-          ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
+          "control_id": "rwr_audio_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
           "triangle_count": 60
         },
         {
-          "name": "SightCamera_Casing",
+          "name": "rwr_audio_knob",
+          "translation": [
+            0.178,
+            -0.2025,
+            0.007099986
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_audio_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "rwr_audio_knob",
+          "translation": [
+            0.178,
+            -0.2025,
+            0.007099986
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "rwr_audio_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_dim_knob",
+          "translation": [
+            0.178,
+            -0.2235,
+            0.007099986
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "rwr_dim_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "rwr_dim_knob",
+          "translation": [
+            0.178,
+            -0.2235,
+            0.007099986
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_dim_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "rwr_dim_knob",
+          "translation": [
+            0.178,
+            -0.2235,
+            0.007099986
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "rwr_dim_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_handoff_btn_Insert",
           "translation": [
             0.0,
-            -0.079,
+            0.0,
             0.0
           ],
           "rotation": [
@@ -7487,15 +3749,765 @@
             1.0
           ],
           "color_rgba": [
-            0.003,
-            0.004,
-            0.005,
+            1.0,
+            1.0,
+            1.0,
             1.0
           ],
-          "material_name": "Instrument well",
+          "material_name": "F5E engraved instrument artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 4,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_handoff_btn",
+          "translation": [
+            0.1224,
+            -0.2005,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_handoff_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_int_knob",
+          "translation": [
+            0.10927922,
+            -0.2538682,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "rwr_int_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "rwr_int_knob",
+          "translation": [
+            0.10927922,
+            -0.2538682,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_int_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "rwr_int_knob",
+          "translation": [
+            0.10927922,
+            -0.2538682,
+            0.005800009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "rwr_int_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_launch_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_launch_btn",
+          "translation": [
+            0.1406,
+            -0.2005,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_launch_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_low_alt_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_low_alt_btn",
+          "translation": [
+            0.1588,
+            -0.2005,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_low_alt_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_mode_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_mode_btn",
+          "translation": [
+            0.086,
+            -0.2005,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_mode_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_pwr_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_pwr_btn",
+          "translation": [
+            0.1588,
+            -0.2215,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_pwr_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_search_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_search_btn",
+          "translation": [
+            0.1042,
+            -0.2005,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_search_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_sep_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_sep_btn",
+          "translation": [
+            0.1406,
+            -0.2215,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_sep_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_sys_test_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_sys_test_btn",
+          "translation": [
+            0.1042,
+            -0.2215,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_sys_test_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_t_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_t_btn",
+          "translation": [
+            0.086,
+            -0.2215,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_t_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "rwr_unknown_btn_Insert",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F5E engraved instrument artwork",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2
+        },
+        {
+          "name": "rwr_unknown_btn",
+          "translation": [
+            0.1224,
+            -0.2215,
+            0.010100007
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "rwr_unknown_btn",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 44
+        },
+        {
+          "name": "sight_reticle_depr_knob",
+          "translation": [
+            0.042,
+            -0.141,
+            0.069000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "sight_reticle_depr_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 60
+        },
+        {
+          "name": "sight_reticle_depr_knob",
+          "translation": [
+            0.042,
+            -0.141,
+            0.069000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.013,
+            0.014,
+            0.017,
+            1.0
+          ],
+          "material_name": "SATIN_BLACK_PHENOLIC",
+          "control_id": "sight_reticle_depr_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 236
+        },
+        {
+          "name": "sight_reticle_depr_knob",
+          "translation": [
+            0.042,
+            -0.141,
+            0.069000006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "sight_reticle_depr_knob",
+          "seat_id": 0,
+          "primitive_index": 2,
           "triangle_count": 44
         },
         {
@@ -7617,6 +4629,66 @@
           "seat_id": 0,
           "primitive_index": 3,
           "triangle_count": 44
+        },
+        {
+          "name": "stby_adi_cage_knob",
+          "translation": [
+            -0.1751429,
+            -0.3853221,
+            0.0048000216
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.078,
+            0.084,
+            1.0
+          ],
+          "material_name": "Parkerized steel",
+          "control_id": "stby_adi_cage_knob",
+          "seat_id": 0,
+          "primitive_index": 0,
+          "triangle_count": 296
+        },
+        {
+          "name": "stby_adi_cage_knob",
+          "translation": [
+            -0.1751429,
+            -0.3853221,
+            0.0048000216
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.84,
+            0.831,
+            0.776,
+            1.0
+          ],
+          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "control_id": "stby_adi_cage_knob",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 44
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
@@ -7624,83 +4696,35 @@
       "texture_count": 3,
       "max_texture_dim": 2048,
       "node_names": [
+        "adi_fast_erect_btn",
+        "adi_pitch_trim_knob",
+        "airspeed_index_knob",
+        "altimeter_baro_knob",
+        "AOA_Fast",
         "AOA_Indexer",
+        "AOA_Onspeed",
+        "AOA_Slow",
         "ArrestingHook_Plunger",
-        "AuxIntakeDoors_Insert",
-        "AuxIntakeDoors",
-        "CollimatorBase",
-        "CombinerClip_L",
-        "CombinerClip_R",
+        "clock_aux_knob",
+        "clock_set_knob",
         "DragChute_T_Handle_Insert",
         "DragChute_T_Handle",
-        "E3_AncillaryHardware_Insert",
-        "E3_AncillaryHardware",
-        "E3_Annunciators_Insert",
-        "E3_Annunciators",
-        "E3_CameraBridge_Insert",
-        "E3_CameraBridge",
-        "E3_Fasteners_Insert",
-        "E3_Fasteners",
         "E3_LampCarrier",
-        "E3_LowerStrip_Insert",
-        "E3_LowerStrip",
         "E3_MainPanelCasting",
         "E3_RetIntKnob",
         "E3_RubberHood",
-        "E3_UpperHousing_Insert",
-        "E3_UpperHousing",
+        "E3_StaticArtwork",
+        "E3_StaticHardware",
         "FireBar_L_Insert",
         "FireBar_L",
         "FireBar_R_Insert",
         "FireBar_R",
-        "Gauge_Accel_Insert",
-        "Gauge_Accel",
-        "Gauge_Airspeed_Insert",
-        "Gauge_Airspeed",
-        "Gauge_Altimeter_Insert",
-        "Gauge_Altimeter",
-        "Gauge_AOA_Insert",
-        "Gauge_AOA",
-        "Gauge_Attitude_Insert",
-        "Gauge_Attitude",
-        "Gauge_Cabin_Insert",
-        "Gauge_Cabin",
-        "Gauge_Clock_Insert",
-        "Gauge_Clock",
-        "Gauge_EGT_L_Insert",
-        "Gauge_EGT_L",
-        "Gauge_EGT_R_Insert",
-        "Gauge_EGT_R",
-        "Gauge_FuelFlow_Insert",
-        "Gauge_FuelFlow",
-        "Gauge_FuelQty_Insert",
-        "Gauge_FuelQty",
-        "Gauge_HSI_Insert",
-        "Gauge_HSI",
-        "Gauge_Hydraulic_L_Insert",
-        "Gauge_Hydraulic_L",
-        "Gauge_Hydraulic_R_Insert",
-        "Gauge_Hydraulic_R",
-        "Gauge_Nozzle_L_Insert",
-        "Gauge_Nozzle_L",
-        "Gauge_Nozzle_R_Insert",
-        "Gauge_Nozzle_R",
-        "Gauge_Oil_Insert",
-        "Gauge_Oil",
-        "Gauge_RPM_L_Insert",
-        "Gauge_RPM_L",
-        "Gauge_RPM_R_Insert",
-        "Gauge_RPM_R",
-        "Gauge_RWR_Insert",
-        "Gauge_RWR",
-        "Gauge_Standby_Insert",
-        "Gauge_Standby",
-        "Gauge_Trim_Insert",
-        "Gauge_Trim",
-        "Gauge_VSI_Insert",
-        "Gauge_VSI",
-        "HookGuard_Insert",
-        "HookGuard",
+        "hsi_crs_knob_Insert",
+        "hsi_crs_knob",
+        "hsi_hdg_knob_Insert",
+        "hsi_hdg_knob",
+        "MasterCaution_Insert",
+        "MasterCaution",
         "Needle_Accel_0",
         "Needle_Accel_1",
         "Needle_Airspeed_0",
@@ -7727,10 +4751,42 @@
         "Needle_VSI_0",
         "OpticalSight_CombinerGlass_Insert",
         "OpticalSight_CombinerGlass",
+        "panel_bit_test_sw",
+        "panel_light_knob",
+        "radar_bright_knob",
+        "radar_cursor_knob",
+        "radar_pers_knob",
+        "radar_pitch_knob",
+        "radar_scale_knob",
+        "radar_video_knob",
         "RadarScope_APQ159_Insert",
         "RadarScope_APQ159",
-        "SightCamera_Casing",
+        "rwr_audio_knob",
+        "rwr_dim_knob",
+        "rwr_handoff_btn_Insert",
+        "rwr_handoff_btn",
+        "rwr_int_knob",
+        "rwr_launch_btn_Insert",
+        "rwr_launch_btn",
+        "rwr_low_alt_btn_Insert",
+        "rwr_low_alt_btn",
+        "rwr_mode_btn_Insert",
+        "rwr_mode_btn",
+        "rwr_pwr_btn_Insert",
+        "rwr_pwr_btn",
+        "rwr_search_btn_Insert",
+        "rwr_search_btn",
+        "rwr_sep_btn_Insert",
+        "rwr_sep_btn",
+        "rwr_sys_test_btn_Insert",
+        "rwr_sys_test_btn",
+        "rwr_t_btn_Insert",
+        "rwr_t_btn",
+        "rwr_unknown_btn_Insert",
+        "rwr_unknown_btn",
+        "sight_reticle_depr_knob",
         "SightMode_Dial",
+        "stby_adi_cage_knob",
         "F5E_FrontMainPanel"
       ]
     },

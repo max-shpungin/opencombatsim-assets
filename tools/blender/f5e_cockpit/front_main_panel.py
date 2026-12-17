@@ -561,6 +561,24 @@ class Panel:
         self.parts.append(p)
         return p
 
+    def control(self, cid, pivot, kind, sound, *, axis='y', span=0., stops='0.0,1.0',
+                name=None, travel=None, lens=None):
+        """Positive travel follows the Blender authoring axis, in millimetres."""
+        p = self.part(name or cid, pivot)
+        self.bindings[p] = (dict(control_id=cid, control_kind=kind, sound_profile=sound,
+                                 axis=axis, range_deg=span, detents=stops), travel, lens)
+        return p
+
+    def button(self, cid, pivot, travel, name=None):
+        return self.control(cid, pivot, 'momentary', 'pushbutton_momentary',
+                            name=name, travel=travel)
+
+    def lamp(self, cid, pivot, color, name):
+        # Preserve the unlit finish, with a unique material for each emitting lens.
+        mat = self.m[cid] = self.m[color].copy()
+        mat.name = name + '_Lens_' + color
+        return self.control(cid, pivot, 'indicator_lamp', 'silent_lamp', name=name, lens=mat.name)
+
     def screw(self, x, z, d, radius=2.65):
         p = self.hardware
         p.wheel(x, z, [(radius, d-.12), (radius, d+.45), (radius*.84, d+1.05)],
@@ -579,12 +597,21 @@ class Panel:
             self.tiles[key] = tile
         p.graphic(self.tiles[key], x, z, w, h, d, angle=angle)
 
-    def knob(self, p, x, z, d, radius=6, length=10, mat='knob', mark=False):
+    def knob(self, cid, x, z, d, radius=6, length=10, mat='knob', mark=False,
+             *, name=None, span=270., stops=None):
+        if cid == 'panel_bit_test_sw':
+            throw = SPECS['switches_mil_s_3950']['ms24523_bat_toggle']['throw_half_angle_deg']
+            p = self.control(cid, (x, z, d+2), 'toggle_3pos', 'bat_toggle_snap',
+                             axis='x', span=2*throw, stops='0.0,0.5,1.0')
+        else:
+            p = self.control(cid, (x, z, d), 'rotary', 'rotary_detent' if stops else 'rotary_smooth',
+                             name=name, span=span, stops=stops or '0.0,1.0')
         p.disc(x, z, radius*.77, d-.3, d+2.5, 'oxide', 16)
         p.wheel(x, z, [(radius, d+2), (radius, d+length-1), (radius*.88, d+length)],
                 mat, 40, flutes=radius*.065)
         if mark:
             p.block(x, z+radius*.38, 1.8, radius*.88, d+length-.2, d+length+.24, 'white', .24)
+        return p
 
     def pointer(self, name, x, z, d, angle, length, color='white', width=1.):
         p = self.part('Needle_' + name, (x, z, d))
@@ -620,8 +647,8 @@ class Panel:
             self.tiles[kind] = face_art(kind, primary)
             p.graphic(self.tiles[kind], x, z, 71, 70, top-1.9)
             for sign, word in ((-1, 'HDG'), (1, 'CRS')):
-                self.knob(p, x+sign*30, z-30, top-2, 6.7, 12)
-                self.label(p, word, x+sign*30, z-30, 10, 5, top+10.1, 2.8)
+                knob = self.knob('hsi_'+word.lower()+'_knob', x+sign*30, z-30, top-2, 6.7, 12)
+                self.label(knob, word, x+sign*30, z-30, 10, 5, top+10.1, 2.8)
             return p
         if kind == 'RWR':
             radius = 35.8
@@ -656,12 +683,18 @@ class Panel:
                 p.block(x+sign*16*s, z, 18*s, 1.9*s, lip+.2, top-.5, 'ivory', .28)
                 p.block(x+sign*7*s, z-1.9*s, 2*s, 5.5*s, lip+.4, top-.45, 'ivory', .28)
             p.disc(x, z, 2.5*s, lip+.6, top-.4, 'ivory', 12)
-            self.knob(p, x+w*.37, z-w*.37, lip+1, 5, 10, 'oxide', True)
-        if kind in ('Altimeter', 'Clock', 'Airspeed', 'RWR'):
-            signs = (-1, 1) if kind == 'Clock' else (-1,) if kind != 'Airspeed' else (1,)
-            for side_sign in signs:
-                self.knob(p, x+side_sign*w*.377, z+w*(.37 if kind == 'RWR' else -.376),
-                          lip+1, 5.7, 12, 'knob', True)
+            cid = 'adi_pitch_trim_knob' if kind == 'Attitude' else 'stby_adi_cage_knob'
+            self.knob(cid, x+w*.37, z-w*.37, lip+1, 5, 10, 'oxide', True)
+        adjusters = {
+            'Altimeter': [(-1, 'altimeter_baro_knob')],
+            'Clock': [(-1, 'clock_set_knob'), (1, 'clock_aux_knob')],
+            'Airspeed': [(1, 'airspeed_index_knob')],
+            'RWR': [(-1, 'rwr_int_knob')],
+        }
+        for sign, cid in adjusters.get(kind, ()):
+            self.knob(cid, x+sign*w*.377, z+w*(.37 if kind == 'RWR' else -.376),
+                      lip+1, 5.7, 12, 'knob', True,
+                      stops='0.0,0.25,0.5,0.75,1.0' if kind == 'Clock' else None)
         return p
 
     def instruments(self):
@@ -724,15 +757,16 @@ class Panel:
             self.screw(x, -138, 4, 2)
         p.block(-85, -195, 16, 40, 0, 4, 'flat', 2)
         p.disc(-85, -184, 6.1, 4, 6, 'oxide')
-        p.disc(-85, -184, 4.8, 6, 11, 'knob')
+        erect = self.button('adi_fast_erect_btn', (-85, -184, 6), 2.2)
+        erect.disc(-85, -184, 4.8, 6, 11, 'knob')
         for x, word in ((-88, 'FAST'), (-82, 'ERECT')):
             self.label(p, '|'.join(word), x, -202, 5, 21, 4.1, 2.9)
 
         x, z, angle = -302, -213, -27
         p.wheel(x, z, [(16, 0), (16, 3), (14, 9), (11, 12)], 'grip')
         p.disc(x, z, 9, 12, 15, 'oxide')
-        handle = self.part('DragChute_T_Handle', (x, z, 15))
-        self.bindings[handle] = ('drag_chute_handle', 'momentary', 'canopy_latch_heavy', {})
+        handle = self.control('drag_chute_handle', (x, z, 15), 'momentary', 'canopy_latch_heavy',
+                              name='DragChute_T_Handle', travel=-12.)
         handle.disc(x, z, 5, 8, 40, 'steel')
         handle.wheel(x, z, [(7, 31), (9, 37), (12, 42)], 'ivory', 20)
         handle.block(x, z, 91, 18, 39, 52, 'white', 7, 2, angle)
@@ -750,8 +784,7 @@ class Panel:
             p.block(x, z+sign*11, 21, 4, 5, 19, 'rim', 1.3)
             p.block(x, z+sign*11, 18, 1.1, 18.95, 19.35, 'steel', .25)
         p.disc(x, z, 9, 5, 10, 'oxide')
-        btn = self.part('ArrestingHook_Plunger', (x, z, 9))
-        self.bindings[btn] = ('arresting_hook_btn', 'momentary', 'pushbutton_momentary', {})
+        btn = self.button('arresting_hook_btn', (x, z, 9), 4., 'ArrestingHook_Plunger')
         btn.wheel(x, z, [(7.5, -1), (7.5, 14), (6.3, 15.5), (4.5, 16)], 'red', 24)
         self.label(p, 'HOOK|PUSH', x, z-23, 19, 15, 5.08, 4.1)
         for x, z in ((-355, -239), (-279, -245), (-258, -137), (-191, -137),
@@ -761,31 +794,38 @@ class Panel:
     def annunciators(self):
         for sign, side in ((-1, 'L'), (1, 'R')):
             x = X_CENTER + sign*(SCOPE_HALF_WIDTH+11)
-            p = self.part('FireBar_' + side, (x, -280, 0))
+            cid = 'fire_warning_' + side.lower() + '_lamp'
+            p = self.lamp(cid, (x, -280, 0), 'red', 'FireBar_' + side)
             p.block(x, -280, 15, 65, 0, 7, 'knob', 1.5)
-            p.block(x, -280, 12, 61, 7, 9, 'red', 1.2)
+            p.block(x, -280, 12, 61, 7, 9, cid, 1.2)
             self.label(p, 'F|I|R|E', x, -280, 11, 59, 9.1, 6, (88, 26, 21), (206, 144, 120))
 
-        p = self.part('E3_Annunciators')
+        p = self.button('master_caution_btn', (176, LOW_ROW, 0), 2.2, 'MasterCaution')
         p.block(176, LOW_ROW, 16, 60, 0, 6, 'grip')
         self.label(p, 'C|A|U|T|I|O|N', 176, LOW_ROW, 12, 55, 6.1, 4.6, BLACK, GOLD)
+        p = self.part('E3_Annunciators')
         plate = build_mil_dtl_7788_lightplate(
             'E3_LampCarrier', 124, 49, location_m=xyz(132, -211, 1.6),
             rot_deg=(90, 0, 0), parent=self.root)
         plate.data.transform(plate.rotation_euler.to_matrix().to_4x4())
         plate.rotation_euler = (0, 0, 0)
         depth = max(v.co.y * -1000 for v in plate.data.vertices) + 1.6
-        rows = [('MODE', 'SEARCH', 'HANDOFF', 'LAUNCH', 'ALTITUDE', 'AUDIO'),
-                ('T', 'SYS TEST', 'UNK', 'ACT/PWR', 'POWER', 'DIM')]
+        # Keep the approved legends. The fourth lower cap is printed ACT/PWR.
+        rows = [(('MODE', 'mode'), ('SEARCH', 'search'), ('HANDOFF', 'handoff'),
+                 ('LAUNCH', 'launch'), ('ALTITUDE', 'low_alt')),
+                (('T', 't'), ('SYS TEST', 'sys_test'), ('UNK', 'unknown'),
+                 ('ACT/PWR', 'sep'), ('POWER', 'pwr'))]
         for row, words in enumerate(rows):
             z = -200.5-row*21
-            for col, word in enumerate(words[:-1]):
+            for col, (word, key) in enumerate(words):
                 x = 86+col*18.2
                 p.block(x, z, 17.9, 18.4, depth-.1, depth+3, 'oxide', .9)
-                p.block(x, z, 16.8, 17, depth+3, depth+4, 'knob', .8)
-                self.label(p, word, x, z, 16, 13, depth+4.1, min(2.65, 16/len(word)), BLACK, INK)
-            self.knob(p, 178, z-2, depth, 6.2, 12, 'knob', True)
-            self.label(p, words[-1], 178, z+7, 14, 4.4, depth+.1, 2.5)
+                cap = self.button('rwr_'+key+'_btn', (x, z, depth+3), .8)
+                cap.block(x, z, 16.8, 17, depth+3, depth+4, 'knob', .8)
+                self.label(cap, word, x, z, 16, 13, depth+4.1, min(2.65, 16/len(word)), BLACK, INK)
+            word = ('AUDIO', 'DIM')[row]
+            self.knob('rwr_'+word.lower()+'_knob', 178, z-2, depth, 6.2, 12, 'knob', True)
+            self.label(p, word, 178, z+7, 14, 4.4, depth+.1, 2.5)
         for x in (74, 190):
             for z in (-194, -228):
                 self.screw(x, z, depth, 2.1)
@@ -816,7 +856,8 @@ class Panel:
         for dx, dz, word, tx, tz in [(-66, 42, 'PITCH', -56, 53), (-43, 65, 'SCALE', -26, 67),
                                      (-66, -43, 'CURSOR', -56, -53), (66, -43, 'BRIGHT', 56, -53),
                                      (-43, -65, 'VIDEO', -25, -67), (43, -65, 'PER', 25, -67)]:
-            self.knob(p, x+dx, z+dz, face, 7.25, 16, 'ivory')
+            key = 'pers' if word == 'PER' else word.lower()
+            self.knob('radar_'+key+'_knob', x+dx, z+dz, face, 7.25, 16, 'ivory')
             self.label(p, word, x+tx, z+tz, 19, 5, face+.12, 2.85)
         for dx, dz in ((-59, 59), (59, 59), (-68, 20), (68, 20), (-68, -20), (68, -20)):
             self.screw(x+dx, z+dz, face, 3.1)
@@ -831,19 +872,16 @@ class Panel:
                 self.screw(cx+dx, z, 69, 3.4)
         # Large left pointer bar, offset printed arc and two smaller bosses.
         x, z = cx-37, -157
-        selector = self.part('SightMode_Dial', (x, z, 69))
-        self.bindings[selector] = ('sight_mode_selector', 'rotary', 'rotary_detent',
-                                   dict(axis='y', range_deg=120., detents='0.0,0.25,0.5,0.75,1.0'))
-        self.knob(selector, x, z, 69, KNOB['pointer_bar_2p_skirt_diameter_mm']/2,
-                  KNOB['knob_height_mm'])
+        selector = self.knob('sight_mode_selector', x, z, 69, KNOB['pointer_bar_2p_skirt_diameter_mm']/2,
+                             KNOB['knob_height_mm'], name='SightMode_Dial', span=120.,
+                             stops='0.0,0.25,0.5,0.75,1.0')
         selector.block(x-2, z, 24, 7, 84, 88, 'rim', 2, 1)
         selector.block(x-10, z, 7, 1.6, 88, 88.3, 'ivory', .4)
         for a, word in [(-90, 'OFF'), (-55, 'MSL'), (-13, 'A/A1'), (34, 'A/A2'), (77, 'MAN')]:
             u, v = radial(a, 23)
             self.label(p, word, x+u, z+v, 14, 6, 69.12, 3.35)
         self.label(p, 'MODE', x, -177, 23, 7, 69.12, 4.1)
-        dial = self.part('E3_RetIntKnob', (cx, -158, 69))
-        self.knob(dial, cx, -158, 69, 8.7, 14, 'knob', True)
+        self.knob('sight_reticle_int_knob', cx, -158, 69, 8.7, 14, 'knob', True, name='E3_RetIntKnob')
         self.label(p, 'RET INT', cx, -177, 32, 8, 69.12, 3.9)
         p.block(cx, -119, 46, 18, 69, 72, 'rim', 2)
         p.block(cx, -119, 36, 10, 72, 73, 'shadow', 3)
@@ -851,7 +889,8 @@ class Panel:
         for dx in (-4, 4):
             p.block(cx+dx, -119, .9, 7.5, 74, 74.2, 'oxide', .2)
         p.disc(cx, -119, 2.6, 74, 74.6, 'rim', 16)
-        self.knob(p, cx+42, -141, 69, 8.5, 14, 'knob', True)
+        self.knob('sight_reticle_depr_knob', cx+42, -141, 69, 8.5, 14, 'knob', True,
+                  stops='0.0,0.25,0.5,0.75,1.0')
         self.label(p, 'RET|DEPR', cx+42, -161, 22, 14, 69.12, 4.1)
         p.block(cx+42, -118, 26, 13, 69, 71, 'rim', 1)
         for dx in (-7, 0, 7):
@@ -860,8 +899,8 @@ class Panel:
         strip = self.part('E3_LowerStrip', (cx, -216.25, 0))
         strip.block(cx, -216.25, 136, 43.5, 0, 62, 'knob', 3)
         strip.block(cx, -204, 134, 18, 62, 67, 'rim', 2)
-        for dx, word in ((-45, 'PNL LT'), (45, '1-BIT-2')):
-            self.knob(strip, cx+dx, -225, 62, 7.6, 15)
+        for dx, word, cid in ((-45, 'PNL LT', 'panel_light_knob'), (45, '1-BIT-2', 'panel_bit_test_sw')):
+            self.knob(cid, cx+dx, -225, 62, 7.6, 15)
             self.label(strip, word, cx+dx, -205, 30, 9, 67.12, 3.6, (73, 68, 56))
         for dx in (-23, 0, 23):
             self.screw(cx+dx, -225, 62, 2.5)
@@ -931,21 +970,45 @@ class Panel:
         base.block(ix, z, 18, 4, 8, 34, 'rim', 1)
         p = self.part('AOA_Indexer', (ix, iz, 0))
         p.block(ix, iz, 21, 66, 8, 38, 'grip', 4)
-        for offset, color in ((18, 'amber'), (0, 'green'), (-18, 'red')):
+        for offset, state, color in ((18, 'slow', 'green'), (0, 'onspeed', 'amber'), (-18, 'fast', 'red')):
             h = iz+offset
             p.disc(ix, h, 8, 38, 40, 'oxide')
             p.disc(ix, h, 7, 40, 41, 'shadow')
+            cid = 'aoa_'+state+'_lamp'
+            lamp = self.lamp(cid, (ix, h, 41), color, 'AOA_' + state.title())
             if not offset:
-                p.wheel(ix, h, [(5, 41), (5, 41.6), (3, 41.6), (3, 41)], color, 20, False)
+                lamp.wheel(ix, h, [(5, 41), (5, 41.6), (3, 41.6), (3, 41)], cid, 20, False)
             else:
                 for i in (-1, 1):
-                    p.block(ix+2.25*i, h, 1.9, 7.7, 41, 41.5, color, .4,
-                            angle=i*(37 if offset > 0 else -37))
+                    lamp.block(ix+2.25*i, h, 1.9, 7.7, 41, 41.5, cid, .4,
+                               angle=i*(37 if offset > 0 else -37))
         for h in (iz-28, iz+28):
             self.screw(ix, h, 38, 1.6)
 
 
-def build_front_main_panel(parent=None):
+def batch_static(root):
+    """Join only fixed parts, keeping printed inserts in a separate UV batch."""
+    keep = {'E3_MainPanelCasting', 'E3_RubberHood', 'E3_LampCarrier', 'AOA_Indexer',
+            'OpticalSight_CombinerGlass', 'RadarScope_APQ159'}
+    fixed = [obj for obj in root.children if obj.type == 'MESH' and obj.name not in keep
+             and not obj.name.startswith('Needle_') and 'ocs_control_id' not in obj]
+    inserts = [child for obj in fixed for child in obj.children]
+    assert all(obj.name.endswith('_Insert') and 'ocs_control_id' not in obj for obj in inserts)
+    bpy.context.view_layer.update()
+    # Join inserts before removing their individual parents. The fastener
+    # mesh and its print are already in the assembly's coordinate frame.
+    anchor, = (obj for obj in fixed if obj.name == 'E3_Fasteners')
+    artwork, = anchor.children
+    artwork.parent = root
+    for active, group, name in ((artwork, inserts, 'E3_StaticArtwork'),
+                                (anchor, fixed, 'E3_StaticHardware')):
+        with bpy.context.temp_override(active_object=active, selected_editable_objects=group):
+            if bpy.ops.object.join() != {'FINISHED'}:
+                raise RuntimeError(f'Could not batch {name}')
+        active.name = name
+
+
+def build_front_main_panel(parent=None, *, batch=True):
     """Return an assembly root in the design-eye frame for standalone or P-11 builds."""
     root = bpy.data.objects.new('F5E_FrontMainPanel', None)
     bpy.context.collection.objects.link(root)
@@ -965,6 +1028,12 @@ def build_front_main_panel(parent=None):
     for part in panel.parts:
         obj = part.emit(root, materials)
         if part in panel.bindings:
-            cid, kind, sound, kwargs = panel.bindings[part]
-            stamp_ocs_control_extras(obj, cid, kind, seat_id=0, sound_profile=sound, **kwargs)
+            binding, travel, lens = panel.bindings[part]
+            stamp_ocs_control_extras(obj, seat_id=0, **binding)
+            if travel is not None:
+                obj['ocs_travel_mm'] = travel
+            if lens:
+                obj['ocs_lens_material'] = lens
+    if batch:
+        batch_static(root)
     return root
