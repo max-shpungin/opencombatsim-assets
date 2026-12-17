@@ -18,7 +18,7 @@ SCRATCH = HERE / '_renders'
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parents[1]/'tools/blender'))
 from f5e_cockpit.tub_canopy_pedals import (build_tub_canopy_pedals, MM, GRIP, BOW,
-                                            RUN, SILL, JOINT, HALF_SPAN, NOSE_RADIUS,
+                                            RUN, SILL, JOINT, HALF_SPAN, NOSE_RADIUS, PAN_PPM,
                                             roof, footprint)
 from ocs_mil_std import ASSET_COPYRIGHT
 
@@ -179,7 +179,60 @@ def verify_enclosure(s):
             assert hull.ray_cast(Vector((x,y,-590)),Vector((0,0,-1)),265)[0] is None
 
 
+def verify_closeups(s):
+    bodies = {b.name:b for b in s.bodies}
+    tub = bodies['CockpitTub_Front']
+    def faces(body,tag):
+        return [f for f,(_,_,group) in zip(body.faces,body.props) if group==tag]
+    def points(body,tag):
+        return [body.points[i] for f in faces(body,tag) for i in f]
+
+    assert sum(key=='service' for key,_,_ in tub.props)==1
+    card = points(tub,'correction card')
+    pads = [p for p in points(tub,'sill pad') if p.x<0]
+    lo,hi = min(p.y for p in card),max(p.y for p in card)
+    gap = min(max(lo-p.y,p.y-hi) for p in pads)
+    assert gap>=15 and hi<197, gap
+    print('Card count 1, minimum sill pad clearance mm',round(gap,2))
+
+    # Test split loop normals after the planar faces have been triangulated.
+    mesh = tub.obj.data
+    covers = {i for f in tub.flat_faces for i in tub.faces[f]}
+    pan = {i for f in faces(tub,'heel pan') for i in f if abs(tub.points[i].z+849)<.001}
+    normals = mesh.corner_normals
+    tex = mesh.uv_layers.active.data
+    count = samples = 0
+    for tri in mesh.loop_triangles:
+        if all(i in covers for i in tri.vertices):
+            for l in tri.loops:
+                assert abs(normals[l].vector.x)>.99999, normals[l].vector
+            count += 1
+        if all(i in pan for i in tri.vertices):
+            # Equal density on every edge, including the two diagonals
+            # across the pan and both sides of its centre UV split.
+            for j,k in enumerate(tri.loops):
+                prev = tri.loops[j-1]
+                a,b = [mesh.vertices[mesh.loops[l].vertex_index].co for l in (k,prev)]
+                density = 2048*(tex[k].uv-tex[prev].uv).length/((a-b).length/MM)
+                assert abs(density-PAN_PPM)<.001, density
+                samples += 1
+    assert count==sum(len(tub.faces[i])-2 for i in tub.flat_faces)>0 and samples>0
+    print('Flat sidewall triangles',count,'heel pan UV edges',samples,'px/mm',round(PAN_PPM,4))
+
+    shell = bodies['SillFittings_Front']
+    cheek = BVHTree.FromPolygons(shell.points,faces(shell,'hinge'))
+    rail = BVHTree.FromPolygons(tub.points,faces(tub,'rail end'))
+    assert not cheek.overlap(rail)
+    lid = bodies['Clamshell_Front']
+    for a in range(39):
+        frame = rotation(lid.pivot,a)
+        cap = BVHTree.FromPolygons([frame @ p for p in lid.points],faces(lid,'tube end'))
+        assert not cap.overlap(cheek) and not cap.overlap(rail),a
+    print('Tube cap clear of hinge and rail at 39 poses')
+
+
 def verify(s):
+    verify_closeups(s)
     verify_enclosure(s)
     controls = {b.obj['ocs_control_id']:b for b in s.bodies if 'ocs_control_id' in b.obj}
     static = [b for b in s.bodies if 'ocs_control_id' not in b.obj]

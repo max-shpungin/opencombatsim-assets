@@ -51,6 +51,69 @@ def tile_uv(key, u, v):
     return ((x+9+(w-18)*u)/2048, 1-(y+h-9-(h-18)*v)/2048)
 
 
+# The heel pan is unfolded in two 339 mm runs. The 18 texels shared by
+# both copies of the middle join keep bilinear and mip sampling continuous.
+PAN_WIDTH, PAN_LENGTH = 166, 678
+HALF_PAN = PAN_LENGTH/2
+PAN_PPM = (RECT['floor'][3]-18)/HALF_PAN
+
+
+def heel_finish(gull):
+    """Paint one uninterrupted sheet in physical millimetres, then pack it."""
+    _,_,wide,high = RECT['floor']
+    row,col = np.mgrid[:2*high-18,:wide//2].astype('f')
+    x = (col+.5-wide/4)/PAN_PPM
+    y = (high-9-row-.5)/PAN_PPM
+    colour = np.full((*x.shape,3),gull,'f')
+    ao,rough,metal,depth = [np.full_like(x,v) for v in (1,.62,.08,0)]
+
+    def finish(weight,tint,gloss,bare,relief):
+        colour[:] += (np.array(tint,'f')-colour)*weight[:,:,None]
+        rough[:] += (gloss-rough)*weight
+        metal[:] += (bare-metal)*weight
+        depth[:] += relief*weight
+
+    # A recessed pressing, with a burnished reveal inside the fasteners.
+    edge = np.minimum(PAN_WIDTH/2-abs(x),HALF_PAN-abs(y))
+    groove = np.clip(1-abs(edge-17)/1.05,0,1)
+    ao -= .19*groove+.13*np.clip(1-edge/5,0,1)
+    depth -= .32*groove
+
+    # Tapered heel drags expose small islands of primer. Keep the outer
+    # flanges clean and bias the long scuffs along the pedal travel.
+    rng = np.random.default_rng(819)
+    lane = np.clip((59-abs(x))/16,0,1)*np.clip((311-abs(y))/28,0,1)
+    polish = lane*np.exp(-((x/42)**2+((y-89)/194)**2))
+    finish(polish*.55,(114,117,117),.39,.23,-.024)
+    for i in range(55):
+        a,b = rng.uniform(-50,50),rng.uniform(-279,282)
+        u = x-a+rng.uniform(-.12,.12)*(y-b)
+        width,length = rng.uniform(.45,2.4),rng.uniform(5,42)
+        d = (u/width)**2+((y-b)/length)**2
+        mask = lane*np.clip(1-d,0,1)
+        finish(mask*.63,(67,70,72) if i%3 else (148,146,134),.5,.23,-.055)
+    for i in range(16):
+        a,b = rng.uniform(-41,41),rng.uniform(-246,248)
+        d = ((x-a)/rng.uniform(1.3,4.8))**2+((y-b)/rng.uniform(3,9))**2
+        chipped = d+.16*np.sin(x*3+y)+.15*np.sin(y*2-x)
+        finish(lane*np.clip((1-chipped)*3,0,1),(83,81,72),.57,.08,-.10)
+        finish(lane*np.clip((.48-chipped)*4,0,1),(137,133,111),.47,.33,-.04)
+
+    # A common distance metric for the shank, annular recess and head.
+    along = y-50*np.clip(np.rint(y/50),-6,6)
+    sides = np.hypot(abs(x)-72,along)
+    ends = np.hypot(x-30*np.clip(np.rint(x/30),-2,2),abs(y)-329)
+    distance = np.minimum(sides,ends)
+    def disc(radius):
+        return np.clip(.5+(radius-distance)*PAN_PPM,0,1)
+    finish(disc(3.55),(51,56,60),.58,.06,-.21)
+    finish(disc(2.82),(133,138,141),.42,.54,.33)
+    depth += .14*np.clip(1-(distance/2.82)**2,0,1)
+    maps = (np.rint(colour).astype('B'),pack_orm_rgb8(ao,rough,metal),
+            heightfield_to_opengl_normal_rgb8(depth,PAN_PPM))
+    return [np.concatenate((a[-high:],a[:high]),axis=1) for a in maps]
+
+
 def paint_atlas():
     """Independent, edge-padded top-down tiles. Relief is signed millimetres."""
     verify_normal_concavity()
@@ -65,12 +128,16 @@ def paint_atlas():
     rng = np.random.default_rng(510)
     fleck = rng.integers(-2,3,(8,8))
     for key, (left, top, w, h) in RECT.items():
+        if key=='floor':
+            for dest,src in zip((rgb,orm,normal),heel_finish(gull)):
+                dest[top:top+h,left:left+w] = src
+            continue
         w, h = w-16, h-16
         y,x = np.mgrid[:h,:w].astype('f')
         x, z = x+.5-w/2, h/2-.5-y
         c,r,m = paint[key] if isinstance(key, int) else paint[dict(
             fin=ALLOY, card=BLACK, light=GRAY, screw=STEEL, latch=BLACK,
-            service=GRAY, floor=GRAY, sheet=GRAY, placard=TRIM)[key]]
+            service=GRAY, sheet=GRAY, placard=TRIM)[key]]
         base = np.full((h,w,3), c, 'f')
         rough, metal, ao, depth = [np.full_like(x,val) for val in (r,m,1.,0.)]
         # Tileable stipple keeps large stretches of enamel compressible.
@@ -100,10 +167,17 @@ def paint_atlas():
             label('NORTHROP',0,-273,63,(38,43,47),.38,.4,.3)
             ink(z>291,(44,48,51),.1,.76)
             ink((z>298)&((x.astype(int)+720)%15<5),(65,67,68),.25)
-            for i in range(170):
-                a,b = rng.uniform(-345,345),rng.uniform(-360,320)
-                ink((abs(z-b+.28*(x-a))<.83)&(abs(x-a)<rng.uniform(2,19)),
-                    (174,177,176),-.06,.32,.8)
+            # Sparse, feathered abrasion. Preserve the contrast of the cast
+            # fin and the lettering even on the high points of the web.
+            for i in range(52):
+                a,b = rng.uniform(-335,335),rng.uniform(-202,279)
+                u = x-a
+                v = z-b+rng.uniform(-.65,.7)*u
+                falloff = (u/rng.uniform(3,13))**2+(v/rng.uniform(.6,1.6))**2
+                fade = np.clip(1-falloff,0,1)*np.where(motif|plinth,.16,.43)
+                base += (174-base)*fade[:,:,None]
+                rough -= .09*fade
+                depth -= .025*fade
         elif key == 'placard':
             ink(z<-18,(23,27,30))
             ink((abs(x)<4)&(z<-18),(193,193,179))
@@ -139,7 +213,7 @@ def paint_atlas():
             for i in range(6):
                 for j in range(4):
                     label(str((i+6*(j//2))*30+(j%2)*((i%3)-1)), -272+i*109,49-63*j,26,(34,40,44))
-        elif key in ('sheet','floor'):
+        elif key=='sheet':
             # Stamped returns, countersunk fasteners and uneven rubbed-through edges.
             border = np.minimum(w/2-abs(x),h/2-abs(z))
             ao -= np.maximum(0,22-border)*.011
@@ -148,42 +222,25 @@ def paint_atlas():
             groove = np.maximum(0,4-seam)*inside
             depth -= groove*.175
             ao -= groove*.09
-            if key=='sheet':
-                # Blend coverage into the colour, finish and height fields
-                # before computing normals, including the countersink ring.
-                def blend(alpha,tint,lift,gloss,bare):
-                    base[:] += (np.array(tint,'f')-base)*alpha[:,:,None]
-                    depth[:] += lift*alpha
-                    rough[:] += (gloss-rough)*alpha
-                    metal[:] += (bare-metal)*alpha
+            # Blend coverage into the colour, finish and height fields
+            # before computing normals, including the countersink ring.
+            def blend(alpha,tint,lift,gloss,bare):
+                base[:] += (np.array(tint,'f')-base)*alpha[:,:,None]
+                depth[:] += lift*alpha
+                rough[:] += (gloss-rough)*alpha
+                metal[:] += (bare-metal)*alpha
 
-                # Long irregular strokes run along the edge of the press.
-                # The enamel stipple does not determine where wear occurs.
-                rub = .45+.24*np.sin(.018*x+.032*z)+.17*np.sin(.043*x-.015*z)
-                rub += .11*np.cos(.092*x+.069*z)
-                wear = np.clip((8*rub-border)*.5,0,1)*np.clip(rub,0,1)
-                blend(wear,(142,146,147),-.045,.37,.62)
-                for a,b,extent in ((x,z,w/2),(z,x,h/2)):
-                    along = b-80*np.clip(np.rint(b/80),-5,5)
-                    distance = np.hypot(abs(a)-extent+27,along)
-                    blend(np.clip((9.3-distance)/1.6,0,1),(51,56,61),-.21,.57,.04)
-                    blend(np.clip((6.6-distance)/1.6,0,1),(126,132,135),.46,.44,.44)
-            else:
-                # Keep the original heel-pan scuffing and countersinks.
-                ink((border<8)&(grain>0),(128,132,134),-.07,.36,.65)
-                for a,b in ((x,z),(z,x)):
-                    d = np.hypot(np.abs(a)-(w/2 if a is x else h/2)+25,(b+32)%64-32)
-                    ink(d<7,(58,64,69),-.21)
-                    ink(d<5,(111,117,120),.46,.44,.44)
-                for _ in range(39):
-                    a,b = rng.normal(0,129),rng.uniform(-330,330)
-                    spots = ((x-a)/rng.uniform(3,26))**2+((z-b)/rng.uniform(4,16))**2
-                    ink(spots+.28*grain<1,(73,78,80),-.08,.47,.36)
-                    ink(spots-.13*grain<.27,(136,134,113),-.04,.4,.48)
-                for i in range(135):
-                    a,b = rng.normal(0,105),rng.uniform(-350,310)
-                    ink(((x-a+.16*(z-b))/rng.uniform(.6,3))**2+((z-b)/rng.uniform(4,54))**2<1,
-                        (116,120,121) if i%3 else (57,64,67),-.04,.44,.5)
+            # Long irregular strokes run along the edge of the press.
+            # The enamel stipple does not determine where wear occurs.
+            rub = .45+.24*np.sin(.018*x+.032*z)+.17*np.sin(.043*x-.015*z)
+            rub += .11*np.cos(.092*x+.069*z)
+            wear = np.clip((8*rub-border)*.5,0,1)*np.clip(rub,0,1)
+            blend(wear,(142,146,147),-.045,.37,.62)
+            for a,b,extent in ((x,z,w/2),(z,x,h/2)):
+                along = b-80*np.clip(np.rint(b/80),-5,5)
+                distance = np.hypot(abs(a)-extent+27,along)
+                blend(np.clip((9.3-distance)/1.6,0,1),(51,56,61),-.21,.57,.04)
+                blend(np.clip((6.6-distance)/1.6,0,1),(126,132,135),.46,.44,.44)
         packed = pack_orm_rgb8(ao,rough,metal)
         relief = heightfield_to_opengl_normal_rgb8(depth, 2.0)
         if key=='sheet':
@@ -255,6 +312,7 @@ def materials(scratch):
 class Batch:
     """One rigid body. Group faces by function for the motion tests, not by draw call."""
     def __init__(self, station, name, pivot=(0,0,0), parent=None):
+        self.flat_faces = set()
         self.s = station
         self.name = name
         self.pivot = Vector(pivot)
@@ -355,10 +413,13 @@ class Batch:
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        # Split the planar access-cover skins from their rolled perimeters
+        # before triangulation, independent of the bevel angle at a fillet.
         for face in bm.faces:
-            face.smooth = True
+            face.smooth = face.index not in self.flat_faces
         for edge in bm.edges:
-            edge.smooth = edge.calc_face_angle(pi)<radians(42)
+            edge.smooth = (edge.calc_face_angle(pi)<radians(42) and
+                           all(f.smooth for f in edge.link_faces))
         bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
         bm.to_mesh(mesh)
         bm.free()
@@ -446,15 +507,18 @@ def forebody(shell, s):
         shell.face([rings[-1][i-1],v,tip],GRAY)
 
 
-def cover(shell, sign, seat, y, z, width, height, radius):
+def cover(shell, sign, seat, y, z, width, height, radius, *, sidewall=False):
     """Form a radiused sheet with a shallow bevel seated against the liner."""
+    steps = 6 if sidewall else 4
     def outline(inset):
         for i,(sy,sz) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
-            for j in range(5):
-                a = i*pi/2+j*pi/8
+            for j in range(steps+1):
+                a = i*pi/2+j*pi/(2*steps)
                 yield (sign*(seat-inset),y+sy*(width/2-radius)+(radius-inset)*cos(a),
                        z+sz*(height/2-radius)+(radius-inset)*sin(a))
     _,face = shell.loft([outline(0),outline(1.6)],GRAY,cap=False)
+    if sidewall:
+        shell.flat_faces.add(len(shell.faces))
     shell.face(face,'sheet')
 
 
@@ -463,6 +527,31 @@ def flush_head(shell, sign, x, y, z, radius):
     # disc avoids hidden stems and back caps against the continuous liner.
     shell.face(shell.ring([(sign*(x-.08),y+radius*cos(i*pi/5),z+radius*sin(i*pi/5))
                            for i in range(10)]),'screw')
+
+
+def heel_pan(shell,x):
+    # Split the two UV islands along one shared edge at Y 508. The rim
+    # stays continuous and both halves have the same texel density.
+    outline = []
+    for i,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+        if i%2==0:
+            outline.append((sx*PAN_WIDTH/2,0))
+        for j in range(3):
+            a = i*pi/2+j*pi/4
+            outline.append((sx*(PAN_WIDTH/2-19)+19*cos(a),
+                            sy*(HALF_PAN-19)+19*sin(a)))
+    shell.group = 'heel pan'
+    _,top = shell.loft([[(x+u,508+v,z) for u,v in outline] for z in (-851,-849)],
+                       TRIM,cap=False)
+    wide,high = RECT['floor'][2:]
+    for island,indices in ((0,[*range(7,14),0]),(1,range(8))):
+        uv = []
+        for i in indices:
+            u,v = outline[i]
+            px = (island+.5)*wide/2+u*PAN_PPM
+            uv.append(((px-9)/(wide-18),v/HALF_PAN+1-island))
+        shell.face([top[i] for i in indices],'floor',uv)
+    shell.group = 'fixed'
 
 
 def build_tub(s):
@@ -498,7 +587,7 @@ def build_tub(s):
         shell.plate(0,sign*435,sign*440,[(aft+12,-236),(721,-236),
                                         (721,-511),(aft+12,-511)],GRAY)
         for y in (201,603):
-            cover(shell,sign,435,y,-433,152,126,15)
+            cover(shell,sign,435,y,-433,152,126,15,sidewall=True)
             for dy in (-62,62):
                 for dz in (-49,49):
                     flush_head(shell,sign,433.4,y+dy,-433+dz,3.1)
@@ -508,16 +597,23 @@ def build_tub(s):
             shell.block((sign*428,y,-251),(9,40,12),GRAY,3,0)
             flush_head(shell,sign,423.5,y,-251,3)
         shell.block((sign*430,mid,-253),(10,end-aft-5,34),TRIM,5,0)
-        # Local relief for the 26 mm hinge eye. Continuous bearing lands
-        # resume on both sides of the pin.
-        for lo,hi in ((aft,HINGE-16),(HINGE+16,end)):
-            shell.block((sign*439,(lo+hi)/2,-230),(40,hi-lo,12),TRIM)
+        # Cope both rail ends around the outer hinge cheek. The inboard
+        # corner is mitered clear of the rotating 26 mm knuckle.
+        shell.group = 'rail end'
+        for direction,stop in ((-1,aft),(1,end)):
+            plan = [(419,stop),(459,stop),(459,HINGE+direction*30),
+                    (449,HINGE+direction*20),(449,HINGE+direction*16),
+                    (425,HINGE+direction*16),(419,HINGE+direction*22)]
+            shell.plate(2,-236,-224,[(sign*u,y) for u,y in plan],TRIM)
+        shell.group = 'fixed'
         for y in range(round(aft)+28,round(end)-12,77):
             flush_head(shell,sign,425,y,-249,3.35)
         for y in (aft+64,-145,61,288,514,691):
             flush_head(shell,sign,435,y,-285,4)
+        shell.group = 'sill pad'
         for y in (-65,248,626):
             shell.block((sign*431,y,-282),(8,102,28),GRAY,9,0)
+        shell.group = 'fixed'
         # Under-console stiffeners support the nominal 146.05 mm rail bays.
         rail,_,_ = ms25212_panel_dimensions_mm(12)
         top = CONSOLE_TOP_Z_M/MM - 76
@@ -544,19 +640,27 @@ def build_tub(s):
         # Heel pans have raised side lips and longitudinal wear channels.
         x = sign*176
         shell.block((x,508,-854),(177,698,6),GRAY,23,2)
-        shell.block((x,508,-850),(166,678,2),TRIM,19,2)
-        shell.props[-1] = ('floor',None,'fixed')
+        heel_pan(shell,x)
         for dx in (-87,87):
             shell.block((x+dx,618,-848),(4,481,17),ALLOY,2,0)
         for dx in (-57,-38,38,57):
-            shell.block((x+dx,705,-848),(5,275,2),SHADOW,2,2)
-        for dx in (-78,78):
-            for y in (208,467,799):
-                shell.screw((x+dx,y,-849),2,1,3)
-        for y in (aft+32,fore-29):
-            k = scale if y>0 else 1
-            shell.block((sign*415*k,y,-479),(50*k,35,508),TRIM,9,1)
-    shell.block((0,(aft+HINGE+22)/2,-231),(790,HINGE+22-aft,14),GRAY)
+            # The strip bottoms are seated on the pan. Only the rounded
+            # top and its short side wall face the footwell.
+            path = [(x+dx+2.5*cos(i*pi/4),705+end+2.5*sin(i*pi/4))
+                    for end,first in ((135,0),(-135,4)) for i in range(first,first+5)]
+            _,strip = shell.loft([[(u,v,z) for u,v in path] for z in (-849,-847)],
+                                 SHADOW,cap=False)
+            shell.face(strip,SHADOW)
+        # The aft post terminates below the cross rail and steps around
+        # the longitudinal sill trim, outside the hinge pedestal.
+        shell.plate(1,aft+14,aft+46,[(sign*u,z) for u,z in (
+            (390,-733),(390,-245),(397,-238),(417,-238),
+            (424,-245),(424,-271),(434,-281),(434,-733))],TRIM)
+        shell.block((sign*415*scale,fore-29,-479),(50*scale,35,508),TRIM,9,1)
+    shell.plate(2,-238,-224,[(-395,aft+14),(395,aft+14),(395,HINGE-13),
+                             (389,HINGE-7),(389,HINGE+15),(382,HINGE+22),
+                             (-382,HINGE+22),(-389,HINGE+15),(-389,HINGE-7),
+                             (-395,HINGE-13)],GRAY)
     # Bulkheads finish inside their assigned station envelope.
     section = [(-440,-225),(-440,-695),(-380,-824),(-316,-857),(316,-857),
                (380,-824),(440,-695),(440,-225)]
@@ -573,9 +677,10 @@ def build_tub(s):
     shell.block((0,(aft+fore)/2,-855),(166,fore-aft-35,4),GRAY)
     shell.block((432,433,-313),(6,161,78),GRAY,3,0,'placard')
     shell.block((432,354,-445),(6,52,51),SHADOW,3,0,'latch')
-    for i,y in enumerate((42,184)):
-        shell.block((-433,y,-325),(4,121,68),TRIM,4,0)
-        shell.props[-1] = ('service',None,'fixed')
+    # Centre the single correction card in the clear span of the port pads.
+    shell.group = 'correction card'
+    shell.block((-433,91.5,-325),(4,121,68),TRIM,4,0)
+    shell.props[-1] = ('service',None,shell.group)
     return shell.emit()
 
 
@@ -889,7 +994,7 @@ def build_canopy(s, shell):
     lid.plate(1,HINGE+1,HINGE+9,diaphragm,GRAY)
     lid.block((0,HINGE+11,-202),(787,14,32),TRIM,6)
     shell.group = 'sill seal'
-    shell.block((0,HINGE+11,-221),(789,17,6),RUBBER)
+    shell.block((0,HINGE+11,-221),(764,17,6),RUBBER)
     for sign in (-1,1):
         lid.block((sign*193,HINGE+13,-64),(23,9,296),TRIM,7)
         lid.block((sign*283,HINGE+12,-94),(99,6,131),GRAY,10)
@@ -909,14 +1014,22 @@ def build_canopy(s, shell):
         shell.turn((sign*430,HINGE,SILL),0,[(-35,6),(32,6)],STEEL,16)
         shell.screw((sign*395,HINGE,SILL),0,-sign,7)
         shell.group = 'sill seal'
-        shell.block((sign*435,134,-221),(39,836,6),RUBBER)
+        shell.plate(2,-224,-218,[(sign*u,y) for u,y in (
+            (419,HINGE+22),(425,HINGE+16),(449,HINGE+16),
+            (449,HINGE+22),(454.5,HINGE+28),(454.5,552),(419,552))],RUBBER)
         lid.group = 'knuckle'
         lid.turn((sign*429,HINGE,SILL),0,[(-22,13),(21,13)],SHADOW,20)
         lid.group = 'moving seal'
         lid.plate(0,sign*412,sign*449,[(-291,-218),(552,-218),(552,-182),
                                      (529,-191),(-263,-191),(-291,-198)],GRAY)
         lid.group = 'frame'
-        lid.turn((sign*416,0,-194),1,[(-255,8),(525,8)],TRIM,16)
+        # End the tube just forward of the aft arch's rubber return.
+        # A single turned profile keeps the cap and collar concentric.
+        lid.group = 'tube end'
+        lid.turn((sign*416,0,-194),1,[(-243,5.5),(-242,8),(-240,9.5),
+                                      (-233,9.5),(-232,8),(525,8)],TRIM,16)
+        lid.props[-2] = (STEEL,None,lid.group)
+        lid.group = 'frame'
         for y in (-197,362,402):
             lid.turn((sign*416,y,-194),1,[(-7,9.2),(7,9.2)],SHADOW)
             lid.screw((sign*407,y,-194),0,-sign,3)
@@ -1030,11 +1143,20 @@ def build_rudder_pedals(s, mount):
         mount.group = 'fixed'
         crank = Batch(s,'Rudder_'+s.suffix+'_'+suffix,foot)
         crank.group = 'crank'
-        crank.turn(foot,0,[(-89,13),(-83,14),(83,14),(89,13)],SHADOW,20)
+        # The tube ends in two stepped shoulders. The last ring and lug
+        # have the same radius and angular stations at the joint.
+        def journal(t,r):
+            return [(x+t,PEDAL+r*cos(i*pi/10),-819+r*sin(i*pi/10)) for i in range(20)]
+        crank.loft([journal(-72,14),journal(72,14)],SHADOW,cap=False)
         for sign in (-1,1):
             u = x+sign*82
-            crank.plate(0,u-6,u+6,[(PEDAL-14,-819),(PEDAL-10,-741),
-                                    (PEDAL+10,-741),(PEDAL+14,-819)],TRIM)
+            crank.loft([journal(sign*t,r) for t,r in ((72,14),(74,16),(76,16))],
+                       ALLOY,cap=False)
+            # Carry the upright around the pivot as a single casting.
+            # The lower arc spans 144 to 396 degrees, with no square cut.
+            arc = [(PEDAL+16*cos(i*pi/10),-819+16*sin(i*pi/10)) for i in range(8,23)]
+            crank.plate(0,u-6,u+6,[(PEDAL-10,-741),(PEDAL-12,-805)]+arc+
+                        [(PEDAL+12,-805),(PEDAL+10,-741)],TRIM)
             crank.turn((u,PEDAL,-741),0,[(-7,12),(7,12)],TRIM,20)
             crank.screw((u+sign*7,PEDAL,-741),0,sign,6)
         crank.group = 'toe bearing'

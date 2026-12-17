@@ -1,17 +1,17 @@
 # Prototype Completion Receipt — P-10A: Production F-5E Cockpit Tub, Glareshield, Flush-Sealed Canopy, Compass, Lever & NORTHROP Pedals
 
 - **Status**: `completed`
-- **Branch**: `proto/p-10a` (base `main` @ `d2e796c`)
-- **Completed (UTC)**: `2026-12-17T19:37:56+00:00`
+- **Branch**: `proto/p-10a` (base `main` @ `6492178`)
+- **Completed (UTC)**: `2026-12-17T22:47:02+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (8339.4 KB)
+- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (8962.0 KB)
 
 ## Plain-English Summary
-Broadened the F-5E windscreen, tucked the nose seal under the glass, fitted riveted liners and separated the console ribs from the covers. Added machined mirror clamps and smooth ball joints.
+Centered one compass card, flattened the access covers, capped the sill tubes and trimmed the hinge rails. Corrected heel-pan rivets, fitted stepped pedal collars and softened NORTHROP wear.
 
 ## Owner Notes & Findings
-The semi-ellipse has a 259.31 mm nose radius. All 300 inner bead triangles cleared the pane. The 27.89 degree rake and flush canopy joint are unchanged. Four clamps seat at Y 536 to 545 mm. The 60.8 x 154 mm mirror pods still clear the compass. All 1,110 poses cleared non-bearing geometry with P-08 and P-09 installed. Tandem clearance remains 20 mm. Only sheet tile pixels changed. All seven controls moved in offline WebGL2. The packet includes clamp, liner and rib close-ups.
+The card clears each sill pad by 45 mm. All 104 cover face triangles have planar normals. Both heel pans map at 2.826 pixels per mm in both directions. The hinge collars cleared 39 poses. All 1,110 motion checks passed against P-08 and P-09 with only intended static console seating contacts. Tandem clearance remains 20 mm. The windscreen, mirror mounts and console ribs are unchanged. All seven controls and keyboard flight worked in offline WebGL2. Use Card, Cover, Sill, Heel pan and Pivot for inspection. No physical headset or UE5 test was performed.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

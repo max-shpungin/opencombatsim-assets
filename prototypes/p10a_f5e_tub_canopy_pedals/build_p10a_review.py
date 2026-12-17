@@ -16,7 +16,8 @@ BUILDER = HERE.parents[1]/'tools/asset_review/build_review_packet.py'
 VIEWS = {'hero':'Interior', 'pilot':'Pilot eye', 'shell':'Canopy',
          'nose':'Windscreen', 'plan':'Top', 'side':'Profile', 'seal':'Seal',
          'pin':'Hinge', 'compass':'Compass', 'lever':'Handle', 'pedals':'Pedals', 'toe':'Casting',
-         'mount':'Clamps', 'liner':'Liner', 'ribs':'Ribs', 'seam':'Recess'}
+         'mount':'Clamps', 'liner':'Liner', 'ribs':'Ribs', 'seam':'Recess',
+         'chart':'Card', 'cover':'Cover', 'aft':'Sill', 'pan':'Heel pan', 'bar':'Pivot'}
 CAMERAS = """
     // Positions and targets in glTF metres. The eye is the station datum.
     const poses = {
@@ -35,7 +36,12 @@ CAMERAS = """
       mount: [[-.158,-.069,-.508],[-.354,-.037,-.52],43],
       liner: [[-.018,-.25,-.262],[.43,-.383,-.344],67],
       ribs: [[-.141,-.63,-.15],[.287,-.717,-.194],76],
-      seam: [[.219,-.637,-.405],[.285875,-.638,-.405],32]
+      seam: [[.219,-.637,-.405],[.285875,-.638,-.405],32],
+      chart: [[-.075,-.212,-.118],[-.431,-.305,-.099],47],
+      cover: [[-.202,-.329,-.069],[-.434,-.433,-.202],35],
+      aft: [[.268,-.102,.151],[.409,-.216,.277],33],
+      pan: [[-.176,-.5,-.472],[-.176,-.849,-.495],44],
+      bar: [[-.15,-.746,-.54],[-.176,-.791,-.838],36]
     };
     const [eye,target,lens] = poses[preset];
     const delta = eye.map((n,i) => n-target[i]);
@@ -44,6 +50,107 @@ CAMERAS = """
     state.orbitPitch = Math.asin(delta[1]/state.orbitDist);
     state.orbitYaw = Math.atan2(delta[0],delta[2]);
     state.lens = lens;
+"""
+
+# Keep the owner's local keyboard navigation when regenerating this packet
+# from a shared viewer that predates the free-flight controls.
+FLIGHT = """  // ---------- Free-Fly Keyboard Navigation (WASD / QE / ZX) ----------
+  const FLY_KEYS = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "KeyQ", "KeyE", "KeyC", "KeyV", "KeyZ", "KeyX"]);
+  const keysDown = new Set();
+  let flyShift = false;
+  let flyAlt = false;
+  let lastLoopMs = performance.now();
+
+  function isTypingTarget(el) {
+    if (!el) return false;
+    if (el.isContentEditable) return true;
+    if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") return true;
+    if (el.tagName === "INPUT") {
+      const t = (el.type || "text").toLowerCase();
+      return !["range", "checkbox", "radio", "button", "submit", "reset"].includes(t);
+    }
+    return false;
+  }
+
+  window.addEventListener("keydown", (e) => {
+    flyShift = e.shiftKey;
+    flyAlt = e.altKey;
+    if (e.ctrlKey || e.metaKey) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (isTypingTarget(e.target)) return;
+    if (FLY_KEYS.has(e.code)) {
+      e.preventDefault();
+      keysDown.add(e.code);
+    }
+  });
+  window.addEventListener("keyup", (e) => {
+    flyShift = e.shiftKey;
+    flyAlt = e.altKey;
+    keysDown.delete(e.code);
+  });
+  window.addEventListener("blur", () => {
+    keysDown.clear();
+    flyShift = false;
+    flyAlt = false;
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      keysDown.clear();
+      flyShift = false;
+      flyAlt = false;
+    }
+  });
+
+  function stepFreeFly(dt) {
+    if (!keysDown.size || !activeScene()) return;
+    if (document.querySelector("dialog[open]")) {
+      keysDown.clear();
+      return;
+    }
+    const sc = activeScene();
+    const speedMult = flyShift ? 3.0 : (flyAlt ? 0.25 : 1.0);
+    const turnMult = flyShift ? 1.8 : (flyAlt ? 0.35 : 1.0);
+    const moveSpeed = Math.max(0.35, Math.min(8.0, (sc.radius || 1.2) * 0.65)) * speedMult;
+    const turnSpeed = 1.35 * turnMult;
+
+    const turnDir = (keysDown.has("KeyQ") ? 1 : 0) - (keysDown.has("KeyE") ? 1 : 0);
+    const pitchDir = (keysDown.has("KeyV") ? 1 : 0) - (keysDown.has("KeyC") ? 1 : 0);
+    if (turnDir !== 0 || pitchDir !== 0) {
+      const cp0 = Math.cos(state.orbitPitch), sp0 = Math.sin(state.orbitPitch);
+      const cy0 = Math.cos(state.orbitYaw), sy0 = Math.sin(state.orbitYaw);
+      const eyeX = state.target[0] + state.orbitDist * cp0 * sy0;
+      const eyeY = state.target[1] + state.orbitDist * sp0;
+      const eyeZ = state.target[2] + state.orbitDist * cp0 * cy0;
+      state.orbitYaw += turnDir * turnSpeed * dt;
+      state.orbitPitch = Math.max(-1.48, Math.min(1.48, state.orbitPitch + pitchDir * turnSpeed * dt));
+      const cp1 = Math.cos(state.orbitPitch), sp1 = Math.sin(state.orbitPitch);
+      const cy1 = Math.cos(state.orbitYaw), sy1 = Math.sin(state.orbitYaw);
+      state.target[0] = eyeX - state.orbitDist * cp1 * sy1;
+      state.target[1] = eyeY - state.orbitDist * sp1;
+      state.target[2] = eyeZ - state.orbitDist * cp1 * cy1;
+      state.dirty = true;
+    }
+    const cp = Math.cos(state.orbitPitch), sp = Math.sin(state.orbitPitch);
+
+    const fwdIn = (keysDown.has("KeyW") ? 1 : 0) - (keysDown.has("KeyS") ? 1 : 0);
+    const strafeIn = (keysDown.has("KeyD") ? 1 : 0) - (keysDown.has("KeyA") ? 1 : 0);
+    const vertIn = (keysDown.has("KeyZ") ? 1 : 0) - (keysDown.has("KeyX") ? 1 : 0);
+    if (fwdIn !== 0 || strafeIn !== 0 || vertIn !== 0) {
+      const cy = Math.cos(state.orbitYaw), sy = Math.sin(state.orbitYaw);
+      const mx = (-cp * sy) * fwdIn + cy * strafeIn;
+      const my = (-sp) * fwdIn + vertIn;
+      const mz = (-cp * cy) * fwdIn + (-sy) * strafeIn;
+      const mlen = Math.hypot(mx, my, mz);
+      if (mlen > 1e-6) {
+        const step = (moveSpeed * dt) / mlen;
+        state.target[0] += mx * step;
+        state.target[1] += my * step;
+        state.target[2] += mz * step;
+        state.dirty = true;
+      }
+    }
+  }
+
 """
 
 STYLE = """
@@ -157,8 +264,8 @@ def adapt(html):
         head.innerHTML = `<span class="ctrl-id">${name}</span><span class="ctrl-meta">${Math.abs(ctrl.range_deg)}°</span>`;
 """)
     change('state.selectedControlId = ctrl.control_id;',"""
-          const retain = view==="shell" && ["seal","pin","nose","plan","side","mount"].includes(state.camPreset)
-            || id.endsWith("_l") && ["pedals","toe"].includes(state.camPreset);
+          const retain = view==="shell" && ["seal","pin","nose","plan","side","mount","aft"].includes(state.camPreset)
+            || id.endsWith("_l") && ["pedals","toe","bar","pan"].includes(state.camPreset);
           if (!retain && state.camPreset!==view) applyCameraPreset(view);
           state.selectedControlId = id;""")
     change('["OFF / 0", "ON / 1"]','id==="canopy_lever" ? ["Closed","Open"] : ["Off","On"]')
@@ -188,6 +295,16 @@ def adapt(html):
     change('Snap -&gt; Slot A','Capture')
     change('Pending UE5 Capture (P-03+)','Outside P-10a')
     change('OpenGL +Y -> UE5 Interchange Parity','OpenGL +Y')
+    if 'function stepFreeFly(' not in html:
+        change('<div class="viewport-help">Left-Drag: Orbit · Shift-Drag / Right-Drag: Pan · Wheel: Zoom</div>',
+               '<div class="viewport-help">Left-Drag: Orbit · Right-Drag: Pan · Wheel: Zoom · WASD: Fly · Q/E: Turn · C/V: Look Up/Down · Z/X: Up/Down · Shift/Alt: Speed</div>')
+        marker = '  // ---------- Render Loop'
+        change(marker,FLIGHT+marker)
+        change('  function loop() {',"""  function loop(now) {
+    const tNow = typeof now === "number" ? now : performance.now();
+    const dt = Math.min(0.05, Math.max(0.0, (tNow - lastLoopMs) / 1000));
+    lastLoopMs = tNow;
+    stepFreeFly(dt);""")
     # Hoist all inline styles, including markup added by the template at runtime.
     change('style="width:${pct}%;"','')
     rules = []
