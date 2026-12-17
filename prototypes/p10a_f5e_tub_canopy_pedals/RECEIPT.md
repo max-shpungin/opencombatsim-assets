@@ -1,17 +1,17 @@
 # Prototype Completion Receipt — P-10A: Production F-5E Cockpit Tub, Glareshield, Flush-Sealed Canopy, Compass, Lever & NORTHROP Pedals
 
 - **Status**: `completed`
-- **Branch**: `proto/p-10a` (base `main` @ `0e2b76b`)
-- **Completed (UTC)**: `2026-12-17T17:50:14+00:00`
+- **Branch**: `proto/p-10a` (base `main` @ `b102183`)
+- **Completed (UTC)**: `2026-12-17T18:07:27+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (6676.4 KB)
+- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (7606.1 KB)
 
 ## Plain-English Summary
-Tapered the F-5E windscreen and tub, closed the coaming around the sight, smoothed the canopy roof and aligned the handle with its placard.
+Reshaped the F-5E canopy mirrors with convex faces, thin bezels and short swivels seated flush against the moving arch.
 
 ## Owner Notes & Findings
-The windscreen uses a 750 mm run, a 27.89 degree rake and a nominal 90 mm tip radius. Both edges of the canopy meet the bow seal with a 0.00 mm gap. The coaming passed 779 coverage probes. All 1,110 sampled poses cleared non-bearing geometry with P-08 and P-09 installed. The rear station retains 20 mm of clearance. All seven controls moved in offline WebGL2. The handle sweeps 45 degrees aft. The 38 degree canopy, 32 degree pedals and 13 degree toe brakes remain prototype estimates. The atlas is unchanged. UE5 was outside P-10a.
+The reimported housings measure 60.8 by 154 mm with 16.5 degrees of inward cant. All four mounting pads meet the arch at Y 536 to 545 mm. The right mirror leaves the standby compass in view. All 1,110 poses cleared non-bearing geometry with P-08 and P-09 installed. Only mirror triangles changed from 98eba1a. The atlas, controls and 20 mm tandem gap are unchanged. All seven controls moved in WebGL2.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

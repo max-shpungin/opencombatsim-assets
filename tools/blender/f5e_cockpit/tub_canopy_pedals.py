@@ -689,21 +689,65 @@ def build_windscreen(s):
 
 
 def mirrors(canopy):
-    # Crescent shells fitted to the two moving arch cheeks. Taper the upper
-    # tip and ease the lower corner instead of using rectangular mirror blanks.
+    # The long axis follows the cheek. Yaw around vertical first so the
+    # inward cant is independent of the tilt of each teardrop in elevation.
+    cant, tilt = radians(16.5), radians(33.5)
     for sign in (-1,1):
-        def outline(shrink, y):
-            for i in range(32):
-                t = tau*i/32
-                a = radians(32+15.8*(1-shrink)*sin(t))
-                r = (20-4*sin(t))*(1-shrink)*cos(t)
-                yield (sign*(410+r)*cos(a), y+5*sin(t), SILL+(366+r)*sin(a))
-        canopy.loft([outline(.04,497),outline(0,501),outline(0,509),outline(.09,513)],BLACK)
-        canopy.loft([outline(.13,495),outline(.10,497)],'mirror')
-        for a in (23,41):
-            x,z = sign*411*cos(radians(a)), SILL+367*sin(radians(a))
-            canopy.turn((x,508,z),1,[(0,7),(6,7),(8,5),(24,5)],SHADOW)
-            canopy.block((x,528,z),(16,7,17),TRIM,4)
+        centre = Vector((sign*408*cos(radians(31.5)),486,SILL+365*sin(radians(31.5))))
+        lateral = Vector((sign*cos(cant),-sin(cant),0))
+        back = Vector((sign*sin(cant),cos(cant),0))
+        across = lateral*cos(tilt)+Vector((0,0,sin(tilt)))
+        along = -lateral*sin(tilt)+Vector((0,0,cos(tilt)))
+
+        def contour(w,h,depth):
+            # Curve the spine with the bow, keep the lower end full and
+            # roll off the upper end. The silver and lip share a 720 mm
+            # radius of curvature, with a narrow return around the glass.
+            for i in range(36):
+                t = tau*i/36
+                v = sin(t)
+                u = w*cos(t)*(1+.45*v*v)*(1-.12*v)-7.5*(h*v/77)**2
+                z = h*v
+                sag = (u*u+z*z)/1440
+                yield centre+across*u+along*z+back*(depth+sag)
+
+        lens = canopy.loft([contour(26.8*k,74.3*k,0) for k in (.25,.5,.75,1)],
+                           'mirror',cap=False)
+        hub, = canopy.ring([centre])
+        for i,p in enumerate(lens[0]):
+            canopy.face([hub,lens[0][i-1],p],'mirror')
+        shell = canopy.loft([contour(w,h,d) for w,h,d in (
+            (26.8,74.3,-1),(28.3,76,-1),(29,77,.5),(29,77,5),
+            (27.5,75,9),(24,69,12.5),(18,56,15.5),(10,32,18))],
+            BLACK,cap=False)
+        canopy.bridge(lens[-1],shell[0],BLACK)
+        crown, = canopy.ring([centre+back*19])
+        for i,p in enumerate(shell[-1]):
+            canopy.face([shell[-1][i-1],p,crown],BLACK)
+
+        # Each shoe lies on a single facet of the moving inner arch
+        # (399 x 358 at Y 536..548), not on the ideal ellipse between
+        # its vertices. Both flat lands run from 536 to 545 mm.
+        for j in (5,8):
+            a,b = [Vector((sign*399*cos(i*pi/40),0,SILL+358*sin(i*pi/40)))
+                   for i in (j,j+1)]
+            mid = (a+b)*.5
+            tangent = (b-a).normalized()
+            inward = Vector((-sign*tangent.z,0,sign*tangent.x))
+            shoe = []
+            for y,outer,inner,w in ((526,3,14,6),(530,2,15,9),(536,0,15,11),
+                                     (543,0,14,11),(545,0,12,9)):
+                shoe.append([mid+Vector((0,y,0))+inward*d+tangent*s
+                             for d,s in ((outer,-w),(outer,w),(inner-2,w),
+                                         (inner,w-2),(inner,2-w),(inner-2,-w))])
+            canopy.loft(shoe,TRIM)
+            # Swivel stem starts inside the rounded back. Compensate for
+            # the different stand lengths above and below the mirror axis.
+            pin = mid+inward*8.5
+            root = centre.y+(8-(pin.x-centre.x)*back.x)/back.y
+            canopy.turn(pin,1,[(root,4.8),(514,4.8),(515,4.2),(517,6),
+                               (520,6.8),(523,6),(525,4.2),(527,4.2)],SHADOW,10)
+            canopy.turn(pin,1,[(524,6),(525,7),(527,7)],ALLOY,10)
 
 
 def build_canopy(s, shell):
