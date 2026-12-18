@@ -73,8 +73,8 @@ def capture():
                 reset()
                 assert rest==pixels()
             for key,view,values in [('weapon_release','crown',[1]),('stick_trigger','throat',[1,2]),
-                                    ('radar_search','socket',[0,2]),('nosewheel_steering','paddle',[1]),
-                                    ('pitch_damper_cutoff','base',[1])]:
+                                    ('radar_search','socket',[0,2]),('nosewheel_steering','nws',[1]),
+                                    ('pitch_damper_cutoff','clevis',[1])]:
                 camera(view)
                 rest = pixels()
                 states = {rest}
@@ -101,5 +101,31 @@ def capture():
         browser.close()
 
 
+def compare():
+    """Keep the matched study sheet outside the owner packet and source tree."""
+    from PIL import Image, PngImagePlugin
+    sys.path.insert(0,str(HERE.parents[1]/'tools/blender'))
+    from render_ref_comparison import fit_tile, REF_COMPARISON_MARKER_KEY
+    pack = 'f5e_f2_full_cockpit_2seat'
+    views = HERE.parents[1]/'reference_docs/visual_refs/packs'/pack/'views'
+    matches = [('owner_28','cheek','grip'),('owner_24','crown','clevis'),
+               ('owner_26','installed','boot'),('owner_29','heel','base'),
+               ('10_photo','profile','rocker'),('07_manual','throat','paddle')]
+    w,h = 600,460
+    sheet = Image.new('RGB',(3*w,len(matches)*h))
+    for row,(ref,*shots) in enumerate(matches):
+        source, = views.glob(ref+'_*')
+        sheet.paste(fit_tile(source,source.name,w,h),(0,row*h))
+        for col,key in enumerate(shots,1):
+            tile = fit_tile(DEST/(key+'.png'),'WEBGL2 / '+key,w,h)
+            sheet.paste(tile,(col*w,row*h))
+    info = PngImagePlugin.PngInfo()
+    info.add_text(REF_COMPARISON_MARKER_KEY,'1')
+    info.add_text('OCS_REF_PACK_ID',pack)
+    sheet.save(DEST/'owner_vs_webgl2.png',pnginfo=info)
+
+
 if __name__=='__main__':
     capture()
+    if len(sys.argv)==1:
+        compare()

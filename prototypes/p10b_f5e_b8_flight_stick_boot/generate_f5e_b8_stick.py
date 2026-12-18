@@ -171,14 +171,17 @@ def internal(rig):
         # Limits in mm relative to each local pivot, restricted to its bearing:
         # hat race, plunger well, hinge root, socket floor, NWS stem, paddle pin.
         land,allowed = {
-            'trim_roll': ('shell',lambda v: abs(v.dot(TILT))<1.4 and v.length<12.7),
+            'trim_roll': ('trim race',lambda v: abs(v.dot(TILT))<1.4 and v.length<12.7),
             'weapon_release': ('release well',lambda v: v.z<0 and v.length<6),
             'stick_trigger': ('shell',lambda v: abs(v.z)<3.5 and v.length<8),
             'radar_search': ('thumb shelf',lambda v: abs(v.z+3)<.01),
             'nosewheel_steering': ('shell',lambda v: v.length<5.2),
-            'pitch_damper_cutoff': ('adapter',lambda v: abs(v.z)<2.5 and v.length<5)
+            'pitch_damper_cutoff': ('cutoff pin',lambda v: v.y**2+v.z**2<1.76**2 and abs(v.x)<4.31)
         }[name]
-        assert set(contacts)=={land},(name,contacts.keys())
+        if name=='stick_trigger':
+            pin = contacts.pop('trigger pin')
+            assert all(v.y**2+v.z**2<1.66**2 and abs(v.x)<6 for v in pin)
+        assert set(contacts)=={land},(name,[(k,vs[:2]) for k,vs in contacts.items()])
         bad = [p for p in contacts[land] if not allowed(p)]
         assert not bad,(name,len(bad),bad[:3])
     print(rig.suffix,'238 local poses seated, no non-bearing intersections')
@@ -197,9 +200,31 @@ def seams(rig):
         assert not hits,(rig.suffix,'fold crossing',hits[:3])
     crossings = skirt.overlap(chain)
     assert not crossings,('cloth through zipper',len(crossings),[boot.points[tape[b][0]] for a,b in crossings[:3]])
+    # Sample every edge of the evaluated hem against the actual clamping
+    # lands. Include the chords at the four radiused corners in both LODs.
+    rim = tree(boot.points,[f for f in faces if tags[f[0]]=='flange'])
+    boundary = set()
+    for f in cloth:
+        for i,j in zip(f,f[1:]+f[:1]):
+            if all(abs(boot.points[k].z+126.7)<.001 for k in (i,j)):
+                boundary.add(tuple(sorted((i,j))))
+    assert len(boundary)==rig.res(48,32)
+    for a,b in boundary:
+        for step in range(8):
+            point = boot.points[a].lerp(boot.points[b],step/8)
+            assert rim.find_nearest(point)[3]<.001,(rig.suffix,'unsealed lip',point)
+    tuck = [boot.points[i] for i in tags if tags[i]=='drape' and boot.points[i].z < -126.71]
+    assert len(tuck)==len(boundary)
+    for p in tuck:
+        # A vertical ray from the buried edge must hit metal within 4 mm.
+        top_lip = rim.ray_cast(p,Z)[0]
+        assert top_lip is not None and 3<=top_lip.z-p.z<=4
+        assert 3.4<min((p.xy-boot.points[i].xy).length for edge in boundary for i in edge)<3.7
+    print(rig.suffix,len(boundary)*8,'lip samples seated, 3.6 mm tuck')
+
     top = max(v.z for v in rig.bodies['trim_roll'].points)-BASE.z
     print(rig.suffix,'zipper clear, grip height',round(top,2),'mm')
-    assert abs(top-SPEC['overall_height_mm'])<.25
+    assert abs(top-SPEC['overall_height_mm'])<.001
 
 
 def sweep(rig,panels):

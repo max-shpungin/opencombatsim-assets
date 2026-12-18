@@ -17,6 +17,7 @@ BUILDER = HERE.parents[1]/'tools/asset_review/build_review_packet.py'
 CAMERAS = {
     'hero': ('Assembly', [0,281,-645], [-385,-589,210], 42),
     'grip': ('Grip', [-1,275,-523], [-228,-167,86], 40),
+    'profile': ('B-8 profile', [-5,282,-526], [-181,-211,73], 40),
     'crown': ('Crown', [-4,292,-458], [-52,-86,83], 31),
     'fore': ('Forward', [1,299,-457], [49,110,49], 32),
     'cheek': ('Left cheek', [-7,286,-484], [-145,-89,66], 39),
@@ -25,11 +26,18 @@ CAMERAS = {
     'trigger': ('Trigger', [0,308,-495], [20,123,-11], 28),
     'throat': ('Chin', [0,305,-496], [120,37,-3], 30),
     'palm': ('Palm', [11,278,-536], [205,-102,44], 40),
-    'rocker': ('Search', [-25,285,-520], [-66,32,40], 29),
-    'socket': ('Socket', [-26,285,-520], [-43,-34,47], 26),
+    'rocker': ('Search', [-24,298,-520], [-64,34,32], 27),
+    'socket': ('Socket', [-24,298,-520], [-35,-22,47], 27),
+    'pivot': ('Hinge', [0,313,-480], [54,28,-10], 24),
+    'heel': ('Heel', [9,269,-582], [61,-94,18], 27),
+    'clevis': ('Clevis', [1,284,-616], [79,34,5], 29),
+    'nws': ('Steering', [11,289,-571], [43,53,3], 23),
     'base': ('Shaft', [0,279,-638], [161,128,8], 55),
     'paddle': ('Cutoff', [3,288,-600], [31,118,2], 35),
     'boot': ('Boot', [0,288,-788], [162,-315,159], 39),
+    'corner': ('Floor seam', [59,203,-845], [47,-65,13], 27),
+    'screw': ('Fastener', [71,205,-846], [19,-22,22], 21),
+    'cuff': ('Cuff', [0,295,-729], [84,-87,30], 29),
     'zip': ('Zipper', [1,261,-750], [33,-101,49], 29),
     'detail': ('Checkering', [17,272,-562], [56,-8,4], 26),
     'pull': ('Pull tab', [0,260,-750], [-67,-60,38], 31),
@@ -104,7 +112,7 @@ MOTION = """
         }
 
 """
-# Two long soft sources reflected by the varnished grip. Tangent relief
+# Two long soft sources reflected by the phenolic grip. Tangent relief
 # and roughness are sampled in the shared viewer before evaluating the lobes.
 LIGHT = """
     vec3 R = reflect(-V,N);
@@ -113,7 +121,7 @@ LIGHT = """
     float fill = exp(-pow(abs(R.z+.52)/(spread*1.6),2.0))*smoothstep(.28,.78,R.x);
     float top = max(0.,R.y-.52);
     vec3 bounce = (vec3(.83,.91,1.)*strip+vec3(1.,.89,.78)*fill+top*1.25)
-        * F0 * pow(1.-rough,2.0) * 5.3;
+        * F0 * pow(1.-rough,2.0) * 3.6;
     vec3 col = (direct + amb + envSpec*.55 + bounce + vec3(.09,.13,.18)*fresnelRim)*ao + emis;
     col = col / (col + vec3(.56));
 """
@@ -216,7 +224,9 @@ def build():
            'id="ocs-review-payload" type="application/json">{"context":'+json.dumps(neighbors)+',')
     assert not re.search(r'<select|unsafe-inline|(?:href|src)="https?:',html,re.I)
     assert len(html.encode())<=20_000_000
-    out.write_text(html,encoding='utf8',newline='\n')
+    sealed = scratch/'sealed.html'
+    sealed.write_text(html,encoding='utf8',newline='\n')
+    sealed.replace(out)
     print('Sealed B-8 review',out.stat().st_size,'bytes')
 
 

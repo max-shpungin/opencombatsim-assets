@@ -5,19 +5,19 @@
   "asset_class": "cockpit",
   "branch": "proto/p-10b",
   "base_main_sha": "047c7c9",
-  "completed_utc": "2026-12-18T04:07:45+00:00",
+  "completed_utc": "2026-12-18T04:43:48+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p10b_f5e_b8_flight_stick_boot/review_packet.html",
-  "review_packet_bytes": 14425445,
-  "summary": "Built the F-5E B-8 stick and draped zippered boot with nine rigged controls and a shared 2048 px PBR atlas. The 13,810-triangle hero and 8,334-triangle assembly each cleared 575 pitch and roll poses against P-08, P-09 and P-10a plus 238 local control poses. Inspected live WebGL2 close-ups and cockpit views, verified both gimbals and tested free flight.",
+  "review_packet_bytes": 14296080,
+  "summary": "Polished the B-8 crown, grip, controls and satin finishes. Seated the slate canvas under a stitched flange with twelve washer-backed pan heads. Both the 13,604-triangle hero and 8,070-triangle assembly cleared 575 stick poses and 238 control poses each. Verified 640 rim samples, nine WebGL2 controls and ten Free-Fly keys.",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_b8_stick",
     "asset_class": "cockpit",
     "display_name": "F-5E \u00c2\u00b7 B-8 flight stick and canvas boot",
     "primary_file": "f5e_b8_stick.glb",
-    "file_bytes": 1483100,
+    "file_bytes": 1385324,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -133,14 +133,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 4172
+          "triangle_count": 5860
         },
         {
           "name": "nosewheel_steering_Front",
           "translation": [
             0.0112000005,
-            0.144,
-            0.0065999925
+            0.14850003,
+            0.005800009
           ],
           "rotation": [
             0.0,
@@ -163,14 +163,14 @@
           "control_id": "front_nosewheel_steering",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 124
+          "triangle_count": 188
         },
         {
           "name": "pitch_damper_cutoff_Front",
           "translation": [
             0.0,
-            0.09799999,
-            0.016000003
+            0.10049999,
+            0.007499993
           ],
           "rotation": [
             0.0,
@@ -193,14 +193,14 @@
           "control_id": "front_pitch_damper_cutoff",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 236
+          "triangle_count": 108
         },
         {
           "name": "radar_search_Front",
           "translation": [
-            -0.026,
-            0.199,
-            0.009000003
+            -0.024400001,
+            0.20099998,
+            -0.0027999878
           ],
           "rotation": [
             0.0,
@@ -223,7 +223,7 @@
           "control_id": "front_radar_search",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 308
+          "triangle_count": 356
         },
         {
           "name": "stick_trigger_Front",
@@ -253,7 +253,7 @@
           "control_id": "front_stick_trigger",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 348
+          "triangle_count": 260
         },
         {
           "name": "trim_roll_Front",
@@ -283,14 +283,14 @@
           "control_id": "front_trim_roll",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 1820
+          "triangle_count": 764
         },
         {
           "name": "weapon_release_Front",
           "translation": [
-            -0.021000002,
-            0.26000002,
-            0.0029999912
+            -0.0195,
+            0.2615,
+            0.00020000339
           ],
           "rotation": [
             0.0,
@@ -313,7 +313,7 @@
           "control_id": "front_weapon_release",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 196
+          "triangle_count": 156
         },
         {
           "name": "stick_roll_Front",
@@ -343,11 +343,11 @@
           "control_id": "front_stick_roll",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 6606
+          "triangle_count": 5912
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 13810,
+      "total_triangles": 13604,
       "texture_count": 3,
       "max_texture_dim": 2048,
       "node_names": [
