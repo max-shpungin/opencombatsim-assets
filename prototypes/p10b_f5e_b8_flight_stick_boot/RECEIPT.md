@@ -2,10 +2,10 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-10b` (base `main` @ `047c7c9`)
-- **Completed (UTC)**: `2026-12-18T04:06:05+00:00`
+- **Completed (UTC)**: `2026-12-18T04:07:45+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10b_f5e_b8_flight_stick_boot/review_packet.html` (14087.4 KB)
+- **Review Packet**: `prototypes/p10b_f5e_b8_flight_stick_boot/review_packet.html` (14087.3 KB)
 
 ## Plain-English Summary
 Built the F-5E B-8 stick and draped zippered boot with nine rigged controls and a shared 2048 px PBR atlas. The 13,810-triangle hero and 8,334-triangle assembly each cleared 575 pitch and roll poses against P-08, P-09 and P-10a plus 238 local control poses. Inspected live WebGL2 close-ups and cockpit views, verified both gimbals and tested free flight.

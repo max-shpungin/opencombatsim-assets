@@ -163,7 +163,7 @@ def build():
     change('gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);',
            'gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);')
     change('gl.uniform1f(locHi, isSel);','gl.uniform1f(locHi, state.shadeMode==="wire" ? isSel : 0);')
-    change('if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);','')
+    change('    if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);','')
     change('else gl.clearColor(0.035, 0.055, 0.08, 1.0);','else gl.clearColor(.27,.315,.355,1);')
     change('sunDir: [0.46, 0.84, 0.32], sunCol: [1.35, 1.30, 1.20]',
            'sunDir: [-.58,.78,.31], sunCol: [2.45,2.33,2.19]')

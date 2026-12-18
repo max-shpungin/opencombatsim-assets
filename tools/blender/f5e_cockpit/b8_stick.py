@@ -666,4 +666,3 @@ def build_b8_stick(parent=None, *, seat_id=0, detail='hero'):
         body.finish()
     bpy.context.view_layer.update()
     return rig
-
