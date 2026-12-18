@@ -1,0 +1,16 @@
+asset_id = "f5e_front_main_panel"
+asset_class = "cockpit"
+display_name = "F-5E   /   Front instrument panel   ·   USAF 1986"
+primary_file = "f5e_front_main_panel.glb"
+generator_script = "generate_f5e_front_main_panel.py"
+license = "CC BY-NC 4.0"
+
+seat_count = 1
+required_display_materials = ["OCS_HUD"]
+min_interactive_controls = 3
+required_control_ids = ["sight_mode_selector", "drag_chute_handle", "arresting_hook_btn"]
+
+max_triangles = 45000
+max_textures = 6
+max_texture_dim = 2048
+max_file_bytes = 4194304
