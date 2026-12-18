@@ -19,7 +19,9 @@ OUT = HERE/"_renders"
 sys.path.insert(0,str(HERE.parents[1]/"tools/blender"))
 from ocs_mil_std import ASSET_COPYRIGHT
 from f5e_exterior import HULL,F5E,F5F,STAB_AXIS_D
-from f5e_exterior.fuselage_empennage import build_fuselage_empennage, nose, forward, LOW, HIGH
+from f5e_exterior.fuselage_empennage import (
+    build_fuselage_empennage, nose, forward, aft_side, arch_dims, LOW, HIGH,
+)
 sys.path.insert(0,str(HERE))
 
 
@@ -57,7 +59,18 @@ def check_motion():
         curvature = [(r-l)/step for l,r in zip(tangents,tangents[1:])]
         assert max(curvature)<=0 and min(tangents)>0
         print("Radome",label,"largest second derivative",max(curvature))
+    step = 1e-5
+    chin = [forward(1.8+i*step,0)[1] for i in (-1,0,1)]
+    assert abs(chin[2]-2*chin[1]+chin[0])/step<1e-4
+    keel = [min(aft_side(9.4+i*.01,j/LOW)[1] for j in range(10)) for i in range(491)]
+    assert all(a<=b for a,b in zip(keel,keel[1:]))
+    print("Tangent chin and rising boat-tail keel OK")
     for side,label in ((1,"R"),(-1,"L")):
+        # The stringer runs below both metal bows at the glazing edge.
+        for d,station in ((5.09,5.09),(6.34,6.34-.255)):
+            w,z,_ = arch_dims(d)
+            hit = fixed["Fittings"].ray_cast(F5E.point(side*(w-.015),station,z-.05),(0,0,1))[0]
+            assert hit and z-.04<=hit.z<=z-.018,(label,d,hit)
         # Both lateral edges of the diverter must be buried. Cast vertical
         # rays through the full width of the stand-off channel as well.
         ramp = fixed["Diverter_"+label]
@@ -87,6 +100,15 @@ def check_motion():
                 gaps.append((max(inner-waist,wall-outer),d,z,waist,wall,inner,outer))
         print(label,"6000 diverter rays,",len(gaps),"junctions, minimum overlap mm",-1000*max(gaps)[0])
         assert max(gaps)[0]<0,max(gaps)
+        # A straight sightline through the mouth must reach the spinner,
+        # with no residual cross-section or return plate across the duct.
+        eye = Vector(F5E.point(side*.655,6.09,1.495))
+        axis = (Vector(F5E.point(side*.567,7.91,1.495))-eye).normalized()
+        dist = fixed["Fittings"].ray_cast(eye,axis)[3]
+        assert dist and 1.70<dist<1.88,(label,dist)
+        for part in (hull,ramp,duct):
+            assert part.ray_cast(eye,axis,dist)[0] is None,label
+        print("Clear sightline to compressor",label,dist)
     assert not hull.overlap(fixed["RecessLiner"])
     assert not hull.overlap(fixed["Markings"])
     assert not fixed["VerticalFin"].overlap(fixed["Markings"])
@@ -147,7 +169,7 @@ def run():
     # Consolidate the static installation after testing the bearing exclusions.
     bpy.ops.object.select_all(action="DESELECT")
     for obj in bpy.context.scene.objects:
-        if obj.name in ("Airframe","Fittings","Bearings") or obj.name.startswith(("Blade_Aerial","Duct_","Diverter_")):
+        if obj.name in ("Airframe","Fittings","Bearings","AoA_Port") or obj.name.startswith(("Blade_Aerial","Duct_","Diverter_")):
             obj.select_set(True)
     bpy.context.view_layer.objects.active = bpy.data.objects["Airframe"]
     bpy.ops.object.join()

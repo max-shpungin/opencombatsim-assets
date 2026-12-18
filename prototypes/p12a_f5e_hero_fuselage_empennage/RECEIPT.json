@@ -5,19 +5,19 @@
   "asset_class": "airframe",
   "branch": "proto/p-12a",
   "base_main_sha": "047c7c9",
-  "completed_utc": "2026-12-18T04:22:00+00:00",
+  "completed_utc": "2026-12-18T05:12:52+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p12a_f5e_hero_fuselage_empennage/review_packet.html",
-  "review_packet_bytes": 10449406,
-  "summary": "Fixed radome convexity, rounded forebody/windscreen sweep, watertight intake diverters, flush antennas, tight stabilator roots, smooth fin/rudder, clean cockpit recess, and aft titanium shroud detail",
+  "review_packet_bytes": 10274094,
+  "summary": "Refined the nose, seated canopy bows, rounded the aft belly and nozzle shrouds, deepened both intakes, and detailed the perforated splitters, guns, port AoA vane, lights, louvers, and markings. Verified the controls and inspected 43 WebGL2 views.",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_hero_fuselage",
     "asset_class": "airframe",
     "display_name": "F-5E Tiger II  \u2022  01549  /  Fuselage and empennage",
     "primary_file": "f5e_hero_fuselage.glb",
-    "file_bytes": 7767860,
+    "file_bytes": 7636376,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -70,7 +70,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 3048
+          "triangle_count": 2644
         },
         {
           "name": "Airframe",
@@ -100,67 +100,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 23298
-        },
-        {
-          "name": "Airframe",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.28,
-            0.315,
-            0.34,
-            1.0
-          ],
-          "material_name": "Steel",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 5244
-        },
-        {
-          "name": "Airframe",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.12,
-            0.114,
-            0.104,
-            1.0
-          ],
-          "material_name": "Titanium",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 2844
+          "triangle_count": 20110
         },
         {
           "name": "Airframe",
@@ -189,8 +129,68 @@
           "material_name": "Frame",
           "control_id": null,
           "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 5004
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.28,
+            0.315,
+            0.34,
+            1.0
+          ],
+          "material_name": "Steel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 6952
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.12,
+            0.114,
+            0.104,
+            1.0
+          ],
+          "material_name": "Titanium",
+          "control_id": null,
+          "seat_id": null,
           "primitive_index": 4,
-          "triangle_count": 5880
+          "triangle_count": 1902
         },
         {
           "name": "Airframe",
@@ -220,7 +220,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 5144
+          "triangle_count": 6522
         },
         {
           "name": "Airframe",
@@ -250,7 +250,37 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 6,
-          "triangle_count": 200
+          "triangle_count": 432
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.108,
+            0.127,
+            0.148,
+            1.0
+          ],
+          "material_name": "Gunmetal",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 7,
+          "triangle_count": 842
         },
         {
           "name": "Airframe",
@@ -279,38 +309,8 @@
           "material_name": "Depth",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 7,
-          "triangle_count": 888
-        },
-        {
-          "name": "Airframe",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.104,
-            0.119,
-            0.133,
-            1.0
-          ],
-          "material_name": "Tub",
-          "control_id": null,
-          "seat_id": null,
           "primitive_index": 8,
-          "triangle_count": 678
+          "triangle_count": 688
         },
         {
           "name": "Airframe",
@@ -361,6 +361,66 @@
             1.0
           ],
           "color_rgba": [
+            0.032,
+            0.04,
+            0.048,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 10,
+          "triangle_count": 656
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.79,
+            0.83,
+            0.88,
+            1.0
+          ],
+          "material_name": "Reflector",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 11,
+          "triangle_count": 512
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
             0.59,
             0.003,
             0.011,
@@ -369,8 +429,8 @@
           "material_name": "Ruby",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 10,
-          "triangle_count": 288
+          "primitive_index": 12,
+          "triangle_count": 640
         },
         {
           "name": "Airframe",
@@ -399,8 +459,8 @@
           "material_name": "Emerald",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 11,
-          "triangle_count": 288
+          "primitive_index": 13,
+          "triangle_count": 640
         },
         {
           "name": "Airframe",
@@ -429,7 +489,7 @@
           "material_name": "Red",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 12,
+          "primitive_index": 14,
           "triangle_count": 120
         },
         {
@@ -460,7 +520,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 3504
+          "triangle_count": 2984
         },
         {
           "name": "Markings",
@@ -490,7 +550,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 896
+          "triangle_count": 792
         },
         {
           "name": "Markings",
@@ -520,7 +580,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 588
+          "triangle_count": 516
         },
         {
           "name": "NozzleBlanks",
@@ -700,7 +760,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 3190
+          "triangle_count": 2128
         },
         {
           "name": "Rudder",
@@ -1004,7 +1064,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 64735,
+      "total_triangles": 62721,
       "texture_count": 5,
       "max_texture_dim": 4096,
       "node_names": [

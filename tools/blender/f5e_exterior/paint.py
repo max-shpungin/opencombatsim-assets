@@ -49,7 +49,26 @@ def transfers(out):
                     if pts[0] == pts[-1]:
                         pen.line(pts[-2:]+pts[1:2],fill=paint,width=round(cap*thickness),joint="curve")
 
-    letters("49", color="#9c2025", border=gold, weight=.168, area=(.01,.13,.99,.87))
+    # Draw both aircraft digits against a single cap line and baseline.
+    # Closed paths avoid the unequal square and rounded stroke terminals
+    # that a single-line instrument font gives the 4 and 9.
+    x,y,w,h = box("49")
+    for offset,outer,counter in [
+        (95,[(0,613),(466,0),(665,0),(665,613),(780,613),(780,778),
+             (665,778),(665,1000),(491,1000),(491,778),(0,778)],
+            [(202,613),(491,223),(491,613)]),
+        (1115,[(0,154),(154,0),(617,0),(776,154),(776,845),(617,1000),
+               (151,1000),(0,849),(0,742),(174,742),(174,781),(229,836),
+               (545,836),(602,778),(602,593),(547,634),(154,634),(0,480)],
+              [(174,221),(231,164),(545,164),(602,221),(602,412),(545,469),
+               (231,469),(174,412)])]:
+        def contour(points):
+            return [(x+(offset+u)*scale,y+(75+v)*scale) for u,v in points]
+        a,b = contour(outer),contour(counter)
+        pen.polygon(a,"#9c2025")
+        pen.polygon(b,(0,0,0,0))
+        for path in (a,b):
+            pen.line(path[-1:]+path+path[:1],gold,38*scale,joint="curve")
     letters("01549")
     letters("service","U. S. AIR FORCE",area=(0,.1,1,.9))
     save("Numbers.png")
@@ -137,7 +156,7 @@ def weather(out):
         if w>100:
             latch(x+15,y+h//2)
 
-    for k,(a,b) in enumerate([(8,1318),(1335,2794),(2810,4086)]):
+    for k,(a,b) in enumerate([(8,1318),(1358,2668),(2810,4086)]):
         # Skin laps on station frames, staggered longitudinal joints and
         # smaller inspection covers. Keep the dorsal strip relatively quiet.
         xs = ([0,758,1040,1530,2070,2280,2660,2940,3440,3820,4095],
@@ -152,7 +171,12 @@ def weather(out):
                 seam([(x,y),(u,y)])
                 fasteners(x,y+7,u,y+7,27)
                 if rng.random()<.34 and v-y>150 and u-x>230:
-                    door(x+40,y+34,rng.randrange(72,168),rng.randrange(65,110))
+                    w,h = rng.randrange(72,168),rng.randrange(65,110)
+                    if k!=0 or x<2940:
+                        start = 117 if k==1 and not x else x+40
+                        if k==1 and x==2060:
+                            start = 2210  # Clear the auxiliary door jambs.
+                        door(start,y+34,w,h)
             seam([(x,a),(x,b)])
             fasteners(x+7,a,x+7,b)
             if i%3==0:
@@ -167,9 +191,9 @@ def weather(out):
                 dzus(x+13,y,rng.random()*pi)
     # Fastener strips under the canopy. The crown atlas is mapped by
     # arc length and longitudinal station independently of collar sweep.
-    seam([(2190,442),(2420,431),(3305,431),(3385,404)])
-    fasteners(2440,438,3304,438,17)
-    for x in range(2339,3306,57):
+    seam([(2025,442),(2220,431),(3026,431),(3110,404)])
+    fasteners(2228,438,3024,438,17)
+    for x in range(2140,3026,57):
         dzus(x,454,rng.random()*pi)
     for x in (1388,1704,2015,2228):
         latch(x,536)
@@ -177,6 +201,27 @@ def weather(out):
         for i in range(7):
             o.polygon([(x,y+i*2),(x+8,y+i*2+2),(x+rng.randrange(55,223),y+3+i*2)],
                       rng.randrange(43,105))
+    # Two columns of staggered, individually punched bleed holes. Their
+    # highlights are in the same relief and roughness maps as the panels.
+    for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
+        canvas.rectangle((3750,2790,4060,3430),value)
+    for left in (3824,3909):
+        for bank in range(5):
+            top = 2891+90*bank
+            for j in range(16):
+                for i in range(14):
+                    x,y = left+5*i+2*(j%2),top+5*j
+                    c.ellipse((x-1,y-1,x+1,y+1),255)
+                    r.line((x-1,y+2,x+1,y+2),155)
+    # Rolled stainless gun trough, with a narrow row of flush fasteners.
+    for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
+        canvas.rectangle((3760,130,4056,1260),value)
+    for inset in (3,23):
+        c.rectangle((3776+inset,160+inset,4032-inset,1230-inset),outline=191,width=2)
+    for x in (3789,4019):
+        for y in range(195,1220,74):
+            c.ellipse((x-6,y-6,x+6,y+6),outline=242,width=3)
+            r.ellipse((x-3,y-3,x+3,y+3),225)
     # Correlated tonal wash, with elongated streaks along local airflow.
     noise = np.random.default_rng(49)
     def mist(w,h):
@@ -188,7 +233,32 @@ def weather(out):
     surface = np.asarray(plate,dtype=np.float32)-128
     mottling = mist(48,72)*13+mist(148,243)*8+mist(385,465)*4
     grain = noise.normal(0,1.85,size).astype(np.float32)
+    # Smooth to zero cross-slope at the mirrored crown and match the
+    # weathering at d=7.20, including AO, height and roughness. Keep the
+    # horizontal panel lines going through both texture gutters.
+    for field in (surface,mottling,grain,groove,edge,stain):
+        for y in (22,1372):
+            field[y-9:y+10] = field[y+9]
+            for i in range(10,42):
+                t = (i-10)/32
+                field[y+i] = field[y+9]*(1-t)+field[y+i]*t
+        # A median rejects individual rivet or chip samples so they cannot
+        # turn into long streaks at the edge of either UV island.
+        common = .5*(np.median(field[8:1318,3670:3720],axis=1)+
+                     np.median(field[1358:2668,49:99],axis=1))
+        for y,x,sign in ((8,3742,-1),(1358,18,1)):
+            for i in range(-16,78):
+                t = min(1,max(0,(i-6)/72))
+                col = field[y:y+1310,x+sign*i]
+                col[:] = common*(1-t)+col*t
     shade = surface + mottling + grain - 85*groove + 47*edge - 72*stain
+    # Heat tint and trailing soot remain local to the liner UV island.
+    liner = np.s_[143:1247,3768:4041]
+    y,x = np.mgrid[143:1247,3768:4041]
+    cross = (x-3904)/106.
+    hot = np.exp(-2*cross**2-((y-990)/295)**2)
+    bore = (abs(cross)<1)&(y>179)&(y<1211)
+    soot = np.clip(.47*bore+.59*hot+.016*np.sin(x*.24)*hot,0,1)
     # Reserve a tile clear of all flying surfaces for the continuous
     # inlet throat. Fade direct colour, ambient and normal relief together.
     tile = np.s_[3460:4040,3568:4050]
@@ -203,8 +273,12 @@ def weather(out):
         for i,ch in enumerate(channels):
             if name=="Alloy":
                 ch[tile] = (np.array([172,184,196])[i]+grain[tile])*falloff+5
+                ch[liner] -= soot*[130,149,165][i]
+                # Fall into the shadow of the first curved duct section.
+                ch[2800:3420,3780:4040] *= np.interp(np.arange(260),[0,132,194,250],[.88,.81,.68,.40])
             else:
                 ch[tile] = [35+214*falloff,162,58][i]
+                ch[liner] = [ch[liner]-65*soot,78+98*soot-21*edge[liner],218-65*soot][i]
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=92,optimize=True,subsampling=0)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")

@@ -180,7 +180,24 @@ def webgl(shots):
         "aft": ((0,14.32,1.77),(0,-1.86,.25)),
         "release": ((-.47,4.53,1.598),(-1.01,-.31,.166)),
         "trough": ((-.266,2.28,1.461),(-.47,.64,.366)),
-        "probe": ((.475,3.96,1.42),(.84,.35,-.11)),
+        "probe": ((-.483,4,1.534),(-.306,-.18,.067)),
+        "static": ((.470,3.97,1.423),(.826,.196,-.064)),
+        "number": ((.411,3.24,1.39),(.99,0,.012)),
+        "chin": ((0,1.99,1.157),(-2.37,.035,-.148)),
+        "crown": ((0,3.97,1.92),(.27,2.89,.65)),
+        "bow": ((-.428,5.087,1.979),(.356,.164,.094)),
+        "bow_rear": ((.424,6.08,2.035),(-.401,.222,.114)),
+        "throat": ((-.582,7.96,1.49),(-.078,1.803,.009)),
+        "compressor": ((.567,7.99,1.495),(.039,.765,.005)),
+        "diverter_low": ((.509,6.294,1.22),(.636,.976,-.443)),
+        "splice": ((-.78,7.211,1.575),(-1.62,.38,.427)),
+        "aux": ((-.747,10.89,1.52),(-1.40,.274,.135)),
+        "bilge": ((0,12.63,1.37),(-1.563,-2.708,-1.637)),
+        "web": ((0,14.28,1.56),(.86,-1.36,-.63)),
+        "boat_tail": ((0,11.95,1.32),(-4.118,.30,-.48)),
+        "nose": ((0,2.98,1.65),(-6.29,.66,.297)),
+        "keel": ((0,11.99,1.49),(-5.03,.12,-.033)),
+        "waist": ((-.32,6.78,1.1),(-.398,.23,-.98)),
         "hero": ((0,6.6,1.91),(-15,9.8,4.6)),
     }
     with TemporaryDirectory(dir=out,prefix="WebGL-",ignore_cleanup_errors=True) as profile:
@@ -218,12 +235,13 @@ def inspection_index(root):
     from PIL import Image, ImageDraw
     out = root/"_renders"
     captures = [
-        ("radome","Radome and pitot"),("shoulder","Starboard shoulder"),("trough","M39 trough"),
-        ("bay","Windscreen and cockpit recess"),("release","Canopy release"),("probe","AoA and static port"),
-        ("diverters","Both diverters"),("intake","Splitter and duct"),("nav_port","Port navigation light"),
-        ("blade","Dorsal antenna"),("roots_top","Stabilator root from above"),("roots_bottom","Root from below"),
-        ("fin","Fin and tip cap"),("rudder","Rudder heel at neutral"),("shroud","Nozzle collars and drag chute")]
-    sheet = Image.new("RGB",(2232,2606),"#14222c")
+        ("nose","Chin and windscreen profile"),("crown","Forebody crown"),("trough","M39 liner and muzzle"),
+        ("number","Squadron number"),("probe","Port AoA vane"),("nav_port","Port navigation light"),
+        ("bow","Windscreen bow foot"),("bow_rear","Rear bow and seal"),("bay","Cockpit recess"),
+        ("intake","Splitter and rolled lip"),("slots","Perforations and throat"),("compressor","Compressor face"),
+        ("diverter_low","Lower diverter"),("splice","Fuselage at 7.20 m"),("aux","Auxiliary intake"),
+        ("bilge","Aft bilge"),("rudder","Rudder heel at neutral"),("shroud","Nozzle collars and drag chute")]
+    sheet = Image.new("RGB",(2232,3110),"#14222c")
     pen = ImageDraw.Draw(sheet)
     pen.text((18,19),"P-12a     /     F-5E   01549      /      WebGL2     /     Free-Fly inspection",
              fill="#ebf5fa",font_size=31)

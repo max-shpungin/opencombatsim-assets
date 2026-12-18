@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-12a` (base `main` @ `047c7c9`)
-- **Completed (UTC)**: `2026-12-18T04:22:00+00:00`
+- **Completed (UTC)**: `2026-12-18T05:12:52+00:00`
 - **Asset Class**: `airframe`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p12a_f5e_hero_fuselage_empennage/review_packet.html` (10204.5 KB)
+- **Review Packet**: `prototypes/p12a_f5e_hero_fuselage_empennage/review_packet.html` (10033.3 KB)
 
 ## Plain-English Summary
-Fixed radome convexity, rounded forebody/windscreen sweep, watertight intake diverters, flush antennas, tight stabilator roots, smooth fin/rudder, clean cockpit recess, and aft titanium shroud detail
+Refined the nose, seated canopy bows, rounded the aft belly and nozzle shrouds, deepened both intakes, and detailed the perforated splitters, guns, port AoA vane, lights, louvers, and markings. Verified the controls and inspected 43 WebGL2 views.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
