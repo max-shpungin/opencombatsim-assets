@@ -4,7 +4,7 @@ Optional arguments after -- are --reuse-maps and --render.
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 """
 import json
-from math import radians
+from math import pi, radians
 from pathlib import Path
 import struct
 import sys
@@ -19,7 +19,7 @@ OUT = HERE/"_renders"
 sys.path.insert(0,str(HERE.parents[1]/"tools/blender"))
 from ocs_mil_std import ASSET_COPYRIGHT
 from f5e_exterior import HULL,F5E,F5F,STAB_AXIS_D
-from f5e_exterior.fuselage_empennage import build_fuselage_empennage, nose
+from f5e_exterior.fuselage_empennage import build_fuselage_empennage, nose, forward, LOW, HIGH
 sys.path.insert(0,str(HERE))
 
 
@@ -37,6 +37,56 @@ def check_motion():
     moving = ("Stabilator_L","Stabilator_R","Rudder")
     fixed = {o.name:tree([o]) for o in objects if o.type=="MESH" and o.name not in (*moving,"Bearings")}
     hull = fixed["Airframe"]
+    for blade in (o for o in objects if o.name.startswith("Blade_Aerial")):
+        up = int(blade["root_up"])
+        depths = []
+        for vertex in list(blade.data.vertices)[:blade["root_count"]]:
+            point = blade.matrix_world@vertex.co
+            delta = Vector((0,0,up))
+            hit = hull.ray_cast(point+delta*.05,-delta)[0]
+            assert hit is not None
+            depths.append((hit-point).dot(delta))
+        print(blade.name,"minimum embed mm",min(depths)*1000)
+        assert min(depths)>.002
+    # Sample the actual loft radii, including the transition at the probe.
+    for label,j,axis,sign in [("belly",0,1,-1),("width",LOW*pi/(2*1.92),0,1),
+                              ("crown",LOW+HIGH,1,1)]:
+        step = .001
+        values = [sign*forward(.59+i*step,j)[axis] for i in range(1211)]
+        tangents = [(b-a)/step for a,b in zip(values,values[1:])]
+        curvature = [(r-l)/step for l,r in zip(tangents,tangents[1:])]
+        assert max(curvature)<=0 and min(tangents)>0
+        print("Radome",label,"largest second derivative",max(curvature))
+    for side,label in ((1,"R"),(-1,"L")):
+        # Both lateral edges of the diverter must be buried. Cast vertical
+        # rays through the full width of the stand-off channel as well.
+        ramp = fixed["Diverter_"+label]
+        assert not ramp.overlap(fixed["RecessLiner"]),label
+        duct = fixed["Duct_"+label]
+        for i in range(100):
+            for j in range(20):
+                at = Vector(F5E.point(side*(.421+.0047*j),6.21+.0097*i,1.51))
+                for direction in ((0,0,-1),(side*.15,.54,-1),(-side*.25,-.31,1)):
+                    start = at-Vector(direction)
+                    assert ramp.ray_cast(start,direction)[0] is not None,(label,at,direction)
+        # At each slice compare the extents of the three solids. Closed
+        # meshes alone would still permit a channel between them.
+        def span(tree,origin,direction):
+            hit = tree.ray_cast(origin,(direction,0,0))[0]
+            assert hit is not None,(label,origin,direction)
+            return side*hit.x
+        gaps = []
+        for i in range(101):
+            d = 6.2+.0097*i
+            for j in range(34):
+                z = 1.17+.02*j
+                left = F5E.point(0,d,z)
+                right = F5E.point(side,d,z)
+                waist,wall = span(hull,right,-side),span(duct,left,side)
+                inner,outer = span(ramp,left,side),span(ramp,right,-side)
+                gaps.append((max(inner-waist,wall-outer),d,z,waist,wall,inner,outer))
+        print(label,"6000 diverter rays,",len(gaps),"junctions, minimum overlap mm",-1000*max(gaps)[0])
+        assert max(gaps)[0]<0,max(gaps)
     assert not hull.overlap(fixed["RecessLiner"])
     assert not hull.overlap(fixed["Markings"])
     assert not fixed["VerticalFin"].overlap(fixed["Markings"])
@@ -55,6 +105,7 @@ def check_motion():
         pivot = obj.matrix_world.translation
         gltf = lambda p: Vector((p.x,p.z,-p.y))
         v = Vector((0,-.45,0))
+        clearances = []
         for angle in range(min(motion["travel"]),max(motion["travel"])+1):
             rot = Matrix.Rotation(radians(angle),4,"Z" if yaw else "X")
             delta = rot@v-v
@@ -62,10 +113,23 @@ def check_motion():
             assert not angle or (delta.x if yaw else -delta.z)*angle>0
             mx = Matrix.Translation(pivot)@rot@Matrix.Translation(-pivot)
             current = tree(nodes,mx)
+            if not yaw:
+                for blade in nodes:
+                    side = 1 if blade.name.endswith("_R") else -1
+                    for i in range(49):
+                        a = blade.data.vertices[i].co
+                        b = blade.data.vertices[(i+1)%49].co
+                        for vtx in (a,a.lerp(b,.5)):
+                            p = mx@blade.matrix_world@vtx
+                            _,_,_,distance = hull.ray_cast(p,(-side,0,0))
+                            assert distance and .001<distance<=.020,(blade.name,angle,p,distance)
+                            clearances.append(distance)
             for label,other in fixed.items():
                 hits = current.overlap(other)
                 assert not hits,(name,angle,label,len(hits))
         print("BVH OK",name,motion)
+        if clearances:
+            print("Root clearance mm",min(clearances)*1000,max(clearances)*1000,len(clearances),"casts")
     assert abs(objects["TailplanePivot"].location.y-F5E.y(STAB_AXIS_D))<1e-6
 
 
@@ -83,7 +147,7 @@ def run():
     # Consolidate the static installation after testing the bearing exclusions.
     bpy.ops.object.select_all(action="DESELECT")
     for obj in bpy.context.scene.objects:
-        if obj.name in ("Airframe","Fittings","Bearings") or obj.name.startswith("Blade_Aerial"):
+        if obj.name in ("Airframe","Fittings","Bearings") or obj.name.startswith(("Blade_Aerial","Duct_","Diverter_")):
             obj.select_set(True)
     bpy.context.view_layer.objects.active = bpy.data.objects["Airframe"]
     bpy.ops.object.join()

@@ -4,20 +4,20 @@
   "title": "Hero F-5E Fuselage, Shark-Nose, Seamless Canopy/Spine Cutout, Intakes & Empennage",
   "asset_class": "airframe",
   "branch": "proto/p-12a",
-  "base_main_sha": "a6705f7",
-  "completed_utc": "2026-12-18T01:42:17+00:00",
+  "base_main_sha": "047c7c9",
+  "completed_utc": "2026-12-18T04:22:00+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p12a_f5e_hero_fuselage_empennage/review_packet.html",
-  "review_packet_bytes": 11228937,
-  "summary": "Built the F-5E fuselage and articulated tail with recessed M39 troughs, an open cockpit bay and P-10a windscreen collar, sculpted inlet louvers, weathered skin and conformal 01549 markings. Verified 87 control poses, cockpit clearance, orthographic comparisons and offline flight sliders.",
+  "review_packet_bytes": 10449406,
+  "summary": "Fixed radome convexity, rounded forebody/windscreen sweep, watertight intake diverters, flush antennas, tight stabilator roots, smooth fin/rudder, clean cockpit recess, and aft titanium shroud detail",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_hero_fuselage",
     "asset_class": "airframe",
     "display_name": "F-5E Tiger II  \u2022  01549  /  Fuselage and empennage",
     "primary_file": "f5e_hero_fuselage.glb",
-    "file_bytes": 8353428,
+    "file_bytes": 7767860,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -70,7 +70,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2792
+          "triangle_count": 3048
         },
         {
           "name": "Airframe",
@@ -100,7 +100,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 23206
+          "triangle_count": 23298
         },
         {
           "name": "Airframe",
@@ -130,7 +130,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 3300
+          "triangle_count": 5244
         },
         {
           "name": "Airframe",
@@ -160,7 +160,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 3,
-          "triangle_count": 622
+          "triangle_count": 2844
         },
         {
           "name": "Airframe",
@@ -190,7 +190,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 4,
-          "triangle_count": 3604
+          "triangle_count": 5880
         },
         {
           "name": "Airframe",
@@ -220,7 +220,37 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 2100
+          "triangle_count": 5144
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.024,
+            0.032,
+            0.041,
+            1.0
+          ],
+          "material_name": "Well",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 6,
+          "triangle_count": 200
         },
         {
           "name": "Airframe",
@@ -249,8 +279,8 @@
           "material_name": "Depth",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 6,
-          "triangle_count": 630
+          "primitive_index": 7,
+          "triangle_count": 888
         },
         {
           "name": "Airframe",
@@ -279,8 +309,8 @@
           "material_name": "Tub",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 7,
-          "triangle_count": 1252
+          "primitive_index": 8,
+          "triangle_count": 678
         },
         {
           "name": "Airframe",
@@ -301,16 +331,76 @@
             1.0
           ],
           "color_rgba": [
-            0.64,
-            0.68,
-            0.69,
+            0.47,
+            0.5,
+            0.53,
             1.0
           ],
           "material_name": "Ivory",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 8,
-          "triangle_count": 2496
+          "primitive_index": 9,
+          "triangle_count": 828
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.59,
+            0.003,
+            0.011,
+            0.73
+          ],
+          "material_name": "Ruby",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 10,
+          "triangle_count": 288
+        },
+        {
+          "name": "Airframe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.002,
+            0.36,
+            0.107,
+            0.72
+          ],
+          "material_name": "Emerald",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 11,
+          "triangle_count": 288
         },
         {
           "name": "Airframe",
@@ -339,38 +429,8 @@
           "material_name": "Red",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 9,
-          "triangle_count": 312
-        },
-        {
-          "name": "Airframe",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.009,
-            0.34,
-            0.16,
-            1.0
-          ],
-          "material_name": "Green",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 10,
-          "triangle_count": 192
+          "primitive_index": 12,
+          "triangle_count": 120
         },
         {
           "name": "Glazing",
@@ -400,7 +460,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 4320
+          "triangle_count": 3504
         },
         {
           "name": "Markings",
@@ -430,7 +490,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1082
+          "triangle_count": 896
         },
         {
           "name": "Markings",
@@ -460,7 +520,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 662
+          "triangle_count": 588
         },
         {
           "name": "NozzleBlanks",
@@ -631,52 +691,22 @@
             1.0
           ],
           "color_rgba": [
-            0.104,
-            0.119,
-            0.133,
+            0.024,
+            0.032,
+            0.041,
             1.0
           ],
-          "material_name": "Tub",
+          "material_name": "Well",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 50
-        },
-        {
-          "name": "RecessLiner",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.021,
-            0.028,
-            0.032,
-            1.0
-          ],
-          "material_name": "Seal",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 112
+          "triangle_count": 3190
         },
         {
           "name": "Rudder",
           "translation": [
             0.0,
-            2.143,
+            2.099,
             5.8295
           ],
           "rotation": [
@@ -706,7 +736,7 @@
           "name": "Rudder",
           "translation": [
             0.0,
-            2.143,
+            2.099,
             5.8295
           ],
           "rotation": [
@@ -760,7 +790,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 882
+          "triangle_count": 980
         },
         {
           "name": "Stabilator_L",
@@ -820,7 +850,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 882
+          "triangle_count": 980
         },
         {
           "name": "Stabilator_R",
@@ -880,7 +910,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2028
+          "triangle_count": 2204
         },
         {
           "name": "VerticalFin",
@@ -901,16 +931,16 @@
             1.0
           ],
           "color_rgba": [
-            0.64,
-            0.68,
-            0.69,
+            0.47,
+            0.5,
+            0.53,
             1.0
           ],
           "material_name": "Ivory",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 449
+          "triangle_count": 827
         },
         {
           "name": "VerticalFin",
@@ -940,7 +970,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 32
+          "triangle_count": 36
         },
         {
           "name": "VerticalFin",
@@ -974,7 +1004,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 53787,
+      "total_triangles": 64735,
       "texture_count": 5,
       "max_texture_dim": 4096,
       "node_names": [

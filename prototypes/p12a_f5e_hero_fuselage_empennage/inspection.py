@@ -139,8 +139,110 @@ def centred(im,size):
     return result
 
 
+def webgl(shots):
+    """Capture the actual offline packet with a fresh headless Edge profile.
+    Arguments after 'webgl' select a subset, or omit to run every station.
+    Eye positions are offsets in Blender space from the indicated station.
+    """
+    from os import environ
+    from time import sleep, monotonic
+    from tempfile import TemporaryDirectory
+    from PIL import Image
+    root = Path(__file__).resolve().parent
+    out = root/"_renders"
+    out.mkdir(exist_ok=True)
+    viewer = (root/"review_packet.html").as_uri()
+    browser = next(Path(environ[k])/"Microsoft/Edge/Application/msedge.exe"
+                   for k in ("ProgramFiles(x86)","ProgramFiles") if
+                   (Path(environ[k])/"Microsoft/Edge/Application/msedge.exe").is_file())
+    views = {
+        "radome": ((0,1.19,1.31),(-2.60,0,.01)),
+        "shoulder": ((.20,3.97,1.76),(2.81,2.05,1.22)),
+        "diverters": ((0,6.55,1.72),(.001,-.49,2.85)),
+        "diverter_rear": ((-.48,6.47,1.76),(-.72,-1.02,.90)),
+        "blade": ((0,6.85,2.45),(-.46,-.12,.189)),
+        "ventral": ((0,3.14,.97),(-1.02,.38,-.55)),
+        "roots_top": ((-.70,12.935,1.45),(-.61,-.09,1.86)),
+        "roots_bottom": ((.72,12.94,1.45),(.61,-.08,-1.85)),
+        "roots_up": ((-.72,12.94,1.45),(-.56,.14,-1.79),"&Pitch=1"),
+        "roots_down": ((.72,12.94,1.45),(.56,.12,1.79),"&Pitch=-1"),
+        "fin": ((0,12.48,3.03),(-4.61,0,.07)),
+        "fillet": ((0,11.35,2.32),(-1.38,1.03,.47)),
+        "rudder": ((-.05,13.51,2.26),(-1.75,-.10,.26)),
+        "bay": ((0,5.36,1.83),(-1.08,1.89,3.17)),
+        "intake": ((-.64,6.36,1.50),(-.87,1.69,.27)),
+        "nav_port": ((-.868,6.61,1.495),(-.40,.045,.107)),
+        "nav_starboard": ((.868,6.61,1.495),(.40,.075,.081)),
+        "slots": ((-.52,6.22,1.495),(-.40,.625,.052)),
+        "heel": ((0,13.48,2.215),(-1.39,-.48,.16),"&Yaw=1"),
+        "sill": ((-.467,5.15,1.85),(-1.22,.20,.18)),
+        "shroud": ((0,14.28,1.73),(-.96,-1.90,.62)),
+        "aft": ((0,14.32,1.77),(0,-1.86,.25)),
+        "release": ((-.47,4.53,1.598),(-1.01,-.31,.166)),
+        "trough": ((-.266,2.28,1.461),(-.47,.64,.366)),
+        "probe": ((.475,3.96,1.42),(.84,.35,-.11)),
+        "hero": ((0,6.6,1.91),(-15,9.8,4.6)),
+    }
+    with TemporaryDirectory(dir=out,prefix="WebGL-",ignore_cleanup_errors=True) as profile:
+        for name in shots or views:
+            (x,d,z),(dx,dy,dz),*options = views[name]
+            coords = (x+dx,z+dz,d-7.3405-dy,x,z,d-7.3405)
+            url = viewer+"#view="+",".join(map(str,coords))+"".join(options)
+            target = out/("webgl_"+name+".png")
+            print(name,url,flush=True)
+            start = target.stat().st_mtime_ns if target.exists() else 0
+            run = subprocess.run([str(browser),"--headless=new","--disable-background-networking",
+                            "--no-first-run","--no-default-browser-check","--user-data-dir="+profile,
+                            "--window-size=1440,900","--virtual-time-budget=6500",
+                            "--screenshot="+str(target),url],check=True,timeout=100,
+                           capture_output=True)
+            # The Windows launcher can return before the headless process.
+            deadline = monotonic()+90
+            while monotonic()<deadline:
+                if target.exists() and target.stat().st_mtime_ns>start:
+                    sleep(.45)
+                    if not (Path(profile)/"lockfile").exists():
+                        break
+                sleep(.15)
+            else:
+                raise RuntimeError(name+run.stderr.decode(errors="replace")[-1000:])
+            assert target.stat().st_mtime_ns>start and target.stat().st_size>18000,name
+            with Image.open(target) as image:
+                image.verify()
+    if not shots:
+        inspection_index(root)
+
+
+def inspection_index(root):
+    """Local contact sheet of unmodified packet views, never shipped with the asset."""
+    from PIL import Image, ImageDraw
+    out = root/"_renders"
+    captures = [
+        ("radome","Radome and pitot"),("shoulder","Starboard shoulder"),("trough","M39 trough"),
+        ("bay","Windscreen and cockpit recess"),("release","Canopy release"),("probe","AoA and static port"),
+        ("diverters","Both diverters"),("intake","Splitter and duct"),("nav_port","Port navigation light"),
+        ("blade","Dorsal antenna"),("roots_top","Stabilator root from above"),("roots_bottom","Root from below"),
+        ("fin","Fin and tip cap"),("rudder","Rudder heel at neutral"),("shroud","Nozzle collars and drag chute")]
+    sheet = Image.new("RGB",(2232,2606),"#14222c")
+    pen = ImageDraw.Draw(sheet)
+    pen.text((18,19),"P-12a     /     F-5E   01549      /      WebGL2     /     Free-Fly inspection",
+             fill="#ebf5fa",font_size=31)
+    for i,(key,label) in enumerate(captures):
+        x,y = 18+(i%3)*738,78+(i//3)*504
+        path = out/("webgl_"+key+".png")
+        assert path.stat().st_mtime_ns >= (root/"review_packet.html").stat().st_mtime_ns,key
+        with Image.open(path) as im:
+            sheet.paste(im.resize((720,450),Image.Resampling.LANCZOS),(x,y))
+        pen.text((x+2,y+459),label,fill="#62dec3",font_size=23)
+    sheet.save(out/"inspection_index.png")
+
+
 if __name__=="__main__":
-    if "overlay" in sys.argv:
+    if "webgl" in sys.argv:
+        webgl(sys.argv[sys.argv.index("webgl")+1:])
+    elif "index" in sys.argv:
+        inspection_index(Path(__file__).resolve().parent)
+    elif "overlay" in sys.argv:
         overlay()
     else:
         here = Path(__file__).resolve().parent

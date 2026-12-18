@@ -1,14 +1,14 @@
 # Prototype Completion Receipt — P-12A: Hero F-5E Fuselage, Shark-Nose, Seamless Canopy/Spine Cutout, Intakes & Empennage
 
 - **Status**: `completed`
-- **Branch**: `proto/p-12a` (base `main` @ `a6705f7`)
-- **Completed (UTC)**: `2026-12-18T01:42:17+00:00`
+- **Branch**: `proto/p-12a` (base `main` @ `047c7c9`)
+- **Completed (UTC)**: `2026-12-18T04:22:00+00:00`
 - **Asset Class**: `airframe`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p12a_f5e_hero_fuselage_empennage/review_packet.html` (10965.8 KB)
+- **Review Packet**: `prototypes/p12a_f5e_hero_fuselage_empennage/review_packet.html` (10204.5 KB)
 
 ## Plain-English Summary
-Built the F-5E fuselage and articulated tail with recessed M39 troughs, an open cockpit bay and P-10a windscreen collar, sculpted inlet louvers, weathered skin and conformal 01549 markings. Verified 87 control poses, cockpit clearance, orthographic comparisons and offline flight sliders.
+Fixed radome convexity, rounded forebody/windscreen sweep, watertight intake diverters, flush antennas, tight stabilator roots, smooth fin/rudder, clean cockpit recess, and aft titanium shroud detail
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

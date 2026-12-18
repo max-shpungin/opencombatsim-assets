@@ -101,14 +101,32 @@ def weather(out):
         for i in range(count):
             a = (i+.5)/count
             xx,yy = round(x*(1-a)+u*a), round(y*(1-a)+v*a)
-            c.ellipse((xx-1,yy-1,xx+1,yy+1),rng.randrange(92,172))
+            c.ellipse((xx-1,yy-1,xx+1,yy+1),rng.randrange(128,205))
             r.point((xx,yy+2),155)
             if rng.random()<.12:
                 o.line((xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4)),rng.randrange(40,130),2)
 
     def seam(points):
-        c.line(points,179,1)
-        r.line([(x+1,y+1) for x,y in points],105,1)
+        c.line(points,207,1)
+        r.line([(x+1,y+1) for x,y in points],128,1)
+
+    def dzus(x,y,angle):
+        c.ellipse((x-3,y-3,x+3,y+3),outline=168,width=1)
+        r.arc((x-3,y-3,x+3,y+3),15,120,fill=185)
+        dx,dy = round(2*cos(angle)),round(2*sin(angle))
+        c.line((x-dx,y-dy,x+dx,y+dy),207)
+
+    def latch(x,y):
+        # Recessed surround, inset tongue, pivot, spring catch and wear.
+        box = (x-6,y-17,x+6,y+17)
+        p.rounded_rectangle(box,4,119)
+        c.rounded_rectangle(box,4,outline=204,width=1)
+        r.rounded_rectangle((x-4,y-15,x+4,y+12),2,fill=71)
+        c.rectangle((x-3,y+7,x+3,y+12),fill=189)
+        c.line((x-5,y-9,x+5,y-9),174,2)
+        r.line((x-4,y-8,x+4,y-8),204)
+        for xx in (x-3,x+3):
+            c.point((xx,y-13),224)
 
     def door(x,y,w,h):
         box = x,y,x+w,y+h
@@ -117,7 +135,7 @@ def weather(out):
         for j in (y+8,y+h-8):
             fasteners(x+3,j,x+w-3,j,30)
         if w>100:
-            c.rounded_rectangle((x+10,y+h//2-14,x+19,y+h//2+14),3,outline=192,width=2)
+            latch(x+15,y+h//2)
 
     for k,(a,b) in enumerate([(8,1318),(1335,2794),(2810,4086)]):
         # Skin laps on station frames, staggered longitudinal joints and
@@ -144,10 +162,21 @@ def weather(out):
                 length = rng.randrange(75,455)
                 width = rng.randrange(3,18)
                 o.polygon([(x,y),(x+length,y+rng.randrange(-7,8)),(x,y+width)],rng.randrange(23,73))
-        for j in range(28):
-            x,y = rng.randrange(400,3960),rng.randrange(a+35,b-55)
-            c.ellipse((x-16,y-16,x+16,y+16),outline=166,width=2)
-            c.line((x-7,y,x+7,y),140,2)
+        for x in xs[1:-1]:
+            for y in range(a+208,a+380,42):
+                dzus(x+13,y,rng.random()*pi)
+    # Fastener strips under the canopy. The crown atlas is mapped by
+    # arc length and longitudinal station independently of collar sweep.
+    seam([(2190,442),(2420,431),(3305,431),(3385,404)])
+    fasteners(2440,438,3304,438,17)
+    for x in range(2339,3306,57):
+        dzus(x,454,rng.random()*pi)
+    for x in (1388,1704,2015,2228):
+        latch(x,536)
+    for x,y in [(1202,512),(1970,630),(2846,691),(3618,697),(1260,1940)]:
+        for i in range(7):
+            o.polygon([(x,y+i*2),(x+8,y+i*2+2),(x+rng.randrange(55,223),y+3+i*2)],
+                      rng.randrange(43,105))
     # Correlated tonal wash, with elongated streaks along local airflow.
     noise = np.random.default_rng(49)
     def mist(w,h):
@@ -157,12 +186,27 @@ def weather(out):
     groove = np.asarray(cut,dtype=np.float32)/255
     edge = np.asarray(wear,dtype=np.float32)/255
     surface = np.asarray(plate,dtype=np.float32)-128
-    mottling = mist(48,72)*12+mist(148,243)*7+mist(108,1391)*5
-    grain = noise.normal(0,2.1,size).astype(np.float32)
-    shade = surface + mottling + grain - 58*groove + 39*edge - 56*stain
+    mottling = mist(48,72)*13+mist(148,243)*8+mist(385,465)*4
+    grain = noise.normal(0,1.85,size).astype(np.float32)
+    shade = surface + mottling + grain - 85*groove + 47*edge - 72*stain
+    # Reserve a tile clear of all flying surfaces for the continuous
+    # inlet throat. Fade direct colour, ambient and normal relief together.
+    tile = np.s_[3460:4040,3568:4050]
+    depth = np.clip((np.arange(3568,4050)-3596)/420,0,1)
+    falloff = (1-depth)**1.67
+    groove[tile] = 0
+    edge[tile] = 0
+    stain[tile] = 0
+    surface[tile] = 0
+    mottling[tile] = 0
     def save(name,channels,fmt):
+        for i,ch in enumerate(channels):
+            if name=="Alloy":
+                ch[tile] = (np.array([172,184,196])[i]+grain[tile])*falloff+5
+            else:
+                ch[tile] = [35+214*falloff,162,58][i]
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
-        im.save(out/(name+fmt),quality=93,optimize=True,subsampling=0)
+        im.save(out/(name+fmt),quality=92,optimize=True,subsampling=0)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")
     save("ORM",[249-81*groove-34*stain,137+surface*2+mottling*2-41*edge+77*stain,
                 87+edge*124-39*groove],".jpg")
