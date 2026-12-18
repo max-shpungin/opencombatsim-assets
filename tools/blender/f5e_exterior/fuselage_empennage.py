@@ -130,7 +130,7 @@ def materials(folder, rebake):
     for key,code in [("Boot","FS_37038_INSIGNIA_FLAT_BLACK"),("Tub","FS_36231_DARK_GULL_GRAY")]:
         f = finishes[code]
         make(key,f["linear_rgb"],f["roughness"],f["metallic"])
-    make("Optical",(.14,.32,.42),.095,.13,.235)
+    make("Optical",(.035,.105,.140),.055,.18,.42)
     make("Frame",(.46,.51,.55),.34,.52)
     make("Steel",(.28,.315,.34),.28,.84)
     make("Seal",(.021,.028,.032),.65,.03)

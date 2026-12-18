@@ -210,7 +210,7 @@ def weather(out):
         box = x,y,x+w,y+h
         for mask in (c,r,o):
             mask.rounded_rectangle(box,15,0)
-        p.rounded_rectangle(box,15,rng.randrange(122,134))
+        p.rounded_rectangle(box,15,128+2*rng.randrange(-6,6))
         c.rounded_rectangle(box,15,outline=231,width=1)
         for j in (y+8,y+h-8):
             fasteners(x+3,j,x+w-3,j,30)
@@ -228,7 +228,7 @@ def weather(out):
             if i%3==1:
                 ys.pop(1)
             for j,(y,v) in enumerate(zip(ys,ys[1:])):
-                p.rectangle((x,y,u,v),128+rng.randrange(-6,7))
+                p.rectangle((x,y,u,v),128+2*rng.randrange(-6,7))
                 seam([(x,y),(u,y)])
                 fasteners(x,y+7,u,y+7,27)
                 if rng.random()<.34 and v-y>150 and u-x>230:
@@ -267,6 +267,14 @@ def weather(out):
         for i in range(7):
             o.polygon([(x,y+i*2),(x+8,y+i*2+2),(x+rng.randrange(55,223),y+3+i*2)],
                       rng.randrange(43,105))
+    # Short, tapering deposits trail the M39 troughs, service latches
+    # and aft engine panels. Keep the mirrored tail in painted lacquer.
+    for x,y,length in [(1138,329,314),(1171,363,221),(1550,740,176),
+                       (2228,550,209),(3240,2140,380),(3570,2260,395)]:
+        for j in range(12):
+            v = y+rng.randrange(-15,16)
+            o.polygon([(x,v-2),(x,v+3),(x+rng.randint(length//4,length),v+6)],
+                      rng.randint(36,114))
     # Two columns of staggered, individually punched bleed holes. Their
     # highlights are in the same relief and roughness maps as the panels.
     for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
@@ -374,7 +382,8 @@ def weather(out):
     lip = np.exp(-((depth-.018)/.042)**2)
     # The last 55 mm of paint collect a little soot. Keep the cone
     # on clean paint and start the heat treatment at the shroud UV seam.
-    shade[1358:2669,3963:4010] -= 13*np.clip(np.arange(47)/31,0,1)**2
+    edge_soot = np.clip(np.arange(47)/31,0,1)**2
+    shade[1358:2669,3963:4010] -= (16+mottling[1358:2669,3963:4010])*edge_soot
     collar = np.s_[2680:2784,2432:4079]
     patina = [(105,105,107),(114,99,83),(79,72,84),(57,65,79),(42,44,48)]
     colors = [np.interp(np.arange(104),[0,25,52,76,103],v)[:,None] for v in zip(*patina)]
@@ -393,8 +402,11 @@ def weather(out):
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")
-    save("ORM",[249-81*groove-34*stain,137+surface*2+mottling*2-41*edge+77*stain,
-                87+surface*1.35+edge*124-39*groove],".jpg")
+    # Green stores perceptual roughness. Restored sheets vary in gloss
+    # while oil, abrasion and recesses retain independent local responses.
+    lacquer = np.clip(97-.9*surface+1.25*mottling,82,112)
+    save("ORM",[249-111*groove-43*stain,lacquer-33*edge+62*stain,
+                76+surface*1.5+edge*124-39*groove],".jpg")
     height = -.38*groove+.08*edge
     relief(out/"Normal.png",height,.72)
 

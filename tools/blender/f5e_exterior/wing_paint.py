@@ -41,7 +41,7 @@ def bake(folder,wing):
     size = (n,n)
     from f5e_exterior.paint import Draft, relief
     p = Draft("RGB",size,(178,189,198))
-    m = Draft("RGB",size,(247,137,87))
+    m = Draft("RGB",size,(247,98,76) if wing else (247,137,87))
     c,w,o = (Draft("L",size) for _ in range(3))
 
     def joint(path,spacing=36):
@@ -66,9 +66,9 @@ def bake(folder,wing):
                 def station(u,d):
                     return d+(.516 if d==8.61 else .307 if d==9.15 else -.075)*(u-1.33)
                 panel = [plan(u,station(u,d)) for u,d in zip((x,y,y,x),ds)]
-                tone = rng.randint(-5,5)
+                tone = 2*rng.randint(-5,5)
                 p.polygon(panel,(178+tone,189+tone,198+tone))
-                m.polygon(panel,(248,136+2*tone,85-tone))
+                m.polygon(panel,(248,97-tone,76+3*tone//2))
         def seam(*pts):
             joint([plan(x,d) for x,d in pts])
         for x in ribs:
@@ -88,7 +88,9 @@ def bake(folder,wing):
             box = (a-width/2,b-height/2,a+width/2,b+height/2)
             for mask in (c,w,o):
                 mask.rounded_rectangle(box,28,0)
-            p.rounded_rectangle(box,28,(168,180,190))
+            tone = -12 if x<2 or d>10 else 10
+            p.rounded_rectangle(box,28,(178+tone,189+tone,198+tone))
+            m.rounded_rectangle(box,28,(244,98-tone,79+tone))
             w.rounded_rectangle(box,28,outline=166,width=5)
             c.rounded_rectangle(box,28,outline=210,width=2)
             p.stencil(a-28,b-6,"LIFT" if x>2 else "FUEL","#495463",11)
@@ -108,6 +110,13 @@ def bake(folder,wing):
                     u,v = a+36*math.cos(j*math.pi/4),b+36*math.sin(j*math.pi/4)
                     c.ellipse((u-2,v-2,u+2,v+2),181)
                 o.polygon([(a+30,b-16),(a+258,b+3),(a+35,b+19)],72)
+        # A few oil tracks start at the hydraulic access covers.
+        for x,d in ((1.04,7.79),(1.02,9.22),(1.75,9.67),(2.83,9.64)):
+            a,b = plan(x,d)
+            for j in range(6):
+                v = b+rng.uniform(-35,35)
+                o.polygon([(a+133,v-2),(a+133,v+3),(a+rng.randrange(185,396),v+7)],
+                          rng.randint(49,118))
         # Dissimilar sheets and scuffed walkways at the root.
         for i in range(65):
             a,b = rng.randrange(2400,3970),rng.randrange(160,3650)
@@ -261,12 +270,11 @@ def bake(folder,wing):
         Image.fromarray(rgb.clip(0,255).astype(np.uint8)).save(folder/(prefix+name+".jpg"),quality=q,optimize=True,subsampling=2)
     prefix = "Wing" if wing else "Equipment"
     save("Color",paint,[weather+field(n,n)*3-96*groove-83*streak+46*edge]*3,88)
-    save("ORM",orm,[-92*groove-35*streak,weather*1.35-42*edge+55*streak,88*edge-41*groove],86)
-    height = -.34*groove+.07*edge
     if wing:
-        # Retain the original thin wing sheet's shallow dishing.
-        y,x = np.ogrid[:n,:n]
-        height += (.27*(np.cos(x*.033)+np.sin(y*.031))).astype(np.float32)
+        save("ORM",orm,[-113*groove-43*streak,weather*.9-36*edge+60*streak,98*edge-41*groove],86)
+    else:
+        save("ORM",orm,[-92*groove-35*streak,weather*1.35-42*edge+55*streak,88*edge-41*groove],86)
+    height = -.34*groove+.07*edge
     relief(folder/(prefix+"Normal.png"),height,.86 if wing else 1.35)
 
 
