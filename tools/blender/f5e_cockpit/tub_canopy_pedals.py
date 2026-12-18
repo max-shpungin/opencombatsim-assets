@@ -1133,17 +1133,46 @@ def build_canopy(s, shell):
         lid.group = 'knuckle'
         lid.turn((sign*429,HINGE,SILL),0,[(-22,13),(21,13)],SHADOW,20)
         lid.group = 'moving seal'
-        # End the metal rail against the rear of the moving arch. Its
-        # old raised tip showed through the black cheek at shallow angles.
-        lid.plate(0,sign*412,sign*449,[(-291,-218),(530,-218),(530,-191),
-                                     (-263,-191),(-291,-198)],GRAY)
+        # Leave the forward end open and carry its loop into the cheek.
+        # The outboard shoulder meets the first chord of the glazing at
+        # Y 530. The inboard miter clears the flared arch foot (X 423.1).
+        inner,outer = lid.loft([[(sign*x,y,z) for y,z in (
+            (-291,SILL),(518,SILL),(518,-191),(-263,-191),(-291,-198))]
+            for x in (412,449)],GRAY,cap=False,buried=(2,))
+        # Keep the original -291..530 mm side projection across the
+        # shoulder cut, including the 96 mm minimum paint tile height.
+        for ids in (inner[::-1],outer):
+            lid.face(ids,GRAY,[((lid.points[i].y+291)/821,
+                                .5+(lid.points[i].z+204.5)/96) for i in ids])
+        rail = [inner[1],outer[1],outer[2],inner[2]]
+        glass_top = 441*(1-27*sin(pi/80)/(cos(pi/80)*roof(530)))
+        # Recess the tongue above the black underside to avoid a
+        # coplanar patch when the canopy is viewed from below.
+        for y,lo,base,top,z0 in ((530,412,441,glass_top,SILL),
+                                 (531,425,439,439,SILL+.75),
+                                 (538,425,439,439,SILL+.75)):
+            section = lid.ring([(sign*x,y,z) for x,z in
+                                ((lo,z0),(base,z0),(top,-191),(lo,-191))])
+            lid.bridge(rail,section,GRAY)
+            rail = section
+        lid.face(rail,GRAY)
         lid.group = 'frame'
         # End the tube just forward of the aft arch's rubber return.
         # A single turned profile keeps the cap and collar concentric.
         lid.group = 'tube end'
-        lid.turn((sign*416,0,-194),1,[(-243,5.5),(-242,8),(-240,9.5),
-                                      (-233,9.5),(-232,8),(525,8)],TRIM,16)
-        lid.props[-2] = (STEEL,None,lid.group)
+        tube = lid.turn((sign*416,0,-194),1,[(-243,5.5),(-242,8),(-240,9.5),
+                                           (-233,9.5),(-232,8),(525,8)],TRIM,16,
+                        caps=(True,False))
+        lid.props[-1] = (STEEL,None,lid.group)
+        # Swage the last 6 mm before the socket, offsetting the neck
+        # outboard to clear the sloping inner face from Y 531 onward.
+        tip = tube[-1]
+        for y in (531,538):
+            ring = lid.ring([(sign*417.5+6.3*cos(i*pi/8),y,-194+6.3*sin(i*pi/8))
+                             for i in range(16)])
+            lid.bridge(tip,ring,TRIM)
+            tip = ring
+        lid.face(tip,TRIM)
         lid.group = 'frame'
         for y in (-197,362,402):
             lid.turn((sign*416,y,-194),1,[(-7,9.2),(7,9.2)],SHADOW)
