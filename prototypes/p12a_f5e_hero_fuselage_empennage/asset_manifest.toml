@@ -1,0 +1,12 @@
+asset_id = "f5e_hero_fuselage"
+asset_class = "airframe"
+display_name = "F-5E Tiger II  •  01549  /  Fuselage and empennage"
+primary_file = "f5e_hero_fuselage.glb"
+generator_script = "generate_f5e_hero_fuselage.py"
+license = "CC BY-NC 4.0"
+max_triangles = 65000
+max_file_bytes = 9437184
+max_texture_dim = 4096
+max_textures = 8
+required_control_ids = ["ext_all_movable_stabilators_lr", "ext_rudder"]
+required_node_names = ["PilotSocket_Front", "Stabilator_L", "Stabilator_R", "Rudder", "VerticalFin", "Glazing"]

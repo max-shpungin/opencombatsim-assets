@@ -1,0 +1,118 @@
+"""Generate the F-5E exterior. Run in Blender with host python on PATH.
+Optional arguments after -- are --reuse-maps and --render.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+"""
+import json
+from math import radians
+from pathlib import Path
+import struct
+import sys
+import tomllib
+
+import bpy
+from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE/"_renders"
+sys.path.insert(0,str(HERE.parents[1]/"tools/blender"))
+from ocs_mil_std import ASSET_COPYRIGHT
+from f5e_exterior import HULL,F5E,F5F,STAB_AXIS_D
+from f5e_exterior.fuselage_empennage import build_fuselage_empennage, nose
+sys.path.insert(0,str(HERE))
+
+
+def check_motion():
+    objects = bpy.context.scene.objects
+    def tree(objs,transform=Matrix.Identity(4)):
+        verts,faces = [],[]
+        for obj in objs:
+            base = len(verts)
+            mat = transform @ obj.matrix_world
+            verts.extend(mat@v.co for v in obj.data.vertices)
+            faces.extend([base+i for i in t.vertices] for t in obj.data.loop_triangles)
+        return BVHTree.FromPolygons(verts,faces,all_triangles=True)
+
+    moving = ("Stabilator_L","Stabilator_R","Rudder")
+    fixed = {o.name:tree([o]) for o in objects if o.type=="MESH" and o.name not in (*moving,"Bearings")}
+    hull = fixed["Airframe"]
+    assert not hull.overlap(fixed["RecessLiner"])
+    assert not hull.overlap(fixed["Markings"])
+    assert not fixed["VerticalFin"].overlap(fixed["Markings"])
+    for i in range(195):
+        d = 4.32+i*.01
+        if 5.06-1e-6<=d<=5.12+1e-6:
+            continue  # Fixed windscreen bow.
+        below = hull.ray_cast(F5E.point(0,d,3),(0,0,-1))[0]
+        assert below and below.z<1.10, (d,below)
+    print("Clear bay, recessed liner and conformal markings OK")
+    for name in ("TailplanePivot","Rudder"):
+        obj = objects[name]
+        yaw = name=="Rudder"
+        motion = json.loads(obj["ocs_motion"])
+        nodes = [obj] if yaw else list(obj.children)
+        pivot = obj.matrix_world.translation
+        gltf = lambda p: Vector((p.x,p.z,-p.y))
+        v = Vector((0,-.45,0))
+        for angle in range(min(motion["travel"]),max(motion["travel"])+1):
+            rot = Matrix.Rotation(radians(angle),4,"Z" if yaw else "X")
+            delta = rot@v-v
+            assert (gltf(rot@v)-Matrix.Rotation(radians(angle),4,Vector(motion["axis"]))@gltf(v)).length<1e-6
+            assert not angle or (delta.x if yaw else -delta.z)*angle>0
+            mx = Matrix.Translation(pivot)@rot@Matrix.Translation(-pivot)
+            current = tree(nodes,mx)
+            for label,other in fixed.items():
+                hits = current.overlap(other)
+                assert not hits,(name,angle,label,len(hits))
+        print("BVH OK",name,motion)
+    assert abs(objects["TailplanePivot"].location.y-F5E.y(STAB_AXIS_D))<1e-6
+
+
+def run():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    manifest = tomllib.loads((HERE/"asset_manifest.toml").read_text(encoding="utf8"))
+    build_fuselage_empennage(OUT/"maps",rebake="--reuse-maps" not in sys.argv)
+    for obj in bpy.context.scene.objects:
+        if obj.type=="MESH":
+            print(obj.name,len(obj.data.loop_triangles))
+    assert abs(F5F.length-15.748)<1e-6 and abs(F5F.nose_axle_d-4.015)<1e-6
+    slopes = [(nose(b[0])-nose(a[0]))/(b[0]-a[0]) for a,b in zip(HULL[1:10],HULL[2:11])]
+    assert all(a+1e-10>=b>0 for a,b in zip(slopes,slopes[1:]))
+    check_motion()
+    # Consolidate the static installation after testing the bearing exclusions.
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in bpy.context.scene.objects:
+        if obj.name in ("Airframe","Fittings","Bearings") or obj.name.startswith("Blade_Aerial"):
+            obj.select_set(True)
+    bpy.context.view_layer.objects.active = bpy.data.objects["Airframe"]
+    bpy.ops.object.join()
+    glb = HERE/manifest["primary_file"]
+    bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",export_yup=True,
+                              export_extras=True,export_copyright=ASSET_COPYRIGHT,
+                              export_tangents=True)
+    data = glb.read_bytes()
+    doc = json.loads(data[20:20+struct.unpack_from("<I",data,12)[0]])
+    prims = [p for mesh in doc["meshes"] for p in mesh["primitives"]]
+    tris = sum(doc["accessors"][p["indices"]]["count"]//3 for p in prims)
+    print("GLB",len(data),"bytes",tris,"triangles",len(prims),"primitives")
+    print([(im["name"],doc["bufferViews"][im["bufferView"]]["byteLength"]) for im in doc["images"]])
+    assert doc["asset"]["copyright"]==ASSET_COPYRIGHT
+    nodes = {n["name"]:n for n in doc["nodes"]}
+    x,y,z = F5E.h_point
+    socket = nodes["PilotSocket_Front"]
+    assert "mesh" not in socket and (Vector(socket["translation"])-Vector((x,z,-y))).length<1e-6
+    assert {doc["nodes"][i]["name"] for i in nodes["TailplanePivot"]["children"]}=={"Stabilator_L","Stabilator_R"}
+    skin = next(m for m in doc["materials"] if m["name"]=="Weathered alloy")
+    assert skin["occlusionTexture"]["index"]==skin["pbrMetallicRoughness"]["metallicRoughnessTexture"]["index"]
+    assert "normalTexture" in skin
+    assert len(doc["images"])==5 and tris<=manifest["max_triangles"]
+    assert len(data)<=manifest["max_file_bytes"]
+    assert all("TANGENT" in p["attributes"] for p in prims)
+    if "--render" in sys.argv:
+        from inspection import inspect
+        inspect(glb,OUT)
+
+
+if __name__=="__main__":
+    run()

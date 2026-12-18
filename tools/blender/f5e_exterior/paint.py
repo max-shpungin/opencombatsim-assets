@@ -1,0 +1,179 @@
+"""Mirrored half-shell atlas and conformal transfer artwork for 01549.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+
+Run with host Python (Pillow and NumPy). No fonts or file-backed artwork.
+"""
+from math import sin, cos, pi
+from pathlib import Path
+import random
+import sys
+
+import numpy as np
+
+# Pixel rectangles, top left first. Leave gutters for mip filtering.
+ART = {
+    "49": (24, 24, 2000, 1150), "01549": (24, 1220, 2000, 464),
+    "service": (24, 1740, 2000, 268),
+    "E": (24, 24, 904, 792), "PULL": (1090, 24, 580, 620),
+    "RESCUE": (24, 864, 1500, 352), "USAF": (28, 1825, 884, 200),
+    "star": (20, 1268, 1130, 530), "data": (1200, 1380, 804, 326),
+    "intake": (974, 678, 1040, 150),
+}
+NUMBERS = ("49","01549","service")
+
+
+def transfers(out):
+    from PIL import Image, ImageDraw
+    from ocs_mil_std.typography import MS33558_GLYPHS
+    ink, red, gold = "#101927", "#ac2223", "#ffbc2f"
+    white, navy = "#fffdf0", "#102447"
+    scale = 3
+    def box(key):
+        return [v*scale for v in ART[key]]
+    def save(name):
+        im.resize((2048,2048),Image.Resampling.LANCZOS).save(out/name,optimize=True)
+    im = Image.new("RGBA", (2048*scale, 2048*scale))
+    pen = ImageDraw.Draw(im)
+
+    def letters(key, label=None, color=ink, area=(.04,.08,.96,.92), weight=.145, border=None):
+        x,y,w,h = box(key)
+        l,t,r,b = area
+        label = label or key
+        step, cap = (r-l)*w/len(label), (b-t)*h
+        for paint, thickness in ([(border, weight+.095)] if border else []) + [(color,weight)]:
+            for i,c in enumerate(label):
+                for path in MS33558_GLYPHS[c]:
+                    pts = [(x+l*w+step*(i+.5+(u-3)/8.5), y+t*h+cap*(1-v/8)) for u,v in path]
+                    pen.line(pts, fill=paint, width=round(cap*thickness), joint="curve")
+                    if pts[0] == pts[-1]:
+                        pen.line(pts[-2:]+pts[1:2],fill=paint,width=round(cap*thickness),joint="curve")
+
+    letters("49", color="#9c2025", border=gold, weight=.168, area=(.01,.13,.99,.87))
+    letters("01549")
+    letters("service","U. S. AIR FORCE",area=(0,.1,1,.9))
+    save("Numbers.png")
+    im.paste((0,0,0,0),(0,0,*im.size))
+    letters("USAF",weight=.153)
+    x,y,w,h = box("star")
+    cx,cy = x+w/2,y+h/2
+    for p,col in [(0,navy),(22*scale,white)]:
+        pen.rectangle((x+p,cy-99*scale+p,x+w-p,cy+99*scale-p),col)
+    pen.rectangle((x+22*scale,cy-25*scale,x+w-22*scale,cy+25*scale),red)
+    pen.ellipse((cx-h/2,y,cx+h/2,y+h),navy)
+    pen.polygon([(cx+sin(i*pi/5)*r*scale,cy-cos(i*pi/5)*r*scale)
+                 for i,r in enumerate([241,92]*5)],white)
+    x,y,w,h = box("E")
+    for inset,col in [(0,red),(27,white),(42,red)]:
+        inset *= h/580
+        pen.polygon([(x+1.73*inset,y+inset),(x+w-1.73*inset,y+inset),
+                     (x+w/2,y+h-2*inset)],col)
+    letters("E","DANGER",white,(.265,.135,.735,.216))
+    letters("E",color=white,area=(.37,.273,.63,.496),weight=.17)
+    letters("E","SEAT",white,(.395,.555,.605,.603))
+    x,y,w,h = box("PULL")
+    pen.rounded_rectangle((x,y,x+w,y+h),48*scale,gold,ink,16*scale)
+    letters("PULL",area=(.04,.64,.96,.82))
+    pen.line([(x+w*.5,y+h*.12),(x+w*.5,y+h*.4)],ink,32*scale)
+    pen.polygon([(x+w*.33,y+h*.34),(x+w*.67,y+h*.34),(x+w*.5,y+h*.52)],ink)
+    x,y,w,h = box("RESCUE")
+    for a,col in [(0,ink),(h*.06,gold)]:
+        pen.polygon([(x+a*1.65,y+h/2),(x+w*.193+a,y+a),(x+w-a,y+a),
+                     (x+w-a,y+h-a),(x+w*.193+a,y+h-a)],col)
+    letters("RESCUE",area=(.178,.252,.971,.748),weight=.16)
+    for i,label in enumerate(("F-5E   01549","EMERGENCY CANOPY RELEASE","OPEN PANEL  PULL HANDLE","STAND CLEAR OF CANOPY")):
+        letters("data",label,ink,(.02,.04+.25*i,.49 if not i else .98,.18+.25*i))
+    letters("intake","DANGER   INTAKE",red)
+    save("Transfers.png")
+
+
+def weather(out):
+    from PIL import Image,ImageDraw,ImageFilter
+    from ocs_mil_std.pbr_bake import heightfield_to_opengl_normal_rgb8, verify_normal_concavity
+    verify_normal_concavity()
+    rng = random.Random(1549)
+    size = (4096,4096)
+    plate, cut, wear, oil = (Image.new("L",size,i) for i in (128,0,0,0))
+    p,c,r,o = map(ImageDraw.Draw,(plate,cut,wear,oil))
+
+    def fasteners(x,y,u,v,step=24):
+        count = int(max(abs(x-u),abs(y-v))/step)
+        for i in range(count):
+            a = (i+.5)/count
+            xx,yy = round(x*(1-a)+u*a), round(y*(1-a)+v*a)
+            c.ellipse((xx-1,yy-1,xx+1,yy+1),rng.randrange(92,172))
+            r.point((xx,yy+2),155)
+            if rng.random()<.12:
+                o.line((xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4)),rng.randrange(40,130),2)
+
+    def seam(points):
+        c.line(points,179,1)
+        r.line([(x+1,y+1) for x,y in points],105,1)
+
+    def door(x,y,w,h):
+        box = x,y,x+w,y+h
+        p.rounded_rectangle(box,15,rng.randrange(117,137))
+        c.rounded_rectangle(box,15,outline=205,width=2)
+        for j in (y+8,y+h-8):
+            fasteners(x+3,j,x+w-3,j,30)
+        if w>100:
+            c.rounded_rectangle((x+10,y+h//2-14,x+19,y+h//2+14),3,outline=192,width=2)
+
+    for k,(a,b) in enumerate([(8,1318),(1335,2794),(2810,4086)]):
+        # Skin laps on station frames, staggered longitudinal joints and
+        # smaller inspection covers. Keep the dorsal strip relatively quiet.
+        xs = ([0,758,1040,1530,2070,2280,2660,2940,3440,3820,4095],
+              [0,317,687,1223,1765,2060,2410,2940,3230,3560,3950,4095],
+              [0,348,708,1186,1452,1776,2074,2486,2795,3246,3620,4095])[k]
+        for i,(x,u) in enumerate(zip(xs,xs[1:])):
+            ys = [a,a+176,a+385,a+726,a+1001,b]
+            if i%3==1:
+                ys.pop(1)
+            for j,(y,v) in enumerate(zip(ys,ys[1:])):
+                p.rectangle((x,y,u,v),128+rng.randrange(-6,7))
+                seam([(x,y),(u,y)])
+                fasteners(x,y+7,u,y+7,27)
+                if rng.random()<.34 and v-y>150 and u-x>230:
+                    door(x+40,y+34,rng.randrange(72,168),rng.randrange(65,110))
+            seam([(x,a),(x,b)])
+            fasteners(x+7,a,x+7,b)
+            if i%3==0:
+                fasteners(x-8,a,x-8,b)
+            for j in range(15):
+                y = rng.randrange(a,b)
+                length = rng.randrange(75,455)
+                width = rng.randrange(3,18)
+                o.polygon([(x,y),(x+length,y+rng.randrange(-7,8)),(x,y+width)],rng.randrange(23,73))
+        for j in range(28):
+            x,y = rng.randrange(400,3960),rng.randrange(a+35,b-55)
+            c.ellipse((x-16,y-16,x+16,y+16),outline=166,width=2)
+            c.line((x-7,y,x+7,y),140,2)
+    # Correlated tonal wash, with elongated streaks along local airflow.
+    noise = np.random.default_rng(49)
+    def mist(w,h):
+        field = Image.fromarray(noise.integers(0,256,(h,w),dtype=np.uint8))
+        return np.asarray(field.resize(size,Image.Resampling.BICUBIC),dtype=np.float32)/255-.5
+    stain = np.asarray(oil.filter(ImageFilter.GaussianBlur(2)),dtype=np.float32)/255
+    groove = np.asarray(cut,dtype=np.float32)/255
+    edge = np.asarray(wear,dtype=np.float32)/255
+    surface = np.asarray(plate,dtype=np.float32)-128
+    mottling = mist(48,72)*12+mist(148,243)*7+mist(108,1391)*5
+    grain = noise.normal(0,2.1,size).astype(np.float32)
+    shade = surface + mottling + grain - 58*groove + 39*edge - 56*stain
+    def save(name,channels,fmt):
+        im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
+        im.save(out/(name+fmt),quality=93,optimize=True,subsampling=0)
+    save("Alloy",[178+shade,189+shade,198+shade],".jpg")
+    save("ORM",[249-81*groove-34*stain,137+surface*2+mottling*2-41*edge+77*stain,
+                87+edge*124-39*groove],".jpg")
+    height = -.38*groove+.08*edge
+    normals = heightfield_to_opengl_normal_rgb8(height,.56)
+    Image.fromarray(normals).save(out/"Normal.png",optimize=True)
+
+
+if __name__ == "__main__":
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    target = Path(sys.argv[1])
+    target.mkdir(exist_ok=True,parents=True)
+    transfers(target)
+    weather(target)
