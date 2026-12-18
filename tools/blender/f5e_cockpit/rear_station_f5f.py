@@ -40,8 +40,7 @@ def rear_panel(front, emit=False):
     p = front.repeater = main.Panel(root, front.m.copy())
     p.tiles = front.tiles
     # Fig 1-14. Two primary rows, four lower instruments and a six-dial J85 stack.
-    p.fixed.solid([(-399,-248),(-298,-248),(-298,-398),(399,-398),(399,-244),(356,-168),(268,-122),
-                   (168,-109),(-167,-109),(-302,-127),(-351,-167),(-399,-234)], -17,0,'case')
+    main.backplate(root,p.m,rear=True)
     p.left_hardware(rear=True)
     for kind, x, z, a in [('Airspeed',-221,-197,(9,)), ('Attitude',-134,-197,()),
                           ('Altimeter',-228,-285,(83,)), ('HSI',-141,-285,())]:
@@ -211,26 +210,19 @@ def instructor_decks(g, scene):
 def close_panel(s):
     """A formed aft flange behind the bezels. Lower returns stop outside both pedal bays."""
     b = Batch(s,'PressureReturn_'+s.suffix)
-    crown = [(0,-96),(114,-87),(180,-89),(267,-104),(330,-120),
-             (364,-155),(399,-199),(417,-227),(435,-236)]
-    b.plate(1,725,739,[(-435,-409),(435,-409)] +
-            list(reversed(crown))+[(-x,z) for x,z in crown[1:]],BLACK)
-    # Bright inside returns follow the cutouts to the liner. Back the chute recess
-    # and flap aperture down to the upper rail on both sides.
+    # The common main casting reaches both sill lands. A recessed return
+    # closes the gear pocket, while the switch carrier remains 18 mm proud.
+    b.block((-345,728,-323),(100,3,148),GRAY)
     for sign in (-1,1):
-        b.plate(1,727,732,[(sign*x,z) for x,z in
-            ((265,-126),(313,-130),(365,-167),(413,-230),(435,-236),
-             (435,-402),(292,-402),(292,-184))],GRAY)
-        b.plate(1,694,742,[(sign*x,z) for x,z in
-            ((392,-237),(433,-237),(433,-525),(426,-595),(402,-580),(402,-400),(392,-389))],GRAY)
-        b.block((sign*238,711,-409),(336,24,24),SHADOW)
-        b.block((sign*354,620,-615),(142,181,14),TRIM)
-        b.plate(0,sign*281,sign*285,[(531,-590),(531,-614),(700,-614),(700,-552)],GRAY)
+        b.plate(0,sign*76,sign*407,[(679,-400),(681,-396.8),(686,-395.5),
+                                    (703,-396.5),(705,-399),(705,-401),(681,-401)],BLACK)
+        # Fold the console cheeks into the deck behind the last usable bay.
+        b.block((sign*354,602,-613),(142,144,12),TRIM)
+        for x in (284,420):
+            b.plate(0,sign*x,sign*(x+3),[(532,-594),(532,-614),(672,-614),
+                                         (672,-600),(659,-594)],GRAY)
         for v in (553,644):
-            b.flush_screw((sign*293,v,-608),2,1,3.6)
-        b.block((sign*418,620,-555),(9,180,116),GRAY)
-    b.block((-346,725,-324),(101,4,148),GRAY)
-    b.block((-307,717,-192),(76,19,96),GRAY)
+            b.flush_screw((sign*293,v,-607),2,1,3.6)
     if s.seat:
         b.block((0,773,-100),(245,180,12),BLACK,4)
     b.emit()
@@ -252,53 +244,56 @@ def tandem(front):
             (461,-218,441,201),(530,-218,441,tub.roof(530)-218)]
     def section(y,h,w,z):
         return [(w*cos(i*pi/40),y,h+(z-h)*sin(i*pi/40)) for i in range(41)]
-    lid.loft([section(*r) for r in ribs],'glass',cap=False,closed=False)
-    tub.arch(lid,[(530,441,tub.roof(530)),(552,441,tub.roof(552)),
-                  (552,401,360),(532,398,355)],RUBBER)
-    tub.arch(lid,[(531,437,399),(547,437,390),(547,399,354),(531,399,354)],BLACK)
-    # Paired mirrors, laminar teardrop cases and short stems into each arch.
-    for y,h,z in ((530,-218,181),(-875,-88,339)):
-        for sign in (-1,1):
-            x = 337*sign
-            lid.turn((x,y-8,h+214),1,[(-55,4),(2,5)],STEEL,10)
-            def mirror(k,d):
-                for i in range(20):
-                    a = i*pi/10
-                    u,v = k*28*cos(a)*(1-.13*sin(a)),k*70*sin(a)
-                    yield x+sign*(.88*u-.475*v),y+d-.23*u,h+211+.475*u+.88*v
-            mirror_shell = lid.loft([mirror(.98,-62),mirror(1,-60),mirror(.99,-55),
-                                     mirror(.74,-48),mirror(.25,-44)],BLACK,cap=False)
-            lid.face(mirror_shell[-1],BLACK)
-            face, = lid.loft([mirror(.91,-62.4)],'mirror',cap=False)
-            lid.bridge(face,mirror_shell[0],TRIM)
-            lid.face(face,'mirror')
-    for y,h,w,z in (ribs[0],ribs[6]):
-        lid.loft([[(a*cos(i*pi/40),y+d,h+(z-h-b)*sin(i*pi/40)) for a,d,b in
-                  [(w-36,-24,35),(w-3,-24,-2),(w+5,-17,-6),(w+5,20,-6),
-                   (w-3,25,-1),(w-36,25,35),(w-39,19,38),(w-39,-18,38)]]
-                  for i in range(41)],GRAY)
-        for d in (-23,20):
-            lid.loft([[(a*cos(i*pi/40),y+d+u,h+(z-h-b)*sin(i*pi/40)) for a,u,b in
-                       [(w-35,0,35),(w+2,0,-3),(w+2,5,-3),(w-35,5,35)]]
-                      for i in range(41)],RUBBER)
-    lid.plate(1,-1735,-1725,[(x,z) for x,y,z in section(*ribs[0])],GRAY)
-    bed.block((0,-1765,-157),(828,70,134),GRAY)
-    seal.block((0,-1765,-89),(827,70,2),RUBBER)
+    # End the glazing on each gasket. No pane continues through the metal.
+    ribs[6] = (-875,*ribs[6][1:])
+    for start,end,first,last in ((0,6,-1705,-880),(6,16,-850,530)):
+        stations = [(first,*ribs[start][1:]),*ribs[start+1:end],(last,*ribs[end][1:])]
+        lid.loft([section(*r) for r in stations],'glass',cap=False,closed=False)
+    tub.front_arch(lid)
+    tub.mirrors(lid,arch_y=530)
+    for y,h,w,z in (ribs[0],(-875,*ribs[6][1:])):
+        H = z-h
+        # One stepped section. Keep the metal land at +6..+18 for the
+        # swivel feet. Return each gasket down a different shoulder.
+        core = [(y,w-8,H-8),(y+4,w-1,H-1),(y+16,w-1,H-1),(y+20,w-8,H-8),
+                (y+20,405,H-36),(y+18,399,H-41),(y+4,399,H-41),(y,405,H-36)]
+        tub.arch(lid,core,GRAY,buried=(0,4),sill=h)
+        for end,d in ((y,-1),(y+20,1)):
+            rubber = [(end,w-8,H-8),(end+2*d,w+2,H+2),(end+5*d,w,H),
+                      (end+5*d,409,H-32),(end,405,H-36)]
+            tub.arch(lid,rubber,RUBBER,buried=(0,),sill=h)
+    tub.mirrors(lid,arch_y=-875,sill=-88,land=(399,386))
+    # Inset the tail below the arch return. Keep the hinge clear of the aft seal.
+    lid.plate(1,-1734,-1731,[(x,z) for x,y,z in section(-1730,-86,410,278)],GRAY)
+    bed.block((0,-1765,-158),(828,66,132),GRAY)
+    seal.block((0,-1766,-90.5),(826,68,2.6),RUBBER)
     bed.block((0,-380,-475),(890,21,517),GRAY)
-    bed.block((0,-379,-160),(831,22,126),BLACK)
-    # The front seat's aft diaphragm stays below the moving crown.
-    bed.plate(1,-380,-364,[(385*cos(i*pi/32),-211+431*sin(i*pi/32)) for i in range(33)],SHADOW)
+    bed.block((0,-378,-160),(831,20,126),BLACK)
+    # Fixed windblast screen. The clear pane shares the frame's inner
+    # arc and terminates in its sill channel behind the front headrest.
+    screen = Batch(front,'Intercockpit_Windblast_Screen')
+    def hoop(w,height,y):
+        return [(w*cos(i*pi/28),y,-101+height*sin(i*pi/28)) for i in range(29)]
+    bed.loft([[(w*cos(i*pi/28),y,-101+height*sin(i*pi/28)) for w,height,y in
+              ((377,285,-378),(388,297,-378),(390,299,-375),(390,299,-367),
+               (387,296,-365),(377,285,-365))] for i in range(29)],BLACK)
+    screen.face(screen.ring(hoop(377,285,-371)),'glass')
+    screen.emit()
     for sign in (-1,1):
         def rail(data,shape):
             return [[(sign*x,y,h+dz) for x,dz in shape] for y,h,_,_ in data]
-        stations = ribs+[(552,-218,441,180)]
-        lid.loft(rail(stations,[(413,0),(451,0),(451,22),(446,29),(419,29),(413,23)]),TRIM)
-        bed.group = 'sill seal'
-        seal.loft(rail(stations,[(419,-6),(456,-6),(451,0),(419,0)]),RUBBER)
+        stations = ribs+[(550,-218,441,180)]
+        lid.loft(rail(stations,[(413,4),(417,2),(449,2),(451,4),(451,22),
+                                (446,29),(419,29),(413,23)]),TRIM)
+        # A compression bead touches the rail along one edge. Faces to
+        # either side slope away, avoiding any overlapping contact planes.
+        seal.loft(rail(ribs+[(548.5,-218,441,180)],[(422,-6),(437,-8),(455,-6),(451,-1),
+                                 (440,.1),(436,2),(432,.1),(418,-1)]),RUBBER)
         bed.group = 'longeron'
-        bed.loft([[(sign*419,y,-224),(sign*458,y,-224),(sign*458,y,h-6),(sign*419,y,h-6)]
-                  for y,h,_,_ in ribs[9:12]],GRAY)
-        bed.block((sign*437,-380,-163),(39,23,122),GRAY)
+        bed.loft([[(sign*x,y,z) for x,z in ((421,-236),(457,-236),(457,h-11),
+                    (454,h-8),(424,h-8),(421,h-11))] for y,h,_,_ in ribs[9:13]],
+                 GRAY,cap=False,buried=(1,))
+        bed.block((sign*436,-380,-165),(34,18,119),GRAY)
         lid.plate(0,sign*427,sign*441,[(-1845,-218),(-1821,-218),(-1816,-83),
                                            (-1716,-79),(-1716,-64),(-1845,-82)],GRAY)
         bed.plate(0,sign*409,sign*425,[(-1850,-232),(-1780,-256),(-1780,-184),
@@ -323,6 +318,6 @@ def airframe(out):
     for s in (front,rear):
         close_panel(s)
         build_b8_stick(seat_id=s.seat,detail='assembly')
-        build_improved_ejection_seat(seat_id=s.seat,detail='assembly')
+        build_improved_ejection_seat(seat_id=s.seat,detail='assembly',installed=True)
     tandem(front)
     return front,rear

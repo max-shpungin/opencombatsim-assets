@@ -2,16 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-11` (base `main` @ `f3b2a0d`)
-- **Completed (UTC)**: `2026-12-18T16:28:51+00:00`
+- **Completed (UTC)**: `2026-12-18T17:17:36+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18190.3 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17379.3 KB)
 
 ## Plain-English Summary
-Assembled the F-5F instructor and pilot stations under a shared tandem canopy, fixed the seven cockpit integration issues, and verified the GLB through UE5 5.9 Interchange ImportScene.
-
-## Owner Notes & Findings
-All 21 spec entries and 354 control bindings passed. UE5 placed the rear eye 143 cm aft and 13 cm higher. Both renderers show the same recess direction under LG UP. The 2,947 sampled poses include installed seats and moving handgrips, with no unintended contacts. Seat deployment is outside this check. The reviewer includes 32 camera presets and four matched PNG pairs. UE5 logs near-zero tangent and binormal diagnostics on both tubs. No obvious shading defect was visible in the matched views.
+Polish P-11 switches/AoA/mirrors/cutouts/panel-tub integration and eliminate canopy Z-fighting
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
@@ -120,6 +117,7 @@ All 21 spec entries and 354 control bindings passed. UE5 placed the rear eye 143
 - `prototypes/p11_f5f_rear_station_assembled_2seat/pack_maps.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/run_ue.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/seams.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/views.py`

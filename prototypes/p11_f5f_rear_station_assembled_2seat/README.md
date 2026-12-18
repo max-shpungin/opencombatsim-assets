@@ -24,4 +24,8 @@ python "$p/macro_sheet.py"
 
 The two reference sheets stay in the ignored `_renders` directory. The packet contains only the generated model and its renders. The report records native Interchange component tags, hierarchy checks, design eyes in centimetres, the HUD material slot, texture settings and luminance samples. Comparing the upper and lower inner edges checks relief direction under a common key light. Exposure, reflections and tone mapping differ between renderers.
 
+The camera buttons include switch hardware, canopy jettison, both AoA indexers, the mirror faces and rear mounts, the console joins, rack skirt and cowl, the flap drum, and the three canopy bows. The 21 labeled WebGL2 close-ups are in `_renders/polish.png`. The first seven rows of `_renders/macro_comparison.png` group the close-ups with the local reference views. The two illuminated AoA captures turn on all three lamps together for inspection.
+
+The generator uses complete rotational sections on the controls and keeps the structural meshes within budget at authoring time. It checks both flap mounting lands once per degree and measures the circular bores at mid-depth. At canopy closure it tests for overlapping coplanar triangles on the lid, windscreen bow, seals, windblast screen, intercockpit structure, hinge pins and upper sill lands. Shared edges are allowed. See `clearance` in `ue5_import_report.json` for the measurements and minimum forward stick separation.
+
 The clearance sweep samples pitch and roll together at one-degree intervals. It checks the seats installed, the handgrips in motion and the canopy through its full travel. Intended bearing and sealing contacts are listed in the report. The test covers cockpit fit and excludes seat deployment.

@@ -28,36 +28,10 @@ def inventory():
     print('Triangles',sum(row[2] for row in rows),len(rows),flush=True)
 
 
-def simplify():
-    # Per-piece quadric collapse leaves print islands, 16-sided breaker collars,
-    # hinging guards and all pressure seal chords at full tessellation.
-    meshes = {}
-    for o in bpy.context.scene.objects:
-        if o.type != 'MESH':
-            continue
-        if o.data in meshes:
-            o.data = meshes[o.data]
-            continue
-        n = o.name
-        if any(k in n for k in ('breakers','Insert','CockpitTub','TandemCanopy',
-                                'WindscreenBow','Needle_','guard','uhf_tuning','PressureReturn','Intercockpit','Weatherstrip','HingePins')):
-            continue
-        if sum(len(f.vertices)-2 for f in o.data.polygons) < 75:
-            continue
-        ratio = .66
-        if 'EjectionSeat' in n or 'stick_roll' in n:
-            ratio = .93
-        elif 'Gauge_' in n or 'RubberHood' in n or 'knob' in n:
-            ratio = .72 if "Gauge_" in n else .55
-        old = o.data
-        mod = o.modifiers.new('Assembly tessellation','DECIMATE')
-        mod.ratio = ratio
-        mod.use_collapse_triangulate = True
-        deps = bpy.context.evaluated_depsgraph_get()
-        data = bpy.data.meshes.new_from_object(o.evaluated_get(deps),depsgraph=deps)
-        o.modifiers.remove(mod)
-        meshes[old] = data
-        o.data = data
+def verify_precise_controls():
+    """Only the source loft stations set the resolution of this assembly."""
+    for obj in bpy.context.scene.objects:
+        assert not any(m.type=='DECIMATE' for m in obj.modifiers), obj.name
     bpy.context.view_layer.update()
 
 
@@ -67,7 +41,7 @@ def batch():
     roots = {}
     keep = {'RadarScope_APQ159','OpticalSight_CombinerGlass','Rear_RadarScope_APQ159',
             'CockpitTub_Front','CockpitTub_Rear','WindscreenBow_Front',
-            'EjectionSeat_Front','EjectionSeat_Rear','Intercockpit_Bulkhead'}
+            'EjectionSeat_Front','EjectionSeat_Rear','Intercockpit_Bulkhead','Intercockpit_Windblast_Screen'}
     def protected(o):
         return o and ('ocs_control_id' in o or o.name in keep or 'Needle_' in o.name or protected(o.parent))
     scene = bpy.context.scene
@@ -116,7 +90,7 @@ def build():
     inventory()
     f2.airframe(OUT)
     inventory()
-    simplify()
+    verify_precise_controls()
     from clearance import inspect
     errors = inspect(OUT)
     assert not errors,errors

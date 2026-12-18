@@ -99,6 +99,14 @@ try {
     if(wanted.length&&!wanted.includes(key)) continue;
     await click('[data-cam="'+key+'"]');
     await capture(key);
+    if(key==='aoa'||key==='instructor_aoa'){
+      for (const lens of ['slow','onspeed','fast']){
+        const lamp=(key==='aoa'?'':'rear_')+'aoa_'+lens+'_lamp';
+        await click('[data-cid="'+lamp+'"] button:last-child');
+      }
+      await capture(key+'_lit');
+      await click('#btn-reset-controls');
+    }
     const guard={fuel:"fuel_shutoff_l_guard",rear_left:"rear_comm_nav_override_guard"}[key];
     if(guard) {
       await click('[data-cid="'+guard+'"] button:last-child');

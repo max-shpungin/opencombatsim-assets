@@ -14,7 +14,14 @@ from render_ref_comparison import fit_tile, REF_COMPARISON_MARKER_KEY
 
 pack = 'f5e_f2_full_cockpit_2seat'
 views = ROOT/'reference_docs/visual_refs/packs'/pack/'views'
-pairs = [('02_manual','wso','seat','grip'),('04_manual','repeat','gear','gear_up'),
+pairs = [('owner_18','switches','jettison','gen'),
+         ('owner_09','aoa_lit','instructor_aoa_lit','shoulder'),
+         ('owner_07','flaps','chute','aft_chute'),
+         ('owner_24','skirt','pull','cowl'),
+         ('13_photo','mirror','swivel','rear_mirror'),
+         ('14_photo','bow','centre_arch','hinge'),
+         ('13_photo','shoe','rail','screen'),
+         ('02_manual','wso','seat','grip'),('04_manual','repeat','gear','gear_up'),
          ('18_manual','rear_left_open','radar_override','rear_right'),
          ('06_manual','left','power_travel','right'),
          ('21_manual','pedestal','aft_pull','saddle'),
@@ -38,3 +45,20 @@ meta = PngImagePlugin.PngInfo()
 meta.add_text(REF_COMPARISON_MARKER_KEY,'1')
 meta.add_text('OCS_REF_PACK_ID',pack)
 page.save(OUT/'macro_comparison.png',pnginfo=meta)
+
+# An overview of the installed geometry, using only original WebGL2 captures.
+details = [
+    ('switches','Fuel switches and collars'), ('jettison','Canopy jettison'), ('gen','L GEN and console cheek'),
+    ('aoa','Pilot indexer'), ('aoa_lit','Pilot lamp test'), ('instructor_aoa_lit','Instructor lamp test'),
+    ('mirror','Pilot mirror'), ('swivel','Dual swivel mount'), ('rear_mirror','Instructor mirror'),
+    ('cowl','Radar cowl'), ('skirt','Rack skirt and rail'), ('pull','28 VOLT DC'),
+    ('flaps','Pilot flap housing'), ('aft_chute','Instructor flap housing'), ('shoulder','Casting and glareshield'),
+    ('bow','Front seal'), ('centre_arch','Centre gasket'), ('hinge','Aft return'),
+    ('shoe','Bow and rail joint'), ('rail','Stepped sill'), ('screen','Windblast screen'),
+]
+w,h = 640,454
+sheet = Image.new('RGB',(3*w,len(details)//3*h))
+for i,(key,label) in enumerate(details):
+    tile = fit_tile(OUT/f'web_{key}.png',f'{i+1:02d}  /  {label}',w,h)
+    sheet.paste(tile,(i%3*w,i//3*h))
+sheet.save(OUT/'polish.png')

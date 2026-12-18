@@ -310,6 +310,8 @@ class Batch:
 
     def lathe(self,p,axis,rz,key='steel',n=None,top=None,sides=None):
         n = n or self.res(20,16)
+        if self.rig.installed and self.tag in ('oxygen','anti G','Adel clamp','catapult','drogue actuator'):
+            n = min(n,10)
         axis = axis.normalized()
         q = Z.rotation_difference(axis)
         rays = [q@Vector((cos(i*tau/n),sin(i*tau/n),0)) for i in range(n)]
@@ -361,6 +363,8 @@ class Batch:
     def panel(self,c,u,v,poly,depth,key='gull',bevel=0,*,top=None):
         """Place a panel from its outer face. u cross v points outwards."""
         c,n = Vector(c),u.cross(v)
+        if self.rig.installed and self.tag in ('catapult','bucket','back ribs','grip cradle','hip','arm gasket'):
+            bevel = 0
         cuts = [(0,depth),(0,0)] if not bevel else [
             (0,depth),(0,bevel),(bevel,0)]
         self.loft([[c+x*u+y*v-z*n for x,y in inset(poly,d)] for d,z in cuts],
@@ -473,7 +477,7 @@ def pan_outline(n):
 def nomex_crown(b):
     """Develop the complete upper cover in one island. The final roll
     shares its vertices, UVs and normals with the constrained crown grid."""
-    guide = pan_outline(b.res(4,3))
+    guide = pan_outline(2 if b.rig.installed else b.res(4,3))
     path = []
     for a,d in zip(guide,guide[1:]+guide[:1]):
         a,d = Vector(a),Vector(d)
@@ -519,7 +523,7 @@ def nomex_crown(b):
                    sides=['nomex']*3+['welt']+['nomex']*4,open_top=True)
 
     grid = [Vector(p[:2]) for p in rows[-1]]
-    pitch = b.res(21,29)
+    pitch = 43 if b.rig.installed else b.res(21,29)
     for y in range(-30,256,pitch):
         for x in range(-163,166,pitch):
             if y<155 or abs(x)>109:
@@ -543,7 +547,7 @@ def nomex_crown(b):
 
 def upholstery(b):
     b.tag = 'survival pan'
-    outline = pan_outline(2)
+    outline = pan_outline(1 if b.rig.installed else 2)
     def section(d,z):
         return [(x,y,SRP.z+z+.039*y) for x,y in inset(outline,d)]
     b.loft([section(d,z) for d,z in [(0,-62),(-3,-58),(-3,-45),(-1,-42)]],'gull')
@@ -596,15 +600,22 @@ def frame(b):
         b.panel(c+X*(s*178)+FWD*5,-X,UP,rounded(24,636,10,b.res(5,3)),8,'gull',2)
         b.panel(c+X*(s*148)+FWD*2,-X,UP,rounded(11,615,5,b.res(5,3)),3,'black')
         # Domed rivets have a closed skirt seated below the paint.
+        # In the installed variant the lumbar pad and back pan hide
+        # the internal rows of rib rivets. Retain the exposed edge studs.
         for j in range(13):
             if (s<0 and j in (1,2,3,4)) or (s>0 and j in (1,2)):
                 continue
             b.stud(c+X*(s*178)+UP*(292-j*44)+FWD*5,FWD,3.55)
-        for h in (-59,83,226):
+        for h in (() if b.rig.installed else (-59,83,226)):
             for a in (25,79,131):
                 b.stud(c+X*(s*a)+UP*h,FWD,3.2)
         b.tag = 'catapult channels'
         base = back(s*137,-485)
+        if b.rig.installed:
+            b.panel(base-FWD*51,X,UP,rounded(57,658,9,1),28,'gull')
+            b.panel(base-FWD*54,X,UP,rounded(34,640,7,1),5,'black')
+            b.tag = 'back ribs'
+            continue
         b.pad(base-FWD*51,X,UP,57,658,9,28,'gull',3)
         b.pad(base-FWD*54,X,UP,34,640,7,5,'black')
         b.lathe(base-FWD*54,UP,[(10,-312),(10,312)],'steel',b.res(10,8))
@@ -618,7 +629,7 @@ def frame(b):
     b.lathe(p,UP,[(24,0),(24,304),(26,305),(26,327),(17,330),
                   (17,556),(20,557),(20,577)],'gull',b.res(12,10),
             sides=['gull','black','black','steel','steel','black','gull'])
-    for t in (28,273,574):
+    for t in ((28,574) if b.rig.installed else (28,273,574)):
         b.pad(p+t*UP-27*FWD,X,UP,132,35,10,52,'black')
         for s in (-1,1):
             b.stud(p+t*UP-27*FWD+48*s*X,-FWD,5,'screw')
@@ -714,7 +725,7 @@ def head(b):
         for x,a in rounded(w,depth,depth*.42,2):
             row.append(Vector((x-4,y+a+bow*(2*x/w)**2,z-6*(2*x/w)**2))*.001)
         rows.append(row)
-    form = loft_station_profiles('Improved headrest',rows,cap_ends=True,subd_levels=1)
+    form = loft_station_profiles('Improved headrest',rows,cap_ends=True,subd_levels=0 if b.rig.installed else 1)
     mesh = form.data
     first = len(b.points)
     b.points.extend(v.co*1000 for v in mesh.vertices)
@@ -856,13 +867,13 @@ def clamp(b,p,t):
 
 
 def hose(b,knots,segments,clamps,r,end):
-    step = b.res(5,4)
+    step = 3 if b.rig.installed else b.res(5,4)
     curve = spline(knots,segments*step)
     dirs = tangents(curve)
     dirs[0],dirs[-1] = FWD,-end
     axis = X
     rows = []
-    n = b.res(13,10)
+    n = 8 if b.rig.installed else b.res(13,10)
     for p,t in zip(curve,dirs):
         axis = (axis-t*t.dot(axis)).normalized()
         binormal = t.cross(axis)
@@ -935,14 +946,14 @@ def services(b):
 def wrap(b,bar,run,face,drift=Vector((0,0,0))):
     """Trace from the straight run around the roller and back onto the
     tape. Run points into the fold, face points to the loaded layer."""
-    n = b.res(14,8)
+    n = 5 if b.rig.installed else b.res(14,8)
     def point(distance,radius):
         return bar-run*distance+face*radius+drift*max(0,distance-6)**2/484
     main = [point(d,4.65) for d in (28,15,7)]
     arc = [bar+4.65*(run*sin(pi*i/n)+face*cos(pi*i/n)) for i in range(n+1)]
     # Match both planes of the 13 mm sewn lap, including the bias at the tang.
     tail = [point(3,-4.23),point(7,-1.53),point(11,1.35),point(15,2.25),point(28,2.25)]
-    return main+arc+tail
+    return main+arc+(tail[:1]+tail[2:] if b.rig.installed else tail)
 
 
 def tape(b,curve,across,width,*,start=None,end):
@@ -962,6 +973,8 @@ def tape(b,curve,across,width,*,start=None,end):
                 joins.append((i,m))
     h = width*.5
     section = [(-h+.85,-1.2),(h-.85,-1.2),(h,0),(h-.85,1.2),(-h+.85,1.2),(-h,0)]
+    if b.rig.installed:
+        section = [(-h,-1.2),(h,-1.2),(h,1.2),(-h,1.2)]
     rows = []
     for p,t in zip(points,dirs):
         normal = across.cross(t).normalized()
@@ -970,7 +983,7 @@ def tape(b,curve,across,width,*,start=None,end):
     sewn = set()
     for i,m in joins:
         assert abs((points[i]-points[m]).length-2.4)<.001
-        for k in (0,1,3,4):
+        for k in (0,1,len(section)//2,len(section)//2+1):
             if (rows[i][k]-rows[m][k]).length<.001:
                 alias[max(i,m),k] = (min(i,m),k)
                 sewn.update(((i,k),(m,k)))
@@ -994,14 +1007,17 @@ def tape(b,curve,across,width,*,start=None,end):
             origin = span[j]
         v,w = (.16+(span[j+i]-origin)/192 for i in (0,1))
         tuck = (start and j==0) or (end and j==len(rings)-2)
-        for k,(l,r) in enumerate(((0,1),(1,.97),(.97,.94),(1,0),(0,.03),(.03,.06))):
-            if k in (0,3) and (j,k) in sewn and (j+1,k) in sewn:
+        strips = ((0,1),(1,.94),(1,0),(0,.06)) if b.rig.installed else (
+            (0,1),(1,.97),(.97,.94),(1,0),(0,.03),(.03,.06))
+        for k,(l,r) in enumerate(strips):
+            if k in (0,len(section)//2) and (j,k) in sewn and (j+1,k) in sewn:
                 continue
-            lo,hi = (.006,.142) if tuck and k in (0,3) else (v,w)
-            d = (k+1)%6
+            lo,hi = (.006,.142) if tuck and k in (0,len(section)//2) else (v,w)
+            d = (k+1)%len(section)
             b.face([a[k],a[d],c[d],c[k]],'web',[(l,lo),(r,lo),(r,hi),(l,hi)])
     for edge in (rings[0][::-1],rings[-1]):
-        b.face(edge,'web',[(.03,.3),(.97,.3),(.99,.307),(.97,.314),(.03,.314),(.01,.307)],False)
+        chart = [(.03,.3),(.97,.3),(.99,.307),(.97,.314),(.03,.314),(.01,.307)]
+        b.face(edge,'web',[chart[k] for k in (0,1,3,4)] if b.rig.installed else chart,False)
 
 
 def roller(b,centre,axis,span):
@@ -1261,10 +1277,11 @@ def controls(b):
                       'steel',b.res(16,12))
 
 
-def build_improved_ejection_seat(parent=None, *, seat_id=0, detail='hero'):
+def build_improved_ejection_seat(parent=None, *, seat_id=0, detail='hero', installed=False):
     """Create one station relative to parent, sharing the atlas between seats.
     Return a rig with .root, .material and the rigid .bodies for inspection."""
     rig = Seat(parent,seat_id,detail)
+    rig.installed = installed
     body = Batch(rig,'EjectionSeat',SRP)
     frame(body)
     upholstery(body)

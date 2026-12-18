@@ -65,6 +65,7 @@ def configure_p02(scratch, preset):
     g = module_from_spec(spec)
     spec.loader.exec_module(g)
     g.SCRATCH = Path(scratch).resolve()
+    g.tandem = False
     # Retain the complete original masks, grooves and wear. Limit uncorrelated
     # dust which otherwise dominates the size of the three lossless images.
     class Enamel(g.Tile):
@@ -106,23 +107,51 @@ def assembly_tessellation(g):
     original_mesh = g.mesh_part
 
     def reduced_loft(*args, **kw):
-        kw["subd_levels"] = 1
+        kw["subd_levels"] = 0 if g.tandem and args[0] in ("Right grip casting","Palm casting") else 1
         return loft_station_profiles(*args, **kw)
 
     def turned(parent, name, center, profile, mat, basis=UP, n=40, bore=False, tooth=0, tile=None):
         sides = 16 if name.startswith("Breaker") else 32 if tooth else 24 if profile[0][0] > 10 else 16 if profile[0][0] >= 6 else 12
-        return original_turn(parent, name, center, profile, mat, basis, min(n, sides), bore, tooth, tile)
+        if name in ("Shank","Canopy pull bezel","Round collar"):
+            sides = n
+        if not g.tandem:
+            return original_turn(parent,name,center,profile,mat,basis,min(n,sides),bore,tooth,tile)
+        # Planar mounting lands are already supplied by the lightplate.
+        # Open only concealed ends, keeping whole rings around each axis.
+        mounted = ("Round collar","Hex nut","Dzus","Recessed screw","Skirt","Breaker",
+                   "Cap","Bat","Bar skirt","Canopy pull bezel","Rolled lip","Diamond ferrule")
+        if name not in mounted:
+            return original_turn(parent,name,center,profile,mat,basis,min(n,sides),bore,tooth,tile)
+        if name in ("Dzus","Recessed screw"):
+            profile = [profile[0],profile[-1]]
+        if name=="Round collar":
+            profile = [profile[0],profile[-3],profile[-2],profile[-1]]
+        count = min(n,sides)
+        verts = [basis@Vector((rad*cos(i*g.tau/count),rad*sin(i*g.tau/count),d))
+                 for r,d in profile for i in range(count) for rad in (r-(i%2)*tooth,)]
+        faces = g.strip_faces(count,len(profile))[:-2]
+        if not bore and name not in ("Round collar","Diamond ferrule"):
+            faces.append(list(range(len(verts)-count,len(verts))))
+        def uv(face,point):
+            u,v,_ = basis.transposed()@point
+            return tile.uv(u,v)
+        obj = original_mesh(parent,name,center,verts,faces,mat,smooth=not tooth,uv=uv if tile else None)
+        # Reorient open lathed shells using their known external circumference.
+        if obj.data.polygons[0].normal.dot(basis.col[0])<0:
+            obj.data.flip_normals()
+        return obj
 
     def lip(parent, center, r, inner, h, mat, basis=UP, n=32):
         b = min((r-inner)*.32, h*.3, .55)
-        return original_turn(parent, "Rolled lip", center,
-                             [(r, 0), (r, h-b), (r-b, h), (inner, h), (inner, 0)],
-                             mat, basis, min(n, 24 if r >= 8 else 16), True)
+        section = [(r,0),(r,h-b),(r-b,h),(inner,h),(inner,0)]
+        if g.tandem:
+            section = [(r,0),(r-b,h),(inner,h),(inner,0)]
+        return turned(parent,"Rolled lip",center,section,mat,basis,min(n,24 if r>=8 else 16),True)
 
     def screw(parent, center, basis=UP, angle=0, r=3.6):
         basis = basis @ Matrix.Rotation(radians(angle), 3, "Z")
-        original_turn(parent, "Recessed screw", center, [(r+.25, 0), (r, .8), (r*.78, 1.3)],
-                      g.INK, basis, 10, tile=g.HEAD)
+        turned(parent, "Recessed screw", center, [(r+.25, 0), (r, .8), (r*.78, 1.3)],
+               g.INK, basis, 10, tile=g.HEAD)
 
     def chamfer(parent, name, center, verts, faces, mat, bevel=0, smooth=False, uv=None):
         if not bevel:
@@ -168,7 +197,33 @@ def assembly_tessellation(g):
 def build_quadrant(g):
     gear, window, power = [g.pivot(name, None, Vector(pos)/MM) for name, pos in ORIGINS.items()]
     g.gear_assembly(gear)
-    g.flap_window(window)
+    if g.tandem:
+        # The lower flange needs 14.5 mm below the drum axis to cover the
+        # 12.5 mm bore plus its edge break. Shape it before the Boolean.
+        plate = g.plate
+        def fitted_plate(parent,name,center,outline,*args,**kw):
+            if name=='Flap_indicator casting':
+                outline = [(-26,-21),(-9,-21),(-5,-23.5),(24,-23.5),
+                           (25.5,-22),(25.5,21),(1,21),(-26,-3)]
+            return plate(parent,name,center,outline,*args,**kw)
+        g.plate = fitted_plate
+        try:
+            g.flap_window(window)
+        finally:
+            g.plate = plate
+        # Stop P-02's pentagonal casting at the panel plane after its bore is
+        # cut. The main casting supplies the back surface, so leave it open.
+        carrier = next(o for o in window.children if o.name=='Flap_indicator casting')
+        back = MAIN_PANEL_Y_M-FLAP_WINDOW_ORIGIN_M[1]-carrier.location.y
+        bm = bmesh.new()
+        bm.from_mesh(carrier.data)
+        bmesh.ops.bisect_plane(bm,geom=[*bm.verts,*bm.edges,*bm.faces],
+                               plane_co=(0,back,0),plane_no=(0,1,0),clear_outer=True,dist=1e-7)
+        bm.to_mesh(carrier.data)
+        bm.free()
+        assert abs(max(v.co.y for v in carrier.data.vertices)-back)<1e-6
+    else:
+        g.flap_window(window)
     g.quadrant(power)
     g.grips(power)
     grip_buttons = {
@@ -364,7 +419,7 @@ class Panel:
         for face in nut.data.polygons:
             face.use_smooth = False
         g.turn(self.root, "Round collar", (x, y, 2), [(5.95, 0), (5.95, .75), (5.62, .92),
-               (5.95, 1.1), (5.95, 1.85), (5.56, 2.2), (3.1, 2.2)], g.STEEL, n=12)
+               (5.95, 1.1), (5.95, 1.85), (5.56, 2.2), (3.1, 2.2)], g.STEEL, n=16)
         self.ring(x, y, 8.36, .43)
         rest = 0 if key else angle
         bat = g.turn(self.root, "Bat", (x, y, h), [(1.8, -.6), (2.78, 14.3), (3.05, 16), (1.89, 17.26)],
@@ -547,7 +602,7 @@ class Panel:
                                     z + blend*(z-22)*(crown-1)))*MM)
             rings.append(ring)
         enamel = g.plain("Palm casting enamel", (.012, .0135, .016), .44, .17)
-        palm = loft_station_profiles("Palm housing", rings, subd_levels=1, material=enamel, parent=ctrl)
+        palm = loft_station_profiles("Palm housing", rings, subd_levels=0 if g.tandem else 1, material=enamel, parent=ctrl)
         g.project(palm)
 
         # Small polished breaks separate the dark seat, hex flats and
@@ -1184,14 +1239,24 @@ def vertical_panels(atlas):
         p.toggle(u, -21, key=key+"_sw")
         p.label(text, u, -38, 2.6)
     p.label("CANOPY JETTISON", 126, -2, 2.8)
-    p.disc(126, -26, 12, 4.8, g.DARK)
-    handle = press(g.pivot("Canopy pull", p.root, (126, -26, 4.8)),
-                   "canopy_jettison_handle", "canopy_latch_heavy", 9)
-    g.turn(handle, "Shank", (0, 0, 0), [(6.6, 0), (6.6, 16), (8, 18)], g.STEEL, n=12)
-    stripe = atlas.tile("lower", 49, 18, g.BLACK)
-    stripe.stripe(0, 0, 47, 16, 11, g.YELLOW)
+    p.seat(126,-26,12.5)
+    g.turn(p.root, "Canopy pull bezel", (126,-26,0),
+           [(12.5,0),(12.5,3.7),(11.8,4.8),(9.8,4.8),(8.8,3.5),(8.8,1.6)],
+           g.DARK,n=24,bore=True)
+    handle = press(g.pivot("Canopy pull",p.root,(126,-26,4.8)),
+                   "canopy_jettison_handle","canopy_latch_heavy",9)
+    g.turn(handle,"Shank",(0,0,0),[(5.35,-14),(5.35,12),(6.35,15),(6.35,18)],g.STEEL,n=20)
+    stripe = atlas.tile("lower",49,18,g.BLACK)
+    stripe.stripe(0,0,48,17,11,g.YELLOW)
     stripe.bake(grain=0)
-    g.plate(handle, "Striped crossbar", (0, 0, 20), g.rect(46, 15), 11, g.GOLD, 1.8, tile=stripe)
+    # Soft elliptical grip with bulb ends, canted down to starboard.
+    sections = [(-23,.9),(-22.3,3.9),(-20.6,5.9),(-17.4,6.8),(-8,7.1),
+                (0,7.5),(8,7.1),(17.4,6.8),(20.6,5.9),(22.3,3.9),(23,.9)]
+    verts = [Vector((x,r*cos(a),.79*r*sin(a)-.005*x*x)) for x,r in sections
+             for a in np.arange(16)*np.pi/8]
+    bar = g.mesh_part(handle,"Striped crossbar",(0,0,20),verts,g.strip_faces(16,len(sections)),
+                      g.INK,smooth=True,uv=lambda f,v: stripe.uv(v.x,v.y))
+    bar.rotation_euler.z = radians(-13)
     p.finish()
     p = Panel(atlas, "lower", "Generators and oxygen", (349, y, z-158.5), 0, size=(140, 99), tilt=90)
     p.toggle(-38, 18, key="batt_master_sw")
@@ -1225,19 +1290,26 @@ def pedestal(atlas):
         g.block(support, "Pedestal rail", (u, top-height/2, -7), (2.3, height, 13), g.DARK, .84)
     # The sloping radio rack bears on a folded plinth between the heel pans.
     frame = g.pivot("Pedestal frame", None, (0, 0, 0))
-    for sign in (-1, 1):
-        g.plate(frame, "Rack skirt", (sign*72, 0, 0),
-                [(492,-852),(492,-762),(583,-399),(710,-399),(710,-852)],
-                4, g.TUB, 1, g.SIDE)
-        g.block(frame, "Foot flange", (sign*76,600,-849), (14,224,9), g.DARK, 1)
-    g.block(frame, "Floor boot", (0,545,-801), (143,109,106), g.TUB, 3)
-    g.block(frame, "Upper saddle", (0,649,-409), (150,132,23), g.DARK, 2)
-    g.block(frame, "Scope collar", (0,647,-399), (155,127,5), g.SATIN, 1)
+    # Follow the face normal in rack coordinates, with the first land
+    # 9 mm behind the rail. The lower return carries load to the heel pan.
+    def skirt_edge(z):
+        return origin.y+(z-origin.z)*local.col[1].y/local.col[1].z+10
     for sign in (-1,1):
-        for v in (596,634):
-            g.screw(frame, (sign*66, v, -396.5), UP, sign*23, 2.8)
+        g.plate(frame,"Rack skirt",(sign*69,0,0),
+                [(504,-852),(504,-758),(skirt_edge(-740),-740),
+                 (skirt_edge(-403),-403),(708,-403),(708,-852)],4,g.TUB,1,g.SIDE)
+        g.block(frame,"Foot flange",(sign*76,606,-849),(14,211,9),g.DARK,1)
+    g.block(frame,"Floor boot",(0,558,-801),(143,105,106),g.TUB,3)
+    # A slim folded eyebrow bridges the rack to the underside of the radar.
+    g.plate(frame,"Upper saddle",(0,0,0),
+            [(587,-402),(591,-398),(649,-395),(660,-392),(707,-392),
+             (707,-415),(635,-415),(596,-410)],143,g.SATIN,1.2,g.SIDE)
+    g.plate(frame,"Scope collar",(0,0,0),
+            [(605,-398),(622,-396),(645,-394),(657,-389),(694,-389),
+             (703,-394),(703,-399)],128,g.CAP,1,g.SIDE)
+    for sign in (-1,1):
         for v in (517,675):
-            g.screw(frame, (sign*77, v, -844.5), UP, sign*29, 3)
+            g.screw(frame,(sign*77,v,-844.5),UP,sign*29,3)
     y = top
 
     def row(name, units, light=False):
@@ -1335,7 +1407,7 @@ def pedestal(atlas):
               for a in np.arange(12)*np.pi/6] for x,r,offset in
              [(-31,3,0),(-30,6,0),(-26,7,0),(-14,5.8,1),(0,8.2,-2),
               (14,5.8,1),(26,7,0),(30,6,0),(31,3,0)]]
-    loft_station_profiles("Cast T pull", rings, parent=pull, material=g.CAP, subd_levels=1)
+    loft_station_profiles("Cast T pull", rings, parent=pull, material=g.CAP, subd_levels=0 if g.tandem else 1)
     p.finish()
     breakers(row("Pedestal breakers", 10), "28 VOLT DC", 4, 3)
     assert abs(y-top+height) < .001
@@ -1419,8 +1491,9 @@ def build_front_consoles_pedestal(scratch, parent=None, preset="assembly", tande
     window.scene = workspace
     try:
         g = configure_p02(scratch, preset)
+        g.tandem = bool(tandem)
         count = build_quadrant(g)
-        if preset == "assembly":
+        if preset == "assembly" and not tandem:
             assert 20000 <= count <= 25000, count
         g.QUADRANT_INK = g.INK
         atlas = Atlas(g)

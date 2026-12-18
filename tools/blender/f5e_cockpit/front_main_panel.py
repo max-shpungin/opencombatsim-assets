@@ -429,7 +429,7 @@ class Part:
             ring = self.points((x+u*(r-flutes*(i%2)), z+v*(r-flutes*(i%2)), depth)
                                for i, (u, v) in enumerate(angles))
             if prev is None:
-                if caps:
+                if caps is True:
                     self.face(ring[::-1], mat)
             else:
                 self.bridge(prev, ring, mat, not flutes and count >= 16)
@@ -493,7 +493,8 @@ class Part:
         return obj
 
 
-def backplate(root, materials):
+def standalone_outline():
+    """Retain the two rectangular keep-outs reserved by the standalone P-08 assembly."""
     # Open-bottom gear bay. The two short returns above it form the chute
     # recess. Only the flap window needs an interior edge loop.
     gl, gb, gr, gt = BAYS[0]
@@ -511,19 +512,41 @@ def backplate(root, materials):
              (-346, -208), (-360, -213), (-374, -222), (-390, -241),
              (gl-4, gt+2)]
     loops = [outer, [(fl-1, fb-1), (fl-1, ft+1), (fr+1, ft+1), (fr+1, fb-1)]]
+    return loops
+
+
+def backplate(root, materials, rear=False, installed=True):
+    """Cast both stations on the same sill lands. Leave the flap flange supported."""
+    gl, gb, gr, gt = BAYS[0]
+    # Roll the shoulders under the coaming spline and out to the liner.
+    shoulder = [(0,-99),(46,-94),(96,-89),(122,-87),(140,-86),(167,-90),
+                (211,-95),(252,-101),(280,-106),(300,-111),(318,-115),
+                (336,-120),(352,-136),(369,-156),(386,-176),(398,-196),
+                (406,-214),(414,-226),(422,-232),(425,-237),(425,-376),
+                (422,-388),(413,-395),(397,BOTTOM)]
+    outer = [(-x,z) for x,z in shoulder[:0:-1]]+shoulder
+    outer.reverse()
+    # The P-02 drum turns about X, 11 mm right and 9 mm below the P-09 datum.
+    fx = FLAP_WINDOW_ORIGIN_M[0]*1000+11
+    fz = FLAP_WINDOW_ORIGIN_M[2]*1000-9
+    bore = [(fx+12.5*cos(i*tau/32),fz-12.5*sin(i*tau/32)) for i in range(32)]
+    loops = [outer,[(gl,gb),(gl,gt),(gr,gt),(gr,gb)],bore] if installed else standalone_outline()
     verts, edges = [], []
     for outline in loops:
         n = len(verts)
         verts.extend(map(Vector, outline))
         edges.extend((n+i-1 if i else n+len(outline)-1, n+i) for i in range(len(outline)))
     v, _, faces, orig, _, _ = geometry.delaunay_2d_cdt(verts, edges, [], 1, 1e-5)
-    p = Part('E3_MainPanelCasting')
+    p = Part(('Rear_' if rear else '')+'E3_MainPanelCasting')
     for depth in (-16, 0):
         p.points((x, z, depth) for x, z in verts)
     n = len(verts)
     for f in faces:
         cx, cz = sum((v[i] for i in f), Vector((0., 0.))) / len(f)
-        if any(l-1 < cx < r+1 and b-1 < cz < t+1 for l, b, r, t in BAYS):
+        if not installed:
+            if any(l-1 < cx < r+1 and b-1 < cz < t+1 for l, b, r, t in BAYS):
+                continue
+        elif (gl<cx<gr and gb<cz<gt) or all(orig[i][0]>=n-len(bore) for i in f):
             continue
         idx = [orig[i][0] for i in f]
         p.face(idx[::-1], 'case')
@@ -532,7 +555,7 @@ def backplate(root, materials):
         p.face([i, j, n+j, n+i], 'case')
     obj = p.emit(root, materials)
     bevel = obj.modifiers.new('Cast edge break', 'BEVEL')
-    bevel.width, bevel.segments, bevel.limit_method = .0011, 2, 'ANGLE'
+    bevel.width, bevel.segments, bevel.limit_method = .0011, 1, 'ANGLE'
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.modifier_apply(modifier=bevel.name)
 
@@ -581,7 +604,7 @@ class Panel:
 
     def screw(self, x, z, d, radius=2.65):
         p = self.hardware
-        p.wheel(x, z, [(radius, d-.12), (radius, d+.45), (radius*.84, d+1.05)],
+        p.wheel(x, z, [(radius, d-.06), (radius*.84, d+1.05)],
                 'oxide', 10, False)
         p.graphic(self.tiles['stud'], x, z, 1.68*radius, 1.68*radius, d+1.05, 10,
                   angle=round(x*7+z*11) % 5 * 36)
@@ -606,9 +629,9 @@ class Panel:
         else:
             p = self.control(cid, (x, z, d), 'rotary', 'rotary_detent' if stops else 'rotary_smooth',
                              name=name, span=span, stops=stops or '0.0,1.0')
-        p.disc(x, z, radius*.77, d-.3, d+2.5, 'oxide', 16)
+        p.wheel(x,z,[(radius*.77,d-.3),(radius*.77,d+2.01)],'oxide',16,False)
         p.wheel(x, z, [(radius, d+2), (radius, d+length-1), (radius*.88, d+length)],
-                mat, 40, flutes=radius*.065)
+                mat, 40, caps='front', flutes=radius*.065)
         if mark:
             p.block(x, z+radius*.38, 1.8, radius*.88, d+length-.2, d+length+.24, 'white', .24)
         return p
@@ -627,7 +650,7 @@ class Panel:
         lip = size*spec['bezel_protrusion_mm']
         face = lip+.06
         top = face + spec['glass_recess_depth_mm']*size
-        n = 48 if primary else 36
+        n = 32 if primary else 24
         suffix = kind + side
         p = self.part('Gauge_' + suffix, (x, z, 0))
         if od is None:
@@ -654,18 +677,17 @@ class Panel:
             radius = 35.8
             self.label(p, 'IP-1310/ALR', x, z+38.2, 37, 5.2, lip+.08, 3.25)
         # Raised barrel and rolled lip surrounding the inset face.
-        p.wheel(x, z, [(radius, lip-.3), (radius, top-1.2), (radius-.85, top),
-                        (radius-1.8, top), (radius-2.6, top-.75),
-                        (radius-3.25, lip+.32)], 'knob', n, False)
-        p.wheel(x, z, [(radius-3.24, lip+.36), (radius-3.45, lip+.03)],
-                'oxide', n, False)
+        # One turned section carries the barrel and the rolled rim. The
+        # crystal meets the inner lip, leaving no buried duplicate cylinder.
+        p.wheel(x,z,[(radius,lip-.15),(radius,top-.85),(radius-.9,top),
+                     (radius-2.35,top),(radius-3.4,lip+.05)],'knob',n,False)
         if kind not in self.tiles:
             self.tiles[kind] = face_art(kind, primary)
         diameter = 2*(radius-3.4)
         p.graphic(self.tiles[kind], x, z, diameter, diameter, lip+.06, n)
         # A shallow convex crystal keeps the scale visible under a grazing sun.
         r = radius-2.71
-        crown = p.wheel(x, z, [(r, top-.98), (r*.78, top-.32), (r*.38, top)],
+        crown = p.wheel(x, z, [(r, top-.98), (r*.65, top-.14)],
                         'crystal', n, False)
         p.face(crown, 'crystal', True)
         for i, angle in enumerate(angles):
@@ -675,8 +697,8 @@ class Panel:
                          min(1.35, diameter*.018))
         if angles:
             cap = diameter*.068
-            p.disc(x, z, cap, lip+.11, lip+1.82, 'rim', 16)
-            p.disc(x, z, cap*.74, lip+1.8, lip+2.12, 'knob', 16)
+            pin = p.wheel(x,z,[(cap,lip+.11),(cap,lip+1.82),(cap*.74,lip+2.12)],'rim',16,False)
+            p.face(pin,'knob')
         if kind in ('Attitude', 'Standby'):
             s = diameter/70
             for sign in (-1, 1):
@@ -855,7 +877,7 @@ class Panel:
                                 (58, 43, 14), (57, 39, 14), (56, 14, 3), (58, 3, 0)]:
             rings.append([xyz(x+r*cos(a), z+r*sin(a), face+depth+slope*sin(a))
                           for a in (tau*i/28 for i in range(28))])
-        loft_station_profiles('E3_RubberHood', rings, cap_ends=False, subd_levels=1,
+        loft_station_profiles('E3_RubberHood', rings, cap_ends=False, subd_levels=0,
                               parent=self.root, material=self.m['rubber'])
         self.label(p, 'RADAR', x, z+67, 27, 7, face+.12, 3.7)
         for dx, dz, word, tx, tz in [(-66, 42, 'PITCH', -56, 53), (-43, 65, 'SCALE', -26, 67),
@@ -980,16 +1002,29 @@ class Panel:
         p.block(ix, iz, 21, 66, 8, 38, 'grip', 4)
         for offset, state, color in ((18, 'slow', 'green'), (0, 'onspeed', 'amber'), (-18, 'fast', 'red')):
             h = iz+offset
-            p.disc(ix, h, 8, 38, 40, 'oxide')
-            p.disc(ix, h, 7, 40, 41, 'shadow')
+            # A rolled black bezel returns into a recessed, stepped reflector.
+            p.wheel(ix,h,[(8.5,37.9),(8.5,41.1),(7.9,41.7),(7.15,41.7),
+                           (7,40.7),(7,40.25)],'knob',24,False)
+            p.wheel(ix,h,[(7,40.25),(6.5,40.2),(5.95,39.15)],'oxide',24,False)
+            mask = p.wheel(ix,h,[(5.95,39.15),(5.95,39.22)],'shadow',24,False)
+            p.face(mask,'shadow')
             cid = 'aoa_'+state+'_lamp'
-            lamp = self.lamp(cid, (ix, h, 41), color, 'AOA_' + state.title())
-            if not offset:
-                lamp.wheel(ix, h, [(5, 41), (5, 41.6), (3, 41.6), (3, 41)], cid, 20, False)
+            lamp = self.lamp(cid, (ix,h,39.28), color, 'AOA_'+state.title())
+            shader = self.m[cid].node_tree.nodes['Principled BSDF'].inputs
+            shader['Emission Color'].default_value = shader['Base Color'].default_value
+            shader['Emission Strength'].default_value = .22
+            if offset:
+                s = 1 if offset>0 else -1
+                lamp.face(lamp.points((ix+x,h+s*z,39.29) for x,z in
+                    [(-4.9,2.95),(-2.7,2.95),(0,-.85),(2.7,2.95),(4.9,2.95),
+                     (0,-4.35)][::-s]),cid)
             else:
-                for i in (-1, 1):
-                    lamp.block(ix+2.25*i, h, 1.9, 7.7, 41, 41.5, cid, .4,
-                               angle=i*(37 if offset > 0 else -37))
+                lamp.wheel(ix,h,[(4.7,39.29),(2.75,39.29)],cid,24,False)
+            tint = 'Filter_'+color
+            self.m.setdefault(tint,enamel('AOA dome '+color,
+                {'green':(.025,.34,.10),'amber':(.65,.28,.008),'red':(.57,.015,.008)}[color],.115,.06,.27))
+            apex = p.wheel(ix,h,[(7,40.45),(6.65,41.7),(4.3,42.42)],tint,24,False)
+            p.face(apex,tint,True)
         for h in (iz-28, iz+28):
             self.screw(ix, h, 38, 1.6)
 
@@ -1023,7 +1058,7 @@ def build_front_main_panel(parent=None, *, batch=True, repeater=None):
     root.parent = parent
     root.location = (DESIGN_EYE_FRONT_M[0], MAIN_PANEL_Y_M, DESIGN_EYE_FRONT_M[2])
     materials = finishes()
-    backplate(root, materials)
+    backplate(root, materials, installed=bool(repeater))
     panel = Panel(root, materials)
     panel.instruments()
     panel.left_hardware()

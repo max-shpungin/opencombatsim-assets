@@ -200,6 +200,7 @@ def paint_atlas():
         elif key == 'screw':
             radius = np.hypot(x,z)
             depth += np.round(np.maximum(0,1-(radius/109)**2)*16)*.045
+            ink((radius>89)&(radius<99),(48,51,57),-.58)
             ink((abs(x)<75)&(abs(z)<14),(57,61,63),-.42)
             ink((abs(x)<14)&(abs(z)<75)&(abs(z)>=14),(57,61,63),-.42)
         elif key == 'latch':
@@ -367,6 +368,8 @@ class Batch:
 
     def block(self, center, size, key, radius=0, axis=1, front=None, *, corner_segs=5):
         """Extruded blank. Use a plain outline for concealed structure."""
+        if self.s.tandem and self.name.startswith(("CockpitTub","Glareshield")):
+            corner_segs = min(corner_segs,2)
         u,v = ((1,2),(0,2),(0,1))[axis]
         outline = rounded_outline(size[u]/2,size[v]/2,radius,corner_segs)
         self.plate(axis, center[axis]-size[axis]/2, center[axis]+size[axis]/2,
@@ -405,6 +408,12 @@ class Batch:
                   'screw',caps=(False,True))
 
     def flush_screw(self, center, axis, sign, r):
+        # The installed tub contains a countersunk sheet-metal land.
+        # Keep its full 16-sided external rim and bake the inner groove
+        # into the shared head tile, avoiding the concealed annular return.
+        if self.s.tandem:
+            self.turn(center,axis,[(0,r),(.38*sign,r*.9)],STEEL,16,'screw',caps=(False,True))
+            return
         # Rolled flange, dished steel head and relief-mapped slot.
         self.turn(center,axis,[(0,r),(.42*sign,r*.94),(.29*sign,r*.77)],
                   STEEL,16,'screw',caps=(False,True),bands={1:SHADOW})
@@ -535,12 +544,13 @@ def forebody(shell, s):
 def cover(shell, sign, seat, y, z, width, height, radius):
     """All inspection plates have flat skins and a separate rolled edge."""
     def outline(inset):
-        for u,v in rounded_outline(width/2-inset,height/2-inset,radius-inset,6):
+        for u,v in rounded_outline(width/2-inset,height/2-inset,radius-inset,3 if shell.s.tandem else 6):
             yield sign*(seat-inset),y+u,z+v
     # Returned rim surrounding the recessed skin, with a dark witness groove.
     def step(inset, depth):
         return [(sign*(seat-depth),v,w) for _,v,w in outline(inset)]
-    shell.loft([step(0,0),step(.8,1.9),step(2.2,1.9)],GRAY,cap=False)
+    profile = [step(0,0),step(2.2,1.9)] if shell.s.tandem else [step(0,0),step(.8,1.9),step(2.2,1.9)]
+    shell.loft(profile,GRAY,cap=False)
     _,face = shell.loft([step(2.2,1.9),step(3,1.6)],SHADOW,cap=False)
     shell.flat_faces.add(len(shell.faces))
     shell.face(face,'sheet')
@@ -589,16 +599,23 @@ def build_tub(s):
     shape = [(0,-857),(316,-857),(380,-824),(440,-695),(440,-236),
              (459,-236),(459,-700),(393,-838),(321,-876),(0,-876)]
     for sign,x in ((-1,CONSOLE_LEFT_X_M/MM),(1,CONSOLE_RIGHT_X_M/MM)):
-        shell.plate(1,aft,end,[(sign*u,z) for u,z in shape],GRAY)
+        if s.tandem and s.stations:
+            # Share the forward boundary with the taper. Cap only the aft end.
+            base,_ = shell.loft([[(sign*u,y,z) for u,z in shape]
+                                 for y in (aft,end)],GRAY,cap=False)
+            shell.face(base[::-1],GRAY)
+        else:
+            shell.plate(1,aft,end,[(sign*u,z) for u,z in shape],GRAY)
         if s.stations:
             shell.group = 'forward shell'
             # Carry the full lower U-section through the heel pans. Leave
             # the liner at full width beside the P-09 console rear corners.
             def section(w,y):
-                edge = rail_land(y,w)
+                edge = rail_land(y,w) - (2 if s.tandem else 0)
                 inner = max(edge+1,min(440,w-14))
                 profile = [(u*w/459,z) for u,z in shape[:3]]
-                profile += [(inner,-695),(inner,-236),(edge,-236),(edge,-224),(w,-224)]
+                land = -238 if s.tandem else -236
+                profile += [(inner,-695),(inner,land),(edge,land),(edge,-224),(w,-224)]
                 profile += [(u*w/459,z) for u,z in shape[6:]]
                 return [(sign*u,y,z) for u,z in profile]
             shell.loft([section(w,y) for w,y in wall],GRAY)
@@ -608,8 +625,11 @@ def build_tub(s):
         # FS 36231 continuous liner. Keep the service cards, latch and
         # lever bearing clear of the two flush, riveted access covers.
         shell.group = 'liner'
-        shell.plate(0,sign*435,sign*440,[(aft+12,-236),(liner_end,-236),
-                                        (liner_end,-505),(liner_end-6,-511),(aft+12,-511)],GRAY)
+        # The pressed liner turns into the shell beyond the trim flange.
+        top = -234 if s.tandem else -236
+        stop = liner_end-2 if s.tandem else liner_end
+        shell.plate(0,sign*435,sign*(442 if s.tandem else 440),
+                    [(aft+12,top),(stop,top),(stop,-505),(stop-6,-511),(aft+12,-511)],GRAY)
         for y in (201,603):
             cover(shell,sign,435,y,-433,152,126,15)
             for dy in (-62,62):
@@ -625,12 +645,13 @@ def build_tub(s):
                     (liner_end-10+drop,-270+drop),(BOW+10,-270+drop),
                     (BOW,-270),(aft+9,-270),(aft+5,-266))]
             shell.loft([trim_section(x,d) for x,d in
-                        ((425,1.25),(426.5,.32),(428,0),(435,0))],TRIM)
+                        ((425,1.25),(426.5,.32),(428,0),(437 if s.tandem else 435,0))],TRIM)
             for y in range(BOW,round(liner_end)-12,77):
                 flush_head(shell,sign,425,y,-249,3.35)
         else:
-            shell.plate(0,sign*425,sign*435,[(aft+5,-236),(end,-236),(end,-258),
-                        (end,-270),(aft+9,-270),(aft+5,-266)],TRIM)
+            stop = end-2 if s.tandem else end
+            shell.plate(0,sign*425,sign*(437 if s.tandem else 435),[(aft+5,-236),(stop,-236),(stop,-258),
+                        (stop,-270),(aft+9,-270),(aft+5,-266)],TRIM)
         shell.block((sign*434,(aft+17+liner_end)/2,-271.5),(2,liner_end-aft-17,3),SHADOW)
         # Shallow keeper inserts. Flush dark seats, no hidden back boxes.
         shell.group = 'keeper'
@@ -643,7 +664,11 @@ def build_tub(s):
         # corner is mitered clear of the rotating 26 mm knuckle.
         shell.group = 'rail end'
         if s.tandem:
-            shell.block((sign*439,(aft+end)/2,-230),(40,end-aft,12),TRIM)
+            # One sill per station. The sloped bridge owns Y -390..0.
+            y0 = aft if s.seat else 0
+            shell.loft([[(sign*x,y,z) for x,z in ((421,-236),(457,-236),
+                        (457,-229),(454,-226),(424,-226),(421,-229))]
+                        for y in (y0,end)],TRIM,cap=False,buried=(1,))
         for direction,stop in (() if s.tandem else ((-1,aft),(1,end))):
             plan = [(419,stop),(459,stop),(459,HINGE+direction*30),
                     (449,HINGE+direction*20),(449,HINGE+direction*16),
@@ -701,7 +726,7 @@ def build_tub(s):
             shell.group = 'rib'
             shell.loft([[(sign*(inner+dx+bevel*(5.5-dx)/4.9),y+dy,z)
                          for dx,dy in profile]
-                        for z,bevel in ((-839,1.5),(-837,0),(top-2,0),(top,1.5))],
+                        for z,bevel in (((-839,0),(top,0)) if s.tandem else ((-839,1.5),(-837,0),(top-2,0),(top,1.5)))],
                        GRAY,cap=False,closed=False)
             shell.group = 'fixed'
         # Heel pans have raised side lips and longitudinal wear channels.
@@ -721,7 +746,7 @@ def build_tub(s):
         shell.plate(1,aft+14,aft+46,[(sign*u,z) for u,z in (
             (390,-733),(390,-245),(397,-238),(417,-238),
             (424,-245),(424,-271),(434,-281),(434,-733))],TRIM)
-        shell.block((sign*415*scale,fore-29,-479),(50*scale,35,508),TRIM)
+        shell.block((sign*415*scale,fore-29,-479),((46 if s.tandem else 50)*scale,35,508),TRIM)
     if not s.tandem:
         shell.plate(2,-238,-224,[(-395,aft+14),(395,aft+14),(395,HINGE-13),
                              (389,HINGE-7),(389,HINGE+15),(382,HINGE+22),
@@ -732,6 +757,10 @@ def build_tub(s):
                (380,-824),(440,-695),(440,-225)]
     for y,direction in ((aft,1),(fore,-1)):
         k = scale if direction<0 else 1
+        if s.tandem:
+            k *= 444/440
+            y += 4*direction
+            section[0],section[-1] = (-440,-227),(440,-227)
         shell.plate(1,y,y+direction*14,[(x*k,z) for x,z in section],GRAY)
         # Behind the seat the pressure diaphragm is flat. Only the
         # forward footwell exposes the pressed returns and access skins.
@@ -874,7 +903,7 @@ def rear_glareshield(s):
                 (end,min(-132,z-5)),(end,min(-132,z-5)-9),(PLANE+22,z-10),
                 (y+12,z-11),(y+5,z-11),(y+1,z-9))]
         cowl.loft([station(x,z) for x,z in path],BLACK)
-        for row in (4,10):
+        for row in ((4,) if s.tandem else (4,10)):
             sections = []
             for x,z in path:
                 y = PLANE-86+44*(x/412)**2
@@ -903,7 +932,7 @@ def rear_glareshield(s):
     return cowl.emit()
 
 
-def arch(body, profiles, key, steps=40, *, buried=()):
+def arch(body, profiles, key, steps=40, *, buried=(), sill=SILL, caps=True):
     """A common half ellipse for all meeting bows, gaskets and glazing stations."""
     sections = []
     for i in range(steps+1):
@@ -915,8 +944,8 @@ def arch(body, profiles, key, steps=40, *, buried=()):
                 return w
             weight = max(0,1-min(i,steps-i)/2)**2
             return w+(421+.30*(w-392)-w)*weight
-        sections.append([(width(y,w)*cos(a),y,SILL+h*sin(a)) for y,w,h in profiles])
-    body.loft(sections,key,buried=buried)
+        sections.append([(width(y,w)*cos(a),y,sill+h*sin(a)) for y,w,h in profiles])
+    body.loft(sections,key,cap=caps,buried=buried)
 
 
 def glazing(body, stations):
@@ -946,17 +975,17 @@ def build_windscreen(s):
     bow = Batch(s,'WindscreenBow_'+s.suffix)
     bow.group = 'bow seal'
     arch(bow,[(JOINT,401,360),(JOINT,441,roof(JOINT)),(559,441,roof(559)),
-              (559,401,360)],RUBBER)
+              (559,401,360)],RUBBER,caps=not s.tandem)
     bow.group = 'fixed'
     # Edge k joins section points k-1 and k. Omit the mating strips
     # between the metal crown, black facing and rubber. Coincident
     # grey/black triangles otherwise alternate at grazing angles.
     arch(bow,[(559,401,360),(559,441,roof(559)),(572,441,roof(572)),
-              (585,441,roof(585)),(585,398,354),(568,398,354)],GRAY,buried=(0,1,4,5))
+              (585,441,roof(585)),(585,398,354),(568,398,354)],GRAY,buried=(0,1,4,5),caps=not s.tandem)
     arch(bow,[(559,401,360),(568,398,354),(585,398,354),(582,392,349),
-              (566,392,349)],BLACK,buried=(1,2))
+              (566,392,349)],BLACK,buried=(1,2),caps=not s.tandem)
     arch(bow,[(585,398,354),(585,441,roof(585)),(BOW,441,RISE),
-              (BOW,415,371)],RUBBER,buried=(1,))
+              (BOW,415,371)],RUBBER,buried=(1,),caps=not s.tandem)
     bow.group = 'windscreen'
     windscreen_skin(bow,s.stations)
     bow.group = 'base seal'
@@ -980,22 +1009,33 @@ def build_windscreen(s):
                     z = tip+(z-tip)*u*u*(3-2*u)
                 row.append((side*x,y,SILL+z))
             runs.append(row)
-        rings = bow.loft(runs,key,buried=(6,) if key==RUBBER else (1,))
+        # The tub closes the underside and the bow closes both returns.
+        buried = (6,7) if key==RUBBER else (0,1)
+        rings = bow.loft(runs,key,cap=not s.tandem,
+                         buried=buried if s.tandem else (6,) if key==RUBBER else (1,))
         if key==RUBBER:
             bow.inner_bead = [row[:4] for row in rings]
     bow.group = 'shoe'
     for sign in (-1,1):
-        bow.plate(1,JOINT,BOW,[(sign*u,z) for u,z in
-                  ((419,-224),(459,-224),(459,-220),(457,-218),(421,-218),(419,-220))],BLACK)
+        outline = [(sign*u,z) for u,z in
+                   ((419,-224),(459,-224),(459,-220),(457,-218),(421,-218),(419,-220))]
+        if s.tandem:
+            # The shoe closes the arch bases. The sill covers the front end.
+            aft,_ = bow.loft([[(x,y,z) for x,z in outline] for y in (JOINT,BOW)],
+                              BLACK,cap=False)
+            bow.face(aft[::-1],BLACK)
+        else:
+            bow.plate(1,JOINT,BOW,outline,BLACK)
     return bow
 
 
-def mirrors(canopy):
+def mirrors(canopy, arch_y=530, sill=SILL, land=(399,358)):
     # The long axis follows the cheek. Yaw around vertical first so the
     # inward cant is independent of the tilt of each teardrop in elevation.
+    start = len(canopy.points)
     cant, tilt = radians(16.5), radians(33.5)
     for sign in (-1,1):
-        centre = Vector((sign*408*cos(radians(31.5)),486,SILL+365*sin(radians(31.5))))
+        centre = Vector((sign*(land[0]+9)*cos(radians(31.5)),486,sill+(land[1]+7)*sin(radians(31.5))))
         lateral = Vector((sign*cos(cant),-sin(cant),0))
         back = Vector((sign*sin(cant),cos(cant),0))
         across = lateral*cos(tilt)+Vector((0,0,sin(tilt)))
@@ -1031,7 +1071,7 @@ def mirrors(canopy):
         # (399 x 358 at Y 536..548), not on the ideal ellipse between
         # its vertices. Both flat lands run from 536 to 545 mm.
         for j in (5,8):
-            a,b = [Vector((sign*399*cos(i*pi/40),0,SILL+358*sin(i*pi/40)))
+            a,b = [Vector((sign*land[0]*cos(i*pi/40),0,sill+land[1]*sin(i*pi/40)))
                    for i in (j,j+1)]
             mid = (a+b)*.5
             tangent = (b-a).normalized()
@@ -1063,7 +1103,7 @@ def mirrors(canopy):
                 for i in range(20):
                     a = tau*i/20
                     yield (pin+Vector((0,y,0))+tangent*(r*sin(a))+
-                           inward*max(-4.5 if y>=535 else -8,r*cos(a)))
+                           inward*max(-4.85 if y>=535 else -8,r*cos(a)))
             canopy.group = 'swivel'
             cup = canopy.loft([socket(y,r) for y,r in (
                 (525.5,5.9),(525.5,6.9),(526.4,7.7),(529,7.7),(535,7.5),(537.4,6.6))],
@@ -1085,6 +1125,7 @@ def mirrors(canopy):
             # Bury the entire oblique root inside the boss, including the
             # high side of the upper stalk where the yaw is most apparent.
             anchor = base+back*14
+            assert (anchor-centre).dot(back)-5.2>6, "Stalk inside silvering"
             ball = pin+Vector((0,524.5,0))
             axis = (ball-anchor).normalized()
             u = axis.cross(along).normalized()
@@ -1096,19 +1137,27 @@ def mirrors(canopy):
             canopy.loft([stem(anchor,5.2),stem(ball-axis*7,4.1),stem(ball-axis*3,4.1)],
                          SHADOW,cap=False)
             canopy.group = 'frame'
+    for point in canopy.points[start:]:
+        point.y += arch_y-530
 
 
-def build_canopy(s, shell):
-    pivot = (0,HINGE,SILL)
-    lid = Batch(s,'Clamshell_'+s.suffix,pivot)
+def front_arch(lid):
     lid.group = 'moving seal'
+    # A sloped return makes line contact at the crown of the fixed seal.
+    stop = JOINT-2 if lid.s.tandem else JOINT
     arch(lid,[(535,407,366),(535,441,roof(535)),(JOINT,441,roof(JOINT)),
-              (JOINT,401,360),(540,401,360)],RUBBER,buried=(0,1))
+              (stop,401,360),(540,401,360)],RUBBER,buried=(0,1))
     lid.group = 'frame'
     arch(lid,[(530,415,375),(530,441,roof(530)),(535,441,roof(535)),
               (535,407,366)],RUBBER,buried=(0,3))
     arch(lid,[(530,415,375),(531,403,361),(536,399,358),(548,399,358),
               (548,401,360),(540,401,360),(535,407,366)],BLACK,buried=(0,5,6))
+
+
+def build_canopy(s, shell):
+    pivot = (0,HINGE,SILL)
+    lid = Batch(s,'Clamshell_'+s.suffix,pivot)
+    front_arch(lid)
     arch(lid,[(HINGE,425,393),(HINGE,448,422),(-294,451,427),(-256,452,433),
               (-249,448,429),(-249,416,399),(-256,414,395)],GRAY)
     arch(lid,[(-250,418,400),(-250,449,430),(-244,447,428),(-244,420,403)],RUBBER)
@@ -1219,24 +1268,24 @@ def build_compass(s, bow):
         bow.screw((u,570,h),r=3.6)
     bow.group = 'compass placard'
     u,y,h = COMPASS_LIGHT
-    bow.block((u,y+1,h),(27,2,52),GRAY,1.8,1,'light')
+    bow.block((u,y+1.1,h),(27,2.2,52),GRAY,1.8,1,'light')
 
     # A single rear can with an alloy band. Keep the case behind the
     # dial narrow enough for an uninterrupted lightplate on its right.
     bow.group = 'compass housing'
     bow.turn((x,0,z),1,[(570,32),(584,32),(610,32),(630,32),(638,29),(642,24)],
              SHADOW,32,caps=(False,True),bands={1:ALLOY})
-    bow.block((x,564.5,z),(71,11,75),BLACK,8,corner_segs=7)
+    bow.block((x,564.6,z),(71,11.2,75),BLACK,8,corner_segs=7)
     for du in (-28,28):
         for dh in (-30,30):
             bow.turn((x+du,559,z+dh),1,[(0,4.2),(-2,4.2)],SHADOW,caps=(False,True))
             bow.screw((x+du,557,z+dh),r=3)
     bow.turn((x,0,z),1,[(559,34),(553,34),(551.75,33.66),(550.84,32.75),
                         (550.5,31.5)],GRIP,48,caps=(False,True))
-    bow.block((x,549,z),(53,3,36),BLACK,6,1,'card')
+    bow.block((x,549.15,z),(53,3.3,36),BLACK,6,1,'card')
     bow.face(bow.ring([(x+u,547.35,z+v) for u,v in rounded_outline(26,17,5.5,5)]),'glass')
     for sign in (-1,1):
-        bow.block((x,546.5,z+sign*21),(48,8,5),BLACK,2)
+        bow.block((x,546.65,z+sign*21),(48,8.3,5),BLACK,2)
         for dx in (-19,19):
             bow.screw((x+dx,542.5,z+sign*21),r=2.2)
     # Reuse the exact MS24523 assembly. Bake its face-down orientation into
@@ -1262,7 +1311,11 @@ def build_canopy_lever(s, mount):
     y,z = (496,-398) if s.seat else (433,-444)
     mount.group = 'lever bearing'
     # One stepped pedestal, with a bright journal terminating at the hub.
-    mount.turn((0,y,z),0,[(435,20),(428,20),(426.6,19.5),(425.5,18.2),
+    if s.tandem:
+        mount.turn((0,y,z),0,[(435,20),(427,20),(423,15),(418,14),(418,10),(414,10)],
+                   SHADOW,24,caps=(False,False),bands={4:STEEL})
+    else:
+        mount.turn((0,y,z),0,[(435,20),(428,20),(426.6,19.5),(425.5,18.2),
                           (424,15.6),(423,15),(419,15),(418,14),(418,10),
                           (414,10)],SHADOW,32,caps=(False,False),bands={8:STEEL})
     mount.group = 'fixed'
@@ -1323,7 +1376,7 @@ def build_canopy_lever(s, mount):
             dy *= .32
         rings.append([Vector((x,gy+dy+a*cos(i*tau/10),gz+dz+b*sin(i*tau/10)))*MM
                       for i in range(10)])
-    obj = loft_station_profiles('PalmBlank',rings,subd_levels=1)
+    obj = loft_station_profiles('PalmBlank',rings,subd_levels=0 if s.tandem else 1)
     ids = handle.ring(v.co/MM for v in obj.data.vertices)
     for f in obj.data.polygons:
         handle.face([ids[i] for i in f.vertices],GRIP)
@@ -1421,6 +1474,10 @@ def build_tub_canopy_pedals(parent=None, *, seat_id=0, aft_m=-.37, forward_m=Non
     s = Station(parent,seat_id,aft_m,forward_m,mats or materials(scratch))
     s.tandem = tandem
     s.stations = screen_stations(s.forward) if enclosure else []
+    if tandem:
+        # Straight deck bays use their shared boundary chords. Preserve
+        # all coaming and peripheral contact stations at the pressure bow.
+        s.stations = [t for t in s.stations if t not in (.30,.42,.54,.71,.83,.92,.973,.997)]
     build_tub(s)
     build_glareshield(s)
     support = Batch(s,'SillFittings_'+s.suffix)

@@ -1,9 +1,9 @@
 {
   "engine": "5.9.0-61469031+++UE5+Release-5.9",
-  "sha256": "a03e8b85338384d7ae4b8fc52aa0cc9ff7585a9f6656f176aa21d025504a4a20",
+  "sha256": "e6c1efa17bb77f6beb4ea5317c8ed6a011c3f8c45928a05186236a3becd591e6",
   "method": "InterchangeManager.import_scene",
-  "actors": 446,
-  "source_nodes": 445,
+  "actors": 447,
+  "source_nodes": 446,
   "errors": [],
   "bindings": {
     "ale40_chaff_knob": {
@@ -2202,10 +2202,10 @@
         56
       ],
       "web": {
-        "png_sha256": "23eb71bb17ffb5b5dc0e3e27ed0c3dd6e79a12f4348c30577279b54d194413c1"
+        "png_sha256": "53deb832dc2ccf0ff417f34fae8235c7766ee820c20d4d60a596308147c475bc"
       },
       "ue": {
-        "png_sha256": "15031351616538e8272591c127e8c4a41cb45fe4c301a0a38576e8035b2b979d"
+        "png_sha256": "784dd31800f9e20fa9469c58237e6440cd26a14dab0ed6d6a536feb2af4f47be"
       }
     },
     "wso": {
@@ -2224,10 +2224,10 @@
         56
       ],
       "web": {
-        "png_sha256": "a14fb182bce7b54356bff4a28325c78af3fe27fda0551df631b0b4d7a2ea795d"
+        "png_sha256": "77efaa82bf04df447882a42d44a07ba91e81f831336a75a0f310f982c00f5396"
       },
       "ue": {
-        "png_sha256": "fbdf4bfae976e29a969c19dcf75d1700185d0c6f4dba977f9a878d583dd6845d"
+        "png_sha256": "21fd504972fc31b1fc070f1087962f863156c285efe3c138bbd6813f53776109"
       }
     },
     "hero": {
@@ -2246,10 +2246,10 @@
         52
       ],
       "web": {
-        "png_sha256": "15d0a2138821501b2584995905d6bbb46a9b62922a3334ea27f6235531c0e666"
+        "png_sha256": "7042ea667c2a55fd8e3d23d6a24692b28f80d52723b3395fd2dd74ec89cdf660"
       },
       "ue": {
-        "png_sha256": "e157d50d5b5f2aec534981e8a3c4ab2665487e9cbd2cfe576d34d2a3f0894e7d"
+        "png_sha256": "494afd20c3239712e59b966339d4efb1d1ca9bb01ff5832af0da895e113f2ff2"
       }
     },
     "groove": {
@@ -2268,12 +2268,12 @@
         50
       ],
       "web": {
-        "png_sha256": "17d6c817c38ba30780d67f9e16332cca6d4895bea87c82184cce5ccd50fd1017",
+        "png_sha256": "cf36a2cf6f35690e773e214ac31d5b1d4198b88ff8446eae855dff84a0e2fd1c",
         "upper": 25.5,
         "lower": 54.14
       },
       "ue": {
-        "png_sha256": "0ab76d7af0d80cdbcfb94f25ad3dbf72c63e3e00fc1808641df32ae2bd292b83",
+        "png_sha256": "37a00f611a9cc40d97fa78364c69791b8c2bd9fb8448a4ca776bf92bd2dbc4ad",
         "upper": 1.94,
         "lower": 84.29
       }
@@ -2298,6 +2298,33 @@
   "clearance": {
     "method": "BVHTree mesh overlap before fixed batching. Rest seats, one-degree sweeps, simultaneous pitch and roll.",
     "exclusions": "Mounted bearings, stick boot socket, throttle gates, hinge pins and closed canopy sealing faces.",
+    "flap_fit": {
+      "Front": {
+        "mount_gap_mm": 0.0,
+        "land_samples": 360,
+        "radius_mm": [
+          12.44,
+          12.5
+        ]
+      },
+      "Rear": {
+        "mount_gap_mm": 0.0,
+        "land_samples": 360,
+        "radius_mm": [
+          12.44,
+          12.5
+        ]
+      }
+    },
+    "closed_canopy": {
+      "triangles": 22737,
+      "overlaps": {},
+      "first_mm": {}
+    },
+    "full_forward_pedestal_gap_min_mm": {
+      "Front": 127.285,
+      "Rear": 127.285
+    },
     "poses": {
       "EjectionSeat_Front": 1,
       "front_stick_pitch_roll": 575,
