@@ -4,20 +4,20 @@
   "title": "Production F-5E Cockpit Tub, Glareshield, Flush-Sealed Canopy, Compass, Lever & NORTHROP Pedals",
   "asset_class": "cockpit",
   "branch": "proto/p-10a",
-  "base_main_sha": "6492178",
-  "completed_utc": "2026-12-17T22:47:02+00:00",
+  "base_main_sha": "004f67c",
+  "completed_utc": "2026-12-18T00:26:47+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html",
-  "review_packet_bytes": 9177087,
-  "summary": "Centered one compass card, flattened the access covers, capped the sill tubes and trimmed the hinge rails. Corrected heel-pan rivets, fitted stepped pedal collars and softened NORTHROP wear.",
-  "owner_notes": "The card clears each sill pad by 45 mm. All 104 cover face triangles have planar normals. Both heel pans map at 2.826 pixels per mm in both directions. The hinge collars cleared 39 poses. All 1,110 motion checks passed against P-08 and P-09 with only intended static console seating contacts. Tandem clearance remains 20 mm. The windscreen, mirror mounts and console ribs are unchanged. All seven controls and keyboard flight worked in offline WebGL2. Use Card, Cover, Sill, Heel pan and Pivot for inspection. No physical headset or UE5 test was performed.",
+  "review_packet_bytes": 8617715,
+  "summary": "Fixed global 45-deg block shading, compass LIGHT overlap and bracket step, bow-sill-glareshield junction, lever hub, pedal trunnions, under-console rib seating, and heel-pan wear and lips",
+  "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_tub_canopy_pedals",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 - Cockpit tub, canopy and pedals",
     "primary_file": "f5e_tub_canopy_pedals.glb",
-    "file_bytes": 2381232,
+    "file_bytes": 2163872,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -115,7 +115,7 @@
           "control_id": "canopy_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 1004
+          "triangle_count": 1708
         },
         {
           "name": "Clamshell_Front",
@@ -145,7 +145,7 @@
           "control_id": "front_canopy_clamshell",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 9470
+          "triangle_count": 7562
         },
         {
           "name": "Clamshell_Front",
@@ -235,14 +235,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 5806
+          "triangle_count": 4990
         },
         {
           "name": "CompassLight_Front",
           "translation": [
-            0.31699997,
-            -0.051999997,
-            -0.5578
+            0.312,
+            -0.053,
+            -0.56380004
           ],
           "rotation": [
             0.0,
@@ -295,7 +295,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2340
+          "triangle_count": 2516
         },
         {
           "name": "Brake_Front_l",
@@ -355,7 +355,7 @@
           "control_id": "front_rudder_pedal_l",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 628
+          "triangle_count": 672
         },
         {
           "name": "Brake_Front_r",
@@ -415,7 +415,7 @@
           "control_id": "front_rudder_pedal_r",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 628
+          "triangle_count": 672
         },
         {
           "name": "SillFittings_Front",
@@ -445,7 +445,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1276
+          "triangle_count": 2704
         },
         {
           "name": "WindscreenBow_Front",
@@ -475,7 +475,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 4466
+          "triangle_count": 4034
         },
         {
           "name": "WindscreenBow_Front",
@@ -505,11 +505,11 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 1966
+          "triangle_count": 1982
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 29956,
+      "total_triangles": 29212,
       "texture_count": 3,
       "max_texture_dim": 2048,
       "node_names": [

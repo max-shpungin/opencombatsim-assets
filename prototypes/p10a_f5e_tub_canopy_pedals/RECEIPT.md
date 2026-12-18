@@ -1,17 +1,14 @@
 # Prototype Completion Receipt — P-10A: Production F-5E Cockpit Tub, Glareshield, Flush-Sealed Canopy, Compass, Lever & NORTHROP Pedals
 
 - **Status**: `completed`
-- **Branch**: `proto/p-10a` (base `main` @ `6492178`)
-- **Completed (UTC)**: `2026-12-17T22:47:02+00:00`
+- **Branch**: `proto/p-10a` (base `main` @ `004f67c`)
+- **Completed (UTC)**: `2026-12-18T00:26:47+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (8962.0 KB)
+- **Review Packet**: `prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html` (8415.7 KB)
 
 ## Plain-English Summary
-Centered one compass card, flattened the access covers, capped the sill tubes and trimmed the hinge rails. Corrected heel-pan rivets, fitted stepped pedal collars and softened NORTHROP wear.
-
-## Owner Notes & Findings
-The card clears each sill pad by 45 mm. All 104 cover face triangles have planar normals. Both heel pans map at 2.826 pixels per mm in both directions. The hinge collars cleared 39 poses. All 1,110 motion checks passed against P-08 and P-09 with only intended static console seating contacts. Tandem clearance remains 20 mm. The windscreen, mirror mounts and console ribs are unchanged. All seven controls and keyboard flight worked in offline WebGL2. Use Card, Cover, Sill, Heel pan and Pivot for inspection. No physical headset or UE5 test was performed.
+Fixed global 45-deg block shading, compass LIGHT overlap and bracket step, bow-sill-glareshield junction, lever hub, pedal trunnions, under-console rib seating, and heel-pan wear and lips
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

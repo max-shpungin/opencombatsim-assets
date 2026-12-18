@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parents[1]/'tools/blender'))
 from f5e_cockpit.tub_canopy_pedals import (build_tub_canopy_pedals, MM, GRIP, BOW,
                                             RUN, SILL, JOINT, HALF_SPAN, NOSE_RADIUS, PAN_PPM,
-                                            roof, footprint)
+                                            COMPASS_LIGHT, PLANE, roof, footprint)
 from ocs_mil_std import ASSET_COPYRIGHT
 
 
@@ -192,8 +192,62 @@ def verify_closeups(s):
     pads = [p for p in points(tub,'sill pad') if p.x<0]
     lo,hi = min(p.y for p in card),max(p.y for p in card)
     gap = min(max(lo-p.y,p.y-hi) for p in pads)
-    assert gap>=15 and hi<197, gap
+    assert gap>=45 and hi<197, gap
     print('Card count 1, minimum sill pad clearance mm',round(gap,2))
+
+    # The lightplate and its legends must clear the housing in projection
+    # as well as in space. Test both eyes and a modest lateral lean.
+    bow = bodies['WindscreenBow_Front']
+    case = points(bow,'compass housing')
+    placard = points(bow,'compass placard')
+    gap = min(p.x for p in placard)-max(p.x for p in case)
+    assert gap>=8, gap
+    u,y,z = COMPASS_LIGHT
+    for eye in (-65,0,65):
+        silhouette = max(eye+(p.x-eye)*y/p.y for p in case)
+        assert u-11-silhouette>=2, silhouette
+    assert abs(bodies['CompassLight_Front'].pivot.x-u)<.01
+    frame = BVHTree.FromPolygons(bow.points,faces(bow,'fixed'))
+    foot = {tuple(p) for p in points(bow,'compass flange') if p.y==580
+            and frame.find_nearest(p)[3]<.001}
+    assert len(foot)==5, foot
+    print('Compass plate clearance mm',round(gap,2),'bracket contacts',len(foot))
+
+    assert abs(max(p.y for p in points(tub,'liner'))-PLANE)<.001
+    for tag in ('keeper','sill pad'):
+        assert max(p.y for p in points(tub,tag))<BOW
+    rail_seat = BVHTree.FromPolygons(tub.points,faces(tub,'rail end'))
+    for p in points(bow,'shoe'):
+        assert 419<=abs(p.x)<=459 and JOINT<=p.y<=BOW
+        if p.z==-224:
+            assert rail_seat.find_nearest(p)[3]<.001
+    skirt = points(bodies['Glareshield_Front'],'skirt')
+    assert max(p.z for p in skirt)==SILL
+    land = BVHTree.FromPolygons(tub.points,faces(tub,'forward shell'))
+    for p in skirt:
+        if p.z==-236 and abs(p.x)>425:
+            assert land.find_nearest(p)[3]<.001
+    flange = BVHTree.FromPolygons(tub.points,faces(tub,'console flange'))
+    tops = {tuple(p) for p in points(tub,'rib') if p.z==-591}
+    assert len(tops)==8*8
+    up = Vector((0,0,1))
+    for p in tops:
+        hit = flange.ray_cast(Vector(p)-up,up,2)[0]
+        assert hit is not None and abs(hit.z-p[2])<.001, (p,hit)
+    lips = points(tub,'pan lip')
+    for x in (-261.5,-90.5,90.5,261.5):
+        ys = [p.y for p in lips if abs(p.x-x)==2]
+        assert (min(ys),max(ys))==(169,847)
+    print('Clearances verified for both shoes, skirt, eight ribs and four full pan lips')
+
+    # The forged shoulder shares the hub's cutout loop, with each of
+    # its twenty edges belonging to exactly two faces.
+    lever = bodies['CanopyHandle_Front']
+    def edges(group):
+        return {tuple(sorted((f[j-1],v))) for f in faces(lever,group) for j,v in enumerate(f)}
+    shoulder = edges('hub') & edges('shoulder')
+    assert len(shoulder)==20
+    assert all(sum(a in f and b in f for f in lever.faces)==2 for a,b in shoulder)
 
     # Test split loop normals after the planar faces have been triangulated.
     mesh = tub.obj.data
@@ -216,7 +270,8 @@ def verify_closeups(s):
                 density = 2048*(tex[k].uv-tex[prev].uv).length/((a-b).length/MM)
                 assert abs(density-PAN_PPM)<.001, density
                 samples += 1
-    assert count==sum(len(tub.faces[i])-2 for i in tub.flat_faces)>0 and samples>0
+    assert len(tub.flat_faces)==10
+    assert count==sum(len(tub.faces[i])-2 for i in tub.flat_faces) and samples>0
     print('Flat sidewall triangles',count,'heel pan UV edges',samples,'px/mm',round(PAN_PPM,4))
 
     shell = bodies['SillFittings_Front']
@@ -297,7 +352,7 @@ def verify(s):
     # Signs at the actual tip, palm pad, free edge and pedal trunnion.
     for cid,point,axis,sign in [('front_canopy_clamshell',(0,552,180),2,1),
                                 ('canopy_lever',closed,1,-1),
-                                ('compass_light_sw',(317,540,-52),2,1),
+                                ('compass_light_sw',(COMPASS_LIGHT[0],540,COMPASS_LIGHT[2]),2,1),
                                 ('front_rudder_pedal_l',(-176,840,-741),1,1),
                                 ('front_toe_brake_l',(-176,860,-595),1,1)]:
         b = controls[cid]

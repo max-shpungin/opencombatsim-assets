@@ -17,7 +17,9 @@ VIEWS = {'hero':'Interior', 'pilot':'Pilot eye', 'shell':'Canopy',
          'nose':'Windscreen', 'plan':'Top', 'side':'Profile', 'seal':'Seal',
          'pin':'Hinge', 'compass':'Compass', 'lever':'Handle', 'pedals':'Pedals', 'toe':'Casting',
          'mount':'Clamps', 'liner':'Liner', 'ribs':'Ribs', 'seam':'Recess',
-         'chart':'Card', 'cover':'Cover', 'aft':'Sill', 'pan':'Heel pan', 'bar':'Pivot'}
+         'chart':'Card', 'cover':'Cover', 'aft':'Sill', 'pan':'Heel pan', 'bar':'Pivot',
+         'port':'Left bow', 'stbd':'Right bow', 'hub':'Hub', 'lug':'Trunnion',
+         'web':'Lower cover', 'lip':'Pan rails'}
 CAMERAS = """
     // Positions and targets in glTF metres. The eye is the station datum.
     const poses = {
@@ -29,7 +31,7 @@ CAMERAS = """
       side: [[-4,-.3,-.486],[0,-.3,-.486],21],
       seal: [[-.107,.026,-.067],[-.317,.009,-.53],40],
       pin: [[.622,-.137,.384],[.44,-.205,.301],33],
-      compass: [[.184,-.04,-.34],[.29,-.042,-.567],35],
+      compass: [[.202,-.047,-.377],[.29,-.045,-.568],34],
       lever: [[.052,-.251,-.421],[.416,-.37,-.426],39],
       pedals: [[.006,-.473,-.331],[0,-.696,-.84],44],
       toe: [[-.257,-.53,-.465],[-.176,-.676,-.84],35],
@@ -41,7 +43,13 @@ CAMERAS = """
       cover: [[-.202,-.329,-.069],[-.434,-.433,-.202],35],
       aft: [[.268,-.102,.151],[.409,-.216,.277],33],
       pan: [[-.176,-.5,-.472],[-.176,-.849,-.495],44],
-      bar: [[-.15,-.746,-.54],[-.176,-.791,-.838],36]
+      bar: [[-.15,-.746,-.54],[-.176,-.791,-.838],36],
+      port: [[-.159,-.167,-.351],[-.425,-.225,-.6],32],
+      stbd: [[.172,-.313,-.382],[.429,-.208,-.61],32],
+      hub: [[.256,-.382,-.345],[.407,-.432,-.433],25],
+      lug: [[-.006,-.726,-.709],[-.08,-.827,-.84],28],
+      web: [[-.022,-.71,-.037],[.286,-.706,-.16],45],
+      lip: [[.014,-.369,-.477],[-.176,-.847,-.507],62]
     };
     const [eye,target,lens] = poses[preset];
     const delta = eye.map((n,i) => n-target[i]);
@@ -264,8 +272,9 @@ def adapt(html):
         head.innerHTML = `<span class="ctrl-id">${name}</span><span class="ctrl-meta">${Math.abs(ctrl.range_deg)}°</span>`;
 """)
     change('state.selectedControlId = ctrl.control_id;',"""
-          const retain = view==="shell" && ["seal","pin","nose","plan","side","mount","aft"].includes(state.camPreset)
-            || id.endsWith("_l") && ["pedals","toe","bar","pan"].includes(state.camPreset);
+          const retain = view==="shell" && ["seal","pin","nose","plan","side","mount","aft","port","stbd"].includes(state.camPreset)
+            || view==="lever" && state.camPreset==="hub"
+            || id.endsWith("_l") && ["pedals","toe","bar","pan","lip","lug"].includes(state.camPreset);
           if (!retain && state.camPreset!==view) applyCameraPreset(view);
           state.selectedControlId = id;""")
     change('["OFF / 0", "ON / 1"]','id==="canopy_lever" ? ["Closed","Open"] : ["Off","On"]')
