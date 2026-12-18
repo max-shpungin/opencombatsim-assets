@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "task": "P-05",
+  "status": "PASS",
+  "engine": "5.9.0",
+  "ffi_sha256": "50946ae7b3add3fe961ed9a970023812681cc63012a0f90e855b91daed3ae8a8",
+  "fixture": {
+    "file": "f5e_gear_flap_panel.glb",
+    "sha256": "785489f49e99f01a726d84e6b143194fa2e83390587b964427a80a838c24e808",
+    "control": {
+      "ocs_control_id": "gear_handle",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0,
+      "ocs_axis": "x",
+      "ocs_range_deg": 42.0
+    },
+    "lamps": [
+      "gear_down_lamp_n",
+      "gear_down_lamp_l",
+      "gear_down_lamp_r"
+    ],
+    "triangles": {
+      "gear_handle": 4748,
+      "gear_down_lamp_n": 306,
+      "gear_down_lamp_l": 306,
+      "gear_down_lamp_r": 306
+    }
+  },
+  "manifest": "data/theaters/fulda_corridor_ci/TheaterManifest.toml",
+  "preset": 0,
+  "seed": 2026801,
+  "seat_claim_tick": 1,
+  "method": {
+    "input": "UE visibility ray against the P-02 lever triangles. DispatchOnClicked sends a left click.",
+    "command": "ocs_unified_sim_actuate_switch queues ActuateSwitch for the next tick.",
+    "ticks": "Count successful steps from creation. Target tick is inferred from the next-tick ABI contract.",
+    "lever": "get_switch drives relative UE pitch in degrees, zero at the authored down stop.",
+    "lamps": "get_cockpit_gauges.gear_down drives three point lights together. Mask bits 0/1/2 are nose/left/right.",
+    "timing": "Unpaced CPU microseconds from ray start through component readback, including queued poll and one Rust step. No GPU or display time."
+  },
+  "summary": {
+    "clicks": 12,
+    "misses": 1,
+    "latency_ticks": 1,
+    "premature_changes": 0,
+    "median_us": 1550.749,
+    "max_us": 6057.799
+  },
+  "events": [
+    {
+      "trial": 0,
+      "tick_before": 1,
+      "tick_after": 2,
+      "sim_hash": "c094fa3568b93230",
+      "callbacks": 0,
+      "triangle": null,
+      "impact_cm": null,
+      "command": null,
+      "before": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "after_callback": {
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "queued": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "applied": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "pick_us": 74.301,
+      "total_us": 19207.202
+    },
+    {
+      "trial": 1,
+      "tick_before": 2,
+      "tick_after": 3,
+      "sim_hash": "44c49417ad64688f",
+      "callbacks": 1,
+      "triangle": 1168,
+      "impact_cm": [
+        -3.4884786,
+        0.0,
+        1.2977323
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 3,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 1
+          }
+        }
+      },
+      "before": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "after_callback": {
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "queued": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "applied": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "pick_us": 137.098,
+      "total_us": 4428.498
+    },
+    {
+      "trial": 2,
+      "tick_before": 3,
+      "tick_after": 4,
+      "sim_hash": "44a7661987b3485a",
+      "callbacks": 1,
+      "triangle": 1757,
+      "impact_cm": [
+        -3.4793101,
+        0.0,
+        -2.0638105
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 4,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 0
+          }
+        }
+      },
+      "before": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "after_callback": {
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "queued": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "applied": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "pick_us": 45.899,
+      "total_us": 4323.598
+    },
+    {
+      "trial": 3,
+      "tick_before": 4,
+      "tick_after": 5,
+      "sim_hash": "fae40ca2d5434881",
+      "callbacks": 1,
+      "triangle": 1168,
+      "impact_cm": [
+        -3.4884786,
+        0.0,
+        1.2977323
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 5,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 1
+          }
+        }
+      },
+      "before": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "after_callback": {
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "queued": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "applied": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "pick_us": 47.699,
+      "total_us": 4449.099
+    },
+    {
+      "trial": 4,
+      "tick_before": 5,
+      "tick_after": 6,
+      "sim_hash": "fff966d423d23a75",
+      "callbacks": 1,
+      "triangle": 1757,
+      "impact_cm": [
+        -3.4793101,
+        0.0,
+        -2.0638105
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 6,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 0
+          }
+        }
+      },
+      "before": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "after_callback": {
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "queued": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "applied": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "pick_us": 54.799,
+      "total_us": 5163.2
+    },
+    {
+      "trial": 5,
+      "tick_before": 6,
+      "tick_after": 7,
+      "sim_hash": "e5f58a11b9b5769b",
+      "callbacks": 1,
+      "triangle": 1168,
+      "impact_cm": [
+        -3.4884786,
+        0.0,
+        1.2977323
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 7,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 1
+          }
+        }
+      },
+      "before": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "after_callback": {
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "queued": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "applied": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "pick_us": 45.501,
+      "total_us": 1502.7
+    },
+    {
+      "trial": 6,
+      "tick_before": 7,
+      "tick_after": 8,
+      "sim_hash": "7ed489eb00b6ffb6",
+      "callbacks": 1,
+      "triangle": 1757,
+      "impact_cm": [
+        -3.4793101,
+        0.0,
+        -2.0638105
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 8,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 0
+          }
+        }
+      },
+      "before": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "after_callback": {
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "queued": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "applied": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "pick_us": 21.998,
+      "total_us": 1420.699
+    },
+    {
+      "trial": 7,
+      "tick_before": 8,
+      "tick_after": 9,
+      "sim_hash": "7b8783a4beccbaad",
+      "callbacks": 1,
+      "triangle": 1168,
+      "impact_cm": [
+        -3.4884786,
+        0.0,
+        1.2977323
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 9,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 1
+          }
+        }
+      },
+      "before": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "after_callback": {
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "queued": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "applied": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "pick_us": 19.401,
+      "total_us": 1455.601
+    },
+    {
+      "trial": 8,
+      "tick_before": 9,
+      "tick_after": 10,
+      "sim_hash": "78fdf6986de528d1",
+      "callbacks": 1,
+      "triangle": 1757,
+      "impact_cm": [
+        -3.4793101,
+        0.0,
+        -2.0638105
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 10,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 0
+          }
+        }
+      },
+      "before": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "after_callback": {
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "queued": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "applied": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "pick_us": 25.596,
+      "total_us": 1470.7
+    },
+    {
+      "trial": 9,
+      "tick_before": 10,
+      "tick_after": 11,
+      "sim_hash": "804a7496ad1236d6",
+      "callbacks": 1,
+      "triangle": 1168,
+      "impact_cm": [
+        -3.4884786,
+        0.0,
+        1.2977323
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 11,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 1
+          }
+        }
+      },
+      "before": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "after_callback": {
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "queued": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "applied": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "pick_us": 25.6,
+      "total_us": 1438.2
+    },
+    {
+      "trial": 10,
+      "tick_before": 11,
+      "tick_after": 12,
+      "sim_hash": "8ec4aeb5f6e84ba2",
+      "callbacks": 1,
+      "triangle": 1757,
+      "impact_cm": [
+        -3.4793101,
+        0.0,
+        -2.0638105
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 12,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 0
+          }
+        }
+      },
+      "before": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "after_callback": {
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "queued": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "applied": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "pick_us": 20.4,
+      "total_us": 6057.799
+    },
+    {
+      "trial": 11,
+      "tick_before": 12,
+      "tick_after": 13,
+      "sim_hash": "37a5b85c29ae8f6f",
+      "callbacks": 1,
+      "triangle": 1168,
+      "impact_cm": [
+        -3.4884786,
+        0.0,
+        1.2977323
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 13,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 1
+          }
+        }
+      },
+      "before": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "after_callback": {
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "queued": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "applied": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "pick_us": 47.799,
+      "total_us": 1591.299
+    },
+    {
+      "trial": 12,
+      "tick_before": 13,
+      "tick_after": 14,
+      "sim_hash": "382a92e394e5e700",
+      "callbacks": 1,
+      "triangle": 1757,
+      "impact_cm": [
+        -3.4793101,
+        0.0,
+        -2.0638105
+      ],
+      "command": {
+        "entity_id": "1125904201809920",
+        "seat_id": 0,
+        "target_tick": 14,
+        "input": {
+          "ActuateSwitch": {
+            "control_id": "gear_handle",
+            "value": 0
+          }
+        }
+      },
+      "before": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "after_callback": {
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "queued": {
+        "switch": 1,
+        "gear_down": 1,
+        "pitch_deg": 0.0,
+        "lit_mask": 7
+      },
+      "applied": {
+        "switch": 0,
+        "gear_down": 0,
+        "pitch_deg": -42.0,
+        "lit_mask": 0
+      },
+      "pick_us": 19.401,
+      "total_us": 1510.199
+    }
+  ],
+  "repeat": {
+    "matching_rows": 13,
+    "sim_hashes": [
+      "c094fa3568b93230",
+      "44c49417ad64688f",
+      "44a7661987b3485a",
+      "fae40ca2d5434881",
+      "fff966d423d23a75",
+      "e5f58a11b9b5769b",
+      "7ed489eb00b6ffb6",
+      "7b8783a4beccbaad",
+      "78fdf6986de528d1",
+      "804a7496ad1236d6",
+      "8ec4aeb5f6e84ba2",
+      "37a5b85c29ae8f6f",
+      "382a92e394e5e700"
+    ],
+    "total_us": [
+      18929.001,
+      4667.1,
+      4280.601,
+      4318.498,
+      5550.697,
+      1568.798,
+      1470.0,
+      1438.197,
+      1411.401,
+      1475.401,
+      6260.399,
+      1751.3,
+      1507.502
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+/*
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+*/
+:root {
+  color-scheme: dark;
+  --ink: #eef6f6;
+  --soft: #adc0c9;
+  --line: #273b46;
+  --panel: #101e27;
+  --mint: #66edc1;
+  --amber: #ffcb78;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  font: 15px/1.5 "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #081219;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd {margin:0}
+header,main {width:min(1160px,94%);margin:auto}
+header,.row,.intro,.brand,.pass,.view-top,.view-bottom,.stats {display:flex;align-items:center;justify-content:space-between;gap:12px}
+header {border-bottom:1px solid var(--line);height:68px}
+.brand {font-size:18px;letter-spacing:-.5px;font-weight:650;gap:8px}
+.brand svg,.eyebrow b,.pass {color:var(--mint)}
+.eyebrow,small,dt {font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:1.1px;color:var(--soft)}
+.eyebrow span {color:#57747e;padding:0 6px}
+.intro {margin:24px 0 26px}
+h1 {font-size:clamp(27px,3.2vw,40px);letter-spacing:-.045em;line-height:1.15;margin-bottom:9px;font-weight:625}
+h2 {font-size:23px;letter-spacing:-.025em;font-weight:600}
+p {color:var(--soft)}
+.pass {border:1px solid #266252;background:#0e302b;border-radius:50px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap;gap:6px}
+.test {display:grid;grid-template-columns:1.32fr 1fr;gap:18px}
+.viewer,.readout,.timing,details {border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.viewer {
+  position:relative;isolation:isolate;min-height:460px;overflow:hidden;
+  background:radial-gradient(ellipse at 52% 43%,#27424c 0%,#132630 52%,#0b171f 95%);
+}
+.viewer:before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#adede309 1px,transparent 1px),linear-gradient(90deg,#adede309 1px,transparent 1px);
+  background-size:26px 26px;background-position:center;
+}
+canvas {display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;filter:drop-shadow(0 16px 15px #02090cb3)}
+canvas:active {cursor:grabbing}
+.view-top,.view-bottom {position:absolute;left:20px;right:20px;pointer-events:none}
+.view-top {top:16px}
+.view-bottom {bottom:17px;align-items:flex-end}
+.view-bottom div {display:grid;gap:2px}
+.view-bottom strong {font-weight:600;font-size:20px;line-height:1.15}
+.view-bottom p {font-size:12px;text-align:center}
+.view-bottom #lights,.lamp-names {display:grid;grid-template-columns:repeat(3,12px);gap:10px;text-align:center}
+.view-bottom #lights {padding:5px 0}
+#lights i {width:12px;height:12px;border-radius:50%;background:#192b33;border:1px solid #58737b}
+#lights .lit {background:var(--mint);box-shadow:0 0 13px #43ffd599;border-color:#b2ffde}
+button,summary {cursor:pointer;font:inherit;color:inherit}
+button {background:transparent;border:1px solid transparent;border-radius:7px;padding:7px 12px;color:var(--soft);font-size:14px;font-weight:550}
+button:disabled {opacity:.37;cursor:default}
+button:hover:enabled,summary:hover {color:var(--ink);background:#203641}
+button:focus-visible,summary:focus-visible {outline:2px solid var(--amber);outline-offset:2px}
+button[aria-pressed=true],button[aria-pressed=true]:hover {background:#163b36;color:var(--mint);border-color:#2f6255}
+.group,.phases {display:flex;background:#0a161d;border:1px solid var(--line);border-radius:10px;padding:3px;pointer-events:auto}
+.group button {font-size:13px;padding:5px 11px}
+#prev,#next {font-size:18px;line-height:20px}
+.readout,.timing {padding:22px 26px}
+.readout {display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.readout h2 {font-size:30px;line-height:1.1}
+.phases button {flex:1;padding:8px 2px}
+.phases small {display:block;letter-spacing:0;text-transform:none;color:inherit;opacity:.85;margin-top:1px}
+button[data-phase=queued][aria-pressed=true] {color:var(--amber);background:#392d1e;border-color:#75592e}
+#explain {min-height:3em;font-size:14px}
+.signals {display:grid;grid-template-columns:repeat(3,1fr);margin-top:15px}
+.signals div+div {padding-left:16px;border-left:1px solid var(--line)}
+dt {font-size:11px}
+dd {font:25px/1.25 var(--mono);margin-top:5px}
+.command {border-left:2px solid var(--amber);background:#0c1820;padding:10px 14px}
+.command small {letter-spacing:.4px;display:block;margin-bottom:4px}
+code,pre,.stats b,#sample,td {font-family:var(--mono)}
+.command code {font-size:14px;color:var(--amber)}
+.fine,details p {font-size:14px}
+.timing,details {margin-top:18px}
+.timing .fine {margin-top:5px}
+.stats {font-size:13px;gap:8px;color:var(--soft)}
+.stats b {font-size:16px;font-weight:500;color:var(--ink)}
+.stats b+b {color:var(--amber)}
+#chart {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:16px 0}
+#chart button {display:grid;gap:5px;font:12px/1.3 var(--mono);padding:7px 10%;align-items:center}
+#chart b {font-weight:500}
+#chart svg {width:100%;height:61px;fill:#357c72}
+#chart button:hover svg,#chart [aria-pressed=true] svg {fill:var(--mint)}
+.bottom {border-top:1px solid var(--line);padding-top:14px}
+#miss {border-color:#38505c}
+#sample {font-size:14px;color:var(--mint)}
+details {overflow:hidden}
+summary {padding:16px 24px;font-weight:550}
+details p,details h3,details details {margin:12px 24px 22px;max-width:920px}
+.scroll,pre {overflow:auto}
+pre {max-height:400px;padding:15px;color:var(--soft)}
+table {border-collapse:collapse;text-align:right;white-space:nowrap;font-size:13px;width:100%}
+th,td {padding:9px 13px;border-bottom:1px solid var(--line)}
+th {color:var(--soft);background:#0d1a22;font-weight:500}
+tr:hover td {background:#132c35}
+footer {padding:24px 3px 34px;font-size:12px;overflow-wrap:anywhere}
+footer p {color:#849ba7}
+@media (max-width:980px) {
+  .test {grid-template-columns:1fr 1fr;gap:12px}
+  .view-top {gap:5px}
+  .viewer {min-height:425px}
+  .readout,.timing {padding:18px}
+  .signals div+div {padding-left:9px}
+  dt {letter-spacing:0}
+  #chart {gap:1px}
+}
+@media (max-width:780px) {
+  .test {grid-template-columns:1fr}
+  .intro,.timing .row {align-items:flex-start;flex-direction:column}
+  .viewer {height:420px}
+  .view-top {flex-direction:row}
+  .intro {margin:16px 0}
+  .pass {padding:5px 12px}
+  .timing .row {gap:6px}
+  .bottom button {margin-top:6px}
+  header .eyebrow {font-size:10px;letter-spacing:0}
+  .eyebrow span {padding:0 2px}
+  .brand {font-size:16px}
+  .brand svg {width:23px}
+  .view-top,.view-bottom {left:12px;right:12px}
+  .view-top .eyebrow {font-size:10px;letter-spacing:0}
+  .view-top button {padding:4px 8px}
+  #chart {grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  #chart svg {height:45px}
+  #sample {font-size:12px}
+}
+@media(max-width:430px) {
+  header {height:54px;gap:3px}
+  header .eyebrow {font-size:9px;text-align:right}
+  .intro p {font-size:14px}
+  .test .viewer {min-height:350px;height:98vw}
+  .view-top {top:10px}
+  .view-bottom {bottom:11px}
+  .command code {font-size:12px}
+  .signals div+div {padding-left:10px}
+  .signals dt {font-size:10px}
+  .stats b {font-size:14px}
+  .timing,.readout {padding:15px}
+}
+@media(max-width:360px) {
+  header .eyebrow {max-width:98px}
+  .view-top button {padding:4px 6px}
+}
