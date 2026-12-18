@@ -151,14 +151,10 @@ class Draft:
                 self.line([(x+h*(i+u/8),y+h*(1-v/8)) for u,v in line],color,h*.15)
 
 
-def relief(out,height,density,skin):
-    """Broad, shallow dishing between frames. Keep flat islands neutral."""
+def relief(out,height,density):
+    """Retain a neutral normal between stamped features."""
     from PIL import Image
     from ocs_mil_std.pbr_bake import heightfield_to_opengl_normal_rgb8
-    if skin:
-        y,x = np.ogrid[:height.shape[0],:height.shape[1]]
-        wave = np.cos(x*.033)+np.sin(y*.031)
-        height += (.27*wave).astype(np.float32)
     normal = heightfield_to_opengl_normal_rgb8(height,density)
     im = Image.fromarray(normal)
     im.save(out,optimize=True)
@@ -181,22 +177,22 @@ def weather(out):
             # per metre around the girth as it does along the station axis.
             ry = 2.85 if yy<1318 else 1.55
             box = xx-1.55,yy-ry,xx+1.55,yy+ry
-            c.ellipse(box,84,outline=rng.randrange(170,228),width=.85)
+            c.ellipse(box,44,outline=rng.randrange(211,254),width=.85)
             r.arc(box,34,132,174,.65)
             if rng.random()<.12:
                 o.line((xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4)),rng.randrange(40,130),2)
 
     def seam(points):
-        c.line(points,207,1)
-        r.line([(x+1,y+1) for x,y in points],128,1)
+        c.line(points,226,1)
+        r.line([(x+1,y+1) for x,y in points],103,.5)
 
     def dzus(x,y,angle):
         aspect = 1.95 if y<1318 else 1.
         ring = (x-3,y-3*aspect,x+3,y+3*aspect)
-        c.ellipse(ring,outline=205,width=1.25)
+        c.ellipse(ring,outline=244,width=1)
         r.arc(ring,15,120,fill=185)
-        dx,dy = 2*cos(angle),2*aspect*sin(angle)
-        c.line((x-dx,y-dy,x+dx,y+dy),207)
+        dx,dy = 2.3*cos(angle),2.3*aspect*sin(angle)
+        c.line((x-dx,y-dy,x+dx,y+dy),253,1.5)
 
     def latch(x,y):
         # Recessed surround, inset tongue, pivot, spring catch and wear.
@@ -212,8 +208,10 @@ def weather(out):
 
     def door(x,y,w,h):
         box = x,y,x+w,y+h
-        p.rounded_rectangle(box,15,rng.randrange(117,137))
-        c.rounded_rectangle(box,15,outline=205,width=2)
+        for mask in (c,r,o):
+            mask.rounded_rectangle(box,15,0)
+        p.rounded_rectangle(box,15,rng.randrange(122,134))
+        c.rounded_rectangle(box,15,outline=231,width=1)
         for j in (y+8,y+h-8):
             fasteners(x+3,j,x+w-3,j,30)
         if w>100:
@@ -253,8 +251,6 @@ def weather(out):
             for y in range(a+208,a+380,42):
                 dzus(x+13,y,rng.random()*pi)
     # Recessed inspection panel ahead of the static port.
-    for mask,value in ((p,125),(c,0),(o,0),(r,0)):
-        mask.rectangle((1780,635,1860,727),value)
     door(1783,638,74,86)
     for x in (1801,1838):
         for y in (665,682,699):
@@ -301,30 +297,15 @@ def weather(out):
     for y in range(3490,4002,85):
         seam([(3608,y),(4017,y)])
         fasteners(3611,y+4,4012,y+4,16)
-    # Burnished aft barrel, exposed stainless splice straps and doublers.
-    # Start at station 12.1 on the second longitudinal UV island.
-    for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
-        canvas.rectangle((2762,1358,4095,2668),value)
-    for j,(x,u) in enumerate(zip((2762,3016,3292,3564,3798,3947),(3016,3292,3564,3798,3947,4050))):
-        for y,v in zip((1358,1595,1798,2038,2300,2492),(1595,1798,2038,2300,2492,2668)):
-            p.rectangle((x,y,u,v),rng.randrange(115,142))
-            seam([(x,y),(u,y)])
-            fasteners(x+12,y+6,u-12,y+6,17)
-            if j in (1,3,4) and y in (1798,2300):
-                box = x+28,y+26,u-24,v-31
-                p.rounded_rectangle(box,10,156)
-                c.rounded_rectangle(box,10,outline=200,width=1.5)
-                for xx in (x+38,u-34):
-                    for yy in range(y+38,v-36,32):
-                        dzus(xx,yy,.4)
-                latch(x+61,y+88)
-        p.rectangle((x-9,1358,x+9,2668),151)
-        for s in (-1,1):
-            seam([(x+s*10,1358),(x+s*10,2668)])
-            fasteners(x+s*5,1358,x+s*5,2668,14)
-        for _ in range(21):
-            y = rng.randint(1385,2644)
-            o.polygon([(x+10,y),(u,y+3),(x+10,y+7)],rng.randint(26,103))
+    # Keep the aft barrel in the same painted lap pattern as the waist.
+    # The recessed nozzle sockets have an independent circumferential strip.
+    for mask,value in ((p,128),(c,0),(r,0),(o,0)):
+        mask.rectangle((2432,2680,4078,2783),value)
+    for x in range(2460,4061,100):
+        seam([(x,2686),(x,2776)])
+        fasteners(x+9,2690,x+9,2773,20)
+    for y in (2710,2757):
+        seam([(2440,y),(4070,y)])
     # One high-density strip for structural rails, jambs and their screws.
     for canvas,value in [(p,137),(c,0),(o,0),(r,0)]:
         canvas.rectangle((100,2680,2400,2783),value)
@@ -377,7 +358,7 @@ def weather(out):
                 t = min(1,max(0,(i-6)/72))
                 col = field[y:y+1310,x+sign*i]
                 col[:] = common*(1-t)+col*t
-    shade = surface + mottling + grain - 85*groove + 47*edge - 72*stain
+    shade = surface + mottling + grain - 109*groove + 38*edge - 72*stain
     # Heat tint and trailing soot remain local to the liner UV island.
     liner = np.s_[143:1247,3768:4041]
     y,x = np.mgrid[143:1247,3768:4041]
@@ -391,24 +372,23 @@ def weather(out):
     depth = np.clip((np.arange(3568,4050)-3596)/420,0,1)
     falloff = (1-depth)**2.1
     lip = np.exp(-((depth-.018)/.042)**2)
-    aft = np.s_[1358:2669,2762:]
-    t = np.linspace(0,1,1334)
-    tint = [(143,146,150),(169,163,149),(142,129,111),(102,95,109),
-            (92,104,123),(126,114,105),(166,151,133)]
-    colors = [np.interp(t,[0,.23,.48,.70,.82,.90,1],v) for v in zip(*tint)]
-    brushed = mist(16,2880)[aft]*12
+    # The last 55 mm of paint collect a little soot. Keep the cone
+    # on clean paint and start the heat treatment at the shroud UV seam.
+    shade[1358:2669,3963:4010] -= 13*np.clip(np.arange(47)/31,0,1)**2
+    collar = np.s_[2680:2784,2432:4079]
+    patina = [(105,105,107),(114,99,83),(79,72,84),(57,65,79),(42,44,48)]
+    colors = [np.interp(np.arange(104),[0,25,52,76,103],v)[:,None] for v in zip(*patina)]
     def save(name,channels,fmt):
         for i,ch in enumerate(channels):
             if name=="Alloy":
                 ch[tile] = (np.array([150,159,163])[i]+shade[tile]+28*lip)*falloff+13
-                ch[aft] = colors[i]+shade[aft]+brushed
+                ch[collar] = colors[i]+.66*shade[collar]
                 ch[liner] -= soot*[130,149,165][i]
                 # Fall into the shadow of the first curved duct section.
                 ch[2800:3420,3780:4040] *= np.interp(np.arange(260),[0,132,194,250],[.88,.81,.68,.40])
             else:
                 ch[tile] = [44+206*falloff-51*groove[tile],182-72*lip-45*edge[tile],88+116*lip][i]
-                ch[aft] = [ch[aft],99+surface[aft]*.82+brushed*1.6+60*stain[aft],
-                           204+.82*surface[aft]+37*edge[aft]-36*groove[aft]][i]
+                ch[collar] = [220-72*groove[collar],98+stain[collar]*36,201+edge[collar]*24][i]
                 ch[liner] = [ch[liner]-65*soot,78+98*soot-21*edge[liner],218-65*soot][i]
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
@@ -416,7 +396,7 @@ def weather(out):
     save("ORM",[249-81*groove-34*stain,137+surface*2+mottling*2-41*edge+77*stain,
                 87+surface*1.35+edge*124-39*groove],".jpg")
     height = -.38*groove+.08*edge
-    relief(out/"Normal.png",height,.56,True)
+    relief(out/"Normal.png",height,.72)
 
 
 if __name__ == "__main__":

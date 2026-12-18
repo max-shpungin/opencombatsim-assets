@@ -5,19 +5,19 @@
   "asset_class": "airframe",
   "branch": "proto/p-12b",
   "base_main_sha": "f3b2a0d",
-  "completed_utc": "2026-12-18T07:33:56+00:00",
+  "completed_utc": "2026-12-18T16:04:47+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p12b_f5e_hero_wings_gear_stores/review_packet.html",
-  "review_packet_bytes": 18619239,
-  "summary": "Polished the F-5E exterior to the J85 standard with staggered nozzle seals, forged gear and stamped bays, burnished tail panels, raised canopy bows, flush louvers and layered intake faces. Verified 364,100 collision pairs and inspected 24 WebGL views.",
+  "review_packet_bytes": 18379234,
+  "summary": "Restored Air Superiority Gray through the aft lip and chute cone, kept heat tint on the J85 hardware, replaced baked loads with seven bare pylons and rails, built 3D gear wells and stamped doors, recessed the dark louvers, and refined the skin seams and splitter. Verified 20 required nodes, five control IDs and 364,100 clearance checks.",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_hero_wings_gear_stores",
     "asset_class": "airframe",
     "display_name": "F-5E Tiger II - 01549  /  Wings, J85s and seven stations",
     "primary_file": "f5e_hero_wings_gear_stores.glb",
-    "file_bytes": 7803852,
+    "file_bytes": 7880824,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -280,7 +280,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 6888
+          "triangle_count": 11928
         },
         {
           "name": "BrakeBearing_L",
@@ -310,7 +310,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 3532
+          "triangle_count": 2932
         },
         {
           "name": "BrakeBearing_L",
@@ -2710,7 +2710,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 364
+          "triangle_count": 664
         },
         {
           "name": "MainDoor_Inboard_R",
@@ -2740,7 +2740,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 364
+          "triangle_count": 664
         },
         {
           "name": "MainDoor_Strut_L",
@@ -2770,7 +2770,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 468
+          "triangle_count": 912
         },
         {
           "name": "MainDoor_Strut_R",
@@ -2800,7 +2800,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 468
+          "triangle_count": 912
         },
         {
           "name": "NoseDoor_Aft",
@@ -2830,7 +2830,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 268
+          "triangle_count": 436
         },
         {
           "name": "NoseDoor_Forward",
@@ -2860,7 +2860,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 516
+          "triangle_count": 888
         },
         {
           "name": "SpeedBrake_L",
@@ -2926,8 +2926,8 @@
           "name": "Station_CL",
           "translation": [
             0.0,
-            1.008,
-            -0.6705
+            0.84,
+            0.54
           ],
           "rotation": [
             0.0,
@@ -2950,14 +2950,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1412
+          "triangle_count": 908
         },
         {
           "name": "Station_Inbd_L",
           "translation": [
             -2.405,
-            1.2982781,
-            1.64708
+            1.01,
+            2.081869
           ],
           "rotation": [
             0.0,
@@ -2980,14 +2980,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1412
+          "triangle_count": 908
         },
         {
           "name": "Station_Inbd_R",
           "translation": [
             2.405,
-            1.2982781,
-            1.64708
+            1.01,
+            2.081869
           ],
           "rotation": [
             0.0,
@@ -3010,14 +3010,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1412
+          "triangle_count": 908
         },
         {
           "name": "Station_Outbd_L",
           "translation": [
             -3.135,
-            1.3069257,
-            2.02376
+            1.06,
+            2.289043
           ],
           "rotation": [
             0.0,
@@ -3040,14 +3040,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1152
+          "triangle_count": 908
         },
         {
           "name": "Station_Outbd_R",
           "translation": [
             3.135,
-            1.3069257,
-            2.02376
+            1.06,
+            2.289043
           ],
           "rotation": [
             0.0,
@@ -3070,12 +3070,12 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1152
+          "triangle_count": 908
         },
         {
           "name": "Station_Tip_L",
           "translation": [
-            -3.88,
+            -4.064,
             1.33,
             2.5195
           ],
@@ -3100,42 +3100,12 @@
           "control_id": "ext_seven_hardpoint_stations",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 2600
-        },
-        {
-          "name": "Station_Tip_L",
-          "translation": [
-            -3.88,
-            1.33,
-            2.5195
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.025,
-            0.12,
-            0.15,
-            0.58
-          ],
-          "material_name": "Dome",
-          "control_id": "ext_seven_hardpoint_stations",
-          "seat_id": 0,
-          "primitive_index": 1,
-          "triangle_count": 288
+          "triangle_count": 644
         },
         {
           "name": "Station_Tip_R",
           "translation": [
-            3.88,
+            4.064,
             1.33,
             2.5195
           ],
@@ -3160,37 +3130,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2600
-        },
-        {
-          "name": "Station_Tip_R",
-          "translation": [
-            3.88,
-            1.33,
-            2.5195
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.025,
-            0.12,
-            0.15,
-            0.58
-          ],
-          "material_name": "Dome",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 288
+          "triangle_count": 644
         },
         {
           "name": "TrailingEdgeFlap_L",
@@ -3374,7 +3314,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 69884,
+      "total_triangles": 69864,
       "texture_count": 7,
       "max_texture_dim": 4096,
       "node_names": [

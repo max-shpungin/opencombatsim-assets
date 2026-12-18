@@ -154,45 +154,55 @@ def bake(folder,wing):
                 for y in range(533+(x//16%2)*7,865,15):
                     c.ellipse((x-4,y-4,x+4,y+4),255)
                     w.arc((x-4,y-4,x+4,y+5),15,156,157,1)
-        # Painted drop tank shell, circumferential welds, filler, warnings.
-        p.rectangle((0,880,2047,1380),"#a1abb1")
-        for x in (103,242,268,594,768,794,919):
-            joint([(x,880),(x,1380)],24)
-        for y in (955,1242):
-            joint([(0,y),(1019,y)])
-            c.rounded_rectangle((720,y-39,868,y+38),9,outline=197,width=2)
-            for i in range(5):
-                p.line((745,y-16+i*7,835-i%2*27,y-16+i*7),"#545f64",3)
-        c.ellipse((429,1107,467,1149),outline=198,width=3)
-        # Reserve the right half of the former tank strip for bay walls
-        # and the inside of the stamped doors. The left half keeps the welds.
-        for layer,fill in [(p,"#dadbd1"),(m,(240,128,46)),(c,0),(w,0),(o,0)]:
-            layer.rectangle((1032,879,2047,1381),fill)
-        for x in (1062,1296,1530,1764,1998):
-            p.rectangle((x-10,890,x+10,1368),"#c4c8bf")
-            for dx in (-12,12):
-                c.line((x+dx,895,x+dx,1360),188,2)
-                o.line((x+dx,895,x+dx,1360),147,6)
-            for y in range(915,1360,24):
-                c.ellipse((x-3,y-3,x+3,y+3),68,outline=216,width=1.5)
-                w.arc((x-3,y-3,x+3,y+3),36,145,199)
-        for y in (905,1345):
-            joint([(1045,y),(2012,y)],24)
-            o.rectangle((1046,y-7,2010,y+7),108)
-        for x in (1087,1321,1555,1789):
-            for y in (934,1142):
-                box = (x,y,x+184,y+175)
-                p.rounded_rectangle(box,27,"#c8cbc3")
-                m.rounded_rectangle(box,27,(218,144,43))
-                c.rounded_rectangle(box,27,outline=193,width=4)
-                w.rounded_rectangle((x-4,y-4,x+188,y+179),31,outline=124,width=3)
-                for j in range(7):
-                    a = rng.randint(x+10,x+168)
-                    o.polygon([(a,y),(a+9,y),(a+4,y+rng.randrange(13,138))],rng.randrange(42,126))
-        p.rectangle((1342,982,1472,1002),"#364a52")
-        p.stencil(1351,986,"HYD  3000","#f6f0cf",12)
-        for j in range(3):
-            p.line((1345,1014+j*6,1462-j*13,1014+j*6),"#535c60",2)
+        # Separate enamel fields for door skins, bay liners, pylon and
+        # launcher. All webs, flanges and lightening apertures are mesh.
+        for top,bottom,color in ((880,1138,"#d5d8cd"),(1140,1380,"#c5c9bf")):
+            p.rectangle((0,top,1024,bottom),color)
+            m.rectangle((0,top,1024,bottom),(238,139,41))
+            for y,sign in ((top+26,1),(bottom-26,-1)):
+                for x in range(40,994,37):
+                    c.ellipse((x-2,y-2,x+2,y+2),52,outline=194)
+                    w.arc((x-2,y-2,x+2,y+2),25,128,184)
+                    if rng.random()<.25:
+                        o.polygon([(x-2,y),(x+2,y),(x+rng.randint(-6,6),y+sign*rng.randrange(12,84))],84)
+                for i in range(12):
+                    o.line((0,y+i*sign,1024,y+i*sign),95-7*i)
+            for x in (31,990):
+                joint([(x,top+25),(x,bottom-25)],32)
+        # Recessed quarter-turn heads, narrow access seams and ID plates
+        # remain readable on the short outboards and the long keel mount.
+        for y,h in ((900,266),(1210,142)):
+            p.rectangle((1032,y-19,2047,y+h+19),"#acb7c1")
+            m.rectangle((1032,y-19,2047,y+h+19),(246,136,75))
+            for x in (1160,1825):
+                joint([(x,y+1),(x,y+h-1)],37)
+            for j in range(2):
+                for i in range(16):
+                    x,v = 1110+i*55,y+23+j*(h-46)
+                    # Correct for the longer rail's anisotropic unwrap.
+                    rx,ry = (2.5,9) if y==1210 else (5,5)
+                    box = x-rx,v-ry,x+rx,v+ry
+                    c.ellipse(box,66,outline=228,width=1.5)
+                    w.arc(box,28,147,203)
+                    c.line((x-rx*.5,v+ry*.57,x+rx*.5,v-ry*.57),245,1.5)
+            for x,length in ((1210,124),(1420,240),(1710,69)):
+                v = y+h//2
+                box = (x,v-33,x+length,v+33)
+                p.rounded_rectangle(box,9,"#a2aeb8")
+                c.rounded_rectangle(box,9,outline=213,width=1.5)
+                for u in (x+10,x+length-10):
+                    for t in (v-22,v+22):
+                        c.ellipse((u-3,t-3,u+3,t+3),68,outline=219,width=1.5)
+                        c.line((u-2,t-1,u+2,t+1),220)
+            if y==1210:
+                for x in range(1446,1635,24):
+                    c.rounded_rectangle((x,v-18,x+5,v+18),2,fill=156)
+                    w.line((x+6,v-16,x+6,v+16),165)
+                continue
+            p.rectangle((1450,v-17,1628,v+16),"#394450")
+            p.stencil(1465,v-7,"LOCK", "#ede9d4",14)
+            for line in range(3):
+                p.line((1543,v-8+line*8,1615-9*line,v-8+line*8),"#cbcabb",3)
         # Door panels and oleo body wraps.
         p.rectangle((0,1391,2047,1772),"#bcc4c7")
         for y in (1422,1723):
@@ -207,16 +217,15 @@ def bake(folder,wing):
             for y in (1520,1595):
                 c.ellipse((x-5,y-5,x+5,y+5),179)
 
-        # Isolate the rib from wall and door projections. Shadows in
-        # the punched web never stretch across full-width ceiling skins.
-        for layer,fill in [(p,"#d4d5c9"),(c,0),(o,0),(w,0),(m,(245,119,52))]:
-            layer.rectangle((1076,1741,1983,1790),fill)
-        for x in range(1106,1980,57):
-            box = (x-15,1750,x+15,1780)
-            p.ellipse(box,"#747c79",outline="#abb1ac",width=3)
-            c.ellipse(box,238)
-            w.arc(box,26,172,235,3)
-            m.ellipse(box,(131,164,41))
+        # Rolled recess from shoulder to floor, with a soft dirt line
+        # inside the fillet. UV depth follows the actual wall geometry.
+        for y in range(1740,1791):
+            t = (y-1740)/50
+            k = int(227-83*t)
+            p.line((1076,y,2024,y),(k,k+3,k-5))
+            m.line((1076,y,2024,y),(int(248-75*t),int(116+37*t),48))
+        for x in range(1090,2010,36):
+            c.ellipse((x-2,1746,x+2,1750),54,outline=197,width=1.5)
         # Moulded rubber sidewall from bead to shoulder. The inscription
         # and balance dot wrap once around the circumference.
         for layer,fill in [(p,"#313236"),(c,0),(o,0),(w,0),(m,(238,194,3))]:
@@ -253,7 +262,12 @@ def bake(folder,wing):
     prefix = "Wing" if wing else "Equipment"
     save("Color",paint,[weather+field(n,n)*3-96*groove-83*streak+46*edge]*3,88)
     save("ORM",orm,[-92*groove-35*streak,weather*1.35-42*edge+55*streak,88*edge-41*groove],86)
-    relief(folder/(prefix+"Normal.png"),-.34*groove+.07*edge,.86 if wing else 1.35,wing)
+    height = -.34*groove+.07*edge
+    if wing:
+        # Retain the original thin wing sheet's shallow dishing.
+        y,x = np.ogrid[:n,:n]
+        height += (.27*(np.cos(x*.033)+np.sin(y*.031))).astype(np.float32)
+    relief(folder/(prefix+"Normal.png"),height,.86 if wing else 1.35)
 
 
 if __name__=="__main__":

@@ -1,4 +1,4 @@
-"""Tiger II lifting surfaces, running gear, exhausts and removable stores.
+"""Tiger II lifting surfaces, running gear, exhausts and seven bare hardpoints.
 
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 
@@ -27,7 +27,7 @@ X, Y, Z = (1,0,0), (0,1,0), (0,0,1)
 AFT = (0,-1,0)
 SIDES = ((-1,"_L"),(1,"_R"))
 TREAD = PROFILE["main_gear_tread_m"]/2
-TIP = PROFILE["aim9_tip_centerline_half_span_m"]
+TIP = PROFILE["wingspan_with_rails_m"]/2
 PIVOT = 1.61
 LEG_Z = 1.247
 FOLD = 107
@@ -301,7 +301,7 @@ def wing(m,side,label):
         top,bot = [],[]
         fractions = [0,.002,.008,.025,.06,.125,.21,.31,.43,.57,.71,.84,.94,1]
         if dense:
-            fractions = list(sweep(fractions,.014))
+            fractions = list(sweep(fractions,.036))
         for f in fractions:
             d = mix(a,b,f)
             h = height(x,d)
@@ -436,11 +436,11 @@ def rim(s,outline,thickness=.009,first=True,last=True):
 
 def door_uv(a,b):
     # The recessed stiffeners use an unlettered panel field.
-    return uv(1550+447*a,910+422*b)
+    return uv(22+980*a,895+230*b)
 
 
 def bay_uv(a,b):
-    return uv(1047+966*a,893+461*b)
+    return uv(22+980*a,1153+212*b)
 
 
 def well(s,points,ceiling,flip):
@@ -454,51 +454,147 @@ def well(s,points,ceiling,flip):
         use_x = abs(points[j][0]-x)>abs(points[j][1]-y)
         def wall(k,v):
             x,y,_ = points[k]
-            atlas = (door_uv((x-xmin)/dx,v) if use_x else
+            atlas = (bay_uv((x-xmin)/dx,v) if use_x else
                      bay_uv((y-ymin)/dy if x<0 else 1-(y-ymin)/dy,1-v))
             return rows[v+1][k][0],atlas
         s.face([wall(i,0),wall(j,0),wall(j,1),wall(i,1)],"Equipment",flip)
-    s.face([(k,door_uv((x-xmin)/dx,(y-ymin)/dy)) for (k,_),(x,y,z) in zip(rows[2],points)],
+    s.face([(k,bay_uv((x-xmin)/dx,(y-ymin)/dy)) for (k,_),(x,y,z) in zip(rows[2],points)],
            "Equipment",flip)
 
 
-def former(s,a,b,normal,width=.022):
-    # Folded hat section. The face has its own lightening-hole UV run.
+def former(s,a,b,normal,width=.022,holes=0):
+    """Folded hat section with a punched web and turned-in hole rims."""
     v = Vector(normal)
     axis = Vector(b)-Vector(a)
-    u = axis.normalized().cross(v)
-    count = min(15,max(2,round(axis.length/.057)))
-    rows = []
-    for i,p in enumerate((a,b)):
-        rows.append([s.vertex(Vector(p)+v*h+u*t*width,uv(1078+57*count*i,1765+21*t))
-                     for t,h in [(-1.3,-.002),(-.95,.003),(-.78,.015),(.78,.015),(.95,.003),(1.3,-.002)]])
-    s.bridge(*rows,lambda j:"Equipment" if j==2 else "white" if j in (0,4) else "rim")
+    u = axis.normalized().cross(v).normalized()
+    def point(t,x,z):
+        return s.vertex(Vector(a)+t*axis+x*width*u+z*v)
+    height = .018 if holes else .013
+    edges = [(-1.36,-.002),(-.99,.004),(-.86,height),(.86,height),(.99,.004),(1.36,-.002)]
+    for section in (edges[:3],edges[-3:]):
+        s.bridge(*[[point(t,x,z) for x,z in section] for t in (0,1)],
+                 lambda j:"white" if j==(section[0][0]>0) else "rim")
+    if not holes:
+        s.bridge(*[[point(t,x,height) for x in (-.86,.86)] for t in (0,1)],"white")
+        return
+    for i in range(holes):
+        quad = [point((i+y)/holes,x,.018) for x,y in [(-.86,0),(.86,0),(.86,1),(-.86,1)]]
+        def ring(r,z):
+            return [point((i+.5)/holes+sin(q)*width*r/axis.length,cos(q)*r,z)
+                    for q in ((j-2.5)*pi/4 for j in range(8))]
+        lip = ring(.62,.018)
+        for j in range(4):
+            s.face([quad[j],quad[(j+1)%4],lip[2*j+1],lip[2*j]],"white")
+            s.face([quad[j],lip[2*j],lip[2*j-1]],"white")
+        s.bridge(lip,ring(.51,.006),"rim",loop=True)
 
 
-def press(s,corner,nx,ny,depth):
-    # Die-formed cells: the web flows into chamfered recesses, exposing
-    # the underlying riveted sheet at the bottom of each stamping.
+def press(s,corner,nx,ny,depth,skin,*,tyre_relief=False):
+    """Return a continuous grid of raised webs to the underlying door skin."""
+    def sample(a,b,h):
+        a,b = .025+.95*a,.034+.932*b
+        x,y,z = corner(a,b)
+        if tyre_relief:
+            # Shallow web under the tyre shoulder, full depth by the brace.
+            h = skin+(h-skin)*min(1, .5+max(0,abs(abs(x)-.85)-.10)*7)
+        return s.vertex((x,y,z+h),door_uv(a,b))
+    def vertex(u,v,h):
+        return sample((i+u)/nx,(j+v)/ny,h)
     for i in range(nx):
         for j in range(ny):
-            def vertex(u,v,h):
-                a,b = (.025+.95*(i+u)/nx,.034+.932*(j+v)/ny)
-                return s.vertex(Vector(corner(a,b))+Vector((0,0,h)),door_uv(a,b))
             outside = [vertex(x,y,depth) for x,y in [(0,0),(1,0),(1,1),(0,1)]]
             flip = (s.verts[outside[1][0]]-s.verts[outside[0][0]]).cross(
                      s.verts[outside[2][0]]-s.verts[outside[1][0]]).z<0
-            border = [(.18,.08),(.82,.08),(.92,.18),(.92,.82),(.82,.92),(.18,.92),(.08,.82),(.08,.18)]
+            border = [(.17,.06),(.83,.06),(.94,.17),(.94,.83),(.83,.94),(.17,.94),(.06,.83),(.06,.17)]
             lip = [vertex(u,v,depth) for u,v in border]
-            base = [vertex(.5+(u-.5)*.83,.5+(v-.5)*.83,.006) for u,v in border]
             for k in range(4):
                 s.face([outside[k],outside[(k+1)%4],lip[2*k+1],lip[2*k]],"Equipment",flip)
-                s.face([outside[k],lip[2*k],lip[2*k-1]],"white",flip)
-            s.bridge(lip,base,"rim",flip,True)
-    for i in (0,1):
-        for j in (0,1):
+                s.face([outside[k],lip[2*k],lip[2*k-1]],"Equipment",flip)
+            # Unwrap the chamfer and steep return by perimeter length.
+            # The narrow highlight rolls over into the occluded foot.
+            def ring(scale,height,y):
+                row = []
+                for k,(u,v) in enumerate(border+[border[0]]):
+                    idx,_ = vertex(.5+(u-.5)*scale,.5+(v-.5)*scale,height)
+                    row.append((idx,uv(1100+108*k,y)))
+                return row
+            s.strips([ring(1,depth,1744),ring(.94,depth-.003,1753),
+                      ring(.89,skin-.0015,1786)],"Equipment",flip)
+    for side in (0,1):
+        for along,count in enumerate((nx,ny)):
             def rail(t,h):
-                a,b = ((i,t) if j else (t,i))
-                return s.vertex(Vector(corner(.025+.95*a,.034+.932*b))+Vector((0,0,h)))
-            s.bridge(*[[rail(t,h) for t in (0,1)] for h in (.006,depth)],"white",bool(i^j))
+                a,b = (side,t) if along else (t,side)
+                return sample(a,b,h)
+            s.bridge(*[[rail(i/count,h) for i in range(count+1)] for h in (skin-.001,depth)],
+                     "aluminium",flip^bool(side^along))
+
+
+def hinge_arm(s,pivot,foot,reach):
+    """Gooseneck, bushed clevis and a captured link in door coordinates."""
+    start,finish = Vector(pivot),Vector(foot)
+    axis = (finish-start).normalized()
+    y,z = Vector(Y),Vector(Z)
+    def p(t,h):
+        return start.lerp(finish,t)+z*h
+    # Two cheeks straddle the link at the knee and land inside the box.
+    knee = p(.42,reach)
+    for k in (-1,1):
+        s.slab([p(t,h)+y*(k*.006) for t,h in
+                [(.026,.001),(.026,.009),(.12,reach*.78),(.36,reach+.008),
+                 (.55,reach+.006),(.79,reach*.5),(.91,-.004),(.64,-.004),
+                 (.46,reach-.011),(.25,reach-.014),(.16,-.006)]],k*y*.006,"steel","aluminium")
+    end = p(1,.005)
+    for pin in (knee,end):
+        s.rod(pin-y*.016,pin+y*.016,.006,"brass",8,caps=True)
+    s.rod(knee,end,.005,"piston",8)
+    s.rod(knee,knee.lerp(end,.42),.008,"dark",6)
+    s.slab([end+axis*t+z*h-y*.010 for t,h in
+            [(-.013,-.018),(-.007,.001),(.007,.001),(.015,-.018)]],y*.02,"rim","steel")
+
+
+def service_unit(s,x,d,roof,side):
+    """Roof-mounted accumulator, valve chest, clipped return and loom."""
+    def p(u,v,h):
+        return Vector(s.model.frame.point(side*(x+u),d+v,roof-h))
+    def block(u,v,w,length,top,bottom,mat,cap):
+        s.slab([p(u+a*w,v+b*length,top) for a,b in
+                [(-1,-1),(1,-1),(1,1),(-1,1)]],(0,0,top-bottom),mat,mat,cap)
+    # Rounded bottle cradled on two saddles at the valve block.
+    block(0,-.152,.078,.039,0,.062,"rim","navy")
+    block(-.014,.163,.068,.022,0,.054,"steel","dark")
+    turn(s,p(0,0,.043),AFT,[(v,r) for v,r in
+         [(-.12,.011),(-.093,.011),(-.086,.022),(-.067,.029),
+          (.067,.029),(.086,.022),(.095,.009),(.15,.009)]],
+         10,["brass","steel","rim","blue","rim","steel","dark"])
+    for v in (-.051,.051):
+        block(0,v,.025,.010,0,.033,"rim","rim")
+        s.rod(p(0,v-.008,.043),p(0,v+.008,.043),.031,"aluminium",10)
+    for u in (-.046,0,.046):
+        s.rod(p(u,-.152,.061),p(u,-.152,.073),.012,"brass",6,caps=True)
+    for k,mat in enumerate(("seal","steel","navy")):
+        u = (-.061,-.043,.052)[k]
+        path = [p(u,v,h) for v,h in [(-.115,.039),(-.071,.039),(-.048,.045),
+                (.081,.045),(.114,.033),(.146,.033)]]
+        s.pipe(path,.007 if not k else .005,mat,6)
+        for a,b in ((0,1),(-1,-2)):
+            s.rod(path[a],path[a].lerp(path[b],.57),.009,"blue" if k==1 else "brass",6)
+    block(-.052,.017,.019,.008,0,.054,"steel","rim")
+    block(.052,.017,.010,.008,0,.054,"steel","rim")
+
+
+def lock_hook(s,x,d,roof,side,sign):
+    """Forked bracket and stepped latch under a structural frame."""
+    def p(u,v,h):
+        return Vector(s.model.frame.point(side*(x+u),d+v*sign,roof-h))
+    for k in (-1,1):
+        s.slab([p(k*.008,v,h) for v,h in
+                [(-.038,0),(.04,0),(.011,.049),(-.011,.049)]],
+               (k*side*.008,0,0),"steel","rim")
+    s.slab([p(-.007,v,h) for v,h in
+            [(-.013,.024),(.015,.028),(.01,.055),(-.006,.067),(-.004,.076),
+             (.021,.079),(.012,.093),(-.018,.092),(-.027,.070),(-.015,.049)]],
+           (side*.014,0,0),"dark","steel")
+    s.rod(p(-.021,0,.037),p(.021,0,.037),.009,"brass",8,caps=True)
 
 
 def lines(s,path,across,spacing=.019):
@@ -509,6 +605,18 @@ def lines(s,path,across,spacing=.019):
         s.slab([Vector(end)+u*.012+w*x+v*y for x,y in
                 [(-.016,-.014),(.016,-.014),(.016,2*spacing+.014),(-.016,2*spacing+.014)]],
                -u*.016,"rim","aluminium")
+    # Saddle clamps bear on the sidewall rather than hovering on the run.
+    if s.name.startswith(("MainWell","NoseWell")):
+        nose = s.name=="NoseWell"
+        for a,b in ((2,3),) if nose else ((0,1),(3,4)):
+            l,r = Vector(path[a]),Vector(path[b])
+            axis = (r-l).normalized()
+            normal = Vector(X) if nose else Vector((0,-1 if l.y<-2 else 1,0))
+            for t in ((.21,.68) if nose else (.5,)):
+                c = l.lerp(r,t)
+                s.slab([c+axis*.008+Vector(across)*h+normal*w for w,h in
+                        [(-.010,-.011),(.037,-.011),(.037,.049),(-.010,.049)]],
+                       -axis*.016,"aluminium","steel")
     for i,mat in enumerate(("seal","steel","dark")):
         tube = [Vector(p)+Vector(across)*spacing*i for p in path]
         s.pipe(tube,.006,mat)
@@ -618,9 +726,12 @@ def nose_bay(m):
     for d in (a+.02,a+.26,a+.69,b-.4,b-.18):
         for side,_ in SIDES:
             x = side*w
-            former(f,pt(x,d,1.054),pt(x,d,1.559),(-side,0,0))
-        former(f,pt(-w,d,1.566),pt(w,d,1.566),(0,0,-1))
-    former(f,pt(-.049,a,1.565),pt(-.049,b,1.565),(0,0,-1),.028)
+            former(f,pt(x,d,1.054),pt(x,d,1.566),(-side,0,0),holes=3)
+        former(f,pt(-w,d,1.566),pt(w,d,1.566),(0,0,-1),holes=3)
+    for x in (-.058,.058):
+        former(f,pt(x,a,1.567),pt(x,b-.145,1.567),(0,0,-1),.016)
+    for k in (-1,1):
+        former(f,pt(k*w,a,1.076),pt(k*w,b,1.076),(-k,0,0),.014)
     # Cranked pressure bulkhead under the forward end of the tub.
     # Carry the roof down in front of the liner, then aft over the bearing.
     knees = [(b-.145,1.567),(b-.145,1.388),(b-.092,1.264),(b,1.25)]
@@ -632,6 +743,9 @@ def nose_bay(m):
     f.rod(pt(-w,m.axle,1.289),pt(-.091,m.axle,1.289),.016,"steel",10,caps=True)
     lines(f,[pt(.127,d,z) for d,z in [(a,1.362),(a+.08,1.362),(a+.126,1.38),
           (b-.25,1.38),(b-.204,1.41),(b-.145,1.41)]],Z)
+    service_unit(f,0,3.79,1.567,1)
+    lock_hook(f,-.099,3.515,1.567,1,1)
+    lock_hook(f,.098,4.105,1.567,1,-1)
     bearing = Part(m,"NoseBearing")
     bearing.rod(pt(-w,m.axle,NOSE_Z),pt(w,m.axle,NOSE_Z),.042,"steel",16)
     for d in (a+.14,b-.51,b-.12):
@@ -646,12 +760,9 @@ def nose_bay(m):
                 return pt(x,d,m.belly(x,d)-.003),t,k/8
             rim(s,[coord(j,0),coord(j+1,0),coord(j+1,1),coord(j,1)],.007,j==0,j==7)
         press(s,lambda u,v:pt(.285*(v-.5),mix(lo,hi,u),m.belly(.285*(v-.5),mix(lo,hi,u))-.003),
-              5 if not i else 2,2,.019)
+              5 if not i else 2,2,.030,.007)
         for d in ((a+.14,b-.51) if not i else (b-.12,)):
-            s.pipe([pt(x,d,z) for x,z in [(-.15,1.009),(-.138,1.019),(-.122,1.024),(-.106,1.014)]],
-                   .007,"steel")
-            s.rod(pt(-.121,d,1.024),pt(.034,d+.037,1.015),.005,"piston",8)
-            s.rod(pt(.034,d+.037,1.005),pt(.034,d+.037,1.021),.009,"rim",8,caps=True)
+            hinge_arm(s,pt(-w+.006,d,1.005),pt(-.044,d,1.027),.042)
         s.rig(pt(-w+.006,lo,1.005),"NoseDoors",Y,[0,-91],rest=91)
 
 
@@ -683,20 +794,29 @@ def main_bay(m,side,label):
                          s.pt(side*x,dd,outer+.006)])
         s.strips(rows,"grey",side*sg<0)
         for x in (.38,.64,.79,.99,1.24,1.52,1.69):
-            former(s,pt(x,d,fair_z(x)+.022),pt(x,d,roof(x)),(0,sg,0))
+            former(s,pt(x,d,fair_z(x)+.022),pt(x,d,roof(x)),(0,sg,0),
+                   holes=2 if x<.70 else 0)
+        for x,y in zip(xs,xs[1:]):
+            former(s,pt(x,d,roof(x)-.023),pt(y,d,roof(y)-.023),(0,sg,0),.014)
         lines(s,[pt(x,d-sg*.037,z) for x,z in [(left,1.181),(.648,1.181),(.724,1.209),
                 (.806,1.232),(1.64,1.232),(right,1.247)]],Z)
     for x in (left,right):
-        s.face([s.pt(side*x,d,z,door_uv((d-a)/(b-a),v)) for d,z,v in
+        s.face([s.pt(side*x,d,z,bay_uv((d-a)/(b-a),v)) for d,z,v in
                 [(a,fair_z(x),0),(b,fair_z(x),0),(b,roof(x),1),(a,roof(x),1)]],"Equipment", (x==left)==(side>0))
-    for x in (.42,.58,1.12,1.38):
-        former(s,pt(x,a,roof(x)),pt(x,b,roof(x)),(0,0,-1))
+    for x in (.42,.58,.905,1.12,1.38):
+        former(s,pt(x,a,roof(x)),pt(x,b,roof(x)),(0,0,-1),holes=3 if x<1.3 else 0)
+    for d in (9.22,9.58):
+        for x,y in zip(xs,xs[1:]):
+            former(s,pt(x,d,roof(x)),pt(y,d,roof(y)),(0,0,-1),.013)
     for x,z in ((.292,1.475),(.687,1.416)):
         s.rod(pt(x,9.655,z),pt(x,9.655,roof(x)+.006),.021,"rim",10)
         s.rod(pt(x,9.629,z),pt(x,9.683,z),.015,"steel",10,caps=True)
     ram(s,Vector(pt(.292,9.655,1.475)),Vector(pt(.687,9.655,1.416)),.019)
     s.strips([[s.pt(side*x,d,z) for x,z in [(right,fair_z(right)),(1.81,1.241),
                (1.87,1.337-height(1.87,d))]] for d in (a,b)],"grey",side>0)
+    service_unit(s,.497,9.377,1.504,side)
+    lock_hook(s,.357,9.32,1.504,side,1)
+    lock_hook(s,1.24,9.181,roof(1.24),side,-1)
     bearing = Part(m,"MainBearing"+label)
     bearing.rod(pt(PIVOT,9.188,LEG_Z),pt(PIVOT,9.612,LEG_Z),.038,"dark",16)
     for d in (9.21,9.59):
@@ -718,7 +838,7 @@ def main_bay(m,side,label):
         for x,y in zip(xx,xx[1:]):
             def corner(t,k):
                 return pt(t,MAIN_AXLE_D+k*edge(t),fair_z(t)),(t-start)/(stop-start),(k+1)/2
-            rim(door,[corner(x,-1),corner(y,-1),corner(y,1),corner(x,1)],first=x==start,last=y==stop)
+            rim(door,[corner(x,-1),corner(y,-1),corner(y,1),corner(x,1)],.006,first=x==start,last=y==stop)
             if not inner and y>.94:
                 for k in (-1,1):
                     shell = Part(m,"FixedCuff")
@@ -727,19 +847,23 @@ def main_bay(m,side,label):
                     shell.slab([filler(x,0),filler(y,0),filler(y,1),filler(x,1)],(0,0,.009),"grey")
                     shell.emit()
         def panel(u,v):
-            x = mix(start,stop,u)
-            return pt(x,MAIN_AXLE_D+(2*v-1)*(edge(x) if inner else .15),fair_z(x))
-        press(door,panel,2 if inner else 6,3 if inner else 2,.021 if inner else .013)
+            if inner:
+                x = mix(start,stop,u)
+            else:
+                # Follow the two shoulder breaks exactly at cell boundaries.
+                knots = (start+.02,.764,.94,1.13,1.354,stop-.02)
+                t = min(5,max(0,(u-.025)*5/.95))
+                i = min(4,int(t))
+                x = mix(knots[i],knots[i+1],t-i)
+            return pt(x,MAIN_AXLE_D+(2*v-1)*edge(x),fair_z(x))
+        press(door,panel,2 if inner else 5,3 if inner else 2,.034 if inner else .018,.006,tyre_relief=not inner)
         if inner:
             for d in (9.301,9.499):
-                door.pipe([pt(x,d,z) for x,z in [(.282,1.06),(.289,1.077),(.301,1.083),(.316,1.072)]],
-                          .007,"steel")
-                door.rod(pt(.301,d,1.083),pt(.40,d+.046,1.069),.006,"piston",8)
-                door.rod(pt(.40,d+.046,1.064),pt(.40,d+.046,1.078),.009,"rim",8,caps=True)
+                hinge_arm(door,pt(left,d,1.058),pt(.414,d,1.088),.048)
             door.rig(pt(left,MAIN_AXLE_D,1.058),"NoseDoors",Y,[0,-side*78],rest=side*78)
         else:
-            for d in (9.26,9.54):
-                door.rod(pt(1.56,d,1.17),pt(PIVOT,d,LEG_Z),.013,"steel")
+            for d in (9.252,9.548):
+                hinge_arm(door,pt(PIVOT,d,LEG_Z),pt(1.478,d,1.17),.032)
             door.rig(pt(PIVOT,MAIN_AXLE_D,LEG_Z),"Gear",Y,[0,side*FOLD],rest=-side*FOLD)
     end = Part(m,"TrunnionCuff"+label)
     for lo,hi,inside in ((a,9.231,1.604),(9.231,9.569,1.733),(9.569,b,1.604)):
@@ -953,140 +1077,106 @@ def leg(m,side=1,label="_Nose"):
     gear.vertex_groups.new(name="Leg").add(list(range(wheel_end,len(s.verts))),1.,'REPLACE')
 
 
-def fins(s,centre,shape,width,roller=False,phase=pi/4):
-    for j in range(4):
-        a = phase+j*pi/2
-        normal = Vector((-sin(a),0,cos(a)))
-        def point(l,r):
-            return Vector(centre)+Vector((r*cos(a),-l,r*sin(a)))
-        s.slab([point(l,r)-width*.5*normal for l,r in shape],normal*width,
-               "white" if roller else "grey","steel")
-        if roller:
-            # Rolleron, fork and serrated rim at the outboard trailing corner.
-            p = point(2.81,.278)
-            s.rod(p-.012*normal,p+.012*normal,.039,"dark",16,caps=True)
-            # Offset the cheeks to clear both sides of the knurled wheel.
-            # Each heel lands inside the fin, each toe captures the pin.
-            for k in (-1,1):
-                cheek = [point(l,r)+k*t*normal for l,r,t in
-                         [(2.704,.291,.002),(2.749,.291,.013),(2.816,.288,.014),
-                          (2.821,.269,.014),(2.748,.256,.013),(2.704,.256,.002)]]
-                s.slab(cheek,k*.004*normal,"rim","steel")
-            s.rod(p-.021*normal,p+.021*normal,.011,"piston",8,caps=True)
-            for k in range(8):
-                t = tau*k/8
-                q = point(2.81+.034*cos(t),.278+.034*sin(t))
-                s.rod(q-.014*normal,q+.014*normal,.005,"steel",4)
+def connector(s,base,axis,r):
+    # Turned socket with a recessed dielectric face and a keyed centre.
+    turn(s,base,axis,[(r*t,r*w) for t,w in
+         [(0,1),(.62,1),(.78,.88),(.78,.71),(.4,.71),(.4,.20),(.64,.20),(.64,0)]],
+         8,["dark","steel","aluminium","seal","navy","brass","brass"])
 
 
 def tip_station(m,side,label):
     s = Part(m,"Station_Tip"+label)
-    pt = lambda x,d,z:Vector(m.frame.point(side*x,d,z))
-    z = WING[-1][3]
-    # LAU shoe and dovetail, including the two captive suspension stops.
+    pt = lambda x,d,h:Vector(m.frame.point(side*x,d,WING[-1][3]+h))
+    # Thin wing adapter, separate from the full-length extrusion. Stop
+    # short of the round noses of both controls at their closest point.
     rows = []
-    for d,f in [(8.56,.34),(8.64,.84),(8.77,1),(9.48,1),(10.34,1),(10.43,.85),(10.5,.33)]:
-        rows.append([s.vertex(pt(x,d,z+h*f)) for x,h in
-                     [(3.88,-.019),(3.892,-.043),(3.924,-.043),(3.94,-.031),(3.94,-.022),
-                      (3.927,-.018),(3.927,.018),(3.94,.022),(3.94,.031),(3.924,.043),(3.892,.043),(3.88,.019)]])
-    s.strips(rows,lambda j:"dark" if j in (4,5,6) else "grey",side<0,True,"steel")
-    for d in (8.865,9.358,9.923,10.242):
-        s.rod(pt(3.916,d,z),pt(3.956,d,z),.021,"steel",8)
-        s.rod(pt(3.879,d,z),pt(3.888,d,z),.01,"dark",6,caps=True)
-    c = pt(TIP,8.18,z)
-    turn(s,c,AFT,[(.041,.039),(.057,.045),(.071,.046),(.122,.051),(.227,.061),(.354,.064),
-         (.37,.064),(.51,.064),(.524,.064),(.58,.064),(.624,.064),(.866,.064),(.90,.064),
-         (1.009,.064),(1.042,.064),(1.717,.064),(1.733,.064),(2.198,.064),(2.21,.064),
-         (2.386,.064),(2.43,.064),(2.801,.064),(2.823,.064),(2.823,.052),(2.765,.044),(2.753,0)],
-         24,["steel","brass","navy","navy","navy","steel","dark","rim","white","amber","white",
-             "steel","white","brown","white","grey","white","rim","white","steel","white","steel",
-             "dark","burnt","black"])
-    turn(s,c,AFT,[(.072,.037),(.04,.037),(.028,.028),(.022,.016),(.018,0)],20,
-         ["black","steel","blue","piston"])
-    turn(s,c,AFT,[(0,0),(.003,.014),(.008,.024),(.016,.032),(.031,.039),(.05,.041)],32,"Dome")
-    for a in (pi/4,3*pi/4,5*pi/4,7*pi/4):
-        def pos(q,r):
-            return pt(TIP+r*cos(a),8.18+q,z+r*sin(a))
-        s.slab([pos(q,r) for q,r in [(.264,.058),(.339,.089),(.382,.082),(.523,.175),(.526,.058)]],
-               Vector((-side*sin(a),0,cos(a)))*.006,"white","steel")
-        s.rod(pos(.36,.064),pos(.52,.064),.011,"steel",8)
-    fins(s,c,[(2.345,.06),(2.54,.302),(2.754,.314),(2.754,.227),(2.835,.222),(2.835,.06)],.008,True)
-    s.rig(pt(3.88,9.86,z),"Stores",X,[0,0],"ext_seven_hardpoint_stations" if side<0 else None)
-
-
-def pylon(m,s,x,a,b,top,low,r,body):
-    pt = lambda dx,d,z:Vector(m.frame.point(x+dx,d,z))
-    # Taper the web into the local underside, keeping both feet on fixed skin.
+    for d,f in [(9.593,.48),(9.655,1),(9.952,1),(10.005,.56)]:
+        rows.append([s.vertex(pt(x,d,h*f)) for x,h in
+                     [(3.878,-.010),(3.944,-.038),(3.96,-.038),(3.96,.038),
+                      (3.944,.038),(3.878,.010)]])
+    s.strips(rows,"grey",side<0,True,"steel")
+    # Undercut dovetail. Both lips surround a deep open channel, with
+    # shorter polished lands on the shoulders of the extrusion.
     rows = []
-    for t,h,w in [(0,.22,.012),(.067,.84,.036),(.14,1,.043),(.7,1,.044),(.845,.76,.032),(1,.23,.009)]:
-        d = mix(a,b,t)
-        z = top(d)
-        foot = mix(z,low,h)
-        rows.append([s.vertex(pt(k*w,d,u),uv(586+1415*t,1412+320*v)) for k,u,v in
-                     [(-1,z,0),(-1,foot+.009,1),(-.8,foot,1),(.8,foot,1),(1,foot+.009,1),(1,z,0)]])
-    s.strips(rows,lambda i:"Equipment" if i in (0,4) else "steel",loop=True,caps="grey")
-    for t in (.23,.655):
-        d = mix(a,b,t)
-        s.rod(pt(-.091,d,low+.037),pt(.091,d,low+.037),.018,"dark",8,caps=True)
-        radius = body(d)
-        s.rod(pt(0,d,low+.03),pt(0,d,low-.05+radius-r),.023,"steel",8)
+    profile = [(3.945,-.038),(3.966,-.059),(4.036,-.059),(4.056,-.047),
+               (4.056,-.025),(TIP,-.021),(TIP,-.015),(4.039,-.025),
+               (4.033,-.020),(4.033,.020)]
+    profile += [(x,-h) for x,h in profile[-3::-1]]
+    for d,f in [(8.56,.44),(8.603,.78),(8.693,1),(10.38,1),(10.47,.76),(10.5,.46)]:
+        rows.append([s.vertex(pt(x,d,h*f),uv(1051+961*(d-8.56)/1.94,
+                     1210+142*(x-3.966)/.070 if abs(h)==.059 else 1281-70*h/.059))
+                     for x,h in profile])
+    mats = ["grey","Equipment","steel","Equipment","dark","aluminium","steel","dark","seal"]
+    # Map a single bolt run to each face flanking the dovetail.
+    for row in rows:
+        for j in (3,4,-4,-5):
+            idx,(u,_) = row[j]
+            row[j] = idx,(u,1-(1211 if j in (3,-4) else 1255)/2048)
+    faces = mats+mats[-2::-1]+["Equipment"]
+    s.strips(rows,faces.__getitem__,side<0,True,"dark")
+    for d,sign in [(8.723,1),(10.31,-1)]:
+        s.slab([pt(x,d+sign*t,-.013) for x,t in
+                [(4.032,-.035),(4.05,-.035),(4.063,-.009),(4.063,.018),(4.032,.018)]],
+               (0,0,.026),"steel","rim","aluminium")
         for k in (-1,1):
-            y = k*min(.086,radius*.5)
-            heel = low-.036-r+sqrt(radius*radius-y*y)
-            s.rod(pt(k*.036,d,low+.077),pt(y,d,heel),.013,"steel",8)
-            s.rod(pt(y,d,heel+.01),pt(y,d,heel-.019),.022,"dark",8)
-        for dx in (-.043,.043):
-            for dd in (-.058,.058):
-                s.rod(pt(dx*.9,d+dd,low+.036),pt(dx*1.058,d+dd,low+.036),.008,"dark",6,caps=True)
+            h = .038*k
+            turn(s,pt(4.055,d,h),(side,0,0),[(0,.010),(.006,.010),(.006,.007),(.008,.007),(.008,0)],
+                 6,["dark","steel","dark","aluminium"])
+    for d in (9.04,9.61,10.08):
+        for k in (-1,1):
+            s.slab([pt(x,d+t,k*.029) for x,t in
+                    [(4.055,-.049),(4.063,-.037),(4.063,.037),(4.055,.049)]],
+                   (0,0,k*.015),"seal","dark")
+    s.slab([pt(x,d,-.014) for x,d in [(4.032,9.78),(4.049,9.8),(4.049,9.88),(4.032,9.89)]],
+           (0,0,.028),"dark","steel")
+    connector(s,pt(4.048,9.84,0),(side,0,0),.013)
+    s.rig(pt(TIP,9.86,0),"Stations",X,[0,0],"ext_seven_hardpoint_stations" if side<0 else None)
 
 
-def station(m,side,label,tank):
+def station(m,side,label,inboard):
     cl = not side
-    x = side*(2.405 if tank else 3.135)
-    s = Part(m,"Station_CL" if cl else ("Station_Inbd" if tank else "Station_Outbd")+label)
-    pt = lambda d,z:Vector(m.frame.point(x,d,z))
-    if cl:
-        r,z,d,l,a,b = .289,.515,5.53,5.17,6.67,9.36
-        def top(q):
-            return m.belly(0,q)+.008
-    else:
-        r,z,d,l = (.235,.739,6.70,4.04) if tank else (.137,.886,8.064,2.235)
-        a,b = le_axis(abs(x))+.083,9.944
-        def top(q):
-            return 1.337-height(abs(x),q)
-    low = z+r+.036
-    c = pt(d,z)
-    if tank:
-        profile = [(0,0),(.004,.174),(.011,.301),(.029,.531),(.053,.735),(.091,.899),
-                   (.141,.978),(.222,1),(.566,1),(.645,.982),(.71,.918),(.791,.797),(.886,.525),
-                   (.968,.198),(.995,.083),(1,0)]
-        wrap(s,c,AFT,[(t*l,h*r) for t,h in profile],24,(24,890,1015,1371))
-        for t in (.22,.565):
-            turn(s,c,AFT,[(t*l-.009,r),(t*l-.005,r+.002),(t*l+.005,r+.002),(t*l+.009,r)],20,"steel")
+    x = side*(2.405 if inboard else 3.135)
+    s = Part(m,"Station_CL" if cl else ("Station_Inbd" if inboard else "Station_Outbd")+label)
+    pt = lambda dx,d,z:Vector(m.frame.point(x+dx,d,z))
+    a,b,low = (6.67,9.36,.84) if cl else (le_axis(abs(x))+.091,9.944,1.01 if inboard else 1.06)
+    # Seat the flared fairing against the local underside on both sides.
+    # Bridge around the re-entrant rack cavity, leaving the bottom open.
+    rows = []
+    for t,h,w in [(0,.19,.007),(.044,.65,.027),(.13,1,.041),(.19,1,.044),
+                  (.725,1,.044),(.79,1,.041),(.91,.59,.025),(1,.14,.005)]:
+        d = mix(a,b,t)
+        ends = []
         for k in (-1,1):
-            outline = [(t*l,u*r) for t,u in [(.761,.53),(.825,1.63),(.948,1.63),(.928,.314)]]
-            s.slab([pt(d+q,z+k*h)-Vector((.005,0,0)) for q,h in outline],(.01,0,0),"grey","steel")
-        turn(s,c,AFT,[(.016,.021),(.027,r*.251)],16,"red")
-    else:
-        turn(s,c,AFT,[(0,0),(.008,.025),(.075,.027),(.08,.048),(.146,.074),(.252,.106),
-             (.284,.115),(.328,.122),(.437,r),(.777,r),(1.286,r),(1.376,r),(1.51,.12),
-             (1.79,.079),(2.201,.064),(l,.058),(l,0)],22,
-             ["steel","dark","steel","olive","olive","amber","olive","olive","olive","olive",
-              "olive","rim","olive","olive","dark","seal"])
-        for j in range(4):
-            angle = pi/4+j*pi/2
-            outline = [c+Vector((h*cos(angle),-q,h*sin(angle))) for q,h in
-                       [(1.658,.081),(1.862,.219),(2.22,.219),(2.22,.053)]]
-            s.slab(outline,Vector((-sin(angle),0,cos(angle)))*.006,"olive","dark")
-    def body(q):
-        profile_m = ([(l*u,r*v) for u,v in profile] if tank else
-                     [(0,r),(1.376,r),(1.51,.12),(1.79,.079),(2.201,.064)])
-        for (q0,r0),(q1,r1) in zip(profile_m,profile_m[1:]):
-            if q-d<=q1:
-                return mix(r0,r1,(q-d-q0)/(q1-q0))
-        raise ValueError(q)
-    pylon(m,s,x,a,b,top,low,r,body)
-    s.rig(pt(a,top(a)),"Stores",X,[0,0])
+            z = (m.belly(k*w,d) if cl else 1.33-height(abs(x+k*w),d))+.003
+            foot = mix(z,low,h)
+            shape = [(1.24,z),(1.18,z-.012),(1,z-.023),(.98,foot+.009*h),
+                     (.82,foot),(.52,foot),(.45,foot+.006*h),(.45,foot+.045*h)]
+            ends.append([s.vertex(pt(k*w*u,d,v),uv(1052+(t if k<0 else 1-t)*960,
+                         900+266*(z-v)/(z-foot))) for u,v in shape])
+        rows.append(ends[0]+ends[1][::-1])
+    mats = ["dark","aluminium","Equipment","grey","steel","dark","inner","seal"]
+    faces = mats+mats[-2::-1]+["grey"]
+    s.strips(rows,faces.__getitem__,loop=True,caps="grey")
+    for sign in (-1,1):
+        d = mix(a,b,.45+sign*.205)
+        for k in (-1,1):
+            # Splayed brace with a locking nut, adjuster and swivel shoe.
+            s.slab([pt(k*u,d-.016,low+v) for u,v in
+                    [(.041,.091),(.058,.084),(.108,.019),(.096,.004),(.042,.032)]],
+                   (0,.032,0),"steel","rim")
+            toe = pt(k*.107,d,low-.028)
+            axis = Vector((-k*.26,0,1)).normalized()
+            turn(s,toe,axis,[(0,0),(0,.024),(.009,.024),(.013,.01),(.031,.01),
+                 (.031,.016),(.044,.016),(.044,.009),(.064,.009),(.064,0)],6,
+                 ["seal","dark","steel","piston","rim","brass","rim","steel","dark"])
+        # Captive paired hooks swing from cross pins inside the recess.
+        d = mix(a,b,.45+sign*.143)
+        s.slab([pt(-.01,d+sign*u,low+v) for u,v in
+                [(-.014,.046),(.014,.046),(.013,-.011),(.001,-.026),
+                 (-.026,-.026),(-.029,-.015),(-.009,-.009)]],(.020,0,0),"steel","dark")
+        s.rod(pt(-.047,d,low+.026),pt(.047,d,low+.026),.009,"dark",8,caps=True)
+    connector(s,pt(0,mix(a,b,.45),low+.046),(0,0,-1),.019)
+    s.rig(pt(0,mix(a,b,.45),low),"Stations",X,[0,0])
 
 
 class Installation:
@@ -1125,8 +1215,8 @@ def build_wings_gear_stores(map_dir,airframe=F5E,*,fuselage,parent=None,rebake=T
         leg(m,side,label)
         brake(m,side,label)
         tip_station(m,side,label)
-        for tank in (False,True):
-            station(m,side,label,tank)
+        for inboard in (False,True):
+            station(m,side,label,inboard)
     nose_bay(m)
     leg(m)
     station(m,0,"",True)

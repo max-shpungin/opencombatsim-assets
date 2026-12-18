@@ -1526,8 +1526,10 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     document.querySelector(".ctrl-heading h3").textContent = "Flight controls";
     const groups = new Set(activeScene().nodes.map(n => n.motion?.group));
     const loaded = groups.has("Stores");
-    byId("hdr-controls").textContent = loaded ? "7 stations" : "Flight controls";
-    byId("hud-active-ctrl").textContent = loaded ? "Gear down · Stores fitted" : "Neutral";
+    const mounts = groups.has("Stations");
+    byId("hdr-controls").textContent = loaded || mounts ? "7 stations" : "Flight controls";
+    byId("hud-active-ctrl").textContent = loaded ? "Gear down · Stores fitted" :
+        mounts ? "Gear down · Empty stations" : "Neutral";
     if (groups.has("Nozzles") && groups.has("Pitch")) {{
       const bar = document.createElement("div");
       bar.className = "ctrl-pills";
@@ -1554,9 +1556,18 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         ["Nose gear",[2.26,.26,-4.30],[0,.57,-3.48]],
         ["Main gear",[.37,.267,4],[1.83,.672,2.06]],
         ["Brakes",[.997,-.273,.1],[.451,.812,1.15]],
+        ...(mounts ? [
+          ["Rail",[4.502,1.565,2.28],[4.042,1.335,2.50]],
+          ["Rack",[2.82,.50,1.91],[2.405,1.045,2.05]],
+          ["Nose bay",[.025,.53,-3.75],[0,1.395,-3.58]],
+          ["Main bay",[.79,.53,2.17],[.575,1.31,2.09]],
+          ["Doors",[1.055,.513,2.23],[.31,.923,2.06]],
+          ["Stations",[-5.72,-5.04,-5.66],[0,.89,1.19]]
+        ] : [
         ["Rail",[6.31,2.58,.82],[4,1.33,2.15]],
         ["Seeker",[-4.525,1.61,.46],[-4,1.33,1.07]],
         ["Stores",[-5.72,-5.04,-5.66],[0,.89,1.19]]
+        ])
       ]) {{
         const b = document.createElement("button");
         b.className = "pill";

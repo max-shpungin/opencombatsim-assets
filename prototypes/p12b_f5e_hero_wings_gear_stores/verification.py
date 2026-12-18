@@ -4,6 +4,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 """
 from math import radians, atan2, tau, sin, cos
 import json
+from pathlib import Path
+import tomllib
 from mathutils import Matrix,Vector
 from mathutils.bvhtree import BVHTree
 from f5e_exterior import F5E,PROFILE,MAIN_AXLE_D,NOZZLE_D,NOZZLE_X,NOZZLE_Z
@@ -15,6 +17,13 @@ def verify(hull,root):
     hull_tris = sum(len(o.data.loop_triangles) for o in hull.children_recursive if o.type=="MESH")
     print("Installed hull triangles",hull_tris)
     assert hull_tris<=65000
+    manifest = tomllib.loads(Path(__file__).with_name("asset_manifest.toml").read_text(encoding="utf8"))
+    required = set(manifest["required_node_names"])
+    controls = set(manifest["required_control_ids"])
+    assert required <= meshes.keys() and len(required)==20
+    assert controls <= {o.get("ocs_control_id") for o in meshes.values()} and len(controls)==5
+    print("Verified",len(required),"required nodes and",len(controls),"required control IDs")
+    axles = {}
     motion = {k:json.loads(o["ocs_motion"]) for k,o in meshes.items() if "ocs_motion" in o}
     data = {k:([v.co.copy() for v in o.data.vertices],[t.vertices[:] for t in o.data.loop_triangles])
             for k,o in meshes.items()}
@@ -41,7 +50,7 @@ def verify(hull,root):
                 mx = mx@rot
         pts = [mx@v for v in verts]
         return BVHTree.FromPolygons(pts,faces,all_triangles=True),pts,faces
-    fixed = {n:tree(n) for n in meshes if n not in motion or motion[n]["group"]=="Stores"}
+    fixed = {n:tree(n) for n in meshes if n not in motion or motion[n]["group"]=="Stations"}
     joints = {}
     for suffix in ("_L","_R"):
         for k in ("LandingGear_Main","MainDoor_Strut"):
@@ -134,6 +143,9 @@ def verify(hull,root):
             for key in ("Tyre","Leg"):
                 idx = meshes[n].vertex_groups[key].index
                 ids = {v.index for v in meshes[n].data.vertices if any(g.group==idx for g in v.groups)}
+                if key=="Tyre":
+                    axles[n] = Vector(tuple((min(pts[i][k] for i in ids)+max(pts[i][k] for i in ids))*.5
+                                            for k in range(3)))
                 tris = [tri for tri in data[n][1] if ids.issuperset(tri)]
                 assert tris
                 parts.append((BVHTree.FromPolygons(pts,tris,all_triangles=True),pts,tris))
@@ -167,5 +179,15 @@ def verify(hull,root):
     assert not fail,fail
     assert abs(2*TREAD-3.81)<1e-6
     assert abs(MAIN_AXLE_D-F5E.nose_axle_d-5.156)<1e-6
-    assert abs(2*(TIP+.064)-PROFILE["wingspan_with_rails_m"])<1e-6
+    left,right = (axles["LandingGear_Main_"+side] for side in ("L","R"))
+    assert abs(right.x-left.x-PROFILE["main_gear_tread_m"])<1e-6
+    for main in (left,right):
+        assert abs(axles["LandingGear_Nose"].y-main.y-PROFILE["wheelbase_f5e_m"])<1e-6
+    tips = [side*max(side*v.x for v in fixed["Station_Tip_"+suffix][1])
+            for side,suffix in ((-1,"L"),(1,"R"))]
+    assert all(abs(abs(x)-TIP)<1e-6 for x in tips)
+    assert abs(tips[1]-tips[0]-PROFILE["wingspan_with_rails_m"])<1e-6
+    assert {k for k in fixed if k.startswith("Station_")} == {
+        k for k,v in motion.items() if v["group"]=="Stations"}
+    assert len([k for k in fixed if k.startswith("Station_")])==7
     print("8.128 m rail span / 3.810 m tread / 5.156 m wheelbase")

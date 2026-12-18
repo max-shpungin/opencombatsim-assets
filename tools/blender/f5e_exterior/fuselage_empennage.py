@@ -700,7 +700,19 @@ def barrel(m,side,lower,foot):
                             skin(d,.77*(j+sign*.09)/LOW,True))
             strip.insert(max(j,j+sign),edge)
         if d>7.2:
-            s.bridge(last,strip,SKIN,flip)
+            # The rim belongs to the skin itself. Fold the inner wall
+            # down into the plenum without laying trim over the paint.
+            if 10.714<=d<=11.10:
+                jamb = d==10.714 or d==11.10
+                def finish(j):
+                    if j in (9,17):
+                        return "Graphite"
+                    if 10<=j<=16:
+                        return "Gunmetal" if jamb else "Depth"
+                    return SKIN
+                s.bridge(last,strip,finish,flip)
+            else:
+                s.bridge(last,strip,SKIN,flip)
         last = strip
     return row
 
@@ -784,24 +796,50 @@ def inlet(m,side):
 
     inner = [throat(8.02,.567,.192,.192,.969,.988),
              throat(7.71,.578,.194,.199,.946,.92),
+             throat(7.57,.586,.197,.207,.886,.878),
              throat(7.44,.582,.205,.216,.79,.83),
-             throat(7.26,.545,.247,.264,.535,.73),
+             throat(7.335,.565,.230,.244,.627,.78),
+             throat(7.26,.553,.239,.264,.532,.73),
              throat(7.16,.539,.259,.290,.50,.65),
              throat(6.94,.531,.281,.304,.50,.54)]
+    wall_end = len(inner)
     inner += [section(f,k,w,v) for f,k,w,v in
               [(.383,.835,.529,.43),(.034,.94,.523,.09),(.012,.975,.522,.038),
                (0,.984,.516,0),(.001,.993,.512,0),(.006,.998,.508,0)]]
     outer = [section(.015,1,.506,run=i/7) for i in range(8)]
     outer += [throat(7.31,.368,.441,.372,.50,1),
               throat(8.055,.567,.215,.215,.97,1)]
-    rows = inner+outer
+    # Ease the flat splitter into both returns. A tangent quadratic at
+    # each corner shrinks to zero on the round compressor and rolled lip.
+    rows = []
+    radii = [0,.005,.014,.036,.064,.078,.078,.067,.041,.022,.010]
+    for i,row in enumerate(inner+outer):
+        radius = radii[i] if i<len(radii) else 0
+        def fillet(k,neighbour,opposite):
+            idx,tex = row[k]
+            p = s.verts[idx]
+            v = s.verts[row[neighbour][0]]-p
+            w = s.verts[row[opposite][0]]-p
+            a = v.normalized()*min(.94*v.length,radius)
+            b = w.normalized()*min(.45*w.length,radius)
+            return [s.vertex(p+a*t*t+b*(1-t)**2,(tex[0],tex[1]+(.008 if k else -.008)*t))
+                    for t in (0,.25,.5,.75,1)]
+        rows.append(fillet(0,1,-1)+row[1:-1]+fillet(-1,-2,0)[::-1])
     for i,(a,b) in enumerate(zip(rows,rows[1:])):
-        material = SKIN if i<9 or 12<=i<19 else "Frame" if i<12 else "Depth"
+        material = SKIN if i<wall_end+3 or len(inner)<=i<len(inner)+7 else (
+            "Frame" if i<len(inner) else "Depth")
         s.bridge(a,b,material,flip)
-        if i==6:
+        if i==wall_end:
             bleed_panel(s,side,a,b)
+        elif i<wall_end+3:
+            # Keep the long closing quad off the return's panel lines.
+            # The unbroken gutter carries the same axial falloff.
+            def wall(row,j):
+                idx,tex = row[j]
+                return idx,(tex[0],1-(3468 if j else 3480)/4096)
+            s.face([wall(a,-1),wall(a,0),wall(b,0),wall(b,-1)],SKIN,flip)
         else:
-            s.face([a[-1],a[0],b[0],b[-1]],material if i<9 else "Frame",flip)
+            s.face([a[-1],a[0],b[0],b[-1]],"Frame",flip)
     s.face(rows[0],"Depth",not flip)
     s.face(rows[-1],"Depth",flip)
     sealed(s)
@@ -932,28 +970,20 @@ def auxiliary(m,side):
         a,b = [aft_side(d,k/LOW) for k in (i,i+1)]
         return s.pt(side*(mix(a[0],b[0],j-i)+offset),d,mix(a[1],b[1],j-i),uv)
 
-    s.bridge(*[[vertex(d,j,-.059) for j in range(9,17)] for d in (10.709,11.081)],"Depth",side<0)
+    # The hull already closes the pocket at 73 mm. Split each vane on
+    # the central pivot and turn the nose back under its sloping face.
     for i in range(8):
-        profile = [(-.042,.02),(-.005,.039),(-.001,.067),(-.0006,.103),(-.002,.135),
-                   (-.019,.52),(-.035,.88),(-.039,.90),(-.043,.89)]
-        for left,right in ((10.711,10.891),(10.899,11.079)):
-            row = [[vertex(d,9+(i+h)*7/8,v) for v,h in profile] for d in (left,right)]
-            s.bridge(*row,lambda j:["Depth","Steel","Frame","Steel","Gunmetal","Graphite","Steel","Depth"][j],side<0)
-        pin = s.verts[vertex(10.886,9+(i+.107)*7/8,-.004)[0]]
-        turn(s,pin,(0,-1,0),[(0,.005),(.018,.005)],8,"Steel","Gunmetal")
-    for d in (10.701,11.089):
-        rows = [[vertex(d+delta,9+7*j/32,h,rail_uv(j/32*.77,v)) for delta,h,v in
-                 [(-.014,-.061,0),(-.014,.0002,0),(-.010,.001,0),
-                  (.010,.001,1),(.014,.0002,1),(.014,-.061,1)]] for j in range(33)]
-        s.strips(rows,lambda i:("Well","Steel",SKIN,"Steel","Well")[i],side<0)
-    for j,sign in [(9,-1),(16,1)]:
-        s.strips([[vertex(d,j+sign*u,v,rail_uv(k*.22,t)) for u,v,t in
-                  [(-.02,-.061,0),(-.02,.0007,0),(.146,.001,1),(.17,-.002,1)]]
-                  for k,d in enumerate((10.713,10.895,11.077))],
-                 lambda i:("Well",SKIN,"Steel")[i],side*sign<0)
-    s.strips([[vertex(10.895+delta,9+i/4,off) for delta,off in
-               [(-.005,-.043),(-.005,-.001),(0,.0015),(.005,-.001),(.005,-.043)]]
-              for i in range(29)],lambda j:"Steel" if j in (1,2) else "Graphite",side<0)
+        profile = [(-.053,.18),(-.017,.036),(-.010,.058),(-.008,.10),
+                   (-.010,.14),(-.044,.78),(-.060,.98),(-.063,.91)]
+        for left,right in ((10.712,10.892),(10.898,11.078)):
+            rows = [[vertex(d,9+(i+h)*7/8,v) for v,h in profile] for d in (left,right)]
+            s.strips(rows,lambda j:("Depth","Graphite","Gunmetal","Gunmetal",
+                     "Graphite","Well","Depth","Depth")[j],side<0,True,"Graphite")
+        pin = s.verts[vertex(10.885,9+(i+.17)*7/8,-.015)[0]]
+        turn(s,pin,(0,-1,0),[(0,.004),(.020,.004)],8,"Gunmetal","Graphite")
+    s.strips([[vertex(10.895+delta,j,off) for delta,off in
+               [(-.005,-.070),(-.005,-.017),(0,-.012),(.005,-.017),(.005,-.070)]]
+              for j in range(9,17)],lambda j:"Gunmetal" if j in (1,2) else "Graphite",side<0)
 
 
 def antenna(m,d,up,l,w,h,centre=0.):
@@ -1016,7 +1046,7 @@ def shroud(m,ends,blanks):
         assert not folds,folds
         def fairing(row,t):
             # Open a UV seam at the keel, retaining shared geometry.
-            return [(idx,((3660+333*t)/4096,1-(1390+1250*i/len(rim))/4096))
+            return [(idx,((2450+1600*i/len(rim))/4096,1-(2690+84*t)/4096))
                     for i,(idx,_) in enumerate(row+[row[0]])]
         rows = [fairing(rim,0)]
         for t,depth in [(.095,.009),(.52,.026),(.80,.043),(.94,.046),(1,.041),(1,-.018)]:
@@ -1072,7 +1102,7 @@ def instruments(m,side):
 
     def base(d,z,w,h,power,nseg=20):
         rows = []
-        for k,lift in [(1,-.002),(1,.0006),(.95,.0014),(.75,.0018),(.38,.0018),(.0,.0018)]:
+        for k,lift in [(1,-.002),(1,.0007),(.98,.0012),(.75,.0016),(.38,.0018),(.0,.0018)]:
             loop = []
             for i in range(nseg):
                 t = tau*i/nseg
@@ -1302,8 +1332,8 @@ def vertical(m):
                 (.017,.098),(.022,.093),(.030,.093),(.033,.098),(.183,.093),(.271,.079),
                 (.34,.047),(.37,.024),(.38,0)]:
         rows.append([m.trim.pt(r*cos(j*tau/32),13.94+q,1.986+r*sin(j*tau/32),
-                     ((3016+(q+.84)*761)/4096,1-(1654+j*18)/4096)) for j in range(33)])
-    m.trim.strips(rows,[SKIN]*5+["Steel","Seal","Steel"]+[SKIN]*4+["Steel"])
+                     ((2942+(q+.84)*718)/4096,1-(1654+j*18)/4096)) for j in range(33)])
+    m.trim.strips(rows,[SKIN]*5+["Frame","Seal","Frame"]+[SKIN]*5)
     for side in (-1,1):
         for x,l,w,mat in [(.097,.032,.013,"Gunmetal"),(.099,.024,.009,"Steel")]:
             m.trim.face([m.trim.pt(side*x,13.964+a,1.987+b) for a,b in

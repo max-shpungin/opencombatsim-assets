@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-12b` (base `main` @ `f3b2a0d`)
-- **Completed (UTC)**: `2026-12-18T07:33:56+00:00`
+- **Completed (UTC)**: `2026-12-18T16:04:47+00:00`
 - **Asset Class**: `airframe`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p12b_f5e_hero_wings_gear_stores/review_packet.html` (18182.9 KB)
+- **Review Packet**: `prototypes/p12b_f5e_hero_wings_gear_stores/review_packet.html` (17948.5 KB)
 
 ## Plain-English Summary
-Polished the F-5E exterior to the J85 standard with staggered nozzle seals, forged gear and stamped bays, burnished tail panels, raised canopy bows, flush louvers and layered intake faces. Verified 364,100 collision pairs and inspected 24 WebGL views.
+Restored Air Superiority Gray through the aft lip and chute cone, kept heat tint on the J85 hardware, replaced baked loads with seven bare pylons and rails, built 3D gear wells and stamped doors, recessed the dark louvers, and refined the skin seams and splitter. Verified 20 required nodes, five control IDs and 364,100 clearance checks.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
