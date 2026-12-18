@@ -15,7 +15,7 @@ OUT = HERE/'_renders'
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE),str(HERE.parent/'ue5_harness')]
 from capture import export_png
-from views import VIEWS, PAIRS
+from views import VIEWS, PAIRS, PANEL_DETAILS
 
 actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
 world = ue.get_editor_subsystem(ue.UnrealEditorSubsystem).get_editor_world()
@@ -55,7 +55,7 @@ def render():
     lens.texture_target = target
     ue.SystemLibrary.execute_console_command(world,'r.Tonemapper.Quality 2')
     ue.AutomationLibrary.finish_loading_before_screenshot()
-    for key in PAIRS:
+    for key in PAIRS+PANEL_DETAILS:
         _,eye,aim,fov = VIEWS[key]
         lens.fov_angle = math.degrees(2*math.atan(1.5*math.tan(math.radians(fov/2))))
         rot = ue.MathLibrary.find_look_at_rotation(cm(eye),cm(aim))

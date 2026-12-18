@@ -6,7 +6,15 @@ VIEWS = {
     'wso': ('Seat 1', (0,-1430,130), (0,-762,-173), 56),
     'hero': ('Tandem', (1720,1140,1280), (0,-260,-216), 52),
     'canopy': ('Clamshell', (-3260,-340,1070), (0,-257,352), 50),
-    'groove': ('Normal relief', (-345,652.5,-294.5), (-345,712.5,-294.5), 50),
+    'groove': ('Normal relief', (-345,634.5,-294.5), (-345,694.5,-294.5), 50),
+    'main': ('Pilot panel', (0,66,-235), (0,700,-235), 50),
+    'aft_main': ('Rear panel', (0,-1364,-105), (0,-730,-105), 50),
+    'mount': ('Gear plate', (-210,544,-277), (-346,696,-323), 50),
+    'aft_mount': ('Rear gear plate', (-210,-886,-147), (-346,-734,-193), 50),
+    'hood': ('Hood curve', (145,263,-120), (253,694,-167), 50),
+    'aft_hood': ('Rear hood', (-148,-1167,10), (-253,-736,-37), 50),
+    'engines': ('Engine dials', (215,377,-210), (288,700,-248), 50),
+    'aft_engines': ('Rear engines', (212,-1042,-85), (303,-730,-138), 50),
     'switches': ('Switches', (251,528,-405), (268,678,-460), 50),
     'jettison': ('Jettison', (323,533,-486), (366,659,-479), 52),
     'aoa': ('AoA', (-113,553,-16), (-98,660,-16), 50),
@@ -17,7 +25,7 @@ VIEWS = {
     'gen': ('L GEN', (221,507,-560), (317,679,-560), 54),
     'skirt': ('Rack skirt', (174,355,-674), (36,516,-685), 54),
     'cowl': ('Cowl', (-166,470,-265), (0,624,-400), 52),
-    'flaps': ('Flap fit', (-370,561,-183), (-300,691,-164), 52),
+    'flaps': ('Flap fit', (-392,584,-172), (-299,695,-159), 50),
     'shoulder': ('Panel joint', (164,370,-204), (361,700,-224), 55),
     'bow': ('Bow seal', (-220,400,385), (0,544,169), 50),
     'rail': ('Sill seal', (1112,-229,189), (429,-221,-148), 54),
@@ -54,3 +62,6 @@ VIEWS = {
     'seat': ('Rear seat', (-32,-801,68), (0,-1460,-230), 58),
 }
 PAIRS = ('pilot','wso','hero','groove')
+# Additional matched proofs stay local to preserve the offline packet budget.
+PANEL_DETAILS = ('main','aft_main','flaps','aft_chute','mount','aft_mount',
+                 'hood','aft_hood','engines','aft_engines')

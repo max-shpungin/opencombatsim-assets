@@ -11,10 +11,17 @@ ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(ROOT/'tools/blender'))
 from render_ref_comparison import fit_tile, REF_COMPARISON_MARKER_KEY
+from views import PANEL_DETAILS, VIEWS
 
 pack = 'f5e_f2_full_cockpit_2seat'
 views = ROOT/'reference_docs/visual_refs/packs'/pack/'views'
-pairs = [('owner_18','switches','jettison','gen'),
+pairs = [('owner_01','main','mount','engines'),
+         ('owner_02','pilot','hood','shoulder'),
+         ('owner_07','flaps','mount','aft_mount'),
+         ('owner_10','engines','hood','main'),
+         ('owner_11','engines','shoulder','main'),
+         ('04_manual','aft_main','aft_engines','aft_hood'),
+         ('owner_18','switches','jettison','gen'),
          ('owner_09','aoa_lit','instructor_aoa_lit','shoulder'),
          ('owner_07','flaps','chute','aft_chute'),
          ('owner_24','skirt','pull','cowl'),
@@ -62,3 +69,12 @@ for i,(key,label) in enumerate(details):
     tile = fit_tile(OUT/f'web_{key}.png',f'{i+1:02d}  /  {label}',w,h)
     sheet.paste(tile,(i%3*w,i//3*h))
 sheet.save(OUT/'polish.png')
+
+w,h = 820,574
+comparison = Image.new('RGB',(2*w,len(PANEL_DETAILS)*h))
+for row,key in enumerate(PANEL_DETAILS):
+    for col,(engine,label) in enumerate((('web','WebGL2'),('ue','UE 5.9'))):
+        source = OUT/f'{engine}_{key}.png'
+        tile = fit_tile(source,f'{label}  /  {VIEWS[key][0]}',w,h)
+        comparison.paste(tile,(col*w,row*h))
+comparison.save(OUT/'main_panels.png')

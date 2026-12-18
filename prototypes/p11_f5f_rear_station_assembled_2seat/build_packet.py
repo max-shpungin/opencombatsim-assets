@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageStat
 
 sys.dont_write_bytecode = True
-from views import VIEWS, PAIRS
+from views import VIEWS, PAIRS, PANEL_DETAILS
 HERE = Path(__file__).resolve().parent
 OUT = HERE/'_renders'
 ROOT = HERE.parents[1]
@@ -36,15 +36,17 @@ def evidence():
         assert all(abs(a-b)<.001 for a,b in zip(report['design_eye_uu'][key],eye))
     pairs = {}
     report['captures'] = {}
-    for key in PAIRS:
-        pairs[key] = []
-        row = report['captures'][key] = dict(view=VIEWS[key])
+    report['panel_details'] = {}
+    for key in PAIRS+PANEL_DETAILS:
+        group = 'captures' if key in PAIRS else 'panel_details'
+        row = report[group][key] = dict(view=VIEWS[key])
         for engine in ('web','ue'):
             path = OUT/f'{engine}_{key}.png'
             im = Image.open(path).convert('RGB')
             assert im.size==(1200,800) and ImageStat.Stat(im.convert('L')).stddev[0]>5
             png = path.read_bytes()
-            pairs[key].append('data:image/png;base64,'+base64.b64encode(png).decode())
+            if key in PAIRS:
+                pairs.setdefault(key,[]).append('data:image/png;base64,'+base64.b64encode(png).decode())
             row[engine] = dict(png_sha256=hashlib.sha256(png).hexdigest())
             if key=='groove':
                 gray = im.convert('L')

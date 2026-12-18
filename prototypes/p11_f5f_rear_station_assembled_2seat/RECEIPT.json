@@ -5,19 +5,19 @@
   "asset_class": "cockpit",
   "branch": "proto/p-11",
   "base_main_sha": "f3b2a0d",
-  "completed_utc": "2026-12-18T17:17:36+00:00",
+  "completed_utc": "2026-12-18T18:03:15+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
-  "review_packet_bytes": 17796446,
-  "summary": "Polish P-11 switches/AoA/mirrors/cutouts/panel-tub integration and eliminate canopy Z-fighting",
+  "review_packet_bytes": 17764016,
+  "summary": "Flush FLAPS & gear subpanel, smooth glareshield arch, and balanced right-panel gauge layout",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5f_2seat",
     "asset_class": "cockpit",
     "display_name": "F-5F Tiger II - F-2 tandem cockpit",
     "primary_file": "f5f_2seat.glb",
-    "file_bytes": 13544108,
+    "file_bytes": 13507660,
     "copyright_ok": true,
     "gltf": {
       "displays": {
@@ -7600,7 +7600,7 @@
         {
           "name": "Rear_Needle_EGT_L_0",
           "translation": [
-            0.258,
+            0.276,
             -0.289,
             0.004159987
           ],
@@ -7630,7 +7630,7 @@
         {
           "name": "Rear_Needle_EGT_R_0",
           "translation": [
-            0.322,
+            0.342,
             -0.289,
             0.004159987
           ],
@@ -7840,7 +7840,7 @@
         {
           "name": "Rear_Needle_Nozzle_L_0",
           "translation": [
-            0.258,
+            0.276,
             -0.356,
             0.004159987
           ],
@@ -7870,7 +7870,7 @@
         {
           "name": "Rear_Needle_Nozzle_R_0",
           "translation": [
-            0.322,
+            0.342,
             -0.356,
             0.004159987
           ],
@@ -7960,7 +7960,7 @@
         {
           "name": "Rear_Needle_RPM_L_0",
           "translation": [
-            0.258,
+            0.276,
             -0.222,
             0.004159987
           ],
@@ -7990,7 +7990,7 @@
         {
           "name": "Rear_Needle_RPM_R_0",
           "translation": [
-            0.322,
+            0.342,
             -0.222,
             0.004159987
           ],
@@ -10060,8 +10060,8 @@
         {
           "name": "Needle_Cabin_0",
           "translation": [
-            0.335,
-            -0.364,
+            0.357,
+            -0.366,
             0.004159987
           ],
           "rotation": [
@@ -10150,8 +10150,8 @@
         {
           "name": "Needle_EGT_L_0",
           "translation": [
-            0.223,
-            -0.252,
+            0.237,
+            -0.25,
             0.004159987
           ],
           "rotation": [
@@ -10180,8 +10180,8 @@
         {
           "name": "Needle_EGT_R_0",
           "translation": [
-            0.279,
-            -0.252,
+            0.297,
+            -0.25,
             0.004159987
           ],
           "rotation": [
@@ -10210,8 +10210,8 @@
         {
           "name": "Needle_FuelFlow_0",
           "translation": [
-            0.223,
-            -0.364,
+            0.237,
+            -0.366,
             0.004159987
           ],
           "rotation": [
@@ -10240,8 +10240,8 @@
         {
           "name": "Needle_FuelFlow_1",
           "translation": [
-            0.223,
-            -0.364,
+            0.237,
+            -0.366,
             0.004769981
           ],
           "rotation": [
@@ -10270,8 +10270,8 @@
         {
           "name": "Needle_FuelQty_0",
           "translation": [
-            0.279,
-            -0.364,
+            0.297,
+            -0.366,
             0.004159987
           ],
           "rotation": [
@@ -10300,8 +10300,8 @@
         {
           "name": "Needle_FuelQty_1",
           "translation": [
-            0.279,
-            -0.364,
+            0.297,
+            -0.366,
             0.004769981
           ],
           "rotation": [
@@ -10330,8 +10330,8 @@
         {
           "name": "Needle_Hydraulic_L_0",
           "translation": [
-            0.197,
-            -0.149,
+            0.237,
+            -0.1425,
             0.004159987
           ],
           "rotation": [
@@ -10360,8 +10360,8 @@
         {
           "name": "Needle_Hydraulic_R_0",
           "translation": [
-            0.255,
-            -0.149,
+            0.297,
+            -0.1425,
             0.004159987
           ],
           "rotation": [
@@ -10390,7 +10390,7 @@
         {
           "name": "Needle_Nozzle_L_0",
           "translation": [
-            0.223,
+            0.237,
             -0.308,
             0.004159987
           ],
@@ -10420,7 +10420,7 @@
         {
           "name": "Needle_Nozzle_R_0",
           "translation": [
-            0.279,
+            0.297,
             -0.308,
             0.004159987
           ],
@@ -10450,7 +10450,7 @@
         {
           "name": "Needle_Oil_0",
           "translation": [
-            0.335,
+            0.357,
             -0.308,
             0.004159987
           ],
@@ -10480,7 +10480,7 @@
         {
           "name": "Needle_Oil_1",
           "translation": [
-            0.335,
+            0.357,
             -0.308,
             0.004769981
           ],
@@ -10510,8 +10510,8 @@
         {
           "name": "Needle_RPM_L_0",
           "translation": [
-            0.223,
-            -0.196,
+            0.237,
+            -0.192,
             0.004159987
           ],
           "rotation": [
@@ -10540,8 +10540,8 @@
         {
           "name": "Needle_RPM_R_0",
           "translation": [
-            0.279,
-            -0.196,
+            0.297,
+            -0.192,
             0.004159987
           ],
           "rotation": [
@@ -12552,7 +12552,7 @@
           "translation": [
             -0.288,
             -0.16600001,
-            -0.6885
+            -0.70195
           ],
           "rotation": [
             0.0,
@@ -12575,14 +12575,14 @@
           "control_id": "flap_position_indicator",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 270
+          "triangle_count": 254
         },
         {
           "name": "flap_position_indicator",
           "translation": [
             -0.288,
             -0.16600001,
-            -0.6885
+            -0.70195
           ],
           "rotation": [
             0.0,
@@ -13152,7 +13152,7 @@
           "translation": [
             -0.319,
             -0.356,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -13182,7 +13182,7 @@
           "translation": [
             -0.372,
             -0.356,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -13242,7 +13242,7 @@
           "translation": [
             -0.345,
             -0.32700002,
-            -0.71449995
+            -0.6965
           ],
           "rotation": [
             0.0,
@@ -13272,7 +13272,7 @@
           "translation": [
             -0.345,
             -0.32700002,
-            -0.71449995
+            -0.6965
           ],
           "rotation": [
             0.0,
@@ -13302,7 +13302,7 @@
           "translation": [
             -0.345,
             -0.32700002,
-            -0.71449995
+            -0.6965
           ],
           "rotation": [
             0.0,
@@ -13332,7 +13332,7 @@
           "translation": [
             -0.345,
             -0.32700002,
-            -0.71449995
+            -0.6965
           ],
           "rotation": [
             0.0,
@@ -13362,7 +13362,7 @@
           "translation": [
             -0.345,
             -0.32700002,
-            -0.71449995
+            -0.6965
           ],
           "rotation": [
             0.0,
@@ -13392,7 +13392,7 @@
           "translation": [
             -0.345,
             -0.32700002,
-            -0.71449995
+            -0.6965
           ],
           "rotation": [
             0.0,
@@ -13422,7 +13422,7 @@
           "translation": [
             -0.373,
             -0.286,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -13452,7 +13452,7 @@
           "translation": [
             -0.373,
             -0.286,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -13482,7 +13482,7 @@
           "translation": [
             -0.345,
             -0.27,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -13512,7 +13512,7 @@
           "translation": [
             -0.345,
             -0.27,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -13542,7 +13542,7 @@
           "translation": [
             -0.317,
             -0.286,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -13572,7 +13572,7 @@
           "translation": [
             -0.317,
             -0.286,
-            -0.7124999
+            -0.6945
           ],
           "rotation": [
             0.0,
@@ -14225,7 +14225,37 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 700
+          "triangle_count": 530
+        },
+        {
+          "name": "Instructor_Fittings",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.003,
+            0.004,
+            0.005,
+            1.0
+          ],
+          "material_name": "Instrument well",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 232
         },
         {
           "name": "Instructor_Fittings",
@@ -14254,7 +14284,7 @@
           "material_name": "Folded rubber",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 1,
+          "primitive_index": 2,
           "triangle_count": 504
         },
         {
@@ -14284,8 +14314,8 @@
           "material_name": "Parkerized steel",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 2,
-          "triangle_count": 2300
+          "primitive_index": 3,
+          "triangle_count": 2356
         },
         {
           "name": "Instructor_Fittings",
@@ -14314,8 +14344,8 @@
           "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 3,
-          "triangle_count": 640
+          "primitive_index": 4,
+          "triangle_count": 552
         },
         {
           "name": "Instructor_Fittings",
@@ -14344,8 +14374,8 @@
           "material_name": "CAST_GRIP_WRINKLE_BLACK",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 956
+          "primitive_index": 5,
+          "triangle_count": 866
         },
         {
           "name": "Instructor_Fittings",
@@ -14374,7 +14404,7 @@
           "material_name": "Blue black anodized edges",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 5,
+          "primitive_index": 6,
           "triangle_count": 1372
         },
         {
@@ -14404,7 +14434,7 @@
           "material_name": "CADMIUM_CHROMATE_STEEL",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 6,
+          "primitive_index": 7,
           "triangle_count": 88
         },
         {
@@ -14434,7 +14464,7 @@
           "material_name": "SATIN_BLACK_PHENOLIC",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 7,
+          "primitive_index": 8,
           "triangle_count": 5004
         },
         {
@@ -14464,7 +14494,7 @@
           "material_name": "Domed instrument crystal",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 8,
+          "primitive_index": 9,
           "triangle_count": 1472
         },
         {
@@ -14494,38 +14524,8 @@
           "material_name": "MOLDED_PHENOLIC_IVORY",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 9,
-          "triangle_count": 440
-        },
-        {
-          "name": "Instructor_Fittings",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.003,
-            0.004,
-            0.005,
-            1.0
-          ],
-          "material_name": "Instrument well",
-          "control_id": null,
-          "seat_id": null,
           "primitive_index": 10,
-          "triangle_count": 210
+          "triangle_count": 440
         },
         {
           "name": "Instructor_Fittings",
@@ -14645,7 +14645,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1939
+          "triangle_count": 1769
         },
         {
           "name": "Instructor_Panels",
@@ -14675,7 +14675,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 2483
+          "triangle_count": 2306
         },
         {
           "name": "Instructor_Panels",
@@ -14825,7 +14825,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 6,
-          "triangle_count": 3760
+          "triangle_count": 4000
         },
         {
           "name": "Instructor_Panels",
@@ -14885,7 +14885,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 8,
-          "triangle_count": 3270
+          "triangle_count": 3078
         },
         {
           "name": "Instructor_Panels",
@@ -15065,7 +15065,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 14,
-          "triangle_count": 1220
+          "triangle_count": 1234
         },
         {
           "name": "Instructor_Panels",
@@ -15095,7 +15095,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 15,
-          "triangle_count": 4160
+          "triangle_count": 4628
         },
         {
           "name": "Instructor_Panels",
@@ -16475,7 +16475,37 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 712
+          "triangle_count": 542
+        },
+        {
+          "name": "Pilot_Fittings",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.003,
+            0.004,
+            0.005,
+            1.0
+          ],
+          "material_name": "Instrument well",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 378
         },
         {
           "name": "Pilot_Fittings",
@@ -16504,8 +16534,8 @@
           "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 1,
-          "triangle_count": 1800
+          "primitive_index": 2,
+          "triangle_count": 1514
         },
         {
           "name": "Pilot_Fittings",
@@ -16534,7 +16564,7 @@
           "material_name": "CADMIUM_CHROMATE_STEEL",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 2,
+          "primitive_index": 3,
           "triangle_count": 280
         },
         {
@@ -16564,7 +16594,7 @@
           "material_name": "Folded rubber",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 3,
+          "primitive_index": 4,
           "triangle_count": 504
         },
         {
@@ -16594,8 +16624,8 @@
           "material_name": "Parkerized steel",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 4,
-          "triangle_count": 3188
+          "primitive_index": 5,
+          "triangle_count": 3308
         },
         {
           "name": "Pilot_Fittings",
@@ -16624,8 +16654,8 @@
           "material_name": "CAST_GRIP_WRINKLE_BLACK",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 5,
-          "triangle_count": 878
+          "primitive_index": 6,
+          "triangle_count": 818
         },
         {
           "name": "Pilot_Fittings",
@@ -16654,7 +16684,7 @@
           "material_name": "SATIN_BLACK_PHENOLIC",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 6,
+          "primitive_index": 7,
           "triangle_count": 5598
         },
         {
@@ -16684,7 +16714,7 @@
           "material_name": "Domed instrument crystal",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 7,
+          "primitive_index": 8,
           "triangle_count": 1636
         },
         {
@@ -16714,7 +16744,7 @@
           "material_name": "Blue black anodized edges",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 8,
+          "primitive_index": 9,
           "triangle_count": 1832
         },
         {
@@ -16744,38 +16774,8 @@
           "material_name": "MOLDED_PHENOLIC_IVORY",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 9,
-          "triangle_count": 484
-        },
-        {
-          "name": "Pilot_Fittings",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.003,
-            0.004,
-            0.005,
-            1.0
-          ],
-          "material_name": "Instrument well",
-          "control_id": null,
-          "seat_id": null,
           "primitive_index": 10,
-          "triangle_count": 356
+          "triangle_count": 484
         },
         {
           "name": "Pilot_Fittings",
@@ -16925,7 +16925,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1975
+          "triangle_count": 1805
         },
         {
           "name": "Pilot_Panels",
@@ -16955,7 +16955,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 2271
+          "triangle_count": 2094
         },
         {
           "name": "Pilot_Panels",
@@ -17045,7 +17045,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 4,
-          "triangle_count": 4186
+          "triangle_count": 4426
         },
         {
           "name": "Pilot_Panels",
@@ -17135,7 +17135,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 3270
+          "triangle_count": 3078
         },
         {
           "name": "Pilot_Panels",
@@ -17345,7 +17345,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 14,
-          "triangle_count": 1328
+          "triangle_count": 1376
         },
         {
           "name": "Pilot_Panels",
@@ -17375,7 +17375,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 15,
-          "triangle_count": 5084
+          "triangle_count": 5192
         },
         {
           "name": "Pilot_Panels",
@@ -19152,7 +19152,7 @@
           "translation": [
             -0.288,
             -0.03600001,
-            0.74149996
+            0.72804993
           ],
           "rotation": [
             0.0,
@@ -19175,14 +19175,14 @@
           "control_id": "rear_flap_position_indicator",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 270
+          "triangle_count": 254
         },
         {
           "name": "Rear_flap_position_indicator",
           "translation": [
             -0.288,
             -0.03600001,
-            0.74149996
+            0.72804993
           ],
           "rotation": [
             0.0,
@@ -19212,7 +19212,7 @@
           "translation": [
             -0.319,
             -0.22600001,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -19242,7 +19242,7 @@
           "translation": [
             -0.372,
             -0.22600001,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -19302,7 +19302,7 @@
           "translation": [
             -0.345,
             -0.19700001,
-            0.7155
+            0.73349994
           ],
           "rotation": [
             0.0,
@@ -19332,7 +19332,7 @@
           "translation": [
             -0.345,
             -0.19700001,
-            0.7155
+            0.73349994
           ],
           "rotation": [
             0.0,
@@ -19362,7 +19362,7 @@
           "translation": [
             -0.345,
             -0.19700001,
-            0.7155
+            0.73349994
           ],
           "rotation": [
             0.0,
@@ -19392,7 +19392,7 @@
           "translation": [
             -0.345,
             -0.19700001,
-            0.7155
+            0.73349994
           ],
           "rotation": [
             0.0,
@@ -19422,7 +19422,7 @@
           "translation": [
             -0.345,
             -0.19700001,
-            0.7155
+            0.73349994
           ],
           "rotation": [
             0.0,
@@ -19452,7 +19452,7 @@
           "translation": [
             -0.345,
             -0.19700001,
-            0.7155
+            0.73349994
           ],
           "rotation": [
             0.0,
@@ -19482,7 +19482,7 @@
           "translation": [
             -0.373,
             -0.15600002,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -19512,7 +19512,7 @@
           "translation": [
             -0.373,
             -0.15600002,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -19542,7 +19542,7 @@
           "translation": [
             -0.345,
             -0.14000002,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -19572,7 +19572,7 @@
           "translation": [
             -0.345,
             -0.14000002,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -19602,7 +19602,7 @@
           "translation": [
             -0.317,
             -0.15600002,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -19632,7 +19632,7 @@
           "translation": [
             -0.317,
             -0.15600002,
-            0.71750003
+            0.7354999
           ],
           "rotation": [
             0.0,
@@ -24579,7 +24579,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 249284,
+      "total_triangles": 248648,
       "texture_count": 21,
       "max_texture_dim": 2048,
       "node_names": [

@@ -786,18 +786,32 @@ def build_tub(s):
     return shell.emit()
 
 
+def panel_arch():
+    """Cubic shoulder, tangent and curvature continuous with the flat crown.
+
+    Sample by arc length. Put the last two spans on the roll from the
+    windscreen sill to the vertical liner. All dimensions are eye-relative mm.
+    """
+    crown,foot = LIP+21,-237
+    sill_t = ((crown-SILL)/(crown-foot))**(1/3)
+    t = np.linspace(0,1,513)
+    length = np.r_[0.,np.cumsum(np.hypot(np.diff(304*t),np.diff((crown-foot)*t**3)))]
+    stop = np.interp(sill_t,t,length)
+    spans = np.r_[np.linspace(0,stop,27),np.linspace(stop,length[-1],3)[1:]]
+    return [(121+304*u,crown+(foot-crown)*u**3) for u in np.interp(spans,length,t)]
+
+
 def build_glareshield(s):
     if not s.stations:
         return rear_glareshield(s)
     cowl = Batch(s,'Glareshield_'+s.suffix)
     # One welded skin. Fit the cutout around the 234 mm ASG-31 cassette
     # and ease the centre down under its projecting 32 mm camera barrel.
-    half = [(121,LIP+21),(128,-83),(140,-82),(167,-85),(211,-90),(252,-96),
-            (280,-101),(300,-106),(318,-110),(336,-115),(352,-131),
-            (369,-151),(386,-171),(398,-191),(406,-209)]
     start = s.stations.index(SIGHT_BACK)
     span,_ = footprint(s.stations[start],-12)
-    half.append((span,SILL))
+    # The flat rail flange takes over where the common arch crosses the sill.
+    shoulder = panel_arch()
+    half = shoulder[:-2]+[(span,SILL)]
     meridian = [(0,-100),(25,-99),(47,-95),(75,-89),(97,-85)]+half
     profile = [(-x,z) for x,z in meridian[:0:-1]]+meridian
     rows = []
@@ -809,7 +823,25 @@ def build_glareshield(s):
         # remains below the windscreen all the way to the rubber channel.
         rows.append([(x*w/span,y,SILL+lift*((z-SILL)*(1-u*u)+
                      u*u*118*(1-(x/span)**2))) for x,z in profile])
-    deck = cowl.loft(rows,BLACK,cap=False,closed=False)
+    # Keep all 65 transverse samples at the lip and through the panel.
+    # The buried foredeck tapers to a point. Pair its spans progressively
+    # past the avionics bay with shared indices on every transition.
+    deck = []
+    for row,station in zip(rows,s.stations[start:-1],strict=True):
+        step = 1 if station<.35 else 2 if station<.75 else 4
+        ring = cowl.ring(row[::step])
+        if deck:
+            prev = deck[-1]
+            if len(prev)==len(ring):
+                cowl.bridge(prev,ring,BLACK,False)
+            else:
+                assert len(prev)==2*len(ring)-1
+                for i,(a,b) in enumerate(zip(ring,ring[1:])):
+                    l,m,r = prev[2*i:2*i+3]
+                    cowl.face([l,m,a],BLACK)
+                    cowl.face([m,b,a],BLACK)
+                    cowl.face([m,r,b],BLACK)
+        deck.append(ring)
     tip, = cowl.ring([(0,BOW+RUN-12,SILL)])
     for a,b in zip(deck[-1],deck[-1][1:]):
         cowl.face([a,b,tip],BLACK)
@@ -829,8 +861,10 @@ def build_glareshield(s):
                             [(side*w,y,SILL)])
         # Land the rolled corner on the rail instead of folding the
         # last millimetre below it and exposing the underside of the lip.
-        u,y,_ = sections[0][-2]
-        sections[0][-2] = (u,y,SILL)
+        for row in sections:
+            for j in (-3,-2):
+                x,y,z = row[j]
+                row[j] = (x,y,max(z,SILL))
         lip = cowl.loft(sections,BLACK,cap=False,closed=False)
         edge = deck[0][:n][::-1] if side<0 else deck[0][-n:]
         cowl.bridge(lip[-1],edge,BLACK,False)
@@ -838,7 +872,7 @@ def build_glareshield(s):
         cutout = sidewall+cutout if side<0 else cutout+sidewall[::-1]
         # Rolled piping follows the curve of the aft edge.
         cowl.loft([[(side*x,lip_y(x)+4+1.5*cos(a*pi/3),z-1.4+1.6*sin(a*pi/3))
-                    for a in range(6)] for x,z in half[:-1]],GRIP)
+                    for a in range(5)] for x,z in half[:-1]],GRIP,cap=False,closed=False)
         # The skirt borrows the actual inner deck and outer tub station
         # edges. Merge the two Y grids to avoid wedges between their chords.
         inside = [footprint(t,-12) for t in s.stations]
@@ -888,47 +922,50 @@ def build_glareshield(s):
 def rear_glareshield(s):
     """Rolled lip, both returns and the continuous skin behind the ASG-31 cassette."""
     cowl = Batch(s,'Glareshield_'+s.suffix)
-    # Stations measured laterally from the optical centreline, shy of the
-    # asymmetric gear and chute bays on the left.
+    path = panel_arch()
     for side in (-1,1):
-        path = [(121,LIP+14),(126,-82),(140,-81),(167,-85),(211,-90),(252,-96),
-                (280,-101),(300,-106),(318,-110),(336,-115),(352,-131),
-                (369,-151),(386,-171),(398,-191),(406,-209),(412,-234)]
         # Arc rolls into the square sight cutout. The skirt flares toward the sill.
         def station(x,z):
-            y = PLANE-86+44*(x/412)**2
-            end = 950-165*(x/412)**3
+            y = PLANE-86+44*(x/425)**2
+            end = 950-165*(x/425)**3
             return [(side*x,v,h) for v,h in (
                 (y,z-6),(y+2,z-2),(y+6,z),(y+16,z+1),(PLANE+22,z-1),
                 (end,min(-132,z-5)),(end,min(-132,z-5)-9),(PLANE+22,z-10),
                 (y+12,z-11),(y+5,z-11),(y+1,z-9))]
-        cowl.loft([station(x,z) for x,z in path],BLACK)
+        # The underside aft of the return ends inside the closed instrument bay.
+        cowl.loft([station(x,z) for x,z in path],BLACK,buried=(7,))
         for row in ((4,) if s.tandem else (4,10)):
             sections = []
             for x,z in path:
-                y = PLANE-86+44*(x/412)**2
-                sections.append([(side*x,y+row+1.4*cos(i*pi/4),z-1.2+1.6*sin(i*pi/4)) for i in range(8)])
-            cowl.loft(sections,GRIP)
-        # Riveted longitudinal foot under the lip.
-        cowl.block((side*417,718,-230),(28,187,19),BLACK,5,0)
+                y = PLANE-86+44*(x/425)**2
+                sections.append([(side*x,y+row+1.4*cos(i*pi/4),z-1.2+1.6*sin(i*pi/4)) for i in range(6)])
+            cowl.loft(sections,GRIP,cap=False,closed=False)
+        # Roll the sill shoe under the last two chords, tapering the
+        # inboard edge to the liner. Keep the rivets on its outer land.
+        def shoe(y,x):
+            return [(side*u,y,h) for u,h in (
+                (x,-223),(x+1,-221.3),(x+3,-220.5),(430,-220.5),
+                (433,-222),(433,-235.5),(426,-235.5),(x+2,-229))]
+        cowl.loft([shoe(y,x) for y,x in ((621,424),(638,419),(654,414),
+                     (667,414),(689,420),(701,423),(729,420),(812,418))],BLACK)
         for y in range(652,797,27):
-            cowl.screw((side*417,y,-220.5),2,1,3)
+            cowl.screw((side*427,y,-220.5),2,1,3)
     cowl.loft([[(x,y,z) for x,z in ((-121,h),(121,h),(121,h-10),(-121,h-10))]
                for y,h in ((PLANE+69,-104),(817,-113),(950,-132))],BLACK)
     # Close the forward avionics bay down to the pressure bulkhead.
     cowl.plate(1,921,930,[(-401,-227),(-320,-172),(-216,-144),(-112,-135),
                            (112,-135),(216,-144),(320,-172),(401,-227)],SHADOW)
-    cowl.block((0,968,-229),(867,140,10),BLACK,8,2)
+    cowl.block((0,968,-229),(867,140,10),BLACK,axis=2)
     # Hat-section stays behind the panel clear the camera and combiner.
     for side in (-1,1):
         cowl.plate(0,side*403,side*418,[(746,-228),(769,-268),(920,-268),
                                         (927,-234),(918,-224)],SHADOW)
-        cowl.block((side*425,857,-234),(32,173,18),BLACK,5,0)
+        cowl.block((side*425,857,-234),(32,173,18),BLACK,axis=0)
         for y in (797,884):
             cowl.screw((side*403,y,-250),0,-side)
-    cowl.block((0,917,-248),(825,15,30),SHADOW,5)
-    cowl.block((0,924,-292),(824,13,74),BLACK,6)
-    cowl.block((0,919,-331),(831,27,9),SHADOW,3)
+    # One folded closeout behind the rear instrument backs.
+    cowl.plate(0,-412,412,[(910,-233),(924,-233),(931,-255),(931,-335),
+                           (906,-335),(906,-326),(917,-325),(917,-263),(910,-262)],BLACK)
     return cowl.emit()
 
 

@@ -70,30 +70,86 @@ def inspect(out, quick=False):
         counts[key]=i+1
         print('Sweep',key,i+1,dict(hits),flush=True)
 
-    # Check the actual mounting land at one-degree intervals on both castings.
-    # Cast along Y through the flange and radially out from the drum at mid-depth.
-    flap_fit = {}
+    # Measure the installed black parts in world space after rigid batching.
+    # Their backs are open against the casting, leaving only perimeter vertices.
+    flap_fit,gear_fit,panel_fit = {},{},{}
     for s in ('Front','Rear'):
         stem = 'Rear_' if s=='Rear' else ''
         casting = bpy.data.objects[stem+'E3_MainPanelCasting']
         mount = bpy.data.objects[stem+'flap_position_window_bezel']
-        centre = bpy.data.objects[stem+'flap_position_indicator'].matrix_world.translation.copy()
+        rotor = bpy.data.objects[stem+'flap_position_indicator']
+        centre = rotor.matrix_world.translation.copy()
         centre.y = casting.matrix_world.translation.y
-        gap = centre.y-max(v.y for v in parts[mount][0])
-        assert abs(gap)<1e-6,(s,gap)
+        def radial(v):
+            return 1000*((v.x-centre.x)**2+(v.z-centre.z)**2)**.5
+        def gap_mm(verts):
+            gap = 1000*(centre.y-max(v.y for v in verts))
+            assert abs(gap)<.001,(s,gap)
+            return round(gap,3)
+        def depth_mm(obj,x,z):
+            start = centre+Vector((x,-40,z))*.001
+            hit = trees[obj][1].ray_cast(start,(0,1,0),.042)[0]
+            assert hit is not None,(s,obj.name,x,z)
+            return 1000*(centre.y-hit.y)
+        face = depth_mm(mount,0,17)
+        assert abs(face-5.5)<.001,(s,face)
+        legend_gap = gap_mm([v for v in parts[mount][0] if radial(v)>14])
+        bezel_gap = gap_mm([v for v in parts[mount][0] if abs(radial(v)-13)<.001])
+        proud = 1000*(centre.y-min(v.y for v in parts[mount][0]))
+        assert 7<=proud<=8,(s,proud)
         radii = []
         for angle in range(360):
             ray = Vector((cos(radians(angle)),0,sin(radians(angle))))
-            start = centre + ray*.0138 - Vector((0,.040,0))
-            for part in (mount,casting):
-                hit = trees[part][1].ray_cast(start,(0,1,0),.041)[0]
-                assert hit is not None,(s,part.name,angle)
+            x,_,z = ray*12.75
+            assert abs(depth_mm(casting,x,z))<.001 and depth_mm(mount,x,z)>0,(s,angle)
             radius = trees[casting][1].ray_cast(centre+Vector((0,.008,0)),ray)[3]
             assert radius and .0124<radius<.01251,(s,angle,radius)
             radii.append(1000*radius)
-        flap_fit[s] = dict(mount_gap_mm=round(1000*gap,4),land_samples=len(radii),
+        # Bound the full rotating envelope, including the corners between detents.
+        pivot = rotor.matrix_world.translation
+        radius = 1000*max((v-pivot).length for v in parts[rotor][0])
+        assert radius<min(radii) and centre.y<pivot.y<centre.y+.016,(s,radius)
+        flap_fit[s] = dict(mount_gap_mm=legend_gap,bezel_gap_mm=bezel_gap,
+                           legend_depth_mm=round(face,3),projection_mm=round(proud,3),
+                           drum_envelope_mm=round(radius,3),land_samples=len(radii),
                            radius_mm=[round(min(radii),3),round(max(radii),3)])
-        print('Flap flange',s,flap_fit[s],flush=True)
+        gear = bpy.data.objects[stem+'landing_gear_subpanel']
+        # Witness points on each acrylic wing, clear of lamps, studs and gate.
+        offset = (gear.matrix_world.translation-centre)*1000
+        for dx in (-34,34):
+            assert abs(depth_mm(casting,offset.x+dx,offset.z))<.001
+            acrylic = depth_mm(gear,offset.x+dx,offset.z)
+            assert abs(acrylic-5.5)<.001,(s,acrylic)
+        gear_fit[s] = dict(mount_gap_mm=gap_mm(parts[gear][0]),depth_mm=round(acrylic,3))
+        print('Plate fit',s,flap_fit[s],gear_fit[s],flush=True)
+        # Test installed dial envelopes as well as both hoods. Keep the
+        # fasteners on the main casting clear of the engine instruments.
+        hood = bpy.data.objects['Glareshield_'+s]
+        aux = bpy.data.objects[stem+'AuxIntakeDoors']
+        fixed = bpy.data.objects[stem+'E3_Fasteners']
+        studs = [v for v in parts[fixed][0] if v.y>centre.y-.0012]
+        names = [kind+side for kind in ('RPM','EGT','Nozzle') for side in ('_L','_R')]
+        if not stem:
+            names += ['Oil','Cabin','FuelQty','FuelFlow','Hydraulic_L','Hydraulic_R']
+        dials = [bpy.data.objects[stem+'Gauge_'+name] for name in names]
+        for i,dial in enumerate(dials):
+            for other in dials[:i]+[aux]:
+                assert not trees[dial][1].overlap(trees[other][1]),(dial.name,other.name)
+            box = trees[dial][0]
+            if not stem:
+                radius = (box[0][1]-box[0][0])/2
+                assert abs(radius*2000-(37.5 if 'Hydraulic' in dial.name else 57))<.001
+            for point in studs:
+                x,_,z = point-dial.matrix_world.translation
+                if stem:
+                    assert abs(x)>.030165 or abs(z)>.030165,dial.name
+                else:
+                    assert x*x+z*z>radius*radius,dial.name
+        for item in [mount,gear,aux,*dials]:
+            assert not trees[hood][1].overlap(trees[item][1]),(hood.name,item.name)
+        panel_fit[s] = dict(dials=len(dials),hood_checks=len(dials)+3,
+                            outboard_mm=round(max(trees[o][0][0][1] for o in dials)*1000,3))
+        print('Main panel',s,panel_fit[s],flush=True)
         prefix = s.lower()+'_'
         sweep(bpy.data.objects['EjectionSeat_'+s],[('rest',Matrix.Identity(4))])
         pitch = controls[prefix+'stick_pitch_roll']
@@ -150,7 +206,8 @@ def inspect(out, quick=False):
     print('Intersections',errors,flush=True)
     result = dict(method='BVHTree mesh overlap before fixed batching. Rest seats, one-degree sweeps, simultaneous pitch and roll.',
                   exclusions='Mounted bearings, stick boot socket, throttle gates, hinge pins and closed canopy sealing faces.',
-                  flap_fit=flap_fit,closed_canopy=contact,full_forward_pedestal_gap_min_mm=forward_gaps,
+                  flap_fit=flap_fit,gear_fit=gear_fit,panel_fit=panel_fit,
+                  closed_canopy=contact,full_forward_pedestal_gap_min_mm=forward_gaps,
                   poses=counts,total=sum(counts.values()),unintended=errors)
     (out/'clearance.json').write_text(json.dumps(result,indent=2))
     return errors

@@ -11,6 +11,7 @@ OUT = HERE/'_renders'
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(HERE.parents[1]/'tools/proto'))
 from ue5_env import resolve_ue5_root
+from views import PAIRS, PANEL_DETAILS
 
 engine = resolve_ue5_root()
 start = time.time_ns()
@@ -20,5 +21,5 @@ with (OUT/'ue.log').open('wb') as log:
                     '-unattended','-nop4','-nosplash','-nosound','-NoLiveCoding','-NoCrashDialog',
                     '-stdout','-FullStdOutLogOutput','-NoTextureStreaming','-NoAnalytics'],
                    check=True,stdout=log,stderr=subprocess.STDOUT)
-for file in ['editor.json','ue_pilot.png','ue_wso.png','ue_hero.png','ue_groove.png']:
+for file in ['editor.json',*(f'ue_{k}.png' for k in PAIRS+PANEL_DETAILS)]:
     assert (OUT/file).stat().st_mtime_ns>=start,file

@@ -112,13 +112,13 @@ def assembly_tessellation(g):
 
     def turned(parent, name, center, profile, mat, basis=UP, n=40, bore=False, tooth=0, tile=None):
         sides = 16 if name.startswith("Breaker") else 32 if tooth else 24 if profile[0][0] > 10 else 16 if profile[0][0] >= 6 else 12
-        if name in ("Shank","Canopy pull bezel","Round collar"):
+        if name in ("Shank","Canopy pull bezel","Round collar","Window ferrule"):
             sides = n
         if not g.tandem:
             return original_turn(parent,name,center,profile,mat,basis,min(n,sides),bore,tooth,tile)
         # Planar mounting lands are already supplied by the lightplate.
         # Open only concealed ends, keeping whole rings around each axis.
-        mounted = ("Round collar","Hex nut","Dzus","Recessed screw","Skirt","Breaker",
+        mounted = ("Window ferrule","Round collar","Hex nut","Dzus","Recessed screw","Skirt","Breaker",
                    "Cap","Bat","Bar skirt","Canopy pull bezel","Rolled lip","Diamond ferrule")
         if name not in mounted:
             return original_turn(parent,name,center,profile,mat,basis,min(n,sides),bore,tooth,tile)
@@ -194,34 +194,57 @@ def assembly_tessellation(g):
     g.turn, g.collar, g.screw, g.mesh_part, g.arch = turned, lip, screw, chamfer, arc
 
 
+def open_mounting_face(obj):
+    """The main casting closes this face. Leave the perimeter bevel intact."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    back = max(v.co.y for v in bm.verts)
+    faces = [f for f in bm.faces if all(back-v.co.y < 1e-7 for v in f.verts)]
+    assert faces, obj.name
+    bmesh.ops.delete(bm,geom=faces,context="FACES")
+    bm.to_mesh(obj.data)
+    bm.free()
+
+
+def installed_window(g, window):
+    """Seat the P-02 legend and drum directly on the tandem panel."""
+    # The P-02 legend's back is 6.5 mm aft of its origin. Retain the
+    # registration of its two fasteners and tile on the new mounting plane.
+    window.location.y = MAIN_PANEL_Y_M + .0065
+    shape = [(-24,-9),(-3,-9),(-2,-4),(1,1.2),(5,3.6),(10,4.3),
+             (24,4.3),(24,21),(2,21),(-24,-2)]
+    legend = g.plate(window,"Clipped legend",(0,-9.25,0),shape,5.5,
+                     g.SATIN,1,g.FRONT,g.FLAP)
+    open_mounting_face(legend)
+    for x,z in g.FLAP_BOLTS:
+        g.screw(window,(x,-12,z),g.FRONT,x+z)
+    # Return the lip over the 12.5 mm bore. The inner cone clears the
+    # corners of the pentagon as the drum changes indication.
+    g.turn(window,"Window ferrule",(11,-6.5,-9),
+           [(13,0),(12.2,6.7),(11.5,7.6),(10.05,7.6),(10.05,6.7),
+            (12.37,4.2),(12.37,0)],g.DARK,g.FRONT,32,bore=True)
+    for sign in (-1,1):
+        chord = [(u,sign*(10.05**2-u**2)**.5) for u in np.linspace(-8.85,8.85,17)]
+        g.plate(window,"Eyebrow",(11,-13.5,-9),chord,.9,g.CAP,.14,g.FRONT)
+    rotor = g.control("flap_position_indicator",window,(11,-4.55,-9),axis="x",throw=288)
+    for index,word in enumerate(("UP","FXD","AUTO","FULL","Barber pole")):
+        basis = Matrix.Rotation(radians(72*(2-index)),3,"X") @ g.FRONT
+        g.plate(rotor,"Flap_drum "+word,basis.col[2]*6.25,g.rect(18,9.8),
+                .94,g.RUBBER,.14,basis,g.FACES,(0,(2-index)*12))
+    g.turn(rotor,"Spindle",g.ZERO,[(5.95,-9.7),(5.95,9.7)],g.RUBBER,g.SIDE)
+
+
 def build_quadrant(g):
     gear, window, power = [g.pivot(name, None, Vector(pos)/MM) for name, pos in ORIGINS.items()]
     g.gear_assembly(gear)
     if g.tandem:
-        # The lower flange needs 14.5 mm below the drum axis to cover the
-        # 12.5 mm bore plus its edge break. Shape it before the Boolean.
-        plate = g.plate
-        def fitted_plate(parent,name,center,outline,*args,**kw):
-            if name=='Flap_indicator casting':
-                outline = [(-26,-21),(-9,-21),(-5,-23.5),(24,-23.5),
-                           (25.5,-22),(25.5,21),(1,21),(-26,-3)]
-            return plate(parent,name,center,outline,*args,**kw)
-        g.plate = fitted_plate
-        try:
-            g.flap_window(window)
-        finally:
-            g.plate = plate
-        # Stop P-02's pentagonal casting at the panel plane after its bore is
-        # cut. The main casting supplies the back surface, so leave it open.
-        carrier = next(o for o in window.children if o.name=='Flap_indicator casting')
-        back = MAIN_PANEL_Y_M-FLAP_WINDOW_ORIGIN_M[1]-carrier.location.y
-        bm = bmesh.new()
-        bm.from_mesh(carrier.data)
-        bmesh.ops.bisect_plane(bm,geom=[*bm.verts,*bm.edges,*bm.faces],
-                               plane_co=(0,back,0),plane_no=(0,1,0),clear_outer=True,dist=1e-7)
-        bm.to_mesh(carrier.data)
-        bm.free()
-        assert abs(max(v.co.y for v in carrier.data.vertices)-back)<1e-6
+        face = next(o for o in gear.children if o.name=="Gear lightplate")
+        thickness = g.PLATE["acrylic_faceplate_thickness_mm"]*MM
+        face.location.y = MAIN_PANEL_Y_M-gear.location.y-thickness
+        carrier = next(o for o in face.children if o.name=="Gull gray carrier")
+        bpy.data.objects.remove(carrier,do_unlink=True)
+        open_mounting_face(next(o for o in face.children if o.name=="Notched acrylic"))
+        installed_window(g,window)
     else:
         g.flap_window(window)
     g.quadrant(power)

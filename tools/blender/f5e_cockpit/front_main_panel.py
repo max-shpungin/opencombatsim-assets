@@ -23,6 +23,7 @@ from f5e_cockpit import (
     GEAR_SUBPANEL_ORIGIN_M, GEAR_SUBPANEL_CUTOUT_HALF_XZ_M,
     FLAP_WINDOW_ORIGIN_M, FLAP_WINDOW_CUTOUT_HALF_XZ_M,
 )
+from .tub_canopy_pedals import panel_arch
 from ocs_loft.subd_cage import loft_station_profiles
 from ocs_mil_std import load_mil_std_specs
 from ocs_mil_std.controls import stamp_ocs_control_extras
@@ -406,7 +407,7 @@ class Part:
         self.bridge(a, b, mat)
         self.face(b, mat)
 
-    def block(self, x, z, w, h, back, front, mat, corner=1.6, bevel=.65, angle=0):
+    def block(self, x, z, w, h, back, front, mat, corner=1.6, bevel=.65, angle=0, *, mounted=False):
         c = min(w*.4, h*.4, corner)
         b = min(c*.7, bevel, (front-back)*.45)
 
@@ -416,7 +417,8 @@ class Part:
         base = ring(0, back)
         sides = ring(0, front-b)
         top = ring(b, front)
-        self.face(base[::-1], mat)
+        if not mounted:
+            self.face(base[::-1], mat)
         self.bridge(base, sides, mat)
         self.bridge(sides, top, mat)
         self.face(top, mat)
@@ -517,20 +519,21 @@ def standalone_outline():
 
 def backplate(root, materials, rear=False, installed=True):
     """Cast both stations on the same sill lands. Leave the flap flange supported."""
-    gl, gb, gr, gt = BAYS[0]
-    # Roll the shoulders under the coaming spline and out to the liner.
-    shoulder = [(0,-99),(46,-94),(96,-89),(122,-87),(140,-86),(167,-90),
-                (211,-95),(252,-101),(280,-106),(300,-111),(318,-115),
-                (336,-120),(352,-136),(369,-156),(386,-176),(398,-196),
-                (406,-214),(414,-226),(422,-232),(425,-237),(425,-376),
-                (422,-388),(413,-395),(397,BOTTOM)]
-    outer = [(-x,z) for x,z in shoulder[:0:-1]]+shoulder
-    outer.reverse()
-    # The P-02 drum turns about X, 11 mm right and 9 mm below the P-09 datum.
+    # The cast return runs just under the shared lip. Ease out the 3 mm
+    # allowance as it seats against the sidewall at X 425.
+    shoulder = [(0,-99),(46,-94),(96,-89)]
+    shoulder.extend((x,z-min(3,(425-x)*.25)) for x,z in panel_arch())
+    shoulder.extend([(425,-376),(422,-388),(413,-395),(397,BOTTOM)])
+    outer = (shoulder[:0:-1]+[(-x,z) for x,z in shoulder])
     fx = FLAP_WINDOW_ORIGIN_M[0]*1000+11
     fz = FLAP_WINDOW_ORIGIN_M[2]*1000-9
     bore = [(fx+12.5*cos(i*tau/32),fz-12.5*sin(i*tau/32)) for i in range(32)]
-    loops = [outer,[(gl,gb),(gl,gt),(gr,gt),(gr,gb)],bore] if installed else standalone_outline()
+    # Just the hinge journal reaches into the casting. A blind mortise
+    # replaces the full-depth 92 x 142 mm equipment bay.
+    gx,gz = GEAR_SUBPANEL_ORIGIN_M[0]*1000,GEAR_SUBPANEL_ORIGIN_M[2]*1000-4
+    slot = [(gx+x,gz+z) for x,z in rounded(12,19,2)[::-1]]
+    rim = [(x*424/425,-237+(z+237)*.994) for x,z in outer]
+    loops = [rim,slot,bore] if installed else standalone_outline()
     verts, edges = [], []
     for outline in loops:
         n = len(verts)
@@ -538,21 +541,37 @@ def backplate(root, materials, rear=False, installed=True):
         edges.extend((n+i-1 if i else n+len(outline)-1, n+i) for i in range(len(outline)))
     v, _, faces, orig, _, _ = geometry.delaunay_2d_cdt(verts, edges, [], 1, 1e-5)
     p = Part(('Rear_' if rear else '')+'E3_MainPanelCasting')
+    n_outer = len(outer)
     for depth in (-16, 0):
-        p.points((x, z, depth) for x, z in verts)
+        p.points((x, z, -7 if installed and depth and n_outer<=i<n_outer+len(slot) else depth)
+                 for i,(x,z) in enumerate(verts))
     n = len(verts)
     for f in faces:
         cx, cz = sum((v[i] for i in f), Vector((0., 0.))) / len(f)
         if not installed:
             if any(l-1 < cx < r+1 and b-1 < cz < t+1 for l, b, r, t in BAYS):
                 continue
-        elif (gl<cx<gr and gb<cz<gt) or all(orig[i][0]>=n-len(bore) for i in f):
+        elif all(orig[i][0]>=n-len(bore) for i in f):
             continue
         idx = [orig[i][0] for i in f]
-        p.face(idx[::-1], 'case')
-        p.face([n+i for i in idx], 'case')
-    for i, j in edges:
-        p.face([i, j, n+j, n+i], 'case')
+        journal = installed and all(n_outer<=i<n_outer+len(slot) for i in idx)
+        if not installed:
+            p.face(idx[::-1], 'case')
+        if not journal:
+            p.face([n+i for i in idx], 'case')
+    if installed:
+        # Roll only the exposed perimeter. The instrument seats stay flat,
+        # with cylindrical walls from the surface to the back of the bore.
+        edge = p.points((x,z,-1.1) for x,z in outer)
+        p.bridge(list(range(n_outer)),edge,'case',True)
+        p.bridge(edge,list(range(n,n+n_outer)),'case',True)
+        p.face(list(reversed(range(n_outer))),'case')
+        p.face(list(reversed(range(n_outer,n_outer+len(slot)))),'shadow')
+    for i,j in edges:
+        if not installed or i>=n_outer:
+            p.face([i,j,n+j,n+i], 'shadow' if installed and i<n_outer+len(slot) else 'case')
+    if installed:
+        return p.emit(root,materials)
     obj = p.emit(root, materials)
     bevel = obj.modifiers.new('Cast edge break', 'BEVEL')
     bevel.width, bevel.segments, bevel.limit_method = .0011, 1, 'ANGLE'
@@ -654,7 +673,8 @@ class Panel:
         suffix = kind + side
         p = self.part('Gauge_' + suffix, (x, z, 0))
         if od is None:
-            p.block(x, z, w, w, 0, lip, 'grip', w*.055, 1.15)
+            # The casting supplies the back plane for fixed instrument flanges.
+            p.block(x, z, w, w, 0, lip, 'grip', w*.055, 1.15, mounted=True)
             inset = spec['mounting_bolt_circle_diameter_mm'] * size / sqrt(8)
             for a in (-inset, inset):
                 for b in (-inset, inset):
@@ -664,7 +684,7 @@ class Panel:
                         self.screw(x+a, z+b, lip, min(2.7, w*.045))
         else:
             radius = od/2 - .65
-            p.disc(x, z, od/2, -.1, lip, 'flat', n)
+            p.wheel(x,z,[(od/2,0),(od/2,lip)],'flat',n,caps='front')
         if kind == 'HSI':
             p.block(x, z, 75, 74, lip, top-2, 'rim', 7)
             self.tiles.setdefault(kind, face_art(kind, primary))
@@ -737,38 +757,39 @@ class Panel:
         self.gauge('Accel', 131, LOW_ROW, -46, -101)
 
         for i, side in enumerate(('_L', '_R')):
-            x = 223 + 56*i
-            self.gauge('Hydraulic', 197+58*i, -149, 116+i*4, side=side, od=37.5)
-            self.gauge('RPM', x, -196, 3+i*2, side=side, od=53)
-            self.gauge('EGT', x, -252, 89-i*3, side=side, od=53)
-            self.gauge('Nozzle', x, -308, 10+i*4, side=side, od=53)
-        self.gauge('FuelFlow', 223, -364, 33, 60, od=53)
-        self.gauge('FuelQty', 279, -364, 72, 58, od=53)
-        self.gauge('Oil', 335, -308, 169, 191, od=53)
-        self.gauge('Cabin', 335, -364, -60, od=53)
-        for x in (195, 251, 307, 359):
-            for z in (-224, -280, -336, -389):
-                if (x == 195 and z == -224) or (x >= 307 and z == -224) or (x == 359 and z != -336):
-                    continue
-                self.screw(x, z, 0, 3.1)
+            x = 237 + 60*i
+            self.gauge('Hydraulic', x, -142.5, 116+i*4, side=side, od=37.5)
+            self.gauge('RPM', x, -192, 3+i*2, side=side, od=57)
+            self.gauge('EGT', x, -250, 89-i*3, side=side, od=57)
+            self.gauge('Nozzle', x, -308, 10+i*4, side=side, od=57)
+        self.gauge('FuelFlow', 237, -366, 33, 60, od=57)
+        self.gauge('FuelQty', 297, -366, 72, 58, od=57)
+        self.gauge('Oil', 357, -308, 169, 191, od=57)
+        self.gauge('Cabin', 357, -366, -60, od=57)
+        # Put the screw centres on the diagonals, between the round bezels.
+        for z,xs in ((-169,(207,267,327)),(-221,(207,267,327)),
+                     (-279,(207,267,327,387)),(-337,(207,267,327,387)),
+                     (-392,(207,267,327,387))):
+            for x in xs:
+                self.screw(x,z,0,3.1)
 
-        # Hydraulic divider. Broaden the crown across the two upper arcs.
         p = self.fixed
-        p.block(226, -150, 19, 41, 0, 4.6, 'flat', 3)
-        p.block(226, -130, 30, 7, 0, 4.5, 'flat', 2)
-        for x, word in ((221.5, 'UTILITY'), (230.5, 'FLTCONT')):
-            self.label(p, '|'.join(word), x, -149, 7, 38, 4.7, 3.6)
-        self.screw(226, -131, 4.6, 2.1)
+        p.block(267,-143,19,41,0,4.6,'flat',3)
+        p.block(267,-123,30,7,0,4.5,'flat',2)
+        for x,word in ((262.5,'UTILITY'),(271.5,'FLTCONT')):
+            self.label(p,'|'.join(word),x,-143,7,38,4.7,3.6)
+        self.screw(267,-122,4.6,2.1)
         p = self.part('AuxIntakeDoors')
-        p.block(321, -246, 26, 62, 0, 5, 'flat', 6, 1)
-        self.label(p, 'AUX|INTAKE|DOORS', 321, -236, 22, 20, 5.1, 3.6)
-        p.disc(321, -257, 9, 4.9, 6.4, 'oxide')
+        x = 356
+        p.block(x,-235,38,80,0,5.5,'flat',6,1)
+        self.label(p,'AUX|INTAKE|DOORS',x,-222,29,24,5.6,4.1)
+        p.disc(x,-248,10,5.4,6.9,'oxide')
         drum = Tile(15, 15, 9)
         drum.rgb[(drum.x-drum.z) % 4 < 1.9] = INK
         self.tiles['drum'] = drum
-        p.graphic(drum, 321, -257, 15, 15, 6.45, 24)
-        for x, z in ((315, -221), (327, -271)):
-            self.screw(x, z, 5, 2.2)
+        p.graphic(drum,x,-248,16,16,6.95,24)
+        for dx,z in ((-11,-202),(11,-268)):
+            self.screw(x+dx,z,5.5,2.2)
 
     def left_hardware(self, rear=False):
         p = self.fixed
@@ -816,7 +837,7 @@ class Panel:
         btn.wheel(x, z, [(7.5, -1), (7.5, 14), (6.3, 15.5), (4.5, 16)], 'red', 24)
         self.label(p, 'HOOK|PUSH', x, z-23, 19, 15, 5.08, 4.1)
         for x, z in ((-355, -239), (-279, -245), (-258, -137), (-191, -137),
-                     (-166, -120), (-117, -143), (173, -136), (186, -171), (253, -173)):
+                     (-166, -120), (-117, -143), (173, -136), (186, -171)):
             self.screw(x, z, 0, 3.1)
 
     def annunciators(self):

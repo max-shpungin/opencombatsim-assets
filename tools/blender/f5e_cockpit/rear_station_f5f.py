@@ -68,11 +68,16 @@ def rear_panel(front, emit=False):
     p.label(caution,'MASTER|CAUTION',-32,-134,45,19,6.1,4,main.BLACK,main.GOLD)
     for i,side in enumerate(('_L','_R')):
         for j,(kind,a) in enumerate((('RPM',3),('EGT',89),('Nozzle',10))):
-            p.gauge(kind,258+64*i,-222-j*67,a+i*2,side=side)
-    for x in (226,290,354):
-        for z in (-190,-255,-322,-389):
-            p.screw(x,z,0,3)
-    p.label(p.fixed,'AUX INTAKE DOORS',258,-176,80,13,.1,3.8)
+            p.gauge(kind,276+66*i,-222-j*67,a+i*2,side=side)
+    for x in (243,309,375):
+        for z in (-188,-255.5,-322.5,-389):
+            p.screw(x,z,0,2.65)
+    # Fig 1-14 locates the auxiliary doors indicator above the engine pair.
+    aux = p.part('AuxIntakeDoors')
+    aux.block(292,-170,96,25,0,5.5,'flat',4)
+    aux.disc(258,-170,9,5.4,6.9,'oxide')
+    aux.graphic(p.tiles['drum'],258,-170,15,15,6.95,24)
+    p.label(aux,'AUX INTAKE DOORS',303,-170,63,12,5.6,3.8)
     # Fig 1-20. Lower vertical carrier starts 18 mm aft of the upper face.
     start = len(p.parts)
     for i,(kind,a) in enumerate((('FuelFlow',(33,60)),('FuelQty',(72,58)),('Oil',(169,191)))):
@@ -210,9 +215,7 @@ def instructor_decks(g, scene):
 def close_panel(s):
     """A formed aft flange behind the bezels. Lower returns stop outside both pedal bays."""
     b = Batch(s,'PressureReturn_'+s.suffix)
-    # The common main casting reaches both sill lands. A recessed return
-    # closes the gear pocket, while the switch carrier remains 18 mm proud.
-    b.block((-345,728,-323),(100,3,148),GRAY)
+    # The casting now supports both plates. Keep the 18 mm carrier step.
     for sign in (-1,1):
         b.plate(0,sign*76,sign*407,[(679,-400),(681,-396.8),(686,-395.5),
                                     (703,-396.5),(705,-399),(705,-401),(681,-401)],BLACK)

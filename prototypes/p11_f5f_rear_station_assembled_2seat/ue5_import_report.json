@@ -1,6 +1,6 @@
 {
   "engine": "5.9.0-61469031+++UE5+Release-5.9",
-  "sha256": "e6c1efa17bb77f6beb4ea5317c8ed6a011c3f8c45928a05186236a3becd591e6",
+  "sha256": "b2a196093a6be5cc1c6ac92f4ce1684408667e4ed6fd2f26ca237db0cc7e9030",
   "method": "InterchangeManager.import_scene",
   "actors": 447,
   "source_nodes": 446,
@@ -2202,10 +2202,10 @@
         56
       ],
       "web": {
-        "png_sha256": "53deb832dc2ccf0ff417f34fae8235c7766ee820c20d4d60a596308147c475bc"
+        "png_sha256": "ffcd3094eb6064189efd55a96e8a38d373a4892651ca3d7a46ab58225d113f47"
       },
       "ue": {
-        "png_sha256": "784dd31800f9e20fa9469c58237e6440cd26a14dab0ed6d6a536feb2af4f47be"
+        "png_sha256": "3bf63f5af35988846ed435a8026b7e8fc475daf437254510a68fa9a5a2a4e7e7"
       }
     },
     "wso": {
@@ -2224,10 +2224,10 @@
         56
       ],
       "web": {
-        "png_sha256": "77efaa82bf04df447882a42d44a07ba91e81f831336a75a0f310f982c00f5396"
+        "png_sha256": "b8a25b6629480e5d0c7ad61a99ddd81262c3d100d20213b92b501bcf438a8263"
       },
       "ue": {
-        "png_sha256": "21fd504972fc31b1fc070f1087962f863156c285efe3c138bbd6813f53776109"
+        "png_sha256": "f4c2cdd293dee9900a733eb13f92485b048d4e6438bc709c7d9f8846832c15b9"
       }
     },
     "hero": {
@@ -2246,10 +2246,10 @@
         52
       ],
       "web": {
-        "png_sha256": "7042ea667c2a55fd8e3d23d6a24692b28f80d52723b3395fd2dd74ec89cdf660"
+        "png_sha256": "b95d3e8be202e79f82541fe86b5385a1e43c1e4b4019bd4072988205b585815b"
       },
       "ue": {
-        "png_sha256": "494afd20c3239712e59b966339d4efb1d1ca9bb01ff5832af0da895e113f2ff2"
+        "png_sha256": "8da5674f5279798e7fab86664afae731e478f5f5c3a220570808ad31117cbd1f"
       }
     },
     "groove": {
@@ -2257,25 +2257,247 @@
         "Normal relief",
         [
           -345,
-          652.5,
+          634.5,
           -294.5
         ],
         [
           -345,
-          712.5,
+          694.5,
           -294.5
         ],
         50
       ],
       "web": {
-        "png_sha256": "cf36a2cf6f35690e773e214ac31d5b1d4198b88ff8446eae855dff84a0e2fd1c",
+        "png_sha256": "2b38f04a2affb12525e2315125f01754710e7f402320968a0c2abe14ebea366a",
         "upper": 25.5,
         "lower": 54.14
       },
       "ue": {
-        "png_sha256": "37a00f611a9cc40d97fa78364c69791b8c2bd9fb8448a4ca776bf92bd2dbc4ad",
+        "png_sha256": "9cd6df5bb7c94009d14869a033188ac502083557ffc4592fe467e4b4f684da95",
         "upper": 1.94,
-        "lower": 84.29
+        "lower": 83.83
+      }
+    }
+  },
+  "panel_details": {
+    "main": {
+      "view": [
+        "Pilot panel",
+        [
+          0,
+          66,
+          -235
+        ],
+        [
+          0,
+          700,
+          -235
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "dbfd207158e7d4e200210015118faee469c64a457687fdeb6b9d79d7287786f2"
+      },
+      "ue": {
+        "png_sha256": "41ec881550b08588962b8f7b22ef38ce97148ea43947b2915e47a15dc61af02f"
+      }
+    },
+    "aft_main": {
+      "view": [
+        "Rear panel",
+        [
+          0,
+          -1364,
+          -105
+        ],
+        [
+          0,
+          -730,
+          -105
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "d529aa4bb3a240f2f030475e0bad199194171312db9ae87affe23e04440938cd"
+      },
+      "ue": {
+        "png_sha256": "c24e11ae90525bd937bfac76d6c9894b037eae65c7463316d83b8aa01677cca3"
+      }
+    },
+    "flaps": {
+      "view": [
+        "Flap fit",
+        [
+          -392,
+          584,
+          -172
+        ],
+        [
+          -299,
+          695,
+          -159
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "554759fcc3f28d84a6d2d515aedea886ad2889433b6bf1ad7f35dc9dfe4143ac"
+      },
+      "ue": {
+        "png_sha256": "c9f9a5df2925fd313edc5779725f951e49f6135f8f44b7c38d095dc97061fe14"
+      }
+    },
+    "aft_chute": {
+      "view": [
+        "Rear chute",
+        [
+          -238,
+          -920,
+          -3
+        ],
+        [
+          -321,
+          -738,
+          -65
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "59d0350de49caf9700b8cef0727442d253d18293d41eca89bbfdabc347fa6097"
+      },
+      "ue": {
+        "png_sha256": "402af4715f3ae745aa67e7d495fa9fb5a82d74b826be71ff4e1ca862987cf64d"
+      }
+    },
+    "mount": {
+      "view": [
+        "Gear plate",
+        [
+          -210,
+          544,
+          -277
+        ],
+        [
+          -346,
+          696,
+          -323
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "ed6d717abc0717b6c983b1916d9b6a5ba983e22ef390560108a615d7354ed781"
+      },
+      "ue": {
+        "png_sha256": "195027f1634a3f0822162d98ee7959df217e03b534764353abf7746d091ee956"
+      }
+    },
+    "aft_mount": {
+      "view": [
+        "Rear gear plate",
+        [
+          -210,
+          -886,
+          -147
+        ],
+        [
+          -346,
+          -734,
+          -193
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "5f6403c323b55eaf5ae5752893119f6fb6ebe900cfe8430a3482c6a569444403"
+      },
+      "ue": {
+        "png_sha256": "47abe67ce89c0e0e4758a055e63b98a15ecba62036d943b8ffda8aabe1aa496b"
+      }
+    },
+    "hood": {
+      "view": [
+        "Hood curve",
+        [
+          145,
+          263,
+          -120
+        ],
+        [
+          253,
+          694,
+          -167
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "d0ecd4478dc06197f9896457e448df2ec85604a517df5c7de1addaa5fef752b4"
+      },
+      "ue": {
+        "png_sha256": "a2c1d626c9ee0fcfdab4f65b57cd2891c7093735b9fb6b0b2c09464310b77d08"
+      }
+    },
+    "aft_hood": {
+      "view": [
+        "Rear hood",
+        [
+          -148,
+          -1167,
+          10
+        ],
+        [
+          -253,
+          -736,
+          -37
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "7ea964eae20ad82613a8539d27ebbceaecda37c317a600c14acc2c5e445cce8a"
+      },
+      "ue": {
+        "png_sha256": "5f63ae5f4ed2f7387a39fc02392b232c8494b22e7da846f1ee76713bc90bfd5a"
+      }
+    },
+    "engines": {
+      "view": [
+        "Engine dials",
+        [
+          215,
+          377,
+          -210
+        ],
+        [
+          288,
+          700,
+          -248
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "ddb6f0fea1158d9e3d8462a4d47f1a87b2644403b13fc2b7a9a883681d0fe283"
+      },
+      "ue": {
+        "png_sha256": "cb8ee70c1be7b5b0f38dae9bfbd40d83afd8dc148ee49fae54c9c90a54ba74e0"
+      }
+    },
+    "aft_engines": {
+      "view": [
+        "Rear engines",
+        [
+          212,
+          -1042,
+          -85
+        ],
+        [
+          303,
+          -730,
+          -138
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "09bf8869044769af16981d3452874510551e0a5822a5d133f96d18bf93dba6f9"
+      },
+      "ue": {
+        "png_sha256": "f2812e40ccde45031ba7adafdf8beeabb5d5d0df5247d59d44661e28b962ef93"
       }
     }
   },
@@ -2301,6 +2523,10 @@
     "flap_fit": {
       "Front": {
         "mount_gap_mm": 0.0,
+        "bezel_gap_mm": 0.0,
+        "legend_depth_mm": 5.5,
+        "projection_mm": 7.6,
+        "drum_envelope_mm": 12.122,
         "land_samples": 360,
         "radius_mm": [
           12.44,
@@ -2309,11 +2535,37 @@
       },
       "Rear": {
         "mount_gap_mm": 0.0,
+        "bezel_gap_mm": 0.0,
+        "legend_depth_mm": 5.5,
+        "projection_mm": 7.6,
+        "drum_envelope_mm": 12.122,
         "land_samples": 360,
         "radius_mm": [
           12.44,
           12.5
         ]
+      }
+    },
+    "gear_fit": {
+      "Front": {
+        "mount_gap_mm": -0.0,
+        "depth_mm": 5.5
+      },
+      "Rear": {
+        "mount_gap_mm": -0.0,
+        "depth_mm": 5.5
+      }
+    },
+    "panel_fit": {
+      "Front": {
+        "dials": 12,
+        "hood_checks": 15,
+        "outboard_mm": 385.5
+      },
+      "Rear": {
+        "dials": 6,
+        "hood_checks": 9,
+        "outboard_mm": 372.165
       }
     },
     "closed_canopy": {

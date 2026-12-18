@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-11` (base `main` @ `f3b2a0d`)
-- **Completed (UTC)**: `2026-12-18T17:17:36+00:00`
+- **Completed (UTC)**: `2026-12-18T18:03:15+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17379.3 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17347.7 KB)
 
 ## Plain-English Summary
-Polish P-11 switches/AoA/mirrors/cutouts/panel-tub integration and eliminate canopy Z-fighting
+Flush FLAPS & gear subpanel, smooth glareshield arch, and balanced right-panel gauge layout
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
