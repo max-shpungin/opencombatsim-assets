@@ -1,0 +1,19 @@
+asset_id = "f5e_improved_ejection_seat"
+asset_class = "cockpit"
+display_name = "F-5E · Northrop Improved Ejection Seat"
+primary_file = "f5e_ejection_seat.glb"
+generator_script = "generate_f5e_ejection_seat.py"
+license = "CC BY-NC 4.0"
+seat_count = 1
+min_interactive_controls = 6
+required_display_materials = []
+required_node_names = ["EjectionSeat_Front"]
+required_control_ids = [
+    "front_ejection_handgrip_l", "front_firing_trigger_l",
+    "front_ejection_handgrip_r", "front_firing_trigger_r",
+    "front_shoulder_harness_lock", "front_seat_adjust",
+]
+max_triangles = 26000
+max_file_bytes = 2306867
+max_texture_dim = 2048
+max_textures = 3
