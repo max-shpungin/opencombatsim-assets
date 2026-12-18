@@ -200,7 +200,7 @@ def build(pairs):
               slider.nextElementSibling.textContent="Position: "+slider.value+"% · detent @ 0.78";
             }
           }''')
-    change('if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);','')
+    change('    if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);\n','')
     change('1.35, 1.30, 1.20','1.96, 1.89, 1.76')
     change('0.36, 0.48, 0.64','0.48, 0.58, 0.71')
     change('0.14, 0.17, 0.20','0.21, 0.23, 0.26')
@@ -228,7 +228,7 @@ def build(pairs):
     change('const axisTxt = ctrl.axis ?', 'const axisTxt = ctrl.axis && ctrl.range_deg ?')
     change('    if (q && !String(ctrl.control_id', '    if (q && !String(ctrl.control_id).replaceAll("_"," ").includes(q) && !String(ctrl.control_id')
     change('Seat 1 · WSO / RIO','Seat 1 · Instructor')
-    change('applyCameraPreset("hero");\n  renderControlsFilter',CHECK_TRAVEL+'  applyCameraPreset("pilot");\n  renderControlsFilter')
+    change('  applyCameraPreset("hero");\n  renderControlsFilter',CHECK_TRAVEL+'  applyCameraPreset("pilot");\n  renderControlsFilter')
     if pairs:
         change('    <button class="pill" id="close-large">',
                ''.join(f'<button class="pill" data-pair="{k}">{VIEWS[k][0]}</button>' for k in pairs)+

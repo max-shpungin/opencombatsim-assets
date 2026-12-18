@@ -5,11 +5,11 @@
   "asset_class": "cockpit",
   "branch": "proto/p-11",
   "base_main_sha": "f3b2a0d",
-  "completed_utc": "2026-12-18T16:27:20+00:00",
+  "completed_utc": "2026-12-18T16:28:51+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
-  "review_packet_bytes": 18626849,
+  "review_packet_bytes": 18626842,
   "summary": "Assembled the F-5F instructor and pilot stations under a shared tandem canopy, fixed the seven cockpit integration issues, and verified the GLB through UE5 5.9 Interchange ImportScene.",
   "owner_notes": "All 21 spec entries and 354 control bindings passed. UE5 placed the rear eye 143 cm aft and 13 cm higher. Both renderers show the same recess direction under LG UP. The 2,947 sampled poses include installed seats and moving handgrips, with no unintended contacts. Seat deployment is outside this check. The reviewer includes 32 camera presets and four matched PNG pairs. UE5 logs near-zero tangent and binormal diagnostics on both tubs. No obvious shading defect was visible in the matched views.",
   "validator_summary": {
