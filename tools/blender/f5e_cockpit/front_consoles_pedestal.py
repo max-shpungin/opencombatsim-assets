@@ -1146,6 +1146,39 @@ def consoles(atlas):
         assert abs(front-y-length) < .001
 
 
+def inlet(p,x,y):
+    """Black inlet collar with both layers of grille below the rolled lip."""
+    g = p.g
+    p.disc(x,y,14.6,2.8,g.VOID,n=24)
+    g.collar(p.root,(x,y,0),18,14.5,6,g.SATIN,n=28)
+    for d in range(-12,13,4):
+        chord = 2*(14.3**2-(abs(d)+.4)**2)**.5
+        p.box(x+d,y,3.35,.8,chord,1.2,g.GRAPHITE)
+        p.box(x,y+d,4.35,chord,.8,.96,g.GRAPHITE)
+
+
+def canopy_pull(p,atlas,x,y,key,scale=1):
+    g = p.g
+    p.seat(x,y,12.5)
+    g.turn(p.root, "Canopy pull bezel", (x,y,0),
+           [(12.5,0),(12.5,3.7),(11.8,4.8),(9.8,4.8),(8.8,3.5),(8.8,1.6)],
+           g.DARK,n=24,bore=True)
+    handle = press(g.pivot("Canopy pull",p.root,(x,y,4.8)),
+                   key,"canopy_latch_heavy",9)
+    g.turn(handle,"Shank",(0,0,0),[(5.35,-14),(5.35,12),(6.35,15),(6.35,18)],g.STEEL,n=20)
+    stripe = atlas.tile("lower",49,18,g.BLACK)
+    stripe.stripe(0,0,48,17,11,g.YELLOW)
+    stripe.bake(grain=0)
+    # Soft elliptical grip with bulb ends, canted down to starboard.
+    sections = [(-23,.9),(-22.3,3.9),(-20.6,5.9),(-17.4,6.8),(-8,7.1),
+                (0,7.5),(8,7.1),(17.4,6.8),(20.6,5.9),(22.3,3.9),(23,.9)]
+    verts = [Vector((scale*x,r*cos(a),.79*r*sin(a)-.005*x*x)) for x,r in sections
+             for a in np.arange(16)*np.pi/8]
+    bar = g.mesh_part(handle,"Striped crossbar",(0,0,20),verts,g.strip_faces(16,len(sections)),
+                      g.INK,smooth=True,uv=lambda f,v: stripe.uv(v.x/scale,v.y))
+    bar.rotation_euler.z = radians(-13)
+
+
 def vertical_panels(atlas):
     g = atlas.g
     # Seat vertical panels 18 mm aft of MAIN_PANEL_Y_M so lower fuel-shutoff guards
@@ -1154,7 +1187,7 @@ def vertical_panels(atlas):
     z = MAIN_PANEL_BOTTOM_Z_M/MM
     # Stepped carrier cheeks leave open foot wells either side of the pedestal.
     for side in (-1, 1):
-        contour = [(74, -1), (396, -1), (422, -91), (427, -202), (364, -225),
+        contour = [(74, -1), (435, -1), (435, -202), (364, -225),
                    (278, -208), (278, -137), (255, -112), (74, -112)]
         shell = g.pivot("Vertical carrier "+("L" if side < 0 else "R"), None, (0, y+16, z))
         g.plate(shell, "Gull gray casting", (0, 0, 0), [(side*x, v) for x, v in contour],
@@ -1262,24 +1295,7 @@ def vertical_panels(atlas):
         p.toggle(u, -21, key=key+"_sw")
         p.label(text, u, -38, 2.6)
     p.label("CANOPY JETTISON", 126, -2, 2.8)
-    p.seat(126,-26,12.5)
-    g.turn(p.root, "Canopy pull bezel", (126,-26,0),
-           [(12.5,0),(12.5,3.7),(11.8,4.8),(9.8,4.8),(8.8,3.5),(8.8,1.6)],
-           g.DARK,n=24,bore=True)
-    handle = press(g.pivot("Canopy pull",p.root,(126,-26,4.8)),
-                   "canopy_jettison_handle","canopy_latch_heavy",9)
-    g.turn(handle,"Shank",(0,0,0),[(5.35,-14),(5.35,12),(6.35,15),(6.35,18)],g.STEEL,n=20)
-    stripe = atlas.tile("lower",49,18,g.BLACK)
-    stripe.stripe(0,0,48,17,11,g.YELLOW)
-    stripe.bake(grain=0)
-    # Soft elliptical grip with bulb ends, canted down to starboard.
-    sections = [(-23,.9),(-22.3,3.9),(-20.6,5.9),(-17.4,6.8),(-8,7.1),
-                (0,7.5),(8,7.1),(17.4,6.8),(20.6,5.9),(22.3,3.9),(23,.9)]
-    verts = [Vector((x,r*cos(a),.79*r*sin(a)-.005*x*x)) for x,r in sections
-             for a in np.arange(16)*np.pi/8]
-    bar = g.mesh_part(handle,"Striped crossbar",(0,0,20),verts,g.strip_faces(16,len(sections)),
-                      g.INK,smooth=True,uv=lambda f,v: stripe.uv(v.x,v.y))
-    bar.rotation_euler.z = radians(-13)
+    canopy_pull(p,atlas,126,-26,"canopy_jettison_handle")
     p.finish()
     p = Panel(atlas, "lower", "Generators and oxygen", (349, y, z-158.5), 0, size=(140, 99), tilt=90)
     p.toggle(-38, 18, key="batt_master_sw")
@@ -1288,13 +1304,10 @@ def vertical_panels(atlas):
         p.toggle(u, -19, key="generator_"+text[0].lower()+"_sw", three=True)
         p.label(text, u, -4, 3.68)
     dial = g.STD["instruments_ms33638"]["two_inch_secondary_2ati"]
-    p.gauge(31, -17, dial["panel_cutout_diameter_mm"]/2, "LOX")
-    p.disc(30, 28, 17, 3, g.VOID, n=24)
-    g.collar(p.root, (30, 28, 0), 18, 15, 6, g.DARK, n=28)
-    for k in range(-3, 4):
-        length = 2*(15**2-(4*k)**2)**.5
-        p.box(30+4*k, 28, 4, .8, length, 1.8, g.GRAPHITE)
-        p.box(30, 28+4*k, 4.8, length, .8, 1.1, g.GRAPHITE)
+    radius = dial["panel_cutout_diameter_mm"]/2
+    assert np.hypot(43-19,29+19)-radius-18 >= 5
+    p.gauge(19,-19,radius,"LOX")
+    inlet(p,43,29)
     p.finish()
 
 
@@ -1322,14 +1335,15 @@ def pedestal(atlas):
                 [(504,-852),(504,-758),(skirt_edge(-740),-740),
                  (skirt_edge(-403),-403),(708,-403),(708,-852)],4,g.TUB,1,g.SIDE)
         g.block(frame,"Foot flange",(sign*76,606,-849),(14,211,9),g.DARK,1)
-    g.block(frame,"Floor boot",(0,558,-801),(143,105,106),g.TUB,3)
+    g.block(frame,"Floor boot",(0,558,-801),(132,105,106),g.TUB,3)
     # A slim folded eyebrow bridges the rack to the underside of the radar.
     g.plate(frame,"Upper saddle",(0,0,0),
-            [(587,-402),(591,-398),(649,-395),(660,-392),(707,-392),
-             (707,-415),(635,-415),(596,-410)],143,g.SATIN,1.2,g.SIDE)
+            [(584.45,-399.04),(587,-397.9),(636,-397.4),(658,-397.1),
+             (707,-396.9),(707,-415),(635,-415),(599,-407),(597.2,-402.2)],
+            149.1,g.SATIN,.32,g.SIDE)
     g.plate(frame,"Scope collar",(0,0,0),
-            [(605,-398),(622,-396),(645,-394),(657,-389),(694,-389),
-             (703,-394),(703,-399)],128,g.CAP,1,g.SIDE)
+            [(600,-398),(622,-396.6),(644,-395.7),(660,-395.3),(672,-394.5),
+             (694,-394.5),(703,-396),(703,-402),(623,-401)],134,g.CAP,.48,g.SIDE)
     for sign in (-1,1):
         for v in (517,675):
             g.screw(frame,(sign*77,v,-844.5),UP,sign*29,3)

@@ -271,7 +271,22 @@ class Batch:
         self.faces.append(tuple(indices))
         self.info.append((self.tag,smooth,[uv(key,*c) for c in coords]))
 
+    def paint(self,row,key):
+        """Project adjoining caps and cheeks in one seat-fixed metric frame."""
+        from mathutils.geometry import normal
+        pts = [self.points[i] for i in row]
+        direction = normal(pts)
+        axis = max(range(3),key=lambda i:abs(direction[i]))
+        a,b = ((1,2),(0,2),(0,1))[axis]
+        _,_,w,h = TILES[key]
+        scale = .32 if key=='steel' else .60
+        origin = (0,0,-355)
+        return [(.5+scale*(p[a]-origin[a])/(w-2*PAD-1),
+                 .5+scale*(p[b]-origin[b])/(h-2*PAD-1)) for p in pts]
+
     def cap(self,row,key,smooth=False):
+        if key in ('gull','black','steel'):
+            return self.face(row,key,self.paint(row,key),smooth)
         pts = [self.points[i] for i in row]
         norm = (pts[1]-pts[0]).cross(pts[-1]-pts[0])
         axis = max(range(3),key=lambda a:abs(norm[a]))
@@ -297,6 +312,8 @@ class Batch:
                 k = (i+1)%n
                 if coords:
                     tex = coords(i,j)
+                elif tile in ('gull','black','steel'):
+                    tex = self.paint([a[i],a[k],b[k],b[i]],tile)
                 else:
                     u,v = arc[i]/arc[-1],arc[i+1]/arc[-1]
                     t = 1/(len(rows)-1+int(loop))
@@ -363,7 +380,7 @@ class Batch:
     def panel(self,c,u,v,poly,depth,key='gull',bevel=0,*,top=None):
         """Place a panel from its outer face. u cross v points outwards."""
         c,n = Vector(c),u.cross(v)
-        if self.rig.installed and self.tag in ('catapult','bucket','back ribs','grip cradle','hip','arm gasket'):
+        if self.rig.installed and self.tag in ('catapult','arm gasket'):
             bevel = 0
         cuts = [(0,depth),(0,0)] if not bevel else [
             (0,depth),(0,bevel),(bevel,0)]
@@ -376,6 +393,8 @@ class Batch:
         simple = ('catapult','catapult channels','bucket','harness guides','Adel clamp',
                   'control housing','warning','grip cradle','Koch releases','hip')
         n = 1 if self.tag in simple or self.tag.startswith('ejection_handgrip') else self.res(2,1)
+        if self.tag in ('bucket','grip cradle','hip'):
+            n = 4
         self.panel(c,u,v,rounded(w,h,r,n),d,key,bevel,top=top)
 
     def finish(self):
@@ -397,8 +416,12 @@ class Batch:
         assert all(e.is_manifold for e in bm.edges),name
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
         bm.normal_update()
+        part = bm.faces.layers.int['seat_part']
+        hard = {'bucket','back ribs','grip cradle','hip','canister'}
         for e in bm.edges:
-            if e.calc_face_angle()>radians(57):
+            tag = self.parts[e.link_faces[0][part]]
+            crease = 35 if tag in hard else (70 if tag.endswith('webbing') else 57)
+            if e.calc_face_angle()>radians(crease):
                 e.smooth = False
         bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
         bm.to_mesh(mesh)
@@ -725,7 +748,7 @@ def head(b):
         for x,a in rounded(w,depth,depth*.42,2):
             row.append(Vector((x-4,y+a+bow*(2*x/w)**2,z-6*(2*x/w)**2))*.001)
         rows.append(row)
-    form = loft_station_profiles('Improved headrest',rows,cap_ends=True,subd_levels=0 if b.rig.installed else 1)
+    form = loft_station_profiles('Improved headrest',rows,cap_ends=True,subd_levels=1)
     mesh = form.data
     first = len(b.points)
     b.points.extend(v.co*1000 for v in mesh.vertices)
@@ -867,13 +890,13 @@ def clamp(b,p,t):
 
 
 def hose(b,knots,segments,clamps,r,end):
-    step = 3 if b.rig.installed else b.res(5,4)
+    step = 5 if b.rig.installed else b.res(5,4)
     curve = spline(knots,segments*step)
     dirs = tangents(curve)
     dirs[0],dirs[-1] = FWD,-end
     axis = X
     rows = []
-    n = 8 if b.rig.installed else b.res(13,10)
+    n = 12 if b.rig.installed else b.res(13,10)
     for p,t in zip(curve,dirs):
         axis = (axis-t*t.dot(axis)).normalized()
         binormal = t.cross(axis)
@@ -929,8 +952,8 @@ def services(b):
     b.peg(p-Z*20,Z,9,12,'black',b.res(16,12))
     centre = p+12*X-23*Z
     rows = []
-    n = b.res(12,10)
-    turns = b.res(5,4)
+    n = 12
+    turns = 5
     for i in range(turns+1):
         t = pi*i/(2*turns)
         radial = X*cos(t)+Z*sin(t)
@@ -946,14 +969,14 @@ def services(b):
 def wrap(b,bar,run,face,drift=Vector((0,0,0))):
     """Trace from the straight run around the roller and back onto the
     tape. Run points into the fold, face points to the loaded layer."""
-    n = 5 if b.rig.installed else b.res(14,8)
+    n = b.res(14,8)
     def point(distance,radius):
         return bar-run*distance+face*radius+drift*max(0,distance-6)**2/484
     main = [point(d,4.65) for d in (28,15,7)]
     arc = [bar+4.65*(run*sin(pi*i/n)+face*cos(pi*i/n)) for i in range(n+1)]
     # Match both planes of the 13 mm sewn lap, including the bias at the tang.
     tail = [point(3,-4.23),point(7,-1.53),point(11,1.35),point(15,2.25),point(28,2.25)]
-    return main+arc+(tail[:1]+tail[2:] if b.rig.installed else tail)
+    return main+arc+tail
 
 
 def tape(b,curve,across,width,*,start=None,end):
@@ -973,8 +996,6 @@ def tape(b,curve,across,width,*,start=None,end):
                 joins.append((i,m))
     h = width*.5
     section = [(-h+.85,-1.2),(h-.85,-1.2),(h,0),(h-.85,1.2),(-h+.85,1.2),(-h,0)]
-    if b.rig.installed:
-        section = [(-h,-1.2),(h,-1.2),(h,1.2),(-h,1.2)]
     rows = []
     for p,t in zip(points,dirs):
         normal = across.cross(t).normalized()
@@ -1007,7 +1028,7 @@ def tape(b,curve,across,width,*,start=None,end):
             origin = span[j]
         v,w = (.16+(span[j+i]-origin)/192 for i in (0,1))
         tuck = (start and j==0) or (end and j==len(rings)-2)
-        strips = ((0,1),(1,.94),(1,0),(0,.06)) if b.rig.installed else (
+        strips = (
             (0,1),(1,.97),(.97,.94),(1,0),(0,.03),(.03,.06))
         for k,(l,r) in enumerate(strips):
             if k in (0,len(section)//2) and (j,k) in sewn and (j+1,k) in sewn:
@@ -1017,7 +1038,7 @@ def tape(b,curve,across,width,*,start=None,end):
             b.face([a[k],a[d],c[d],c[k]],'web',[(l,lo),(r,lo),(r,hi),(l,hi)])
     for edge in (rings[0][::-1],rings[-1]):
         chart = [(.03,.3),(.97,.3),(.99,.307),(.97,.314),(.03,.314),(.01,.307)]
-        b.face(edge,'web',[chart[k] for k in (0,1,3,4)] if b.rig.installed else chart,False)
+        b.face(edge,'web',chart,False)
 
 
 def roller(b,centre,axis,span):
@@ -1155,9 +1176,10 @@ def restraints(b):
         tang = link_tang(b,s)
         b.tag = 'shoulder webbing'
         entry = wrap(b,upper,v,-n)
-        curve = spline([(58*s,-135,-171),(58*s,-122,-187),(72*s,-144,-234),
+        curve = spline([(58*s,-135,-171),(58*s,-127,-175),(58*s,-122,-182),
+                        (59*s,-121,-191),(62*s,-125,-205),(72*s,-144,-234),
                         (85*s,-157,-305),(93*s,-151,-357),entry[0]-12*v,entry[0]],
-                       b.res(13,10))
+                       b.res(22,19))
         tape(b,curve,X,35,end=entry)
         exit_loop = wrap(b,lower,-v,-n)
         hook = wrap(b,tang,Y,-Z,9*s*X)

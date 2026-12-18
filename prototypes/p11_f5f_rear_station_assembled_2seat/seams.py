@@ -9,6 +9,40 @@ SEAM_PARTS = ('TandemCanopy_Clamshell','WindscreenBow_Front','Intercockpit_Bulkh
               'CockpitTub_Front','CockpitTub_Rear')
 
 
+def check_closures():
+    """Sight along Y through the installed joints after the buried-face pass."""
+    import bpy
+    from mathutils.bvhtree import BVHTree
+    names = SEAM_PARTS + ('Glareshield_Rear','PressureReturn_Front','PressureReturn_Rear')
+    xyz,faces = [],[]
+    for obj in bpy.context.scene.objects:
+        if obj.name not in names and not any(k in obj.name for k in ('MainPanelCasting','Vertical carrier')):
+            continue
+        offset = len(xyz)
+        xyz.extend((obj.matrix_world @ v.co)*1000 for v in obj.data.vertices)
+        for t in obj.data.loop_triangles:
+            if 'acrylic' not in obj.material_slots[t.material_index].name.lower():
+                faces.append(tuple(offset+i for i in t.vertices))
+    tree = BVHTree.FromPolygons(xyz,faces,all_triangles=True)
+    checks = {}
+    def grid(name,y,depth,xs,zs):
+        misses = []
+        for x in xs:
+            for z in zs:
+                if tree.ray_cast((x,y,z),(0,1,0),depth)[0] is None:
+                    misses.append((float(x),float(z)))
+        checks[name] = len(xs)*len(zs)
+        print('Closure',name,checks[name],'misses',len(misses),misses[:3],flush=True)
+        assert not misses,(name,misses[:3])
+    for sign in (-1,1):
+        grid('tail_'+str(sign),-1744,18,sign*np.arange(414,425.01,.25),np.arange(-92,-85.99,.25))
+        for seat in (0,1):
+            grid(f'wall_{seat}_{sign}',651-seat*1430,90,
+                 sign*np.arange(400,435,.5),np.arange(-596.5,-270,1)+seat*130)
+    grid('intercockpit',-693,344,np.arange(-376,377,2),np.arange(-102,-72,.5))
+    return checks
+
+
 def check_seams(triangles):
     # Work in mm. Disregard contacts along a single vertex or shared edge.
     names, arrays = [],[]

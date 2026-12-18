@@ -49,16 +49,41 @@ def rear_panel(front, emit=False):
         p.gauge(kind,-240+64*i,-363,*a)
     p.gauge('Clock',-54,-202,54,-61)
     p.gauge('Trim',-155,-131,-79,od=37.5)
-    p.fixed.block(0,-99,27,28,-7,31,'rim',3)
-    p.indexer(0,-56)
-    p.scope(69,-289)
-    p.fixed.block(69,-174,150,70,0,15,'rim',6)
-    p.label(p.fixed,'VIDEO TRIM     FCS     CAMERA     MODE',69,-168,138,12,15.1,3.5)
-    p.knob('video_trim',16,-190,15,8,14,'ivory')
-    for x,code in [(49,'fcs'),(85,'camera'),(120,'mode')]:
-        lamp = p.lamp(code+'_lamp',(x,-190,15),'amber','F2_'+code)
-        lamp.disc(x,-190,5,15,18,code+'_lamp',16)
-    for x,side in [(-86,'l'),(194,'r')]:
+    p.fixed.block(0,-82,30,5,5,40,'rim',2)
+    p.indexer(0,-47)
+    p.scope(69,-289,face=19)
+    # One engraved face, with a turned reflector and a domed filter per mode.
+    modes = ((49,'MSL','fcs'),(73,'DF','camera'),(97,'GUNS','mode'),(121,'MAN',None))
+    plate = p.part('VideoTrimPlate')
+    plate.block(69,-180,150,61,0,5.5,'rim',3,.7,mounted=True)
+    t = p.tiles['VideoTrim'] = main.Tile(147,58,3.4,(33,35,38))
+    t.text('VIDEO',-51,16,4)
+    t.text('TRIM',-51,10,4)
+    t.line((-31,-23),(-31,23),.55)
+    for x,word,_ in modes:
+        t.text(word,x-69,10,3.8)
+    t.ink()
+    plate.graphic(t,69,-180,147,58,5.56)
+    for x in (0,138):
+        for z in (-155,-205):
+            p.screw(x,z,5.5,2.8)
+    p.knob('video_trim',18,-188,5.5,10,16,'ivory')
+    for x,word,code in modes:
+        z = -189
+        plate.wheel(x,z,[(8.6,5.45),(8.6,9),(7.9,9.8),(6.5,9.8),
+                         (6,9.15),(6,7.7)],'oxide',20,False)
+        key = code+'_lamp' if code else 'ManualFilter'
+        if code:
+            lamp = p.lamp(key,(x,z,7.7),'amber','F2_'+code)
+        else:
+            # Fig 1-14 has four windows. Only three have simulator bindings.
+            lamp = plate
+            p.m[key] = p.m['amber'].copy()
+        bs = p.m[key].node_tree.nodes['Principled BSDF'].inputs
+        bs['Roughness'].default_value = .14
+        bs['Base Color'].default_value = (.36,.108,.009,1)
+        lamp.wheel(x,z,[(6.05,7.65),(5.96,9),(4.6,9.8),(2.5,10.3)],key,20,caps='front')
+    for x,side in [(-86,'l'),(114,'r')]:
         key = 'fire_'+side+'_lamp'
         lamp = p.lamp(key,(x,-134,0),'red','F2_Fire_'+side)
         lamp.block(x,-134,49,21,0,5,key)
@@ -155,22 +180,24 @@ def instructor_decks(g, scene):
     p.finish()
     p = plate('lower','Rear oxygen',349,-556,140,99)
     p.gauge(15,-11,28,'LOX')
-    p.disc(-40,13,16,4,g.VOID,n=24)
-    g.collar(p.root,(-40,13,0),17,15,6,g.STEEL)
-    for u in range(-12,13,4):
-        p.box(-40+u,13,5,1,2*(225-u*u)**.5,1.5,g.GRAPHITE)
+    deck.inlet(p,-40,13)
     p.finish()
     p = plate('lower','Rear jettison',366,-458,42,84)
     p.label('CANOPY',0,31)
-    p.label('JETT',0,23)
-    p.button(0,-8,11,g.RED,key='canopy_jettison')
+    p.label('JETTISON',0,23,2.9)
+    deck.canopy_pull(p,atlas,0,-5,'canopy_jettison',.78)
     p.finish()
     p = plate('lower','Rear fuel lamps',248,-489,166,30)
     for i,word in enumerate(('FUEL LOW','BOOST','BALANCE')):
         x = (i-1)*48
-        lamp = g.block(p.root,word,(x,0,1),(44,12,2),g.AMBER,.4)
+        tile = atlas.tile('upper',44,13,(74,44,18),.31)
+        tile.legend(word,0,0,3.85)
+        tile.bake(ink=(255,195,97),grain=0)
+        p.box(x,0,1.6,46.5,16,3.2,g.DARK,.8)
+        lamp = g.plate(p.root,word,(x,0,2.05),g.rect(43,12.5),3.5,
+                       g.CAP,.55,tile=tile)
         deck.bind(lamp,'fuel_warning_'+str(i),'indicator_lamp','z',0,'0.0,1.0','silent_lamp')
-        p.label(word,x,-9,2.8)
+        atlas.lenses.append(lamp)
     p.finish()
     p = plate('center','Rear intercom',0,-588,145,28,537,76)
     p.toggle(-47,0,key='intercom_sw')
@@ -217,18 +244,36 @@ def close_panel(s):
     b = Batch(s,'PressureReturn_'+s.suffix)
     # The casting now supports both plates. Keep the 18 mm carrier step.
     for sign in (-1,1):
-        b.plate(0,sign*76,sign*407,[(679,-400),(681,-396.8),(686,-395.5),
+        b.plate(0,sign*76,sign*435,[(679,-400),(681,-396.8),(686,-395.5),
                                     (703,-396.5),(705,-399),(705,-401),(681,-401)],BLACK)
-        # Fold the console cheeks into the deck behind the last usable bay.
-        b.block((sign*354,602,-613),(142,144,12),TRIM)
-        for x in (284,420):
-            b.plate(0,sign*x,sign*(x+3),[(532,-594),(532,-614),(672,-614),
-                                         (672,-600),(659,-594)],GRAY)
-        for v in (553,644):
-            b.flush_screw((sign*293,v,-607),2,1,3.6)
-    if s.seat:
-        b.block((0,773,-100),(245,180,12),BLACK,4)
+        # Return the console apron into an enclosed well below the guard arc.
+        b.plate(0,sign*282,sign*435,[(531,-650),(531,-520),(535,-520),
+                (539,-525),(546,-594),(550,-603),(555,-606),(683,-606),
+                (684,-646),(680,-650)],GRAY)
+        b.plate(0,sign*434,sign*441,[(531,-645),(531,-507),
+                (689,-507),(689,-645)],GRAY)
+        # Recessed inspection lid. The raised rim surrounds a dark reveal.
+        def rim(w,h,z):
+            return [(sign*(358+x),608+y,z) for x,y in tub.rounded_outline(w,h,6,2)]
+        b.loft([rim(66,49,-606.1),rim(64,47,-603.2),rim(61,44,-603.2),
+                rim(60,43,-605.7)],GRAY,cap=False)
+        b.block((sign*358,608,-605.6),(121,87,1),SHADOW,5,2,corner_segs=2)
+        b.block((sign*358,608,-604.8),(116,82,1.5),GRAY,5,2,corner_segs=2)
+        for x in (308,408):
+            for v in (575,641):
+                b.flush_screw((sign*x,v,-604.05),2,1,3.6)
     b.emit()
+
+
+def crown(y):
+    """C2 at the apex, negative curvature throughout. Dimensions in mm."""
+    q = (y+1150)/1680
+    drop = 342-(tub.roof(530)-218)
+    b = (.306*1680-2*drop)/4
+    a = drop-b
+    aft = 580/1680
+    c = (38-a*aft**2)/aft**3
+    return 342-a*q*q-(b*q**6 if q>=0 else c*(-q)**3)
 
 
 def tandem(front):
@@ -238,38 +283,52 @@ def tandem(front):
     bed = Batch(front,'Intercockpit_Bulkhead')
     seal = Batch(front,'Weatherstrip')
     pins = Batch(front,'HingePins')
-    # Y, sill, half breadth, crown. Both faces use the windscreen's 40 shared chords.
-    ribs = [(-1730,-88,436,304),(-1670,-88,440,315),(-1530,-88,442,332),
-            (-1380,-88,442,339),(-1150,-88,442,342),(-910,-88,442,340),
-            (-874,-88,442,339),(-830,-88,442,337),(-620,-88,442,328),
-            (-390,-88,442,314),(-310,-112,442,307),(-110,-183,442,282),
-            (0,-218,442,262),(190,-218,442,242),(350,-218,441,220),
-            (461,-218,441,201),(530,-218,441,tub.roof(530)-218)]
+    # The sill break follows the stepped longeron, independently of the spine.
+    ribs = [(-1730,-88),(-390,-88),(-310,-112),(-110,-183),(0,-218),(530,-218)]
     def section(y,h,w,z):
         return [(w*cos(i*pi/40),y,h+(z-h)*sin(i*pi/40)) for i in range(41)]
-    # End the glazing on each gasket. No pane continues through the metal.
-    ribs[6] = (-875,*ribs[6][1:])
-    for start,end,first,last in ((0,6,-1705,-880),(6,16,-850,530)):
-        stations = [(first,*ribs[start][1:]),*ribs[start+1:end],(last,*ribs[end][1:])]
-        lid.loft([section(*r) for r in stations],'glass',cap=False,closed=False)
+    def breadth(y):
+        t = min(1,(y+1730)/200)
+        return 436+6*t*(2-t)-max(0,y/530)**2
+    def pane(y):
+        h = next(h+(y-a)*(k-h)/(b-a) for (a,h),(b,k) in zip(ribs,ribs[1:]) if a<=y<=b)
+        return section(y,h,breadth(y),crown(y))
+    aft = [-1705,-1650,-1580,-1500,-1400,-1280,-1150,-1010,-880]
+    front_pane = [-850,-740,-620,-505,-390,-310,-210,-110,0,110,205,290,364,427,482,530]
+    ys = aft+front_pane
+    tangents = [(crown(b)-crown(a))/(b-a) for a,b in zip(ys,ys[1:])]
+    assert all(a>b for a,b in zip(tangents,tangents[1:]))
+    assert abs(crown(530)-(tub.roof(530)-218))<1e-8
+    assert abs((crown(530.01)-crown(529.99))/.02+.306)<1e-7
+    for span in (aft,front_pane):
+        lid.loft([pane(y) for y in span],'glass',cap=False,closed=False)
     tub.front_arch(lid)
     tub.mirrors(lid,arch_y=530)
-    for y,h,w,z in (ribs[0],(-875,*ribs[6][1:])):
-        H = z-h
+    for y in (-1730,-875):
+        h,w = -88,breadth(y+10)
+        H = crown(y+10)-h
         # One stepped section. Keep the metal land at +6..+18 for the
         # swivel feet. Return each gasket down a different shoulder.
         core = [(y,w-8,H-8),(y+4,w-1,H-1),(y+16,w-1,H-1),(y+20,w-8,H-8),
                 (y+20,405,H-36),(y+18,399,H-41),(y+4,399,H-41),(y,405,H-36)]
         tub.arch(lid,core,GRAY,buried=(0,4),sill=h)
         for end,d in ((y,-1),(y+20,1)):
-            rubber = [(end,w-8,H-8),(end+2*d,w+2,H+2),(end+5*d,w,H),
+            edge = end+5*d
+            rubber = [(end,w-8,H-8),(end+2*d,w+2,crown(end+2*d)-h+2),
+                      (edge,breadth(edge),crown(edge)-h),
                       (end+5*d,409,H-32),(end,405,H-36)]
             tub.arch(lid,rubber,RUBBER,buried=(0,),sill=h)
-    tub.mirrors(lid,arch_y=-875,sill=-88,land=(399,386))
+    tub.mirrors(lid,arch_y=-875,sill=-88,land=(399,crown(-865)+88-41))
     # Inset the tail below the arch return. Keep the hinge clear of the aft seal.
-    lid.plate(1,-1734,-1731,[(x,z) for x,y,z in section(-1730,-86,410,278)],GRAY)
-    bed.block((0,-1765,-158),(828,66,132),GRAY)
-    seal.block((0,-1766,-90.5),(826,68,2.6),RUBBER)
+    lid.plate(1,-1734.8,-1730.7,[(x,z) for x,y,z in section(-1730,-87.4,425,278)],GRAY)
+    # Roll the deck down the aft diaphragm instead of leaving a square
+    # ledge across the corner posts. The last land enters the tub wall.
+    bed.plate(0,-416,416,[(-1797,-92),(-1735,-92),(-1732,-95),(-1732,-175),
+                          (-1735,-193),(-1744,-210),(-1761,-224),(-1785,-232),
+                          (-1797,-232)],GRAY)
+    # Continuous raised bulb under the tail and both outboard rail ends.
+    seal.plate(0,-426,426,[(-1797.8,-92.3),(-1797.8,-89.2),(-1741,-89.2),
+                            (-1735,-87.2),(-1732,-86.9),(-1729,-87.25),(-1729,-92.3)],RUBBER)
     bed.block((0,-380,-475),(890,21,517),GRAY)
     bed.block((0,-378,-160),(831,20,126),BLACK)
     # Fixed windblast screen. The clear pane shares the frame's inner
@@ -284,17 +343,17 @@ def tandem(front):
     screen.emit()
     for sign in (-1,1):
         def rail(data,shape):
-            return [[(sign*x,y,h+dz) for x,dz in shape] for y,h,_,_ in data]
-        stations = ribs+[(550,-218,441,180)]
+            return [[(sign*x,y,h+dz) for x,dz in shape] for y,h in data]
+        stations = ribs+[(550,-218)]
         lid.loft(rail(stations,[(413,4),(417,2),(449,2),(451,4),(451,22),
                                 (446,29),(419,29),(413,23)]),TRIM)
         # A compression bead touches the rail along one edge. Faces to
         # either side slope away, avoiding any overlapping contact planes.
-        seal.loft(rail(ribs+[(548.5,-218,441,180)],[(422,-6),(437,-8),(455,-6),(451,-1),
+        seal.loft(rail(ribs+[(548.5,-218)],[(422,-6),(437,-8),(455,-6),(451,-1),
                                  (440,.1),(436,2),(432,.1),(418,-1)]),RUBBER)
         bed.group = 'longeron'
         bed.loft([[(sign*x,y,z) for x,z in ((421,-236),(457,-236),(457,h-11),
-                    (454,h-8),(424,h-8),(421,h-11))] for y,h,_,_ in ribs[9:13]],
+                    (454,h-8),(424,h-8),(421,h-11))] for y,h in ribs[1:5]],
                  GRAY,cap=False,buried=(1,))
         bed.block((sign*436,-380,-165),(34,18,119),GRAY)
         lid.plate(0,sign*427,sign*441,[(-1845,-218),(-1821,-218),(-1816,-83),

@@ -94,6 +94,14 @@ def build():
     from clearance import inspect
     errors = inspect(OUT)
     assert not errors,errors
+    from interiors import trim
+    from seams import check_closures
+    removed = trim()
+    proof = OUT/'clearance.json'
+    checks = json.loads(proof.read_bytes())
+    checks['buried_triangles_removed'] = removed
+    checks['closure_rays'] = check_closures()
+    proof.write_text(json.dumps(checks,indent=2))
     batch()
     inventory()
     path = HERE/'f5f_2seat.glb'

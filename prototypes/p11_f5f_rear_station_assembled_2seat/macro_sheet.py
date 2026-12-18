@@ -11,11 +11,24 @@ ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(ROOT/'tools/blender'))
 from render_ref_comparison import fit_tile, REF_COMPARISON_MARKER_KEY
-from views import PANEL_DETAILS, VIEWS
+from views import PANEL_DETAILS, POLISH, VIEWS
 
 pack = 'f5e_f2_full_cockpit_2seat'
 views = ROOT/'reference_docs/visual_refs/packs'/pack/'views'
-pairs = [('owner_01','main','mount','engines'),
+pairs = [('13_photo','spine','bow_curve','aft_corner'),
+         ('owner_24','rack_top','rack_foot','saddle'),
+         ('owner_33','headbox','harness','aft_post'),
+         ('owner_34','hip','oxygen','anti_g'),
+         ('owner_35','seat','harness','hip'),
+         ('16_manual','inlet','gen','well'),
+         ('owner_09','camera','trim','aoa'),
+         ('02_manual','brow','fairing','aft_trim'),
+         ('04_manual','video','scope_case','aft_main'),
+         ('18_manual','capsules','aft_inlet','aft_well'),
+         ('owner_02','cheek','aft_cheek','foot_post'),
+         ('owner_03','striker','well','aft_well'),
+         ('owner_21','inlet','aft_inlet','capsules'),
+         ('owner_01','main','mount','engines'),
          ('owner_02','pilot','hood','shoulder'),
          ('owner_07','flaps','mount','aft_mount'),
          ('owner_10','engines','hood','main'),
@@ -71,10 +84,16 @@ for i,(key,label) in enumerate(details):
 sheet.save(OUT/'polish.png')
 
 w,h = 820,574
-comparison = Image.new('RGB',(2*w,len(PANEL_DETAILS)*h))
-for row,key in enumerate(PANEL_DETAILS):
-    for col,(engine,label) in enumerate((('web','WebGL2'),('ue','UE 5.9'))):
-        source = OUT/f'{engine}_{key}.png'
-        tile = fit_tile(source,f'{label}  /  {VIEWS[key][0]}',w,h)
-        comparison.paste(tile,(col*w,row*h))
-comparison.save(OUT/'main_panels.png')
+def compare(name,keys):
+    comparison = Image.new('RGB',(2*w,len(keys)*h))
+    for row,key in enumerate(keys):
+        for col,(engine,label) in enumerate((('web','WebGL2'),('ue','UE 5.9'))):
+            source = OUT/f'{engine}_{key}.png'
+            tile = fit_tile(source,f'{label}  /  {VIEWS[key][0]}',w,h)
+            comparison.paste(tile,(col*w,row*h))
+    comparison.save(OUT/name)
+
+
+compare('main_panels.png',[k for k in PANEL_DETAILS if k not in POLISH])
+for i in range(3):
+    compare(f'polish_{i+1}.png',POLISH[9*i:9*i+9])

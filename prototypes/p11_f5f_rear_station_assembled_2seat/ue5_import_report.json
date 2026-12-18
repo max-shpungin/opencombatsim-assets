@@ -1,6 +1,6 @@
 {
   "engine": "5.9.0-61469031+++UE5+Release-5.9",
-  "sha256": "b2a196093a6be5cc1c6ac92f4ce1684408667e4ed6fd2f26ca237db0cc7e9030",
+  "sha256": "c2889173c0ac873fa382c400253348dea5a48ca369da459517f0008ef3946973",
   "method": "InterchangeManager.import_scene",
   "actors": 447,
   "source_nodes": 446,
@@ -136,7 +136,7 @@
       "ocs_control_id": "rear_canopy_jettison",
       "ocs_control_kind": "momentary",
       "ocs_seat_id": 1.0,
-      "ocs_sound_profile": "pushbutton_momentary"
+      "ocs_sound_profile": "canopy_latch_heavy"
     },
     "canopy_jettison_handle": {
       "ocs_control_id": "canopy_jettison_handle",
@@ -2132,6 +2132,10 @@
     }
   },
   "normal_maps": {
+    "Instructor_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
     "Console_Normal": {
       "flip_green": true,
       "srgb": false
@@ -2145,10 +2149,6 @@
       "srgb": false
     },
     "Quadrant_Normal": {
-      "flip_green": true,
-      "srgb": false
-    },
-    "Instructor_Normal": {
       "flip_green": true,
       "srgb": false
     },
@@ -2202,10 +2202,10 @@
         56
       ],
       "web": {
-        "png_sha256": "ffcd3094eb6064189efd55a96e8a38d373a4892651ca3d7a46ab58225d113f47"
+        "png_sha256": "49c6bda1c733efe2ae6716d242e40258906f6d31d4da2d3aecb9849be50bd34b"
       },
       "ue": {
-        "png_sha256": "3bf63f5af35988846ed435a8026b7e8fc475daf437254510a68fa9a5a2a4e7e7"
+        "png_sha256": "2d5dd3c8a18bc0fd37b23160910e4e6d4281c67c27b90ea2b6c1aed2d2d3fa6a"
       }
     },
     "wso": {
@@ -2224,10 +2224,10 @@
         56
       ],
       "web": {
-        "png_sha256": "b8a25b6629480e5d0c7ad61a99ddd81262c3d100d20213b92b501bcf438a8263"
+        "png_sha256": "f03cef4d85b7d7825f9010f52f3581724fc0f16afcf5aa5665e1c4888b8e1a5b"
       },
       "ue": {
-        "png_sha256": "f4c2cdd293dee9900a733eb13f92485b048d4e6438bc709c7d9f8846832c15b9"
+        "png_sha256": "04d12c53e82e644e664f2b4830c4b799b3e075fa15a8748d93bf85bc85e868b2"
       }
     },
     "hero": {
@@ -2246,10 +2246,10 @@
         52
       ],
       "web": {
-        "png_sha256": "b95d3e8be202e79f82541fe86b5385a1e43c1e4b4019bd4072988205b585815b"
+        "png_sha256": "98627dec54b0c5f33bc47b85f2764010be86d3b2206f87193a7c93cdfef6bf5c"
       },
       "ue": {
-        "png_sha256": "8da5674f5279798e7fab86664afae731e478f5f5c3a220570808ad31117cbd1f"
+        "png_sha256": "8115bd2cef90019f422a7841263c860c186f0d6465cd3f22663e030adf289e01"
       }
     },
     "groove": {
@@ -2268,12 +2268,12 @@
         50
       ],
       "web": {
-        "png_sha256": "2b38f04a2affb12525e2315125f01754710e7f402320968a0c2abe14ebea366a",
+        "png_sha256": "591b84b98622273a4d4ee666c3392513c27c50de685d98b31703a7f32a3916f1",
         "upper": 25.5,
         "lower": 54.14
       },
       "ue": {
-        "png_sha256": "9cd6df5bb7c94009d14869a033188ac502083557ffc4592fe467e4b4f684da95",
+        "png_sha256": "31d23e941e670125847b6acedf7167dbd343e7e196ce78aea24b2fd6cb0bc678",
         "upper": 1.94,
         "lower": 83.83
       }
@@ -2296,10 +2296,10 @@
         50
       ],
       "web": {
-        "png_sha256": "dbfd207158e7d4e200210015118faee469c64a457687fdeb6b9d79d7287786f2"
+        "png_sha256": "ceb3790d58c1c75ce92bbef366e4044b84480bef3e746d023353463efaf817ce"
       },
       "ue": {
-        "png_sha256": "41ec881550b08588962b8f7b22ef38ce97148ea43947b2915e47a15dc61af02f"
+        "png_sha256": "5779c8341f7d6cd5d6e1837322d881a47e0dd136ce3966ef5396b8354c3d1e8f"
       }
     },
     "aft_main": {
@@ -2318,10 +2318,10 @@
         50
       ],
       "web": {
-        "png_sha256": "d529aa4bb3a240f2f030475e0bad199194171312db9ae87affe23e04440938cd"
+        "png_sha256": "575c51a7cc1107c791fad0f5a30a89c6df172c5051efe937443c0811e042df10"
       },
       "ue": {
-        "png_sha256": "c24e11ae90525bd937bfac76d6c9894b037eae65c7463316d83b8aa01677cca3"
+        "png_sha256": "2baff855df65417f68cf5f886a9e77d799ed4efdeda1c101dbbd9db23c8f7c67"
       }
     },
     "flaps": {
@@ -2340,10 +2340,10 @@
         50
       ],
       "web": {
-        "png_sha256": "554759fcc3f28d84a6d2d515aedea886ad2889433b6bf1ad7f35dc9dfe4143ac"
+        "png_sha256": "92b9c21c2534d5b6455c1c4fd7de8a98c7064953f3d022bf5540a4f79ebfe376"
       },
       "ue": {
-        "png_sha256": "c9f9a5df2925fd313edc5779725f951e49f6135f8f44b7c38d095dc97061fe14"
+        "png_sha256": "ca6cc447080197c54c5cb1ef175007fb8aa02450fd6433c23efdfa449594bc0e"
       }
     },
     "aft_chute": {
@@ -2362,10 +2362,10 @@
         52
       ],
       "web": {
-        "png_sha256": "59d0350de49caf9700b8cef0727442d253d18293d41eca89bbfdabc347fa6097"
+        "png_sha256": "a4b0f83074bf405a9682cbab8a93b6b2c3db9006caacb7e684cae4f7a4f4bff6"
       },
       "ue": {
-        "png_sha256": "402af4715f3ae745aa67e7d495fa9fb5a82d74b826be71ff4e1ca862987cf64d"
+        "png_sha256": "b97cd82806484d4fcc94b40fee92afb486a9a99275c9cb22218e574f26bb05cc"
       }
     },
     "mount": {
@@ -2384,10 +2384,10 @@
         50
       ],
       "web": {
-        "png_sha256": "ed6d717abc0717b6c983b1916d9b6a5ba983e22ef390560108a615d7354ed781"
+        "png_sha256": "c924a8922e9953e57ce9bd6c849adeaba32ad493c071c3ef96f1b86c81a971c0"
       },
       "ue": {
-        "png_sha256": "195027f1634a3f0822162d98ee7959df217e03b534764353abf7746d091ee956"
+        "png_sha256": "217c721eb7e42d5316a402bc197d4ec59c9c4304f3121b771ccb69dd400822c0"
       }
     },
     "aft_mount": {
@@ -2406,10 +2406,10 @@
         50
       ],
       "web": {
-        "png_sha256": "5f6403c323b55eaf5ae5752893119f6fb6ebe900cfe8430a3482c6a569444403"
+        "png_sha256": "deed75430b9405e568b2bd659d8354d5152e1f84d05087c476394e88e445772e"
       },
       "ue": {
-        "png_sha256": "47abe67ce89c0e0e4758a055e63b98a15ecba62036d943b8ffda8aabe1aa496b"
+        "png_sha256": "636ef36aa938d0ba472e5aba00d0e4fe4802ecb5370313571dcf6a0bb02df1a3"
       }
     },
     "hood": {
@@ -2428,10 +2428,10 @@
         50
       ],
       "web": {
-        "png_sha256": "d0ecd4478dc06197f9896457e448df2ec85604a517df5c7de1addaa5fef752b4"
+        "png_sha256": "ad1eeb986a412fce5fc0432759874a7a833defc2f904fe00937fe8fcbf7f416e"
       },
       "ue": {
-        "png_sha256": "a2c1d626c9ee0fcfdab4f65b57cd2891c7093735b9fb6b0b2c09464310b77d08"
+        "png_sha256": "e33f8d9d21e7ba9274b31bfd62d391ff1bbef7e25cdb114460f8f97c8054b440"
       }
     },
     "aft_hood": {
@@ -2450,10 +2450,10 @@
         50
       ],
       "web": {
-        "png_sha256": "7ea964eae20ad82613a8539d27ebbceaecda37c317a600c14acc2c5e445cce8a"
+        "png_sha256": "353fabb3aa148e7be81c02621151a607623a3a6ef7f664a14dd547e9adcf4a54"
       },
       "ue": {
-        "png_sha256": "5f63ae5f4ed2f7387a39fc02392b232c8494b22e7da846f1ee76713bc90bfd5a"
+        "png_sha256": "5010ad7e9bd13d586bcc59df3cd74e03faa175d720685d2b9e37b514da813d09"
       }
     },
     "engines": {
@@ -2472,10 +2472,10 @@
         50
       ],
       "web": {
-        "png_sha256": "ddb6f0fea1158d9e3d8462a4d47f1a87b2644403b13fc2b7a9a883681d0fe283"
+        "png_sha256": "a6d90a9080535e0d589c572e726f9bae0739264d799af7325da5ee3e036e7b7f"
       },
       "ue": {
-        "png_sha256": "cb8ee70c1be7b5b0f38dae9bfbd40d83afd8dc148ee49fae54c9c90a54ba74e0"
+        "png_sha256": "feadf46923714d6b485f399b484b5b30a79945af01791401458a0558213390c8"
       }
     },
     "aft_engines": {
@@ -2494,10 +2494,604 @@
         50
       ],
       "web": {
-        "png_sha256": "09bf8869044769af16981d3452874510551e0a5822a5d133f96d18bf93dba6f9"
+        "png_sha256": "09945bece18d36c1872779862743f682012cc3f15c59d68d769c251b24a16c8b"
       },
       "ue": {
-        "png_sha256": "f2812e40ccde45031ba7adafdf8beeabb5d5d0df5247d59d44661e28b962ef93"
+        "png_sha256": "d225d5e01ac9c67f88e40ccb7c02cfc3d576238b1c56916eb51245da1d5fff71"
+      }
+    },
+    "spine": {
+      "view": [
+        "01  Canopy profile",
+        [
+          -1837,
+          -602,
+          277
+        ],
+        [
+          0,
+          -600,
+          165
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "d87628ea7cd6966b4347360792fc076b4b154a4cba9504145ab82edef84f5bdd"
+      },
+      "ue": {
+        "png_sha256": "df7163bd50f325e56bff459ec71c1994c93266f173860cb76dd7349e194cfdef"
+      }
+    },
+    "bow_curve": {
+      "view": [
+        "01  Front bow tangent",
+        [
+          -542,
+          289,
+          302
+        ],
+        [
+          0,
+          285,
+          228
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "48d86bdc4d6204f15b8ac81506a0086b2b4a7b147a3e0a34c744f4e786346b58"
+      },
+      "ue": {
+        "png_sha256": "78e0e87d860070f86488da8156fe3c09464c83192a80e31a4f9618095a03e29f"
+      }
+    },
+    "rack_top": {
+      "view": [
+        "02  Saddle and radio",
+        [
+          -142,
+          432,
+          -344
+        ],
+        [
+          0,
+          597,
+          -408
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "dab1222ab7a2af66040a17963f08869f85c7c00e02f00d1fa85a49522caf7601"
+      },
+      "ue": {
+        "png_sha256": "d59d78980d25b057ac20527a2d4171f367f4fe961e5e577d8ff61610950b3f5c"
+      }
+    },
+    "rack_foot": {
+      "view": [
+        "02  Boot and flange",
+        [
+          188,
+          362,
+          -720
+        ],
+        [
+          30,
+          534,
+          -794
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "4188e2a475af5bb746897fad44517017014eb105a89d3324806d4868e722def8"
+      },
+      "ue": {
+        "png_sha256": "e7ee0d3e397704d384ee2871b8a952fea369c1b8fbd784ee3d559e6443475b82"
+      }
+    },
+    "headbox": {
+      "view": [
+        "03  Headrest and port cover",
+        [
+          -321,
+          166,
+          11
+        ],
+        [
+          -50,
+          -168,
+          -35
+        ],
+        51
+      ],
+      "web": {
+        "png_sha256": "e34e409a9c434550da40a7adc2860afe845c6a693cac753b63ffb26043efef4d"
+      },
+      "ue": {
+        "png_sha256": "c3302cc9a06bc25f832d29187b92f651a0fbc27330c94b7d46e3191db415abf7"
+      }
+    },
+    "harness": {
+      "view": [
+        "03  Shoulder exits",
+        [
+          42,
+          -1168,
+          64
+        ],
+        [
+          0,
+          -1540,
+          -135
+        ],
+        54
+      ],
+      "web": {
+        "png_sha256": "1364242f9bd07c547f038d403af823c6ef9dd68eccfd85db7264c2ef63f34d85"
+      },
+      "ue": {
+        "png_sha256": "b2f02d6d3a3028b28d12c407817626aac04f8531aa8fabd33837676f73df1e71"
+      }
+    },
+    "hip": {
+      "view": [
+        "03  Hip and release",
+        [
+          -90,
+          400,
+          -468
+        ],
+        [
+          -141,
+          90,
+          -641
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "1f90f70e5f39a7c9713653ea0fcbc8bb1356545ab23f7b2c8caa739e5212d086"
+      },
+      "ue": {
+        "png_sha256": "cc226ecb8baf36d00f0632ccc3ca4f321d3d116cb280572602f6be92dc8da8de"
+      }
+    },
+    "oxygen": {
+      "view": [
+        "03  Oxygen hose",
+        [
+          22,
+          234,
+          -248
+        ],
+        [
+          169,
+          -46,
+          -410
+        ],
+        58
+      ],
+      "web": {
+        "png_sha256": "3a4ab3517fd349e390076c46db2684dbf9f4b6ec7846ac85bb5275abfa7db947"
+      },
+      "ue": {
+        "png_sha256": "9396c7202ac7193a4e415a04a737e5a38dc2d9260d7b5ca1b57761891cad5b9a"
+      }
+    },
+    "anti_g": {
+      "view": [
+        "03  Anti-G hose",
+        [
+          -27,
+          -1222,
+          -92
+        ],
+        [
+          -174,
+          -1475,
+          -182
+        ],
+        51
+      ],
+      "web": {
+        "png_sha256": "e203c8e8f3ac800e773ad5460728d31bee7ed67e5454a40ea38b719edcd0c450"
+      },
+      "ue": {
+        "png_sha256": "8accf19269dba3f3da8f7537f43340879a9087208d60f4dbb7dce615bd768f4f"
+      }
+    },
+    "inlet": {
+      "view": [
+        "04  LOX and inlet",
+        [
+          306,
+          549,
+          -526
+        ],
+        [
+          371,
+          680,
+          -553
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "938214bf71e22888233b710950760e4048d5eee1faa967fe89f7acadf7aebb23"
+      },
+      "ue": {
+        "png_sha256": "8f99b1d8671514f2e6362acc43972ab6f45cc1daf8a6d0f8d3af87af807d0a0b"
+      }
+    },
+    "aft_inlet": {
+      "view": [
+        "04  Instructor inlet",
+        [
+          333,
+          -886,
+          -392
+        ],
+        [
+          341,
+          -748,
+          -425
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "984742cc7b2845d6ceb5b522fb5d540fb265ca12a67f13587af82f93b0f03725"
+      },
+      "ue": {
+        "png_sha256": "0f679aa1477c522b4065ea9f18281fb91271f50cbcaa2eb812ec3f73d77b62b8"
+      }
+    },
+    "camera": {
+      "view": [
+        "05  Camera latch",
+        [
+          8,
+          451,
+          -35
+        ],
+        [
+          0,
+          619,
+          -79
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "d0e2e21bf3f8a7af3180e9d5ecb10a0d49fbb4b32d6bf4ce40ef1a40a953150f"
+      },
+      "ue": {
+        "png_sha256": "c7997bcb0b21f3858a547502248dbcf51f34f6ab7d367c01dfbc74366576f1aa"
+      }
+    },
+    "trim": {
+      "view": [
+        "06  Radio call and trim",
+        [
+          -222,
+          528,
+          -123
+        ],
+        [
+          -182,
+          694,
+          -154
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "eb27887c662c2c077893052baacecac2a6680bbce057a6e3ea758228418e0ebe"
+      },
+      "ue": {
+        "png_sha256": "34de64f379cda73cddb1965e4c9348a9c4db9d2756a590d931920e377d67f19c"
+      }
+    },
+    "aft_trim": {
+      "view": [
+        "06  Instructor casting",
+        [
+          -200,
+          -917,
+          48
+        ],
+        [
+          -146,
+          -731,
+          -24
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "f1e58f0b218cd5423218e32f41c4b45d96ba48c6062dc3397ff584e14c506121"
+      },
+      "ue": {
+        "png_sha256": "2ca64ea07bdee8e1f82f0e0b2e5b60963354a982a6b44cb0a30817792639f281"
+      }
+    },
+    "brow": {
+      "view": [
+        "07  Rear brow and indexer",
+        [
+          109,
+          -1046,
+          138
+        ],
+        [
+          0,
+          -761,
+          50
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "71b5f88bb1e34ed6be6d51520a5d93b5c4d843ea0ceb4469de61e360cadd1cd7"
+      },
+      "ue": {
+        "png_sha256": "97896ab58885eb4a3287f96e190e91507ed6f139340136ec393b8959d89a16ee"
+      }
+    },
+    "fairing": {
+      "view": [
+        "07  Windblast closeout",
+        [
+          317,
+          -63,
+          150
+        ],
+        [
+          36,
+          -496,
+          -48
+        ],
+        55
+      ],
+      "web": {
+        "png_sha256": "b354577a0965d9c153d8165910916dad1b00ce203998b23a0e62026956d6a385"
+      },
+      "ue": {
+        "png_sha256": "120a86acf1231ea80a0e3f1bb7ef4c4198363a0fdb237e3f5846e6e8df2d9f60"
+      }
+    },
+    "video": {
+      "view": [
+        "08  Video trim and modes",
+        [
+          65,
+          -876,
+          -6
+        ],
+        [
+          68,
+          -736,
+          -41
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "b3b3543fa008181989b7b172940a64bc66890b16196d8f60cc4e86f4fb6baf84"
+      },
+      "ue": {
+        "png_sha256": "d895baa71b5baba1dca1d8aea4ef7fb3ccabe09daba4d9e83ca6481d79db5ede"
+      }
+    },
+    "scope_case": {
+      "view": [
+        "08  Repeater case",
+        [
+          -117,
+          -938,
+          -54
+        ],
+        [
+          61,
+          -750,
+          -149
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "00b48edda28bc8fec96feed9e969d7bfb90ed84d4bb4ab36a180cf073324457f"
+      },
+      "ue": {
+        "png_sha256": "ba2919c10dfbf93cd717b114ffb813b764f83a920de88e8960dc469652117cb9"
+      }
+    },
+    "capsules": {
+      "view": [
+        "09  Fuel and canopy pull",
+        [
+          278,
+          -953,
+          -343
+        ],
+        [
+          279,
+          -752,
+          -350
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "f2236ec7e2a84fd381d5424994331072603b9ce6d7a3b41ca32c0d7f90a6f519"
+      },
+      "ue": {
+        "png_sha256": "fe328316c7d11c0c4fc3dca72452035d2022aae136d11ee81b3ee4f3c572709e"
+      }
+    },
+    "aft_corner": {
+      "view": [
+        "10  Aft corner seal",
+        [
+          278,
+          -1528,
+          4
+        ],
+        [
+          417,
+          -1729,
+          -84
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "c7b30ba677206a0a1b2725dd686981ac0d0a7c000281bdea508e33b13ecfbb33"
+      },
+      "ue": {
+        "png_sha256": "f942c036cb1024fbd038e15aabbb6d9d5a75995f35817770ae2f276d13dabda3"
+      }
+    },
+    "striker": {
+      "view": [
+        "Striker",
+        [
+          306,
+          184,
+          -315
+        ],
+        [
+          430,
+          248,
+          -274
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "6a0fb89e0a83ac2ad084b862a8866500190fc5428a1ba972995bd390c7a37376"
+      },
+      "ue": {
+        "png_sha256": "38b3d2c7247e0cac223e4cfc05bd7e249b6cb393062ec415de8d4de3f6c3edf5"
+      }
+    },
+    "aft_post": {
+      "view": [
+        "10  Aft sill post",
+        [
+          192,
+          -1352,
+          -138
+        ],
+        [
+          405,
+          -1692,
+          -241
+        ],
+        54
+      ],
+      "web": {
+        "png_sha256": "4dea46900d352801312cab5d150877fa0427b9267e162e5bd74ed53349972094"
+      },
+      "ue": {
+        "png_sha256": "c779e60ee61d0eb42e4339b068d2adc3a809770682da820ad6de8b05fc95bbea"
+      }
+    },
+    "foot_post": {
+      "view": [
+        "10  Lower chine",
+        [
+          122,
+          937,
+          -720
+        ],
+        [
+          299,
+          1055,
+          -735
+        ],
+        54
+      ],
+      "web": {
+        "png_sha256": "56585f47ba08d71ada7a2a882a91dacf8026fb2f2c2a1f3a7929ccaed1c7b26a"
+      },
+      "ue": {
+        "png_sha256": "fb590266850c9e6a08e80fc05c3ce0ef28b102cf7fe8b528c6aedc442cd94570"
+      }
+    },
+    "cheek": {
+      "view": [
+        "11  Starboard return",
+        [
+          203,
+          364,
+          -316
+        ],
+        [
+          420,
+          690,
+          -380
+        ],
+        53
+      ],
+      "web": {
+        "png_sha256": "a8f0f0f4829184e0b857da4d4024005b38f3739a2aed389214066ba104133082"
+      },
+      "ue": {
+        "png_sha256": "e8e3bd4ede8e1a1d334a2853f033f030dbfc7ecc19bc843dd4a5f363d05e89ea"
+      }
+    },
+    "aft_cheek": {
+      "view": [
+        "11  Instructor return",
+        [
+          -228,
+          -1063,
+          -158
+        ],
+        [
+          -417,
+          -750,
+          -238
+        ],
+        54
+      ],
+      "web": {
+        "png_sha256": "996eb10dbaeebcb3f09b87c837ac784104abf3e65eb8d8b41dff3f17525e4034"
+      },
+      "ue": {
+        "png_sha256": "d86c0a4f89b96d3bb081b2e9d522bf1a786dc2105e43fbb9c5b6b4c20253eeb2"
+      }
+    },
+    "well": {
+      "view": [
+        "12  Generator well",
+        [
+          216,
+          482,
+          -403
+        ],
+        [
+          348,
+          598,
+          -583
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "ffcabd832fa13644709f9965178d70070841d8a7389b722c45aa01fa16c3fb28"
+      },
+      "ue": {
+        "png_sha256": "01a6cfee2873f3e45c33456447c2172b084db5111f74194404e8b9fc499a8cab"
+      }
+    },
+    "aft_well": {
+      "view": [
+        "12  Fuel shutoff well",
+        [
+          -210,
+          -953,
+          -273
+        ],
+        [
+          -345,
+          -824,
+          -452
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "d1a31c2e25e71c0cc5d5040fdebf6aefb3bf5e17adc6a4c135161c1dc7d89ecd"
+      },
+      "ue": {
+        "png_sha256": "25a5f15c3bf4d55e3839e681ded267f8ad87db86fb3cfd915750548f14787838"
       }
     }
   },
@@ -2560,16 +3154,18 @@
       "Front": {
         "dials": 12,
         "hood_checks": 15,
-        "outboard_mm": 385.5
+        "outboard_mm": 385.5,
+        "radar_knob_clearances_checked": 6
       },
       "Rear": {
         "dials": 6,
         "hood_checks": 9,
-        "outboard_mm": 372.165
+        "outboard_mm": 372.165,
+        "radar_knob_clearances_checked": 6
       }
     },
     "closed_canopy": {
-      "triangles": 22737,
+      "triangles": 22609,
       "overlaps": {},
       "first_mm": {}
     },
@@ -2610,6 +3206,16 @@
       "tandem_canopy": 39
     },
     "total": 2947,
-    "unintended": {}
+    "unintended": {},
+    "buried_triangles_removed": 11851,
+    "closure_rays": {
+      "tail_-1": 1125,
+      "wall_0_-1": 22890,
+      "wall_1_-1": 22890,
+      "tail_1": 1125,
+      "wall_0_1": 22890,
+      "wall_1_1": 22890,
+      "intercockpit": 22620
+    }
   }
 }

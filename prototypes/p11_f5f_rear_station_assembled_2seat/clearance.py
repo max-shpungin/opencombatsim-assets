@@ -159,6 +159,10 @@ def inspect(out, quick=False):
         rack = [bpy.data.objects[('Rear_' if s=='Rear' else '')+key] for key in
                 ('Pedestal frame','Center pedestal','Pedestal breakers','Rudder adjustment',
                  'AN ARC-164 UHF','AN ARN-118 TACAN')]
+        for name in ('pitch','scale','cursor','bright','video','pers'):
+            knob = controls[stem.lower()+'radar_'+name+'_knob']
+            assert not trees[rack[0]][1].overlap(trees[knob][1]),knob.name
+        panel_fit[s]['radar_knob_clearances_checked'] = 6
         tips = mesh([pitch,*pitch.children_recursive])[0]
         aft_face = min(v.y for v in mesh(rack)[0])
         poses = [rotation(p,-11)@rotation(p,roll,'Y') for roll in range(-12,13)]

@@ -521,9 +521,9 @@ def backplate(root, materials, rear=False, installed=True):
     """Cast both stations on the same sill lands. Leave the flap flange supported."""
     # The cast return runs just under the shared lip. Ease out the 3 mm
     # allowance as it seats against the sidewall at X 425.
-    shoulder = [(0,-99),(46,-94),(96,-89)]
+    shoulder = [(0,-89)] if rear else [(0,-99),(46,-94),(96,-89)]
     shoulder.extend((x,z-min(3,(425-x)*.25)) for x,z in panel_arch())
-    shoulder.extend([(425,-376),(422,-388),(413,-395),(397,BOTTOM)])
+    shoulder.extend([(425,-270),(435,-270),(435,BOTTOM)])
     outer = (shoulder[:0:-1]+[(-x,z) for x,z in shoulder])
     fx = FLAP_WINDOW_ORIGIN_M[0]*1000+11
     fz = FLAP_WINDOW_ORIGIN_M[2]*1000-9
@@ -836,9 +836,6 @@ class Panel:
         btn = self.button('arresting_hook_btn', (x, z, 9), 4., 'ArrestingHook_Plunger')
         btn.wheel(x, z, [(7.5, -1), (7.5, 14), (6.3, 15.5), (4.5, 16)], 'red', 24)
         self.label(p, 'HOOK|PUSH', x, z-23, 19, 15, 5.08, 4.1)
-        for x, z in ((-355, -239), (-279, -245), (-258, -137), (-191, -137),
-                     (-166, -120), (-117, -143), (173, -136), (186, -171)):
-            self.screw(x, z, 0, 3.1)
 
     def annunciators(self):
         for sign, side in ((-1, 'L'), (1, 'R')):
@@ -879,10 +876,8 @@ class Panel:
             for z in (-194, -228):
                 self.screw(x, z, depth, 2.1)
 
-    def scope(self, x=X_CENTER, z=BOTTOM+78):
+    def scope(self, x=X_CENTER, z=BOTTOM+78, *, face=39):
         p = self.part('RadarScope_APQ159', (x, z, 0))
-        # Step the face out far enough to see the upper bezel from eye height.
-        face = 39
         p.block(x, z, 146, 145, 0, face-11, 'flat', 10, 2)
         p.block(x, z, 2*SCOPE_HALF_WIDTH, 150, face-11, face-4, 'rim', 8, 1.6)
         p.block(x, z, 149, 148, face-4, face, 'grip', 12, 1.3)
@@ -975,10 +970,17 @@ class Panel:
             p.bridge(ring, nxt, mat)
             ring = nxt
         p.face(ring, 'shadow')
-        p.block(cx, -79, 47, 20, 82, 83, 'oxide', 4)
-        for dz in (-5, 0, 5):
-            p.block(cx, -79+dz, 42, 1.2, 83, 83.4, 'steel', .4)
-        self.label(p, 'NO FILM', cx+74, -79, 40, 12, 82.12, 4.2, BLACK, ORANGE)
+        # A rolled slot returns into the dark bed below the slotted cam.
+        rim = None
+        for w,h,d in ((42,17,81.95),(41,16,83.5),(38,13,83.5),(37,12,82.2)):
+            edge = p.points((cx+x,-79+z,d) for x,z in rounded(w,h,h*.46))
+            if rim is not None:
+                p.bridge(rim,edge,'oxide')
+            rim = edge
+        p.face(rim,'shadow')
+        p.solid([(cx+u,-79+v) for u,v in ((52,-7),(96,-7),(96,7),(52,7))],
+                81.95,82.45,'oxide')
+        self.label(p, 'NO FILM', cx+74, -79, 40, 11, 82.51, 4.2, BLACK, ORANGE)
         self.label(p, 'LOAD|LOCK', cx-38, -79, 24, 16, 82.12, 3.8)
         for dx in (-101, 101):
             self.screw(cx+dx, -79, 82, 3.3)
@@ -988,9 +990,8 @@ class Panel:
         # and a slotted fastener are visible on the pilot side.
         c.wheel(cx, -79, [(11, -62), (14, -59), (14, -48), (16, -44), (16, -4)], 'flat', 28)
         c.disc(cx, -79, 8, -62.4, -62, 'lens')
-        c.wheel(cx, -79, [(9, 83), (9, 87), (7, 89)], 'oxide', 24)
-        c.disc(cx, -79, 4.5, 89, 89.8, 'steel', 16)
-        c.block(cx, -79, 1.3, 7.4, 89.8, 90, 'shadow', .3, .07, 15)
+        c.wheel(cx, -79, [(5.85,82.15),(5.85,84.4),(5.25,85.1)], 'steel',24,caps='front')
+        c.block(cx,-79,1.4,8.2,85,85.18,'shadow',.28,.07,18,mounted=True)
 
     def glass(self):
         x, z, d = X_CENTER, GLASS_FOOT, 19

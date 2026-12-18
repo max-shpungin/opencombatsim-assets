@@ -682,11 +682,16 @@ def build_tub(s):
         shell.group = 'striker'
         for y in (-65,248):
             shell.plate(0,sign*432,sign*435,[(y+d,h) for d,h in
-                ((-45,-274),(45,-274),(42,-290),(19,-303),(-19,-303),(-42,-290))],ALLOY)
-            shell.block((sign*426,y,-276),(14,49,4),STEEL,1.6,2,corner_segs=2)
+                ((-45,-273),(-43,-270),(43,-270),(45,-273),(42,-289),(39,-292),
+                 (20,-302),(16,-303),(-16,-303),(-20,-302),(-39,-292),(-42,-289))],ALLOY)
+            shell.loft([[(sign*(426+u),y+v,h) for u,v in rounded_outline(w,d,2,2)]
+                        for h,w,d in ((-270,6,23.5),(-270.8,7,24.5),
+                                      (-275,7,24.5),(-276,6,23.5))],STEEL)
             for side in (-1,1):
-                shell.plate(1,y+side*18,y+side*21,
-                            [(sign*u,v) for u,v in ((419,-278),(432,-278),(432,-299))],TRIM)
+                shell.loft([[(sign*u,y+side*t,v) for u,v in
+                             ((420+inset,-275.8),(432.2,-275.8),(432.2,-298+inset),
+                              (430+inset,-296+inset),(420+inset,-279))]
+                            for t,inset in ((18,1),(18.7,0),(20.3,0),(21,1))],TRIM)
                 flush_head(shell,sign,432,y+side*33,-283,4)
         shell.group = 'fixed'
         # Under-console stiffeners support the nominal 146.05 mm rail bays.
@@ -743,10 +748,15 @@ def build_tub(s):
         shell.group = 'fixed'
         # The aft post terminates below the cross rail and steps around
         # the longitudinal sill trim, outside the hinge pedestal.
-        shell.plate(1,aft+14,aft+46,[(sign*u,z) for u,z in (
-            (390,-733),(390,-245),(397,-238),(417,-238),
-            (424,-245),(424,-271),(434,-281),(434,-733))],TRIM)
-        shell.block((sign*415*scale,fore-29,-479),((46 if s.tandem else 50)*scale,35,508),TRIM)
+        # Radius the post into the liner and follow the lower chine.
+        corners = ((aft,1,((15,0),(54,0),(69,1),(76,4),(80,9),(82,15))),
+                   (fore,scale,((-46.5,6),(-43.5,1),(-39.5,0),(-18.5,0),(-14.5,1),(-11.5,6))))
+        for centre,k,stations in corners:
+            shell.loft([[(sign*u*k,centre+dy,z) for u,z in (
+                (391+d,-767),(391+d,-251),(393+d,-244),(400+d,-239),
+                (420,-239),(423,-242),(423,-267),(427,-275),(436,-281),
+                (436,-695),(396,-806),(376+d,-806))]
+                for dy,d in stations],TRIM)
     if not s.tandem:
         shell.plate(2,-238,-224,[(-395,aft+14),(395,aft+14),(395,HINGE-13),
                              (389,HINGE-7),(389,HINGE+15),(382,HINGE+22),
@@ -920,52 +930,35 @@ def build_glareshield(s):
 
 
 def rear_glareshield(s):
-    """Rolled lip, both returns and the continuous skin behind the ASG-31 cassette."""
+    """One rolled brow and the closed deck against the windblast bulkhead."""
     cowl = Batch(s,'Glareshield_'+s.suffix)
-    path = panel_arch()
+    half = panel_arch()
+    path = [(-x,z) for x,z in reversed(half)]+[(0,half[0][1])]+half
+    skin,welt = [],[]
+    for x,z in path:
+        y = PLANE-86+44*(x/425)**2
+        # The shallow ramp ends under the windblast frame. Turn the skin
+        # down past the bulkhead's top and carry the cheeks into the sill.
+        h = -176+(z-half[0][1])*.44
+        skin.append([(x,v,t) for v,t in (
+            (y,z-6),(y+2,z-2),(y+6,z),(y+16,z+1),(PLANE+22,z-1),
+            (825,.76*z+.24*h),(999,h+4),(1031,h),(1038,h-3),
+            (1044,h-10),(1044,-267),(PLANE+18,-268),(PLANE+18,z-10),
+            (y+12,z-11),(y+5,z-11),(y+1,z-9))])
+        welt.append([(x,y+4+1.4*cos(i*pi/4),z-1.2+1.6*sin(i*pi/4)) for i in range(6)])
+    cowl.loft(skin,BLACK)
+    cowl.loft(welt,GRIP,cap=False,closed=False)
     for side in (-1,1):
-        # Arc rolls into the square sight cutout. The skirt flares toward the sill.
-        def station(x,z):
-            y = PLANE-86+44*(x/425)**2
-            end = 950-165*(x/425)**3
-            return [(side*x,v,h) for v,h in (
-                (y,z-6),(y+2,z-2),(y+6,z),(y+16,z+1),(PLANE+22,z-1),
-                (end,min(-132,z-5)),(end,min(-132,z-5)-9),(PLANE+22,z-10),
-                (y+12,z-11),(y+5,z-11),(y+1,z-9))]
-        # The underside aft of the return ends inside the closed instrument bay.
-        cowl.loft([station(x,z) for x,z in path],BLACK,buried=(7,))
-        for row in ((4,) if s.tandem else (4,10)):
-            sections = []
-            for x,z in path:
-                y = PLANE-86+44*(x/425)**2
-                sections.append([(side*x,y+row+1.4*cos(i*pi/4),z-1.2+1.6*sin(i*pi/4)) for i in range(6)])
-            cowl.loft(sections,GRIP,cap=False,closed=False)
-        # Roll the sill shoe under the last two chords, tapering the
-        # inboard edge to the liner. Keep the rivets on its outer land.
         def shoe(y,x):
             return [(side*u,y,h) for u,h in (
                 (x,-223),(x+1,-221.3),(x+3,-220.5),(430,-220.5),
                 (433,-222),(433,-235.5),(426,-235.5),(x+2,-229))]
         cowl.loft([shoe(y,x) for y,x in ((621,424),(638,419),(654,414),
-                     (667,414),(689,420),(701,423),(729,420),(812,418))],BLACK)
-        for y in range(652,797,27):
+                     (667,414),(689,420),(701,423),(729,420),(812,418),
+                     (966,418),(1038,414))],BLACK)
+        for y in range(652,1010,54):
             cowl.screw((side*427,y,-220.5),2,1,3)
-    cowl.loft([[(x,y,z) for x,z in ((-121,h),(121,h),(121,h-10),(-121,h-10))]
-               for y,h in ((PLANE+69,-104),(817,-113),(950,-132))],BLACK)
-    # Close the forward avionics bay down to the pressure bulkhead.
-    cowl.plate(1,921,930,[(-401,-227),(-320,-172),(-216,-144),(-112,-135),
-                           (112,-135),(216,-144),(320,-172),(401,-227)],SHADOW)
-    cowl.block((0,968,-229),(867,140,10),BLACK,axis=2)
-    # Hat-section stays behind the panel clear the camera and combiner.
-    for side in (-1,1):
-        cowl.plate(0,side*403,side*418,[(746,-228),(769,-268),(920,-268),
-                                        (927,-234),(918,-224)],SHADOW)
-        cowl.block((side*425,857,-234),(32,173,18),BLACK,axis=0)
-        for y in (797,884):
-            cowl.screw((side*403,y,-250),0,-side)
-    # One folded closeout behind the rear instrument backs.
-    cowl.plate(0,-412,412,[(910,-233),(924,-233),(931,-255),(931,-335),
-                           (906,-335),(906,-326),(917,-325),(917,-263),(910,-262)],BLACK)
+        cowl.block((side*428,880,-252),(16,326,35),BLACK,2,axis=1)
     return cowl.emit()
 
 
