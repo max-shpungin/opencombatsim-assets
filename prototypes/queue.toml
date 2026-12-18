@@ -281,32 +281,60 @@ acceptance_criteria = [
 
 [[tasks]]
 id = "P-10b"
-slug = "f5e_stick_ejection_seat"
-dir = "prototypes/p10b_f5e_stick_ejection_seat"
-title = "Production F-5E Hero MS25451 B-8 Flight Stick & Asymmetric Northrop Improved Ejection Seat"
+slug = "f5e_b8_flight_stick_boot"
+dir = "prototypes/p10b_f5e_b8_flight_stick_boot"
+title = "Production F-5E Hero MS25451 B-8 Flight Stick & Soft Draped Zippered Canvas Boot"
 asset_class = "cockpit"
 depends_on_proto = ["P-10a"]
 ref_packs = ["f5e_f2_full_cockpit_2seat"]
 spec_control_ids = [
   "front_stick_pitch_roll",
+]
+requires_review_packet = true
+requires_asset_manifest = true
+summary = "Build the clean-room production hero Catmull-Clark sculpted MS25451 B-8 flight stick & soft draped zippered canvas dust boot (Fig 1-54, T.O. 1F-5E-34-1-1, owner_24/25/26/28/29) in dedicated reusable module tools/blender/f5e_cockpit/b8_stick.py (<= 14,000 tris hero + ~8k 'assembly' preset for P-11, dedicated 2048x2048 3-pack PBR atlas, <= 1.5 MB .glb) verified directly inside P-10a's cockpit tub with live WebGL2 macro checks."
+deliverables = [
+  "tools/blender/f5e_cockpit/b8_stick.py",
+  "prototypes/p10b_f5e_b8_flight_stick_boot/generate_f5e_b8_stick.py",
+  "prototypes/p10b_f5e_b8_flight_stick_boot/f5e_b8_stick.glb",
+  "prototypes/p10b_f5e_b8_flight_stick_boot/asset_manifest.toml",
+  "prototypes/p10b_f5e_b8_flight_stick_boot/review_packet.html",
+]
+acceptance_criteria = [
+  "Do not modify tools/blender/f5e_cockpit/__init__.py or prototypes/p02..p10a; import canonical datums (`DESIGN_EYE_FRONT_M`, `DESIGN_EYE_REAR_M`, `FRONT_STICK_PIVOT_M`) and expose reusable `build_b8_stick(parent=None, *, seat_id=0, detail='hero')` in tools/blender/f5e_cockpit/b8_stick.py with hero (<= 14k tris) and assembly (~8k tris) presets so P-11 instantiates Seat 0 & Seat 1 cleanly without duplicating texture sheets",
+  "0-MFD sub-assembly manifest (`required_display_materials = []`, `max_triangles = 14000`, `max_textures = 3`, `max_texture_dim = 2048`, `max_file_bytes = 1572864`) uses a dedicated 2048x2048 3-pack PBR atlas (gloss-satin black phenolic, crisp recessed diamond-checkered palm inserts with clean diagonal-top rounded trapezoidal/oval borders matching `owner_28` — never shield/coat-of-arms V-kinks — fine matte olive-charcoal canvas weave, and evenly spaced fine zipper teeth with ZERO tile-border bleed), passes `ocs-runner check-asset`, and satisfies `front_stick_pitch_roll` plus all 9 stick controls (nested 2-axis stick pitch/roll, nested 2-axis trim pitch/roll, weapon release, 2-stage trigger, fore/aft dogfight/resume search rocker, NWS, pitch damper cutoff) with matching `ocs_sound_profile` extras",
+  "MS25451 B-8 ergonomics strictly match `owner_28`, `owner_24`, and `Fig 1-54`: right crown flows organically into a smooth sloped trim turret (zero vertical pipe chimney on a flat lid) with a snug smooth-ribbed conical coolie hat (zero floating gap or jagged saw-tooth stairs); left-lobe red weapon release blends smoothly into the crown; rear phenolic spine is 100% smooth glossy-satin black (ZERO protruding silver screws); lower-right palm heel rest is a smooth rounded ergonomic curve (zero pointy spike); two-stage red trigger is a slim smoothly beveled curved blade nested inside a genuine concave chin throat (ZERO protruding black block or bolted external clevis ears/screws); Dogfight/Resume Search switch is a compact black fore-and-aft (`±Y`) half-moon thumb rocker with crosswise grooves pivoting on `ocs_axis = 'x'` (Forward = DM, Center = Resume Search, Aft = DG per T.O. 1F-5E-34-1-1) seated higher on the left-forward cheek in a dark phenolic collar with ZERO grip-wall clipping inside the socket; grip seats flush into a dark anodized base collar on a smooth gently curved stick shaft with a slim dark curved pinky paddle Pitch Damper Cutoff (never a boxy gray block on the pipe) and subtle lower front-right NWS button",
+  "Canvas dust boot (`CanvasBoot_Front`) matches `owner_26`/`owner_32` as a soft, smoothly draped Catmull-Clark matte canvas shroud with gentle organic cloth folds (NEVER rigid stacked pagoda/pudding shelves), seated cleanly onto a riveted floor flange and smooth top rubber cuff, with a smooth un-kinked zipper seam and a compact sloped 3D zipper slider + slim angled pull tab lying flush along the tape",
+  "Live WebGL2 macro close-ups captured directly from `review_packet.html` into untracked `_renders/` verify crown/trim hat, rear spine, recessed trigger, palm checkering & heel, fore/aft radar search rocker, stick base/pinky paddle, and draped boot/zipper, full-stroke BVH clearance against merged P-08 + P-09 + P-10a = 0 non-bearing contacts, and self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies nested 2-axis stick/trim kinematics and +Y normal concavity",
+]
+
+[[tasks]]
+id = "P-10c"
+slug = "f5e_improved_ejection_seat"
+dir = "prototypes/p10c_f5e_improved_ejection_seat"
+title = "Production F-5E Hero Asymmetric Northrop Improved Ejection Seat (Fig 1-70)"
+asset_class = "cockpit"
+depends_on_proto = ["P-10a", "P-10b"]
+ref_packs = ["f5e_f2_full_cockpit_2seat"]
+spec_control_ids = [
   "front_ejection_seat",
 ]
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Build the clean-room production hero Catmull-Clark sculpted MS25451 B-8 flight stick w/ pleated/zippered canvas dust boot (Fig 1-54, owner_24/25/26/28/29) and authentic asymmetric Northrop Improved Ejection Seat (Fig 1-70, views/11, owner_31..35: left-side tapered drogue-chute headbox w/ red stencil, low-profile twin canopy piercers, contoured dark headrest, external drogue gun, riveted backrest + lumbar bolster + U-notched olive seat pan cushion, black padded armrests, smooth spline-corrugated hoses clamped cleanly into headbox/rail quick-disconnect manifolds, harness & buckles, flush yellow/black handgrips w/ integrated firing triggers, left SHOULDER HARNESS lock ball-lever, and right seat-adjust switch) in reusable module tools/blender/f5e_cockpit/stick_and_seat.py (<= 30,000 tris, dedicated 2048x2048 3-pack PBR atlas, <= 2.5 MB to preserve P-11's <= 14 MB combined .glb budget) verified directly inside P-10a's cockpit tub."
+summary = "Build the clean-room production hero asymmetric Northrop Improved Ejection Seat (Fig 1-70, views/11, owner_31..35: left-side tapered drogue-chute headbox w/ authentic warning stencil, low-profile twin canopy piercers, contoured dark headrest, machined right external drogue gun, cleanly riveted dark backrest + lumbar bolster + U-notched olive Nomex seat pan cushion, unified padded armrests, smooth spline-corrugated hoses seated concentrically into beveled quick-disconnect manifolds w/ contoured tube clamps, draped webbing & anodized Koch buckles, flush yellow/black handgrips w/ hinged firing triggers, left SHOULDER HARNESS lock ball-lever, right UP/SEAT/DOWN switch, and finished catapult rails) in dedicated reusable module tools/blender/f5e_cockpit/ejection_seat.py (<= 26,000 tris hero + ~18-20k 'assembly' preset for P-11, dedicated 2048x2048 3-pack PBR atlas, <= 2.2 MB .glb) verified directly inside P-10a's cockpit tub against P-10b's full-aft stick deflection."
 deliverables = [
-  "tools/blender/f5e_cockpit/stick_and_seat.py",
-  "prototypes/p10b_f5e_stick_ejection_seat/generate_f5e_stick_seat.py",
-  "prototypes/p10b_f5e_stick_ejection_seat/f5e_stick_seat.glb",
-  "prototypes/p10b_f5e_stick_ejection_seat/asset_manifest.toml",
-  "prototypes/p10b_f5e_stick_ejection_seat/review_packet.html",
+  "tools/blender/f5e_cockpit/ejection_seat.py",
+  "prototypes/p10c_f5e_improved_ejection_seat/generate_f5e_ejection_seat.py",
+  "prototypes/p10c_f5e_improved_ejection_seat/f5e_ejection_seat.glb",
+  "prototypes/p10c_f5e_improved_ejection_seat/asset_manifest.toml",
+  "prototypes/p10c_f5e_improved_ejection_seat/review_packet.html",
 ]
 acceptance_criteria = [
-  "Do not modify tools/blender/f5e_cockpit/__init__.py, prototypes/p02_f5e_gear_flap_panel/, prototypes/p08_f5e_front_main_panel_sight/, prototypes/p09_f5e_front_consoles_vertical_pedestal/, or prototypes/p10a_f5e_tub_canopy_pedals/; import canonical datums (`DESIGN_EYE_FRONT_M`, `DESIGN_EYE_REAR_M`, `FRONT_STICK_PIVOT_M`, `SEAT_SRP_FRONT_M`) and expose clean reusable `build_b8_stick` and `build_improved_ejection_seat` builders in tools/blender/f5e_cockpit/stick_and_seat.py so P-11 instantiates Seat 0 & Seat 1 without geometry duplication",
-  "0-MFD sub-assembly manifest (`required_display_materials = []`, `max_triangles = 30000`, `max_textures = 3`, `max_texture_dim = 2048`, `max_file_bytes = 2621440`) uses a crisp 2048x2048 3-pack PBR atlas (albedo/ORM/+Y normal with smooth gloss-satin phenolic vs recessed diamond-checkered palm insert, olive woven seat cushions/harness stitching, weathered rivets, hazard stripes, and authentic DROGUE GUN/headbox decals — never 512 px), passes `ocs-runner check-asset`, and satisfies scoped SPEC_SHEET.toml entries (`front_stick_pitch_roll`, `front_ejection_seat` including `EjectionSeat_Front`) plus every operational stick/seat control with matching `ocs_sound_profile` extras",
-  "MS25451 B-8 grip matches `owner_24/25/28/29` & `Fig 1-54` with smooth phenolic head/spine and diamond checkering ONLY on palm wrap inserts, aft-canted concentric-ribbed coolie trim hat flush on the crown, left-lobe red weapon release seated in its bezel, contoured flat red two-stage trigger nested cleanly inside the front recess (zero dangling pipe/gap), seated ribbed radar search rocker & lower NWS button, and pleated/zippered canvas dust boot (`owner_26`, `owner_32`) — ZERO floating switches or gimbal pins",
-  "Northrop Improved Ejection Seat strictly matches `Fig 1-70`, `views/11`, and `owner_31..35` (asymmetric left drogue-chute headbox + right drogue gun, NOT mirrored; low-profile canopy piercers; U-notched seat pan cushion clearing full aft stick deflection; smooth spline-swept corrugated hoses held by clamp straps terminating cleanly into real headbox/rail fittings/manifolds with ZERO mid-air hose stumps or sideways-clipping rings; yellow/black handgrips nested snugly inside side recesses with hinged firing triggers attached cleanly; left SHOULDER HARNESS ball-lever & right seat-adjust switch properly housed)",
-  "Pre-receipt macro close-ups in untracked `_renders/` verify 1-for-1 fidelity against `owner_28/29/31/34/35`, ZERO floating/detached joints, ZERO internal self-clipping, full-stroke non-bearing BVHTree clearance against merged P-10a, P-08, and P-09 modules, and self-contained strict-CSP `review_packet.html` (<= 20 MB) verifies nested 2-axis stick/trim gimbals, handgrip/trigger animation, and PBR/+Y normal concavity",
+  "Do not modify tools/blender/f5e_cockpit/__init__.py or prototypes/p02..p10b; import canonical datums (`DESIGN_EYE_FRONT_M`, `DESIGN_EYE_REAR_M`, `SEAT_SRP_FRONT_M`) and expose reusable `build_improved_ejection_seat(parent=None, *, seat_id=0, detail='hero')` in tools/blender/f5e_cockpit/ejection_seat.py with hero (<= 26k tris) and assembly (~18-20k tris) presets so P-11 instantiates Seat 0 & Seat 1 cleanly without duplicating texture sheets",
+  "0-MFD sub-assembly manifest (`required_display_materials = []`, `max_triangles = 26000`, `max_textures = 3`, `max_texture_dim = 2048`, `max_file_bytes = 2306867`) uses a dedicated 2048x2048 3-pack PBR atlas with ZERO tile-border edge-burnish bleed (no serrated dotted edges in WebGL2), conformal non-stretched UVs around curved cushion bevels (fine olive Nomex weave & crisp stitching, never stretched stripes), crisp non-colliding round backrest rivets, crisp upright stencils, and passes `ocs-runner check-asset` satisfying `front_ejection_seat` (`EjectionSeat_Front`) plus all 6 articulated seat controls (`front_ejection_handgrip_l/r`, `front_firing_trigger_l/r`, `front_shoulder_harness_lock`, `front_seat_adjust`) with matching `ocs_sound_profile` extras",
+  "Northrop Improved Ejection Seat strictly matches `Fig 1-70`, `views/11`, and `owner_31..35`: asymmetric left drogue-chute headbox with ONE crisp authentic warning stencil, legible `NORTHROP IMPROVED SEAT` nameplate, flush screws, and ZERO rear catapult rail poking through the headbox skin; machined cylindrical/chamfered right external drogue gun (no stacked colliding raw 90-deg boxes or stray floating side pin); unified single-piece rounded black padded armrests seated cleanly with no stepped rear seam or abrupt notch; every corrugated hose ferrule seated concentrically flush onto beveled manifold faces with contoured wrap-around tube clamps (zero sideways ferrule clipping or raw blocks jammed onto rivets)",
+  "Side controls, handgrips, harness & rear structure are 100% finished in WebGL2 close-up: left `LOCK / SHOULDER HARNESS / AUTO` placard has crisp margin from the ball-lever base (zero text overlap); right `UP / SEAT / DOWN` placard reads upright from the pilot seat beside a smooth machined toggle bezel; yellow/black handgrips have crisp un-skewed diagonal hazard stripes, hinged firing triggers, and flush machined pivot hardware (zero floating paper discs or 10-sided screws); harness webbing drapes smoothly into realistic anodized Koch quick-release buckles (zero flat slotted wall-screw blocks bolted into the olive seat foam); backrest, side walls, and rear catapult rails have closed frame seams and properly scaled fasteners",
+  "Live WebGL2 macro close-ups captured directly from `review_packet.html` into untracked `_renders/` verify cushion bevel UVs, armrests, hose-to-manifold couplings, clamps, right drogue gun, left headbox front & rear, backrest rivets, left/right side placards/controls, raised handgrips/triggers, Koch buckles, and rear rails; full-stroke BVH clearance against merged P-08 + P-09 + P-10a + P-10b (including full-aft stick deflection inside the U-notch) = 0 non-bearing contacts; self-contained strict-CSP `review_packet.html` (<= 20 MB)",
 ]
 
 [[tasks]]
@@ -315,13 +343,13 @@ slug = "f5f_rear_station_assembled_2seat"
 dir = "prototypes/p11_f5f_rear_station_assembled_2seat"
 title = "Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)"
 asset_class = "cockpit"
-depends_on_proto = ["P-07", "P-08", "P-09", "P-10a", "P-10b"]
+depends_on_proto = ["P-07", "P-08", "P-09", "P-10a", "P-10b", "P-10c"]
 ref_packs = ["f5e_f2_full_cockpit_2seat"]
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Author the F-5F (F-2) stepped-up (+130 mm) rear instructor/WSO cockpit station (ocs_seat_id = 1: Fig 1-14 rear main panel with APQ-159 radar repeater & rear gear lever, Fig 1-20 rear vertical panels with guarded COMM/NAV & RADAR/RECON override switches, Fig 1-26 rear consoles & twin throttles, Fig 1-28 rear pedestal, rear B-8 stick, intercockpit glare arch, TandemCanopy_Clamshell, and EjectionSeat_Rear) and assemble it with P-08, P-09, P-10a, and P-10b modules into production f5f_2seat.glb (<= 250,000 tris, <= 14 MB .glb so Base64-embedded review_packet.html stays <= 20 MB) verified end-to-end in Browser WebGL2 and UE5 Interchange ImportScene."
+summary = "Author the F-5F (F-2) stepped-up (+130 mm) rear instructor/WSO cockpit station (ocs_seat_id = 1: Fig 1-14 rear main panel with APQ-159 radar repeater & rear gear lever, Fig 1-20 rear vertical panels with guarded COMM/NAV & RADAR/RECON override switches, Fig 1-26 rear consoles & twin throttles, Fig 1-28 rear pedestal, rear B-8 stick, intercockpit glare arch, TandemCanopy_Clamshell, and EjectionSeat_Rear) and assemble it with P-08, P-09, P-10a, P-10b, and P-10c modules into production f5f_2seat.glb (<= 250,000 tris, <= 24 textures, <= 14 MB .glb so Base64-embedded review_packet.html stays <= 20 MB) verified end-to-end in Browser WebGL2 and UE5 Interchange ImportScene."
 deliverables = [
   "tools/blender/f5e_cockpit/rear_station_f5f.py",
   "prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py",
@@ -331,7 +359,7 @@ deliverables = [
   "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
 ]
 acceptance_criteria = [
-  "Imports P-08/P-09/P-10a/P-10b builders from tools/blender/f5e_cockpit/ without duplicating front-cockpit geometry or texture sheets, aligned to `DESIGN_EYE_FRONT_M` & `DESIGN_EYE_REAR_M`, staying <= 250,000 tris, <= 24 textures, and <= 14 MB total (`max_file_bytes = 14680064`, ensuring Base64 4/3 expansion + HTML/JS shell + Browser/UE5 PNG screenshots stay cleanly inside the 20 MB review_packet.html cap)",
+  "Imports P-08/P-09/P-10a/P-10b/P-10c builders from tools/blender/f5e_cockpit/ (using 'assembly' tessellation presets where needed on repeated seat/stick instances without duplicating texture sheets), aligned to `DESIGN_EYE_FRONT_M` & `DESIGN_EYE_REAR_M`, staying <= 250,000 tris, <= 24 textures, and <= 14 MB total (`max_file_bytes = 14680064`, ensuring Base64 4/3 expansion + HTML/JS shell + Browser/UE5 PNG screenshots stay cleanly inside the 20 MB review_packet.html cap)",
   "0-MFD 2-seat manifest (`seat_count = 2`, `required_display_materials = [\"OCS_HUD\"]`, matching `ocs-sdk` `f5e_tiger_ii_reference()`) passes `ocs-runner check-asset` and 100% of all 21 controls & structural nodes in `f5e_f2_full_cockpit_2seat/SPEC_SHEET.toml` (both `ocs_seat_id = 0` and `ocs_seat_id = 1`, `OpticalSight_CombinerGlass` bound to `OCS_HUD`, `TandemCanopy_Clamshell`, `CockpitTub_Front`, `WindscreenBow_Front`, `EjectionSeat_Front`, `EjectionSeat_Rear`, and matching `ocs_sound_profile` extras)",
   "UE5 Interchange ImportScene headless check verifies 1 m = 100 UU scale, seat 0 & seat 1 design_eye alignment, zero lost ocs_control_id / ocs_sound_profile extras, and matching normal concavity vs Browser WebGL2",
   "Side-by-side `_renders/ref_vs_model_sheet.png` inspected visually (kept untracked) and self-contained strict-CSP `review_packet.html` (<= 20 MB) includes Seat 0 + Seat 1 camera views, interactive switch testing, and Browser-vs-UE5 renders",
@@ -412,7 +440,7 @@ requires_ue5 = true
 ue5_scope = "interchange_python_only"
 requires_review_packet = true
 requires_asset_manifest = true
-summary = "Assemble P-12a's hero fuselage/empennage, P-12b's hero wings/gear/speedbrakes/J85s/7-station stores, and a real decimated front cockpit proxy derived directly from Lane 1's tools/blender/f5e_cockpit/ (P-08 gauges/sight + P-09 consoles + P-10a tub/coaming/mirrors + P-10b B-8 stick & Northrop Improved Ejection Seat — ZERO marshmallow placeholder blobs) plus an empty named PilotSocket_Front H-point mount into production F-5E LOD0..LOD3 (LOD0 <= 145k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k, 4096 hero LOD0 skin + crisp decal cards, combined LOD0..LOD3 <= 13.5 MB so review_packet.html <= 20 MB), verified via _renders/ortho_overlay_check.png, Browser WebGL2, and UE5 5.9 Interchange ImportScene."
+summary = "Assemble P-12a's hero fuselage/empennage, P-12b's hero wings/gear/speedbrakes/J85s/7-station stores, and a real decimated front cockpit proxy derived directly from Lane 1's tools/blender/f5e_cockpit/ (P-08 gauges/sight + P-09 consoles + P-10a tub/coaming/mirrors + P-10b B-8 stick + P-10c Northrop Improved Ejection Seat — ZERO marshmallow placeholder blobs) plus an empty named PilotSocket_Front H-point mount into production F-5E LOD0..LOD3 (LOD0 <= 145k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k, 4096 hero LOD0 skin + crisp decal cards, combined LOD0..LOD3 <= 13.5 MB so review_packet.html <= 20 MB), verified via _renders/ortho_overlay_check.png, Browser WebGL2, and UE5 5.9 Interchange ImportScene."
 deliverables = [
   "tools/blender/f5e_exterior/airframe_builder.py",
   "prototypes/p12c_f5e_production_exterior_lods/generate_f5e_exterior_lods.py",
@@ -425,7 +453,7 @@ deliverables = [
   "prototypes/p12c_f5e_production_exterior_lods/review_packet.html",
 ]
 acceptance_criteria = [
-  "Reuses P-12a (`fuselage_empennage.py`), P-12b (`wings_gear_stores.py`), and a real decimated LOD of Lane 1's `tools/blender/f5e_cockpit/` (P-08/P-09/P-10a/P-10b) inside P-12a's recessed cockpit bay (zero marshmallow placeholder interior, full instrument panel/sight/consoles/mirrors/seat visible through the canopy glass) plus empty named `PilotSocket_Front` at the exact seat H-point",
+  "Reuses P-12a (`fuselage_empennage.py`), P-12b (`wings_gear_stores.py`), and a real decimated LOD of Lane 1's `tools/blender/f5e_cockpit/` (P-08/P-09/P-10a/P-10b/P-10c) inside P-12a's recessed cockpit bay (zero marshmallow placeholder interior, full instrument panel/sight/consoles/mirrors/seat visible through the canopy glass) plus empty named `PilotSocket_Front` at the exact seat H-point",
   "Mandatory orthographic silhouette check `_renders/ortho_overlay_check.png` (side/top/front ortho renders overlaid against `owner_01_f5e_3view_7station_stores.png` / `03_nasa_cr158936_p049_f5e_3view_300dpi.png`, kept untracked) confirms convex-to-linear nose profile, windscreen collar, canopy-to-spine fairing, LEX/inlet waist, wing sweep, `vertical_fin_stations`, low stabilators, and gear wheelbase/tread",
   "All 4 LOD .glb files pass `ocs-runner check-asset` with strictly monotonic triangle reduction (`LOD0 <= 145k > LOD1 <= 45k > LOD2 <= 15k > LOD3 <= 4k`), `max_texture_dim = 4096`, `max_textures = 16`, Gate 1D CC BY-NC 4.0 copyright, and 100% of all 21 SPEC_SHEET.toml articulated aero surfaces, gear, speedbrakes, and 7 hardpoint station nodes",
   "UE5 5.9 Interchange ImportScene verification across all 4 LODs (zero lost pivots/nodes, 100 UU/m bounds parity, matched +Y normal concavity) and self-contained strict-CSP `review_packet.html` (<= 20 MB) with Free-Fly, LOD switcher, flight-control sliders, and full-window Browser-vs-UE5 comparison modal",
