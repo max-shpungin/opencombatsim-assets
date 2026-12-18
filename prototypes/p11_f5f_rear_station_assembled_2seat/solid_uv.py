@@ -1,0 +1,115 @@
+"""Give untextured fittings a stable basis for Interchange tangent generation.
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+"""
+import json
+from pathlib import Path
+import struct
+import numpy as np
+
+
+def project(points, faces):
+    # Choose the least edge-on view of the worst triangle. No image samples
+    # these coordinates, so different parts can overlap in the same chart.
+    tri = points[faces]
+    normals = np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+    length = np.linalg.norm(normals,axis=1)
+    live = length>1e-14
+    normals = normals[live]/length[live,None]
+    i = np.arange(64)+.5
+    z = i/64
+    a = i*np.pi*(3-5**.5)
+    r = np.sqrt(1-z*z)
+    axes = np.column_stack([np.cos(a)*r,np.sin(a)*r,z])
+    axis = axes[np.abs(normals @ axes.T).min(axis=0).argmax()]
+    u = np.cross(axis,[0,0,1])
+    u /= np.linalg.norm(u)
+    uv = (points-points.mean(axis=0)) @ np.stack((u,np.cross(axis,u))).T
+    return (uv/np.ptp(uv,axis=0).max()).astype('<f4')
+
+
+def preserve_corners(uv, faces):
+    """Keep the tub's small fillets oriented after UE packs the UVs into half floats."""
+    def area(v):
+        a,b = v[:,1]-v[:,0],v[:,2]-v[:,0]
+        return a[:,0]*b[:,1]-a[:,1]*b[:,0]
+    orig = uv.copy()
+    def failures():
+        packed = uv.astype('f2').astype('f4')
+        return np.flatnonzero(area(orig[faces])*area(packed[faces])<=0)
+    bad = failures()
+    while len(bad):
+        # Move a corner across its nearest rounding boundary, always by
+        # less than half a texel. Test incident faces on both sides.
+        options = []
+        for i in np.unique(faces[bad]):
+            for k in (0,1):
+                v = orig[i,k]
+                rounded = np.float16(v)
+                for direction in (-1,1):
+                    adjacent = np.nextafter(rounded,np.float16(direction*np.inf))
+                    step = .5*(float(rounded)+float(adjacent))-v+direction*1e-7
+                    if abs(step)<.5/2048:
+                        options.append((abs(step),i,k,v+step))
+        for _,i,k,value in sorted(options):
+            saved = uv[i,k]
+            uv[i,k] = value
+            remaining = failures()
+            if len(remaining)<len(bad):
+                bad = remaining
+                break
+            uv[i,k] = saved
+        else:
+            raise ValueError('Tub UV precision: unresolved corners')
+    print('Half precision tub UVs',np.count_nonzero(orig!=uv),'adjustments')
+
+
+def pack(path):
+    raw = path.read_bytes()
+    end = 20+struct.unpack_from('<I',raw,12)[0]
+    doc = json.loads(raw[20:end])
+    blob = bytearray(raw[end+8:])
+
+    def read(idx,width):
+        acc = doc['accessors'][idx]
+        view = doc['bufferViews'][acc['bufferView']]
+        offset = view.get('byteOffset',0)+acc.get('byteOffset',0)
+        dtype = {5121:'u1',5123:'<u2',5125:'<u4',5126:'<f4'}[acc['componentType']]
+        assert 'byteStride' not in view
+        return np.frombuffer(raw,dtype,count=acc['count']*width,offset=end+8+offset).reshape(-1,width)
+
+    groups = {}
+    for mesh in doc['meshes']:
+        for pr in mesh['primitives']:
+            attrs = pr['attributes']
+            if mesh['name'].startswith('SM_CockpitTub_'):
+                acc = doc['accessors'][attrs['TEXCOORD_0']]
+                offset = doc['bufferViews'][acc['bufferView']]['byteOffset']+acc.get('byteOffset',0)
+                uv = read(attrs['TEXCOORD_0'],2).copy()
+                preserve_corners(uv,read(pr['indices'],1).reshape(-1,3))
+                blob[offset:offset+uv.nbytes] = uv.tobytes()
+            if 'TEXCOORD_0' not in attrs:
+                mat = doc['materials'][pr['material']]
+                assert not any(k.endswith('Texture') for obj in (mat,mat['pbrMetallicRoughness']) for k in obj)
+                groups.setdefault(attrs['POSITION'],[]).append(pr)
+    for position,prims in groups.items():
+        points = read(position,3).astype('d')
+        faces = np.concatenate([read(i,1) for i in sorted({pr['indices'] for pr in prims})]).reshape(-1,3)
+        uv = project(points,faces)
+        for pr in prims:
+            pr['attributes']['TEXCOORD_0'] = len(doc['accessors'])
+        doc['accessors'].append(dict(bufferView=len(doc['bufferViews']),componentType=5126,
+                                     type='VEC2',count=len(points)))
+        doc['bufferViews'].append(dict(buffer=0,byteOffset=len(blob),byteLength=uv.nbytes,target=34962))
+        blob.extend(uv.tobytes())
+    doc['buffers'][0]['byteLength'] = len(blob)
+    header = json.dumps(doc,separators=(',',':')).encode()
+    header += b' '*(-len(header)%4)
+    total = 28+len(header)+len(blob)
+    assert total<=14680064,total
+    path.write_bytes(struct.pack('<4sIII4s',b'glTF',2,total,len(header),b'JSON')+
+                     header+struct.pack('<I4s',len(blob),b'BIN\0')+blob)
+    print(len(groups),'solid projections,',total,'bytes')
+
+
+if __name__=='__main__':
+    pack(Path(__file__).with_name('f5f_2seat.glb'))

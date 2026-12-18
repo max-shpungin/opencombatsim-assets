@@ -1,0 +1,2336 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "sha256": "a03e8b85338384d7ae4b8fc52aa0cc9ff7585a9f6656f176aa21d025504a4a20",
+  "method": "InterchangeManager.import_scene",
+  "actors": 446,
+  "source_nodes": 445,
+  "errors": [],
+  "bindings": {
+    "ale40_chaff_knob": {
+      "ocs_control_id": "ale40_chaff_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "ale40_flare_knob": {
+      "ocs_control_id": "ale40_flare_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "alternate_gear_handle": {
+      "ocs_control_id": "alternate_gear_handle",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "gear_handle_clunk"
+    },
+    "anti_g_test_btn": {
+      "ocs_control_id": "anti_g_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "aoa_manuv_sw": {
+      "ocs_control_id": "rear_aoa_manuv_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_interval_sw": {
+      "ocs_control_id": "armt_interval_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_light_knob": {
+      "ocs_control_id": "armt_light_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "armt_pos_1_sw": {
+      "ocs_control_id": "armt_pos_1_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_pos_2_sw": {
+      "ocs_control_id": "armt_pos_2_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_pos_3_sw": {
+      "ocs_control_id": "armt_pos_3_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_pos_4_sw": {
+      "ocs_control_id": "armt_pos_4_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_pos_5_sw": {
+      "ocs_control_id": "armt_pos_5_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_pos_6_sw": {
+      "ocs_control_id": "armt_pos_6_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "armt_pos_7_sw": {
+      "ocs_control_id": "armt_pos_7_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "batt_master_sw": {
+      "ocs_control_id": "batt_master_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "bombs_arm_sw": {
+      "ocs_control_id": "bombs_arm_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "cabin_press_guard": {
+      "ocs_control_id": "cabin_press_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "cabin_press_ram_dump_sw": {
+      "ocs_control_id": "cabin_press_ram_dump_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "cabin_temp_knob": {
+      "ocs_control_id": "cabin_temp_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "cabin_temp_sw": {
+      "ocs_control_id": "cabin_temp_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "canopy_defog_knob": {
+      "ocs_control_id": "canopy_defog_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "canopy_jettison": {
+      "ocs_control_id": "rear_canopy_jettison",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "canopy_jettison_handle": {
+      "ocs_control_id": "canopy_jettison_handle",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "caution_lamp_cabin": {
+      "ocs_control_id": "caution_lamp_cabin",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_canopy": {
+      "ocs_control_id": "caution_lamp_canopy",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_dc_bus": {
+      "ocs_control_id": "caution_lamp_dc_bus",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_flaps": {
+      "ocs_control_id": "caution_lamp_flaps",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_fuel": {
+      "ocs_control_id": "caution_lamp_fuel",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_hyd_1": {
+      "ocs_control_id": "caution_lamp_hyd_1",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_hyd_2": {
+      "ocs_control_id": "caution_lamp_hyd_2",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_ice": {
+      "ocs_control_id": "caution_lamp_ice",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_l_fuel": {
+      "ocs_control_id": "caution_lamp_l_fuel",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_l_gen": {
+      "ocs_control_id": "caution_lamp_l_gen",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_l_inlet": {
+      "ocs_control_id": "caution_lamp_l_inlet",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_l_oil": {
+      "ocs_control_id": "caution_lamp_l_oil",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_oxy_low": {
+      "ocs_control_id": "caution_lamp_oxy_low",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_pitch": {
+      "ocs_control_id": "caution_lamp_pitch",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_r_fuel": {
+      "ocs_control_id": "caution_lamp_r_fuel",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_r_gen": {
+      "ocs_control_id": "caution_lamp_r_gen",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_r_inlet": {
+      "ocs_control_id": "caution_lamp_r_inlet",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_r_oil": {
+      "ocs_control_id": "caution_lamp_r_oil",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_test_btn": {
+      "ocs_control_id": "caution_lamp_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "caution_lamp_trim": {
+      "ocs_control_id": "caution_lamp_trim",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "caution_lamp_yaw": {
+      "ocs_control_id": "caution_lamp_yaw",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "comm_nav_override_guard": {
+      "ocs_control_id": "rear_comm_nav_override_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "comm_nav_override_sw": {
+      "ocs_control_id": "rear_comm_nav_override_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "compass_mode_sw": {
+      "ocs_control_id": "compass_mode_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "crossfeed_sw": {
+      "ocs_control_id": "crossfeed_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "ejection_sequence": {
+      "ocs_control_id": "rear_ejection_sequence",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "firing_trigger_l_Front": {
+      "ocs_control_id": "front_firing_trigger_l",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ejection_handgrip_l_Front": {
+      "ocs_control_id": "front_ejection_handgrip_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "firing_trigger_r_Front": {
+      "ocs_control_id": "front_firing_trigger_r",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ejection_handgrip_r_Front": {
+      "ocs_control_id": "front_ejection_handgrip_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "seat_adjust_Front": {
+      "ocs_control_id": "front_seat_adjust",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "shoulder_harness_lock_Front": {
+      "ocs_control_id": "front_shoulder_harness_lock",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "locking_toggle_pull"
+    },
+    "firing_trigger_l_Rear": {
+      "ocs_control_id": "rear_firing_trigger_l",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ejection_handgrip_l_Rear": {
+      "ocs_control_id": "rear_ejection_handgrip_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "firing_trigger_r_Rear": {
+      "ocs_control_id": "rear_firing_trigger_r",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ejection_handgrip_r_Rear": {
+      "ocs_control_id": "rear_ejection_handgrip_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "seat_adjust_Rear": {
+      "ocs_control_id": "rear_seat_adjust",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "shoulder_harness_lock_Rear": {
+      "ocs_control_id": "rear_shoulder_harness_lock",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "locking_toggle_pull"
+    },
+    "emer_all_jett_btn": {
+      "ocs_control_id": "emer_all_jett_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "emer_all_jett_btn_001": {
+      "ocs_control_id": "rear_emer_all_jett_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "engine_heat_sw": {
+      "ocs_control_id": "engine_heat_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "engine_start_l_btn": {
+      "ocs_control_id": "engine_start_l_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "engine_start_l_btn_001": {
+      "ocs_control_id": "rear_engine_start_l_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "engine_start_r_btn": {
+      "ocs_control_id": "engine_start_r_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "engine_start_r_btn_001": {
+      "ocs_control_id": "rear_engine_start_r_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ext_fuel_center_sw": {
+      "ocs_control_id": "ext_fuel_center_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "ext_fuel_pylons_sw": {
+      "ocs_control_id": "ext_fuel_pylons_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "external_stores_knob": {
+      "ocs_control_id": "external_stores_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_adi_pitch_trim_knob": {
+      "ocs_control_id": "rear_adi_pitch_trim_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_airspeed_index_knob": {
+      "ocs_control_id": "rear_airspeed_index_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_altimeter_baro_knob": {
+      "ocs_control_id": "rear_altimeter_baro_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_AOA_Fast": {
+      "ocs_control_id": "rear_aoa_fast_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_AOA_Onspeed": {
+      "ocs_control_id": "rear_aoa_onspeed_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_AOA_Slow": {
+      "ocs_control_id": "rear_aoa_slow_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_ArrestingHook_Plunger": {
+      "ocs_control_id": "rear_arresting_hook_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_clock_aux_knob": {
+      "ocs_control_id": "rear_clock_aux_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_clock_set_knob": {
+      "ocs_control_id": "rear_clock_set_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_DragChute_T_Handle": {
+      "ocs_control_id": "rear_drag_chute_handle",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "Rear_F2_camera": {
+      "ocs_control_id": "rear_camera_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_F2_fcs": {
+      "ocs_control_id": "rear_fcs_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_F2_Fire_l": {
+      "ocs_control_id": "rear_fire_l_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_F2_Fire_r": {
+      "ocs_control_id": "rear_fire_r_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_F2_mode": {
+      "ocs_control_id": "rear_mode_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_hsi_crs_knob": {
+      "ocs_control_id": "rear_hsi_crs_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_hsi_hdg_knob": {
+      "ocs_control_id": "rear_hsi_hdg_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_master_caution_btn": {
+      "ocs_control_id": "rear_master_caution_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_radar_bright_knob": {
+      "ocs_control_id": "rear_radar_bright_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_radar_cursor_knob": {
+      "ocs_control_id": "rear_radar_cursor_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_radar_pers_knob": {
+      "ocs_control_id": "rear_radar_pers_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_radar_pitch_knob": {
+      "ocs_control_id": "rear_radar_pitch_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_radar_scale_knob": {
+      "ocs_control_id": "rear_radar_scale_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_radar_video_knob": {
+      "ocs_control_id": "rear_radar_video_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_stby_adi_cage_knob": {
+      "ocs_control_id": "rear_stby_adi_cage_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_video_trim": {
+      "ocs_control_id": "rear_video_trim",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "adi_fast_erect_btn": {
+      "ocs_control_id": "adi_fast_erect_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "adi_pitch_trim_knob": {
+      "ocs_control_id": "adi_pitch_trim_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "airspeed_index_knob": {
+      "ocs_control_id": "airspeed_index_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "altimeter_baro_knob": {
+      "ocs_control_id": "altimeter_baro_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "AOA_Fast": {
+      "ocs_control_id": "aoa_fast_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "AOA_Onspeed": {
+      "ocs_control_id": "aoa_onspeed_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "AOA_Slow": {
+      "ocs_control_id": "aoa_slow_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "ArrestingHook_Plunger": {
+      "ocs_control_id": "arresting_hook_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "clock_aux_knob": {
+      "ocs_control_id": "clock_aux_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "clock_set_knob": {
+      "ocs_control_id": "clock_set_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "DragChute_T_Handle": {
+      "ocs_control_id": "drag_chute_handle",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "E3_RetIntKnob": {
+      "ocs_control_id": "sight_reticle_int_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "FireBar_L": {
+      "ocs_control_id": "fire_warning_l_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "FireBar_R": {
+      "ocs_control_id": "fire_warning_r_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "hsi_crs_knob": {
+      "ocs_control_id": "hsi_crs_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "hsi_hdg_knob": {
+      "ocs_control_id": "hsi_hdg_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "MasterCaution": {
+      "ocs_control_id": "master_caution_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "panel_bit_test_sw": {
+      "ocs_control_id": "panel_bit_test_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "panel_light_knob": {
+      "ocs_control_id": "panel_light_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "radar_bright_knob": {
+      "ocs_control_id": "radar_bright_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "radar_cursor_knob": {
+      "ocs_control_id": "radar_cursor_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "radar_pers_knob": {
+      "ocs_control_id": "radar_pers_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "radar_pitch_knob": {
+      "ocs_control_id": "radar_pitch_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "radar_scale_knob": {
+      "ocs_control_id": "radar_scale_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "radar_video_knob": {
+      "ocs_control_id": "radar_video_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "rwr_audio_knob": {
+      "ocs_control_id": "rwr_audio_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "rwr_dim_knob": {
+      "ocs_control_id": "rwr_dim_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "rwr_handoff_btn": {
+      "ocs_control_id": "rwr_handoff_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_int_knob": {
+      "ocs_control_id": "rwr_int_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "rwr_launch_btn": {
+      "ocs_control_id": "rwr_launch_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_low_alt_btn": {
+      "ocs_control_id": "rwr_low_alt_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_mode_btn": {
+      "ocs_control_id": "rwr_mode_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_pwr_btn": {
+      "ocs_control_id": "rwr_pwr_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_search_btn": {
+      "ocs_control_id": "rwr_search_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_sep_btn": {
+      "ocs_control_id": "rwr_sep_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_sys_test_btn": {
+      "ocs_control_id": "rwr_sys_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_t_btn": {
+      "ocs_control_id": "rwr_t_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "rwr_unknown_btn": {
+      "ocs_control_id": "rwr_unknown_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "sight_reticle_depr_knob": {
+      "ocs_control_id": "sight_reticle_depr_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "SightMode_Dial": {
+      "ocs_control_id": "sight_mode_selector",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "stby_adi_cage_knob": {
+      "ocs_control_id": "stby_adi_cage_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "flap_lever": {
+      "ocs_control_id": "flap_lever",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "flap_position_indicator": {
+      "ocs_control_id": "flap_position_indicator",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "flare_jettison_guard": {
+      "ocs_control_id": "flare_jettison_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "flare_jettison_sw": {
+      "ocs_control_id": "flare_jettison_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_auto_balance_sw": {
+      "ocs_control_id": "fuel_auto_balance_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_boost_l_sw": {
+      "ocs_control_id": "fuel_boost_l_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_boost_r_sw": {
+      "ocs_control_id": "fuel_boost_r_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_oxygen_gauge_test_btn": {
+      "ocs_control_id": "fuel_oxygen_gauge_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "fuel_shutoff_l_guard": {
+      "ocs_control_id": "fuel_shutoff_l_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "fuel_shutoff_l_guard_001": {
+      "ocs_control_id": "rear_fuel_shutoff_l_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "fuel_shutoff_l_sw": {
+      "ocs_control_id": "fuel_shutoff_l_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_shutoff_l_sw_001": {
+      "ocs_control_id": "rear_fuel_shutoff_l_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_shutoff_r_guard": {
+      "ocs_control_id": "fuel_shutoff_r_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "fuel_shutoff_r_guard_001": {
+      "ocs_control_id": "rear_fuel_shutoff_r_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "fuel_shutoff_r_sw": {
+      "ocs_control_id": "fuel_shutoff_r_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_shutoff_r_sw_001": {
+      "ocs_control_id": "rear_fuel_shutoff_r_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "fuel_warning_0": {
+      "ocs_control_id": "rear_fuel_warning_0",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "fuel_warning_1": {
+      "ocs_control_id": "rear_fuel_warning_1",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "fuel_warning_2": {
+      "ocs_control_id": "rear_fuel_warning_2",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "gear_downlock_override": {
+      "ocs_control_id": "gear_downlock_override",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "gear_flap_warning_silence": {
+      "ocs_control_id": "gear_flap_warning_silence",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "gear_warning_lamp": {
+      "ocs_control_id": "gear_warning_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "gear_handle": {
+      "ocs_control_id": "gear_handle",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "gear_handle_clunk"
+    },
+    "Gear_lens_l": {
+      "ocs_control_id": "gear_down_lamp_l",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Gear_lens_n": {
+      "ocs_control_id": "gear_down_lamp_n",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Gear_lens_r": {
+      "ocs_control_id": "gear_down_lamp_r",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "generator_l_sw": {
+      "ocs_control_id": "generator_l_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "generator_r_sw": {
+      "ocs_control_id": "generator_r_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "iff_c_sw": {
+      "ocs_control_id": "iff_c_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "iff_digit_wheel_1": {
+      "ocs_control_id": "iff_digit_wheel_1",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_digit_wheel_2": {
+      "ocs_control_id": "iff_digit_wheel_2",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_digit_wheel_3": {
+      "ocs_control_id": "iff_digit_wheel_3",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_digit_wheel_4": {
+      "ocs_control_id": "iff_digit_wheel_4",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_digit_wheel_5": {
+      "ocs_control_id": "iff_digit_wheel_5",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_digit_wheel_6": {
+      "ocs_control_id": "iff_digit_wheel_6",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_m1_sw": {
+      "ocs_control_id": "iff_m1_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "iff_m2_sw": {
+      "ocs_control_id": "iff_m2_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "iff_m3_sw": {
+      "ocs_control_id": "iff_m3_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "iff_mon_sw": {
+      "ocs_control_id": "iff_mon_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "iff_selector_1": {
+      "ocs_control_id": "iff_selector_1",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_selector_2": {
+      "ocs_control_id": "iff_selector_2",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_selector_3": {
+      "ocs_control_id": "iff_selector_3",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "iff_test_sw": {
+      "ocs_control_id": "iff_test_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "intercom_sw": {
+      "ocs_control_id": "intercom_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "intercom_sw_001": {
+      "ocs_control_id": "rear_intercom_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "landing_taxi_light_sw": {
+      "ocs_control_id": "landing_taxi_light_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "lighting_beacon_sw": {
+      "ocs_control_id": "lighting_beacon_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "lighting_console_knob": {
+      "ocs_control_id": "lighting_console_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "lighting_eng_instr_knob": {
+      "ocs_control_id": "lighting_eng_instr_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "lighting_flood_knob": {
+      "ocs_control_id": "lighting_flood_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "lighting_flt_instr_knob": {
+      "ocs_control_id": "lighting_flt_instr_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "lighting_formation_knob": {
+      "ocs_control_id": "lighting_formation_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "lighting_interior_sw": {
+      "ocs_control_id": "lighting_interior_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "lighting_nav_knob": {
+      "ocs_control_id": "lighting_nav_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "lighting_warning_sw": {
+      "ocs_control_id": "lighting_warning_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "master_arm_guard": {
+      "ocs_control_id": "master_arm_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "master_arm_sw": {
+      "ocs_control_id": "master_arm_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "missile_volume_knob": {
+      "ocs_control_id": "missile_volume_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "nosewheel_steering_Front": {
+      "ocs_control_id": "front_nosewheel_steering",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "pitch_damper_cutoff_Front": {
+      "ocs_control_id": "front_pitch_damper_cutoff",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "radar_search_Front": {
+      "ocs_control_id": "front_radar_search",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "stick_trigger_Front": {
+      "ocs_control_id": "front_stick_trigger",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "trim_roll_Front": {
+      "ocs_control_id": "front_trim_roll",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "trim_pitch_Front": {
+      "ocs_control_id": "front_trim_pitch",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "weapon_release_Front": {
+      "ocs_control_id": "front_weapon_release",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "stick_roll_Front": {
+      "ocs_control_id": "front_stick_roll",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "stick_pitch_roll_Front": {
+      "ocs_control_id": "front_stick_pitch_roll",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "nosewheel_steering_Rear": {
+      "ocs_control_id": "rear_nosewheel_steering",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "pitch_damper_cutoff_Rear": {
+      "ocs_control_id": "rear_pitch_damper_cutoff",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "radar_search_Rear": {
+      "ocs_control_id": "rear_radar_search",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "stick_trigger_Rear": {
+      "ocs_control_id": "rear_stick_trigger",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "trim_roll_Rear": {
+      "ocs_control_id": "rear_trim_roll",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "trim_pitch_Rear": {
+      "ocs_control_id": "rear_trim_pitch",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "weapon_release_Rear": {
+      "ocs_control_id": "rear_weapon_release",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "stick_roll_Rear": {
+      "ocs_control_id": "rear_stick_roll",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "stick_pitch_roll_Rear": {
+      "ocs_control_id": "rear_stick_pitch_roll",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "nose_strut_sw": {
+      "ocs_control_id": "nose_strut_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "oxygen_diluter_lever": {
+      "ocs_control_id": "oxygen_diluter_lever",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "oxygen_emergency_lever": {
+      "ocs_control_id": "oxygen_emergency_lever",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "oxygen_flow_indicator": {
+      "ocs_control_id": "oxygen_flow_indicator",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "oxygen_supply_lever": {
+      "ocs_control_id": "oxygen_supply_lever",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "pitch_damper_sw": {
+      "ocs_control_id": "pitch_damper_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "pitot_heat_sw": {
+      "ocs_control_id": "pitot_heat_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "radar_acq_btn": {
+      "ocs_control_id": "radar_acq_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "radar_elev_wheel": {
+      "ocs_control_id": "radar_elev_wheel",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "radar_mode_knob": {
+      "ocs_control_id": "radar_mode_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "radar_range_knob": {
+      "ocs_control_id": "radar_range_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "radar_recon_override_guard": {
+      "ocs_control_id": "rear_radar_recon_override_guard",
+      "ocs_control_kind": "guard",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "guard_cover_flip"
+    },
+    "radar_recon_override_sw": {
+      "ocs_control_id": "rear_radar_recon_override_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "radar_tdc_slew_cap": {
+      "ocs_control_id": "radar_tdc_slew_cap",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "radar_tdc_slew_az": {
+      "ocs_control_id": "radar_tdc_slew_az",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rear_anti_g_test_btn": {
+      "ocs_control_id": "rear_anti_g_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_caution_lamp_cabin": {
+      "ocs_control_id": "rear_caution_lamp_cabin",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_canopy": {
+      "ocs_control_id": "rear_caution_lamp_canopy",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_dc_bus": {
+      "ocs_control_id": "rear_caution_lamp_dc_bus",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_flaps": {
+      "ocs_control_id": "rear_caution_lamp_flaps",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_fuel": {
+      "ocs_control_id": "rear_caution_lamp_fuel",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_hyd_1": {
+      "ocs_control_id": "rear_caution_lamp_hyd_1",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_hyd_2": {
+      "ocs_control_id": "rear_caution_lamp_hyd_2",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_ice": {
+      "ocs_control_id": "rear_caution_lamp_ice",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_l_fuel": {
+      "ocs_control_id": "rear_caution_lamp_l_fuel",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_l_gen": {
+      "ocs_control_id": "rear_caution_lamp_l_gen",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_l_inlet": {
+      "ocs_control_id": "rear_caution_lamp_l_inlet",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_l_oil": {
+      "ocs_control_id": "rear_caution_lamp_l_oil",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_oxy_low": {
+      "ocs_control_id": "rear_caution_lamp_oxy_low",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_pitch": {
+      "ocs_control_id": "rear_caution_lamp_pitch",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_r_fuel": {
+      "ocs_control_id": "rear_caution_lamp_r_fuel",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_r_gen": {
+      "ocs_control_id": "rear_caution_lamp_r_gen",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_r_inlet": {
+      "ocs_control_id": "rear_caution_lamp_r_inlet",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_r_oil": {
+      "ocs_control_id": "rear_caution_lamp_r_oil",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_test_btn": {
+      "ocs_control_id": "rear_caution_lamp_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_caution_lamp_trim": {
+      "ocs_control_id": "rear_caution_lamp_trim",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_caution_lamp_yaw": {
+      "ocs_control_id": "rear_caution_lamp_yaw",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_flap_lever": {
+      "ocs_control_id": "rear_flap_lever",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_flap_position_indicator": {
+      "ocs_control_id": "rear_flap_position_indicator",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_gear_downlock_override": {
+      "ocs_control_id": "rear_gear_downlock_override",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_gear_flap_warning_silence": {
+      "ocs_control_id": "rear_gear_flap_warning_silence",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_gear_warning_lamp": {
+      "ocs_control_id": "rear_gear_warning_lamp",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_gear_handle": {
+      "ocs_control_id": "rear_gear_handle",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "gear_handle_clunk"
+    },
+    "Rear_Gear_lens_l": {
+      "ocs_control_id": "rear_gear_down_lamp_l",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_Gear_lens_n": {
+      "ocs_control_id": "rear_gear_down_lamp_n",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_Gear_lens_r": {
+      "ocs_control_id": "rear_gear_down_lamp_r",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_lighting_beacon_sw": {
+      "ocs_control_id": "rear_lighting_beacon_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_lighting_console_knob": {
+      "ocs_control_id": "rear_lighting_console_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_lighting_eng_instr_knob": {
+      "ocs_control_id": "rear_lighting_eng_instr_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_lighting_flood_knob": {
+      "ocs_control_id": "rear_lighting_flood_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_lighting_flt_instr_knob": {
+      "ocs_control_id": "rear_lighting_flt_instr_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_lighting_formation_knob": {
+      "ocs_control_id": "rear_lighting_formation_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_lighting_interior_sw": {
+      "ocs_control_id": "rear_lighting_interior_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_lighting_nav_knob": {
+      "ocs_control_id": "rear_lighting_nav_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_lighting_warning_sw": {
+      "ocs_control_id": "rear_lighting_warning_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_oxygen_diluter_lever": {
+      "ocs_control_id": "rear_oxygen_diluter_lever",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_oxygen_emergency_lever": {
+      "ocs_control_id": "rear_oxygen_emergency_lever",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_oxygen_flow_indicator": {
+      "ocs_control_id": "rear_oxygen_flow_indicator",
+      "ocs_control_kind": "indicator_lamp",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "silent_lamp"
+    },
+    "Rear_oxygen_supply_lever": {
+      "ocs_control_id": "rear_oxygen_supply_lever",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_radar_acq_btn": {
+      "ocs_control_id": "rear_radar_acq_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_radar_elev_wheel": {
+      "ocs_control_id": "rear_radar_elev_wheel",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_radar_mode_knob": {
+      "ocs_control_id": "rear_radar_mode_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_radar_range_knob": {
+      "ocs_control_id": "rear_radar_range_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_radar_tdc_slew_cap": {
+      "ocs_control_id": "rear_radar_tdc_slew_cap",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rear_radar_tdc_slew_az": {
+      "ocs_control_id": "rear_radar_tdc_slew_az",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rear_rudder_pedal_adjust": {
+      "ocs_control_id": "rear_rudder_pedal_adjust",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rear_tacan_band_sw": {
+      "ocs_control_id": "rear_tacan_band_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_tacan_channel_tens": {
+      "ocs_control_id": "rear_tacan_channel_tens",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_tacan_channel_units": {
+      "ocs_control_id": "rear_tacan_channel_units",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_tacan_mode_knob": {
+      "ocs_control_id": "rear_tacan_mode_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_tacan_test_btn": {
+      "ocs_control_id": "rear_tacan_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_tacan_volume_knob": {
+      "ocs_control_id": "rear_tacan_volume_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "Rear_ThrottleFingerLift_L": {
+      "ocs_control_id": "rear_finger_lift_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rear_ThrottleLeft_MissileUncageSw": {
+      "ocs_control_id": "rear_missile_uncage_switch",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_ThrottleLever_L": {
+      "ocs_control_id": "rear_throttle_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "throttle_detent"
+    },
+    "Rear_flap_thumb_switch": {
+      "ocs_control_id": "rear_flap_thumb_switch",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "flap_lever_detent"
+    },
+    "Rear_microphone_button": {
+      "ocs_control_id": "rear_microphone_button",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_speed_brake_switch": {
+      "ocs_control_id": "rear_speed_brake_switch",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_ThrottleFingerLift_R": {
+      "ocs_control_id": "rear_finger_lift_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rear_ThrottleRight_ChaffFlareBtn": {
+      "ocs_control_id": "rear_chaff_flare_release_button",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_ThrottleRight_SightCageSw": {
+      "ocs_control_id": "rear_sight_cage_button",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_ThrottleLever_R": {
+      "ocs_control_id": "rear_throttle_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "throttle_detent"
+    },
+    "Rear_uhf_channel_knob": {
+      "ocs_control_id": "rear_uhf_channel_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_freq_mode_knob": {
+      "ocs_control_id": "rear_uhf_freq_mode_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_function_knob": {
+      "ocs_control_id": "rear_uhf_function_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_squelch_sw": {
+      "ocs_control_id": "rear_uhf_squelch_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Rear_uhf_tone_btn": {
+      "ocs_control_id": "rear_uhf_tone_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "Rear_uhf_tuning_1_knob": {
+      "ocs_control_id": "rear_uhf_tuning_1_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_tuning_2_knob": {
+      "ocs_control_id": "rear_uhf_tuning_2_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_tuning_3_knob": {
+      "ocs_control_id": "rear_uhf_tuning_3_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_tuning_4_knob": {
+      "ocs_control_id": "rear_uhf_tuning_4_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_tuning_5_knob": {
+      "ocs_control_id": "rear_uhf_tuning_5_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "Rear_uhf_volume_knob": {
+      "ocs_control_id": "rear_uhf_volume_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "rudder_pedal_adjust": {
+      "ocs_control_id": "rudder_pedal_adjust",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "rudder_trim_knob": {
+      "ocs_control_id": "rudder_trim_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "select_jett_btn": {
+      "ocs_control_id": "select_jett_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "select_jett_sw": {
+      "ocs_control_id": "select_jett_sw",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "CanopyHandle_Front": {
+      "ocs_control_id": "canopy_lever",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "CompassLight_Front": {
+      "ocs_control_id": "compass_light_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "Brake_Front_l": {
+      "ocs_control_id": "front_toe_brake_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rudder_Front_l": {
+      "ocs_control_id": "front_rudder_pedal_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Brake_Front_r": {
+      "ocs_control_id": "front_toe_brake_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rudder_Front_r": {
+      "ocs_control_id": "front_rudder_pedal_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "TandemCanopy_Clamshell": {
+      "ocs_control_id": "tandem_canopy",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "CanopyHandle_Rear": {
+      "ocs_control_id": "rear_canopy_lever",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "canopy_latch_heavy"
+    },
+    "Brake_Rear_l": {
+      "ocs_control_id": "rear_toe_brake_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rudder_Rear_l": {
+      "ocs_control_id": "rear_rudder_pedal_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Brake_Rear_r": {
+      "ocs_control_id": "rear_toe_brake_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "Rudder_Rear_r": {
+      "ocs_control_id": "rear_rudder_pedal_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 1.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "tacan_band_sw": {
+      "ocs_control_id": "tacan_band_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "tacan_channel_tens": {
+      "ocs_control_id": "tacan_channel_tens",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "tacan_channel_units": {
+      "ocs_control_id": "tacan_channel_units",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "tacan_mode_knob": {
+      "ocs_control_id": "tacan_mode_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "tacan_test_btn": {
+      "ocs_control_id": "tacan_test_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "tacan_volume_knob": {
+      "ocs_control_id": "tacan_volume_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "ThrottleFingerLift_L": {
+      "ocs_control_id": "front_finger_lift_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "ThrottleLeft_MissileUncageSw": {
+      "ocs_control_id": "missile_uncage_switch",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ThrottleLever_L": {
+      "ocs_control_id": "front_throttle_l",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "throttle_detent"
+    },
+    "flap_thumb_switch": {
+      "ocs_control_id": "flap_thumb_switch",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "flap_lever_detent"
+    },
+    "microphone_button": {
+      "ocs_control_id": "microphone_button",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "speed_brake_switch": {
+      "ocs_control_id": "speed_brake_switch",
+      "ocs_control_kind": "toggle_3pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "ThrottleFingerLift_R": {
+      "ocs_control_id": "front_finger_lift_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "axis_mechanical"
+    },
+    "ThrottleRight_ChaffFlareBtn": {
+      "ocs_control_id": "chaff_flare_release_button",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ThrottleRight_SightCageSw": {
+      "ocs_control_id": "sight_cage_button",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "ThrottleLever_R": {
+      "ocs_control_id": "front_throttle_r",
+      "ocs_control_kind": "axis_lever",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "throttle_detent"
+    },
+    "transfer_comm_sw": {
+      "ocs_control_id": "transfer_comm_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "transfer_nav_sw": {
+      "ocs_control_id": "transfer_nav_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "transfer_radar_sw": {
+      "ocs_control_id": "transfer_radar_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "uhf_channel_knob": {
+      "ocs_control_id": "uhf_channel_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_freq_mode_knob": {
+      "ocs_control_id": "uhf_freq_mode_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_function_knob": {
+      "ocs_control_id": "uhf_function_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_squelch_sw": {
+      "ocs_control_id": "uhf_squelch_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    },
+    "uhf_tone_btn": {
+      "ocs_control_id": "uhf_tone_btn",
+      "ocs_control_kind": "momentary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "pushbutton_momentary"
+    },
+    "uhf_tuning_1_knob": {
+      "ocs_control_id": "uhf_tuning_1_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_tuning_2_knob": {
+      "ocs_control_id": "uhf_tuning_2_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_tuning_3_knob": {
+      "ocs_control_id": "uhf_tuning_3_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_tuning_4_knob": {
+      "ocs_control_id": "uhf_tuning_4_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_tuning_5_knob": {
+      "ocs_control_id": "uhf_tuning_5_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_detent"
+    },
+    "uhf_volume_knob": {
+      "ocs_control_id": "uhf_volume_knob",
+      "ocs_control_kind": "rotary",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "rotary_smooth"
+    },
+    "yaw_damper_sw": {
+      "ocs_control_id": "yaw_damper_sw",
+      "ocs_control_kind": "toggle_2pos",
+      "ocs_seat_id": 0.0,
+      "ocs_sound_profile": "bat_toggle_snap"
+    }
+  },
+  "normal_maps": {
+    "Console_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "Northrop_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "E3_Recesses": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "Quadrant_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "Instructor_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "E3_shell_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "B8_Normal": {
+      "flip_green": true,
+      "srgb": false
+    }
+  },
+  "combiner_materials": {
+    "0": "OCS_HUD"
+  },
+  "design_eye_uu": {
+    "Shell_Front": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Shell_Rear": [
+      -142.999995,
+      0.0,
+      13.0
+    ]
+  },
+  "max_translation_error_uu": 7.671995408161058e-07,
+  "uu_per_m": 100,
+  "frame": "Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y).",
+  "mesh_diagnostics": [
+    "SM_CockpitTub_Front has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)",
+    "SM_CockpitTub_Front has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)",
+    "SM_CockpitTub_Rear has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)",
+    "SM_CockpitTub_Rear has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)"
+  ],
+  "captures": {
+    "pilot": {
+      "view": [
+        "Seat 0",
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          668,
+          -300
+        ],
+        56
+      ],
+      "web": {
+        "png_sha256": "23eb71bb17ffb5b5dc0e3e27ed0c3dd6e79a12f4348c30577279b54d194413c1"
+      },
+      "ue": {
+        "png_sha256": "15031351616538e8272591c127e8c4a41cb45fe4c301a0a38576e8035b2b979d"
+      }
+    },
+    "wso": {
+      "view": [
+        "Seat 1",
+        [
+          0,
+          -1430,
+          130
+        ],
+        [
+          0,
+          -762,
+          -173
+        ],
+        56
+      ],
+      "web": {
+        "png_sha256": "a14fb182bce7b54356bff4a28325c78af3fe27fda0551df631b0b4d7a2ea795d"
+      },
+      "ue": {
+        "png_sha256": "fbdf4bfae976e29a969c19dcf75d1700185d0c6f4dba977f9a878d583dd6845d"
+      }
+    },
+    "hero": {
+      "view": [
+        "Tandem",
+        [
+          1720,
+          1140,
+          1280
+        ],
+        [
+          0,
+          -260,
+          -216
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "15d0a2138821501b2584995905d6bbb46a9b62922a3334ea27f6235531c0e666"
+      },
+      "ue": {
+        "png_sha256": "e157d50d5b5f2aec534981e8a3c4ab2665487e9cbd2cfe576d34d2a3f0894e7d"
+      }
+    },
+    "groove": {
+      "view": [
+        "Normal relief",
+        [
+          -345,
+          652.5,
+          -294.5
+        ],
+        [
+          -345,
+          712.5,
+          -294.5
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "17d6c817c38ba30780d67f9e16332cca6d4895bea87c82184cce5ccd50fd1017",
+        "upper": 25.5,
+        "lower": 54.14
+      },
+      "ue": {
+        "png_sha256": "0ab76d7af0d80cdbcfb94f25ad3dbf72c63e3e00fc1808641df32ae2bd292b83",
+        "upper": 1.94,
+        "lower": 84.29
+      }
+    }
+  },
+  "groove_sampling": {
+    "x": 586,
+    "width": 28,
+    "height": 6,
+    "upper_y": 410,
+    "lower_y": 425
+  },
+  "key_light_direction_gltf": [
+    0.46,
+    0.84,
+    0.32
+  ],
+  "capture_format": "Original 1200 x 800 PNG pairs embedded in the offline packet",
+  "concavity": "Both lower inner edges brighter than upper edges under the same key. See groove luminance.",
+  "control_count": 354,
+  "verified_fields": 1416,
+  "clearance": {
+    "method": "BVHTree mesh overlap before fixed batching. Rest seats, one-degree sweeps, simultaneous pitch and roll.",
+    "exclusions": "Mounted bearings, stick boot socket, throttle gates, hinge pins and closed canopy sealing faces.",
+    "poses": {
+      "EjectionSeat_Front": 1,
+      "front_stick_pitch_roll": 575,
+      "front_throttle_l": 59,
+      "front_throttle_r": 59,
+      "gear_handle": 43,
+      "cabin_press_guard": 106,
+      "fuel_shutoff_r_guard": 106,
+      "fuel_shutoff_l_guard": 106,
+      "master_arm_guard": 106,
+      "flare_jettison_guard": 106,
+      "canopy_lever": 46,
+      "front_rudder_pedal_l": 33,
+      "front_rudder_pedal_r": 33,
+      "front_ejection_handgrip_l": 64,
+      "front_ejection_handgrip_r": 64,
+      "EjectionSeat_Rear": 1,
+      "rear_stick_pitch_roll": 575,
+      "rear_throttle_l": 59,
+      "rear_throttle_r": 59,
+      "rear_gear_handle": 43,
+      "rear_fuel_shutoff_r_guard": 106,
+      "rear_fuel_shutoff_l_guard": 106,
+      "rear_comm_nav_override_guard": 106,
+      "rear_radar_recon_override_guard": 106,
+      "rear_canopy_lever": 46,
+      "rear_rudder_pedal_l": 33,
+      "rear_rudder_pedal_r": 33,
+      "rear_ejection_handgrip_l": 64,
+      "rear_ejection_handgrip_r": 64,
+      "tandem_canopy": 39
+    },
+    "total": 2947,
+    "unintended": {}
+  }
+}

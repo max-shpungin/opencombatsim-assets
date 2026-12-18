@@ -91,6 +91,14 @@ def heel_finish(gull):
     finish(polish,(120,125,128),.42,.24,0)
     assert rough.min()>=.42-1e-6 and metal.max()<=.24+1e-6
 
+    # Low-profile grit tracks, relieved ends and exposed alloy speckle.
+    for offset in (-57,-38,38,57):
+        dist = np.hypot(x-offset, np.maximum(abs(y-197)-128,0))
+        grit = np.random.default_rng(311+offset).uniform(0,1,x.shape).astype('f')
+        weight = np.clip((2.1-dist)*PAN_PPM,0,1)
+        finish(weight,(91,95,99),.54,.51,.16)
+        finish(weight*grit,(162,165,161),.34,.76,.08)
+
     # A common distance metric for the shank, annular recess and head.
     along = y-50*np.clip(np.rint(y/50),-6,6)
     sides = np.hypot(abs(x)-72,along)
@@ -397,13 +405,9 @@ class Batch:
                   'screw',caps=(False,True))
 
     def flush_screw(self, center, axis, sign, r):
-        # Flush heads on flat returns have a baked crown and recessed slot.
-        ring = []
-        for i in range(10):
-            p = [r*cos(i*pi/5),r*sin(i*pi/5)]
-            p.insert(axis,sign*.08)
-            ring.append(Vector(center)+Vector(p))
-        self.face(self.ring(ring),'screw')
+        # Rolled flange, dished steel head and relief-mapped slot.
+        self.turn(center,axis,[(0,r),(.42*sign,r*.94),(.29*sign,r*.77)],
+                  STEEL,16,'screw',caps=(False,True),bands={1:SHADOW})
 
     def emit(self, binding=None):
         mesh = bpy.data.meshes.new(self.name)
@@ -533,7 +537,11 @@ def cover(shell, sign, seat, y, z, width, height, radius):
     def outline(inset):
         for u,v in rounded_outline(width/2-inset,height/2-inset,radius-inset,6):
             yield sign*(seat-inset),y+u,z+v
-    _,face = shell.loft([outline(0),outline(1.6)],GRAY,cap=False)
+    # Returned rim surrounding the recessed skin, with a dark witness groove.
+    def step(inset, depth):
+        return [(sign*(seat-depth),v,w) for _,v,w in outline(inset)]
+    shell.loft([step(0,0),step(.8,1.9),step(2.2,1.9)],GRAY,cap=False)
+    _,face = shell.loft([step(2.2,1.9),step(3,1.6)],SHADOW,cap=False)
     shell.flat_faces.add(len(shell.faces))
     shell.face(face,'sheet')
 
@@ -634,7 +642,9 @@ def build_tub(s):
         # Cope both rail ends around the outer hinge cheek. The inboard
         # corner is mitered clear of the rotating 26 mm knuckle.
         shell.group = 'rail end'
-        for direction,stop in ((-1,aft),(1,end)):
+        if s.tandem:
+            shell.block((sign*439,(aft+end)/2,-230),(40,end-aft,12),TRIM)
+        for direction,stop in (() if s.tandem else ((-1,aft),(1,end))):
             plan = [(419,stop),(459,stop),(459,HINGE+direction*30),
                     (449,HINGE+direction*20),(449,HINGE+direction*16),
                     (425,HINGE+direction*16),(419,HINGE+direction*22)]
@@ -644,9 +654,15 @@ def build_tub(s):
             flush_head(shell,sign,425,y,-249,3.35)
         for y in (aft+64,-145,61,288,514):
             flush_head(shell,sign,435,y,-285,4)
-        shell.group = 'sill pad'
+        shell.group = 'striker'
         for y in (-65,248):
-            shell.block((sign*431,y,-282),(8,102,28),GRAY,9,0)
+            shell.plate(0,sign*432,sign*435,[(y+d,h) for d,h in
+                ((-45,-274),(45,-274),(42,-290),(19,-303),(-19,-303),(-42,-290))],ALLOY)
+            shell.block((sign*426,y,-276),(14,49,4),STEEL,1.6,2,corner_segs=2)
+            for side in (-1,1):
+                shell.plate(1,y+side*18,y+side*21,
+                            [(sign*u,v) for u,v in ((419,-278),(432,-278),(432,-299))],TRIM)
+                flush_head(shell,sign,432,y+side*33,-283,4)
         shell.group = 'fixed'
         # Under-console stiffeners support the nominal 146.05 mm rail bays.
         rail,_,_ = ms25212_panel_dimensions_mm(12)
@@ -654,25 +670,28 @@ def build_tub(s):
         # The lower pads bear against P-09 at its -591 mm seating plane.
         shell.group = 'console seat'
         # Concealed console core, a vertical return and its lower flange.
-        shell.block((x,193,top-73),(rail-28,806,146),GRAY)
+        shell.block((x,162,top-73),(rail-28,741,146),GRAY)
         shell.group = 'fixed'
         inner = abs(x)-rail/2
         web = inner+5.5
-        shell.plate(1,-211.5,597.5,[(sign*(inner+dx),z) for dx,z in
-                    ((5.5,-839),(5.5,top),(9,top),(14,top-5),(14,-839))],SHADOW)
+        shell.plate(1,-211.5,532,[(sign*(inner+dx),z) for dx,z in
+                    ((5.5,-839),(5.5,top),(9,top),(14,top-5),(14,-839))],GRAY)
         # The top return covers the rib ends and stays inside the sloping
         # console well. Its underside is exactly the Z -591 bearing plane.
         shell.group = 'console flange'
-        shell.plate(1,-211.5,597.5,[(sign*(inner+dx),top+dz) for dx,dz in
+        shell.plate(1,-211.5,532,[(sign*(inner+dx),top+dz) for dx,dz in
                     ((0,0),(9,0),(6,4.5),(1,4.5),(0,3.5))],TRIM)
         shell.group = 'fixed'
-        shell.block((x-sign*69,193,-848),(22,817,18),GRAY,3,2)
-        bays = (-78,181,436)
+        shell.block((x-sign*69,162,-848),(22,747,18),GRAY,3,2)
+        bays = (-78,155,392)
         for y in bays:
             cover(shell,sign,web,y,-714,175,170,17)
+            for dy in (-73,73):
+                for dz in (-70,70):
+                    flush_head(shell,sign,web-1.6,y+dy,-714+dz,3.6)
         # Rib centrelines bisect the gaps, with one end post at each end.
         # Turn the leading corners in just behind the inner rail edge.
-        posts = [-187]+[(a+b)/2 for a,b in zip(bays,bays[1:])]+[560]
+        posts = [-187]+[(a+b)/2 for a,b in zip(bays,bays[1:])]+[506]
         for y in posts:
             assert min(abs(y-c) for c in bays)>175/2+9
             # The exposed edges turn into the web. Run the chamfer
@@ -697,21 +716,14 @@ def build_tub(s):
                          (174,-841),(178,-839.5),(838,-839.5),(842,-841),
                          (846,-845),(847,-848),(847,-851)],ALLOY)
         shell.group = 'fixed'
-        for dx in (-57,-38,38,57):
-            # The strip bottoms are seated on the pan. Only the rounded
-            # top and its short side wall face the footwell.
-            path = [(x+dx+2.5*cos(i*pi/4),705+end+2.5*sin(i*pi/4))
-                    for end,first in ((135,0),(-135,4)) for i in range(first,first+5)]
-            _,strip = shell.loft([[(u,v,z) for u,v in path] for z in (-849,-847)],
-                                 SHADOW,cap=False)
-            shell.face(strip,SHADOW)
         # The aft post terminates below the cross rail and steps around
         # the longitudinal sill trim, outside the hinge pedestal.
         shell.plate(1,aft+14,aft+46,[(sign*u,z) for u,z in (
             (390,-733),(390,-245),(397,-238),(417,-238),
             (424,-245),(424,-271),(434,-281),(434,-733))],TRIM)
         shell.block((sign*415*scale,fore-29,-479),(50*scale,35,508),TRIM)
-    shell.plate(2,-238,-224,[(-395,aft+14),(395,aft+14),(395,HINGE-13),
+    if not s.tandem:
+        shell.plate(2,-238,-224,[(-395,aft+14),(395,aft+14),(395,HINGE-13),
                              (389,HINGE-7),(389,HINGE+15),(382,HINGE+22),
                              (-382,HINGE+22),(-389,HINGE+15),(-389,HINGE-7),
                              (-395,HINGE-13)],GRAY)
@@ -732,12 +744,16 @@ def build_tub(s):
                 shell.face(shell.ring([(x*k+u,y-14.1,-391+v)
                            for u,v in rounded_outline(71*k,88,18,5)]),'sheet')
     shell.block((0,(aft+fore)/2,-855),(166,fore-aft-35,4),GRAY)
-    shell.block((432,433,-313),(6,161,78),GRAY,3,0,'placard')
-    shell.block((432,354,-445),(6,52,51),SHADOW,3,0,'latch')
+    shell.block((434.8,433,-313),(.4,161,78),GRAY,2,0,'placard')
+    shell.block((434.8,354,-445),(.4,52,51),SHADOW,2,0,'latch')
     # Centre the single correction card in the clear span of the port pads.
     shell.group = 'correction card'
-    shell.block((-433,91.5,-325),(4,121,68),TRIM,4,0)
+    shell.block((-434.7,91.5,-325),(.6,121,68),TRIM,3,0)
     shell.props[-1] = ('service',None,shell.group)
+    for dz in (-33,33):
+        shell.block((-434.1,91.5,-325+dz),(.6,120,2),STEEL)
+    for dy in (-59,59):
+        shell.block((-434.1,91.5+dy,-325),(.6,2,64),STEEL)
     return shell.emit()
 
 
@@ -1395,7 +1411,7 @@ def build_rudder_pedals(s, mount):
 
 
 def build_tub_canopy_pedals(parent=None, *, seat_id=0, aft_m=-.37, forward_m=None,
-                            mats=None, scratch=None, enclosure=None):
+                            mats=None, scratch=None, enclosure=None, tandem=False):
     if forward_m is None:
         forward_m = 1.09 if seat_id==0 else 1.04
     if enclosure is None:
@@ -1403,6 +1419,7 @@ def build_tub_canopy_pedals(parent=None, *, seat_id=0, aft_m=-.37, forward_m=Non
     if enclosure and not 1.07<=forward_m<(BOW+RUN+18)*MM:
         raise ValueError('Pedal bulkhead must clear 1.07 m and lie aft of the fairing tip')
     s = Station(parent,seat_id,aft_m,forward_m,mats or materials(scratch))
+    s.tandem = tandem
     s.stations = screen_stations(s.forward) if enclosure else []
     build_tub(s)
     build_glareshield(s)
@@ -1413,7 +1430,8 @@ def build_tub_canopy_pedals(parent=None, *, seat_id=0, aft_m=-.37, forward_m=Non
         bow = build_windscreen(s)
         build_compass(s,bow)
         bow.emit()
-        build_canopy(s,support)
+        if not tandem:
+            build_canopy(s,support)
     support.emit()
     bpy.context.view_layer.update()
     return s

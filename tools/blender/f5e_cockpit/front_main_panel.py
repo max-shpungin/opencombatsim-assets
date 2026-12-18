@@ -644,7 +644,7 @@ class Panel:
             p.disc(x, z, od/2, -.1, lip, 'flat', n)
         if kind == 'HSI':
             p.block(x, z, 75, 74, lip, top-2, 'rim', 7)
-            self.tiles[kind] = face_art(kind, primary)
+            self.tiles.setdefault(kind, face_art(kind, primary))
             p.graphic(self.tiles[kind], x, z, 71, 70, top-1.9)
             for sign, word in ((-1, 'HDG'), (1, 'CRS')):
                 knob = self.knob('hsi_'+word.lower()+'_knob', x+sign*30, z-30, top-2, 6.7, 12)
@@ -748,13 +748,15 @@ class Panel:
         for x, z in ((315, -221), (327, -271)):
             self.screw(x, z, 5, 2.2)
 
-    def left_hardware(self):
+    def left_hardware(self, rear=False):
         p = self.fixed
-        p.block(OUTER, -138, 51, 23, 0, 4, 'flat', 3)
-        self.label(p, 'RADIO CALL', OUTER, -134, 39, 7, 4.12, 3.4)
-        self.label(p, '00306', OUTER, -143, 34, 8, 4.12, 4.1)
+        p.block(OUTER, -138, 51, 23, 0, .8, 'flat', 3)
+        self.label(p, 'RADIO CALL', OUTER, -134, 39, 7, .86, 3.4)
+        self.label(p, '00306', OUTER, -143, 34, 8, .86, 4.1)
         for x in (OUTER-22, OUTER+22):
-            self.screw(x, -138, 4, 2)
+            self.screw(x, -138, .8, 2)
+        if rear:
+            return self.chute_and_hook()
         p.block(-85, -195, 16, 40, 0, 4, 'flat', 2)
         p.disc(-85, -184, 6.1, 4, 6, 'oxide')
         erect = self.button('adi_fast_erect_btn', (-85, -184, 6), 2.2)
@@ -762,6 +764,10 @@ class Panel:
         for x, word in ((-88, 'FAST'), (-82, 'ERECT')):
             self.label(p, '|'.join(word), x, -202, 5, 21, 4.1, 2.9)
 
+        self.chute_and_hook()
+
+    def chute_and_hook(self):
+        p = self.fixed
         x, z, angle = -302, -213, -27
         p.wheel(x, z, [(16, 0), (16, 3), (14, 9), (11, 12)], 'grip')
         p.disc(x, z, 9, 12, 15, 'oxide')
@@ -830,15 +836,14 @@ class Panel:
             for z in (-194, -228):
                 self.screw(x, z, depth, 2.1)
 
-    def scope(self):
-        x, z = X_CENTER, BOTTOM+78
+    def scope(self, x=X_CENTER, z=BOTTOM+78):
         p = self.part('RadarScope_APQ159', (x, z, 0))
         # Step the face out far enough to see the upper bezel from eye height.
         face = 39
         p.block(x, z, 146, 145, 0, face-11, 'flat', 10, 2)
         p.block(x, z, 2*SCOPE_HALF_WIDTH, 150, face-11, face-4, 'rim', 8, 1.6)
         p.block(x, z, 149, 148, face-4, face, 'grip', 12, 1.3)
-        t = self.tiles['Scope'] = face_art('Scope', True)
+        t = self.tiles.setdefault('Scope', face_art('Scope', True))
         p.graphic(t, x, z, 118, 118, face+.2, 64)
         p.wheel(x, z, [(62, face), (62, face+4), (61, face+5), (58, face+5), (57.9, face+.1)],
                 'oxide', 56, False)
@@ -968,6 +973,9 @@ class Panel:
 
         ix, iz = x-98, z+35
         base.block(ix, z, 18, 4, 8, 34, 'rim', 1)
+        self.indexer(ix, iz)
+
+    def indexer(self, ix, iz):
         p = self.part('AOA_Indexer', (ix, iz, 0))
         p.block(ix, iz, 21, 66, 8, 38, 'grip', 4)
         for offset, state, color in ((18, 'slow', 'green'), (0, 'onspeed', 'amber'), (-18, 'fast', 'red')):
@@ -1008,7 +1016,7 @@ def batch_static(root):
         active.name = name
 
 
-def build_front_main_panel(parent=None, *, batch=True):
+def build_front_main_panel(parent=None, *, batch=True, repeater=None):
     """Return an assembly root in the design-eye frame for standalone or P-11 builds."""
     root = bpy.data.objects.new('F5E_FrontMainPanel', None)
     bpy.context.collection.objects.link(root)
@@ -1024,7 +1032,11 @@ def build_front_main_panel(parent=None, *, batch=True):
     panel.upper_housing()
     panel.glass()
     # The standby compass belongs to the separate windscreen bow.
+    if repeater:
+        repeater(panel)
     atlas(panel.tiles, materials['print'])
+    if repeater:
+        repeater(panel, emit=True)
     for part in panel.parts:
         obj = part.emit(root, materials)
         if part in panel.bindings:

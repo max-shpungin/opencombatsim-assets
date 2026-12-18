@@ -110,7 +110,7 @@ def assembly_tessellation(g):
         return loft_station_profiles(*args, **kw)
 
     def turned(parent, name, center, profile, mat, basis=UP, n=40, bore=False, tooth=0, tile=None):
-        sides = 32 if tooth else 24 if profile[0][0] > 10 else 16 if profile[0][0] >= 6 else 12
+        sides = 16 if name.startswith("Breaker") else 32 if tooth else 24 if profile[0][0] > 10 else 16 if profile[0][0] >= 6 else 12
         return original_turn(parent, name, center, profile, mat, basis, min(n, sides), bore, tooth, tile)
 
     def lip(parent, center, r, inner, h, mat, basis=UP, n=32):
@@ -216,23 +216,25 @@ def build_quadrant(g):
     return count
 
 def map_atlas(g, name):
-    # AO, roughness and metalness vary slowly. Average these in linear
-    # space while retaining every texel of the legends and relief normals.
+    # Average ORM in linear space. Resolve supersampled legends and relief
+    # to the 2048-pixel export limit, leaving smaller sheets at native size.
     color, orm, normal = g.ATLAS
     packed = orm.reshape(g.SIZE//2, 2, g.SIZE//2, 2, 3).mean((1, 3), dtype=np.float32)
     packed[:, :, 0] = 255 - 4 * np.rint((255-packed[:, :, 0])/4)
-    if name == "Console":
+    if g.SIZE > 2048:
         # Filter the linear tangent vectors, then renormalize, never gamma-correct.
         half = g.SIZE//2
         vectors = normal.reshape(half, 2, half, 2, 3).mean((1, 3), dtype=np.float32) - 127.5
         vectors /= np.maximum(np.linalg.norm(vectors, axis=2, keepdims=True), 1e-6)
         normal = np.rint(127.5 + 127.5*vectors).astype(np.uint8)
+        color = np.rint(color.reshape(half, 2, half, 2, 3).mean((1, 3))).astype(np.uint8)
     g.map_materials([g.INK], name, color, packed, normal)
 
 
 class Atlas:
     """Four strips in one shared set of base colour, ORM and normal images."""
-    def __init__(self, g):
+    def __init__(self, g, name="Console"):
+        self.name = name
         self.g = g
         self.lenses = []
         g.SIZE = 4096
@@ -240,7 +242,7 @@ class Atlas:
         g.ATLAS[0], g.ATLAS[1], g.ATLAS[2] = g.BLACK, (255, 149, 6), (128, 128, 255)
         g.INK = g.plain("Console engraved faces", (1, 1, 1), 1, 1)
         self.strips = dict(right=[0, 0, 738, 4096, 4.65], left=[738, 0, 1640, 4096, 5.75],
-                           upper=[1640, 0, 4096, 1500, 6.5], center=[1640, 1500, 2780, 4096, 7.4],
+                           upper=[1640, 0, 4096, 1500, 6.5], center=[1640, 1500, 2780, 4096, 7.1],
                            lower=[2780, 1500, 4096, 4096, 7.1])
         self.slot = self.tile("lower", 12, 12, (86, 89, 93), .38, .68)
         s = self.slot
@@ -256,7 +258,7 @@ class Atlas:
         return self.g.Tile(left, top, width, height, density, color, rough, metal)
 
     def finish(self):
-        map_atlas(self.g, "Console")
+        map_atlas(self.g, self.name)
         # Copies share the same three image resources. Each tile still has
         # its own material instance so clients can set emission independently.
         for obj in self.lenses:
@@ -876,10 +878,17 @@ def breakers(p, title, rows, cols):
     for j, y in enumerate(np.linspace(p.h/2-24, -p.h/2+12, rows)):
         for i, x in enumerate(np.linspace(-49, 49, cols)):
             p.seat(x, y, 6.2)
-            g.turn(p.root, "Breaker", (x, y, 0), [(6.3, 0), (6, 4), (4.6, 4.5), (4.6, 13)],
-                   g.CAP, n=8)
+            # One turned button, with a bright reset band below the black crown.
+            button = g.turn(p.root, "Breaker", (x, y, 0),
+                            [(6.3, 0), (6, 3.3), (4.45, 3.8), (4.45, 6), (4.9, 10.6),
+                             (4.35, 11.2)], g.CAP, n=16)
+            button.data.materials.append(g.GRAPHITE)
+            button.data.materials.append(g.BONE)
+            for face in button.data.polygons:
+                face.material_index = 1 if face.center.z < .0038 else 2 if face.center.z < .006 else 0
             p.ring(x, y, 6.95, .42)
-            p.label(f"{j*cols+i+1:02}", x+10, y, 2.6)
+            offset = (-14 if i==cols-1 else 14) if cols==3 else 11.5
+            p.label(f"{j*cols+i+1:02}", x+offset, y, 3.1)
     p.finish()
 
 
@@ -888,8 +897,8 @@ def consoles(atlas):
     pitch = g.STD["panels_dzus_ms25212"]["ms25212_type_i"]["dzus_vertical_pitch_mm"]
     deck = THROTTLE_QUADRANT_ORIGIN_M[2]/MM-75.4
     rail_top = CONSOLE_TOP_Z_M/MM
-    front = THROTTLE_QUADRANT_ORIGIN_M[1]/MM + (11+12)*pitch
-    length = 86*pitch
+    front = THROTTLE_QUADRANT_ORIGIN_M[1]/MM + (11+4)*pitch
+    length = 78*pitch
     width = CONSOLE_RAIL_WIDTH_M/MM
     for side, x in (("left", CONSOLE_LEFT_X_M), ("right", CONSOLE_RIGHT_X_M)):
         base = g.pivot("Console_"+side, None, (x/MM, front-length/2, rail_top))
@@ -907,14 +916,10 @@ def consoles(atlas):
             return Panel(atlas, side, name, (x/MM, y+units*pitch/2, deck), units, light=light)
 
         if side == "left":
-            p = next_panel("Forward stowage", 12, True)
-            p.box(0, 0, 1, 109, 96, 2, g.TUB, .95)
-            p.box(0, 1, 2.4, 93, 74, 2, g.DARK, .85)
-            p.box(0, 1, 3.5, 89, 70, 2, g.TUB, .88)
-            for u in (-32, 32):
-                p.box(u, 39, 5, 17, 6, 6, g.GRAPHITE, 1.2)
-            p.box(0, -27, 6, 24, 14, 5, g.NICKEL, 1.1)
-            p.box(0, -27, 9, 15, 3, 3, g.DARK)
+            p = next_panel("Forward stowage", 4, True)
+            p.box(0, 0, 1, 109, 30, 2, g.DARK, .95)
+            p.box(0, 0, 2.4, 105, 27, 2, g.TUB, .85)
+            p.box(0, -5, 4, 23, 7, 3, g.NICKEL, 1)
             p.finish()
             y -= 23*pitch  # mounting tray, original P-02 half-pitch offset
             p = next_panel("Nose strut", 3)
@@ -1049,12 +1054,12 @@ def consoles(atlas):
                 p.label(label, u, v-20, 3.1)
             p.line(21, -74, 21, 63)
             p.finish()
-            p = next_panel("Map case", 21, True)
+            p = next_panel("Map case", 13, True)
             for u in (-52, 52):
-                p.box(u, 0, 2, 6, 166, 5, g.TUB, 1.7)
-            p.box(0, 45, 1.1, 70, 54, 2.2, g.DARK, .8)
-            p.box(0, 45, 2.3, 64, 48, 2, g.TUB, .8)
-            p.box(0, 26, 5, 28, 5, 6, g.GRAPHITE, .95)
+                p.box(u, 0, 2, 6, 108, 5, g.TUB, 1.7)
+            p.box(0, 22, 1.1, 70, 54, 2.2, g.DARK, .8)
+            p.box(0, 22, 2.3, 64, 48, 2, g.TUB, .8)
+            p.box(0, 3, 5, 28, 5, 6, g.GRAPHITE, .95)
             p.label("MAP CASE", 0, -26, 7)
             p.label("NO STEP", 0, -46, 5)
             p.finish()
@@ -1214,10 +1219,25 @@ def pedestal(atlas):
     pitch = g.STD["panels_dzus_ms25212"]["ms25212_type_i"]["dzus_vertical_pitch_mm"]
     support = g.pivot("Center pedestal", None, origin)
     support.rotation_euler.x = radians(angle)
-    height = 34*pitch
+    height = 37*pitch
     g.block(support, "Pedestal body", (0, top-height/2, -55), (146, height, 95.8), g.TUB, 3)
     for u in (-73.4, 73.4):
         g.block(support, "Pedestal rail", (u, top-height/2, -7), (2.3, height, 13), g.DARK, .84)
+    # The sloping radio rack bears on a folded plinth between the heel pans.
+    frame = g.pivot("Pedestal frame", None, (0, 0, 0))
+    for sign in (-1, 1):
+        g.plate(frame, "Rack skirt", (sign*72, 0, 0),
+                [(492,-852),(492,-762),(583,-399),(710,-399),(710,-852)],
+                4, g.TUB, 1, g.SIDE)
+        g.block(frame, "Foot flange", (sign*76,600,-849), (14,224,9), g.DARK, 1)
+    g.block(frame, "Floor boot", (0,545,-801), (143,109,106), g.TUB, 3)
+    g.block(frame, "Upper saddle", (0,649,-409), (150,132,23), g.DARK, 2)
+    g.block(frame, "Scope collar", (0,647,-399), (155,127,5), g.SATIN, 1)
+    for sign in (-1,1):
+        for v in (596,634):
+            g.screw(frame, (sign*66, v, -396.5), UP, sign*23, 2.8)
+        for v in (517,675):
+            g.screw(frame, (sign*77, v, -844.5), UP, sign*29, 3)
     y = top
 
     def row(name, units, light=False):
@@ -1296,13 +1316,26 @@ def pedestal(atlas):
         p.line(39+v.x*12, -16+v.y*12, 39+v.x*15, -16+v.y*15, .9)
         p.label(text, 39+v.x*20, -16+v.y*20, 2.55)
     p.finish()
+    p = row("Transfer", 3)
+    p.label("INTERCOM", -40, 8, 3)
+    p.toggle(-41, -3, key="intercom_sw")
+    for u,word in ((-7, "COMM"), (20, "RADAR"), (47, "NAV")):
+        p.label(word, u, 8, 2.75)
+        p.toggle(u, -3, key="transfer_"+word.lower()+"_sw")
+    p.finish()
     p = row("Rudder adjustment", 5, True)
     p.label("RUDDER PEDAL ADJ", 0, 15, 3.6)
-    p.box(0, -3, 3, 71, 21, 6, g.GRAPHITE, 2)
-    pull = press(g.pivot("Rudder pull", p.root, (0, -3, 0)),
+    p.box(0, -2, 1.1, 78, 22, 2.2, g.DARK, 1)
+    p.box(0, -2, 2.3, 73, 18, .4, g.VOID, .18)
+    pull = press(g.pivot("Rudder pull", p.root, (0, -2, 0)),
                  "rudder_pedal_adjust", "axis_mechanical", 10)
-    g.turn(pull, "Stem", (0, 0, 0), [(6, 0), (6, 22)], g.STEEL, n=12)
-    g.block(pull, "Crossbar", (0, 0, 24), (52, 14, 10), g.CAP, 3.5)
+    g.turn(pull, "Stem", (0, 0, 0), [(4.6, -9), (4.6, 12), (7, 15)], g.STEEL, n=12)
+    # Radiused end caps and a shallow finger scallop on either side of the boss.
+    rings = [[Vector((x, r*cos(a), 17+offset+.77*r*sin(a)))*MM
+              for a in np.arange(12)*np.pi/6] for x,r,offset in
+             [(-31,3,0),(-30,6,0),(-26,7,0),(-14,5.8,1),(0,8.2,-2),
+              (14,5.8,1),(26,7,0),(30,6,0),(31,3,0)]]
+    loft_station_profiles("Cast T pull", rings, parent=pull, material=g.CAP, subd_levels=1)
     p.finish()
     breakers(row("Pedestal breakers", 10), "28 VOLT DC", 4, 3)
     assert abs(y-top+height) < .001
@@ -1378,7 +1411,7 @@ def batch_fixed(g, required):
     print(f"Preserved {len(controls)} complete pivot transforms and {len(required)} mating surfaces.")
 
 
-def build_front_consoles_pedestal(scratch, parent=None, preset="assembly"):
+def build_front_consoles_pedestal(scratch, parent=None, preset="assembly", tandem=None):
     """Add this module to an existing cockpit, preserving the caller's scene."""
     window = bpy.context.window
     destination = window.scene
@@ -1396,8 +1429,11 @@ def build_front_consoles_pedestal(scratch, parent=None, preset="assembly"):
         pedestal(atlas)
         atlas.finish()
         g.consolidate()
+        if tandem:
+            tandem(g, workspace)
         card = REPO / "prototypes/p09_f5e_front_consoles_vertical_pedestal/asset_manifest.toml"
-        batch_fixed(g, set(tomllib.loads(card.read_text("utf8"))["required_node_names"]))
+        if not tandem:
+            batch_fixed(g, set(tomllib.loads(card.read_text("utf8"))["required_node_names"]))
         objects = list(workspace.objects)
         for obj in objects:
             destination.collection.objects.link(obj)

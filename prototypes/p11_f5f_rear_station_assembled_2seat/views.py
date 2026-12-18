@@ -1,0 +1,38 @@
+"""Matched camera stations in Blender mm, with vertical fields of view.
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+"""
+VIEWS = {
+    'pilot': ('Seat 0', (0,0,0), (0,668,-300), 56),
+    'wso': ('Seat 1', (0,-1430,130), (0,-762,-173), 56),
+    'hero': ('Tandem', (1720,1140,1280), (0,-260,-216), 52),
+    'canopy': ('Clamshell', (-3260,-340,1070), (0,-257,352), 50),
+    'groove': ('Normal relief', (-345,652.5,-294.5), (-345,712.5,-294.5), 50),
+    'arch': ('Glare arch', (-1100,-970,700), (0,-560,24), 54),
+    'chute': ('Flaps & chute', (-238,510,-133), (-321,692,-195), 52),
+    'saddle': ('Pedestal', (-247,303,-414), (0,605,-593), 56),
+    'fuel': ('Fuel shutoff', (-246,419,-390), (-349,669,-560), 52),
+    'batt': ('Electrical', (241,423,-380), (349,676,-552), 52),
+    'radio': ('ARC-164', (-26,330,-429), (0,569,-500), 54),
+    'pull': ('Pedal adjust', (-4,322,-611), (0,515,-673), 54),
+    'web': ('Siderail', (-102,477,-599), (-290,397,-705), 55),
+    'floor': ('Heel pan', (142,389,-563), (162,661,-826), 55),
+    'placard': ('Canopy lever', (196,338,-263), (435,431,-376), 56),
+    'card': ('Compass card', (-302,101,-300), (-435,94,-327), 52),
+    'striker': ('Striker', (306,184,-315), (430,248,-274), 50),
+    'rear_left': ('Overrides', (-169,-1006,-241), (-223,-750,-337), 54),
+    'rear_right': ('Systems', (203,-1050,-183), (257,-746,-347), 54),
+    'repeat': ('APQ-159', (14,-1035,-62), (82,-756,-138), 55),
+    'gear': ('Rear gear', (-197,-1020,-94), (-319,-747,-153), 52),
+    'power': ('Twin J85', (-138,-1247,12), (-352,-1077,-282), 54),
+    'left': ('Rear port', (-146,-1386,66), (-336,-1240,-356), 58),
+    'right': ('Rear starboard', (132,-1436,60), (365,-1250,-351), 58),
+    'pedestal': ('Sequence', (188,-1140,-271), (15,-877,-408), 55),
+    'pedals': ('Pedals', (-180,-1010,-421), (-175,-599,-589), 55),
+    'aft_pull': ('Rear adjust', (26,-1090,-478), (0,-915,-543), 54),
+    'aft_web': ('Rear siderail', (102,-953,-469), (290,-1033,-575), 55),
+    'aft_chute': ('Rear chute', (-238,-920,-3), (-321,-738,-65), 52),
+    'lever': ('Rear lever', (164,-1123,-110), (428,-982,-236), 52),
+    'grip': ('Rear B-8', (52,-1347,-187), (0,-1153,-304), 54),
+    'seat': ('Rear seat', (-32,-801,68), (0,-1460,-230), 58),
+}
+PAIRS = ('pilot','wso','hero','groove')

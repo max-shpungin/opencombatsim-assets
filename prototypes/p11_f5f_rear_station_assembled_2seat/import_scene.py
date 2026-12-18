@@ -1,0 +1,149 @@
+"""Run inside the content-only UE editor. Audit actual imported components.
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+"""
+import hashlib
+import json
+import math
+from pathlib import Path
+import struct
+import sys
+import uuid
+import unreal as ue
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE/'_renders'
+sys.dont_write_bytecode = True
+sys.path[:0] = [str(HERE),str(HERE.parent/'ue5_harness')]
+from capture import export_png
+from views import VIEWS, PAIRS
+
+actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
+world = ue.get_editor_subsystem(ue.UnrealEditorSubsystem).get_editor_world()
+editor = ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
+source = HERE/'f5f_2seat.glb'
+raw = source.read_bytes()
+doc = json.loads(raw[20:20+struct.unpack_from('<I',raw,12)[0]])
+
+
+def position(v):
+    return [round(i,6) for i in (v.x,v.y,v.z)]
+
+
+def cm(p):
+    x,y,z = p
+    return ue.Vector(y/10,x/10,z/10)
+
+
+def render():
+    for vector,energy,rgb,spec in [
+        ((460,-320,840),1.92,(1.,.96,.89),1.),
+        ((-650,-850,150),.72,(.85,.92,1.),.15),
+        ((-400,350,-650),.51,(.8,.87,1.),0.)]:
+        rot = ue.MathLibrary.find_look_at_rotation(cm(vector),ue.Vector())
+        a = actors.spawn_actor_from_class(ue.DirectionalLight,ue.Vector(),rot,transient=True)
+        light = a.get_component_by_class(ue.DirectionalLightComponent)
+        light.set_mobility(ue.ComponentMobility.MOVABLE)
+        light.set_intensity(energy)
+        light.set_light_color(ue.LinearColor(*rgb,1.))
+        light.set_specular_scale(spec)
+        light.set_cast_shadows(False)
+    camera = actors.spawn_actor_from_class(ue.SceneCapture2D,ue.Vector(),transient=True)
+    lens = camera.get_component_by_class(ue.SceneCaptureComponent2D)
+    lens.capture_every_frame = lens.capture_on_movement = False
+    lens.capture_source = ue.SceneCaptureSource.SCS_FINAL_COLOR_LDR
+    target = ue.RenderingLibrary.create_render_target2d(world,1200,800,ue.TextureRenderTargetFormat.RTF_RGBA8_SRGB)
+    lens.texture_target = target
+    ue.SystemLibrary.execute_console_command(world,'r.Tonemapper.Quality 2')
+    ue.AutomationLibrary.finish_loading_before_screenshot()
+    for key in PAIRS:
+        _,eye,aim,fov = VIEWS[key]
+        lens.fov_angle = math.degrees(2*math.atan(1.5*math.tan(math.radians(fov/2))))
+        rot = ue.MathLibrary.find_look_at_rotation(cm(eye),cm(aim))
+        camera.set_actor_location_and_rotation(cm(eye),rot,False,True)
+        lens.capture_scene()
+        ue.RenderingLibrary.read_render_target_pixel(world,target,0,0)
+        ue.AutomationLibrary.finish_loading_before_screenshot()
+        lens.capture_scene()
+        export_png(world,target,OUT/f'ue_{key}.png')
+    ue.RenderingLibrary.release_render_target2d(target)
+
+
+def audit():
+    manager = ue.InterchangeManager.get_interchange_manager_scripted()
+    params = ue.ImportAssetParameters()
+    params.is_automated = True
+    before = set(actors.get_all_level_actors())
+    dest = '/Game/P11/Run_'+uuid.uuid4().hex[:10]
+    if not manager.import_scene(dest,manager.create_source_data(str(source)),params):
+        raise RuntimeError('Interchange ImportScene failed')
+    ue.AutomationLibrary.finish_loading_before_screenshot()
+    components = {a.get_actor_label():a.get_component_by_class(ue.SceneComponent)
+                  for a in actors.get_all_level_actors() if a not in before}
+    for c in components.values():
+        c.set_mobility(ue.ComponentMobility.MOVABLE)
+    components['Scene'].set_relative_rotation(ue.Rotator(yaw=90),False,True)
+    nodes = doc['nodes']
+    names = [n['name'] for n in nodes]
+    parents = {names[i]:names[j] for j,n in enumerate(nodes) for i in n.get('children',[])}
+    errors,bindings,normals,eyes,slots,distances = [],{}, {}, {}, {}, []
+    for n in nodes:
+        key = n['name']
+        c = components.get(key)
+        if not c:
+            errors.append([key,'missing'])
+            continue
+        if c.get_attach_parent()!=components.get(parents.get(key,'Scene')):
+            errors.append([key,'parent'])
+        x,y,z = n.get('translation',[0,0,0])
+        drift = math.dist(position(c.relative_location),[100*x,100*z,100*y])
+        distances.append(drift)
+        if drift>.001 or position(c.relative_scale3d)!=[1,1,1]:
+            errors.append([key,'scale or translation',drift])
+        if key in ('Shell_Front','Shell_Rear'):
+            eyes[key] = position(c.get_world_location())
+        expected = n.get('extras',{})
+        if 'ocs_control_id' in expected:
+            user = c.get_asset_user_data_of_class(ue.InterchangeUserData)
+            fields = {str(k):str(v) for k,v in user.get_editor_property('metadata').items()} if user else {}
+            actual = {}
+            for tag in ('ocs_control_id','ocs_control_kind','ocs_seat_id','ocs_sound_profile'):
+                value = fields.get(tag)
+                if tag=='ocs_seat_id' and value is not None:
+                    value = float(value)
+                actual[tag] = value
+                if value!=expected[tag]:
+                    errors.append([key,tag,value,expected[tag]])
+            bindings[key] = actual
+        if not isinstance(c,ue.StaticMeshComponent):
+            if 'mesh' in n:
+                errors.append([key,'missing mesh'])
+            continue
+        mesh = c.static_mesh
+        options = editor.get_nanite_settings(mesh)
+        if options.enabled:
+            options.enabled = False
+            editor.set_nanite_settings(mesh,options,True)
+        for i in range(c.get_num_materials()):
+            mat = c.get_material(i)
+            if not mat:
+                errors.append([key,'missing material',i])
+                continue
+            if key=='OpticalSight_CombinerGlass':
+                slots[i] = mat.get_name()
+            if isinstance(mat,ue.MaterialInstanceConstant):
+                for param in mat.get_editor_property('texture_parameter_values'):
+                    tex = param.parameter_value
+                    if tex and tex.get_editor_property('compression_settings')==ue.TextureCompressionSettings.TC_NORMALMAP:
+                        normals[tex.get_name()] = dict(flip_green=tex.get_editor_property('flip_green_channel'),
+                                                       srgb=tex.get_editor_property('srgb'))
+    report = dict(engine=ue.SystemLibrary.get_engine_version(),sha256=hashlib.sha256(raw).hexdigest(),
+                  method='InterchangeManager.import_scene',actors=len(components),source_nodes=len(nodes),
+                  errors=errors,bindings=bindings,normal_maps=normals,combiner_materials=slots,
+                  design_eye_uu=eyes,max_translation_error_uu=max(distances),uu_per_m=100,
+                  frame='Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y).')
+    (OUT/'editor.json').write_text(json.dumps(report,indent=2))
+    ue.log('F2 audit '+str(len(errors))+' errors '+str(errors[:4]))
+    render()
+
+
+audit()
