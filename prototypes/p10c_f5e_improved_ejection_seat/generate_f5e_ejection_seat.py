@@ -88,11 +88,15 @@ def joints(body):
     surface = tree(pts,faces)
     hits = Counter()
     pairs = set()
+    wrapped = set()
     for a,b in surface.overlap(surface):
         if b<=a or not set(faces[a]).isdisjoint(faces[b]):
             continue
         if tags[a]!=tags[b]:
-            pairs.add(tuple(sorted((tags[a],tags[b]))))
+            pair = tuple(sorted((tags[a],tags[b])))
+            pairs.add(pair)
+            if pair[0].endswith(' roller') and pair[1].endswith(' webbing'):
+                wrapped.add((pair[0],islands[a] if tags[a]==pair[0] else islands[b]))
         if islands[a]==islands[b]:
             hits[tags[a]] += 1
         roots[root(islands[a])] = root(islands[b])
@@ -103,9 +107,23 @@ def joints(body):
     assert not hits,(body.name,'self-crossing shell',hits)
     if not body.control:
         separated = [('arm upholstery','oxygen'),('arm upholstery','grip cradle'),
+                     ('arm upholstery','elbow shield'),('Nomex cushion','oxygen'),
+                     ('Nomex cushion','shoulder webbing'),('elbow shield','lap webbing'),
+                     ('Nomex cushion','lap catch'),('Nomex cushion','shoulder tangs'),
                      ('anti G','catapult channels'),('Nomex cushion','lap webbing'),
-                     ('Nomex cushion','elbow shield'),('lumbar','shoulder webbing')]
+                     ('Nomex cushion','elbow shield'),('lumbar','shoulder webbing'),
+                     ('Koch releases','shoulder webbing'),('shoulder tangs','shoulder webbing'),
+                     ('lap catch','lap webbing'),('hip','lap webbing')]
         assert not pairs.intersection(separated),pairs.intersection(separated)
+        engaged = {('arm gasket','arm upholstery'),('arm gasket','elbow shield'),
+                   ('lap catch','shoulder tangs'),('elbow shield','hip')}
+        assert engaged<=pairs,('missing seat fitting contact',engaged-pairs)
+        # Check each of the ten rollers separately so contact on one side
+        # cannot mask a floating loop on the opposite side.
+        bearings = Counter(tag for tag,_ in wrapped)
+        assert bearings=={'Koch releases roller':4,'shoulder tangs roller':2,
+                          'lap catch roller':2,'hip roller':2},bearings
+        print('10 webbing loops seated on rollers, clear of slot walls',flush=True)
 
 
 def pose(b,f):
@@ -266,6 +284,7 @@ def main():
     rear = build_improved_ejection_seat(seat_id=1,detail='assembly')
     low = sizes(rear)
     assert rear.material==hero.material and len(bpy.data.images)==3
+    assert all(tuple(image.size)==(2048,2048) for image in bpy.data.images)
     assert (rear.root.location-hero.root.location-Vector(DESIGN_EYE_REAR_M)).length<1e-6
     neighbors = obstacles()
     for rig in (hero,rear):
@@ -275,7 +294,7 @@ def main():
         # Exercise both detail levels in the installed front-station envelope.
         clearance(rig,neighbors)
     assert high==tris and tris<=SPEC['max_triangles'] and size<=SPEC['max_file_bytes']
-    assert 18000<=low<=20000
+    assert size<=2_200_000 and 18000<=low<=20000
 
 
 if __name__=='__main__':

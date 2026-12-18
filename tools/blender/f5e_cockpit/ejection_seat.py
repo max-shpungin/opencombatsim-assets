@@ -2,7 +2,7 @@
 
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 """
-from math import cos, sin, pi, tau, radians, sqrt, hypot
+from math import cos, sin, pi, tau, radians, sqrt, hypot, exp
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,6 +11,7 @@ import bmesh
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import delaunay_2d_cdt
 from . import DESIGN_EYE_FRONT_M, DESIGN_EYE_REAR_M, SEAT_SRP_FRONT_M
 from ocs_loft import loft_station_profiles
 from ocs_mil_std import load_mil_std_specs
@@ -27,7 +28,7 @@ PAD = 16
 TILES = {
     'nomex': (0,0,1024,1024), 'black': (1024,0,512,1024), 'gull': (1536,0,512,1024),
     'hide': (0,1024,640,512), 'web': (640,1024,384,1024),
-    'steel': (1024,1024,512,512), 'hose': (1536,1024,512,512),
+    'steel': (1024,1024,512,384), 'knurl': (1024,1408,512,128), 'hose': (1536,1024,512,512),
     'stripe': (0,1536,640,192), 'danger': (0,1728,320,320), 'lock': (320,1728,320,320),
     'adjust': (1024,1536,384,512), 'plate': (1408,1536,640,272),
     'screw': (1408,1808,160,160), 'stud': (1568,1808,160,160),
@@ -38,6 +39,7 @@ COAT = {
     'nomex': ((111,109,76),.86,0), 'black': ((38,41,44),.62,.09),
     'gull': ((90,96,101),.62,.08), 'steel': ((168,173,176),.31,.84),
     'hide': ((31,33,38),.52,.015), 'web': ((110,121,103),.79,0),
+    'knurl': ((77,83,87),.39,.68),
     'hose': ((54,67,58),.56,0), 'bronze': ((158,130,78),.36,.77),
     'stripe': ((238,176,29),.47,.04), 'welt': ((51,51,45),.73,0),
 }
@@ -65,20 +67,12 @@ def paint(key, w, h):
 
     if key in ('nomex','web','hide','welt'):
         if key=='nomex':
-            # Alternating over/under warp and fill, broken by bias creases.
+            # The thread draft is continuous. Tension and compression are in the loft.
             warp,fill = np.cos(tau*x/4),np.cos(tau*y/4)
             twill = np.cos(tau*(x-y)/8)
             yarn = (warp+fill)*.46+.33*twill
             field = np.round(yarn*11+noise(4,12)*2)*1.
             relief = yarn*.12
-            for ox,oy,dx,dy,length in [(43,230,1,.24,180),(975,295,-1,.45,171),
-                    (8,758,1,-.31,140),(840,970,-.48,-1,155),(218,15,.25,1,145),
-                    (659,905,.53,-1,100),(290,922,-.38,-1,142)]:
-                s = (x-ox)*dx+(y-oy)*dy
-                t = (x-ox)*dy-(y-oy)*dx+.0009*s*s
-                groove = np.exp(-(s/length)**2)*(np.exp(-(t/9)**2)-.38*np.exp(-((t-14)/13)**2))
-                field -= np.rint(groove*21)
-                relief -= groove*1.65
             ao -= .17*np.exp(-((v-.075)/.135)**2)
         elif key=='web':
             braid = np.cos(tau*x/6)+.6*np.cos(tau*(x+y)/12)+.4*np.sin(tau*y/4)
@@ -94,9 +88,19 @@ def paint(key, w, h):
             field = grain+np.rint(1.5*noise(3,8))
             relief = grain*.016
         else:
-            thread = (abs(v-.75)<.074)&(x%12<8)
-            field += thread*84
-            relief += .24*thread
+            # Two separately guarded rows with the thread set in a sunken
+            # channel. The top half is leather, the bottom is olive canvas.
+            leather = v<.5
+            color[leather] = (32,34,38)
+            color[~leather] = (81,81,56)
+            t = (v%0.5-.25)*h
+            slot = np.exp(-(t/4.3)**2)
+            dx = np.maximum(0,abs((x+.5)%12-6)-2.65)
+            thread = np.clip(1.8-np.hypot(dx,t),0,1)
+            field = -6*slot+thread*np.where(leather,46,49)
+            color[~leather,2] -= thread[~leather]*10
+            relief = .21*np.cos(t*.24)-.66*slot+.41*thread
+            ao -= .26*slot*(1-.8*thread)
     elif key in ('gull','black','steel','bronze'):
         satin = key in ('steel','bronze')
         grain = np.rint(noise(8,4)*1.5+1.75*noise(4,8))
@@ -119,6 +123,12 @@ def paint(key, w, h):
         color += coverage[:,:,None]*(np.array([26,25,23])-color)
         relief = .035*np.cos(tau*y/8)
         field = np.rint(noise(8,8)*3)
+    elif key=='knurl':
+        crown = np.minimum(1,np.minimum(v,1-v)*10)
+        cuts = np.minimum(np.cos(tau*(x+y*.6)/8),np.cos(tau*(x-y*.6)/8))
+        relief = crown*(1.4+.63*cuts)
+        field = crown*(9+13*cuts)-12
+        ao -= .18*(1-crown)
     elif key=='hose':
         ridge = np.cos(tau*y*16/h)
         field = 11*ridge+1.7*np.cos(tau*x/6)
@@ -265,7 +275,7 @@ class Batch:
             coords = [(1-u,v) for u,v in coords]
         self.face(row,key,coords,smooth)
 
-    def loft(self,rows,key,*,bottom=None,top=None,coords=None,sides=None,soft=False,loop=False):
+    def loft(self,rows,key,*,bottom=None,top=None,coords=None,sides=None,soft=False,loop=False,open_top=False):
         rings = []
         for row in rows:
             rings.append(list(range(len(self.points),len(self.points)+len(row))))
@@ -285,7 +295,8 @@ class Batch:
                 self.face([a[i],a[k],b[k],b[i]],tile,tex)
         if not loop:
             self.cap(rings[0][::-1],bottom or key,soft)
-            self.cap(rings[-1],top or key,soft)
+            if not open_top:
+                self.cap(rings[-1],top or key,soft)
         return rings
 
     def lathe(self,p,axis,rz,key='steel',n=None,top=None,sides=None):
@@ -293,18 +304,35 @@ class Batch:
         axis = axis.normalized()
         q = Z.rotation_difference(axis)
         rays = [q@Vector((cos(i*tau/n),sin(i*tau/n),0)) for i in range(n)]
+        first = len(self.info)
         self.loft([[Vector(p)+axis*z+rad*r for rad in rays] for r,z in rz],key,
                   top=top,sides=sides)
+        if n==6:
+            for i in range(first,len(self.info)):
+                tag,_,coords = self.info[i]
+                self.info[i] = (tag,False,coords)
 
     def peg(self,p,axis,r,d,key='steel',n=None):
         self.lathe(p,axis,[(r,0),(r,d)],key,n)
 
     def stud(self,p,axis,r=4,key='stud'):
         if key=='screw':
-            self.lathe(p,axis,[(r,-.45),(r*.92,.72)],'black',16,top=key)
+            # The painted annulus and recessed drive are in the normal map.
+            # Taper the buried shank to one point inside the mating face.
+            q = Z.rotation_difference(axis)
+            first = len(self.points)
+            self.points.append(Vector(p)-axis*.62)
+            n = self.res(12,10) if r<=3.7 else self.res(16,12)
+            for i in range(n):
+                a = i*tau/n
+                self.points.append(Vector(p)+q@Vector((r*cos(a),r*sin(a),.24)))
+            self.cap(list(range(first+1,first+1+n)),key)
+            for i in range(n):
+                self.face([first,first+1+(i+1)%n,first+1+i],'black',
+                          [(.5,.25),((i+1)/n,.75),(i/n,.75)])
             return
         # A shallow convex lens, countersunk rim and normal-baked crown.
-        n = self.res(14,12)
+        n = self.res(12,9)
         q = Z.rotation_difference(axis)
         start = len(self.points)
         self.points.extend([Vector(p)+axis*.9,Vector(p)-axis*.83])
@@ -322,12 +350,12 @@ class Batch:
         """Place a panel from its outer face. u cross v points outwards."""
         c,n = Vector(c),u.cross(v)
         cuts = [(0,depth),(0,0)] if not bevel else [
-            (bevel,depth),(0,depth-bevel),(0,bevel),(bevel,0)]
+            (0,depth),(0,bevel),(bevel,0)]
         self.loft([[c+x*u+y*v-z*n for x,y in inset(poly,d)] for d,z in cuts],
                   key,top=top)
 
     def pad(self,c,u,v,w,h,r,d,key='gull',bevel=0,top=None):
-        self.panel(c,u,v,rounded(w,h,r,self.res(2,1)),d,key,bevel,top=top)
+        self.panel(c,u,v,rounded(w,h,r,1 if self.tag in ('catapult','catapult channels','back ribs','bucket','harness guides') else self.res(2,1)),d,key,bevel,top=top)
 
     def finish(self):
         root = self.parent is None
@@ -379,7 +407,13 @@ class Seat:
         return hi if self.hero else lo
 
 
-def stitched(b,rows,key,*,welt=None,cloth=False):
+def seam_uv(distance,leather):
+    width = min(1,max(1,round(distance/4))/24)
+    v = .75 if leather else .25
+    return [(0,v-.18),(width,v-.18),(width,v+.18),(0,v+.18)]
+
+
+def stitched(b,rows,key,*,welt=None):
     """Unroll each dress panel by meridian length and perimeter distance.
     Split the perimeter at seams to keep physical weave pitch on the crown."""
     mid = rows[len(rows)//2]
@@ -396,13 +430,11 @@ def stitched(b,rows,key,*,welt=None,cloth=False):
 
     def coords(i,j):
         if j==welt:
-            a = 0
-            e = min(1,max(1,round((around[i+1]-around[i])/8))/24)
-            return [(a,0),(e,0),(e,.5),(a,.5)]
+            return seam_uv(around[i+1]-around[i],True)
         def st(k,m):
             s = around[k]-around[strips[i]]
             t = along[k%n][m]
-            return s/410,t/(410 if cloth else span)
+            return s/410,t/span
         return [st(i,j),st(i+1,j),st(i+1,j+1),st(i,j+1)]
     b.loft(rows,key,coords=coords,sides=['welt' if i==welt else key for i in range(len(rows)-1)],
            soft=True)
@@ -421,29 +453,102 @@ def pan_outline(n):
     return points
 
 
+def nomex_crown(b):
+    """Develop the complete upper cover in one island. The final roll
+    shares its vertices, UVs and normals with the constrained crown grid."""
+    guide = pan_outline(b.res(4,3))
+    path = []
+    for a,d in zip(guide,guide[1:]+guide[:1]):
+        a,d = Vector(a),Vector(d)
+        steps = 1+int((d-a).length/b.res(35,54))
+        path.extend(a.lerp(d,i/steps) for i in range(steps))
+
+    def contour(x,y):
+        u = abs(x)
+        bowl = -7.5*exp(-(x/104)**2-((y-48)/96)**2)
+        thigh = 5.7*exp(-((u-135)/40)**2-((y-190)/69)**2)
+        # Compression fans out from the inner radii, tapering toward the
+        # thigh supports. The rear tuck is pulled toward the lumbar roll.
+        phase = u-85+.63*(y-186)
+        tuck = 1.45*sin((x+.37*y)/10)*exp(-((y+27)/26)**2)
+        pleat = 1.75*sin(phase/5)*exp(-((u-99)/36)**2-((y-168)/36)**2)
+        return bowl+thigh+tuck+pleat
+
+    def point(x,y,h,weight=1):
+        return (x,y,SRP.z+.039*y+h+weight*contour(x,y))
+
+    def chart(x,y):
+        return .5+x/410,.5+(y-110)/410
+
+    rows,charts = [],[]
+    # The third value is the developed offset, allowing for arc length
+    # on the nearly vertical part above the welt.
+    for d,h,flat in [(6,-28,0),(0,-21,0),(.7,-10,0),(-.6,-8,0),(-.6,-5,-10),
+                     (1,0,-5),(3.5,5,1),(8,9,7),(15,11,15)]:
+        rows.append([point(x,y,h,min(1,(h+28)/27)) for x,y in inset(path,d)])
+        charts.append([chart(x,y) for x,y in inset(path,flat)])
+    n = len(path)
+    arc = lengths(rows[3])
+    def coords(i,j):
+        k = (i+1)%n
+        if j==3:
+            return seam_uv(arc[i+1]-arc[i],False)
+        if j<3:
+            u = (arc[i]%300)/410
+            v = u+(arc[i+1]-arc[i])/410
+            return [(u,j*.024),(v,j*.024),(v,(j+1)*.024),(u,(j+1)*.024)]
+        return [charts[j][i],charts[j][k],charts[j+1][k],charts[j+1][i]]
+    rings = b.loft(rows,'nomex',coords=coords,
+                   sides=['nomex']*3+['welt']+['nomex']*4,open_top=True)
+
+    grid = [Vector(p[:2]) for p in rows[-1]]
+    pitch = b.res(21,29)
+    for y in range(-30,256,pitch):
+        for x in range(-163,166,pitch):
+            if y<155 or abs(x)>109:
+                grid.append(Vector((x,y)))
+    # Local extra density for the seam tension near the two inside corners.
+    for s in (-1,1):
+        for y in (138,149,158,166,176,188):
+            for x in range(66 if y<=158 else 94 if y<=166 else 106,119,9):
+                if min((p-Vector((s*x,y))).length for p in grid)>5:
+                    grid.append(Vector((s*x,y)))
+    boundary = [(i,(i+1)%n) for i in range(n)]
+    _,_,tris,indices,_,_ = delaunay_2d_cdt(grid,boundary,[],1,.001)
+    lookup = list(rings[-1])
+    for x,y in grid[n:]:
+        lookup.append(len(b.points))
+        b.points.append(Vector(point(x,y,11.55)))
+    for tri in tris:
+        ids = [indices[i][0] for i in tri]
+        b.face([lookup[i] for i in ids],'nomex',[chart(*grid[i]) for i in ids])
+
+
 def upholstery(b):
     b.tag = 'survival pan'
-    outline = pan_outline(b.res(5,4))
+    outline = pan_outline(b.res(3,2))
     def section(d,z):
         return [(x,y,SRP.z+z+.039*y) for x,y in inset(outline,d)]
     b.loft([section(d,z) for d,z in [(0,-62),(-3,-58),(-3,-45),(-1,-42)]],'gull')
     b.loft([section(d,z) for d,z in [(3,-42),(0,-38),(0,-30),(3,-27)]],'black')
     b.tag = 'Nomex cushion'
-    courses = [(6,-28),(1,-23),(-.5,-14),(.6,-9),(-.55,-7),(-.55,-4),
-               (.5,-2),(2,3),(6,7),(12,10),(18,11)]
-    rows = []
-    for d,z in courses:
-        rows.append([(x,y,h+1.4*sin(.048*y+.025*x)*sin(.071*x)*min(1,(z+28)/25))
-                     for x,y,h in section(d,z)])
-    stitched(b,rows,'nomex',welt=4,cloth=True)
+    nomex_crown(b)
     b.tag = 'lumbar'
     # Transverse pillow with a shallow valley across the spine.
     rows = []
-    for d in (26,18,10,4,0,3,10,19,29):
+    for d in (26,13,5,1,0,0,4,11,24):
         j = len(rows)
-        y = (-112,-105,-97,-85,-74,-59,-48,-40,-36)[j]
-        rows.append([(x,y-.12*z+19*(x/180)**2,-687+z-16*(x/180)**2)
-                     for x,z in rounded(374-2*d,161-2*d,43-d*.77,b.res(5,3))])
+        y = (-112,-98,-87,-72,-62,-59,-47,-40,-36)[j]
+        # Keep the long rolls within the 24-stitch repeat. Extra stations
+        # also carry the middle of the seam around the lumbar hollow.
+        outline = rounded(374-2*d,161-2*d,43-d*.77,b.res(3,2))
+        row = []
+        for a,q in zip(outline,outline[1:]+outline[:1]):
+            spans = 4 if abs(q[0]-a[0])>96 else 1
+            for i in range(spans):
+                x,z = Vector(a).lerp(Vector(q),i/spans)
+                row.append((x,y-.12*z+19*(x/180)**2,-687+z-16*(x/180)**2))
+        rows.append(row)
     stitched(b,rows,'hide',welt=4)
 
 
@@ -485,7 +590,7 @@ def frame(b):
         base = back(s*137,-485)
         b.pad(base-FWD*51,X,UP,57,658,9,28,'gull',3)
         b.pad(base-FWD*54,X,UP,34,640,7,5,'black',1.5)
-        b.lathe(base-FWD*54,UP,[(10,-312),(10,312)],'steel',b.res(16,12))
+        b.lathe(base-FWD*54,UP,[(10,-312),(10,312)],'steel',b.res(14,12))
         for a in (-288,0,287):
             b.pad(base-FWD*69+UP*a,X,UP,46,34,7,18,'gull',2)
             b.stud(base-FWD*69+UP*a,-FWD,5,'screw')
@@ -494,7 +599,7 @@ def frame(b):
     # Rear actuator, gland, telescopic inner tube and crosshead.
     p = back(0,-771)-47*FWD
     b.lathe(p,UP,[(20,0),(24,4),(24,304),(26,305),(26,327),(22,330),(17,330),
-                  (17,556),(20,557),(20,577)],'gull',b.res(24,16),
+                  (17,556),(20,557),(20,577)],'gull',b.res(14,12),
             sides=['steel','gull','black','black','steel','black','steel','black','gull'])
     for t in (28,273,574):
         b.pad(p+t*UP-27*FWD,X,UP,132,35,10,52,'black',4)
@@ -517,17 +622,26 @@ def frame(b):
             b.stud((s*250,y,z),s*X)
         for y,z in ((-103,-744),(-106,-612),(170,-752)):
             b.stud((s*252,y,z),s*X,6,'screw')
+        # Sample the actual elbow return rather than extrapolating a line
+        # through its shoulder. A recessed gasket sits on the metal. Only
+        # this bed enters the shield, the leather remains above the paint.
+        rail = profile[11:17][::-1]
+        def height(y):
+            for (a,h0),(d,h1) in zip(rail,rail[1:]):
+                if a<=y<=d:
+                    return h0+(h1-h0)*(y-a)/(d-a)
+            raise ValueError(y)
+        stations = [-110,-89,-12,52,87,96]
+        b.tag = 'arm gasket'
+        b.loft([[(220*s+x,y,height(y)+z) for x,z in
+                 [(-23,-1),(23,-1),(23,4),(-23,4)]] for y in stations],'black')
         b.tag = 'arm upholstery'
-        # One continuous variable-section elbow roll, with no butt joint
-        # at the transition from the angled tread to the rear guard.
-        axis = (Y-.66*Z).normalized()
-        up = X.cross(axis)
         rows = []
-        for t,w,h in [(-155,32,13),(-151,54,24),(-143,63,30),(-124,65,32),
-                      (-79,65,32),(-15,65,32),(38,64,33),(85,63,32),
-                      (116,61,30),(129,57,26),(136,45,18),(139,26,11)]:
-            at = Vector((222*s,-16,-585))+t*axis+up*(4-11*(t/155)**4)
-            rows.append([at+X*x+up*z for x,z in rounded(w,h,h*.45,b.res(3,2))])
+        for y,w,h,lift in [(-117,27,7,10),(-114,45,16,6),(-107,52,22,3),
+                           (-89,54,24,3),(-12,54,25,3),(52,54,24,3),
+                           (87,53,23,3),(95,50,20,3),(100,42,14,6),(103,25,7,9)]:
+            rows.append([(220*s+x,y,height(y)+lift+h*.5+z)
+                         for x,z in rounded(w,h,.45*h,b.res(3,2))])
         stitched(b,rows,'hide')
 
 
@@ -568,7 +682,7 @@ def head(b):
             (-14,205,-127,76,18),(60,173,-140,79,12),
             (89,155,-150,67,7),(104,110,-162,46,4),(105,70,-166,29,3)]:
         row = []
-        for x,a in rounded(w,depth,depth*.42,b.res(3,2)):
+        for x,a in rounded(w,depth,depth*.42,2):
             row.append(Vector((x-4,y+a+bow*(2*x/w)**2,z-6*(2*x/w)**2))*.001)
         rows.append(row)
     form = loft_station_profiles('Improved headrest',rows,cap_ends=True,subd_levels=1)
@@ -585,31 +699,37 @@ def head(b):
     # forward side preserves the soft crown and the wider lower corners.
     hull = BVHTree.FromPolygons([v.co*1000 for v in mesh.vertices],
                                 [f.vertices[:] for f in mesh.polygons])
-    side = [(0,95),(36,91),(56,85),(67,73),(77,37),(88,-11),
-            (100,-65),(111,-117),(111,-135),(105,-143),(89,-146),(0,-146)]
+    # Cubic Bezier arcs concentrate stations on the two tight radii.
     path = []
-    for a,d in zip(side,side[1:]):
-        steps = max(1,round(hypot(a[0]-d[0],a[1]-d[1])/b.res(11,16)))
-        path.extend(Vector(a).lerp(Vector(d),i/steps) for i in range(steps))
-    path.append(Vector(side[-1]))
-    path += [Vector((-v.x,v.y)) for v in path[-2:0:-1]]
+    for pts,count in [
+            ([(0,93),(43,93),(62,86),(70,61)],b.res(12,8)),
+            ([(70,61),(78,36),(103,-82),(108,-118)],b.res(13,9)),
+            ([(108,-118),(111,-140),(106,-145),(84,-145)],b.res(9,6)),
+            ([(84,-145),(57,-145),(25,-144),(0,-144)],b.res(6,4))]:
+        a,c,d,e = map(Vector,pts)
+        for j in range(count):
+            t = j/count
+            path.append(a*(1-t)**3+3*c*t*(1-t)**2+3*d*(1-t)*t*t+e*t**3)
+    path.append(e)
+    path.extend([Vector((-v.x,v.y)) for v in path[-2:0:-1]])
     points,normals = [],[]
     for x,z in path:
         p,normal,_,_ = hull.ray_cast(Vector((x-4,0,z)),-Y)
         assert p is not None,(x,z)
         points.append(p)
         normals.append(normal if normal.y>0 else -normal)
-    n = b.res(8,6)
     seam = []
     for j,(p,normal) in enumerate(zip(points,normals)):
         tangent = (points[(j+1)%len(points)]-points[j-1]).normalized()
         cross = normal.cross(tangent).normalized()
         out = tangent.cross(cross)
-        seam.append([p+1.8*(cross*cos(i*tau/n)+out*sin(i*tau/n)) for i in range(n)])
+        seam.append([p+cross*x+out*z for x,z in
+                     [(-1.15,-.32),(-.74,.48),(.74,.48),(1.15,-.32),(0,-.9)]])
     def stitch(i,j):
         pitch = (points[j]-points[(j+1)%len(points)]).length
-        u = max(1,round(pitch/5))/24
-        return [(0,i/n),(0,(i+1)/n),(u,(i+1)/n),(u,i/n)]
+        u = max(1,round(pitch/3.9))/24
+        v,w = [(.55,.61),(.61,.89),(.89,.95),(.95,.98),(.51,.55)][i]
+        return [(0,v),(0,w),(u,w),(u,v)]
     b.tag = 'headrest welt'
     b.loft(seam,'welt',coords=stitch,loop=True)
     bpy.data.objects.remove(form,do_unlink=True)
@@ -619,17 +739,17 @@ def head(b):
     axis = (Y+.06*Z).normalized()
     p = Vector((177,-261,-98))
     for d in (21,102):
-        b.pad(p+axis*d+15*X,Y,Z,24,57,8,48,'gull',3)
+        b.panel(p+axis*d+15*X,Y,Z,rounded(24,57,10,b.res(5,3)),48,'gull',2.5)
         b.stud(p+axis*d+15*X,X,5,'screw')
     b.lathe(p,axis,[(11,0),(16,3),(16,11),(14,14),(14,34),(17,37),(17,84),
                     (15,87),(14,90),(14,115),(12,121),(8,122),(8,138),(5,141)],
             'steel',b.res(22,16),sides=['steel','black','steel','steel','bronze','black',
                                         'bronze','steel','steel','gull','steel','black','steel'])
-    b.peg((144,-164,-119),X,6,13)
+    b.peg((144,-164,-119),X,6,13,n=12)
     b.panel((161,0,0),Y,Z,[(-217,-134),(-170,-133),(-155,-126),(-155,-111),
             (-165,-108),(-181,-118),(-217,-121)],9,'steel',2)
     b.stud((161,-165,-119),X,5,'screw')
-    b.peg((145,-211,-127),X,6,12,'bronze')
+    b.peg((145,-211,-127),X,6,12,'bronze',12)
     b.stud((161,-210,-127),X,3.7,'screw')
     b.tag = 'harness guides'
     for s in (-1,1):
@@ -664,123 +784,328 @@ def tangents(curve):
             for i in range(len(curve))]
 
 
-def hose(b,knots,segments,clamp,r):
-    count = segments*8
-    curve = spline(knots,count)
+def socket(b,land,t,r):
+    """The flange face is the datum for nut, bayonet, swage and boot."""
+    b.peg(land-t,t,r+7,8,'steel',6)
+    b.lathe(land,t,[(r+4,6.7),(r+7,8),(r+7,15),(r+4,16),
+                   (r+3,22),(r+2,23),(r+.6,32)],
+            'black',b.res(30,18),sides=['steel','knurl','steel','bronze','bronze','hide'])
+    return land+30*t
+
+
+def clamp(b,p,t):
+    # Strap follows the local hose frame. The wide foot bears flush on
+    # the rib and narrows into a recessed pair of lugs behind the saddle.
+    b.lathe(p,t,[(12.6,-8),(15,-6.6),(15,6.6),(12.6,8)],'steel',b.res(18,12))
+    x,y,z = p
+    foot = back(178,z)+FWD*7
+    b.pad(foot,-X,UP,21,47,6,4,'gull',1)
+    for s in (-1,1):
+        b.stud(foot+UP*(16*s),FWD,3.2,'screw')
+    length = y-foot.y
+    outline = [(0,-12),(7,-11),(length-16,-5),(length-10,-6),
+               (length-9,6),(length-16,5),(7,11),(0,12)]
+    b.panel(foot+X*3-Y,Y,Z,outline,8,'gull',.9)
+    b.peg(p+13*X,X,5.2,4,'black',12)
+    b.stud(p+17*X,X,3.7,'screw')
+
+
+def hose(b,knots,segments,clamps,r,end):
+    step = b.res(6,4)
+    curve = spline(knots,segments*step)
     dirs = tangents(curve)
+    dirs[0],dirs[-1] = FWD,-end
     axis = X
     rows = []
-    dirs[0] = Y
-    dirs[-1] = -Y if knots[-1][1]<0 else -Z
-    n = b.res(18,14)
-    for i,(p,t) in enumerate(zip(curve,dirs)):
+    n = b.res(14,11)
+    for p,t in zip(curve,dirs):
         axis = (axis-t*t.dot(axis)).normalized()
         binormal = t.cross(axis)
         rows.append([p+r*(axis*cos(k*tau/n)+binormal*sin(k*tau/n)) for k in range(n)])
     def coords(i,j):
         a,c = i/n,(i+1)/n
-        t = (j%8)/8
-        return [(a,t),(c,t),(c,t+.125),(a,t+.125)]
+        t,d = (j%step)/step,(j%step+1)/step
+        return [(a,t),(c,t),(c,d),(a,d)]
     b.loft(rows,'hose',coords=coords)
-    for i in clamp:
-        t,p = dirs[i],curve[i]
-        b.lathe(p,t,[(r-.5,-8),(r+2,-6.5),(r+2,6.5),(r-.5,8)],'steel',b.res(22,16))
-        b.pad(p+17*X,Y,Z,13,11,3,6,'gull',1)
-        b.stud(p+17*X,X,3.6,'screw')
-        # A saddle extends only from the back half of each wrap to the rail.
-        length = p.y-back(p.x,p.z).y
-        b.pad(p-Y*(r-2),-X,Z,16,13,4,length-r+4,'black',2)
-    for p,t in ((curve[0],dirs[0]),(curve[-1],-dirs[-1])):
-        # Matching spigot, nut and ferrule all use the same centreline.
-        b.lathe(p,t,[(r+4,-13),(r+6,-12),(r+6,-6),(r+4,-5),(r+3,2),(r+1,4)],
-                'steel',b.res(24,16),sides=['black','steel','steel','bronze','black'])
-        b.peg(p-20*t,t,r+5,8,'gull',8)
+    for part in clamps:
+        i = round(part*segments*step)
+        clamp(b,curve[i],dirs[i])
+
+
+def flange(b,s,z,half):
+    p = back(s*173,z)+FWD*12
+    # Narrow ears above and below the round body fit between adjacent studs.
+    plate = [(23,half+9),(16,half+19),(10,half+28),(6,half+32),(-6,half+32),
+             (-10,half+28),(-16,half+19),(-23,half+9)]
+    b.panel(p,-X,UP,plate+[(-x,-y) for x,y in plate],9,'gull',1.6)
+    for sign in (-1,1):
+        b.stud(p+sign*(half+24)*UP,FWD,3.7,'screw')
+    return p
 
 
 def services(b):
     b.tag = 'anti G'
-    # Both port connectors emerge normal to their machined faces.
-    b.pad((-167,-144,-301),-X,Z,63,163,14,39,'gull',4)
-    for z in (-250,-351):
-        b.lathe((-167,-146,z),Y,[(27,0),(27,8),(23,12),(23,39),(21,41)],
-                'gull',b.res(24,16),sides=['gull','steel','black','gull'])
-    for x in (-184,-150):
-        b.stud((x,-144,-300),Y,4,'screw')
-    hose(b,[(-167,-86,-250),(-167,-53,-250),(-167,-7,-278),(-167,-6,-325),
-            (-167,-48,-351),(-167,-86,-351)],3,[],12)
+    base = flange(b,-1,-300,49)
+    ports = []
+    for sign in (1,-1):
+        p = base+sign*49*UP
+        b.lathe(p,FWD,[(22,-.5),(22,4),(19,11)],'gull',b.res(18,12))
+        ports.append(socket(b,p+10.8*FWD,FWD,12))
+    a,d = ports
+    hose(b,[a,a+36*FWD,(-173,-24,-257),(-173,0,-294),(-173,-20,-333),
+            d+36*FWD,d],3,[],12,FWD)
+
     b.tag = 'oxygen'
-    b.pad((168,-117,-252),-X,Z,56,55,9,77,'gull',4)
-    # The oxygen lead terminates at a disconnect on the right cheek.
-    b.pad((173,47,-656),X,Y,57,47,12,47,'gull',4)
-    hose(b,[(168,-98,-252),(168,-66,-252),(168,-45,-279),(168,-52,-330),
-            (168,-68,-413),(168,-63,-487),(166,-27,-553),(163,36,-589),
-            (163,47,-610),(163,47,-637)],5,[14,22],13)
-
-
-def tape(b,path,w,across,count):
-    curve = spline(path,count)
+    p = flange(b,1,-252,0)
+    b.lathe(p,FWD,[(22,-.5),(22,5),(19,16)],'gull',b.res(18,12))
+    a = socket(b,p+15.8*FWD,FWD,13)
+    # Angled shelf against the inboard wall, separate from the seat foam.
+    b.panel((185,36,-674),-Y,Z,[(-24,-11),(-18,-20),(18,-20),(24,-11),
+            (24,13),(15,24),(-15,24),(-24,13)],7,'gull',1.5)
+    for s in (-1,1):
+        b.stud((185,36+s*16,-686),-X,3.5,'screw')
+    b.panel((0,46,0),-X,Z,[(-188,-668),(-176,-668),(-151,-657),
+            (-151,-649),(-188,-649)],20,'gull',1.5)
+    p = Vector((161,36,-646))
+    b.lathe(p,Z,[(20,-9),(23,-6),(23,-2),(21,0)],'gull',b.res(20,12))
+    # Return the feed into a bulkhead gland through a continuous elbow.
+    b.peg(p-Z*20,Z,9,12,'black',b.res(16,12))
+    centre = p+12*X-23*Z
     rows = []
-    for p,t in zip(curve,tangents(curve)):
+    n = b.res(12,10)
+    turns = b.res(5,4)
+    for i in range(turns+1):
+        t = pi*i/(2*turns)
+        radial = X*cos(t)+Z*sin(t)
+        rows.append([centre-12*radial+7.6*(radial*cos(k*tau/n)+Y*sin(k*tau/n)) for k in range(n)])
+    b.loft([[q+4*Z for q in rows[0]]]+rows+[[q+10*X for q in rows[-1]]],'steel')
+    b.lathe(centre-12*Z,X,[(9,5),(11,7),(11,13)],'black',n)
+    d = socket(b,p,Z,13)
+    hose(b,[a,a+27*FWD,(173,-83,-282),(173,-108,-348),(173,-108,-421),
+            (173,-91,-493),(166,-37,-548),(161,24,-578),d+20*Z,d],
+         5,[.35,.55],13,Z)
+
+
+def tape(b,curve,across,width):
+    """Bias-cut web. Keep each loop square to its roller and carry a
+    uniform pick count round the bend, including the folded return."""
+    rows = []
+    for i,(p,t) in enumerate(zip(curve,tangents(curve))):
+        half = (width(i) if callable(width) else width)*.5
         normal = across.cross(t).normalized()
-        u = t.cross(normal)
-        rows.append([p+u*x+normal*z for x,z in
-                     [(-w/2,-1.8),(w/2,-1.8),(w/2,1.8),(0,2.65),(-w/2,1.8)]])
+        rows.append([p+across*x+normal*z for x,z in
+                     [(-half,-1.2),(half,-1.2),(half,1.2),(-half,1.2)]])
+    span = lengths(curve)
+    start = 0
+    sections = []
+    for i in range(len(curve)-1):
+        if span[i+1]-start>192:
+            start = span[i]
+        sections.append(((span[i]-start)/192,(span[i+1]-start)/192))
     def coords(i,j):
-        a,d = [(1,0),(0,.05),(0,.5),(.5,1),(.95,1)][i]
-        v = (j%8)/8
-        return [(a,v),(d,v),(d,v+.125),(a,v+.125)]
+        a,d = [(0,1),(.94,1),(1,0),(.06,0)][i]
+        v,w = sections[j]
+        return [(a,v),(d,v),(d,w),(a,w)]
     b.loft(rows,'web',coords=coords)
 
 
-def release(b,p,u,v):
-    """Koch fitting. Rounded open frame, roller and narrow hinged release shoe."""
-    up = u.cross(v)
-    p = Vector(p)
+def wrap(b,bar,run,face):
+    n = b.res(8,6)
+    return [bar+4.65*(run*sin(pi*i/n)+face*cos(pi*i/n)) for i in range(n+1)]
+
+
+def roller(b,centre,axis,span):
+    tag = b.tag
+    b.tag += " roller"
+    b.peg(centre-axis*(span/2),axis,3.52,span,'steel',b.res(12,9))
+    b.tag = tag
+
+
+def koch_release(b,p,v):
+    """Male upper riser, open female receiver and guarded spring slide.
+    Local +v runs down the harness, n faces the instrument panel."""
+    b.tag = 'Koch releases'
+    n = X.cross(v)
+    upper,lower = p-39*v,p+39*v
+    for bar in (upper,lower):
+        roller(b,bar,X,51)
     for s in (-1,1):
-        b.pad(p+s*u*24+up*7,u,v,7,59,2.6,14,'steel',1.05)
-    for y in (-22,22):
-        b.peg(p+y*v-u*28,u,4,56,'bronze',b.res(12,8))
-    b.pad(p+up*6,u,v,46,26,6,11,'steel',2)
-    b.pad(p+up*7,u,v,33,18,4,3,'black')
-    b.panel(p+up*10,u,v,[(-14,-5),(-10,-11),(10,-11),(14,-5),(14,5),
-                          (11,9),(-11,9),(-14,5)],5,'steel',1.3)
+        # Outer walls of the two independent, open web slots.
+        for direction in (-1,1):
+            shape = [(-23,15),(-18,15),(-18,40),(-20,44),(-23,44),(-25,41)]
+            shape = [(x*s,y*direction) for x,y in shape[::s*direction]]
+            b.panel(p+5*n,X,v,shape,10,'steel',.9)
+        # Pins and raised receiver fences protect both edges of the slide.
+        b.panel(p+X*(s*20+3),v,n,[(-12,-5),(18,-5),(21,3),(18,11),
+                (12,15),(-4,15),(-12,9)],6,'steel',1)
+        b.stud(p+X*(s*23)+n*6+v*6,X*s,3.1)
+    b.pad(p-2*n,X,v,45,27,5,5,'gull',1)
+    b.panel(p+3*n,X,v,[(-24,-22),(24,-22),(24,-15),(13,-11),
+            (13,6),(-13,6),(-13,-11),(-24,-15)],6,'steel',1)
+    b.panel(p+7*n,X,v,[(-21,2),(21,2),(21,18),(17,22),
+            (-17,22),(-21,18)],10,'steel',1)
+    b.pad(p+7.6*n+v*4,X,v,33,21,3,4,'black')
+    b.pad(p+11*n+v*4,X,v,28,15,3,5,'gull',1)
+    for y in (0,4,8):
+        b.panel(p+12*n+y*v,X,v,[(-11,-.8),(11,-.8),(11,.8),(-11,.8)],1.3,'steel')
     for s in (-1,1):
-        b.stud(p+up*10+u*(s*9),up,2.4)
+        b.stud(p+7*n+v*16+s*12*X,n,2.4)
+    return upper,lower
+
+
+def link_tang(b,s):
+    """Forged eye with a wide insertion lobe and a narrow latch throat."""
+    b.tag = 'shoulder tangs'
+    bar = Vector((s*24,47,-735))
+    roller(b,bar,X,43)
+    # The angled outside arm keeps its section through the bend.
+    # The roller has a little lateral play for both selvedges.
+    outer_arm = [(42,44),(45.5,44),(46.5,45),(46.5,56.5),
+                 (45,58.6),(24,69),(21.5,64.5),(41.5,54.5),(41.5,45)]
+    inner_arm = [(2.5,44),(5.5,44),(6.25,45),(6.25,54),
+                 (8.5,65),(4,68),(1.75,55),(1.75,45)]
+    for arm in (inner_arm,outer_arm):
+        b.panel((0,0,-731),X,Y,[(s*x,y) for x,y in arm[::s]],7,'steel',.75)
+    c = Vector((s*15,75,-735))
+    outer = [(0,-15),(7,-14),(11,-10),(12,-4),(11,2),(9,10),
+             (6,14),(0,15)]
+    inner = [(0,-10),(4,-9),(6.5,-6),(6.8,-3),(4.5,1),(4.5,7),
+             (3,10),(0,11)]
+    rows = []
+    for d,z in [(0,0),(0,3.5),(.1,4.5),(.9,4.5),(1,3.5),(1,0)]:
+        curve = [Vector(a).lerp(Vector(q),d) for a,q in zip(outer,inner)]
+        curve.extend([Vector((-x,y)) for x,y in curve[-2:0:-1]])
+        if b.rig.hero:
+            smooth = []
+            for i,a in enumerate(curve):
+                q,r = curve[(i+1)%len(curve)],curve[(i+2)%len(curve)]
+                smooth.extend((a,(9*(a+q)-curve[i-1]-r)/16))
+            curve = smooth
+        rows.append([c+x*X+y*Y+z*Z for x,y in curve])
+    b.loft(rows,'steel',loop=True)
+    return bar
+
+
+def lap_release(b):
+    """HBU-style lap catch. A two-ear pivot carries the lift flap over
+    the tongue. The studs capture the two shoulder links below their heads."""
+    b.tag = 'lap catch'
+    p = Vector((0,112,-731))
+    b.panel(p-3*Z,X,Y,[(-28,-35),(27,-35),(30,-28),(26,14),(20,21),
+            (-24,21),(-30,13),(-30,-27)],5,'gull',1.2)
+    b.panel(p+2*Z,X,Y,[(5,-13),(23,-13),(29,-18),(36,-18),(36,18),
+            (29,18),(23,13),(5,13)],6,'steel',1)
+    b.pad(p-3*X+5*Z,X,Y,48,40,7,10,'black',1.5)
+    for s in (-1,1):
+        b.lathe(p+s*15*X-31*Y,Z,[(3.8,-5),(3.8,.5),(6.3,.5),(6.3,2.5),
+                (5.3,3.3)],'bronze',b.res(20,12),top='stud')
+        b.panel(p+(s*22+3)*X,Y,Z,[(-18,-4),(17,-4),(17,4),(12,7),
+                (-9,7),(-13,12),(-18,9)],6,'steel',1)
+        # Rails around the adjuster window. The right pair are carried
+        # on the mating tongue, the left pair on the buckle body.
+        for k in (-1,1):
+            b.pad(p+s*39*X+k*21.8*Y+4*Z,X,Y,29,6,2.5,10,'steel',.8)
+        roller(b,p+s*48*X,Y,49)
+        b.peg(p+s*37*X-Y*22,Y,2.55,44,'bronze',b.res(10,8))
+    roller(b,p-Y*14+Z*8,X,52)
+    # Stepped, hinged lifting lip, with recessed traction strip.
+    b.panel(p+18*X,Y,Z,[(-15,6),(8,6),(16,8),(21,13),(21,16),
+            (16,16),(12,12),(-12,12),(-16,10)],36,'steel',1.1)
+    b.pad(p+Z*12.45,X,Y,30,15,3,1.2,'gull')
+    for y in (-4,0,4):
+        b.panel(p+Y*y+Z*13,X,Y,[(-13,-.9),(13,-.9),(13,.9),(-13,.9)],1,'black')
+
+
+def hip(b,s):
+    b.tag = 'hip'
+    bar = Vector((s*168,112,-721))
+    b.pad((s*186,112,-721),-s*Y,Z,65,31,7,6,'gull',1.8)
+    for k in (-1,1):
+        b.stud((s*186,112+k*27,-721),-s*X,3.6,'screw')
+        c = bar+(k*21+2)*Y
+        b.panel(c,-X,Z,[(-s*x,z) for x,z in
+                [(-5,-3),(0,-6),(19,-9),(19,9),(0,6),(-5,3)][::-s]],
+                4,'steel',1)
+    roller(b,bar,Y,47)
+    return bar
 
 
 def restraints(b):
+    lap_release(b)
     for s in (-1,1):
+        v = (-Z+.24*Y).normalized()
+        n = X.cross(v)
+        upper,lower = koch_release(b,Vector((s*94,-124,-450)),v)
+        tang = link_tang(b,s)
         b.tag = 'shoulder webbing'
-        tape(b,[(58*s,-135,-171),(58*s,-125,-177),(66*s,-143,-221),
-                (80*s,-158,-290),(89*s,-153,-365),(94*s,-134,-453),
-                (106*s,-113,-519),(108*s,-61,-577),(103*s,-16,-640),
-                (95*s,-18,-696),(84*s,-1,-730),(68*s,21,-742),
-                (52*s,48,-742),(43*s,72,-741)],40,X,b.res(36,30))
-        b.tag = 'Koch releases'
-        release(b,(94*s,-130,-452),X,(-Z+.24*Y).normalized())
+        entry = wrap(b,upper,v,-n)
+        curve = spline([(58*s,-135,-171),(58*s,-122,-187),(72*s,-144,-234),
+                        (85*s,-157,-305),(93*s,-151,-357),entry[0]-12*v,entry[0]],
+                       b.res(13,10))
+        tape(b,curve[:-1]+entry+[entry[-1]-10*v,entry[-1]-24*v-5*n],X,35)
+        exit_loop = wrap(b,lower,-v,n)
+        hook = wrap(b,tang,Y,-Z)
+        curve = spline([exit_loop[-1],exit_loop[-1]+v*18,(103*s,-98,-535),
+                        (108*s,-54,-579),(100*s,-16,-640),(88*s,-7,-692),
+                        (68*s,3,-720),(42*s,17,-737),(24*s,37,-740),hook[0]],
+                       b.res(24,19))
+        tape(b,[exit_loop[0]+v*18-2.8*n,exit_loop[0]+v*10]+exit_loop+
+             curve[1:-1]+hook+[hook[-1]-Y*8,hook[-1]-Y*17-Z*4],X,34)
+        anchor = hip(b,s)
         b.tag = 'lap webbing'
-        tape(b,[(200*s,70,-729),(178*s,75,-733),(159*s,81,-738),
-                (134*s,90,-740),(86*s,104,-740),(34*s,111,-739)],
-             43,s*Y,b.res(13,9))
-        # Keeper around the inboard end of the loose shoulder tail.
-        b.pad((42*s,74,-735),X,Y,50,19,5,8,'steel',2)
-        b.pad((42*s,74,-734),X,Y,37,9,3,2,'black')
-    b.tag = 'lap catch'
-    b.pad((0,110,-736),X,Y,79,36,7,9,'bronze',2)
-    release(b,(0,110,-733),Y,-X)
+        start = wrap(b,Vector((48*s,112,-731)),-s*X,Z)
+        end = wrap(b,anchor,s*X,-Z)
+        span = spline([start[-1],(70*s,112,-737),(103*s,106,-739),
+                       (125*s,104,-737),(151*s,109,-728),end[0]],b.res(10,7))
+        tape(b,[start[0]+s*X*25-Z*6,start[0]+s*X*11]+start+span[1:-1]+
+             end+[end[-1]-s*X*10,end[-1]-s*X*25-Z*8],Y,36)
+
+
+def cradle(b,pivot,s):
+    x = pivot.x
+    b.tag = 'grip cradle'
+    # Cast trough with a sunken centre pocket and raised side guides.
+    b.pad((x,176,-669),X,Y,47,131,8,6,'black',1.5)
+    for k in (-1,1):
+        cheek = x+k*22
+        b.panel((cheek+3,0,0),Y,Z,[(107,-675),(244,-675),(244,-653),
+                (232,-645),(148,-645),(135,-637),(118,-637),(107,-651)],6,'gull',1.7)
+        b.panel((x+15*k+4,0,0),Y,Z,[(154,-672),(229,-672),(226,-663),
+                (216,-661),(159,-661)],8,'gull',1)
+        boss = pivot+k*X*25
+        b.lathe(boss,k*X,[(10,-.5),(10,1.6),(8.8,2.8)],'steel',b.res(18,12),top='black')
+        b.stud(boss+k*X*2.8,k*X,6.7,'screw')
+    b.panel((x+20,0,0),Y,Z,[(107,-673),(115,-673),(115,-645),(111,-645),
+            (107,-651)],40,'gull',1.2)
+    b.panel((x+20,0,0),Y,Z,[(235,-674),(243,-674),(243,-648),(240,-646),
+            (235,-648)],40,'gull',1)
+    b.pad((x,233.6,-653),X,Z,30,15,4,3,'hide')
+    if s>0:
+        # Safety-pin lug on the outboard ear, Fig 1-70 item 5.
+        p = Vector((x+22,234,-650))
+        b.lathe(p,Z,[(8,-6),(8,6),(6.8,7.4),(4.3,7.4),(4.3,2)],
+                'steel',b.res(20,14),top='black',sides=['gull','steel','bronze','black'])
+
+
+def squeeze(trigger,pin):
+    # Two clevis cheeks straddle the tang inside the moving handle ears.
+    for s in (-1,1):
+        trigger.panel(pin+X*(s*5+1.9),Y,Z,[(-4,-2),(-2,-4),(9,-4),
+                      (11,1),(1,3.1),(-3,2.6)],3.8,'steel',.6)
+    rows = []
+    for y,w,lo,hi in [(5,9,-3,1),(11,13,-4,1.8),(20,14,-4.6,1.5),
+                      (35,14,-4.1,.6),(49,15,-5,-.7),(57,15,-5.7,-.7),
+                      (62,13,-5.6,-.9),(64,8,-4.7,-2)]:
+        rows.append([pin+X*x+Y*y+Z*(z+(lo+hi)/2)
+                     for x,z in rounded(w,hi-lo,1.15,1)])
+    trigger.loft(rows,'bronze',soft=True)
 
 
 def controls(b):
     for s,letter in ((-1,'l'),(1,'r')):
         x = 220*s
         pivot = Vector((x,127,-650))
-        b.tag = 'grip cradle'
-        b.pad((x,176,-669),X,Y,48,131,9,7,'black',2)
-        for k in (-1,1):
-            cheek = x+k*22
-            b.panel((cheek+3,0,0),Y,Z,[(107,-675),(244,-675),(244,-653),
-                    (232,-645),(148,-645),(135,-637),(118,-637),(107,-651)],6,'gull',1.7)
-            b.stud((x+k*25,127,-650),k*X,8,'screw')
+        cradle(b,pivot,s)
         b.tag = 'grip spindle '+letter
         b.peg(pivot-21*X,X,6.5,42,'steel')
         grip = Batch(b.rig,'ejection_handgrip_'+letter,pivot,b,
@@ -804,8 +1129,7 @@ def controls(b):
             grip.pad(pin+X*(10*k)+Z*5,X,Y,5,14,2,9,'black')
         trigger = Batch(b.rig,'firing_trigger_'+letter,pin,grip,
                         ('momentary',3.8,'pushbutton_momentary',None))
-        trigger.panel(pin+6*X,Y,Z,[(-3,-3),(34,-5),(58,-5),(63,-3),(63,-1),
-                      (56,0),(21,1),(3,3),(-3,3)],12,'bronze',1)
+        squeeze(trigger,pin)
         b.tag = 'control housing'
         b.pad((x,267,-649),X,Y,59,57,9,27,'gull',3)
         a = x-s*10

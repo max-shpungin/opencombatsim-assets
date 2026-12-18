@@ -54,12 +54,13 @@ def capture():
                 page.screenshot(path=DEST/'packet.png')
             poses = {'handle':[('ejection_handgrip_l',1),('firing_trigger_l',1)],
                      'trigger':[('ejection_handgrip_r',1),('firing_trigger_r',1)],
+                     'trough':[('ejection_handgrip_r',1)],
                      'left':[('shoulder_harness_lock',1)],'right':[('seat_adjust',0),('seat_adjust',2)]}
             if key in poses:
                 states = {rest}
                 for cid,index in poses[key]:
                     set_control(cid,index)
-                    states.add(save(cid+str(index)))
+                    states.add(save('trough_raised' if key=='trough' else cid+str(index)))
                 assert len(states)==len(poses[key])+1,key
                 page.locator('#btn-reset-controls').click()
                 assert pixels()==rest

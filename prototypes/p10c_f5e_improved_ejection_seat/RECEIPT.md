@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-10c` (base `main` @ `7e5b1ae`)
-- **Completed (UTC)**: `2026-12-18T06:09:36+00:00`
+- **Completed (UTC)**: `2026-12-18T06:51:59+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10c_f5e_improved_ejection_seat/review_packet.html` (16847.1 KB)
+- **Review Packet**: `prototypes/p10c_f5e_improved_ejection_seat/review_packet.html` (16762.9 KB)
 
 ## Plain-English Summary
-Built the asymmetric F-5E improved seat with six controls and a shared 2048 PBR atlas. Both presets cleared the installed stick and canopy sweeps. Verified cockpit and close-up views in offline WebGL2.
+Polished the armrests, stitching, cushion, hose fittings, grip troughs, Koch releases and lap harness. Both presets cleared cockpit sweeps and all ten webbing loops seated correctly. Verified 37 WebGL2 views and six controls.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

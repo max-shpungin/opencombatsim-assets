@@ -1,6 +1,6 @@
 asset_id = "f5e_improved_ejection_seat"
 asset_class = "cockpit"
-display_name = "F-5E · Northrop Improved Ejection Seat"
+display_name = "F-5E - Northrop Improved Ejection Seat"
 primary_file = "f5e_ejection_seat.glb"
 generator_script = "generate_f5e_ejection_seat.py"
 license = "CC BY-NC 4.0"
