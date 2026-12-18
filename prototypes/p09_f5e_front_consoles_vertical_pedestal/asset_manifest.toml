@@ -1,0 +1,23 @@
+asset_id = "f5e_front_consoles_pedestal"
+asset_class = "cockpit"
+display_name = "F-5E E-3 · Front consoles and pedestal · USAF 1986"
+primary_file = "f5e_front_consoles_pedestal.glb"
+generator_script = "generate_f5e_front_consoles.py"
+license = "CC BY-NC 4.0"
+seat_count = 1
+min_interactive_controls = 7
+required_display_materials = []
+required_control_ids = [
+    "front_throttle_l", "front_throttle_r", "gear_handle", "flap_thumb_switch",
+    "master_arm_sw", "batt_master_sw", "uhf_function_knob",
+]
+required_node_names = [
+    "landing_gear_subpanel", "flap_position_window_bezel", "throttle_quadrant_e3",
+    "Console_left", "Console_right", "Left vertical", "Right vertical",
+    "Center pedestal", "AN ARC-164 UHF", "AN ARN-118 TACAN", "Rudder adjustment",
+    "Pedestal breakers", "Oxygen regulator", "Caution lights", "Map case",
+]
+max_triangles = 65000
+max_file_bytes = 5242880
+max_texture_dim = 4096
+max_textures = 6
