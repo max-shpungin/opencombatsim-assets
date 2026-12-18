@@ -4,20 +4,20 @@
   "title": "Production F-5E Hero Asymmetric Northrop Improved Ejection Seat (Fig 1-70)",
   "asset_class": "cockpit",
   "branch": "proto/p-10c",
-  "base_main_sha": "7e5b1ae",
-  "completed_utc": "2026-12-18T06:51:59+00:00",
+  "base_main_sha": "f3b2a0d",
+  "completed_utc": "2026-12-18T07:21:37+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p10c_f5e_improved_ejection_seat/review_packet.html",
-  "review_packet_bytes": 17165194,
-  "summary": "Polished the armrests, stitching, cushion, hose fittings, grip troughs, Koch releases and lap harness. Both presets cleared cockpit sweeps and all ten webbing loops seated correctly. Verified 37 WebGL2 views and six controls.",
+  "review_packet_bytes": 17190112,
+  "summary": "Recessed the knurled buckle grips, fitted cushioned hose clamps, sewed all ten webbing returns flush, and refined the piercers and placards. Verified both presets and the two 56-degree cockpit views.",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_improved_ejection_seat",
     "asset_class": "cockpit",
     "display_name": "F-5E - Northrop Improved Ejection Seat",
     "primary_file": "f5e_ejection_seat.glb",
-    "file_bytes": 2130316,
+    "file_bytes": 2148188,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -136,7 +136,7 @@
           "control_id": "front_ejection_handgrip_l",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 544
+          "triangle_count": 520
         },
         {
           "name": "firing_trigger_r_Front",
@@ -196,7 +196,7 @@
           "control_id": "front_ejection_handgrip_r",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 544
+          "triangle_count": 520
         },
         {
           "name": "seat_adjust_Front",
@@ -256,7 +256,7 @@
           "control_id": "front_shoulder_harness_lock",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 488
+          "triangle_count": 320
         },
         {
           "name": "EjectionSeat_Front",
@@ -286,11 +286,11 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 23646
+          "triangle_count": 23970
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 25786,
+      "total_triangles": 25894,
       "texture_count": 3,
       "max_texture_dim": 2048,
       "node_names": [

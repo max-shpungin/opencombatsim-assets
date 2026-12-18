@@ -1,14 +1,14 @@
 # Prototype Completion Receipt — P-10C: Production F-5E Hero Asymmetric Northrop Improved Ejection Seat (Fig 1-70)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-10c` (base `main` @ `7e5b1ae`)
-- **Completed (UTC)**: `2026-12-18T06:51:59+00:00`
+- **Branch**: `proto/p-10c` (base `main` @ `f3b2a0d`)
+- **Completed (UTC)**: `2026-12-18T07:21:37+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10c_f5e_improved_ejection_seat/review_packet.html` (16762.9 KB)
+- **Review Packet**: `prototypes/p10c_f5e_improved_ejection_seat/review_packet.html` (16787.2 KB)
 
 ## Plain-English Summary
-Polished the armrests, stitching, cushion, hose fittings, grip troughs, Koch releases and lap harness. Both presets cleared cockpit sweeps and all ten webbing loops seated correctly. Verified 37 WebGL2 views and six controls.
+Recessed the knurled buckle grips, fitted cushioned hose clamps, sewed all ten webbing returns flush, and refined the piercers and placards. Verified both presets and the two 56-degree cockpit views.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

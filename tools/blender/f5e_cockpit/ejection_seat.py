@@ -83,6 +83,14 @@ def paint(key, w, h):
             seam = (np.abs(edge-.091)<.007)&(y%26<17)
             field += seam*55
             relief += .15*seam
+            # Reserve the last 14% of the web tile for a lockstitched box-X.
+            a,c = abs(u-.5)*33,abs(v-.926)*96
+            def thread(dist,along):
+                return np.clip(1.3-abs(dist)*5,0,1)*np.clip(3.9-abs(along%2.5-1.25)*4,0,1)
+            box = np.maximum(thread(c-4.7,a)*(a<12.9),thread(a-12.8,c)*(c<4.8))
+            box = np.maximum(box,thread(c-a*.367,a*1.066)*(a<12.8))
+            field += 65*box
+            relief += .28*box
         elif key=='hide':
             grain = np.round(noise(12,2)*1.6)
             field = grain+np.rint(1.5*noise(3,8))
@@ -255,6 +263,7 @@ class Batch:
         self.pivot = Vector(pivot)
         self.points,self.faces,self.info = [],[],[]
         self.tag = name
+        self.sewn_returns = 0
         self.res = rig.res
         rig.bodies[name] = self
 
@@ -322,7 +331,10 @@ class Batch:
             q = Z.rotation_difference(axis)
             first = len(self.points)
             self.points.append(Vector(p)-axis*.62)
-            n = self.res(12,10) if r<=3.7 else self.res(16,12)
+            if self.tag in ('catapult','catapult channels','bucket'):
+                n = 8
+            else:
+                n = self.res(10,8) if r<=3.7 else self.res(12,10)
             for i in range(n):
                 a = i*tau/n
                 self.points.append(Vector(p)+q@Vector((r*cos(a),r*sin(a),.24)))
@@ -332,7 +344,7 @@ class Batch:
                           [(.5,.25),((i+1)/n,.75),(i/n,.75)])
             return
         # A shallow convex lens, countersunk rim and normal-baked crown.
-        n = self.res(12,9)
+        n = self.res(8,7)
         q = Z.rotation_difference(axis)
         start = len(self.points)
         self.points.extend([Vector(p)+axis*.9,Vector(p)-axis*.83])
@@ -355,7 +367,12 @@ class Batch:
                   key,top=top)
 
     def pad(self,c,u,v,w,h,r,d,key='gull',bevel=0,top=None):
-        self.panel(c,u,v,rounded(w,h,r,1 if self.tag in ('catapult','catapult channels','back ribs','bucket','harness guides') else self.res(2,1)),d,key,bevel,top=top)
+        # Keep small secondary flanges simple, reserving the curved lands
+        # for moving hardware, collars and upholstery.
+        simple = ('catapult','catapult channels','bucket','harness guides','Adel clamp',
+                  'control housing','warning','grip cradle','Koch releases','hip')
+        n = 1 if self.tag in simple or self.tag.startswith('ejection_handgrip') else self.res(2,1)
+        self.panel(c,u,v,rounded(w,h,r,n),d,key,bevel,top=top)
 
     def finish(self):
         root = self.parent is None
@@ -526,7 +543,7 @@ def nomex_crown(b):
 
 def upholstery(b):
     b.tag = 'survival pan'
-    outline = pan_outline(b.res(3,2))
+    outline = pan_outline(2)
     def section(d,z):
         return [(x,y,SRP.z+z+.039*y) for x,y in inset(outline,d)]
     b.loft([section(d,z) for d,z in [(0,-62),(-3,-58),(-3,-45),(-1,-42)]],'gull')
@@ -576,8 +593,8 @@ def frame(b):
             b.stud((132*s,y,-835),-Z,4,'screw')
     b.tag = 'back ribs'
     for s in (-1,1):
-        b.pad(c+X*(s*178)+FWD*5,-X,UP,24,636,9,8,'gull',2)
-        b.pad(c+X*(s*148)+FWD*2,-X,UP,11,615,4,3,'black',1)
+        b.panel(c+X*(s*178)+FWD*5,-X,UP,rounded(24,636,10,b.res(5,3)),8,'gull',2)
+        b.panel(c+X*(s*148)+FWD*2,-X,UP,rounded(11,615,5,b.res(5,3)),3,'black')
         # Domed rivets have a closed skirt seated below the paint.
         for j in range(13):
             if (s<0 and j in (1,2,3,4)) or (s>0 and j in (1,2)):
@@ -589,20 +606,20 @@ def frame(b):
         b.tag = 'catapult channels'
         base = back(s*137,-485)
         b.pad(base-FWD*51,X,UP,57,658,9,28,'gull',3)
-        b.pad(base-FWD*54,X,UP,34,640,7,5,'black',1.5)
-        b.lathe(base-FWD*54,UP,[(10,-312),(10,312)],'steel',b.res(14,12))
+        b.pad(base-FWD*54,X,UP,34,640,7,5,'black')
+        b.lathe(base-FWD*54,UP,[(10,-312),(10,312)],'steel',b.res(10,8))
         for a in (-288,0,287):
-            b.pad(base-FWD*69+UP*a,X,UP,46,34,7,18,'gull',2)
+            b.pad(base-FWD*69+UP*a,X,UP,46,34,7,18,'gull')
             b.stud(base-FWD*69+UP*a,-FWD,5,'screw')
         b.tag = 'back ribs'
     b.tag = 'catapult'
     # Rear actuator, gland, telescopic inner tube and crosshead.
     p = back(0,-771)-47*FWD
-    b.lathe(p,UP,[(20,0),(24,4),(24,304),(26,305),(26,327),(22,330),(17,330),
-                  (17,556),(20,557),(20,577)],'gull',b.res(14,12),
-            sides=['steel','gull','black','black','steel','black','steel','black','gull'])
+    b.lathe(p,UP,[(24,0),(24,304),(26,305),(26,327),(17,330),
+                  (17,556),(20,557),(20,577)],'gull',b.res(12,10),
+            sides=['gull','black','black','steel','steel','black','gull'])
     for t in (28,273,574):
-        b.pad(p+t*UP-27*FWD,X,UP,132,35,10,52,'black',4)
+        b.pad(p+t*UP-27*FWD,X,UP,132,35,10,52,'black')
         for s in (-1,1):
             b.stud(p+t*UP-27*FWD+48*s*X,-FWD,5,'screw')
     for s in (-1,1):
@@ -660,20 +677,32 @@ def head(b):
                      for x,y in rounded(r-l,y1-y0,rad,b.res(3,2))])
     b.loft(rows,'gull')
     b.tag = 'warning'
-    b.pad((-204,-199,-100),-Y,Z,82,72,3,1.8,'black',.65,'danger')
+    b.pad((-203.34,-199,-100),-Y,Z,82,72,3,.45,'black',.1,'danger')
     for y in (-243,-140):
         for z in (-135,-67):
             b.stud((-203,y,z),-X,4,'screw')
-    b.pad((0,-267,1),X,Z,142,54,5,3,'black',1,'plate')
+    b.pad((0,-266.62,1),X,Z,142,54,5,.8,'black',.2,'plate')
     for s in (-1,1):
         for z in (-115,-38):
             b.stud((s*83,-266,z),-Y,4,'screw')
-        # Twin wedge piercers bed into the crown along their full foot.
-        poly = [(-233,100),(-153,100),(-159,110),(-205,138),(-214,139),(-222,132)]
-        b.panel((s*64,0,0),s*Y,Z,[(s*y,z) for y,z in poly[::s]],7,'steel',1.4)
-        b.pad((s*60,-194,105),X,Y,23,87,5,5,'black',1)
-        for y in (-228,-160):
-            b.stud((s*60,y,105),Z,3.4)
+        # Keep the flanges within the flat crown, clear of its rolled lip.
+        b.tag = 'breaker feet'
+        foot = Vector((s*50,-204,105.5))
+        b.panel(foot,X,Y,rounded(34,80,5,b.res(2,1)),3,'black',1)
+        b.tag = 'breaker blades'
+        # Forge the broad heel into a narrow crown and a bright striker bevel.
+        blade = []
+        for z,heel,edge,w in [(-.5,-34,33,5),(4,-28,32,3.9),(19,-10,29,3.4),
+                              (28,2,27,3),(32,11,26,2.65),(33,17,23,2.2)]:
+            blade.append([foot+x*X+y*Y+z*Z for x,y in
+                          [(0,heel),(w,heel+3),(w,edge-3),(.7,edge),
+                           (-.7,edge),(-w,edge-3),(-w,heel+3)]])
+        b.loft(blade,'steel')
+        b.tag = 'breaker screws'
+        for x in (-10,10):
+            for y in (-29,29):
+                b.stud(foot+x*X+y*Y,Z,3.5,'screw')
+        b.tag = 'warning'
     b.tag = 'head pad'
     # A Catmull-Clark cage gives the pad its bell-shaped, cupped front.
     rows = []
@@ -724,11 +753,11 @@ def head(b):
         cross = normal.cross(tangent).normalized()
         out = tangent.cross(cross)
         seam.append([p+cross*x+out*z for x,z in
-                     [(-1.15,-.32),(-.74,.48),(.74,.48),(1.15,-.32),(0,-.9)]])
+                     [(-1.05,.45),(1.05,.45),(0,-1.1)]])
     def stitch(i,j):
         pitch = (points[j]-points[(j+1)%len(points)]).length
         u = max(1,round(pitch/3.9))/24
-        v,w = [(.55,.61),(.61,.89),(.89,.95),(.95,.98),(.51,.55)][i]
+        v,w = [(.57,.93),(.93,.98),(.51,.57)][i]
         return [(0,v),(0,w),(u,w),(u,v)]
     b.tag = 'headrest welt'
     b.loft(seam,'welt',coords=stitch,loop=True)
@@ -742,9 +771,9 @@ def head(b):
         b.panel(p+axis*d+15*X,Y,Z,rounded(24,57,10,b.res(5,3)),48,'gull',2.5)
         b.stud(p+axis*d+15*X,X,5,'screw')
     b.lathe(p,axis,[(11,0),(16,3),(16,11),(14,14),(14,34),(17,37),(17,84),
-                    (15,87),(14,90),(14,115),(12,121),(8,122),(8,138),(5,141)],
-            'steel',b.res(22,16),sides=['steel','black','steel','steel','bronze','black',
-                                        'bronze','steel','steel','gull','steel','black','steel'])
+                    (14,88),(14,115),(8,122),(8,138),(5,141)],
+            'steel',b.res(18,14),sides=['steel','black','steel','steel','bronze','black',
+                                        'bronze','steel','gull','black','steel'])
     b.peg((144,-164,-119),X,6,13,n=12)
     b.panel((161,0,0),Y,Z,[(-217,-134),(-170,-133),(-155,-126),(-155,-111),
             (-165,-108),(-181,-118),(-217,-121)],9,'steel',2)
@@ -787,37 +816,53 @@ def tangents(curve):
 def socket(b,land,t,r):
     """The flange face is the datum for nut, bayonet, swage and boot."""
     b.peg(land-t,t,r+7,8,'steel',6)
-    b.lathe(land,t,[(r+4,6.7),(r+7,8),(r+7,15),(r+4,16),
-                   (r+3,22),(r+2,23),(r+.6,32)],
-            'black',b.res(30,18),sides=['steel','knurl','steel','bronze','bronze','hide'])
+    b.lathe(land,t,[(r+7,6.85),(r+7,15),(r+4,16),(r+2,23),(r+.6,32)],
+            'black',b.res(28,18),sides=['knurl','steel','bronze','hide'])
     return land+30*t
 
 
 def clamp(b,p,t):
-    # Strap follows the local hose frame. The wide foot bears flush on
-    # the rib and narrows into a recessed pair of lugs behind the saddle.
-    b.lathe(p,t,[(12.6,-8),(15,-6.6),(15,6.6),(12.6,8)],'steel',b.res(18,12))
-    x,y,z = p
-    foot = back(178,z)+FWD*7
-    b.pad(foot,-X,UP,21,47,6,4,'gull',1)
+    """A lined Adel band. Its pinched tails share the mounting bolt with
+    the bent rail strap. Work in the hose frame, even on the lower bend."""
+    b.tag = 'Adel clamp'
+    # The turned liner emerges 0.8 mm past each side of the 13.2 mm band.
+    b.lathe(p,t,[(14.5,-7.4),(15.35,-6.6),(15.35,6.6),(14.5,7.4)],
+            'hide',b.res(28,16),sides=['hide','steel','hide'])
+    aft = -(Y-t*t.y).normalized()
+    side = t.cross(aft).normalized()
+    if side.x<0:
+        side = -side
+    bolt = p+23*aft
     for s in (-1,1):
-        b.stud(foot+UP*(16*s),FWD,3.2,'screw')
-    length = y-foot.y
-    outline = [(0,-12),(7,-11),(length-16,-5),(length-10,-6),
-               (length-9,6),(length-16,5),(7,11),(0,12)]
-    b.panel(foot+X*3-Y,Y,Z,outline,8,'gull',.9)
-    b.peg(p+13*X,X,5.2,4,'black',12)
-    b.stud(p+17*X,X,3.7,'screw')
+        # Rolled roots converge on the two flat ears.
+        ear = [(6,12.8),(7.6,13.4),(2,19),(2,28),(.08,28),(.08,18)]
+        b.panel(p+side.cross(aft)*6.5,side,aft,[(s*x,y) for x,y in ear[::s]],13,'steel')
+    foot = back(178,bolt.z)+FWD*7
+    b.panel(foot,-X,UP,rounded(21,43,6,b.res(3,1)),4,'gull',1)
+    for s in (-1,1):
+        b.stud(foot+UP*(14*s),FWD,3.2,'screw')
+    # A constant gauge L-section bends up from the rail and lands on
+    # the inboard ear. The cheek is thin enough to see the clevis nut.
+    reach = bolt.y-foot.y
+    x = bolt.x
+    outline = [(-5,-1),(11,-1),(11,2),(-1,2),(-2,4),
+               (-2,reach+5),(-5,reach+5)]
+    b.panel((x,foot.y,bolt.z+6),X,Y,outline,12,'gull',.7)
+    b.peg(bolt-8*side,side,3.2,12,'steel',b.res(10,8))
+    b.peg(bolt-8*side,side,4.9,3.3,'black',6)
+    b.peg(bolt+1.8*side,side,5.2,3.3,'steel',6)
+    b.stud(bolt+5.1*side,side,4,'screw')
+    b.tag = 'oxygen'
 
 
 def hose(b,knots,segments,clamps,r,end):
-    step = b.res(6,4)
+    step = b.res(5,4)
     curve = spline(knots,segments*step)
     dirs = tangents(curve)
     dirs[0],dirs[-1] = FWD,-end
     axis = X
     rows = []
-    n = b.res(14,11)
+    n = b.res(13,10)
     for p,t in zip(curve,dirs):
         axis = (axis-t*t.dot(axis)).normalized()
         binormal = t.cross(axis)
@@ -835,8 +880,9 @@ def hose(b,knots,segments,clamps,r,end):
 def flange(b,s,z,half):
     p = back(s*173,z)+FWD*12
     # Narrow ears above and below the round body fit between adjacent studs.
-    plate = [(23,half+9),(16,half+19),(10,half+28),(6,half+32),(-6,half+32),
-             (-10,half+28),(-16,half+19),(-23,half+9)]
+    n = b.res(5,3)
+    plate = [(23,half+8)]+[(10*cos(a),half+22+10*sin(a))
+             for a in [radians(36+54*i/n) for i in range(2*n+1)]]+[(-23,half+8)]
     b.panel(p,-X,UP,plate+[(-x,-y) for x,y in plate],9,'gull',1.6)
     for sign in (-1,1):
         b.stud(p+sign*(half+24)*UP,FWD,3.7,'screw')
@@ -886,39 +932,95 @@ def services(b):
          5,[.35,.55],13,Z)
 
 
-def tape(b,curve,across,width):
-    """Bias-cut web. Keep each loop square to its roller and carry a
-    uniform pick count round the bend, including the folded return."""
+def wrap(b,bar,run,face,drift=Vector((0,0,0))):
+    """Trace from the straight run around the roller and back onto the
+    tape. Run points into the fold, face points to the loaded layer."""
+    n = b.res(14,8)
+    def point(distance,radius):
+        return bar-run*distance+face*radius+drift*max(0,distance-6)**2/484
+    main = [point(d,4.65) for d in (28,15,7)]
+    arc = [bar+4.65*(run*sin(pi*i/n)+face*cos(pi*i/n)) for i in range(n+1)]
+    # Match both planes of the 13 mm sewn lap, including the bias at the tang.
+    tail = [point(3,-4.23),point(7,-1.53),point(11,1.35),point(15,2.25),point(28,2.25)]
+    return main+arc+tail
+
+
+def tape(b,curve,across,width,*,start=None,end):
+    """A six-point selvedge section with a welded box tack at each return.
+    Two shared edges replace the coincident faces of the sewn layers."""
+    points = (start[:0:-1] if start else [])+curve+(end[1:] if end else [])
+    dirs = tangents(points)
+    joins = []
+    for fold,first,step in ((start,0,1),(end,len(points)-1,-1)):
+        if fold:
+            j = first+(len(fold)-1)*step
+            for offset in (0,1):
+                i = first+offset*step
+                m = j-offset*step
+                dirs[m] = (points[j]-points[j-step]).normalized()*step
+                dirs[i] = -dirs[m]
+                joins.append((i,m))
+    h = width*.5
+    section = [(-h+.85,-1.2),(h-.85,-1.2),(h,0),(h-.85,1.2),(-h+.85,1.2),(-h,0)]
     rows = []
-    for i,(p,t) in enumerate(zip(curve,tangents(curve))):
-        half = (width(i) if callable(width) else width)*.5
+    for p,t in zip(points,dirs):
         normal = across.cross(t).normalized()
-        rows.append([p+across*x+normal*z for x,z in
-                     [(-half,-1.2),(half,-1.2),(half,1.2),(-half,1.2)]])
-    span = lengths(curve)
-    start = 0
-    sections = []
-    for i in range(len(curve)-1):
-        if span[i+1]-start>192:
-            start = span[i]
-        sections.append(((span[i]-start)/192,(span[i+1]-start)/192))
-    def coords(i,j):
-        a,d = [(0,1),(.94,1),(1,0),(.06,0)][i]
-        v,w = sections[j]
-        return [(a,v),(d,v),(d,w),(a,w)]
-    b.loft(rows,'web',coords=coords)
-
-
-def wrap(b,bar,run,face):
-    n = b.res(8,6)
-    return [bar+4.65*(run*sin(pi*i/n)+face*cos(pi*i/n)) for i in range(n+1)]
+        rows.append([p+across*x+normal*z for x,z in section])
+    alias = {}
+    sewn = set()
+    for i,m in joins:
+        assert abs((points[i]-points[m]).length-2.4)<.001
+        for k in (0,1,3,4):
+            if (rows[i][k]-rows[m][k]).length<.001:
+                alias[max(i,m),k] = (min(i,m),k)
+                sewn.update(((i,k),(m,k)))
+    assert len(alias)==2*len(joins)
+    b.sewn_returns += len(joins)//2
+    rings = []
+    for i,row in enumerate(rows):
+        ring = []
+        for k,p in enumerate(row):
+            if (i,k) in alias:
+                j,a = alias[i,k]
+                ring.append(rings[j][a])
+            else:
+                ring.append(len(b.points))
+                b.points.append(p)
+        rings.append(ring)
+    span = lengths(points)
+    origin = 0
+    for j,(a,c) in enumerate(zip(rings,rings[1:])):
+        if span[j+1]-origin>158:
+            origin = span[j]
+        v,w = (.16+(span[j+i]-origin)/192 for i in (0,1))
+        tuck = (start and j==0) or (end and j==len(rings)-2)
+        for k,(l,r) in enumerate(((0,1),(1,.97),(.97,.94),(1,0),(0,.03),(.03,.06))):
+            if k in (0,3) and (j,k) in sewn and (j+1,k) in sewn:
+                continue
+            lo,hi = (.006,.142) if tuck and k in (0,3) else (v,w)
+            d = (k+1)%6
+            b.face([a[k],a[d],c[d],c[k]],'web',[(l,lo),(r,lo),(r,hi),(l,hi)])
+    for edge in (rings[0][::-1],rings[-1]):
+        b.face(edge,'web',[(.03,.3),(.97,.3),(.99,.307),(.97,.314),(.03,.314),(.01,.307)],False)
 
 
 def roller(b,centre,axis,span):
     tag = b.tag
     b.tag += " roller"
-    b.peg(centre-axis*(span/2),axis,3.52,span,'steel',b.res(12,9))
+    b.peg(centre-axis*(span/2),axis,3.52,span,'steel',b.res(9,8))
     b.tag = tag
+
+
+def traction(b,p,u,v,w,h):
+    """A bright milled lip and a sunken diamond-cut centre, one closed skin."""
+    n = u.cross(v)
+    corners = b.res(5,3)
+    rows = [[p+u*x+v*y+n*z for x,y in rounded(w-2*d,h-2*d,4.2-d,corners)]
+            for d,z in [(0,-.6),(.6,1.35),(1.7,1.35),(2.4,.54)]]
+    b.loft(rows,'steel',sides=['gull','steel','black'],top='knurl')
+    # Use a physical pitch comparable to the collar knurl on this short face.
+    b.info[-1] = b.tag,False,[uv('knurl',.5+x/76,.5+y/13)
+                              for x,y in rounded(w-4.8,h-4.8,1.8,corners)]
 
 
 def koch_release(b,p,v):
@@ -945,9 +1047,7 @@ def koch_release(b,p,v):
     b.panel(p+7*n,X,v,[(-21,2),(21,2),(21,18),(17,22),
             (-17,22),(-21,18)],10,'steel',1)
     b.pad(p+7.6*n+v*4,X,v,33,21,3,4,'black')
-    b.pad(p+11*n+v*4,X,v,28,15,3,5,'gull',1)
-    for y in (0,4,8):
-        b.panel(p+12*n+y*v,X,v,[(-11,-.8),(11,-.8),(11,.8),(-11,.8)],1.3,'steel')
+    traction(b,p+7.6*n+v*4,X,v,30,17)
     for s in (-1,1):
         b.stud(p+7*n+v*16+s*12*X,n,2.4)
     return upper,lower
@@ -979,7 +1079,9 @@ def link_tang(b,s):
             smooth = []
             for i,a in enumerate(curve):
                 q,r = curve[(i+1)%len(curve)],curve[(i+2)%len(curve)]
-                smooth.extend((a,(9*(a+q)-curve[i-1]-r)/16))
+                smooth.append(a)
+                if i not in (2,3,4,9,10,11):
+                    smooth.append((9*(a+q)-curve[i-1]-r)/16)
             curve = smooth
         rows.append([c+x*X+y*Y+z*Z for x,y in curve])
     b.loft(rows,'steel',loop=True)
@@ -1011,9 +1113,7 @@ def lap_release(b):
     # Stepped, hinged lifting lip, with recessed traction strip.
     b.panel(p+18*X,Y,Z,[(-15,6),(8,6),(16,8),(21,13),(21,16),
             (16,16),(12,12),(-12,12),(-16,10)],36,'steel',1.1)
-    b.pad(p+Z*12.45,X,Y,30,15,3,1.2,'gull')
-    for y in (-4,0,4):
-        b.panel(p+Y*y+Z*13,X,Y,[(-13,-.9),(13,-.9),(13,.9),(-13,.9)],1,'black')
+    traction(b,p+Z*12,X,Y,31,17)
 
 
 def hip(b,s):
@@ -1042,23 +1142,28 @@ def restraints(b):
         curve = spline([(58*s,-135,-171),(58*s,-122,-187),(72*s,-144,-234),
                         (85*s,-157,-305),(93*s,-151,-357),entry[0]-12*v,entry[0]],
                        b.res(13,10))
-        tape(b,curve[:-1]+entry+[entry[-1]-10*v,entry[-1]-24*v-5*n],X,35)
-        exit_loop = wrap(b,lower,-v,n)
-        hook = wrap(b,tang,Y,-Z)
-        curve = spline([exit_loop[-1],exit_loop[-1]+v*18,(103*s,-98,-535),
-                        (108*s,-54,-579),(100*s,-16,-640),(88*s,-7,-692),
-                        (68*s,3,-720),(42*s,17,-737),(24*s,37,-740),hook[0]],
-                       b.res(24,19))
-        tape(b,[exit_loop[0]+v*18-2.8*n,exit_loop[0]+v*10]+exit_loop+
-             curve[1:-1]+hook+[hook[-1]-Y*8,hook[-1]-Y*17-Z*4],X,34)
+        tape(b,curve,X,35,end=entry)
+        exit_loop = wrap(b,lower,-v,-n)
+        hook = wrap(b,tang,Y,-Z,9*s*X)
+        curve = spline([exit_loop[0],exit_loop[0]+v*9,(103*s,-96,-540),
+                        (108*s,-54,-579),(100*s,-16,-640),(82*s,-7,-692),
+                        (59*s,2,-724),(43*s,10,-737),hook[0]],b.res(36,22))
+        tape(b,curve,X,34,start=exit_loop,end=hook)
         anchor = hip(b,s)
         b.tag = 'lap webbing'
-        start = wrap(b,Vector((48*s,112,-731)),-s*X,Z)
-        end = wrap(b,anchor,s*X,-Z)
-        span = spline([start[-1],(70*s,112,-737),(103*s,106,-739),
-                       (125*s,104,-737),(151*s,109,-728),end[0]],b.res(10,7))
-        tape(b,[start[0]+s*X*25-Z*6,start[0]+s*X*11]+start+span[1:-1]+
-             end+[end[-1]-s*X*10,end[-1]-s*X*25-Z*8],Y,36)
+        start = wrap(b,Vector((48*s,112,-731)),-s*X,-Z)
+        incline = (s*X+.27*Z).normalized()
+        end = wrap(b,anchor,incline,Y.cross(incline)*s)
+        # Cubic Hermite run tangent to the flat buckle and raised outer eye.
+        span = []
+        distance = (end[0]-start[0]).length
+        steps = b.res(18,11)
+        for i in range(steps+1):
+            t = i/steps
+            ease = t*t*(3-2*t)
+            tangent = (s*X*(1-t)-incline*t)*distance*t*(1-t)
+            span.append(start[0].lerp(end[0],ease)+tangent-(4*Y+2.6*Z)*sin(pi*t)**2)
+        tape(b,span,Y,36,start=start,end=end)
 
 
 def cradle(b,pivot,s):
@@ -1124,7 +1229,7 @@ def controls(b):
         grip.loft(rows,'stripe',bottom='black',top='black',coords=coords)
         pin = Vector((x,143,-662))
         grip.tag = 'trigger pin'
-        grip.peg(pin-X*13,X,3.25,26,'steel',16)
+        grip.peg(pin-X*13,X,3.25,26,'steel',b.res(10,8))
         for k in (-1,1):
             grip.pad(pin+X*(10*k)+Z*5,X,Y,5,14,2,9,'black')
         trigger = Batch(b.rig,'firing_trigger_'+letter,pin,grip,
@@ -1138,18 +1243,18 @@ def controls(b):
         if s<0:
             b.tag = 'lever bearing'
             b.pad(q+Z,X,Y,13,39,6,3,'black')
-            b.lathe(q,Z,[(6.3,.9),(6.3,2.5),(5.6,3.25)],'steel',20,top='black')
+            b.lathe(q,Z,[(6.3,.9),(6.3,2.5),(5.6,3.25)],'steel',b.res(14,12),top='black')
             ball = Batch(b.rig,'shoulder_harness_lock',q+Z*2,b,
                          ('toggle_2pos',48,'locking_toggle_pull','0.0,1.0'))
-            ball.peg(q+1.6*Z,Z,2.2,31,'steel',14)
+            ball.peg(q+1.6*Z,Z,2.2,31,'steel',10)
             ball.lathe(q+Z*35,Z,[(10.4*cos(t),10.4*sin(t)) for t in
-                       [(-.45+.9*i/b.res(10,7))*pi for i in range(b.res(10,7)+1)]],
-                       'hide',b.res(20,16))
+                       [(-.45+.9*i/b.res(8,6))*pi for i in range(b.res(8,6)+1)]],
+                       'hide',b.res(16,14))
         else:
             b.tag = 'toggle bearing'
             b.peg(q,Z,BAT['hex_nut_across_flats_mm']/sqrt(3),2,'steel',6)
             r = BAT['bushing_outer_diameter_mm']/2
-            b.lathe(q,Z,[(r,2),(r,3.9),(r-.5,4.4)],'steel',20,top='black')
+            b.lathe(q,Z,[(r,2),(r,3.9),(r-.5,4.4)],'steel',b.res(14,12),top='black')
             arm = Batch(b.rig,'seat_adjust',q+Z*3,b,
                         ('toggle_3pos',2*BAT['throw_half_angle_deg'],'bat_toggle_snap','0.0,0.5,1.0'))
             arm.lathe(q,Z,[(1.8,2.2),(1.8,7),(3.05,18.8),(2.92,20),(2.3,21),(1,21.8)],

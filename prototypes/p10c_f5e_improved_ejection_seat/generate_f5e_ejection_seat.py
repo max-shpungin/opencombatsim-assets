@@ -106,7 +106,8 @@ def joints(body):
     assert len(groups)==1,(body.name,'unattached hardware',groups)
     assert not hits,(body.name,'self-crossing shell',hits)
     if not body.control:
-        separated = [('arm upholstery','oxygen'),('arm upholstery','grip cradle'),
+        separated = [('breaker blades','breaker screws'),('breaker blades','canister'),
+                     ('arm upholstery','oxygen'),('arm upholstery','grip cradle'),
                      ('arm upholstery','elbow shield'),('Nomex cushion','oxygen'),
                      ('Nomex cushion','shoulder webbing'),('elbow shield','lap webbing'),
                      ('Nomex cushion','lap catch'),('Nomex cushion','shoulder tangs'),
@@ -115,7 +116,9 @@ def joints(body):
                      ('Koch releases','shoulder webbing'),('shoulder tangs','shoulder webbing'),
                      ('lap catch','lap webbing'),('hip','lap webbing')]
         assert not pairs.intersection(separated),pairs.intersection(separated)
-        engaged = {('arm gasket','arm upholstery'),('arm gasket','elbow shield'),
+        engaged = {('breaker blades','breaker feet'),('breaker feet','breaker screws'),
+                   ('breaker feet','canister'),('Adel clamp','back ribs'),('Adel clamp','oxygen'),
+                   ('arm gasket','arm upholstery'),('arm gasket','elbow shield'),
                    ('lap catch','shoulder tangs'),('elbow shield','hip')}
         assert engaged<=pairs,('missing seat fitting contact',engaged-pairs)
         # Check each of the ten rollers separately so contact on one side
@@ -123,7 +126,8 @@ def joints(body):
         bearings = Counter(tag for tag,_ in wrapped)
         assert bearings=={'Koch releases roller':4,'shoulder tangs roller':2,
                           'lap catch roller':2,'hip roller':2},bearings
-        print('10 webbing loops seated on rollers, clear of slot walls',flush=True)
+        assert body.sewn_returns==bearings.total()
+        print('10 stitched returns, seated on rollers and clear of slot walls',flush=True)
 
 
 def pose(b,f):

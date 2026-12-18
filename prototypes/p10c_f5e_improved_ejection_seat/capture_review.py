@@ -50,6 +50,16 @@ def capture():
                 continue
             camera(key)
             rest = save(key)
+            if key in ('installed','pilot'):
+                # Read the live projection after rendering, including aspect correction.
+                fov = canvas.evaluate("""c => {
+                    const gl = c.getContext('webgl2');
+                    const program = gl.getParameter(gl.CURRENT_PROGRAM);
+                    const proj = gl.getUniform(program,gl.getUniformLocation(program,'u_proj'));
+                    return 360/Math.PI*Math.atan(1/proj[5]);
+                }""")
+                assert abs(fov-56)<.001,(key,fov)
+                print(key,'vertical FOV',round(fov,2),flush=True)
             if key=='hero':
                 page.screenshot(path=DEST/'packet.png')
             poses = {'handle':[('ejection_handgrip_l',1),('firing_trigger_l',1)],
@@ -106,6 +116,17 @@ def comparisons():
     info.add_text(REF_COMPARISON_MARKER_KEY,'1')
     info.add_text('OCS_REF_PACK_ID',pack)
     sheet.save(DEST/'seat_vs_webgl2.png',pnginfo=info)
+
+    details = [('slide','Koch release'),('flap','Lap buckle'),('tangs','Shoulder links'),
+               ('fold','Koch returns'),('return','Buckle return'),('anchor','Hip anchor'),
+               ('adel','Cushioned clamp'),('clamps','Rail brackets'),('upper','Upper flange'),
+               ('blade','Striker edge'),('piercers','Crown mounts'),('warning','Drogue placard'),
+               ('installed','In tub / 56 deg'),('pilot','Pilot view / 56 deg'),('notch','Full aft')]
+    sheet = Image.new('RGB',(3*w,5*h))
+    for i,(key,caption) in enumerate(details):
+        tile = fit_tile(DEST/(key+'.png'),caption,w,h)
+        sheet.paste(tile,(w*(i%3),h*(i//3)))
+    sheet.save(DEST/'macro_views.png')
 
 
 if __name__=='__main__':

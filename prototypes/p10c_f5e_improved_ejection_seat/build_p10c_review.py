@@ -25,6 +25,8 @@ VIEWS = {
     'rear': ('Rear', [0,-105,-355], [617,-1498,248], 40),
     'base': ('Underside', [0,0,-735], [-410,518,-835], 39),
     'seam': ('Topstitch', [49,-117,78], [74,133,46], 30),
+    'piercers': ('Piercers', [-4,-207,111], [-128,161,121], 35),
+    'blade': ('Blade foot', [50,-205,113], [104,46,66], 33),
     'head': ('Headrest', [0,-170,-18], [-244,580,115], 39),
     'warning': ('Canister', [-175,-189,-61], [-386,154,99], 44),
     'port': ('Port rear', [-120,-228,-92], [-366,-283,200], 46),
@@ -37,12 +39,17 @@ VIEWS = {
     'socket': ('Disconnect', [161,36,-639], [-117,147,111], 38),
     'bracket': ('Supply elbow', [170,35,-668], [-134,118,21], 37),
     'clamps': ('Clamps', [167,-67,-403], [235,54,8], 46),
+    'adel': ('Clamp bolt', [173,-121,-372], [96,33,28], 35),
     'back': ('Rivets', [85,-160,-356], [124,359,0], 48),
     'koch': ('Koch fitting', [93,-126,-449], [84,184,40], 36),
+    'fold': ('Koch loops', [94,-123,-447], [-147,97,2], 45),
+    'slide': ('Thumb slide', [94,-114,-444], [47,93,27], 30),
     'lumbar': ('Lumbar seam', [16,-71,-609], [-23,75,112], 38),
     'pan': ('Cushion', [0,95,-749], [64,202,588], 45),
     'weave': ('Piping', [-125,238,-741], [63,138,96], 32),
     'lap': ('Lap belt', [0,96,-739], [-81,-121,247], 37),
+    'flap': ('Lift flap', [0,112,-722], [-22,-41,78], 32),
+    'return': ('Lap seam', [-73,112,-732], [79,-68,43], 31),
     'anchor': ('Hip anchor', [-170,112,-719], [123,110,103], 35),
     'crown': ('Seat pan', [0,149,-749], [-139,216,166], 42),
     'tangs': ('Link tangs', [0,74,-735], [57,60,145], 30),
@@ -53,8 +60,8 @@ VIEWS = {
     'trough': ('Grip pocket', [219,181,-660], [-62,114,211], 34),
     'handle': ('Handgrip', [-220,161,-608], [-273,140,153], 37),
     'trigger': ('Trigger', [220,161,-607], [244,141,68], 35),
-    'installed': ('In tub', [0,-5,-268], [35,431,390], 93),
-    'pilot': ('Pilot view', [0,390,-425], [0,-390,425], 91),
+    'installed': ('In tub', [0,-26,-286], [0,550,1070], 56),
+    'pilot': ('Pilot view', [0,397,-355], [0,-513,885], 56),
     'notch': ('Full aft', [0,228,-766], [-135,-160,510], 44),
 }
 
@@ -219,7 +226,10 @@ def build():
     span('    const setEyeLook =','    document.querySelectorAll("#grp-camera',
          '    const poses = '+json.dumps(VIEWS)+';'+CAMERA)
     span('    const fovDeg =','    const proj =',"""
-    const fovDeg = 360/Math.PI*Math.atan(Math.tan(state.lens*Math.PI/360)*Math.max(1,1.15*h/w));
+    // Keep the cockpit lens fixed and limit widening in tall detail panes.
+    const aspectScale = Math.min(1.22,Math.max(1,1.15*h/w));
+    const fovDeg = state.installed ? state.lens :
+      360/Math.PI*Math.atan(Math.tan(state.lens*Math.PI/360)*aspectScale);
     const zNear = .0015;
 """)
     change('zNear, 200.0','zNear, 10.0')
