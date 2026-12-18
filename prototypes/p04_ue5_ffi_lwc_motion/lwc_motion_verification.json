@@ -1,0 +1,452 @@
+{
+  "task": "P-04",
+  "status": "PASS",
+  "engineering": "Clean-room OCS engineering",
+  "engine": "5.9.0",
+  "changelist": 61469031,
+  "target": "OCSMotionEditor Win64 Development / NullRHI",
+  "fixture": {
+    "manifest": "data/theaters/fulda_corridor_ci/TheaterManifest.toml",
+    "preset": 3,
+    "seed": 419,
+    "entity": "1125904201809921",
+    "ticks": 360,
+    "tick_hz": 60,
+    "origin_cm": [
+      500000000.0,
+      -320000000.0,
+      120000000.0
+    ],
+    "eye_cm": [
+      83.125,
+      -4.625,
+      114.75
+    ],
+    "travel_m": 1622.130173139166,
+    "attitude_change_deg": 45.789167733929546
+  },
+  "ffi": {
+    "result": "Ok",
+    "panics": 0,
+    "live_creates": 2,
+    "live_steps": 720,
+    "live_pose_copies": 720,
+    "live_pose_pairs_bit_equal": 720,
+    "interpolation_calls": 2524,
+    "contract": "Create, step and copy return result codes. Interpolate returns a transform by value. Destroy is void."
+  },
+  "method": {
+    "sequence": "Read the saved pose tape at 90 and 120 Hz, then create a new live handle per rate. Include t=0 and t=6 s.",
+    "schedule": "Sample time i / Hz. Use adjacent 60 Hz snapshots, with alpha equal to the fractional tick. Final alpha is 1.",
+    "frame_time": "CPU microseconds from tick acquisition through DLL interpolation and UE actor and camera readback. Nearest-rank percentiles. Excludes setup, CSV, comparisons, graphics and presentation.",
+    "limits": "Deterministic sampling in a headless editor world. Display cadence, GPU performance and OpenXR latency remain unmeasured.",
+    "space": "UE cm = origin + 100 * (N, E, -D). Body orientation XYZW becomes (-x, -y, z, w). World translation is synthetic.",
+    "parity": "Independent double-precision shortest-arc SLERP, sign-invariant chord angle, three reflected basis vectors and rotated camera offset. Replay negates every second current quaternion.",
+    "jitter": "Maximum difference between actual and expected frame displacement vectors. A repeated moving pose fails. Hold uses previous snapshots only until the next boundary."
+  },
+  "tolerances": {
+    "actor_cm": 0.0001,
+    "camera_cm": 0.0001,
+    "step_residual_cm": 0.0001,
+    "position_m": 1e-08,
+    "quaternion_rad": 1e-07,
+    "axis_error": 1e-07,
+    "norm_error": 1e-10
+  },
+  "runs": [
+    {
+      "source": "recorded",
+      "hz": 90,
+      "samples": 541,
+      "alpha_counts": {
+        "0.0": 180,
+        "0.6666666666666666": 180,
+        "0.3333333333333333": 180,
+        "1.0": 1
+      },
+      "frame_interval_ms": 11.11111111111111,
+      "cpu_us": {
+        "p50": 0.800937,
+        "p95": 0.90152,
+        "p99": 1.300126,
+        "max": 879.202038,
+        "over_interval": 0
+      },
+      "first_frame_us": 879.202038,
+      "max_after_first_us": 4.198402,
+      "over_interval_frames": [],
+      "tick_frame_cpu_us": {
+        "p50": 0.800937,
+        "p95": 0.90152,
+        "p99": 1.199543,
+        "max": 879.202038,
+        "over_interval": 0
+      },
+      "max_error": {
+        "actor_cm": 4.1804945089267176e-08,
+        "camera_cm": 6.814911575791767e-08,
+        "step_residual_cm": 7.890482137460774e-08,
+        "position_m": 0.0,
+        "quaternion_rad": 1.3377687624693467e-15,
+        "axis_error": 2.6666395873674346e-15,
+        "norm_error": 4.440892098500626e-16
+      },
+      "repeated_positions": 0,
+      "hold_repeats": 180,
+      "first_hash": "c3f016cad337d623",
+      "last_hash": "405f038066ec47f7",
+      "opposite_sign_pairs": 180,
+      "matched_tick_hashes": 360
+    },
+    {
+      "source": "recorded",
+      "hz": 120,
+      "samples": 721,
+      "alpha_counts": {
+        "0.0": 360,
+        "0.5": 360,
+        "1.0": 1
+      },
+      "frame_interval_ms": 8.333333333333334,
+      "cpu_us": {
+        "p50": 0.800937,
+        "p95": 1.002103,
+        "p99": 1.396984,
+        "max": 12.800097,
+        "over_interval": 0
+      },
+      "first_frame_us": 12.800097,
+      "max_after_first_us": 1.899898,
+      "over_interval_frames": [],
+      "tick_frame_cpu_us": {
+        "p50": 0.800937,
+        "p95": 1.002103,
+        "p99": 1.300126,
+        "max": 12.800097,
+        "over_interval": 0
+      },
+      "max_error": {
+        "actor_cm": 4.22079398674153e-08,
+        "camera_cm": 7.22065095176122e-08,
+        "step_residual_cm": 7.481731607360157e-08,
+        "position_m": 0.0,
+        "quaternion_rad": 1.1691161112274611e-15,
+        "axis_error": 2.107231377846109e-15,
+        "norm_error": 4.440892098500626e-16
+      },
+      "repeated_positions": 0,
+      "hold_repeats": 360,
+      "first_hash": "c3f016cad337d623",
+      "last_hash": "405f038066ec47f7",
+      "opposite_sign_pairs": 180,
+      "matched_tick_hashes": 360
+    },
+    {
+      "source": "live",
+      "hz": 90,
+      "samples": 541,
+      "alpha_counts": {
+        "0.0": 180,
+        "0.6666666666666666": 180,
+        "0.3333333333333333": 180,
+        "1.0": 1
+      },
+      "frame_interval_ms": 11.11111111111111,
+      "cpu_us": {
+        "p50": 841.699541,
+        "p95": 3358.699381,
+        "p99": 4349.898547,
+        "max": 6769.701838,
+        "over_interval": 0
+      },
+      "first_frame_us": 6769.701838,
+      "max_after_first_us": 5460.6013,
+      "over_interval_frames": [],
+      "tick_frame_cpu_us": {
+        "p50": 902.798027,
+        "p95": 3581.099212,
+        "p99": 4687.700421,
+        "max": 6769.701838,
+        "over_interval": 0
+      },
+      "max_error": {
+        "actor_cm": 4.1804945089267176e-08,
+        "camera_cm": 6.814911575791767e-08,
+        "step_residual_cm": 7.890482137460774e-08,
+        "position_m": 0.0,
+        "quaternion_rad": 1.3377687624693467e-15,
+        "axis_error": 2.6666395873674346e-15,
+        "norm_error": 4.440892098500626e-16
+      },
+      "repeated_positions": 0,
+      "hold_repeats": 180,
+      "first_hash": "c3f016cad337d623",
+      "last_hash": "405f038066ec47f7",
+      "opposite_sign_pairs": 0,
+      "matched_tick_hashes": 360
+    },
+    {
+      "source": "live",
+      "hz": 120,
+      "samples": 721,
+      "alpha_counts": {
+        "0.0": 360,
+        "0.5": 360,
+        "1.0": 1
+      },
+      "frame_interval_ms": 8.333333333333334,
+      "cpu_us": {
+        "p50": 6.500632,
+        "p95": 4203.502089,
+        "p99": 5181.502551,
+        "max": 9100.8991,
+        "over_interval": 1
+      },
+      "first_frame_us": 9100.8991,
+      "max_after_first_us": 5690.701306,
+      "over_interval_frames": [
+        0
+      ],
+      "tick_frame_cpu_us": {
+        "p50": 1154.102385,
+        "p95": 4791.200161,
+        "p99": 5576.301366,
+        "max": 9100.8991,
+        "over_interval": 1
+      },
+      "max_error": {
+        "actor_cm": 4.22079398674153e-08,
+        "camera_cm": 7.22065095176122e-08,
+        "step_residual_cm": 7.481731607360157e-08,
+        "position_m": 0.0,
+        "quaternion_rad": 1.1691161112274611e-15,
+        "axis_error": 2.107231377846109e-15,
+        "norm_error": 4.440892098500626e-16
+      },
+      "repeated_positions": 0,
+      "hold_repeats": 360,
+      "first_hash": "c3f016cad337d623",
+      "last_hash": "405f038066ec47f7",
+      "opposite_sign_pairs": 0,
+      "matched_tick_hashes": 360
+    }
+  ],
+  "recorded_vs_live": [
+    {
+      "hz": 90,
+      "samples": 541,
+      "max_cm": 0.0,
+      "max_rad": 0.0
+    },
+    {
+      "hz": 120,
+      "samples": 721,
+      "max_cm": 0.0,
+      "max_rad": 0.0
+    }
+  ],
+  "sha256": {
+    "prototypes/p04_ue5_ffi_lwc_motion/pose_tape.csv": "c377d60db03b8017236b091b9788769242afa6f599379d963ad3a5723f4086b4",
+    "prototypes/p04_ue5_ffi_lwc_motion/_renders/cargo/release/ocs_ffi.dll": "829706cfb0b735924529566b018b0fede11de19e920421a35412394087f218b5",
+    "crates/ocs-ffi/include/ocs_ffi.h": "dc4a4243a392ea821d4f7f3cd79da3d59bb954d1e0ec46bab5ba90e3ac82a184",
+    "data/theaters/fulda_corridor_ci/TheaterManifest.toml": "d5e458b4898080970fcebcc50dd22798ef2d79bd2a130a3ec846887d2e5dfdb7",
+    "data/theaters/fulda_corridor_ci/fulda_corridor_ci.ocsworld": "19c850876adad8fe1b25393eb030735c8b5c55968fe68ebc774f550819c1a0b2"
+  },
+  "repeat": {
+    "status": "PASS",
+    "runs": [
+      {
+        "source": "recorded",
+        "hz": 90,
+        "samples": 541,
+        "alpha_counts": {
+          "0.0": 180,
+          "0.6666666666666666": 180,
+          "0.3333333333333333": 180,
+          "1.0": 1
+        },
+        "frame_interval_ms": 11.11111111111111,
+        "cpu_us": {
+          "p50": 0.998378,
+          "p95": 1.300126,
+          "p99": 1.899898,
+          "max": 2178.39703,
+          "over_interval": 0
+        },
+        "first_frame_us": 2178.39703,
+        "max_after_first_us": 10.002404,
+        "over_interval_frames": [],
+        "tick_frame_cpu_us": {
+          "p50": 0.998378,
+          "p95": 1.300126,
+          "p99": 1.899898,
+          "max": 2178.39703,
+          "over_interval": 0
+        },
+        "max_error": {
+          "actor_cm": 4.1804945089267176e-08,
+          "camera_cm": 6.814911575791767e-08,
+          "step_residual_cm": 7.890482137460774e-08,
+          "position_m": 0.0,
+          "quaternion_rad": 1.3377687624693467e-15,
+          "axis_error": 2.6666395873674346e-15,
+          "norm_error": 4.440892098500626e-16
+        },
+        "repeated_positions": 0,
+        "hold_repeats": 180,
+        "first_hash": "c3f016cad337d623",
+        "last_hash": "405f038066ec47f7",
+        "opposite_sign_pairs": 180,
+        "matched_tick_hashes": 360
+      },
+      {
+        "source": "recorded",
+        "hz": 120,
+        "samples": 721,
+        "alpha_counts": {
+          "0.0": 360,
+          "0.5": 360,
+          "1.0": 1
+        },
+        "frame_interval_ms": 8.333333333333334,
+        "cpu_us": {
+          "p50": 0.90152,
+          "p95": 1.300126,
+          "p99": 1.698732,
+          "max": 14.398247,
+          "over_interval": 0
+        },
+        "first_frame_us": 14.398247,
+        "max_after_first_us": 3.099442,
+        "over_interval_frames": [],
+        "tick_frame_cpu_us": {
+          "p50": 0.90152,
+          "p95": 1.300126,
+          "p99": 2.298504,
+          "max": 14.398247,
+          "over_interval": 0
+        },
+        "max_error": {
+          "actor_cm": 4.22079398674153e-08,
+          "camera_cm": 7.22065095176122e-08,
+          "step_residual_cm": 7.481731607360157e-08,
+          "position_m": 0.0,
+          "quaternion_rad": 1.1691161112274611e-15,
+          "axis_error": 2.107231377846109e-15,
+          "norm_error": 4.440892098500626e-16
+        },
+        "repeated_positions": 0,
+        "hold_repeats": 360,
+        "first_hash": "c3f016cad337d623",
+        "last_hash": "405f038066ec47f7",
+        "opposite_sign_pairs": 180,
+        "matched_tick_hashes": 360
+      },
+      {
+        "source": "live",
+        "hz": 90,
+        "samples": 541,
+        "alpha_counts": {
+          "0.0": 180,
+          "0.6666666666666666": 180,
+          "0.3333333333333333": 180,
+          "1.0": 1
+        },
+        "frame_interval_ms": 11.11111111111111,
+        "cpu_us": {
+          "p50": 852.201134,
+          "p95": 3544.200212,
+          "p99": 4390.802234,
+          "max": 13027.101755,
+          "over_interval": 1
+        },
+        "first_frame_us": 13027.101755,
+        "max_after_first_us": 4664.39873,
+        "over_interval_frames": [
+          0
+        ],
+        "tick_frame_cpu_us": {
+          "p50": 895.500183,
+          "p95": 3644.201905,
+          "p99": 4501.700401,
+          "max": 13027.101755,
+          "over_interval": 1
+        },
+        "max_error": {
+          "actor_cm": 4.1804945089267176e-08,
+          "camera_cm": 6.814911575791767e-08,
+          "step_residual_cm": 7.890482137460774e-08,
+          "position_m": 0.0,
+          "quaternion_rad": 1.3377687624693467e-15,
+          "axis_error": 2.6666395873674346e-15,
+          "norm_error": 4.440892098500626e-16
+        },
+        "repeated_positions": 0,
+        "hold_repeats": 180,
+        "first_hash": "c3f016cad337d623",
+        "last_hash": "405f038066ec47f7",
+        "opposite_sign_pairs": 0,
+        "matched_tick_hashes": 360
+      },
+      {
+        "source": "live",
+        "hz": 120,
+        "samples": 721,
+        "alpha_counts": {
+          "0.0": 360,
+          "0.5": 360,
+          "1.0": 1
+        },
+        "frame_interval_ms": 8.333333333333334,
+        "cpu_us": {
+          "p50": 6.698072,
+          "p95": 3844.797611,
+          "p99": 4388.600588,
+          "max": 8459.798992,
+          "over_interval": 1
+        },
+        "first_frame_us": 8459.798992,
+        "max_after_first_us": 5633.499473,
+        "over_interval_frames": [
+          0
+        ],
+        "tick_frame_cpu_us": {
+          "p50": 1035.302877,
+          "p95": 4112.500697,
+          "p99": 4882.998765,
+          "max": 8459.798992,
+          "over_interval": 1
+        },
+        "max_error": {
+          "actor_cm": 4.22079398674153e-08,
+          "camera_cm": 7.22065095176122e-08,
+          "step_residual_cm": 7.481731607360157e-08,
+          "position_m": 0.0,
+          "quaternion_rad": 1.1691161112274611e-15,
+          "axis_error": 2.107231377846109e-15,
+          "norm_error": 4.440892098500626e-16
+        },
+        "repeated_positions": 0,
+        "hold_repeats": 360,
+        "first_hash": "c3f016cad337d623",
+        "last_hash": "405f038066ec47f7",
+        "opposite_sign_pairs": 0,
+        "matched_tick_hashes": 360
+      }
+    ],
+    "recorded_vs_live": [
+      {
+        "hz": 90,
+        "samples": 541,
+        "max_cm": 0.0,
+        "max_rad": 0.0
+      },
+      {
+        "hz": 120,
+        "samples": 721,
+        "max_cm": 0.0,
+        "max_rad": 0.0
+      }
+    ]
+  }
+}
