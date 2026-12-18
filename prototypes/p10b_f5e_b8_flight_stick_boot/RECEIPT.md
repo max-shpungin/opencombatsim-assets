@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-10b` (base `main` @ `047c7c9`)
-- **Completed (UTC)**: `2026-12-18T04:43:48+00:00`
+- **Completed (UTC)**: `2026-12-18T05:36:57+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p10b_f5e_b8_flight_stick_boot/review_packet.html` (13961.0 KB)
+- **Review Packet**: `prototypes/p10b_f5e_b8_flight_stick_boot/review_packet.html` (13988.9 KB)
 
 ## Plain-English Summary
-Polished the B-8 crown, grip, controls and satin finishes. Seated the slate canvas under a stitched flange with twelve washer-backed pan heads. Both the 13,604-triangle hero and 8,070-triangle assembly cleared 575 stick poses and 238 control poses each. Verified 640 rim samples, nine WebGL2 controls and ten Free-Fly keys.
+Mounted the serrated D-cap on a seated stem, blended the pod into the grip, enclosed the rounded cutoff clevis and fitted two 36-segment clamps with screw housings. The 13,980-triangle hero and 8,468-triangle assembly each cleared 575 stick and 238 control poses. Verified all nine controls and Free-Fly in WebGL2.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

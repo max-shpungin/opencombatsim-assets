@@ -145,6 +145,11 @@ def internal(rig):
         b = bodies[name]
         faces = triangles(b)
         contacts = {}
+        if name=='radar_search':
+            stem = {i for f,info in zip(b.faces,b.surface) if info[0]=='search stem' for i in f}
+            cap = set(range(len(b.points)))-stem
+            gap = min(b.points[i].z-b.pivot.z for i in cap)-.5
+            assert 1<=gap<=2
         # Verify the rig remains seated at every sample and check separation
         # from every other moving control in its neutral position.
         others = [tree(o.points,triangles(o)) for o in bodies.values()
@@ -158,6 +163,9 @@ def internal(rig):
                 assert all(not mobile.overlap(o) for o in others)
                 pairs = mobile.overlap(fixed)
                 assert pairs,(name,step,tilt,'unseated')
+                if name=='radar_search':
+                    assert all(stem.issuperset(faces[a]) for a,_ in pairs),('cap interference',step)
+                    assert min(pts[i].z-b.pivot.z for i in cap)>.5
                 for a,c in pairs:
                     tri = [pts[i] for i in faces[a]]
                     other = [grip.points[i] for i in fixed_faces[c]]
@@ -169,12 +177,12 @@ def internal(rig):
                             if hit is not None and (hit-start).length<=ray.length+.001:
                                 contacts.setdefault(group,[]).append(hit-b.pivot)
         # Limits in mm relative to each local pivot, restricted to its bearing:
-        # hat race, plunger well, hinge root, socket floor, NWS stem, paddle pin.
+        # hat race, plunger well, hinge root, stem seal, NWS stem, paddle pin.
         land,allowed = {
             'trim_roll': ('trim race',lambda v: abs(v.dot(TILT))<1.4 and v.length<12.7),
             'weapon_release': ('release well',lambda v: v.z<0 and v.length<6),
             'stick_trigger': ('shell',lambda v: abs(v.z)<3.5 and v.length<8),
-            'radar_search': ('thumb shelf',lambda v: abs(v.z+3)<.01),
+            'radar_search': ('search seal',lambda v: abs(v.z-.5)<.001 and v.xy.length<1.8),
             'nosewheel_steering': ('shell',lambda v: v.length<5.2),
             'pitch_damper_cutoff': ('cutoff pin',lambda v: v.y**2+v.z**2<1.76**2 and abs(v.x)<4.31)
         }[name]

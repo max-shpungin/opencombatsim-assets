@@ -370,6 +370,8 @@ class Body:
             bm.to_mesh(mesh)
             bm.free()
             mesh.update()
+            if self.name=='stick_roll':
+                blend_search_fillet(self,mesh)
         self.obj = obj = bpy.data.objects.new(label,mesh)
         bpy.context.collection.objects.link(obj)
         obj.parent = self.parent.obj if self.parent else rig.root
@@ -554,9 +556,28 @@ def blade(body, rows, tile, corners):
                                    for u,v in ((0,lo),(1,lo),(1,hi),(0,hi))])
 
 
-def cheek(grip, side, x, thickness, outline):
-    rows = [[BASE+Vector((side*d,y,z)) for y,z in outline] for d in (x,x+thickness)]
-    grip.loft(rows[::side],'lever',True)
+def cutoff_housing(grip, pivot):
+    # The enclosed switch case spans the saddle behind the blade. Its
+    # clipped corners fit inside the adapter at the back and between the ears.
+    grip.tag = 'switch case'
+    section = [(-6.9,-6.2),(6.9,-6.2),(8.1,-5),(8.1,5.6),
+               (6.9,6.8),(-6.9,6.8),(-8.1,5.6),(-8.1,-5)]
+    grip.loft([[pivot+Vector((x,y,z)) for x,z in section]
+               for y in (-3,-11.5)],'anodized',True)
+    grip.tag = 'clevis'
+    n = grip.rig.res(8,6)
+    for side in (-1,1):
+        rows = []
+        for x,r in ((4.65,4.49),(7.88,4.49),(8.28,4.09)):
+            outline = [(-7,-r)]
+            outline.extend((r*sin(pi*i/n),-r*cos(pi*i/n)) for i in range(n+1))
+            outline.append((-7,r))
+            rows.append([pivot+Vector((side*x,y,z)) for y,z in outline])
+        grip.loft(rows[::side],'lever',True)
+        grip.turn(pivot-4.88*Y,[(1.94,8.11),(1.94,8.33)],
+                  'clamp',(12,8),side*X,top='screw')
+    grip.tag = 'cutoff pin'
+    grip.turn(pivot,[(1.75,-8.32),(1.75,8.32)],'clamp',(12,8),X,True)
 
 
 def levers(rig, grip):
@@ -574,21 +595,13 @@ def levers(rig, grip):
     grip.tag = 'trigger pin'
     grip.turn(trigger.pivot,[(1.48,-8.81),(1.48,8.81)],'race',(12,8),X,True)
 
-    # Folded clevis straps sit either side of an independent flat metal arm.
     pivot = BASE+Vector((0,22.5,-12.5))
     paddle = Body(rig,'pitch_damper_cutoff',pivot,grip).bind(
         'momentary','x',6,'bat_toggle_snap')
     blade(paddle,[(-15.6,22.1,3.7,1.55),(-14.8,22.25,4.3,2),(-9,23.1,4.3,2),
                   (-4,24.1,4.3,1.45),(1,26,5.6,1.4),(15,30.2,5.6,1.4),
                   (16,30.5,4.9,.78)],'lever',1)
-    grip.tag = 'clevis'
-    for side in (-1,1):
-        cheek(grip,side,4.7,3.25,[(10,-18),(23,-18),(26.7,-15),(26.7,-10.5),
-                                  (23.5,-7),(18,-5),(10,-5)])
-        grip.turn(BASE+Vector((side*7.9,16,-11)),[(2.26,-.3),(2.26,.55),(1.94,.94)],
-                  'clamp',(12,8),side*X,top='screw')
-    grip.tag = 'cutoff pin'
-    grip.turn(pivot,[(1.75,-8.42),(1.75,8.42)],'clamp',(12,8),X,True)
+    cutoff_housing(grip,pivot)
     grip.tag = 'steering seat'
     axis = Vector((.54,.84,-.05)).normalized()
     pos = BASE+Vector((11.2,24.2,35.5))
@@ -601,47 +614,105 @@ def levers(rig, grip):
 
 
 
+def blend_search_fillet(grip, mesh):
+    """Match the fairing's shading to the moulding at the feathered edge."""
+    from mathutils.geometry import barycentric_transform
+    tags = {i:info[0] for f,info in zip(grip.faces,grip.surface) for i in f}
+    mesh.calc_loop_triangles()
+    shell = [tuple(t.vertices) for t in mesh.loop_triangles if tags[t.vertices[0]]=='shell']
+    tree = BVHTree.FromPolygons(grip.points,shell,all_triangles=True)
+    # A zero entry keeps Blender's original split normal everywhere else.
+    normals = [(0,0,0)]*len(mesh.loops)
+    for loop in mesh.loops:
+        i = loop.vertex_index
+        p = grip.points[i]
+        if tags[i]!='thumb shelf' or p.z>BASE.z+79:
+            continue
+        q,normal,face,_ = tree.find_nearest(p)
+        distance = (p-q).dot(normal)
+        t = min(1,max(0,(distance-.24)/4.6))
+        if t<1:
+            tri = shell[face]
+            smooth = barycentric_transform(q,*(grip.points[k] for k in tri),
+                                           *(mesh.vertices[k].normal for k in tri))
+            normals[loop.index] = smooth.lerp(mesh.vertices[i].normal,t*t*(3-2*t)).normalized()
+    mesh.normals_split_custom_set(normals)
+
+
 def search_switch(rig, grip):
-    # Sweep the port cheek into a circular pod, then transition to a close
-    # rectangular slot. Keep the internal stop below the rocker axle.
+    # The port fairing starts inside the moulding, nearly tangent to the
+    # barrel. Progressively accelerate the sweep towards the circular land.
     grip.tag = 'thumb shelf'
-    hub = BASE+Vector((-24.4,32.8,88))
-    n = rig.res(24,12)
+    hub = BASE+Vector((-24.4,32.8,86.75))
+    n = rig.res(20,12)
     rows = []
-    for z,cx,cy,r in [(-30,13,-12,5),(-23,9,-7.5,8.5),(-10,3,-2.5,9.75),
-                      (-4,0,0,10.25),(-2.65,0,0,10.25),(-2.65,0,0,9.78),
-                      (-1.95,0,0,9.78),(-1.58,0,0,9.45)]:
-        rows.append([hub+Vector((cx+r*cos(tau*i/n),cy+r*sin(tau*i/n),z)) for i in range(n)])
-    for z in (-1.58,-3):
-        slot = []
+    barrel = BVHTree.FromPolygons(grip.points,[f for f,info in zip(grip.faces,grip.surface)
+                                              if info[0]=='shell'])
+    for x,y,z,r in [(-8,15,50,5.9),(-9.1,18.6,55,6.9),(-10.6,20.8,61,7.72),
+                    (-13.6,23.1,66,8.4),(-19.3,27.6,73,9.43),(-23,30.7,79,10),
+                    (-24.4,32.8,83.4,10.25),(-24.4,32.8,84.5,10.25),
+                    (-24.4,32.8,84.5,9.68),(-24.4,32.8,85.22,9.68),
+                    (-24.4,32.8,85.5,9.34)]:
+        row = []
         for i in range(n):
-            # One corner per quadrant, other points are collinear on the flats.
-            q,k = divmod(i,n//4)
-            f = k/(n//4)
-            u,v = (1,min(1,1.5*f)) if f<=.66667 else (3*(1-f),1)
-            if q%2:
-                u,v = min(1,3*f),min(1,1.5*(1-f))
-            slot.append(hub+Vector(((1 if q in (0,3) else -1)*4.96*u,
-                                    (1 if q<2 else -1)*7.59*v,z)))
-        rows.append(slot)
-    socket = grip.loft(rows,'race')
-    grip.face(socket[-1],'bore',smooth=False)
+            p = BASE+Vector((x+r*cos(tau*i/n),y+r*sin(tau*i/n),z))
+            if z<=79:
+                # Ease the lower land tangentially into the evaluated cheek.
+                # Roll the last fraction of a millimetre under the skin.
+                center = BASE+Vector((0,SLOPE*z,z))
+                ray = (p-center).normalized()
+                skin = barrel.ray_cast(center,ray)[0]
+                d = (p-skin).dot(ray)
+                if d<6:
+                    offset = max(d+6,0)**2/24-.42+min(0,d+6)
+                    p = skin+ray*offset
+            row.append(p)
+        rows.append(row)
+    grip.loft(rows[:8],'bakelite')
+    deck = grip.loft(rows[7:],'race')
+    grip.face(deck[-1],'race',smooth=False)
+
+    # The central rubber gland closes around the moving stem. Its crown is
+    # the only bearing surface, half a millimetre above the toggle pivot.
+    grip.tag = 'search seal'
+    grip.turn(hub,[(4.2,-1.36),(4.2,-.68),(3.16,.31),(2.53,.5)],
+              'seal',(16,10),top='seal')
     rocker = Body(rig,'radar_search',hub,grip).bind('toggle_3pos','x',26,'bat_toggle_snap','0.0,0.5,1.0')
-    # Fine parallel flutes, flat ends and a flush recessed spindle.
-    teeth = rig.res(17,13)
-    sector = [(-1.55+3.1*i/(teeth*2),7.32 if i%2 else 7.1) for i in range(2*teeth+1)]
-    sector.extend((a,7.1) for a in (1.95,2.55,pi,3.73,4.33))
+    rocker.tag = 'search stem'
+    rocker.turn(hub,[(1.6,-.72),(1.6,2.36)],'lever',(12,8))
+    rocker.tag = 'search cap'
+    # Only the upper semicircle is fluted. The closing chord forms the
+    # entire flat underside, 1.72 mm above the gland in neutral.
+    foot = hub+2.22*Z
+    teeth = rig.res(13,10)
+    flute = ((.17,6.98),(.83,6.98),(1,6.8)) if rig.hero else ((.5,6.98),(1,6.8))
+    sector = [(-pi/2,6.8)]
+    for i in range(teeth):
+        sector.extend((-pi/2+pi*(i+t)/teeth,r) for t,r in flute)
     rings = []
-    for x,rim in ((-4.73,.24),(-4.51,0),(4.51,0),(4.73,.24)):
-        rings.append([hub+Vector((x,sin(a)*(r-rim),cos(a)*(r-rim))) for a,r in reversed(sector)])
+    for x,rim in ((-5.2,.2),(-5,0),(5,0),(5.2,.2)):
+        rings.append([foot+Vector((x,sin(a)*(r-rim),cos(a)*(r-rim))) for a,r in reversed(sector)])
     start = len(rocker.surface)+len(sector)
     rocker.loft(rings,'hard',True)
-    # Split the transverse lands at every crest so opposing slopes do
-    # not cancel when the viewer averages their shared vertex normals.
     for k in range(start,start+len(sector)):
         tag,_,uv = rocker.surface[k]
         rocker.surface[k] = (tag,False,uv)
-    rocker.turn(hub,[(1.38,4.66),(1.38,4.88)],'lever',(14,10),-X,top='pin')
+    rocker.turn(foot+2.8*Z,[(.98,5.12),(.98,5.22)],'hard',(12,8),-X,top='pin')
+
+
+def band(body, origin, radius, height):
+    """Rolled stainless edges and a tangential screw housing on the right."""
+    body.tag = 'clamp band'
+    body.turn(origin,[(radius-1.15,-height),(radius,-height+.39),
+                      (radius,height-.39),(radius-1.15,height)],'clamp',(36,36))
+    body.tag = 'clamp drive'
+    base = origin+radius*X
+    h = height-.2
+    section = [(-.96,-h),(-.96,h),(1.76,h),(2.85,h-.86),
+               (2.85,.86-h),(1.76,-h)]
+    body.loft([[base+Vector((x,y,z)) for x,z in section]
+               for y in (-3.8,3.8)],'clamp',True)
+    body.turn(base+1.05*X,[(1.55,3.67),(1.55,4.8)],'lever',(8,6),-Y,top='screw')
 
 
 def column(rig, grip):
@@ -664,7 +735,7 @@ def column(rig, grip):
     r = SPEC['adapter_collar_diameter_mm']/2
     grip.turn(BASE,[(12.3,-19.5),(r,-18.3),(r,-3),(16.2,-2.5),(16.2,-1),
                     (14.7,.25),(12,.25)],'lever',(24,14),caps=True)
-    grip.turn(BASE,[(r,-17.5),(16,-16.9),(16,-13.1),(r,-12.6)],'clamp',(24,14))
+    band(grip,BASE-15.05*Z,16,2.45)
 
 
 def hem(index,count,z,offset):
@@ -708,8 +779,7 @@ def flange(rig, boot):
     boot.turn(Vector(),[(22.5,-17.4),(24.4,-15),(24.2,-11.5),(21.6,-10),(21,-6),
                         (21,-2),(20.2,2),(19.7,3),(18.8,3.4),
                         (17.2,3.4),(17,2),(17,-3)],'seal',(24,14))
-    boot.turn(Vector(),[(20.8,-6.5),(21.95,-6.2),(21.95,-2.6),(20.9,-2.4)],
-              'clamp',(24,14))
+    band(boot,-4.45*Z,21.95,2.05)
 
 
 def folds(a,t):

@@ -73,7 +73,7 @@ def capture():
                 reset()
                 assert rest==pixels()
             for key,view,values in [('weapon_release','crown',[1]),('stick_trigger','throat',[1,2]),
-                                    ('radar_search','socket',[0,2]),('nosewheel_steering','nws',[1]),
+                                    ('radar_search','stem',[0,2]),('nosewheel_steering','nws',[1]),
                                     ('pitch_damper_cutoff','clevis',[1])]:
                 camera(view)
                 rest = pixels()
