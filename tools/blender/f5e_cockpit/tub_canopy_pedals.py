@@ -608,10 +608,21 @@ def build_tub(s):
                 for dz in (-49,49):
                     flush_head(shell,sign,433.4,y+dy,-433+dz,3.1)
         shell.group = 'sill trim'
-        # Flat butt at the shoe, clipped lower corners at the hinge end.
-        miter = end-12 if s.stations else end
-        shell.plate(0,sign*425,sign*435,[(aft+5,-236),(end,-236),(end,-258),(miter,-270),
-                                         (aft+9,-270),(aft+5,-266)],TRIM)
+        if s.stations:
+            # One continuous trim face. Roll the lower edge out from the
+            # bow, then clip the forward corner against the panel station.
+            def trim_section(x,drop):
+                return [(sign*x,y,z) for y,z in (
+                    (aft+5,-236),(liner_end,-236),(liner_end,-260),
+                    (liner_end-10+drop,-270+drop),(BOW+10,-270+drop),
+                    (BOW,-270),(aft+9,-270),(aft+5,-266))]
+            shell.loft([trim_section(x,d) for x,d in
+                        ((425,1.25),(426.5,.32),(428,0),(435,0))],TRIM)
+            for y in range(BOW,round(liner_end)-12,77):
+                flush_head(shell,sign,425,y,-249,3.35)
+        else:
+            shell.plate(0,sign*425,sign*435,[(aft+5,-236),(end,-236),(end,-258),
+                        (end,-270),(aft+9,-270),(aft+5,-266)],TRIM)
         shell.block((sign*434,(aft+17+liner_end)/2,-271.5),(2,liner_end-aft-17,3),SHADOW)
         # Shallow keeper inserts. Flush dark seats, no hidden back boxes.
         shell.group = 'keeper'
@@ -620,12 +631,6 @@ def build_tub(s):
                 shell.face(shell.ring([(sign*seat,y+u,-251+v)
                            for u,v in rounded_outline(w/2,h/2,r,5)]),key)
             flush_head(shell,sign,424.6,y,-251,3)
-        if s.stations:
-            shell.group = 'rail return'
-            # The rear cut matches the sill extrusion. A short return
-            # below the skirt lands on the inboard face of the liner.
-            shell.plate(0,sign*425,sign*435,[(miter,-270),(BOW,-258),(BOW,-236),
-                        (liner_end,-236),(liner_end,-259),(liner_end-11,-270)],BLACK)
         # Cope both rail ends around the outer hinge cheek. The inboard
         # corner is mitered clear of the rotating 26 mm knuckle.
         shell.group = 'rail end'
@@ -799,16 +804,35 @@ def build_glareshield(s):
                     return x0+(x1-x0)*(y-y0)/(y1-y0)
             raise ValueError(y)
         lands = [(rail_land(y,w),y) for w,y in outside]
+        # Roll down from the wing into the 425 mm trim edge. Use the
+        # wing's last lip point as a station so the flat top supports it.
+        wing_y = sections[0][-2][1]
+        liner_end = PLANE
+        stations = {y for _,y in inside+outside if y<liner_end}
+        stations.update((BOW+12,BOW+50,wing_y,liner_end-8,liner_end-3,liner_end))
         skirt = []
-        for y in sorted({y for _,y in inside+outside if y<=PLANE+70}):
+        for y in sorted(stations):
             w,x = at(inside,y),at(lands,y)
-            d = min(1,(y-BOW)/105)
-            a = 419-18*d*d*(3-2*d)
-            skirt.append([(side*u,y,h) for u,h in (
-                (w,SILL),(a,SILL),(a,-224),(a+4,-233),(a+6,-236),
-                (x,-236),(x,-224),(w,-224))])
+            if y<=wing_y:
+                t = (y-BOW)/(wing_y-BOW)
+                a = 419-18*t*t*(3-2*t)
+            else:
+                t = (y-wing_y)/(liner_end-wing_y)
+                a = 401+(w-401.5)*t*t*(3-2*t)
+            # Fade the bullnose into the deck at the panel. The larger
+            # elliptical underside is tangent to the trim's top surface.
+            r = min(4,.8*(w-a))
+            profile = [(w,SILL)]
+            for j in range(5):
+                theta = j*pi/8
+                profile.append((a+r*(1-sin(theta)),SILL-r*(1-cos(theta))))
+            for j in range(7):
+                theta = j*pi/12
+                profile.append((a+(425-a)*(1-cos(theta)),-224-12*sin(theta)))
+            profile.extend(((x,-236),(x,-224),(w,-224)))
+            skirt.append([(side*u,y,h) for u,h in profile])
         cowl.group = 'skirt'
-        cowl.loft(skirt,BLACK,buried=(0,6,7))
+        cowl.loft(skirt,BLACK,buried=(0,14,15))
         cowl.group = 'fixed'
     # Fold down the sight recess without bridging over the optical bay.
     inner = cowl.ring([(cowl.points[i].x,cowl.points[i].y,-102) for i in cutout])

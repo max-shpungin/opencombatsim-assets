@@ -5,19 +5,19 @@
   "asset_class": "cockpit",
   "branch": "proto/p-10a",
   "base_main_sha": "004f67c",
-  "completed_utc": "2026-12-18T00:26:47+00:00",
+  "completed_utc": "2026-12-18T00:35:57+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p10a_f5e_tub_canopy_pedals/review_packet.html",
-  "review_packet_bytes": 8617715,
-  "summary": "Fixed global 45-deg block shading, compass LIGHT overlap and bracket step, bow-sill-glareshield junction, lever hub, pedal trunnions, under-console rib seating, and heel-pan wear and lips",
+  "review_packet_bytes": 8635543,
+  "summary": "Finished visible forward sill trim continuation with fasteners and beveled glareshield side skirt behind P-08",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_tub_canopy_pedals",
     "asset_class": "cockpit",
     "display_name": "F-5E E-3 - Cockpit tub, canopy and pedals",
     "primary_file": "f5e_tub_canopy_pedals.glb",
-    "file_bytes": 2163872,
+    "file_bytes": 2180960,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -235,7 +235,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 4990
+          "triangle_count": 5062
         },
         {
           "name": "CompassLight_Front",
@@ -295,7 +295,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2516
+          "triangle_count": 3036
         },
         {
           "name": "Brake_Front_l",
@@ -509,7 +509,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 29212,
+      "total_triangles": 29804,
       "texture_count": 3,
       "max_texture_dim": 2048,
       "node_names": [
