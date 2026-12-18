@@ -409,6 +409,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   .wipe-overlay {{ clip-path:inset(0 var(--right,50%) 0 0);border:0 }}
   .flight-line {{ display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:8px;margin:12px 0;font-size:12px }}
   .flight-line output {{ color:var(--emerald-bright);font:11px var(--font-mono);text-align:right }}
+  .flight-cameras {{ margin:12px 0 16px; padding:10px 0; border-block:1px solid var(--border) }}
+  .flight-cameras .ctrl-meta {{ width:100%;margin-bottom:4px }}
   .flight-line input {{ width:100%;min-width:0;accent-color:var(--emerald) }}
   .studio #gl-canvas {{ position:fixed;inset:0;z-index:10;width:100vw;height:100vh }}
 </style>
@@ -1183,6 +1185,12 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     }}));
 
     const roots = (doc.scenes && doc.scenes[doc.scene || 0]?.nodes) || nodes.map((_, i) => i);
+    // A fit preview shares one buffer set between the installed and isolated views.
+    const markModule = i => {{
+      nodes[i].modulePart = true;
+      nodes[i].children.forEach(markModule);
+    }};
+    nodes.filter(n => n.name === "WingsGearStores").forEach(n => markModule(n.index));
     const scene = {{
       level: lodEntry.level,
       label: lodEntry.label,
@@ -1257,7 +1265,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         local = nd.matrix;
       }} else {{
         let t = [...nd.translation];
-        let q = [...nd.rotation];
+        let q = [...nd.rotation], scale = nd.scale;
         const cid = nd.extras?.ocs_control_id;
         if (cid && Object.prototype.hasOwnProperty.call(state.controlValues, cid)) {{
           const val = state.controlValues[cid];
@@ -1292,9 +1300,17 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           if (group === "Doors") value = Math.min(1,t/.15,(1-t)/.15);
           if (group === "NoseDoors") value = Math.max(0,(t-.85)/.15);
           const a = Math.abs(value)*travel[value<0 ? 0 : 1]*Math.PI/360;
-          q = quatMul(q, [...axis.map(c => c*Math.sin(a)/Math.hypot(...axis)),Math.cos(a)]);
+          if (nd.motion.jack) {{
+            const {{origin:o,pin:p}} = nd.motion.jack;
+            const y = o[1] + Math.cos(2*a)*p[1] - Math.sin(2*a)*p[2];
+            const z = o[2] + Math.sin(2*a)*p[1] + Math.cos(2*a)*p[2];
+            q = quatFromAxisAngle("x", -Math.atan2(y,z));
+            if (nd.motion.extend) scale = [1,1,Math.hypot(y,z)/Math.hypot(o[1]+p[1],o[2]+p[2])];
+          }} else {{
+            q = quatMul(q, [...axis.map(c => c*Math.sin(a)/Math.hypot(...axis)),Math.cos(a)]);
+          }}
         }}
-        local = mat4FromTRS(t, q, nd.scale);
+        local = mat4FromTRS(t, q, scale);
       }}
       nd.worldMat = mat4Mul(parentMat, local);
       for (const ch of nd.children) visit(ch, nd.worldMat);
@@ -1461,7 +1477,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   function renderControlsFilter() {{
     const fhost = document.getElementById("controls-filter");
     if (!fhost) return;
-    if (PAYLOAD.controls.length <= 15) {{
+    if (PAYLOAD.controls.length <= 15 || tiger) {{
       fhost.innerHTML = "";
       return;
     }}
@@ -1512,7 +1528,54 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     const loaded = groups.has("Stores");
     byId("hdr-controls").textContent = loaded ? "7 stations" : "Flight controls";
     byId("hud-active-ctrl").textContent = loaded ? "Gear down · Stores fitted" : "Neutral";
-    for (const [key,title,bipolar] of [["Slats","LE flaps"],["Flaps","TE flaps"],["Roll","Ailerons",1],["Pitch","Stabilators",1],["Yaw","Rudder",1],["Brakes","Speedbrakes"],["Gear","Gear retraction"]]) {{
+    if (groups.has("Nozzles") && groups.has("Pitch")) {{
+      const bar = document.createElement("div");
+      bar.className = "ctrl-pills";
+      for (const [name,isolated] of [["P-12a + P-12b",false],["P-12b only",true]]) {{
+        const b = document.createElement("button");
+        b.className = "pill" + (Boolean(state.flight.isolate) === isolated ? " active" : "");
+        b.textContent = name;
+        b.onclick = () => {{
+          state.flight.isolate = isolated;
+          state.dirty = true;
+          for (const item of bar.children) item.classList.toggle("active",item === b);
+        }};
+        bar.appendChild(b);
+      }}
+      host.appendChild(bar);
+      const stations = document.createElement("div");
+      stations.className = "ctrl-pills flight-cameras";
+      stations.innerHTML = '<div class="ctrl-meta">Free-Fly ON · Inspect hardware</div>';
+      for (const [title,eye,target] of [
+        ["J85",[-.64,1.93,8.44],[0,1.66,7.1]],
+        ["Flameholder",[.222,1.66,7.41],[.222,1.66,6.57]],
+        ["LEX",[-2.44,2.52,-1.71],[-1,1.33,-.05]],
+        ["Aux vent",[-1.88,1.695,3.34],[-.72,1.55,3.56]],
+        ["Nose gear",[2.26,.26,-4.30],[0,.57,-3.48]],
+        ["Main gear",[.37,.267,4],[1.83,.672,2.06]],
+        ["Brakes",[.997,-.273,.1],[.451,.812,1.15]],
+        ["Rail",[6.31,2.58,.82],[4,1.33,2.15]],
+        ["Seeker",[-4.525,1.61,.46],[-4,1.33,1.07]],
+        ["Stores",[-5.72,-5.04,-5.66],[0,.89,1.19]]
+      ]) {{
+        const b = document.createElement("button");
+        b.className = "pill";
+        b.textContent = title;
+        b.onclick = () => {{
+          const [dx,dy,dz] = eye.map((v,i)=>v-target[i]);
+          state.camPreset = title;
+          document.querySelectorAll("#grp-camera button.pill").forEach(item=>item.classList.remove("active"));
+          state.target = [...target];
+          state.orbitDist = Math.hypot(dx,dy,dz);
+          state.orbitPitch = Math.asin(dy/state.orbitDist);
+          state.orbitYaw = Math.atan2(dx,dz);
+          state.dirty = true;
+        }};
+        stations.appendChild(b);
+      }}
+      host.appendChild(stations);
+    }}
+    for (const [key,title,bipolar] of [["Slats","LE flaps"],["Flaps","TE flaps"],["Roll","Ailerons",1],["Pitch","Stabilators",1],["Yaw","Rudder",1],["Brakes","Speedbrakes"],["Gear","Gear retraction"],["Nozzles","J85 closure"]]) {{
       if (!groups.has(key)) continue;
       const line = document.createElement("label");
       line.className = "flight-line";
@@ -1520,6 +1583,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       const input = line.querySelector("input");
       input.min = bipolar ? -100 : 0;
       input.value = 100*(state.flight[key] || 0);
+      line.lastChild.textContent = input.value + "%";
       input.dataset.flight = key;
       const update = () => {{
         state.flight[key] = Number(input.value)/100;
@@ -2038,11 +2102,23 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       document.getElementById("hud-metrics").textContent = "Use the Foley tab on the right to audition embedded 48 kHz dry one-shots.";
       return;
     }}
-    document.getElementById("hdr-stats").textContent = `${{sc.totalTris}} tris · ${{sc.primCount}} prims`;
+    let tris = sc.totalTris, prims = sc.primCount;
+    if (state.flight.isolate || state.flight.Stores) {{
+      tris = prims = 0;
+      for (const nd of sc.nodes) {{
+        if (nd.mesh < 0 || (state.flight.isolate && !nd.modulePart) ||
+            (state.flight.Stores && nd.motion?.group === "Stores")) continue;
+        for (const pr of sc.meshes[nd.mesh]) {{
+          tris += pr.triCount;
+          prims++;
+        }}
+      }}
+    }}
+    document.getElementById("hdr-stats").textContent = `${{tris}} tris · ${{prims}} prims`;
     document.getElementById("hud-mode").textContent =
       `${{state.shadeMode.toUpperCase()}} · ${{state.lightMode.toUpperCase()}} · ${{sc.label}}`;
     document.getElementById("hud-metrics").textContent =
-      `Triangles: ${{sc.totalTris}} | Primitives: ${{sc.primCount}} | Cam: ${{state.camPreset}} (${{state.orbitDist.toFixed(2)}} m)`;
+      `Triangles: ${{tris}} | Primitives: ${{prims}} | Cam: ${{state.camPreset}} (${{state.orbitDist.toFixed(2)}} m)`;
   }}
 
   function drawFrame() {{
@@ -2127,7 +2203,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         gl.depthMask(false);
       }}
       for (const nd of sc.nodes) {{
-        if (nd.mesh < 0 || (state.flight.Stores && nd.motion?.group === "Stores")) continue;
+        if (nd.mesh < 0 || (state.flight.isolate && !nd.modulePart) ||
+            (state.flight.Stores && nd.motion?.group === "Stores")) continue;
         const cid = nd.extras?.ocs_control_id;
         const isSel = cid && cid === state.selectedControlId ? 1.0 : 0.0;
         const isLamp = cid && nd.extras?.ocs_control_kind === "indicator_lamp";
@@ -2219,7 +2296,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
   if (tiger && location.hash.startsWith("#view=")) {{
     const params = new URLSearchParams(location.hash.slice(1));
-    for (const key of ["Pitch","Yaw"]) {{
+    for (const key of ["Pitch","Yaw","Roll","Slats","Flaps","Brakes","Gear","Nozzles","Stores"]) {{
       const amount = Number(params.get(key));
       if (Number.isFinite(amount)) state.flight[key] = Math.max(-1,Math.min(1,amount));
     }}

@@ -1,0 +1,98 @@
+"""Photograph the local WebGL2 fit review. Optional arguments select camera names.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+"""
+import base64
+from hashlib import sha256
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from time import sleep,monotonic
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE/"_renders"
+PACKET = HERE/"review_packet.html"
+# Target as (X, station, Z), camera offset in Blender axes and flight inputs.
+VIEWS = {
+    "review": ((0,0,0),(0,0,0),""),
+    "installed": ((0,7.1,1.51),(-13,10,7),""),
+    "exhaust": ((0,14.45,1.68),(-.69,-1.14,.36),""),
+    "flameholder": ((.222,13.90,1.66),(.018,-.845,.014),""),
+    "liner": ((-.222,14.043,1.66),(.095,-.437,.026),"&Nozzles=.54"),
+    "throat": ((.615,6.74,1.413),(.055,.96,.05),""),
+    "nose_well": ((0,3.85,1.1),(.406,.224,-1.43),""),
+    "brake_jack": ((.418,8.46,.905),(.59,-.692,-.41),"&Brakes=1&Stores=1"),
+    "lex": ((-.98,7.17,1.34),(-1.55,1.43,.85),""),
+    "brake": ((.451,8.49,.812),(.546,1.05,-1.085),"&Brakes=1&Stores=1"),
+    "nose": ((0,3.86,.57),(2.26,.818,-.31),""),
+    "main": ((1.83,9.4,.672),(-1.46,-1.935,-.405),"&Stores=1"),
+    "doors": ((1.8,9.36,.712),(2.105,.828,-.127),"&Stores=1"),
+    "stowed": ((.45,9.02,1.14),(.77,-.04,-2.62),"&Gear=1&Stores=1"),
+    "rail": ((4,9.49,1.33),(2.31,1.33,1.25),""),
+    "seeker": ((-4,8.41,1.33),(-.525,.609,.28),""),
+    "rollerons": ((-4,10.785,1.33),(-.56,-.697,.32),""),
+    "pylons": ((2.745,9.37,1.036),(.295,1.68,-.475),""),
+    "stores": ((0,8.53,.89),(-5.72,6.85,-5.927),"&Gear=1"),
+    "aux": ((-.72,10.904,1.55),(-1.16,.224,.145),""),
+    "flaps": ((2.17,9.64,1.33),(1.18,-2.195,.98),"&Roll=1&Slats=1&Flaps=1&Stores=1"),
+    "gear_cycle": ((.78,9.48,.84),(.525,-1.54,-1.23),"&Gear=.55&Stores=1"),
+    "nose_closed": ((0,3.77,1),(.15,.67,-1.63),"&Gear=1"),
+    "flightline": ((0,7.05,1.58),(-15.87,4.78,.4),"&Stores=1&Brakes=.8")
+}
+
+
+def capture(keys):
+    data = PACKET.read_text(encoding="utf8")
+    assert "<select" not in data.lower() and PACKET.stat().st_size<=20*1024**2
+    for tag in ("script","style"):
+        src = data.split("<"+tag+">",1)[1].split("</"+tag+">",1)[0]
+        assert "sha256-"+base64.b64encode(sha256(src.encode()).digest()).decode() in data
+    browser = next(path for k in ("ProgramFiles(x86)","ProgramFiles")
+                   if (path:=Path(os.environ[k])/"Microsoft/Edge/Application/msedge.exe").exists())
+    with TemporaryDirectory(dir=OUT,prefix="Edge-",ignore_cleanup_errors=True) as temp:
+        for name in keys:
+            (x,d,z),(dx,dy,dz),controls = VIEWS[name]
+            view = (x+dx,z+dz,d-7.3405-dy,x,z,d-7.3405)
+            url = PACKET.as_uri()+"#view="+",".join(map(str,view))+controls
+            if name=="review":
+                url = PACKET.as_uri()
+            target = OUT/("webgl_"+name+".png")
+            before = target.stat().st_mtime_ns if target.exists() else 0
+            run = subprocess.run([str(browser),"--headless=new","--disable-background-networking",
+                "--no-first-run","--no-default-browser-check","--user-data-dir="+temp,"--window-size=1440,900",
+                "--virtual-time-budget=6500","--screenshot="+str(target),url],capture_output=True,timeout=90)
+            deadline = monotonic()+30
+            while monotonic()<deadline:
+                if target.exists() and target.stat().st_mtime_ns>before:
+                    sleep(.35)
+                    if not (Path(temp)/"lockfile").exists():
+                        break
+                sleep(.15)
+            else:
+                raise RuntimeError(run.stderr.decode(errors="replace")[-1200:])
+            with Image.open(target) as image:
+                assert image.size==(1440,900) and target.stat().st_size>18000,name
+                image.verify()
+            print(name,target.stat().st_size,flush=True)
+
+
+def sheet(keys):
+    cols = 3
+    result = Image.new("RGB",(cols*528,366*((len(keys)+cols-1)//cols)),"#13222d")
+    draw = ImageDraw.Draw(result)
+    for i,key in enumerate(keys):
+        x,y = 8+528*(i%cols),7+366*(i//cols)
+        with Image.open(OUT/("webgl_"+key+".png")) as shot:
+            result.paste(shot.resize((512,320),Image.Resampling.LANCZOS),(x,y))
+        draw.text((x,y+326),key.replace("_"," ").title(),fill="#77e0bb",font_size=20)
+    result.save(OUT/"inspection_index.png")
+
+
+if __name__=="__main__":
+    names = [s for s in sys.argv[1:] if s!="--sheet"] or list(VIEWS)
+    if "--sheet" not in sys.argv:
+        capture(names)
+    sheet(names)

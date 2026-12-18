@@ -1,0 +1,199 @@
+"""Procedural finishing for the Tiger II wing skins and removable equipment.
+Run with the host Python and Pillow. Texture coordinates are in atlas pixels.
+
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+"""
+import math
+from pathlib import Path
+import random
+import sys
+
+# Paint code, sRGB, perceptual roughness and metal fraction.
+CHIPS = {
+    "seal": ("24272a",175,8), "black": ("10151a",202,0), "rubber": ("303237",194,0),
+    "steel": ("a7adb0",88,210), "piston": ("e0e6e9",46,241), "dark": ("535659",107,174),
+    "white": ("dadcd6",117,41), "grey": ("a8b4c0",135,79), "well": ("818787",168,57),
+    "olive": ("646343",158,30), "amber": ("efb83d",101,45), "brown": ("87543a",122,55),
+    "ceramic": ("876d54",166,60), "burnt": ("564844",150,142), "hot": ("b79572",95,192),
+    "navy": ("384247",94,149), "red": ("a93020",113,22), "brass": ("bea068",104,182),
+    "blue": ("456a88",98,155), "chalk": ("f2f0df",123,4), "inner": ("525859",176,61),
+    "tread": ("1f2225",185,0), "aluminium": ("bec2c5",104,155), "rim": ("94938b",123,96)
+}
+
+
+def chip(key):
+    i = list(CHIPS).index(key)
+    return 82+170*(i%12),1852+126*(i//12)
+
+
+def plan(x,d):
+    return 32+(d-6)*850,52+(x-.7)*1230
+
+
+def bake(folder,wing):
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    from ocs_mil_std.pbr_bake import heightfield_to_opengl_normal_rgb8, verify_normal_concavity
+    verify_normal_concavity()
+    rng = random.Random(1986)
+    gen = np.random.default_rng(21)
+    n = 4096 if wing else 2048
+    size = (n,n)
+    paint = Image.new("RGB",size,(178,189,198))
+    orm = Image.new("RGB",size,(247,137,87))
+    cut,wear,oil = [Image.new("L",size) for _ in range(3)]
+    p,m,c,w,o = map(ImageDraw.Draw,(paint,orm,cut,wear,oil))
+
+    def joint(path,spacing=36):
+        c.line(path,201,2)
+        w.line([(x+2,y+1) for x,y in path],146,1)
+        for (x,y),(u,v) in zip(path,path[1:]):
+            length = math.hypot(u-x,v-y)
+            count = int(length/spacing)
+            for i in range(count):
+                t = (i+.5)/count
+                a,b = round(x+(u-x)*t+8*(v-y)/length),round(y+(v-y)*t-8*(u-x)/length)
+                c.ellipse((a-2,b-2,a+2,b+2),rng.randrange(115,202))
+                w.arc((a-2,b-1,a+2,b+3),30,130,156,1)
+                if rng.random()<.12:
+                    o.polygon([(a,b-2),(a+rng.randrange(20,153),b+1),(a,b+2)],rng.randrange(32,122))
+
+    if wing:
+        def seam(*pts):
+            joint([plan(x,d) for x,d in pts])
+        for x in (.91,1.19,1.39,1.76,2.03,2.34,2.58,2.98,3.29,3.59,3.82):
+            d = 6.1+(x-.72)*2.02 if x<1.4 else 8.16+.548*(x-1.4)
+            seam((x,d+.03),(x,10.11-.08*(x-1.4)))
+        for a,b in [(6.26,7.24),(6.82,7.98),(7.71,8.24)]:
+            seam((.73,a),(1.21,b),(1.40,b+.28))
+        seam((.71,8.61),(1.33,8.61),(3.88,9.93))
+        seam((.79,10.04),(3.86,9.81))
+        seam((1.41,8.39),(3.88,9.73))
+        seam((1.41,8.46),(3.88,9.80))
+        seam((1.35,9.15),(2.48,9.52),(3.85,10.09))
+        seam((.8,10.47),(3.86,10.20))
+        for x,d,width,height in [(1.04,7.79,275,141),(1.68,9.67,333,236),(2.83,9.64,246,283),
+                                 (1.02,9.22,268,145),(3.4,9.64,137,85),(2.19,10.27,132,90)]:
+            a,b = plan(x,d)
+            box = (a-width/2,b-height/2,a+width/2,b+height/2)
+            p.rounded_rectangle(box,28,(168,180,190))
+            w.rounded_rectangle(box,28,166,5)
+            c.rounded_rectangle(box,28,210,2)
+            for j in (-1,1):
+                for i in range(6):
+                    u,v = a+(i/5-.5)*(width-40),b+j*(height/2-12)
+                    c.ellipse((u-4,v-4,u+4,v+4),outline=201,width=2)
+                    c.line((u-2,v+2,u+2,v-2),239,2)
+        for x in (1.07,1.53,2.41,3.12,3.71):
+            for d in ([8.17,8.32,8.47] if x<1.4 else [9.43,9.58,9.73] if x<3.6 else [9.88]):
+                a,b = plan(x,d)
+                for r in (42,31):
+                    c.ellipse((a-r,b-r,a+r,b+r),outline=200,width=2)
+                for j in range(8):
+                    u,v = a+36*math.cos(j*math.pi/4),b+36*math.sin(j*math.pi/4)
+                    c.ellipse((u-2,v-2,u+2,v+2),181)
+                o.polygon([(a+30,b-16),(a+258,b+3),(a+35,b+19)],72)
+        # Dissimilar sheets and scuffed walkways at the root.
+        for y in range(88,3900,139):
+            m.rectangle((3400,y,3970,y+137),(247,rng.randint(129,151), 80))
+        for i in range(65):
+            a,b = rng.randrange(2400,3970),rng.randrange(160,3650)
+            o.line((a,b,a+rng.randrange(55,244),b+rng.randrange(-3,5)),rng.randrange(17,110),rng.randrange(2,7))
+    else:
+        for key,(color,rough,metal) in CHIPS.items():
+            x,y = chip(key)
+            rect = x-81,y-56,x+81,y+56
+            p.rectangle(rect,"#"+color)
+            m.rectangle(rect,(241,rough,metal))
+        # Oxide bands run down the hot end of the nozzle. Axial burn trails
+        # vary between adjacent leaves. The upper tile spans four petals.
+        stops = [0,265,488,688,975,1360,1630,1910,2047]
+        hues = [(72,72,73),(159,153,137),(185,149,97),(129,87,70),(102,88,110),
+                (96,114,132),(130,130,125),(92,83,80),(187,160,125)]
+        gradient = np.array([np.interp(np.arange(2048),stops,s) for s in zip(*hues)]).T
+        for x,col in enumerate(gradient):
+            p.line((x,0,x,517),tuple(map(int,col)))
+            m.line((x,0,x,517),(238,round(90+50*x/2048),210))
+        for lo in range(10,515,124):
+            for y in (lo+8,lo+112):
+                joint([(245,y),(605,y),(1822,y)],161)
+                o.rectangle((0,y-4,2047,y+4),115)
+            for j in range(27):
+                y = rng.randint(lo+6,lo+115)
+                a = rng.randrange(180,1800)
+                o.line((a,y,a+rng.randrange(93,779),y+rng.randint(-1,1)),rng.randrange(29,158),rng.randrange(1,5))
+        # The underside sealing leaves see direct flame. Dull and darken
+        # their oxide layer, with a narrow pale band around the rolled exit.
+        for x,col in enumerate(gradient):
+            rgb = tuple(round(v*.48+add) for v,add in zip(col,(31,21,15)))
+            p.line((x,381,x,517),rgb)
+            m.line((x,381,x,517),(163+round(52*x/2048),141,159))
+        for y in (402,475):
+            w.line((280,y,1836,y),112,3)
+            c.line((280,y+3,1836,y+3),208,3)
+        # Soot-darkened ceramic with punched cooling rows.
+        for x in range(2048):
+            k = x/2047
+            p.line((x,524,x,869),(int(53+99*k),int(46+86*k),int(42+68*k)))
+            m.line((x,524,x,869),(int(110+115*k),171,42))
+        for i in range(9):
+            for x in range(60+i*222,166+i*222,16):
+                for y in range(533+(x//16%2)*7,865,15):
+                    c.ellipse((x-4,y-4,x+4,y+4),255)
+                    w.arc((x-4,y-4,x+4,y+5),15,156,157,1)
+        # Painted drop tank shell, circumferential welds, filler, warnings.
+        p.rectangle((0,880,2047,1380),"#a1abb1")
+        for x in (184,473,508,1195,1534,1580,1810):
+            joint([(x,880),(x,1380)],24)
+        for y in (955,1242):
+            joint([(0,y),(2047,y)])
+            c.rounded_rectangle((720,y-39,868,y+38),9,outline=197,width=2)
+            for i in range(5):
+                p.line((745,y-16+i*7,835-i%2*27,y-16+i*7),"#545f64",3)
+        for x in (447,1480):
+            c.ellipse((x-19,1107,x+19,1149),outline=198,width=3)
+        # Door panels and oleo body wraps.
+        p.rectangle((0,1391,2047,1772),"#bcc4c7")
+        for y in (1422,1735):
+            joint([(6,y),(2040,y)],42)
+        for x in (67,722,1451,1982):
+            joint([(x,1416),(x,1752)],31)
+        # Service stencil and captive latch in a recessed surround.
+        from ocs_mil_std.typography import MS33558_GLYPHS
+        for i,char in enumerate("SERVICE"):
+            for stroke in MS33558_GLYPHS[char]:
+                p.line([(283+i*18+u*2,1473-v*2) for u,v in stroke],"#34404b",3)
+        for i in range(5):
+            p.rectangle((284,1485+i*6,416-22*(i%3),1487+i*6),"#555e64")
+        c.rounded_rectangle((1590,1508,1750,1607),13,outline=184,width=3)
+        c.rounded_rectangle((1611,1532,1729,1583),8,outline=199,width=6)
+        w.line((1618,1586,1725,1586),170,3)
+        for x in (1603,1737):
+            for y in (1520,1595):
+                c.ellipse((x-5,y-5,x+5,y+5),179)
+
+    def field(width,height):
+        grid = Image.fromarray(gen.integers(0,256,(height,width),dtype=np.uint8))
+        return np.asarray(grid.resize(size,Image.Resampling.BICUBIC),dtype=np.float32)/255-.5
+    streak = np.asarray(oil.filter(ImageFilter.GaussianBlur(2)),dtype=np.float32)/255
+    groove = np.asarray(cut,dtype=np.float32)/255
+    edge = np.asarray(wear,dtype=np.float32)/255
+    weather = field(42,65)*13+field(122,159)*8+field(55,440)*4
+    def save(name,im,delta,q):
+        rgb = np.asarray(im,dtype=np.float32)
+        for i,v in enumerate(delta):
+            rgb[:,:,i] += v
+        Image.fromarray(rgb.clip(0,255).astype(np.uint8)).save(folder/(prefix+name+".jpg"),quality=q,optimize=True,subsampling=0)
+    prefix = "Wing" if wing else "Equipment"
+    save("Color",paint,[weather+field(n,n)*3-96*groove-83*streak+46*edge]*3,86 if wing else 88)
+    save("ORM",orm,[-92*groove-35*streak,weather*1.35-42*edge+55*streak,88*edge-41*groove],82 if wing else 85)
+    normal = heightfield_to_opengl_normal_rgb8(-.34*groove+.07*edge,.86 if wing else 1.35)
+    Image.fromarray(normal).save(folder/(prefix+"Normal.png"),optimize=True)
+
+
+if __name__=="__main__":
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    folder = Path(sys.argv[1])
+    folder.mkdir(parents=True,exist_ok=True)
+    for wing in (True,False):
+        bake(folder,wing)

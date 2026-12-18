@@ -674,10 +674,20 @@ def barrel(m,side,lower,foot):
                 x,z = aft_side(d,j/LOW)
                 row[j] = s.pt(side*(x-.073),d,z,skin(d,.77*j/LOW,True))
         row += arch(m,side,d,False,True)
+        # Run the barrel skin to the new narrow lips. The subdivided
+        # strips collapse back to the original facets beyond the jambs.
+        strip = row.copy()
+        for j,sign in ((16,1),(9,-1)):
+            edge = row[j]
+            if 10.69<=d<=11.10:
+                a,b = [aft_side(d,k/LOW) for k in (j,j+sign)]
+                edge = s.pt(side*mix(a[0],b[0],.09),d,mix(a[1],b[1],.09),
+                            skin(d,.77*(j+sign*.09)/LOW,True))
+            strip.insert(max(j,j+sign),edge)
         if d>7.2:
-            s.bridge(last,row,SKIN,flip)
-        last = row
-    return last
+            s.bridge(last,strip,SKIN,flip)
+        last = strip
+    return row
 
 
 def bay(m):
@@ -900,17 +910,17 @@ def auxiliary(m,side):
                  10,["Frame","Steel","Seal","Graphite"])
     for j,sign in [(9,-1),(16,1)]:
         s.strips([[vertex(d,j+sign*u,v) for u,v in
-                   [(0,-.052),(0,.005),(.10,.008),(.30,.003),(.98,0)]]
-                  for d in (10.708,11.082)],"Frame",side*sign<0)
+                   [(0,-.052),(0,.003),(.045,.005),(.105,.002),(.145,-.002)]]
+                  for d in (10.708,10.895,11.082)],"Frame",side*sign<0)
     s.strips([[vertex(10.895+delta,9+i/2,off) for delta,off in
                [(-.009,-.029),(-.009,.006),(-.006,.009),(.006,.009),(.009,.006),(.009,-.029)]]
               for i in range(15)],lambda j:"Steel" if j in (1,2,3) else "Seal",side<0,True,"Frame")
 
 
-def antenna(m,d,up,l,w,h):
+def antenna(m,d,up,l,w,h,centre=0.):
     """Seat blade and ferrule against the triangulated skin, including rake."""
     def base(x,at):
-        p = m.frame.point(x,at,3 if up>0 else 0)
+        p = m.frame.point(x+centre,at,3 if up>0 else 0)
         hit = m.skin_tree.ray_cast(p,(0,0,-up))[0]
         assert hit is not None
         return hit.z
@@ -922,7 +932,7 @@ def antenna(m,d,up,l,w,h):
             a = i*tau/20
             x = w*sin(a)*(1+.42*cos(a))*(1-.47*max(0,t))
             q = d+l*(.47*max(0,t)**1.4-.5*chord*cos(a))
-            row.append(m.frame.point(x,q,base(x,q)+up*t*h))
+            row.append(m.frame.point(x+centre,q,base(x,q)+up*t*h))
         rings.append(row if up>0 else row[::-1])
     blade = loft_station_profiles("Blade_Aerial",rings,subd_levels=0,material=m.mats["Ivory"],parent=m.root)
     blade.data.uv_layers.new()
@@ -941,17 +951,17 @@ def antenna(m,d,up,l,w,h):
             a = tau*j/28
             x = w*2.34*scale*sin(a)
             q = d-.67*l*scale*cos(a)
-            row.append(m.trim.pt(x,q,base(x,q)+up*offset))
+            row.append(m.trim.pt(x+centre,q,base(x,q)+up*offset))
         rows.append(row)
     # Annular flange with a contoured socket. Its return is buried inside
     # the swept blade. Avoid a planar cap spanning the curved dorsal crown.
     for offset in (.0033,-.004):
-        rows.append([m.trim.pt(x,q,base(x,q)+up*offset) for i in range(28)
+        rows.append([m.trim.pt(x+centre,q,base(x,q)+up*offset) for i in range(28)
                      for x,q in [(.42*w*sin(tau*i/28),d-.34*l*cos(tau*i/28))]])
     m.trim.strips(rows,["Seal","Steel","Frame","Frame","Steel","Seal"],up>0,True)
 
 
-def shroud(m,ends):
+def shroud(m,ends,blanks):
     """Roll each outer half of the afterbody into its own annular socket.
     The two halves share a central web and the actual last fuselage ring.
     """
@@ -975,7 +985,8 @@ def shroud(m,ends):
                 row.append(s.pt(side*(NOZZLE_X+xx),d,NOZZLE_Z+zz))
             rows.append(row)
         s.strips(rows,["Steel","Titanium","Titanium","Steel","Gunmetal","Seal"],side<0,True)
-        s.face(rows[-1],"Depth",side<0)
+        if blanks:
+            s.face(rows[-1],"Depth",side<0)
 
 
 def release(m,side,cell):
@@ -1064,14 +1075,14 @@ def instruments(m,side):
             turn(s,p,n,[(.001,.003),(.0022,.0028),(.0023,0)],10,"Titanium")
 
 
-def fittings(m,blanks):
+def fittings(m,blanks,ventral_offset):
     s = m.trim
     # Probe and dielectric nose cap with separate ferrule and recessed bore.
     turn(s,m.frame.point(0,0,1.2),(0,1,0),[(-.615,.018),(-.59,.021),(-.557,.018),(-.548,.014),
          (-.47,.014),(-.465,.012),(-.104,.009),(-.098,.008),(0,.007),(0,.003),(-.014,.003),(-.014,0)],
          24,["Boot","Boot","Steel","Titanium","Steel","Steel","Steel","Steel","Steel","Depth","Depth"])
-    antenna(m,2.91,-1,.158,.014,.167)
-    antenna(m,3.46,-1,.123,.012,.121)
+    antenna(m,2.91,-1,.158,.014,.167,ventral_offset)
+    antenna(m,3.46,-1,.123,.012,.121,ventral_offset)
     antenna(m,6.85,1,.131,.012,.124)
     for side in (-1,1):
         instruments(m,side)
@@ -1294,7 +1305,7 @@ def markings(m,hull,fin):
 
 
 def build_fuselage_empennage(map_dir, airframe=F5E, *, parent=None, liner=True,
-                             nozzle_blanks=True, rebake=True):
+                             nozzle_blanks=True, rebake=True, ventral_offset=0.):
     m = Model(airframe,materials(map_dir,rebake),parent)
     ends = []
     for side in (-1,1):
@@ -1303,7 +1314,7 @@ def build_fuselage_empennage(map_dir, airframe=F5E, *, parent=None, liner=True,
         ends.append(barrel(m,side,lower,lip))
         inlet(m,side)
         auxiliary(m,side)
-    shroud(m,ends)
+    shroud(m,ends,nozzle_blanks)
     if liner:
         bay(m)
     vertical(m)
@@ -1311,7 +1322,7 @@ def build_fuselage_empennage(map_dir, airframe=F5E, *, parent=None, liner=True,
     hull = m.hull.emit()
     m.skin_tree = BVHTree.FromPolygons([v.co for v in hull.data.vertices],
                                        [tri.vertices[:] for tri in hull.data.loop_triangles],all_triangles=True)
-    fittings(m,nozzle_blanks)
+    fittings(m,nozzle_blanks,ventral_offset)
     fin = m.fin.emit()
     m.panes.emit()
     m.trim.emit()
