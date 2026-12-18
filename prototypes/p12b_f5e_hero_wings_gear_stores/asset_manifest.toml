@@ -1,6 +1,6 @@
 asset_id = "f5e_hero_wings_gear_stores"
 asset_class = "airframe"
-display_name = "F-5E Tiger II  •  01549  /  Wings, J85s and seven stations"
+display_name = "F-5E Tiger II - 01549  /  Wings, J85s and seven stations"
 primary_file = "f5e_hero_wings_gear_stores.glb"
 generator_script = "generate_f5e_hero_wings_gear_stores.py"
 license = "CC BY-NC 4.0"

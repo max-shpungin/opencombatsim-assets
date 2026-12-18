@@ -32,17 +32,17 @@ def plan(x,d):
 
 def bake(folder,wing):
     import numpy as np
-    from PIL import Image, ImageDraw, ImageFilter
-    from ocs_mil_std.pbr_bake import heightfield_to_opengl_normal_rgb8, verify_normal_concavity
+    from PIL import Image, ImageFilter
+    from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
     rng = random.Random(1986)
     gen = np.random.default_rng(21)
     n = 4096 if wing else 2048
     size = (n,n)
-    paint = Image.new("RGB",size,(178,189,198))
-    orm = Image.new("RGB",size,(247,137,87))
-    cut,wear,oil = [Image.new("L",size) for _ in range(3)]
-    p,m,c,w,o = map(ImageDraw.Draw,(paint,orm,cut,wear,oil))
+    from f5e_exterior.paint import Draft, relief
+    p = Draft("RGB",size,(178,189,198))
+    m = Draft("RGB",size,(247,137,87))
+    c,w,o = (Draft("L",size) for _ in range(3))
 
     def joint(path,spacing=36):
         c.line(path,201,2)
@@ -52,16 +52,26 @@ def bake(folder,wing):
             count = int(length/spacing)
             for i in range(count):
                 t = (i+.5)/count
-                a,b = round(x+(u-x)*t+8*(v-y)/length),round(y+(v-y)*t-8*(u-x)/length)
-                c.ellipse((a-2,b-2,a+2,b+2),rng.randrange(115,202))
+                a,b = x+(u-x)*t+8*(v-y)/length,y+(v-y)*t-8*(u-x)/length
+                c.ellipse((a-2,b-(3 if wing else 2),a+2,b+(3 if wing else 2)),67,outline=rng.randrange(162,223),width=1)
                 w.arc((a-2,b-1,a+2,b+3),30,130,156,1)
                 if rng.random()<.12:
                     o.polygon([(a,b-2),(a+rng.randrange(20,153),b+1),(a,b+2)],rng.randrange(32,122))
 
     if wing:
+        # Chordwise panels break up the reflection without masking joints.
+        ribs = (.91,1.19,1.39,1.76,2.03,2.34,2.58,2.98,3.29,3.59,3.82)
+        for x,y in zip(ribs,ribs[1:]):
+            for ds in ((8.61,8.61,9.15,9.15),(9.15,9.15,10.03,10.03)):
+                def station(u,d):
+                    return d+(.516 if d==8.61 else .307 if d==9.15 else -.075)*(u-1.33)
+                panel = [plan(u,station(u,d)) for u,d in zip((x,y,y,x),ds)]
+                tone = rng.randint(-5,5)
+                p.polygon(panel,(178+tone,189+tone,198+tone))
+                m.polygon(panel,(248,136+2*tone,85-tone))
         def seam(*pts):
             joint([plan(x,d) for x,d in pts])
-        for x in (.91,1.19,1.39,1.76,2.03,2.34,2.58,2.98,3.29,3.59,3.82):
+        for x in ribs:
             d = 6.1+(x-.72)*2.02 if x<1.4 else 8.16+.548*(x-1.4)
             seam((x,d+.03),(x,10.11-.08*(x-1.4)))
         for a,b in [(6.26,7.24),(6.82,7.98),(7.71,8.24)]:
@@ -72,18 +82,23 @@ def bake(folder,wing):
         seam((1.41,8.46),(3.88,9.80))
         seam((1.35,9.15),(2.48,9.52),(3.85,10.09))
         seam((.8,10.47),(3.86,10.20))
-        for x,d,width,height in [(1.04,7.79,275,141),(1.68,9.67,333,236),(2.83,9.64,246,283),
+        for x,d,width,height in [(1.04,7.79,275,141),(1.75,9.67,333,236),(2.83,9.64,246,283),
                                  (1.02,9.22,268,145),(3.4,9.64,137,85),(2.19,10.27,132,90)]:
             a,b = plan(x,d)
             box = (a-width/2,b-height/2,a+width/2,b+height/2)
+            for mask in (c,w,o):
+                mask.rounded_rectangle(box,28,0)
             p.rounded_rectangle(box,28,(168,180,190))
-            w.rounded_rectangle(box,28,166,5)
-            c.rounded_rectangle(box,28,210,2)
+            w.rounded_rectangle(box,28,outline=166,width=5)
+            c.rounded_rectangle(box,28,outline=210,width=2)
+            p.stencil(a-28,b-6,"LIFT" if x>2 else "FUEL","#495463",11)
+            c.rounded_rectangle((a-47,b-17,a-37,b+17),3,outline=180,width=2)
+            c.line((a-46,b+8,a-38,b+8),213,3)
             for j in (-1,1):
                 for i in range(6):
                     u,v = a+(i/5-.5)*(width-40),b+j*(height/2-12)
-                    c.ellipse((u-4,v-4,u+4,v+4),outline=201,width=2)
-                    c.line((u-2,v+2,u+2,v-2),239,2)
+                    c.ellipse((u-4,v-5.75,u+4,v+5.75),outline=201,width=2)
+                    c.line((u-2,v+3,u+2,v-3),239,2)
         for x in (1.07,1.53,2.41,3.12,3.71):
             for d in ([8.17,8.32,8.47] if x<1.4 else [9.43,9.58,9.73] if x<3.6 else [9.88]):
                 a,b = plan(x,d)
@@ -94,8 +109,6 @@ def bake(folder,wing):
                     c.ellipse((u-2,v-2,u+2,v+2),181)
                 o.polygon([(a+30,b-16),(a+258,b+3),(a+35,b+19)],72)
         # Dissimilar sheets and scuffed walkways at the root.
-        for y in range(88,3900,139):
-            m.rectangle((3400,y,3970,y+137),(247,rng.randint(129,151), 80))
         for i in range(65):
             a,b = rng.randrange(2400,3970),rng.randrange(160,3650)
             o.line((a,b,a+rng.randrange(55,244),b+rng.randrange(-3,5)),rng.randrange(17,110),rng.randrange(2,7))
@@ -143,28 +156,50 @@ def bake(folder,wing):
                     w.arc((x-4,y-4,x+4,y+5),15,156,157,1)
         # Painted drop tank shell, circumferential welds, filler, warnings.
         p.rectangle((0,880,2047,1380),"#a1abb1")
-        for x in (184,473,508,1195,1534,1580,1810):
+        for x in (103,242,268,594,768,794,919):
             joint([(x,880),(x,1380)],24)
         for y in (955,1242):
-            joint([(0,y),(2047,y)])
+            joint([(0,y),(1019,y)])
             c.rounded_rectangle((720,y-39,868,y+38),9,outline=197,width=2)
             for i in range(5):
                 p.line((745,y-16+i*7,835-i%2*27,y-16+i*7),"#545f64",3)
-        for x in (447,1480):
-            c.ellipse((x-19,1107,x+19,1149),outline=198,width=3)
+        c.ellipse((429,1107,467,1149),outline=198,width=3)
+        # Reserve the right half of the former tank strip for bay walls
+        # and the inside of the stamped doors. The left half keeps the welds.
+        for layer,fill in [(p,"#dadbd1"),(m,(240,128,46)),(c,0),(w,0),(o,0)]:
+            layer.rectangle((1032,879,2047,1381),fill)
+        for x in (1062,1296,1530,1764,1998):
+            p.rectangle((x-10,890,x+10,1368),"#c4c8bf")
+            for dx in (-12,12):
+                c.line((x+dx,895,x+dx,1360),188,2)
+                o.line((x+dx,895,x+dx,1360),147,6)
+            for y in range(915,1360,24):
+                c.ellipse((x-3,y-3,x+3,y+3),68,outline=216,width=1.5)
+                w.arc((x-3,y-3,x+3,y+3),36,145,199)
+        for y in (905,1345):
+            joint([(1045,y),(2012,y)],24)
+            o.rectangle((1046,y-7,2010,y+7),108)
+        for x in (1087,1321,1555,1789):
+            for y in (934,1142):
+                box = (x,y,x+184,y+175)
+                p.rounded_rectangle(box,27,"#c8cbc3")
+                m.rounded_rectangle(box,27,(218,144,43))
+                c.rounded_rectangle(box,27,outline=193,width=4)
+                w.rounded_rectangle((x-4,y-4,x+188,y+179),31,outline=124,width=3)
+                for j in range(7):
+                    a = rng.randint(x+10,x+168)
+                    o.polygon([(a,y),(a+9,y),(a+4,y+rng.randrange(13,138))],rng.randrange(42,126))
+        p.rectangle((1342,982,1472,1002),"#364a52")
+        p.stencil(1351,986,"HYD  3000","#f6f0cf",12)
+        for j in range(3):
+            p.line((1345,1014+j*6,1462-j*13,1014+j*6),"#535c60",2)
         # Door panels and oleo body wraps.
         p.rectangle((0,1391,2047,1772),"#bcc4c7")
-        for y in (1422,1735):
+        for y in (1422,1723):
             joint([(6,y),(2040,y)],42)
         for x in (67,722,1451,1982):
-            joint([(x,1416),(x,1752)],31)
-        # Service stencil and captive latch in a recessed surround.
-        from ocs_mil_std.typography import MS33558_GLYPHS
-        for i,char in enumerate("SERVICE"):
-            for stroke in MS33558_GLYPHS[char]:
-                p.line([(283+i*18+u*2,1473-v*2) for u,v in stroke],"#34404b",3)
-        for i in range(5):
-            p.rectangle((284,1485+i*6,416-22*(i%3),1487+i*6),"#555e64")
+            joint([(x,1416),(x,1734)],31)
+        # Captive latch in a recessed surround.
         c.rounded_rectangle((1590,1508,1750,1607),13,outline=184,width=3)
         c.rounded_rectangle((1611,1532,1729,1583),8,outline=199,width=6)
         w.line((1618,1586,1725,1586),170,3)
@@ -172,6 +207,37 @@ def bake(folder,wing):
             for y in (1520,1595):
                 c.ellipse((x-5,y-5,x+5,y+5),179)
 
+        # Isolate the rib from wall and door projections. Shadows in
+        # the punched web never stretch across full-width ceiling skins.
+        for layer,fill in [(p,"#d4d5c9"),(c,0),(o,0),(w,0),(m,(245,119,52))]:
+            layer.rectangle((1076,1741,1983,1790),fill)
+        for x in range(1106,1980,57):
+            box = (x-15,1750,x+15,1780)
+            p.ellipse(box,"#747c79",outline="#abb1ac",width=3)
+            c.ellipse(box,238)
+            w.arc(box,26,172,235,3)
+            m.ellipse(box,(131,164,41))
+        # Moulded rubber sidewall from bead to shoulder. The inscription
+        # and balance dot wrap once around the circumference.
+        for layer,fill in [(p,"#313236"),(c,0),(o,0),(w,0),(m,(238,194,3))]:
+            layer.rectangle((8,1741,1040,1790),fill)
+        for y in (1747,1784):
+            w.line((10,y,1038,y),64,2)
+            c.line((10,y+2,1038,y+2),27)
+        p.stencil(131,1760,"NYLON  TUBELESS","#414245",9)
+        w.stencil(131,1760,"NYLON  TUBELESS",48,9)
+        p.ellipse((723,1758,734,1768),"#b19246")
+        for x in range(330,640,7):
+            c.line((x,1758,x+3,1771),25)
+        # Oleo placard, pressure bands and wiped chrome highlights.
+        p.rectangle((189,1442,521,1566),"#28343a")
+        p.stencil(208,1453,"SERVICE","#f6e9c9",29)
+        p.stencil(209,1496,"NITROGEN","#e2e5db",16)
+        for i in range(4):
+            p.line((210,1527+i*7,477-39*(i%2),1527+i*7),"#bcc8c5",2)
+        for y in (1585,1658):
+            p.line((180,y,540,y),"#ae812b",7)
+    paint,orm,cut,wear,oil = (mask.resolve() for mask in (p,m,c,w,o))
     def field(width,height):
         grid = Image.fromarray(gen.integers(0,256,(height,width),dtype=np.uint8))
         return np.asarray(grid.resize(size,Image.Resampling.BICUBIC),dtype=np.float32)/255-.5
@@ -183,12 +249,11 @@ def bake(folder,wing):
         rgb = np.asarray(im,dtype=np.float32)
         for i,v in enumerate(delta):
             rgb[:,:,i] += v
-        Image.fromarray(rgb.clip(0,255).astype(np.uint8)).save(folder/(prefix+name+".jpg"),quality=q,optimize=True,subsampling=0)
+        Image.fromarray(rgb.clip(0,255).astype(np.uint8)).save(folder/(prefix+name+".jpg"),quality=q,optimize=True,subsampling=2)
     prefix = "Wing" if wing else "Equipment"
-    save("Color",paint,[weather+field(n,n)*3-96*groove-83*streak+46*edge]*3,86 if wing else 88)
-    save("ORM",orm,[-92*groove-35*streak,weather*1.35-42*edge+55*streak,88*edge-41*groove],82 if wing else 85)
-    normal = heightfield_to_opengl_normal_rgb8(-.34*groove+.07*edge,.86 if wing else 1.35)
-    Image.fromarray(normal).save(folder/(prefix+"Normal.png"),optimize=True)
+    save("Color",paint,[weather+field(n,n)*3-96*groove-83*streak+46*edge]*3,88)
+    save("ORM",orm,[-92*groove-35*streak,weather*1.35-42*edge+55*streak,88*edge-41*groove],86)
+    relief(folder/(prefix+"Normal.png"),-.34*groove+.07*edge,.86 if wing else 1.35,wing)
 
 
 if __name__=="__main__":

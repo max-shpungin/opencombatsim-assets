@@ -434,7 +434,7 @@ def windscreen(m,side,last):
         prev = row
     lower = prev[:LOW+1]
     rail = [prev[LOW:]]
-    for off,dz in [(17,3),(12,6),(7,5),(5,6),(0,0)]:
+    for off,dz in [(17,3),(12,5),(5,4.5),(2.5,1.7),(0,0)]:
         ring = []
         for j in range(HIGH+1):
             u = sin(pi/2*j/HIGH)
@@ -443,7 +443,7 @@ def windscreen(m,side,last):
             z = min(SILL+.001*dz,nose(d)) if d<=4.30 else SILL+.001*dz
             ring.append(s.pt(side*x*.001,d,z))
         rail.append(ring)
-    s.strips(rail,["Frame","Frame","Frame","Seal","Seal"],flip)
+    s.strips(rail,["Frame","Frame","Frame","Steel","Seal"],flip)
     m.rims[side] = [s.verts[i] for i,_ in rail[-1][::-1]]
     # Concentric elliptic sections at the footprint turn smoothly into
     # the upright bow, without a central triangle fan.
@@ -473,14 +473,7 @@ def windscreen(m,side,last):
     for profile in channel:
         p = bow.verts[profile[0][0]]
         profile.insert(0,bow.vertex(p-Vector((0,0,.018))))
-    bow.strips(channel,["Seal","Frame","Seal","Boot","Seal","Seal"],not flip)
-    d = BOW_D+.029
-    w,z,h = arch_dims(d)
-    for i in range(1,HIGH,3):
-        a = pi/2*i/HIGH
-        p = m.frame.point(side*w*cos(a),d,z+(h-z)*sin(a))
-        turn(bow,p,(side*cos(a),.52*sin(a),sin(a)),[(-.002,.004),(.0008,.004),(.001,.0027),(.001,0)],
-             10,["Steel","Steel","Seal"])
+    bow.strips(channel,["Steel","Frame","Gunmetal","Tub","Gunmetal","Steel"],not flip)
     return lower, [ring[0] for ring in rail]
 
 
@@ -494,7 +487,7 @@ def arch_dims(d):
     return w,base,crown
 
 
-def arch(m,side,d,glass,aft):
+def arch(m,side,d,glass,aft,lift=0,rail_v=None):
     s = m.panes if glass else m.hull
     w,z,h = arch_dims(d)
     row = []
@@ -505,8 +498,24 @@ def arch(m,side,d,glass,aft):
         # Flatten the tangent where the narrow aft spine meets the twin
         # cases so each ray from the exhaust axis meets the rim only once.
         top = z+(h-z)*mix(sin(a),sin(a)**2,ease(13.48,14.30,d))
-        row.append(s.pt(side*w*cos(a),station,top,skin(d,.77+.23*j/HIGH,aft)))
+        uv = skin(d,.77+.23*j/HIGH,aft) if rail_v is None else rail_uv(j/HIGH*(.47 if d<6 else .26),rail_v)
+        row.append(s.pt(side*(w+lift)*cos(a),station,top+lift*sin(a),uv))
     return row
+
+
+def rail_uv(length,width):
+    return ((171+2184*length)/4096,1-(2692+80*width)/4096)
+
+
+def pressure_band(m,side,start,end):
+    # The outer skin rises 4.8 mm, leaving the silicone in the bottom
+    # of a 2.5 mm rebate on either side. The same inclined section drives
+    # the glass and the band, including the return into the sill.
+    sections = [(start,0,0),(start+.0025,.0011,0),(start+.0031,.0033,0),
+                (start+.005,.0048,0),(end-.005,.0048,1),(end-.0031,.0033,1),
+                (end-.0025,.0011,1),(end,0,1)]
+    rows = [arch(m,side,d,False,False,h,v) for d,h,v in sections]
+    m.hull.strips(rows,["Seal","Steel","Frame",SKIN,"Frame","Steel","Seal"],side<0)
 
 
 def aft_side(d,t):
@@ -610,31 +619,36 @@ def barrel(m,side,lower,foot):
     for advance,scale in ((.22,.15),(.165,.34),(.083,.77),(.035,.96)):
         x,_ = tub.footprint(advance*1000/tub.RUN)
         sill.append(stringer(.001*x,BOW_D-advance,SILL,scale))
+    tube = []
+    pressure_band(m,side,BOW_D,5.12)
+    pressure_band(m,side,6.295,6.40)
     for i,d in enumerate(sweep(ds,.099)):
         w,base,_ = arch_dims(d)
         at = d-.255*ease(5.41,6.32,d)*(1-ease(6.4,7.2,d))
         outer = w+.018
         if d<=6.40:
             sill.append(stringer(w,at,base))
+            tube.append([m.trim.pt(side*(w-.031+.013*cos(j*tau/10)),at,base+.011+.013*sin(j*tau/10))
+                         for j in range(10)])
             if d>=6.295:
                 heel.append([m.trim.pt(side*(w+dx),at,base+dz) for dx,dz in
                              ((.001,-.018),(.001,.014),(-.003,.023),(-.023,.019),
                               (-.032,.006),(-.032,-.018))])
         ring = [s.pt(side*(w+dx*.001),at,base+dz*.001,skin(d,.77-.008*dx/18)) for dx,dz in
-                [(18,-1.4154),(17,3),(12,6),(7,5),(5,6),(0,0)]]
+                [(18,-1.4154),(17,3),(12,5),(5,4.5),(2.5,1.7),(0,0)]]
         if i:
             window = prev>=5.12 and d<=6.295
             surf = m.panes if window else s
-            band = ("Optical" if window else "Seal" if d<=5.067 or 5.111<d<=5.12 or
-                    6.295<d<=6.31 or 6.38<d<=6.4 else "Frame" if d<=6.4 else SKIN)
-            surf.bridge(arch(m,side,prev,window,False),arch(m,side,d,window,False),band,flip)
+            if window or d>6.4:
+                surf.bridge(arch(m,side,prev,window,False),arch(m,side,d,window,False),
+                            "Optical" if window else SKIN,flip)
             # Taper the external flange down to the common spine edge.
             if d>6.4:
                 k = ease(6.4,7.2,d)
                 ring = [s.pt(side*(w+dx*.001*(1-k)),at,base+dz*.001*(1-k),
                              skin(d,.77-.008*dx/18)) for dx,dz in
-                        [(18,-6),(17,3),(12,6),(7,5),(5,6),(0,0)]]
-            s.bridge(foot,ring,(lambda j:"Frame" if j<3 else "Seal") if d<=6.4 else SKIN,flip)
+                        [(18,-6),(17,3),(12,5),(5,4.5),(2.5,1.7),(0,0)]]
+            s.bridge(foot,ring,(lambda j:"Frame" if j<3 else "Steel" if j==3 else "Seal") if d<=6.4 else SKIN,flip)
             foot = ring
             if d<=6.4:
                 m.rims[side].append(s.verts[ring[-1][0]])
@@ -662,6 +676,7 @@ def barrel(m,side,lower,foot):
             s.bridge(lower,row,SKIN,flip)
             lower = row
         prev = d
+    m.trim.strips(tube,"Gunmetal",side<0,True,"Steel")
     m.trim.strips(sill,lambda i: ["Frame","Frame","Seal","Boot","Boot","Seal","Seal"][i],flip,True,"Seal")
     m.trim.strips(heel,lambda i: "Frame" if i<3 else "Seal",flip,True,"Seal")
     # The fairing and crown share the same edge and hence vertex normals.
@@ -774,7 +789,7 @@ def inlet(m,side):
              throat(7.16,.539,.259,.290,.50,.65),
              throat(6.94,.531,.281,.304,.50,.54)]
     inner += [section(f,k,w,v) for f,k,w,v in
-              [(.383,.835,.529,.43),(.034,.961,.523,.09),(.012,.975,.522,.038),
+              [(.383,.835,.529,.43),(.034,.94,.523,.09),(.012,.975,.522,.038),
                (0,.984,.516,0),(.001,.993,.512,0),(.006,.998,.508,0)]]
     outer = [section(.015,1,.506,run=i/7) for i in range(8)]
     outer += [throat(7.31,.368,.441,.372,.50,1),
@@ -796,21 +811,37 @@ def inlet(m,side):
 
 
 def compressor(m,side):
-    """Dark guide vanes between a stepped case and an ogival bullet."""
+    """Separate stationary guides and a twisted first rotor in the bellmouth."""
     s = m.trim
     c = Vector(m.frame.point(side*.567,8.01,1.495))
-    turn(s,c,(0,1,0),[(0,.066),(.05,.064),(.056,.056),(.096,.049),
-         (.129,.035),(.154,.016),(.159,0)],24,
-         ["Graphite","Seal","Gunmetal","Gunmetal","Gunmetal","Gunmetal"])
-    turn(s,c,(0,1,0),[(0,.19),(.056,.189),(.06,.181),(.001,.178)],28,
-         ["Seal","Graphite","Well"])
-    for i in range(22):
-        def point(r,delta,offset):
-            a = tau*i/22+delta
-            return s.vertex(c+Vector((r*cos(a),offset,r*sin(a))))
-        blade = [[point(r,k+twist,h) for k,h in ((0,.004),(.148,.039),(.140,.047),(.086,.038))]
-                 for r,twist in ((.058,0),(.182,.19))]
-        s.strips(blade,lambda j: ["Well","Steel","Graphite","Seal"][j],False,True)
+    axis = (0,1,0)
+    def polar(a,r,q):
+        return c+Vector((r*cos(a),q,r*sin(a)))
+
+    # Stepped annulus with a recessed black core behind the rotor.
+    turn(s,c,axis,[(-.008,.192),(.078,.192),(.09,.19),(.091,.175),(.085,.171),
+         (.063,.171),(.058,.178),(.001,.178),(-.004,.173),(-.004,0)],32,
+         ["Graphite","Steel","Gunmetal","Steel","Gunmetal","Titanium","Graphite","Seal","Depth"])
+    for j in range(16):
+        turn(s,polar(tau*j/16,.182,.091),axis,[(0,.0038),(.002,.0032),(.002,0)],8,"Steel")
+    for j in range(28):
+        a = tau*j/28
+        rows = []
+        for r,sweep_angle,pitch in ((.045,0,.23),(.105,.055,.16),(.18,.199,.105)):
+            rows.append([s.vertex(polar(a+sweep_angle+k*pitch,r,d)) for k,d in
+                         ((-.47,.008),(.04,.037),(.47,.042),(.45,.036),(-.47,.008))])
+        s.strips(rows,lambda i:("Gunmetal","Steel","Titanium","Graphite")[i])
+    for j in range(13):
+        a = tau*j/13
+        rows = [[s.vertex(polar(a+angle+offset,r,q)) for angle,q in
+                 ((-.034,.052),(-.008,.084),(.016,.087),(.039,.054))]
+                for r,offset in ((.048,0),(.173,-.043))]
+        s.strips(rows,lambda i:("Gunmetal","Steel","Titanium","Graphite")[i],loop=True)
+    turn(s,c,axis,[(-.002,.053),(.047,.053),(.051,.055),(.089,.055),(.097,.052),
+         (.134,.046),(.162,.033),(.164,.031),(.166,.032),(.181,.020),(.19,.008),(.191,0)],24,
+         ["Graphite","Steel","Gunmetal","Steel","Titanium","Steel","Seal","Gunmetal","Steel","Titanium","Steel"])
+    for j in range(8):
+        turn(s,polar(tau*j/8,.025,.176),axis,[(0,.0024),(.003,.0021),(.003,0)],8,"Gunmetal")
 
 
 def duct_uv(shade,u):
@@ -841,8 +872,8 @@ def diverter(m,side):
         upper = 1.849+.023*ease(0,1,u)
         outline = [(.158,lower+.020),(.313,lower-.006),(.395,lower-.005),
                    (.470,lower-.002),(.515,lower),(.515,upper),
-                   (.496,upper-.007),(.47,upper-.01),(.442-.08*ease(.1,.6,u),upper-.01),
-                   (.441-.066*ease(.1,.6,u),1.35)]
+                   (.496,upper-.007),(.47,upper-.01),(.498-.135*ease(.11,.66,u),upper-.01),
+                   (.495-.12*ease(.11,.66,u),1.35)]
         row = []
         for x,z in outline:
             backset = .026+.016*ease(.42,.51,x)
@@ -852,6 +883,17 @@ def diverter(m,side):
         rows.append(row)
     s.strips(rows,SKIN,side<0,True,SKIN)
     sealed(s)
+    # Bridge the boundary-layer gap. The swept wedge tapers to the
+    # splitter underside, with two captive spacers on the leading edge.
+    for z in (1.348,1.636):
+        d = 6.17-.049*(z-1.495)/.386
+        turn(m.trim,m.frame.point(side*.431,d,z),(side,0,0),
+             [(0,.017),(.042,.016),(.049,.009),(.058,.009),(.062,.015),(.079,.015)],12,
+             ["Gunmetal","Steel","Titanium","Steel","Gunmetal"])
+    wedge = [[m.trim.pt(side*x,d,z) for x,z in
+              [(.422,1.485-h),(.502,1.485-h),(.502,1.485+h),(.422,1.485+h)]]
+             for d,h in ((6.166,.002),(6.235,.019),(6.377,.048))]
+    m.trim.strips(wedge,"Gunmetal",side<0,True,"Steel")
 
 
 def navigation(m,side):
@@ -865,12 +907,12 @@ def navigation(m,side):
     taper = [(q,sample(tail,q)) for q in sweep([p[0] for p in tail],.022)]
     cup = [(-.058,.025),(-.055,.025),(-.053,.020),(-.05,.018),
            (-.027,.015),(.012,.018),(.019,.020),(.020,.025),(.024,.025)]
-    turn(s,c,axis,nose+cup+taper,32,["Steel"]*8+["Seal","Seal"]+["Reflector"]*4+
+    turn(s,c,axis,nose+cup+taper,24,["Steel"]*8+["Seal","Seal"]+["Reflector"]*4+
          ["Seal","Seal"]+["Steel"]*len(taper))
     cover = [(-.055,.021),(-.052,.025),(-.044,.027),(-.025,.029),(-.009,.029),
              (.007,.0275),(.016,.025),(.02,.021)]
     lens = [(q,sample(cover,q)) for q in sweep([p[0] for p in cover],.008)]
-    turn(s,c,axis,lens,32,"Ruby" if side<0 else "Emerald")
+    turn(s,c,axis,lens,24,"Ruby" if side<0 else "Emerald")
     # Compressed teardrop gasket at the contact line.
     rows = []
     for l,r in [(-.085,.008),(-.080,.018),(-.065,.025),(-.042,.029),(-.01,.030),
@@ -881,40 +923,37 @@ def navigation(m,side):
 
 
 def auxiliary(m,side):
-    """Recessed plenum, continuous curved jambs and a central drive bar."""
+    """Rolled flush jambs around a sunken spring vane cassette."""
     s = m.trim
-    def vertex(d,j,offset):
+    def vertex(d,j,offset,uv=(0,0)):
+        # Match the real barrel facets on the lands, not an analytic
+        # radius that can stand proud of the chords between stations.
         i = int(j)
         a,b = [aft_side(d,k/LOW) for k in (i,i+1)]
-        return s.pt(side*(mix(a[0],b[0],j-i)+offset),d,mix(a[1],b[1],j-i))
-    def bezel(d,j,offset):
-        x,z = aft_side(d,j/LOW)
-        return s.pt(side*(x+offset),d,z)
+        return s.pt(side*(mix(a[0],b[0],j-i)+offset),d,mix(a[1],b[1],j-i),uv)
 
-    # Inboard shadow surface behind all eight vane gaps.
-    s.bridge(*[[vertex(d,j,-.056) for j in range(9,17)] for d in (10.712,11.078)],"Depth",side<0)
+    s.bridge(*[[vertex(d,j,-.059) for j in range(9,17)] for d in (10.709,11.081)],"Depth",side<0)
     for i in range(8):
-        profile = [(-.049,0),(-.004,.02),(.001,.07),(.004,.14),(.005,.25),
-                   (.002,.39),(-.012,.64),(-.037,.95),(-.045,1.02)]
-        row = [[vertex(d,9+(i+h)*7/8,v) for v,h in profile] for d in (10.714,11.076)]
-        s.bridge(*row,lambda j: ["Depth","Seal","Steel","Frame","Frame","Graphite","Well","Depth"][j],side<0)
-    for d in (10.706,11.084):
-        s.strips([[bezel(d+delta,j/2,offset) for delta,offset in
-                   [(-.015,-.064),(-.015,.004),(-.012,.009),(-.008,.011),
-                    (.008,.011),(.012,.009),(.015,.004),(.015,-.064)]]
-                  for j in range(18,33)],lambda i:"Seal" if i in (0,6) else "Frame",side<0,True,"Frame")
-        for j in (9.44,10.97,12.5,14.03,15.56):
-            # A countersunk recess with its screw sitting below the bevel.
-            p = s.verts[bezel(d,j,.010)[0]]
-            turn(s,p,(side,0,0),[(-.002,.006),(.002,.005),(.002,.0038),(.0015,.0035),(.0015,0)],
-                 10,["Frame","Steel","Seal","Graphite"])
+        profile = [(-.042,.02),(-.005,.039),(-.001,.067),(-.0006,.103),(-.002,.135),
+                   (-.019,.52),(-.035,.88),(-.039,.90),(-.043,.89)]
+        for left,right in ((10.711,10.891),(10.899,11.079)):
+            row = [[vertex(d,9+(i+h)*7/8,v) for v,h in profile] for d in (left,right)]
+            s.bridge(*row,lambda j:["Depth","Steel","Frame","Steel","Gunmetal","Graphite","Steel","Depth"][j],side<0)
+        pin = s.verts[vertex(10.886,9+(i+.107)*7/8,-.004)[0]]
+        turn(s,pin,(0,-1,0),[(0,.005),(.018,.005)],8,"Steel","Gunmetal")
+    for d in (10.701,11.089):
+        rows = [[vertex(d+delta,9+7*j/32,h,rail_uv(j/32*.77,v)) for delta,h,v in
+                 [(-.014,-.061,0),(-.014,.0002,0),(-.010,.001,0),
+                  (.010,.001,1),(.014,.0002,1),(.014,-.061,1)]] for j in range(33)]
+        s.strips(rows,lambda i:("Well","Steel",SKIN,"Steel","Well")[i],side<0)
     for j,sign in [(9,-1),(16,1)]:
-        s.strips([[vertex(d,j+sign*u,v) for u,v in
-                   [(0,-.052),(0,.003),(.045,.005),(.105,.002),(.145,-.002)]]
-                  for d in (10.708,10.895,11.082)],"Frame",side*sign<0)
-    s.strips([[vertex(10.895+delta,9+i/2,off) for delta,off in
-               [(-.009,-.029),(-.009,.006),(-.006,.009),(.006,.009),(.009,.006),(.009,-.029)]]
-              for i in range(15)],lambda j:"Steel" if j in (1,2,3) else "Seal",side<0,True,"Frame")
+        s.strips([[vertex(d,j+sign*u,v,rail_uv(k*.22,t)) for u,v,t in
+                  [(-.02,-.061,0),(-.02,.0007,0),(.146,.001,1),(.17,-.002,1)]]
+                  for k,d in enumerate((10.713,10.895,11.077))],
+                 lambda i:("Well",SKIN,"Steel")[i],side*sign<0)
+    s.strips([[vertex(10.895+delta,9+i/4,off) for delta,off in
+               [(-.005,-.043),(-.005,-.001),(0,.0015),(.005,-.001),(.005,-.043)]]
+              for i in range(29)],lambda j:"Steel" if j in (1,2) else "Graphite",side<0)
 
 
 def antenna(m,d,up,l,w,h,centre=0.):
@@ -947,8 +986,8 @@ def antenna(m,d,up,l,w,h,centre=0.):
     rows = []
     for scale,offset in [(1,-.006),(1,.0004),(.988,.0014),(.94,.0028),(.86,.0031)]:
         row = []
-        for j in range(28):
-            a = tau*j/28
+        for j in range(20):
+            a = tau*j/20
             x = w*2.34*scale*sin(a)
             q = d-.67*l*scale*cos(a)
             row.append(m.trim.pt(x+centre,q,base(x,q)+up*offset))
@@ -956,8 +995,8 @@ def antenna(m,d,up,l,w,h,centre=0.):
     # Annular flange with a contoured socket. Its return is buried inside
     # the swept blade. Avoid a planar cap spanning the curved dorsal crown.
     for offset in (.0033,-.004):
-        rows.append([m.trim.pt(x+centre,q,base(x,q)+up*offset) for i in range(28)
-                     for x,q in [(.42*w*sin(tau*i/28),d-.34*l*cos(tau*i/28))]])
+        rows.append([m.trim.pt(x+centre,q,base(x,q)+up*offset) for i in range(20)
+                     for x,q in [(.42*w*sin(tau*i/20),d-.34*l*cos(tau*i/20))]])
     m.trim.strips(rows,["Seal","Steel","Frame","Frame","Steel","Seal"],up>0,True)
 
 
@@ -975,7 +1014,11 @@ def shroud(m,ends,blanks):
         # over the irregular crown or the central web.
         folds = [i for i,p in enumerate(rays) if p.cross(rays[(i+1)%len(rays)])<=0]
         assert not folds,folds
-        rows = [rim]
+        def fairing(row,t):
+            # Open a UV seam at the keel, retaining shared geometry.
+            return [(idx,((3660+333*t)/4096,1-(1390+1250*i/len(rim))/4096))
+                    for i,(idx,_) in enumerate(row+[row[0]])]
+        rows = [fairing(rim,0)]
         for t,depth in [(.095,.009),(.52,.026),(.80,.043),(.94,.046),(1,.041),(1,-.018)]:
             row = []
             for v in rays:
@@ -983,8 +1026,8 @@ def shroud(m,ends,blanks):
                 reveal = ease(.222,.274,v.length)
                 d = NOZZLE_D+depth*(.39+.61*reveal)
                 row.append(s.pt(side*(NOZZLE_X+xx),d,NOZZLE_Z+zz))
-            rows.append(row)
-        s.strips(rows,["Steel","Titanium","Titanium","Steel","Gunmetal","Seal"],side<0,True)
+            rows.append(fairing(row,t))
+        s.strips(rows,[SKIN,SKIN,SKIN,"Steel","Gunmetal","Seal"],side<0)
         if blanks:
             s.face(rows[-1],"Depth",side<0)
 
@@ -1094,9 +1137,9 @@ def fittings(m,blanks,ventral_offset):
         end = Surface(m,"NozzleBlanks")
         for side in (-1,1):
             turn(end,m.frame.point(side*NOZZLE_X,NOZZLE_D,NOZZLE_Z),(0,-1,0),
-                 [(0,.218),(.035,.220),(.092,.219),(.103,.215),(.11,.220),(.355,.218),
-                  (.375,.218),(.381,NOZZLE_EXIT_RADIUS),(.381,.205),(.365,.20),(.08,.186),(.06,0)],40,
-                 ["Titanium","Steel","Seal","Steel","Titanium","Titanium","Steel","Steel","Tub","Seal","Depth"])
+                 [(0,.218),(.092,.219),(.103,.215),(.11,.220),(.381,NOZZLE_EXIT_RADIUS),
+                  (.381,.205),(.08,.186),(.06,0)],32,
+                 ["Titanium","Seal","Steel","Titanium","Steel","Tub","Depth"])
         end.emit()
 
 
@@ -1253,10 +1296,20 @@ def vertical(m):
                     [(-.018,-.072),(-.011,-.003),(-.007,0),(.007,0),(.011,-.003),(.018,-.072)]]
                    for d,z in [(hinge-.028,2.098),(hinge+.035,2.098),(13.32,2.094),
                                (13.45,2.090),(13.68,2.090),(13.92,2.090)]],"Seal",True,False,"Seal")
-    turn(m.trim,m.frame.point(0,13.94,1.986),(0,-1,0),
-         [(-.84,.051),(-.72,.085),(-.53,.093),(-.28,.097),(-.02,.098),(.017,.098),
-          (.027,.095),(.033,.098),(.183,.093),(.271,.079),(.34,.047),(.37,.024),(.38,0)],32,
-         ["Frame"]*4+["Steel","Seal","Steel","Frame","Frame","Frame","Steel","Steel"])
+    # Separate rolled door seam, latch escutcheons and aft pressure cap.
+    rows = []
+    for q,r in [(-.84,.051),(-.72,.085),(-.53,.093),(-.28,.097),(-.02,.098),
+                (.017,.098),(.022,.093),(.030,.093),(.033,.098),(.183,.093),(.271,.079),
+                (.34,.047),(.37,.024),(.38,0)]:
+        rows.append([m.trim.pt(r*cos(j*tau/32),13.94+q,1.986+r*sin(j*tau/32),
+                     ((3016+(q+.84)*761)/4096,1-(1654+j*18)/4096)) for j in range(33)])
+    m.trim.strips(rows,[SKIN]*5+["Steel","Seal","Steel"]+[SKIN]*4+["Steel"])
+    for side in (-1,1):
+        for x,l,w,mat in [(.097,.032,.013,"Gunmetal"),(.099,.024,.009,"Steel")]:
+            m.trim.face([m.trim.pt(side*x,13.964+a,1.987+b) for a,b in
+                         [(-l,-w),(-l,w),(l,w),(l,-w)]],mat,side<0)
+        for d in (13.948,13.980):
+            turn(m.trim,m.frame.point(side*.099,d,1.987),(side,0,0),[(0,.003),(.001,.003),(.001,0)],8,"Titanium")
 
 
 def decal(m,obj,key,d,z,width,height,side,offset=.0012):
@@ -1296,7 +1349,7 @@ def markings(m,hull,fin):
         for item in [("49",3.24,1.396,.82,.458),("E",5.44,1.812,.175,.152),
                      ("PULL",4.50 if side<0 else 5.056,1.558,.114,.118),
                      ("RESCUE",4.782,1.558,.425,.102),("data",4.80,1.756,.274,.113),
-                     ("service",8.49,1.535,1.442,.187),("star",9.91,1.526,.765,.362),
+                     ("service",8.49,1.535,1.442,.187),("star",9.91,1.578,.765,.362),
                      ("intake",7.048,1.405,.285,.048)]:
             decal(m,hull,*item,side)
         for item in [("USAF",12.48,2.95,.60,.162),("01549",12.48,2.694,.671,.16)]:

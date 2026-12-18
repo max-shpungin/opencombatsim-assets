@@ -4,20 +4,20 @@
   "title": "Hero F-5E Wings, Articulated Control Surfaces, Gear Bays, Round-Hole Speedbrakes, J85s & Stores",
   "asset_class": "airframe",
   "branch": "proto/p-12b",
-  "base_main_sha": "7e5b1ae",
-  "completed_utc": "2026-12-18T06:13:37+00:00",
+  "base_main_sha": "f3b2a0d",
+  "completed_utc": "2026-12-18T07:33:56+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p12b_f5e_hero_wings_gear_stores/review_packet.html",
-  "review_packet_bytes": 19731882,
-  "summary": "Built and fitted the articulated F-5E wings, recessed gear, circular speedbrakes, variable J85s and seven stores stations. Trimmed the aft louvers and verified the combined aircraft in WebGL2 with 24 captures and 166,273 sampled motion checks.",
+  "review_packet_bytes": 18619239,
+  "summary": "Polished the F-5E exterior to the J85 standard with staggered nozzle seals, forged gear and stamped bays, burnished tail panels, raised canopy bows, flush louvers and layered intake faces. Verified 364,100 collision pairs and inspected 24 WebGL views.",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5e_hero_wings_gear_stores",
     "asset_class": "airframe",
-    "display_name": "F-5E Tiger II  \u00e2\u20ac\u00a2  01549  /  Wings, J85s and seven stations",
+    "display_name": "F-5E Tiger II - 01549  /  Wings, J85s and seven stations",
     "primary_file": "f5e_hero_wings_gear_stores.glb",
-    "file_bytes": 7504520,
+    "file_bytes": 7803852,
     "copyright_ok": true,
     "gltf": {
       "displays": {},
@@ -160,7 +160,7 @@
           "control_id": "ext_ailerons_lr",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 444
+          "triangle_count": 370
         },
         {
           "name": "Aileron_L",
@@ -220,7 +220,7 @@
           "control_id": "ext_ailerons_lr_right",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 444
+          "triangle_count": 370
         },
         {
           "name": "Aileron_R",
@@ -280,7 +280,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 6598
+          "triangle_count": 6888
         },
         {
           "name": "BrakeBearing_L",
@@ -310,7 +310,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 4284
+          "triangle_count": 3532
         },
         {
           "name": "BrakeBearing_L",
@@ -467,7 +467,7 @@
           "translation": [
             -0.019999996,
             1.66,
-            7.0715
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -490,14 +490,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_01",
           "translation": [
-            -0.03537634,
-            1.7373021,
-            7.0715
+            -0.03270845,
+            1.6976523,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -520,14 +520,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_L_02",
           "translation": [
-            -0.07916443,
-            1.8028356,
-            7.0715
+            -0.03537634,
+            1.7373021,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -550,14 +550,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_03",
           "translation": [
-            -0.14469795,
-            1.8466237,
-            7.0715
+            -0.061526373,
+            1.767225,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -580,14 +580,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_L_04",
           "translation": [
-            -0.222,
-            1.862,
-            7.0715
+            -0.07916443,
+            1.8028356,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -610,14 +610,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_05",
           "translation": [
-            -0.29930204,
-            1.8466237,
-            7.0715
+            -0.11477495,
+            1.8204736,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -640,14 +640,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_L_06",
           "translation": [
-            -0.36483556,
-            1.8028356,
-            7.0715
+            -0.14469795,
+            1.8466237,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -670,14 +670,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_07",
           "translation": [
-            -0.40862367,
-            1.7373021,
-            7.0715
+            -0.18434757,
+            1.8492916,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -700,14 +700,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_L_08",
           "translation": [
-            -0.42400002,
-            1.66,
-            7.0715
+            -0.222,
+            1.862,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -730,14 +730,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_09",
           "translation": [
-            -0.40862367,
-            1.5826979,
-            7.0715
+            -0.25965244,
+            1.8492916,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -760,14 +760,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_L_10",
           "translation": [
-            -0.36483556,
-            1.5171643,
-            7.0715
+            -0.29930204,
+            1.8466237,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -790,14 +790,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_11",
           "translation": [
-            -0.29930204,
-            1.4733763,
-            7.0715
+            -0.32922506,
+            1.8204736,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -820,14 +820,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_L_12",
           "translation": [
-            -0.222,
-            1.458,
-            7.0715
+            -0.36483556,
+            1.8028356,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -850,14 +850,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_13",
           "translation": [
-            -0.14469795,
-            1.4733763,
-            7.0715
+            -0.38247365,
+            1.767225,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -880,14 +880,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_L_14",
           "translation": [
-            -0.07916443,
-            1.5171643,
-            7.0715
+            -0.40862367,
+            1.7373021,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -910,14 +910,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_L_15",
           "translation": [
-            -0.03537634,
-            1.5826979,
-            7.0715
+            -0.41129154,
+            1.6976523,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -940,14 +940,494 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_16",
+          "translation": [
+            -0.42400002,
+            1.66,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_17",
+          "translation": [
+            -0.41129154,
+            1.6223476,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_18",
+          "translation": [
+            -0.40862367,
+            1.5826979,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_19",
+          "translation": [
+            -0.38247365,
+            1.5527749,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_20",
+          "translation": [
+            -0.36483556,
+            1.5171643,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_21",
+          "translation": [
+            -0.32922506,
+            1.4995264,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_22",
+          "translation": [
+            -0.29930204,
+            1.4733763,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_23",
+          "translation": [
+            -0.25965244,
+            1.4707084,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_24",
+          "translation": [
+            -0.222,
+            1.458,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_25",
+          "translation": [
+            -0.18434757,
+            1.4707084,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_26",
+          "translation": [
+            -0.14469795,
+            1.4733763,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_27",
+          "translation": [
+            -0.11477495,
+            1.4995264,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_28",
+          "translation": [
+            -0.07916443,
+            1.5171643,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_29",
+          "translation": [
+            -0.061526373,
+            1.5527749,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_L_30",
+          "translation": [
+            -0.03537634,
+            1.5826979,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_L_31",
+          "translation": [
+            -0.03270845,
+            1.6223476,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_00",
           "translation": [
             0.42400002,
             1.66,
-            7.0715
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -970,14 +1450,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_01",
           "translation": [
-            0.40862367,
-            1.7373021,
-            7.0715
+            0.41129154,
+            1.6976523,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1000,14 +1480,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_02",
           "translation": [
-            0.36483556,
-            1.8028356,
-            7.0715
+            0.40862367,
+            1.7373021,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1030,14 +1510,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_03",
           "translation": [
-            0.29930204,
-            1.8466237,
-            7.0715
+            0.38247365,
+            1.767225,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1060,14 +1540,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_04",
           "translation": [
-            0.222,
-            1.862,
-            7.0715
+            0.36483556,
+            1.8028356,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1090,14 +1570,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_05",
           "translation": [
-            0.14469795,
-            1.8466237,
-            7.0715
+            0.32922506,
+            1.8204736,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1120,14 +1600,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_06",
           "translation": [
-            0.07916443,
-            1.8028356,
-            7.0715
+            0.29930204,
+            1.8466237,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1150,14 +1630,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_07",
           "translation": [
-            0.03537634,
-            1.7373021,
-            7.0715
+            0.25965244,
+            1.8492916,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1180,14 +1660,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_08",
           "translation": [
-            0.019999996,
-            1.66,
-            7.0715
+            0.222,
+            1.862,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1210,14 +1690,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_09",
           "translation": [
-            0.03537634,
-            1.5826979,
-            7.0715
+            0.18434757,
+            1.8492916,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1240,14 +1720,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_10",
           "translation": [
-            0.07916443,
-            1.5171643,
-            7.0715
+            0.14469795,
+            1.8466237,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1270,14 +1750,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_11",
           "translation": [
-            0.14469795,
-            1.4733763,
-            7.0715
+            0.11477495,
+            1.8204736,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1300,14 +1780,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_12",
           "translation": [
-            0.222,
-            1.458,
-            7.0715
+            0.07916443,
+            1.8028356,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1330,14 +1810,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_13",
           "translation": [
-            0.29930204,
-            1.4733763,
-            7.0715
+            0.061526373,
+            1.767225,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1360,14 +1840,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
         },
         {
           "name": "J85_Feather_R_14",
           "translation": [
-            0.36483556,
-            1.5171643,
-            7.0715
+            0.03537634,
+            1.7373021,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1390,14 +1870,14 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 88
         },
         {
           "name": "J85_Feather_R_15",
           "translation": [
-            0.40862367,
-            1.5826979,
-            7.0715
+            0.03270845,
+            1.6976523,
+            7.0674996
           ],
           "rotation": [
             0.0,
@@ -1420,7 +1900,487 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 112
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_16",
+          "translation": [
+            0.019999996,
+            1.66,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_17",
+          "translation": [
+            0.03270845,
+            1.6223476,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_18",
+          "translation": [
+            0.03537634,
+            1.5826979,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_19",
+          "translation": [
+            0.061526373,
+            1.5527749,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_20",
+          "translation": [
+            0.07916443,
+            1.5171643,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_21",
+          "translation": [
+            0.11477495,
+            1.4995264,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_22",
+          "translation": [
+            0.14469795,
+            1.4733763,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_23",
+          "translation": [
+            0.18434757,
+            1.4707084,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_24",
+          "translation": [
+            0.222,
+            1.458,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_25",
+          "translation": [
+            0.25965244,
+            1.4707084,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_26",
+          "translation": [
+            0.29930204,
+            1.4733763,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_27",
+          "translation": [
+            0.32922506,
+            1.4995264,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_28",
+          "translation": [
+            0.36483556,
+            1.5171643,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_29",
+          "translation": [
+            0.38247365,
+            1.5527749,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
+        },
+        {
+          "name": "J85_Feather_R_30",
+          "translation": [
+            0.40862367,
+            1.5826979,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 88
+        },
+        {
+          "name": "J85_Feather_R_31",
+          "translation": [
+            0.41129154,
+            1.6223476,
+            7.0674996
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Equipment",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 24
         },
         {
           "name": "J85_L",
@@ -1450,7 +2410,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 6888
+          "triangle_count": 7024
         },
         {
           "name": "J85_R",
@@ -1480,7 +2440,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 6888
+          "triangle_count": 7024
         },
         {
           "name": "LandingGear_Main_L",
@@ -1510,7 +2470,7 @@
           "control_id": "ext_main_gear_l",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 5068
+          "triangle_count": 6300
         },
         {
           "name": "LandingGear_Main_R",
@@ -1540,7 +2500,7 @@
           "control_id": "ext_main_gear_r",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 5068
+          "triangle_count": 6300
         },
         {
           "name": "LandingGear_Nose",
@@ -1570,7 +2530,37 @@
           "control_id": "ext_tricycle_gear_and_speedbrakes",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 5124
+          "triangle_count": 6512
+        },
+        {
+          "name": "LandingGear_Nose",
+          "translation": [
+            0.0,
+            1.211,
+            -3.0965
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.025,
+            0.12,
+            0.15,
+            0.58
+          ],
+          "material_name": "Dome",
+          "control_id": "ext_tricycle_gear_and_speedbrakes",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 60
         },
         {
           "name": "LeadingEdgeFlap_L",
@@ -1600,7 +2590,7 @@
           "control_id": "ext_leading_edge_flaps_lr",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 814
+          "triangle_count": 592
         },
         {
           "name": "LeadingEdgeFlap_L",
@@ -1660,7 +2650,7 @@
           "control_id": "ext_leading_edge_flaps_lr_right",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 814
+          "triangle_count": 592
         },
         {
           "name": "LeadingEdgeFlap_R",
@@ -1720,7 +2710,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 100
+          "triangle_count": 364
         },
         {
           "name": "MainDoor_Inboard_R",
@@ -1750,7 +2740,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 100
+          "triangle_count": 364
         },
         {
           "name": "MainDoor_Strut_L",
@@ -1780,7 +2770,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 388
+          "triangle_count": 468
         },
         {
           "name": "MainDoor_Strut_R",
@@ -1810,7 +2800,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 388
+          "triangle_count": 468
         },
         {
           "name": "NoseDoor_Aft",
@@ -1840,7 +2830,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 504
+          "triangle_count": 268
         },
         {
           "name": "NoseDoor_Forward",
@@ -1870,7 +2860,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 520
+          "triangle_count": 516
         },
         {
           "name": "SpeedBrake_L",
@@ -1900,7 +2890,7 @@
           "control_id": "ext_speedbrake_l",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 3168
+          "triangle_count": 1888
         },
         {
           "name": "SpeedBrake_R",
@@ -1930,7 +2920,7 @@
           "control_id": "ext_speedbrake_r",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 3168
+          "triangle_count": 1888
         },
         {
           "name": "Station_CL",
@@ -1960,7 +2950,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1572
+          "triangle_count": 1412
         },
         {
           "name": "Station_Inbd_L",
@@ -1990,7 +2980,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1572
+          "triangle_count": 1412
         },
         {
           "name": "Station_Inbd_R",
@@ -2020,7 +3010,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1572
+          "triangle_count": 1412
         },
         {
           "name": "Station_Outbd_L",
@@ -2050,7 +3040,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1332
+          "triangle_count": 1152
         },
         {
           "name": "Station_Outbd_R",
@@ -2080,7 +3070,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1332
+          "triangle_count": 1152
         },
         {
           "name": "Station_Tip_L",
@@ -2230,7 +3220,7 @@
           "control_id": "ext_trailing_edge_flaps_lr",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 518
+          "triangle_count": 444
         },
         {
           "name": "TrailingEdgeFlap_L",
@@ -2290,7 +3280,7 @@
           "control_id": "ext_trailing_edge_flaps_lr_right",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 518
+          "triangle_count": 444
         },
         {
           "name": "TrailingEdgeFlap_R",
@@ -2384,7 +3374,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 69854,
+      "total_triangles": 69884,
       "texture_count": 7,
       "max_texture_dim": 4096,
       "node_names": [
@@ -2411,6 +3401,22 @@
         "J85_Feather_L_13",
         "J85_Feather_L_14",
         "J85_Feather_L_15",
+        "J85_Feather_L_16",
+        "J85_Feather_L_17",
+        "J85_Feather_L_18",
+        "J85_Feather_L_19",
+        "J85_Feather_L_20",
+        "J85_Feather_L_21",
+        "J85_Feather_L_22",
+        "J85_Feather_L_23",
+        "J85_Feather_L_24",
+        "J85_Feather_L_25",
+        "J85_Feather_L_26",
+        "J85_Feather_L_27",
+        "J85_Feather_L_28",
+        "J85_Feather_L_29",
+        "J85_Feather_L_30",
+        "J85_Feather_L_31",
         "J85_Feather_R_00",
         "J85_Feather_R_01",
         "J85_Feather_R_02",
@@ -2427,6 +3433,22 @@
         "J85_Feather_R_13",
         "J85_Feather_R_14",
         "J85_Feather_R_15",
+        "J85_Feather_R_16",
+        "J85_Feather_R_17",
+        "J85_Feather_R_18",
+        "J85_Feather_R_19",
+        "J85_Feather_R_20",
+        "J85_Feather_R_21",
+        "J85_Feather_R_22",
+        "J85_Feather_R_23",
+        "J85_Feather_R_24",
+        "J85_Feather_R_25",
+        "J85_Feather_R_26",
+        "J85_Feather_R_27",
+        "J85_Feather_R_28",
+        "J85_Feather_R_29",
+        "J85_Feather_R_30",
+        "J85_Feather_R_31",
         "J85_L",
         "J85_R",
         "LandingGear_Main_L",

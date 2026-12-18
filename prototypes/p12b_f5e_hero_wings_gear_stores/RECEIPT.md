@@ -1,14 +1,14 @@
 # Prototype Completion Receipt — P-12B: Hero F-5E Wings, Articulated Control Surfaces, Gear Bays, Round-Hole Speedbrakes, J85s & Stores
 
 - **Status**: `completed`
-- **Branch**: `proto/p-12b` (base `main` @ `7e5b1ae`)
-- **Completed (UTC)**: `2026-12-18T06:13:37+00:00`
+- **Branch**: `proto/p-12b` (base `main` @ `f3b2a0d`)
+- **Completed (UTC)**: `2026-12-18T07:33:56+00:00`
 - **Asset Class**: `airframe`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p12b_f5e_hero_wings_gear_stores/review_packet.html` (19269.4 KB)
+- **Review Packet**: `prototypes/p12b_f5e_hero_wings_gear_stores/review_packet.html` (18182.9 KB)
 
 ## Plain-English Summary
-Built and fitted the articulated F-5E wings, recessed gear, circular speedbrakes, variable J85s and seven stores stations. Trimmed the aft louvers and verified the combined aircraft in WebGL2 with 24 captures and 166,273 sampled motion checks.
+Polished the F-5E exterior to the J85 standard with staggered nozzle seals, forged gear and stamped bays, burnished tail panels, raised canopy bows, flush louvers and layered intake faces. Verified 364,100 collision pairs and inspected 24 WebGL views.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

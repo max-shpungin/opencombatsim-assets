@@ -106,22 +106,83 @@ def transfers(out):
     save("Transfers.png")
 
 
+class Draft:
+    """Draw in atlas units, resolving coverage once for every PBR mask."""
+    def __init__(self,mode,size,fill=0):
+        from PIL import Image, ImageDraw
+        self.size = size
+        self.image = Image.new(mode,tuple(2*v for v in size),fill)
+        self.pen = ImageDraw.Draw(self.image)
+
+    def resolve(self):
+        from PIL import Image
+        image = self.image.resize(self.size,Image.Resampling.LANCZOS)
+        del self.pen,self.image
+        return image
+
+    @staticmethod
+    def coords(points):
+        if isinstance(points[0],(list,tuple)):
+            points = [v for pair in points for v in pair]
+        return tuple(round(2*v) for v in points)
+
+    def line(self,points,fill,width=1):
+        self.pen.line(self.coords(points),fill,round(2*width),joint="curve")
+
+    def polygon(self,points,fill):
+        self.pen.polygon(self.coords(points),fill)
+
+    def rectangle(self,box,fill=None,outline=None,width=1):
+        self.pen.rectangle(self.coords(box),fill,outline,round(2*width))
+
+    def rounded_rectangle(self,box,radius,fill=None,outline=None,width=1):
+        self.pen.rounded_rectangle(self.coords(box),2*radius,fill,outline,round(2*width))
+
+    def ellipse(self,box,fill=None,outline=None,width=1):
+        self.pen.ellipse(self.coords(box),fill,outline,round(2*width))
+
+    def arc(self,box,start,end,fill,width=1):
+        self.pen.arc(self.coords(box),start,end,fill,round(2*width))
+
+    def stencil(self,x,y,label,color,h=8):
+        from ocs_mil_std.typography import MS33558_GLYPHS
+        for i,char in enumerate(label):
+            for line in MS33558_GLYPHS[char]:
+                self.line([(x+h*(i+u/8),y+h*(1-v/8)) for u,v in line],color,h*.15)
+
+
+def relief(out,height,density,skin):
+    """Broad, shallow dishing between frames. Keep flat islands neutral."""
+    from PIL import Image
+    from ocs_mil_std.pbr_bake import heightfield_to_opengl_normal_rgb8
+    if skin:
+        y,x = np.ogrid[:height.shape[0],:height.shape[1]]
+        wave = np.cos(x*.033)+np.sin(y*.031)
+        height += (.27*wave).astype(np.float32)
+    normal = heightfield_to_opengl_normal_rgb8(height,density)
+    im = Image.fromarray(normal)
+    im.save(out,optimize=True)
+
+
 def weather(out):
-    from PIL import Image,ImageDraw,ImageFilter
-    from ocs_mil_std.pbr_bake import heightfield_to_opengl_normal_rgb8, verify_normal_concavity
+    from PIL import Image,ImageFilter
+    from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
     rng = random.Random(1549)
     size = (4096,4096)
-    plate, cut, wear, oil = (Image.new("L",size,i) for i in (128,0,0,0))
-    p,c,r,o = map(ImageDraw.Draw,(plate,cut,wear,oil))
+    p,c,r,o = (Draft("L",size,i) for i in (128,0,0,0))
 
     def fasteners(x,y,u,v,step=24):
         count = int(max(abs(x-u),abs(y-v))/step)
         for i in range(count):
             a = (i+.5)/count
-            xx,yy = round(x*(1-a)+u*a), round(y*(1-a)+v*a)
-            c.ellipse((xx-1,yy-1,xx+1,yy+1),rng.randrange(128,205))
-            r.point((xx,yy+2),155)
+            xx,yy = x*(1-a)+u*a,y*(1-a)+v*a
+            # The narrow forward barrel has nearly twice as many texels
+            # per metre around the girth as it does along the station axis.
+            ry = 2.85 if yy<1318 else 1.55
+            box = xx-1.55,yy-ry,xx+1.55,yy+ry
+            c.ellipse(box,84,outline=rng.randrange(170,228),width=.85)
+            r.arc(box,34,132,174,.65)
             if rng.random()<.12:
                 o.line((xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4)),rng.randrange(40,130),2)
 
@@ -130,9 +191,11 @@ def weather(out):
         r.line([(x+1,y+1) for x,y in points],128,1)
 
     def dzus(x,y,angle):
-        c.ellipse((x-3,y-3,x+3,y+3),outline=168,width=1)
-        r.arc((x-3,y-3,x+3,y+3),15,120,fill=185)
-        dx,dy = round(2*cos(angle)),round(2*sin(angle))
+        aspect = 1.95 if y<1318 else 1.
+        ring = (x-3,y-3*aspect,x+3,y+3*aspect)
+        c.ellipse(ring,outline=205,width=1.25)
+        r.arc(ring,15,120,fill=185)
+        dx,dy = 2*cos(angle),2*aspect*sin(angle)
         c.line((x-dx,y-dy,x+dx,y+dy),207)
 
     def latch(x,y):
@@ -145,7 +208,7 @@ def weather(out):
         c.line((x-5,y-9,x+5,y-9),174,2)
         r.line((x-4,y-8,x+4,y-8),204)
         for xx in (x-3,x+3):
-            c.point((xx,y-13),224)
+            c.ellipse((xx-.75,y-13.75,xx+.75,y-12.25),224)
 
     def door(x,y,w,h):
         box = x,y,x+w,y+h
@@ -189,6 +252,13 @@ def weather(out):
         for x in xs[1:-1]:
             for y in range(a+208,a+380,42):
                 dzus(x+13,y,rng.random()*pi)
+    # Recessed inspection panel ahead of the static port.
+    for mask,value in ((p,125),(c,0),(o,0),(r,0)):
+        mask.rectangle((1780,635,1860,727),value)
+    door(1783,638,74,86)
+    for x in (1801,1838):
+        for y in (665,682,699):
+            dzus(x,y,rng.random()*pi)
     # Fastener strips under the canopy. The crown atlas is mapped by
     # arc length and longitudinal station independently of collar sweep.
     seam([(2025,442),(2220,431),(3026,431),(3110,404)])
@@ -213,6 +283,61 @@ def weather(out):
                     x,y = left+5*i+2*(j%2),top+5*j
                     c.ellipse((x-1,y-1,x+1,y+1),255)
                     r.line((x-1,y+2,x+1,y+2),155)
+    for x in (3809,3899,3993):
+        fasteners(x,2884,x,3340,17)
+    for y in (2878,3348):
+        fasteners(3802,y,4002,y,18)
+    for bank in range(5):
+        top = 2886+90*bank
+        for x in (3819,3904):
+            c.rounded_rectangle((x,top,x+79,top+85),4,outline=158)
+    # The D return is unwrapped separately, with a darkening axial run
+    # and a rolled leading edge. Alternate panel splices along the duct.
+    for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
+        canvas.rectangle((3568,3460,4050,4040),value)
+    for x in (3604,3634,3722,3827,3952):
+        seam([(x,3486),(x,4004)])
+        fasteners(x+4,3490,x+4,4000,13)
+    for y in range(3490,4002,85):
+        seam([(3608,y),(4017,y)])
+        fasteners(3611,y+4,4012,y+4,16)
+    # Burnished aft barrel, exposed stainless splice straps and doublers.
+    # Start at station 12.1 on the second longitudinal UV island.
+    for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
+        canvas.rectangle((2762,1358,4095,2668),value)
+    for j,(x,u) in enumerate(zip((2762,3016,3292,3564,3798,3947),(3016,3292,3564,3798,3947,4050))):
+        for y,v in zip((1358,1595,1798,2038,2300,2492),(1595,1798,2038,2300,2492,2668)):
+            p.rectangle((x,y,u,v),rng.randrange(115,142))
+            seam([(x,y),(u,y)])
+            fasteners(x+12,y+6,u-12,y+6,17)
+            if j in (1,3,4) and y in (1798,2300):
+                box = x+28,y+26,u-24,v-31
+                p.rounded_rectangle(box,10,156)
+                c.rounded_rectangle(box,10,outline=200,width=1.5)
+                for xx in (x+38,u-34):
+                    for yy in range(y+38,v-36,32):
+                        dzus(xx,yy,.4)
+                latch(x+61,y+88)
+        p.rectangle((x-9,1358,x+9,2668),151)
+        for s in (-1,1):
+            seam([(x+s*10,1358),(x+s*10,2668)])
+            fasteners(x+s*5,1358,x+s*5,2668,14)
+        for _ in range(21):
+            y = rng.randint(1385,2644)
+            o.polygon([(x+10,y),(u,y+3),(x+10,y+7)],rng.randint(26,103))
+    # One high-density strip for structural rails, jambs and their screws.
+    for canvas,value in [(p,137),(c,0),(o,0),(r,0)]:
+        canvas.rectangle((100,2680,2400,2783),value)
+    for x in range(132,2380,78):
+        c.ellipse((x-6,2727,x+6,2737),90,outline=215,width=1.5)
+        r.arc((x-6,2727,x+6,2737),33,153,212)
+        c.line((x-4,2733,x+4,2731),245,1.5)
+    for y in (2711,2753):
+        seam([(106,y),(2395,y)])
+    for x,y,text in [(1130,731,"OIL"),(2376,795,"LIFT"),(1525,2121,"DRAIN"),
+                     (2259,2183,"HYD"),(3090,2100,"HOT")]:
+        p.stencil(x,y,text,47,9)
+        p.line((x,y+14,x+48,y+14),68,1.5)
     # Rolled stainless gun trough, with a narrow row of flush fasteners.
     for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
         canvas.rectangle((3760,130,4056,1260),value)
@@ -222,6 +347,7 @@ def weather(out):
         for y in range(195,1220,74):
             c.ellipse((x-6,y-6,x+6,y+6),outline=242,width=3)
             r.ellipse((x-3,y-3,x+3,y+3),225)
+    plate,cut,wear,oil = (mask.resolve() for mask in (p,c,r,o))
     # Correlated tonal wash, with elongated streaks along local airflow.
     noise = np.random.default_rng(49)
     def mist(w,h):
@@ -232,7 +358,7 @@ def weather(out):
     edge = np.asarray(wear,dtype=np.float32)/255
     surface = np.asarray(plate,dtype=np.float32)-128
     mottling = mist(48,72)*13+mist(148,243)*8+mist(385,465)*4
-    grain = noise.normal(0,1.85,size).astype(np.float32)
+    grain = noise.normal(0,1.05,size).astype(np.float32)
     # Smooth to zero cross-slope at the mirrored crown and match the
     # weathering at d=7.20, including AO, height and roughness. Keep the
     # horizontal panel lines going through both texture gutters.
@@ -263,30 +389,34 @@ def weather(out):
     # inlet throat. Fade direct colour, ambient and normal relief together.
     tile = np.s_[3460:4040,3568:4050]
     depth = np.clip((np.arange(3568,4050)-3596)/420,0,1)
-    falloff = (1-depth)**1.67
-    groove[tile] = 0
-    edge[tile] = 0
-    stain[tile] = 0
-    surface[tile] = 0
-    mottling[tile] = 0
+    falloff = (1-depth)**2.1
+    lip = np.exp(-((depth-.018)/.042)**2)
+    aft = np.s_[1358:2669,2762:]
+    t = np.linspace(0,1,1334)
+    tint = [(143,146,150),(169,163,149),(142,129,111),(102,95,109),
+            (92,104,123),(126,114,105),(166,151,133)]
+    colors = [np.interp(t,[0,.23,.48,.70,.82,.90,1],v) for v in zip(*tint)]
+    brushed = mist(16,2880)[aft]*12
     def save(name,channels,fmt):
         for i,ch in enumerate(channels):
             if name=="Alloy":
-                ch[tile] = (np.array([172,184,196])[i]+grain[tile])*falloff+5
+                ch[tile] = (np.array([150,159,163])[i]+shade[tile]+28*lip)*falloff+13
+                ch[aft] = colors[i]+shade[aft]+brushed
                 ch[liner] -= soot*[130,149,165][i]
                 # Fall into the shadow of the first curved duct section.
                 ch[2800:3420,3780:4040] *= np.interp(np.arange(260),[0,132,194,250],[.88,.81,.68,.40])
             else:
-                ch[tile] = [35+214*falloff,162,58][i]
+                ch[tile] = [44+206*falloff-51*groove[tile],182-72*lip-45*edge[tile],88+116*lip][i]
+                ch[aft] = [ch[aft],99+surface[aft]*.82+brushed*1.6+60*stain[aft],
+                           204+.82*surface[aft]+37*edge[aft]-36*groove[aft]][i]
                 ch[liner] = [ch[liner]-65*soot,78+98*soot-21*edge[liner],218-65*soot][i]
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
-        im.save(out/(name+fmt),quality=92,optimize=True,subsampling=0)
+        im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")
     save("ORM",[249-81*groove-34*stain,137+surface*2+mottling*2-41*edge+77*stain,
-                87+edge*124-39*groove],".jpg")
+                87+surface*1.35+edge*124-39*groove],".jpg")
     height = -.38*groove+.08*edge
-    normals = heightfield_to_opengl_normal_rgb8(height,.56)
-    Image.fromarray(normals).save(out/"Normal.png",optimize=True)
+    relief(out/"Normal.png",height,.56,True)
 
 
 if __name__ == "__main__":

@@ -2,16 +2,19 @@
 
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 """
-from math import radians, atan2
+from math import radians, atan2, tau, sin, cos
 import json
 from mathutils import Matrix,Vector
 from mathutils.bvhtree import BVHTree
-from f5e_exterior import F5E,PROFILE,MAIN_AXLE_D
+from f5e_exterior import F5E,PROFILE,MAIN_AXLE_D,NOZZLE_D,NOZZLE_X,NOZZLE_Z
 from f5e_exterior.wings_gear_stores import gl, TREAD, TIP
 
 
 def verify(hull,root):
     meshes = {o.name:o for o in (*root.children_recursive,*hull.children_recursive) if o.type=="MESH"}
+    hull_tris = sum(len(o.data.loop_triangles) for o in hull.children_recursive if o.type=="MESH")
+    print("Installed hull triangles",hull_tris)
+    assert hull_tris<=65000
     motion = {k:json.loads(o["ocs_motion"]) for k,o in meshes.items() if "ocs_motion" in o}
     data = {k:([v.co.copy() for v in o.data.vertices],[t.vertices[:] for t in o.data.loop_triangles])
             for k,o in meshes.items()}
@@ -73,6 +76,36 @@ def verify(hull,root):
                 continue
             check((n,label),t,current,other)
 
+    # Rebuild the exact fixed surface without the captured hinge pins.
+    # Include the ceramic tiles, transition sleeve and all fixed internals.
+    for side,label in ((-1,"L"),(1,"R")):
+        engine = "J85_"+label
+        mask = meshes[engine].vertex_groups["Liner"].index
+        ids = {v.index for v in meshes[engine].data.vertices if any(g.group==mask for g in v.groups)}
+        _,pts,faces = fixed[engine]
+        tris = [t for t in faces if ids.issuperset(t)]
+        assert tris and len(tris)<len(faces)
+        liner = BVHTree.FromPolygons(pts,tris,all_triangles=True),pts,tris
+        names = ["J85_Feather_%s_%02d"%(label,j) for j in range(32)]
+        for i in range(101):
+            t = i/100
+            leaves = [tree(n,t) for n in names]
+            for j,(n,leaf) in enumerate(zip(names,leaves)):
+                check((n,engine+"_liner"),t,leaf,liner)
+                # Every pair, including like-layer neighbours and wraparound.
+                for k in range(j):
+                    check((n,names[k]),t,leaf,leaves[k])
+            # Probe the hinge bridge, middle and narrow end for daylight.
+            for length in (.106,.111,.119,.135,.23,.35,.361):
+                origin = F5E.point(side*NOZZLE_X,NOZZLE_D+length,NOZZLE_Z)
+                for k in range(256):
+                    a = tau*k/256
+                    ray = (cos(a),0,sin(a))
+                    start = (k//16)*2
+                    surfaces = (leaves[start],leaves[start+1],leaves[(start+2)%32],liner)
+                    assert any(part[0].ray_cast(origin,ray,.221)[0] is not None
+                               for part in surfaces),(engine,t,k,length)
+        print(engine,"101 poses, 496 leaf pairs and 32 liner checks per pose")
     for n,spec in motion.items():
         group = spec["group"]
         if group not in ("Slats","Flaps","Roll","Brakes","Gear","NoseDoors","Nozzles"):
@@ -97,6 +130,14 @@ def verify(hull,root):
                         assert bool(mesh.ray_cast(ray,(0,0,1))[0])==(k>.024)
         if n.startswith("LandingGear"):
             pts = tree(n)[1]
+            parts = []
+            for key in ("Tyre","Leg"):
+                idx = meshes[n].vertex_groups[key].index
+                ids = {v.index for v in meshes[n].data.vertices if any(g.group==idx for g in v.groups)}
+                tris = [tri for tri in data[n][1] if ids.issuperset(tri)]
+                assert tris
+                parts.append((BVHTree.FromPolygons(pts,tris,all_triangles=True),pts,tris))
+            check((n,"Tyre versus leg and hoses"),0,parts[1],parts[0])
             axle = min(pts,key=lambda v:v.z)
             assert abs(axle.z)<1e-5
             stowed = tree(n,1)[1]

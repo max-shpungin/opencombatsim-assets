@@ -10,25 +10,43 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from time import sleep,monotonic
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps, PngImagePlugin
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE/"_renders"
 PACKET = HERE/"review_packet.html"
 # Target as (X, station, Z), camera offset in Blender axes and flight inputs.
 VIEWS = {
+    "open_feathers": ((.222,14.52,1.66),(.441,-.755,.285),""),
+    "closed_feathers": ((.222,14.52,1.66),(.441,-.755,.285),"&Nozzles=1"),
+    "titanium": ((-.32,13.93,1.79),(-1.46,-1.07,.78),""),
+    "nose_hub": ((.052,4.24,.246),(.73,.27,.035),""),
+    "steering": ((0,4.244,.696),(.486,.633,-.173),""),
+    "main_hub": ((1.965,9.4,.32),(.712,.283,-.455),"&Stores=1"),
+    "caliper": ((1.826,9.4,.332),(-.66,.265,.009),"&Stores=1"),
+    "main_bay": ((.964,9.405,1.275),(-.318,.17,-1.65),"&Stores=1"),
+    "inner_door": ((.31,9.4,.923),(.745,-.173,-.41),"&Stores=1"),
+    "nose_door": ((-.134,3.57,.87),(.925,.114,-.372),""),
+    "splitter": ((-.523,6.264,1.485),(-.385,.715,.115),""),
+    "compressor": ((.567,7.95,1.495),(.025,.625,.008),""),
+    "canopy_step": ((-.342,5.094,2.206),(-.32,.19,.21),""),
+    "canopy": ((-.24,5.43,2.14),(-1.345,.42,.343),""),
+    "skin": ((-.449,3.796,1.397),(-.503,.018,.015),""),
+    "wing_skin": ((-1.75,9.67,1.395),(-.19,.117,.574),""),
     "review": ((0,0,0),(0,0,0),""),
     "installed": ((0,7.1,1.51),(-13,10,7),""),
     "exhaust": ((0,14.45,1.68),(-.69,-1.14,.36),""),
     "flameholder": ((.222,13.90,1.66),(.018,-.845,.014),""),
     "liner": ((-.222,14.043,1.66),(.095,-.437,.026),"&Nozzles=.54"),
-    "throat": ((.615,6.74,1.413),(.055,.96,.05),""),
-    "nose_well": ((0,3.85,1.1),(.406,.224,-1.43),""),
+    "throat": ((.619,6.79,1.49),(.097,.947,.032),""),
+    "lamp": ((0,4.2,.943),(.076,.425,-.276),""),
+    "trunnion": ((.018,4.25,1.255),(.22,.383,-.645),""),
+    "nose_well": ((0,3.85,1.1),(.175,.235,-1.38),""),
     "brake_jack": ((.418,8.46,.905),(.59,-.692,-.41),"&Brakes=1&Stores=1"),
     "lex": ((-.98,7.17,1.34),(-1.55,1.43,.85),""),
     "brake": ((.451,8.49,.812),(.546,1.05,-1.085),"&Brakes=1&Stores=1"),
     "nose": ((0,3.86,.57),(2.26,.818,-.31),""),
-    "main": ((1.83,9.4,.672),(-1.46,-1.935,-.405),"&Stores=1"),
+    "main": ((1.83,9.4,.672),(-1.327,-1.565,-.352),"&Stores=1"),
     "doors": ((1.8,9.36,.712),(2.105,.828,-.127),"&Stores=1"),
     "stowed": ((.45,9.02,1.14),(.77,-.04,-2.62),"&Gear=1&Stores=1"),
     "rail": ((4,9.49,1.33),(2.31,1.33,1.25),""),
@@ -36,12 +54,56 @@ VIEWS = {
     "rollerons": ((-4,10.785,1.33),(-.56,-.697,.32),""),
     "pylons": ((2.745,9.37,1.036),(.295,1.68,-.475),""),
     "stores": ((0,8.53,.89),(-5.72,6.85,-5.927),"&Gear=1"),
-    "aux": ((-.72,10.904,1.55),(-1.16,.224,.145),""),
+    "aux": ((-.72,10.904,1.55),(-1.04,.152,.148),""),
     "flaps": ((2.17,9.64,1.33),(1.18,-2.195,.98),"&Roll=1&Slats=1&Flaps=1&Stores=1"),
     "gear_cycle": ((.78,9.48,.84),(.525,-1.54,-1.23),"&Gear=.55&Stores=1"),
     "nose_closed": ((0,3.77,1),(.15,.67,-1.63),"&Gear=1"),
     "flightline": ((0,7.05,1.58),(-15.87,4.78,.4),"&Stores=1&Brakes=.8")
 }
+
+
+# One study view and three corresponding inspection frames per row.
+HERO = [
+    ("08_photo","open_feathers","closed_feathers","titanium"),
+    ("07_photo","nose","trunnion","nose_hub"),
+    ("owner_02","main","main_hub","caliper"),
+    ("13_photo","nose_well","nose_door","steering"),
+    ("12_photo","main_bay","inner_door","brake"),
+    ("13_photo","splitter","throat","compressor"),
+    ("07_photo","canopy","canopy_step","aux"),
+    ("11_photo","skin","wing_skin","installed"),
+]
+
+
+def comparison():
+    # Comparison imagery lives only in the ignored inspection folder.
+    pack = "f5e_f2_exterior_stores"
+    refs = HERE.parents[1]/"reference_docs/visual_refs/packs"/pack/"views"
+    base = OUT/"ref_vs_model_sheet.png"
+    # Blender treats braces in a filename as render-time variables.
+    env = dict(os.environ,TEMP=str(OUT),TMP=str(OUT),TMPDIR=str(OUT))
+    subprocess.run([sys.executable,str(HERE.parents[1]/"tools/blender/render_ref_comparison.py"),
+                    "--glb",str(OUT/"combined.glb"),"--pack",pack,"--out",str(base)],check=True,env=env)
+    with Image.open(base) as overview:
+        assert overview.info["OCS_REF_COMPARISON_SHEET"]=="1"
+        sheet = Image.new("RGB",(2560,overview.height+440*len(HERO)),"#101b24")
+        sheet.paste(overview)
+        top = overview.height
+    pen = ImageDraw.Draw(sheet)
+    for i,row in enumerate(HERO):
+        for j,key in enumerate(row):
+            x,y = j*640+10,top+440*i+12
+            path = OUT/("webgl_"+key+".png") if j else next(refs.glob(key+"*"))
+            with Image.open(path) as shot:
+                tile = ImageOps.contain(shot,(620,388),Image.Resampling.LANCZOS)
+                sheet.paste(tile,(x+(620-tile.width)//2,y+(388-tile.height)//2))
+            caption = key.replace("_"," ").title()
+            pen.text((x,y+393),caption if j else "Reference   /   "+caption,
+                     fill="#77e0bb" if j else "#e7c080",font_size=21)
+    info = PngImagePlugin.PngInfo()
+    info.add_text("OCS_REF_COMPARISON_SHEET","1")
+    info.add_text("OCS_REF_PACK_ID",pack)
+    sheet.save(base,pnginfo=info)
 
 
 def capture(keys):
@@ -88,11 +150,14 @@ def sheet(keys):
         with Image.open(OUT/("webgl_"+key+".png")) as shot:
             result.paste(shot.resize((512,320),Image.Resampling.LANCZOS),(x,y))
         draw.text((x,y+326),key.replace("_"," ").title(),fill="#77e0bb",font_size=20)
-    result.save(OUT/"inspection_index.png")
+    result.save(OUT/("final_index.png" if "--hero" in sys.argv else "inspection_index.png"))
 
 
 if __name__=="__main__":
-    names = [s for s in sys.argv[1:] if s!="--sheet"] or list(VIEWS)
+    names = ([key for _,*shots in HERO for key in shots] if "--hero" in sys.argv else
+             [s for s in sys.argv[1:] if s!="--sheet"] or list(VIEWS))
     if "--sheet" not in sys.argv:
         capture(names)
     sheet(names)
+    if "--hero" in sys.argv:
+        comparison()
