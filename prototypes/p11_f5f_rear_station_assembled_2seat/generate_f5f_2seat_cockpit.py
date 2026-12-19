@@ -108,11 +108,16 @@ def build():
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_yup=True,
         export_extras=True,export_copyright=ASSET_COPYRIGHT,export_tangents=True,
         export_animations=False,export_image_format='AUTO')
+    # P-09 strips attributes from materials with no *embedded* texture.
+    # The dynamic sight has an external viewport, so retain its authored UVs.
+    from solid_uv import capture_sight, pack
+    display = capture_sight(path)
     pack_static_materials(path)
+    from mesh_contract import prepare
+    geometry = prepare(path)
     import subprocess
     subprocess.run(['python',HERE/'pack_maps.py'],check=True)
-    from solid_uv import pack
-    pack(path)
+    pack(path, display)
     import struct
     blob = path.read_bytes()
     doc = json.loads(blob[20:20+struct.unpack_from('<I',blob,12)[0]])
@@ -134,6 +139,9 @@ def build():
     assert triangles<=budget['max_triangles']
     assert len(doc['textures'])<=budget['max_textures']
     assert len(blob)<=budget['max_file_bytes']
+    import hashlib
+    geometry['sha256'] = hashlib.sha256(blob).hexdigest()
+    (OUT/'geometry.json').write_text(json.dumps(geometry,indent=2)+'\n','utf8')
     print('Node triangles',triangles,'Bytes',len(blob))
 
 

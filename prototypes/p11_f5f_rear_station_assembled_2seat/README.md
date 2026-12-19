@@ -4,6 +4,8 @@ Open `review_packet.html` in a WebGL2 browser with gzip `DecompressionStream` su
 
 The two throttle pairs share left and right positions in the reviewer. Each station retains independent control IDs. The front combiner carries the only display material, `OCS_HUD`. Both radar screens use fixed artwork.
 
+Use **Sight → Left eye**, **Center** or **Right eye** for a close view along the pilot's sight axis. The two eyes are parallel and 64 mm apart. **Glass grid** attaches a calibration target to the inclined optical plate. Check the L, R, upper arrow, lower 7, upper left corner and lower right dot. **Infinity** projects a test reticle along the same directions for both eyes. **Off** leaves the clear plate. Switch back to **Seat 0** or **Seat 1** to restore the original field of view.
+
 ## Rebuild from the repository root
 
 Use Blender 5.3, Python with Pillow, Node.js, Chrome and the content-only UE 5.9 harness. Set `CHROME_EXE` if Chrome is installed elsewhere. The generator inspects the assembled meshes before batching fixed parts. A preview packet supplies the WebGL2 evidence for the final build.
@@ -11,6 +13,7 @@ Use Blender 5.3, Python with Pillow, Node.js, Chrome and the content-only UE 5.9
 ```powershell
 $p = 'prototypes/p11_f5f_rear_station_assembled_2seat'
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/generate_f5f_2seat_cockpit.py"
+blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/verify_eyes.py"
 cargo run --release -p ocs-runner -- check-asset --manifest "$p/asset_manifest.toml"
 python tools/proto/ue5_env.py
 python "$p/run_ue.py"
@@ -20,11 +23,71 @@ python "$p/build_packet.py" --cyan
 node "$p/capture.mjs" --cyan
 python "$p/build_packet.py"
 node "$p/capture.mjs" verify
+node "$p/capture.mjs" --profile
 python tools/blender/render_ref_comparison.py --glb "$p/f5f_2seat.glb" --pack f5e_f2_full_cockpit_2seat --out "$p/_renders/ref_vs_model_sheet.png"
 python "$p/macro_sheet.py"
 ```
 
 The two reference sheets stay in the ignored `_renders` directory. The packet contains only the generated model and its renders. The report records native Interchange component tags, hierarchy checks, design eyes in centimetres, the HUD material slot, texture settings and luminance samples. Comparing the upper and lower inner edges checks relief direction under a common key light. Exposure, reflections and tone mapping differ between renderers.
+
+Blender 5.3 treats braces in a temporary directory name as template syntax. If the local sandbox supplies such a path, set `$env:TEMP = (Resolve-Path "$p/_renders").Path` and `$env:TMP = $env:TEMP` in the comparison process before invoking `render_ref_comparison.py`.
+
+## Pass 1 measurements and limits
+
+The front glass uses the original Blender UV island. The generator captures it before the common solid-hardware packer, establishes exact position order, restores the island and compares the exported float values. Its 146 × 110 mm frontal aperture has center UV (0.5, 0.5). The review shader maps an eye ray to the inclined aperture at the design datum. A parallel ray from the other eye therefore samples the same point. The physical aperture still clips the graphic during a lean. The straight-alpha RGBA8 test texture uses the same upload path as the optional byte-buffer input. Only the review packet implements this projection. The simulator would supply per-eye matrices, a live display image and the appropriate optical alignment. The UE import test checks the display material binding.
+
+`verify_eyes.py` reads the **delivered GLB**. It records mesh and UV validity, a per-eye BVH sweep, first surface crossed from the design eye, pad clearance, canopy height and forward rays in `_renders/eyes.json`. Optional `-- --baseline` after the script path measures the incoming file if `_renders/archive/042b780/f5f_2seat.glb` is available. Test coordinates use Blender X right, Y forward and Z up in millimetres. The eyes stay at the specified datums for a straight-ahead centered pose. For each head orientation, the test rotates the eye midpoint about a neck point 75 or 90 mm aft, adds the prescribed translation, then offsets the two eyes by half the IPD along the rotated right vector. IPDs are 58, 64 and 72 mm.
+
+Each eye uses a square 100° frustum. Triangle clipping covers the full near pyramid including corners. A separate segment test to the moved eye includes transparent skins. It catches viewpoints that have passed entirely through the seat or canopy.
+
+| Sample family | Eyes per seat | Crossings, both seats | 3 mm clips, both seats | 40 mm clips, pilot / instructor |
+|---|---:|---:|---:|---:|
+| Level turns from −90° to +90° | 444 | 0 | 0 | 0 / 0 |
+| Turn with pitch to ±65° and roll to ±15° | 1,872 | 0 | 0 | 140 / 140 |
+| Lateral, forward, vertical and mixed lean | 504 | 0 | 0 | 12 / 72 |
+| Shoulder check from 90° to 180° with torso motion | 1,368 | 0 | 0 | 0 / 14 |
+
+Both seats retain the design eye and now have a 148.295 mm gap to the center of the cushion, previously 85.651 mm. With 64 mm IPD, minimum signed pad gaps at 90° are 43.021 mm and 31.167 mm for the two neck radii. The worst level turn in the sweep leaves 27.167 mm along the pad test ray. The closest visible surface in the nominal families is 5.0345 mm deep during a 145 mm downward lean. A 3 mm cockpit layer clears these samples. The 40 mm layer clips 378 of 8,376 eye positions. Test the smaller near plane with separate cockpit depth, actual per-eye frusta and tracking on target hardware before adopting it in a runtime.
+
+The shoulder path includes ±145 mm sideways, 135 mm forward and 15 mm up. **Stress tests exceed the usable envelope.** Turning a fixed neck past 90° toward check-six crosses the cushion in 416 of 1,368 samples at each seat. The aft translation stress crosses a surface in 60 of 72 samples at each seat. The upward stress crosses 30 of 72 at the pilot and all 72 at the instructor, even though the instructor's near-frustum test alone reports no clips. Vertical crown heights at the datums are 298.829 and 206.259 mm. These point-eye tests cannot certify head, helmet or headset clearance. The simulator needs a tracked boundary response to actual seat and canopy collisions.
+
+At the instructor center, the lower opening spans −1.15° through horizontal at 0.05° sampling. Each forward horizontal ray at ±29, 32 and 36 mm meets the fixed front windscreen bow. These physical obstructions are consistent with the tandem arrangement visible in study views 02, 13 and 14. The bow and seat remain in the sightline. Off-axis rays through ±140 mm of lateral displacement are recorded separately.
+
+## Renderer checks
+
+`capture.mjs --profile` loads the local packet in offline headless Chrome and writes `_renders/profile.json`. If the archived packet is present, it measures that file in the same process first. A browser-side counter observes actual WebGL2 draws and buffer uploads. The timed runs use 1,200 × 800 images and a warm-up before seven samples per camera. CPU submission time, GL elapsed queries when available and synchronous one-pixel readback time are separate observations. The harness explicitly uses ANGLE SwiftShader. Software timings vary with host load and cannot establish frame rate on a headset.
+
+The optimized renderer reuses immutable GLB accessor buffers and native index types. Each instance carries a matrix, independent emission or shutter reflectance and selection. One proof per closed shell checks welded-position edge orientation and positive volume. Open skins and unresolved cases remain double sided. Nearby opaque bounds fall back to two sides. Blended layers draw in depth order, with the single closed outer wheel shell drawn once. The occlusion test accepts only an entire moving bound behind a fixed opaque triangle and inside all three of its projected edge planes for that eye. The moving canopy and mirror surfaces cannot block other draws in this test. Control transforms are updated even when hidden.
+
+The `#diagnostic` harness compares the optimized view to all primitives drawn separately with fixed vertex attributes and identical surface sidedness. A separate two-sided run measures shading changes and compares flat coverage masks. `--diagnose` highlights the latter shading differences in local `profile_*_delta.png` images. Wireframe line buffers are allocated on first use. A second draw checks for reuse. Texture estimates cover the 21 source images as uncompressed RGBA8 through the 1 × 1 mip, excluding render targets, dynamic sight, driver overhead and staging. Repacking the three instructor maps to 2048 × 1024 preserves their native texel pitch and reduces the estimate from 432 to 400 MiB. GPU texture compression would require separate runtime format and fidelity tests.
+
+Use `_renders/web_mount.png` and `web_mount_lit.png` for the front wheel, with the `web_aft_mount` pair for the instructor. `_renders/hud_*.png` contains both eyes at all three IPDs. `profile_front_*` and `profile_aft_*` include native-size neck turns and shoulder checks. The flow indicator buttons show the mechanical black and white states. The lens tests drive one indicator at a time and include an independent handle stroke, selection and a hidden control returning into view.
+
+The Pass 1 comparison used incoming GLB `4b46f4615fe5` and revised GLB `6072aa4dc86c` in Chrome 159 on SwiftShader with 4× MSAA. Millisecond values below are medians from one run. The startup buffer count includes static geometry, index buffers and the instance stream. It excludes image uploads. The revised packet has 356 distinct geometries, 46 material states, and 361 batches before visibility tests. The individual lens materials and control IDs remain available in the GLB.
+
+| Metric | Incoming pilot | Pass 1 pilot | Incoming instructor | Pass 1 instructor |
+|---|---:|---:|---:|---:|
+| WebGL draw calls | 717 | 232 | 717 | 250 |
+| Submitted triangles | 249,974 | 116,375 | 249,974 | 179,612 |
+| CPU submission, ms | 3.5 | 1.3 | 2.9 | 1.7 |
+| Elapsed GL query, ms | 631.457 | 614.260 | 995.130 | 943.346 |
+| Through synchronous readback, ms | 653.0 | 626.4 | 1,021.3 | 964.1 |
+
+The initial buffer allocations fell from 4,303 calls and 23,551,176 bytes to 951 calls and 8,056,526 bytes. The instructor atlas covers 1,180,153 distinct texels in both revisions when rasterizing rounded UV triangle vertices with Pillow. Its estimated occupancy changes from 28.137% to 56.274%. The sum of absolute UV triangle areas including overlaps changes from 28.942% to 57.887%.
+
+All 74 optimized frames matched every byte of the full reference with the same surface sidedness. A separate 16-view comparison against two-sided opaque rendering found 6,711 shading changes and 445 partially covered mask pixels, with a maximum mask difference of 128/255 and no whole-pixel loss. The first wire view allocated 2,029,740 bytes and the repeat allocated zero additional bytes. All 66 individual indicator tests produced a visible change. At 18° vertical field of view, 1,200 × 800 and 58 / 64 / 72 mm IPD, the physical target moved by 231.421 / 255.425 / 287.315 pixels between eyes. Infinity mode stayed within 0.03 pixels. The RGBA8 input check cleared, replaced and restored the sight image exactly.
+
+The exported GLB has no collapsed geometry, zero-area UV triangles or opposing tub center walls. The exported normal, tangent and bitangent lengths all exceed 0.9999. The default Nanite import produced near-zero tangent and bitangent messages on the two tub meshes before a second full-resolution rebuild. The P-11 importer now constructs a transient glTF scene pipeline using the installed hierarchy, normal, material and collision settings and requests full LOD0 at first import. It checks for any unexpected Nanite rebuilds and reports the mesh diagnostics.
+
+### Independent comparisons and UE measurements
+
+After regenerating all paired views, run `python -B "$p/revision_check.py" --previous 042b780`. Substitute the actual previous commit when checking later revisions. The incoming 042b780 contract is always checked as well. This verifies the embedded GLB, camera poses, PNG and CSP digests, budget, identity of prior controls and needles, UE tags, mechanical coverage and closures.
+
+For a separate renderer measurement run `python -B "$p/profile_ue.py"` or add `--revision 042b780` to profile the original GLB. The harness uses a transient scene, the same camera transforms and lighting as the import checks, and one scene capture per editor tick. Each camera has five warmup frames and twelve timed samples. The synchronous pixel readback includes CPU and GPU work. It measures neither GPU-only time nor stereo frame rate. The sky-only control must have zero mesh rows. The per-pass CSV lists mesh draw commands before final driver submission. UE ListTextures reports the current loaded mip size of the cockpit textures separately from whole-device memory. Check the `profile.json`, `textures.json`, PNG and CSV files under the printed `_renders/profiles/` folder.
+
+The local comparison viewer at `_renders/compare.html` reads archived unaltered render pairs. To regenerate it from the captured history run `python -B "$p/compare_revisions.py"`. Each `_renders/archive/<short commit>/` contains `stage.json` with a numeric `pass` and short `title`, the GLB, import report, packet and local PNGs. The viewer needs this ignored archive. Only `review_packet.html` is a portable, single-file interactive delivery.
+
+## Existing inspection views and mechanical checks
 
 The camera buttons include switch hardware, canopy jettison, both AoA indexers, the mirror faces and rear mounts, the console joins, rack skirt and cowl, the flap drum, and the three canopy bows. The 21 labeled WebGL2 close-ups are in `_renders/polish.png`. `_renders/macro_comparison.png` places the local study material beside the WebGL2 views. The two illuminated AoA captures turn on all three lamps together for inspection.
 

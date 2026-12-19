@@ -774,7 +774,7 @@ def flange(rig, boot):
             pan = [(4.85,-.25),(4.85,.46),(3.63,.46),(3.58,1.44),(3.0,2.04)]
             if rig.hero:
                 pan.append((2.46,2.25))
-            boot.turn((x,y,-127),pan,'clamp',(16,12),top='screw')
+            boot.turn((x,y,-127),pan,'clamp',(16,8 if rig.installed else 12),top='screw')
     boot.tag = 'cuff'
     boot.turn(Vector(),[(22.5,-17.4),(24.4,-15),(24.2,-11.5),(21.6,-10),(21,-6),
                         (21,-2),(20.2,2),(19.7,3),(18.8,3.4),
@@ -872,10 +872,11 @@ def zipper(rig, boot):
     boot.loft(rings,'slider')
 
 
-def build_b8_stick(parent=None, *, seat_id=0, detail='hero'):
+def build_b8_stick(parent=None, *, seat_id=0, detail='hero', installed=False):
     """Build at canonical eye-relative datums. Both seats share one atlas.
     The returned Stick exposes .root, .bodies and .material for P-11."""
     rig = Stick(parent,seat_id,detail)
+    rig.installed = installed
     pitch = Body(rig,'stick_pitch_roll').bind('axis_lever','x',22)
     grip = Body(rig,'stick_roll',parent=pitch).bind('axis_lever','z',-24)
     moulding(grip)

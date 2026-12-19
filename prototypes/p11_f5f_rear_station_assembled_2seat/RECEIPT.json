@@ -4,20 +4,20 @@
   "title": "Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)",
   "asset_class": "cockpit",
   "branch": "proto/p-11",
-  "base_main_sha": "9ec96f3",
-  "completed_utc": "2026-12-19T05:57:12+00:00",
+  "base_main_sha": "d35cea1",
+  "completed_utc": "2026-12-19T07:43:17+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
-  "review_packet_bytes": 17934339,
-  "summary": "Symmetric Northrop Improved Seat headbox with distinct bolted port drogue chute cover",
+  "review_packet_bytes": 17614549,
+  "summary": "Pass 1 of 6. Repaired the optical sight and gear warnings, improved binocular clearance and reduced the cockpit to 233,363 triangles. Verified 354 controls, 47 needles, 2,947 poses, direct UE 5.9 import and offline rendering. Physical VR and the 40 mm runtime layer remain open.",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5f_2seat",
     "asset_class": "cockpit",
     "display_name": "F-5F Tiger II - F-2 tandem cockpit",
     "primary_file": "f5f_2seat.glb",
-    "file_bytes": 13541852,
+    "file_bytes": 12519708,
     "copyright_ok": true,
     "gltf": {
       "displays": {
@@ -6335,7 +6335,7 @@
           "control_id": "rear_adi_pitch_trim_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 230
+          "triangle_count": 182
         },
         {
           "name": "Rear_adi_pitch_trim_knob",
@@ -6395,7 +6395,7 @@
           "control_id": "rear_airspeed_index_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "Rear_airspeed_index_knob",
@@ -6425,7 +6425,7 @@
           "control_id": "rear_airspeed_index_knob",
           "seat_id": 1,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "Rear_airspeed_index_knob",
@@ -6485,7 +6485,7 @@
           "control_id": "rear_altimeter_baro_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "Rear_altimeter_baro_knob",
@@ -6515,7 +6515,7 @@
           "control_id": "rear_altimeter_baro_knob",
           "seat_id": 1,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "Rear_altimeter_baro_knob",
@@ -6695,7 +6695,7 @@
           "control_id": "rear_clock_aux_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "Rear_clock_aux_knob",
@@ -6725,7 +6725,7 @@
           "control_id": "rear_clock_aux_knob",
           "seat_id": 1,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "Rear_clock_aux_knob",
@@ -6785,7 +6785,7 @@
           "control_id": "rear_clock_set_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "Rear_clock_set_knob",
@@ -6815,7 +6815,7 @@
           "control_id": "rear_clock_set_knob",
           "seat_id": 1,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "Rear_clock_set_knob",
@@ -7235,7 +7235,7 @@
           "control_id": "rear_hsi_crs_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "Rear_hsi_crs_knob",
@@ -7265,7 +7265,7 @@
           "control_id": "rear_hsi_crs_knob",
           "seat_id": 1,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "Rear_hsi_hdg_knob_Insert",
@@ -7325,7 +7325,7 @@
           "control_id": "rear_hsi_hdg_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "Rear_hsi_hdg_knob",
@@ -7355,7 +7355,7 @@
           "control_id": "rear_hsi_hdg_knob",
           "seat_id": 1,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "Rear_master_caution_btn_Insert",
@@ -8645,7 +8645,7 @@
           "control_id": "rear_stby_adi_cage_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 230
+          "triangle_count": 182
         },
         {
           "name": "Rear_stby_adi_cage_knob",
@@ -8795,7 +8795,7 @@
           "control_id": "adi_pitch_trim_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 230
+          "triangle_count": 182
         },
         {
           "name": "adi_pitch_trim_knob",
@@ -8855,7 +8855,7 @@
           "control_id": "airspeed_index_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "airspeed_index_knob",
@@ -8885,7 +8885,7 @@
           "control_id": "airspeed_index_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "airspeed_index_knob",
@@ -8945,7 +8945,7 @@
           "control_id": "altimeter_baro_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "altimeter_baro_knob",
@@ -8975,7 +8975,7 @@
           "control_id": "altimeter_baro_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "altimeter_baro_knob",
@@ -9155,7 +9155,7 @@
           "control_id": "clock_aux_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "clock_aux_knob",
@@ -9185,7 +9185,7 @@
           "control_id": "clock_aux_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "clock_aux_knob",
@@ -9245,7 +9245,7 @@
           "control_id": "clock_set_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "clock_set_knob",
@@ -9275,7 +9275,7 @@
           "control_id": "clock_set_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "clock_set_knob",
@@ -9755,7 +9755,7 @@
           "control_id": "hsi_crs_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "hsi_crs_knob",
@@ -9785,7 +9785,7 @@
           "control_id": "hsi_crs_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "hsi_hdg_knob_Insert",
@@ -9845,7 +9845,7 @@
           "control_id": "hsi_hdg_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "hsi_hdg_knob",
@@ -9875,7 +9875,7 @@
           "control_id": "hsi_hdg_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "MasterCaution_Insert",
@@ -11375,7 +11375,7 @@
           "control_id": "rwr_audio_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "rwr_audio_knob",
@@ -11405,7 +11405,7 @@
           "control_id": "rwr_audio_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "rwr_audio_knob",
@@ -11465,7 +11465,7 @@
           "control_id": "rwr_dim_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "rwr_dim_knob",
@@ -11495,7 +11495,7 @@
           "control_id": "rwr_dim_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "rwr_dim_knob",
@@ -11615,7 +11615,7 @@
           "control_id": "rwr_int_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 24
         },
         {
           "name": "rwr_int_knob",
@@ -11645,7 +11645,7 @@
           "control_id": "rwr_int_knob",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 198
+          "triangle_count": 158
         },
         {
           "name": "rwr_int_knob",
@@ -12455,7 +12455,7 @@
           "control_id": "stby_adi_cage_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 230
+          "triangle_count": 182
         },
         {
           "name": "stby_adi_cage_knob",
@@ -13346,16 +13346,16 @@
             1.0
           ],
           "color_rgba": [
-            0.19,
-            0.003,
-            0.002,
+            0.051,
+            0.007,
+            0.004,
             1.0
           ],
           "material_name": "Ruby lamp",
           "control_id": "gear_warning_lamp",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 124
+          "triangle_count": 240
         },
         {
           "name": "gear_handle",
@@ -13436,16 +13436,16 @@
             1.0
           ],
           "color_rgba": [
-            0.73,
-            0.42,
-            0.12,
-            0.42
+            1.0,
+            1.0,
+            1.0,
+            1.0
           ],
-          "material_name": "Amber acrylic",
+          "material_name": "Quadrant and gear legends",
           "control_id": "gear_handle",
           "seat_id": 0,
           "primitive_index": 2,
-          "triangle_count": 644
+          "triangle_count": 44
         },
         {
           "name": "gear_handle",
@@ -13466,16 +13466,16 @@
             1.0
           ],
           "color_rgba": [
-            0.56,
-            0.32,
-            0.073,
-            0.29
+            0.151,
+            0.129,
+            0.089,
+            0.31
           ],
-          "material_name": "Amber ribs",
+          "material_name": "Amber acrylic",
           "control_id": "gear_handle",
           "seat_id": 0,
           "primitive_index": 3,
-          "triangle_count": 768
+          "triangle_count": 576
         },
         {
           "name": "gear_handle",
@@ -13505,37 +13505,7 @@
           "control_id": "gear_handle",
           "seat_id": 0,
           "primitive_index": 4,
-          "triangle_count": 184
-        },
-        {
-          "name": "gear_handle",
-          "translation": [
-            -0.345,
-            -0.32700002,
-            -0.6965
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "Quadrant and gear legends",
-          "control_id": "gear_handle",
-          "seat_id": 0,
-          "primitive_index": 5,
-          "triangle_count": 56
+          "triangle_count": 252
         },
         {
           "name": "Gear_lens_l",
@@ -14375,7 +14345,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 226
+          "triangle_count": 172
         },
         {
           "name": "Instructor_Fittings",
@@ -14435,7 +14405,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 3,
-          "triangle_count": 3022
+          "triangle_count": 2622
         },
         {
           "name": "Instructor_Fittings",
@@ -14525,7 +14495,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 6,
-          "triangle_count": 1346
+          "triangle_count": 1058
         },
         {
           "name": "Instructor_Fittings",
@@ -14585,7 +14555,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 8,
-          "triangle_count": 5004
+          "triangle_count": 4752
         },
         {
           "name": "Instructor_Fittings",
@@ -14675,7 +14645,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 11,
-          "triangle_count": 118
+          "triangle_count": 88
         },
         {
           "name": "Instructor_Fittings",
@@ -14705,7 +14675,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 12,
-          "triangle_count": 118
+          "triangle_count": 88
         },
         {
           "name": "Instructor_Fittings",
@@ -14735,7 +14705,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 13,
-          "triangle_count": 118
+          "triangle_count": 88
         },
         {
           "name": "Instructor_Fittings",
@@ -14855,7 +14825,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 1844
+          "triangle_count": 1580
         },
         {
           "name": "Instructor_Panels",
@@ -14885,7 +14855,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 3,
-          "triangle_count": 1698
+          "triangle_count": 1675
         },
         {
           "name": "Instructor_Panels",
@@ -14915,7 +14885,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 4,
-          "triangle_count": 3531
+          "triangle_count": 2971
         },
         {
           "name": "Instructor_Panels",
@@ -15035,7 +15005,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 8,
-          "triangle_count": 3010
+          "triangle_count": 2310
         },
         {
           "name": "Instructor_Panels",
@@ -15065,7 +15035,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 9,
-          "triangle_count": 1139
+          "triangle_count": 859
         },
         {
           "name": "Instructor_Panels",
@@ -15155,7 +15125,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 12,
-          "triangle_count": 1251
+          "triangle_count": 1077
         },
         {
           "name": "Instructor_Panels",
@@ -15215,7 +15185,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 14,
-          "triangle_count": 1202
+          "triangle_count": 1038
         },
         {
           "name": "Instructor_Panels",
@@ -15245,7 +15215,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 15,
-          "triangle_count": 5200
+          "triangle_count": 5006
         },
         {
           "name": "Instructor_Panels",
@@ -15275,7 +15245,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 16,
-          "triangle_count": 3548
+          "triangle_count": 3116
         },
         {
           "name": "intercom_sw",
@@ -16655,7 +16625,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 366
+          "triangle_count": 312
         },
         {
           "name": "Pilot_Fittings",
@@ -16775,7 +16745,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 2880
+          "triangle_count": 2560
         },
         {
           "name": "Pilot_Fittings",
@@ -16835,7 +16805,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 5586
+          "triangle_count": 5330
         },
         {
           "name": "Pilot_Fittings",
@@ -16895,7 +16865,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 9,
-          "triangle_count": 1774
+          "triangle_count": 1470
         },
         {
           "name": "Pilot_Fittings",
@@ -16985,7 +16955,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 12,
-          "triangle_count": 118
+          "triangle_count": 88
         },
         {
           "name": "Pilot_Fittings",
@@ -17015,7 +16985,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 13,
-          "triangle_count": 118
+          "triangle_count": 88
         },
         {
           "name": "Pilot_Fittings",
@@ -17045,7 +17015,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 14,
-          "triangle_count": 118
+          "triangle_count": 88
         },
         {
           "name": "Pilot_Panels",
@@ -17135,7 +17105,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 5347
+          "triangle_count": 4219
         },
         {
           "name": "Pilot_Panels",
@@ -17165,7 +17135,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 3,
-          "triangle_count": 1251
+          "triangle_count": 1077
         },
         {
           "name": "Pilot_Panels",
@@ -17285,7 +17255,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 3066
+          "triangle_count": 2366
         },
         {
           "name": "Pilot_Panels",
@@ -17345,7 +17315,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 9,
-          "triangle_count": 2642
+          "triangle_count": 2619
         },
         {
           "name": "Pilot_Panels",
@@ -17375,7 +17345,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 10,
-          "triangle_count": 4776
+          "triangle_count": 4216
         },
         {
           "name": "Pilot_Panels",
@@ -17405,7 +17375,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 11,
-          "triangle_count": 1142
+          "triangle_count": 862
         },
         {
           "name": "Pilot_Panels",
@@ -17495,7 +17465,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 14,
-          "triangle_count": 1312
+          "triangle_count": 1189
         },
         {
           "name": "Pilot_Panels",
@@ -17525,7 +17495,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 15,
-          "triangle_count": 5326
+          "triangle_count": 5128
         },
         {
           "name": "Pilot_Panels",
@@ -17555,7 +17525,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 16,
-          "triangle_count": 3547
+          "triangle_count": 3115
         },
         {
           "name": "pitch_damper_sw",
@@ -17705,7 +17675,7 @@
           "control_id": "radar_mode_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 627
+          "triangle_count": 512
         },
         {
           "name": "radar_mode_knob",
@@ -17765,7 +17735,7 @@
           "control_id": "radar_range_knob",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 627
+          "triangle_count": 512
         },
         {
           "name": "radar_range_knob",
@@ -19436,16 +19406,16 @@
             1.0
           ],
           "color_rgba": [
-            0.19,
-            0.003,
-            0.002,
+            0.051,
+            0.007,
+            0.004,
             1.0
           ],
           "material_name": "Ruby lamp.001",
           "control_id": "rear_gear_warning_lamp",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 124
+          "triangle_count": 240
         },
         {
           "name": "Rear_gear_handle",
@@ -19526,16 +19496,16 @@
             1.0
           ],
           "color_rgba": [
-            0.73,
-            0.42,
-            0.12,
-            0.42
+            1.0,
+            1.0,
+            1.0,
+            1.0
           ],
-          "material_name": "Amber acrylic",
+          "material_name": "Quadrant and gear legends",
           "control_id": "rear_gear_handle",
           "seat_id": 1,
           "primitive_index": 2,
-          "triangle_count": 644
+          "triangle_count": 44
         },
         {
           "name": "Rear_gear_handle",
@@ -19556,16 +19526,16 @@
             1.0
           ],
           "color_rgba": [
-            0.56,
-            0.32,
-            0.073,
-            0.29
+            0.151,
+            0.129,
+            0.089,
+            0.31
           ],
-          "material_name": "Amber ribs",
+          "material_name": "Amber acrylic",
           "control_id": "rear_gear_handle",
           "seat_id": 1,
           "primitive_index": 3,
-          "triangle_count": 768
+          "triangle_count": 576
         },
         {
           "name": "Rear_gear_handle",
@@ -19595,37 +19565,7 @@
           "control_id": "rear_gear_handle",
           "seat_id": 1,
           "primitive_index": 4,
-          "triangle_count": 184
-        },
-        {
-          "name": "Rear_gear_handle",
-          "translation": [
-            -0.345,
-            -0.19700001,
-            0.73349994
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            1.0,
-            1.0,
-            1.0,
-            1.0
-          ],
-          "material_name": "Quadrant and gear legends",
-          "control_id": "rear_gear_handle",
-          "seat_id": 1,
-          "primitive_index": 5,
-          "triangle_count": 56
+          "triangle_count": 252
         },
         {
           "name": "Rear_Gear_lens_l",
@@ -20555,7 +20495,7 @@
           "control_id": "rear_radar_mode_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 627
+          "triangle_count": 512
         },
         {
           "name": "Rear_radar_mode_knob",
@@ -20615,7 +20555,7 @@
           "control_id": "rear_radar_range_knob",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 627
+          "triangle_count": 512
         },
         {
           "name": "Rear_radar_range_knob",
@@ -21245,7 +21185,7 @@
           "control_id": "rear_throttle_l",
           "seat_id": 1,
           "primitive_index": 2,
-          "triangle_count": 84
+          "triangle_count": 66
         },
         {
           "name": "Rear_ThrottleLever_L",
@@ -21665,7 +21605,7 @@
           "control_id": "rear_throttle_r",
           "seat_id": 1,
           "primitive_index": 2,
-          "triangle_count": 84
+          "triangle_count": 72
         },
         {
           "name": "Rear_ThrottleLever_R",
@@ -22505,7 +22445,7 @@
           "control_id": "canopy_lever",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 1202
+          "triangle_count": 1178
         },
         {
           "name": "CockpitTub_Front",
@@ -22535,7 +22475,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 7940
+          "triangle_count": 6390
         },
         {
           "name": "CompassLight_Front",
@@ -22685,7 +22625,7 @@
           "control_id": "front_rudder_pedal_l",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 614
+          "triangle_count": 590
         },
         {
           "name": "Brake_Front_r",
@@ -22745,7 +22685,7 @@
           "control_id": "front_rudder_pedal_r",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 614
+          "triangle_count": 590
         },
         {
           "name": "TandemCanopy_Clamshell",
@@ -22775,7 +22715,7 @@
           "control_id": "tandem_canopy",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 13038
+          "triangle_count": 10898
         },
         {
           "name": "TandemCanopy_Clamshell",
@@ -22925,7 +22865,7 @@
           "control_id": "rear_canopy_lever",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 1242
+          "triangle_count": 1218
         },
         {
           "name": "CockpitTub_Rear",
@@ -22955,7 +22895,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 7425
+          "triangle_count": 5925
         },
         {
           "name": "Brake_Rear_l",
@@ -23015,7 +22955,7 @@
           "control_id": "rear_rudder_pedal_l",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 614
+          "triangle_count": 590
         },
         {
           "name": "Brake_Rear_r",
@@ -23075,7 +23015,7 @@
           "control_id": "rear_rudder_pedal_r",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 615
+          "triangle_count": 591
         },
         {
           "name": "tacan_band_sw",
@@ -23555,7 +23495,7 @@
           "control_id": "front_throttle_l",
           "seat_id": 0,
           "primitive_index": 2,
-          "triangle_count": 84
+          "triangle_count": 66
         },
         {
           "name": "ThrottleLever_L",
@@ -23975,7 +23915,7 @@
           "control_id": "front_throttle_r",
           "seat_id": 0,
           "primitive_index": 2,
-          "triangle_count": 84
+          "triangle_count": 72
         },
         {
           "name": "ThrottleLever_R",
@@ -24729,7 +24669,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 249974,
+      "total_triangles": 233363,
       "texture_count": 21,
       "max_texture_dim": 2048,
       "node_names": [
@@ -25277,6 +25217,7 @@
     "prototypes/p10c_f5e_improved_ejection_seat/f5e_ejection_seat.glb",
     "prototypes/p10c_f5e_improved_ejection_seat/generate_f5e_ejection_seat.py",
     "prototypes/p10c_f5e_improved_ejection_seat/review_packet.html",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/P11_REFINEMENT.md",
     "prototypes/p11_f5f_rear_station_assembled_2seat/README.md",
     "prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.json",
     "prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.md",
@@ -25284,17 +25225,24 @@
     "prototypes/p11_f5f_rear_station_assembled_2seat/build_packet.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/capture.mjs",
     "prototypes/p11_f5f_rear_station_assembled_2seat/clearance.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/compare_revisions.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb",
     "prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/import_scene.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/interiors.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/macro_sheet.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/mesh_contract.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/pack_maps.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/profile.mjs",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/profile_ue.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/renderer.js",
     "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/revision_check.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/run_ue.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/seams.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/verify_eyes.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/views.py",
     "prototypes/ue5_harness/.gitignore",
     "prototypes/ue5_harness/Config/DefaultEngine.ini",

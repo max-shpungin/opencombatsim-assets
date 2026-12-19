@@ -71,6 +71,18 @@ def evidence():
     report['verified_fields'] = 4*report['control_count']
     report['clearance'] = json.loads((OUT/'clearance.json').read_bytes())
     assert not report['clearance']['unintended'] and report['clearance']['total']>=2947
+    eyes = json.loads((OUT/'eyes.json').read_bytes())
+    geometry = json.loads((OUT/'geometry.json').read_bytes())
+    assert eyes['sha256']==geometry['sha256']==report['sha256']
+    report['exported_geometry'] = dict(**eyes['quality'],solid_corners_saved=geometry['welded'],
+        single_sided_materials=geometry['closed_materials'],closed_primitives=len(geometry['closed']))
+    report['binocular_samples'] = {name:eyes[name] for name in ('sight','crown_mm','pad_mm','turn','sweep')}
+    report['binocular_samples']['horizon'] = {key:r['horizon'] for key,r in eyes['aperture'].items()}
+    report['binocular_samples']['instructor_center'] = eyes['aperture']['1/0/0']['intervals_deg']
+    report['binocular_samples']['method'] = (
+        'Exported GLB in Blender millimetres. Per-eye samples for IPD 58/64/72 and neck 75/90. '
+        '100 degree square near-plane pyramids, closed shell, first hit from datum. '
+        'Stress tests include deliberate crossings. No tracked hardware measurements.')
     (HERE/'ue5_import_report.json').write_text(json.dumps(report,indent=2)+'\n','utf8')
     return pairs
 
@@ -184,6 +196,8 @@ def build(pairs, cyan=False):
 
     # Keep all eight source PNGs intact. Compress only the GLB in transit.
     mesh = (HERE/'f5f_2seat.glb').read_bytes()
+    contract = json.loads((OUT/'geometry.json').read_bytes())
+    assert contract['sha256']==hashlib.sha256(mesh).hexdigest()
     change(base64.b64encode(mesh).decode(),base64.b64encode(gzip.compress(mesh,mtime=0)).decode())
     change('(() => {\n  "use strict";','(async () => {\n  "use strict";')
     change('function buildGlSceneFromLod(lodEntry)', 'async function buildGlSceneFromLod(lodEntry)')
@@ -202,7 +216,8 @@ def build(pairs, cyan=False):
     change('</style>',STYLE+'</style>')
     change('  function applyCameraPreset', '  const views='+json.dumps(cameras)+';\n  function applyCameraPreset')
     span('    const setEyeLook =','    document.querySelectorAll("#grp-camera',LOOK)
-    span('    const fovDeg =','    const proj =','    const fovDeg=views[state.camPreset][3], zNear=.003;\n')
+    span('    const fovDeg =','    const proj =',
+         '    const fovDeg=options.fov??views[state.camPreset][3], zNear=options.near??.003;\n')
     span('          if (kind === "momentary") {','        if (nd.motion',MOTION)
     change('    if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") return 0.5;',
            '''    if (/tandem_canopy|toe_brake|ejection_handgrip|firing_trigger/.test(ctrl.control_id)) return 0;
@@ -221,9 +236,104 @@ def build(pairs, cyan=False):
     change('1.35, 1.30, 1.20','1.96, 1.89, 1.76')
     change('0.36, 0.48, 0.64','0.48, 0.58, 0.71')
     change('0.14, 0.17, 0.20','0.21, 0.23, 0.26')
-    change('const isSel = cid && cid === state.selectedControlId ? 1.0 : 0.0;',
-           'const isSel = cid && cid === state.selectedControlId ? 0.08 : 0.0;')
-    change('opaquePass === m.alphaBlend','opaquePass === Boolean(m.alphaBlend)')
+    # Use the shared shell, control hierarchy and PBR lighting unchanged.
+    # P-11 supplies the indexed geometry path and the optical viewport.
+    span('  function readAccessor(', '  function buildWireIndices(', '')
+    change('new Uint32Array(idx.length * 2)', 'new idx.constructor(idx.length * 2)')
+    span('  function makeDisplayTexture(', '  function createSolidTexture(',
+         (HERE/'renderer.js').read_text('utf8')+'\n')
+    span('    const meshes = (doc.meshes', '    const nodes = (doc.nodes',
+         '    const streams = buildStreams(doc,bin,materials,'+json.dumps(contract['closed'])+');\n'
+         '    const meshes = streams.meshes;\n')
+    change('    return scene;','    scene.batches=makeBatches(scene,streams);\n    return scene;')
+    change('  uniform mat4 u_model;', '''  layout(location=4) in mat4 u_model;
+  layout(location=8) in vec4 a_response;
+  flat out vec4 v_response;''')
+    change('    vec4 wp = u_model', '    v_response=a_response;\n    vec4 wp = u_model')
+    change('  uniform vec3 u_emissive;\n  uniform float u_highlight;', '''  flat in vec4 v_response;
+  #define u_emissive max(vec3(0.),v_response.xyz)
+  #define u_highlight v_response.w
+  uniform int u_sight_mode;
+  uniform vec4 u_glass;
+  uniform vec2 u_span;''')
+    change('max(u_base_color.rgb, vec3(0.0)) * baseTexLin',
+           '(v_response.x < 0. ? -v_response.xyz : max(u_base_color.rgb, vec3(0.0))) * baseTexLin')
+    change('    if (u_shade_mode == 3) {','''    if (u_shade_mode >= 4) {
+      out_color = vec4(vec3(u_shade_mode == 4 ? 1.0 : 0.),1.);
+      return;
+    }
+    if (u_shade_mode == 3) {''')
+    span('    if (u_has_disp_tex > 0.5)', '    if (u_highlight > 0.01)', '''    if (u_has_disp_tex > 0.5 && u_sight_mode != 0) {
+      // Re-intersect the current eye ray with the combiner plane at the
+      // reference eye. Parallel rays from either eye sample the same texel.
+      vec3 ray = v_world_pos - u_cam_pos;
+      vec2 st = v_uv;
+      float denom = ray.z-u_glass.w*ray.y;
+      if (u_sight_mode != 2) {
+        float depth = (u_glass.z-u_glass.w*u_glass.y)/min(-0.0001,denom);
+        st = vec2(0.5)+(depth*ray.xy-u_glass.xy)*vec2(1.,-1.)/u_span;
+      }
+      vec4 glyph = texture(u_disp_tex,st);
+      if(denom < -0.001 && all(greaterThanEqual(st,vec2(0))) && all(lessThanEqual(st,vec2(1)))) {
+        emis += glyph.rgb * glyph.a * 2.4;
+        alpha = max(alpha, glyph.a*.97);
+      }
+    }
+''')
+    change('  function drawFrame() {', '  function drawFrame(options={}) {')
+    change('    const eye = [\n      state.target[0] + state.orbitDist',
+           '    const eye = options.eye || [\n      state.target[0] + state.orbitDist')
+    change('const view = mat4LookAt(eye, state.target, [0, 1, 0]);',
+           'const view = mat4LookAt(eye, options.target || state.target, options.up || [0, 1, 0]);')
+    span('    // Subtle reference floor grid', '    const light = lightingParams();', '')
+    span('    const locModel = gl.getUniformLocation', '    gl.bindVertexArray(null);\n    updateHud();',
+         '    drawCockpit(sc,view,proj,eye,options);\n')
+    for name in ('view','proj','cam_pos','sun_dir','sun_col','sky_col','ground_col','glint_boost'):
+        change('gl.getUniformLocation(pbrProg, "u_'+name+'")','uniform("u_'+name+'")')
+    change('  const WHITE_TEX =', '''  gl.useProgram(pbrProg);
+  for (const [i,slot] of ["base","norm","orm","disp"].entries())
+    gl.uniform1i(uniform("u_"+slot+"_tex"),i);
+  const WHITE_TEX =''')
+    span('  // Build subtle reference floor grid','  const state =','')
+    change('        <div class="tool-group" id="grp-lod">','''        <div class="tool-group" id="grp-sight">
+          <span class="tool-label">Sight</span>
+          <button class="pill active" data-sight="1">Infinity</button>
+          <button class="pill" data-sight="2">Glass grid</button>
+          <button class="pill" data-sight="0">Off</button>
+          <button class="pill" data-optic="-32" title="Sight axis at 64 mm IPD">Left eye</button>
+          <button class="pill" data-optic="0" title="Sight axis at the pilot datum">Center</button>
+          <button class="pill" data-optic="32" title="Sight axis at 64 mm IPD">Right eye</button>
+        </div>
+        <div class="tool-group" id="grp-lod">''')
+    change('  function defaultControlValue(ctrl)', '''  const sightButtons=document.querySelectorAll("[data-sight]");
+  for(const b of sightButtons)b.onclick=()=>{
+    state.sight=Number(b.dataset.sight);
+    for(const other of sightButtons)other.classList.toggle("active",b===other);
+    state.dirty=true;
+  };
+  for(const button of document.querySelectorAll("[data-optic]"))button.onclick=()=>{
+    const x=Number(button.dataset.optic),axis=activeScene().focus;
+    views.sight=["Sight",[x,0,0],[x,-1000*axis[2],1000*axis[1]],18];
+    applyCameraPreset("sight");
+  };
+  if(location.hash==="#diagnostic") {
+    const sc=activeScene(), b=sc.batches;
+    window.ocsProbe={
+      frame:options=>{drawFrame(options);return sc.stats},
+      camera:key=>applyCameraPreset(key),
+      set:values=>{Object.assign(state.controlValues,values);updateSceneWorldMatrices(sc)},
+      select:id=>{state.selectedControlId=id},
+      control:id=>state.controlValues[id],
+      upload:(pixels,width,height)=>sc.screen.upload(pixels,width,height),
+      indicators:()=>b.indicators.map(item=>({id:item.control,seat:item.node.extras.ocs_seat_id,
+        box:[...worldBounds(item)],material:item.p.material.name,on:item.on,off:item.off})),
+      info:()=>({memory:{...b.memory},batches:b.ordered.length,shapes:b.shapes,buffers:b.buffers,
+          materials:b.materials,states:b.states,focus:sc.focus,blockers:b.blockers.length})
+    };
+  }
+  function defaultControlValue(ctrl)''')
+    change('Triangles: ${sc.totalTris} | Primitives: ${sc.primCount}',
+           '${sc.stats?.triangles??sc.totalTris} triangles · ${sc.stats?.calls??sc.primCount} draws')
     change('    const fk = state.controlFilterKind;', '''    if (state.station!=null && ctrl.seat_id!==state.station) return false;
     const fk = state.controlFilterKind;''')
     change('    bar.appendChild(search);','''    bar.appendChild(search);
@@ -243,6 +353,7 @@ def build(pairs, cyan=False):
     }
     bar.appendChild(seats);''')
     change('const axisTxt = ctrl.axis ?', 'const axisTxt = ctrl.axis && ctrl.range_deg ?')
+    change('? ["OFF", "LIT"]', '? (/oxygen_flow_indicator$/.test(ctrl.control_id) ? ["BLACK","WHITE"] : ["OFF","LIT"])')
     change('    if (q && !String(ctrl.control_id', '    if (q && !String(ctrl.control_id).replaceAll("_"," ").includes(q) && !String(ctrl.control_id')
     change('Seat 1 · WSO / RIO','Seat 1 · Instructor')
     change('  applyCameraPreset("hero");\n  renderControlsFilter',CHECK_TRAVEL+'  applyCameraPreset("pilot");\n  renderControlsFilter')

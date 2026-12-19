@@ -34,7 +34,7 @@ def cm(p):
     return ue.Vector(y/10,x/10,z/10)
 
 
-def render():
+def setup_camera():
     # Only the key scatters through the atmosphere. Keep the other two
     # lights as restrained studio fills in the cockpit.
     actors.spawn_actor_from_class(ue.SkyAtmosphere,ue.Vector(),transient=True)
@@ -72,11 +72,20 @@ def render():
     lens.texture_target = target
     ue.SystemLibrary.execute_console_command(world,'r.Tonemapper.Quality 2')
     ue.AutomationLibrary.finish_loading_before_screenshot()
+    return camera, lens, target
+
+
+def frame_view(camera, lens, key):
+    _,eye,aim,fov = VIEWS[key]
+    lens.fov_angle = math.degrees(2*math.atan(1.5*math.tan(math.radians(fov/2))))
+    rot = ue.MathLibrary.find_look_at_rotation(cm(eye),cm(aim))
+    camera.set_actor_location_and_rotation(cm(eye),rot,False,True)
+
+
+def render():
+    camera, lens, target = setup_camera()
     for key in PAIRS+PANEL_DETAILS:
-        _,eye,aim,fov = VIEWS[key]
-        lens.fov_angle = math.degrees(2*math.atan(1.5*math.tan(math.radians(fov/2))))
-        rot = ue.MathLibrary.find_look_at_rotation(cm(eye),cm(aim))
-        camera.set_actor_location_and_rotation(cm(eye),rot,False,True)
+        frame_view(camera, lens, key)
         lens.capture_scene()
         ue.RenderingLibrary.read_render_target_pixel(world,target,0,0)
         ue.AutomationLibrary.finish_loading_before_screenshot()
@@ -85,14 +94,47 @@ def render():
     ue.RenderingLibrary.release_render_target2d(target)
 
 
-def audit():
+def lod0_stack(params):
+    """Transient equivalent of the UE 5.9 GLB scene stack with direct LOD0 builds."""
+    make_path = ue.SoftObjectPath
+    assets = ue.InterchangeGenericAssetsPipeline()
+    # Retain this installation's glTF *scene* behavior. The bare generic
+    # pipeline bakes transforms and discards the articulated hierarchy.
+    standard = ue.load_object(None, '/Interchange/Pipelines/DefaultGLTFSceneAssetsPipeline.DefaultGLTFSceneAssetsPipeline')
+    for section, keys in (
+        ('', ('asset_type_sub_folders', 'scene_name_sub_folder', 'use_source_name_for_asset', 'reimport_strategy')),
+        ('common_meshes_properties', ('bake_meshes', 'recompute_normals',
+             'convert_statics_with_animated_transform_to_skeletals',
+             'convert_statics_with_morph_targets_to_skeletals')),
+        ('material_pipeline', ('material_import',)),
+        ('mesh_pipeline', ('fallback_collision_type', 'force_collision_primitive_generation',
+             'one_convex_hull_per_ucx', 'import_geometry_caches')),
+    ):
+        src = standard.get_editor_property(section) if section else standard
+        dst = assets.get_editor_property(section) if section else assets
+        for key in keys:
+            dst.set_editor_property(key, src.get_editor_property(key))
+    mesh = assets.get_editor_property('mesh_pipeline')
+    mesh.set_editor_property('build_nanite', False)
+    assert not mesh.get_editor_property('build_nanite')
+    paths = [make_path(assets.get_path_name())]
+    for name in ('DefaultGLTFPipeline', 'DefaultSceneLevelPipeline'):
+        paths.append(make_path(f'/Interchange/Pipelines/{name}.{name}'))
+    params.set_editor_property('override_pipelines', paths)
+    return assets
+
+
+def audit(render_images=True):
     manager = ue.InterchangeManager.get_interchange_manager_scripted()
     params = ue.ImportAssetParameters()
     params.is_automated = True
+    # Retain the transient pipeline until the synchronous import completes.
+    pipeline = lod0_stack(params)
     before = set(actors.get_all_level_actors())
     dest = '/Game/P11/Run_'+uuid.uuid4().hex[:10]
     if not manager.import_scene(dest,manager.create_source_data(str(source)),params):
         raise RuntimeError('Interchange ImportScene failed')
+    del pipeline
     ue.AutomationLibrary.finish_loading_before_screenshot()
     components = {a.get_actor_label():a.get_component_by_class(ue.SceneComponent)
                   for a in actors.get_all_level_actors() if a not in before}
@@ -103,6 +145,7 @@ def audit():
     names = [n['name'] for n in nodes]
     parents = {names[i]:names[j] for j,n in enumerate(nodes) for i in n.get('children',[])}
     errors,bindings,normals,eyes,slots,distances = [],{}, {}, {}, {}, []
+    imported_nanite = 0
     for n in nodes:
         key = n['name']
         c = components.get(key)
@@ -138,6 +181,7 @@ def audit():
         mesh = c.static_mesh
         options = editor.get_nanite_settings(mesh)
         if options.enabled:
+            imported_nanite += 1
             options.enabled = False
             editor.set_nanite_settings(mesh,options,True)
         for i in range(c.get_num_materials()):
@@ -153,14 +197,20 @@ def audit():
                     if tex and tex.get_editor_property('compression_settings')==ue.TextureCompressionSettings.TC_NORMALMAP:
                         normals[tex.get_name()] = dict(flip_green=tex.get_editor_property('flip_green_channel'),
                                                        srgb=tex.get_editor_property('srgb'))
+    ue.log(f"F2 Nanite-enabled meshes on import {imported_nanite}")
+    if imported_nanite:
+        errors.append(['direct LOD0 import', 'unexpected Nanite rebuilds', imported_nanite])
     report = dict(engine=ue.SystemLibrary.get_engine_version(),sha256=hashlib.sha256(raw).hexdigest(),
+                  imported_nanite=imported_nanite,
                   method='InterchangeManager.import_scene',actors=len(components),source_nodes=len(nodes),
                   errors=errors,bindings=bindings,normal_maps=normals,combiner_materials=slots,
                   design_eye_uu=eyes,max_translation_error_uu=max(distances),uu_per_m=100,
                   frame='Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y).')
     (OUT/'editor.json').write_text(json.dumps(report,indent=2))
     ue.log('F2 audit '+str(len(errors))+' errors '+str(errors[:4]))
-    render()
+    if render_images:
+        render()
 
 
-audit()
+if __name__ == "__main__":
+    audit()

@@ -594,7 +594,8 @@ def screw_tile():
 
 
 class Panel:
-    def __init__(self, root, materials):
+    def __init__(self, root, materials, *, installed=False):
+        self.installed = installed
         self.root, self.m = root, materials
         self.parts, self.tiles = [], {'stud': screw_tile()}
         self.hardware = self.part('E3_Fasteners')
@@ -626,10 +627,11 @@ class Panel:
 
     def screw(self, x, z, d, radius=2.65):
         p = self.hardware
+        n = 8 if self.installed and radius<=2.8 else 10
         p.wheel(x, z, [(radius, d-.06), (radius*.84, d+1.05)],
-                'oxide', 10, False)
-        p.graphic(self.tiles['stud'], x, z, 1.68*radius, 1.68*radius, d+1.05, 10,
-                  angle=round(x*7+z*11) % 5 * 36)
+                'oxide', n, False)
+        p.graphic(self.tiles['stud'], x, z, 1.68*radius, 1.68*radius, d+1.05, n,
+                  angle=round(x*7+z*11) % (n//2) * (360/n))
 
     def label(self, p, text, x, z, w, h, d, cap, bg=(38, 40, 43), fg=INK, angle=0):
         key = (text, w, h, cap, bg, fg)
@@ -651,9 +653,10 @@ class Panel:
         else:
             p = self.control(cid, (x, z, d), 'rotary', 'rotary_detent' if stops else 'rotary_smooth',
                              name=name, span=span, stops=stops or '0.0,1.0')
-        p.wheel(x,z,[(radius*.77,d-.3),(radius*.77,d+2.01)],'oxide',16,False)
+        p.wheel(x,z,[(radius*.77,d-.3),(radius*.77,d+2.01)],'oxide',
+                12 if self.installed and radius<7 else 16,False)
         p.wheel(x, z, [(radius, d+2), (radius, d+length-1), (radius*.88, d+length)],
-                mat, 40, caps='front', flutes=radius*.065)
+                mat, 32 if self.installed and radius<7 else 40, caps='front', flutes=radius*.065)
         if mark:
             p.block(x, z+radius*.38, 1.8, radius*.88, d+length-.2, d+length+.24, 'white', .24)
         return p
@@ -720,7 +723,8 @@ class Panel:
                          min(1.35, diameter*.018))
         if angles:
             cap = diameter*.068
-            pin = p.wheel(x,z,[(cap,lip+.11),(cap,lip+1.82),(cap*.74,lip+2.12)],'rim',16,False)
+            pin = p.wheel(x,z,[(cap,lip+.11),(cap,lip+1.82),(cap*.74,lip+2.12)],
+                          'rim',12 if self.installed else 16,False)
             p.face(pin,'knob')
         if kind in ('Attitude', 'Standby'):
             s = diameter/70
@@ -1024,14 +1028,15 @@ class Panel:
 
     def indexer(self, ix, iz):
         p = self.part('AOA_Indexer', (ix, iz, 0))
+        n = 18 if self.installed else 24
         p.block(ix, iz, 21, 66, 8, 38, 'grip', 4)
         for offset, state, color in ((18, 'slow', 'green'), (0, 'onspeed', 'amber'), (-18, 'fast', 'red')):
             h = iz+offset
             # A rolled black bezel returns into a recessed, stepped reflector.
             p.wheel(ix,h,[(8.5,37.9),(8.5,41.1),(7.9,41.7),(7.15,41.7),
-                           (7,40.7),(7,40.25)],'knob',24,False)
-            p.wheel(ix,h,[(7,40.25),(6.5,40.2),(5.95,39.15)],'oxide',24,False)
-            mask = p.wheel(ix,h,[(5.95,39.15),(5.95,39.22)],'shadow',24,False)
+                           (7,40.7),(7,40.25)],'knob',n,False)
+            p.wheel(ix,h,[(7,40.25),(6.5,40.2),(5.95,39.15)],'oxide',n,False)
+            mask = p.wheel(ix,h,[(5.95,39.15),(5.95,39.22)],'shadow',n,False)
             p.face(mask,'shadow')
             cid = 'aoa_'+state+'_lamp'
             lamp = self.lamp(cid, (ix,h,39.28), color, 'AOA_'+state.title())
@@ -1048,7 +1053,7 @@ class Panel:
             tint = 'Filter_'+color
             self.m.setdefault(tint,enamel('AOA dome '+color,
                 {'green':(.025,.34,.10),'amber':(.65,.28,.008),'red':(.57,.015,.008)}[color],.115,.06,.27))
-            apex = p.wheel(ix,h,[(7,40.45),(6.65,41.7),(4.3,42.42)],tint,24,False)
+            apex = p.wheel(ix,h,[(7,40.45),(6.65,41.7),(4.3,42.42)],tint,n,False)
             p.face(apex,tint,True)
         for h in (iz-28, iz+28):
             self.screw(ix, h, 38, 1.6)
@@ -1084,7 +1089,7 @@ def build_front_main_panel(parent=None, *, batch=True, repeater=None):
     root.location = (DESIGN_EYE_FRONT_M[0], MAIN_PANEL_Y_M, DESIGN_EYE_FRONT_M[2])
     materials = finishes()
     backplate(root, materials, installed=bool(repeater))
-    panel = Panel(root, materials)
+    panel = Panel(root, materials, installed=bool(repeater))
     panel.instruments()
     panel.left_hardware()
     panel.annunciators()

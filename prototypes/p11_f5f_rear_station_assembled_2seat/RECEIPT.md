@@ -1,14 +1,14 @@
 # Prototype Completion Receipt — P-11: Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-11` (base `main` @ `9ec96f3`)
-- **Completed (UTC)**: `2026-12-19T05:57:12+00:00`
+- **Branch**: `proto/p-11` (base `main` @ `d35cea1`)
+- **Completed (UTC)**: `2026-12-19T07:43:17+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17514.0 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17201.7 KB)
 
 ## Plain-English Summary
-Symmetric Northrop Improved Seat headbox with distinct bolted port drogue chute cover
+Pass 1 of 6. Repaired the optical sight and gear warnings, improved binocular clearance and reduced the cockpit to 233,363 triangles. Verified 354 controls, 47 needles, 2,947 poses, direct UE 5.9 import and offline rendering. Physical VR and the 40 mm runtime layer remain open.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
@@ -103,6 +103,7 @@ Symmetric Northrop Improved Seat headbox with distinct bolted port drogue chute 
 - `prototypes/p10c_f5e_improved_ejection_seat/f5e_ejection_seat.glb`
 - `prototypes/p10c_f5e_improved_ejection_seat/generate_f5e_ejection_seat.py`
 - `prototypes/p10c_f5e_improved_ejection_seat/review_packet.html`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/P11_REFINEMENT.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/README.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.json`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.md`
@@ -110,17 +111,24 @@ Symmetric Northrop Improved Seat headbox with distinct bolted port drogue chute 
 - `prototypes/p11_f5f_rear_station_assembled_2seat/build_packet.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/capture.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/clearance.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/compare_revisions.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/import_scene.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/interiors.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/macro_sheet.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/mesh_contract.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/pack_maps.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/profile.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/profile_ue.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/renderer.js`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/revision_check.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/run_ue.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/seams.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/verify_eyes.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/views.py`
 - `prototypes/ue5_harness/.gitignore`
 - `prototypes/ue5_harness/Config/DefaultEngine.ini`

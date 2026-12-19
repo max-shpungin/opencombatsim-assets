@@ -287,6 +287,11 @@ class Batch:
     def cap(self,row,key,smooth=False):
         if key in ('gull','black','steel'):
             return self.face(row,key,self.paint(row,key),smooth)
+        if key=='nomex' and self.rig.installed:
+            # Collinear vertices along the pan sides give a zero three-point
+            # normal. The underside uses the same X/Y chart as its crown.
+            return self.face(row,key,[(.5+self.points[i].x/410,.5+(self.points[i].y-110)/410)
+                                      for i in row],smooth)
         pts = [self.points[i] for i in row]
         norm = (pts[1]-pts[0]).cross(pts[-1]-pts[0])
         axis = max(range(3),key=lambda a:abs(norm[a]))
@@ -700,12 +705,20 @@ def head(b):
     b.tag = 'canister'
     # Equal half-sections reserve a flat mounting land on either cheek.
     flank = 146
+    installed = b.rig.installed
     rows = []
     for z,half,y0,y1,rad in [(-164,133,-252,-129,18),(-158,143,-262,-120,17),
             (-148,flank,-266,-118,15),(-50,flank,-266,-120,15),
             (-37,144,-266,-122,17),(-22,136,-266,-124,20),
             (8,114,-266,-128,23),(43,97,-266,-134,23),(86,90,-265,-142,19),
             (98,87,-261,-147,16),(103,82,-255,-151,15)]:
+        # The installed pad nests in a shallower box under the same crown.
+        # Keep the rear plate, rail, blade seats and eye datums fixed.
+        if installed:
+            y1 = -163 - min(max(z+148,0)*.145,17)
+            if z>86:
+                y1 -= (z-86)*.45
+            rad = min(rad,(y1-y0)*.35)
         rows.append([(x,(y0+y1)/2+y,z)
                      for x,y in rounded(2*half,y1-y0,rad,4)])
     b.loft(rows,'gull')
@@ -714,15 +727,17 @@ def head(b):
     # mounting plane leads into the drawn sidewall and its rolled bevel.
     b.tag = 'drogue cover'
     proud = 18
+    station,span = (-220,58) if installed else (-193,112)
     cover = []
     for dx,inset_mm in [(0,0),(1.6,0),(3,.5),(14,2.6),(proud,6)]:
-        cover.append([(-flank-dx,-193-u,-99+v) for u,v in
-                      rounded(112-2*inset_mm,90-2*inset_mm,14-inset_mm,2)])
+        cover.append([(-flank-dx,station-u,-99+v) for u,v in
+                      rounded(span-2*inset_mm,90-2*inset_mm,14-inset_mm,2)])
     b.loft(cover,'gull',sides=['black','gull','gull','gull'])
     face = -flank-proud
     b.tag = 'warning'
-    b.pad((face-.45,-193,-99),-Y,Z,72,62,3,.45,'black',.1,'danger')
-    for y in (-236,-150):
+    label_width = 49 if installed else 72
+    b.pad((face-.45,station,-99),-Y,Z,label_width,label_width*62/72,3,.45,'black',.1,'danger')
+    for y in (station-span/2+13,station+span/2-13):
         for z in (-131,-67):
             b.stud((face,y,z),-X,3.7,'screw')
     b.pad((0,-266.62,1),X,Z,142,54,5,.8,'black',.2,'plate')
@@ -731,8 +746,9 @@ def head(b):
             b.stud((s*83,-266,z),-Y,4,'screw')
         # Keep the flanges within the flat crown, clear of its rolled lip.
         b.tag = 'breaker feet'
-        foot = Vector((s*50,-204,105.5))
-        b.panel(foot,X,Y,rounded(34,80,5,b.res(2,1)),3,'black',1)
+        foot = Vector((s*50,-221 if installed else -204,105.5))
+        length = .75 if installed else 1.
+        b.panel(foot,X,Y,rounded(34,80*length,5,b.res(2,1)),3,'black',1)
         b.tag = 'breaker blades'
         # Forge the broad heel into a narrow crown and a bright striker bevel.
         blade = []
@@ -740,19 +756,25 @@ def head(b):
                               (28,2,27,3),(32,11,26,2.65),(33,17,23,2.2)]:
             # Leave a narrow flat where the two bevels meet at the tip.
             bevel = min(3,.45*(edge-heel))
-            blade.append([foot+x*X+y*Y+z*Z for x,y in
+            blade.append([foot+x*X+length*y*Y+z*Z for x,y in
                           [(0,heel),(w,heel+bevel),(w,edge-bevel),(.7,edge),
                            (-.7,edge),(-w,edge-bevel),(-w,heel+bevel)]])
         b.loft(blade,'steel')
         b.tag = 'breaker screws'
         for x in (-10,10):
             for y in (-29,29):
-                b.stud(foot+x*X+y*Y,Z,3.5,'screw')
+                b.stud(foot+x*X+length*y*Y,Z,3.5,'screw')
         b.tag = 'warning'
     b.tag = 'head pad'
     # A Catmull-Clark cage gives the pad its bell-shaped, cupped front.
     rows = []
-    for z,w,y,depth,bow in [(-157,221,-113,30,8),(-153,247,-112,45,13),
+    # A firm, contoured pad against the mounting land. The aft wall of the
+    # cushion beds inside the canister, with no floating perimeter welt.
+    installed_profile = [(-157,221,-161,22,3),(-153,247,-160,30,4),
+            (-143,256,-161,36,5),(-101,241,-164,40,5),
+            (-14,205,-171,44,5),(60,173,-178,43,4),
+            (89,155,-182,38,3),(104,110,-189,30,2),(105,70,-191,22,1)]
+    for z,w,y,depth,bow in installed_profile if installed else [(-157,221,-113,30,8),(-153,247,-112,45,13),
             (-143,256,-116,54,16),(-101,241,-119,63,17),
             (-14,205,-127,76,18),(60,173,-140,79,12),
             (89,155,-150,67,7),(104,110,-162,46,4),(105,70,-166,29,3)]:
@@ -823,7 +845,7 @@ def head(b):
     land = 14*cos(pi/segments)
     saddle = [(root,-10),(-14,-10),(-14,3.76),(-10.26,10.26),(-5,land),
               (11,land),(15,16),(15,25),(12,27),(root,27)]
-    for d in (24,102):
+    for d in ((24,67) if installed else (24,102)):
         centre = p+axis*d
         b.panel(centre-9*axis,X,up,saddle,18,'gull',1.6)
         b.stud(centre+15*X+20.5*up,X,3.6,'screw')
@@ -831,10 +853,11 @@ def head(b):
                     (14,88),(14,115),(8,122),(8,138),(5,141)],
             'steel',segments,sides=['steel','black','steel','steel','bronze','black',
                                         'bronze','steel','gull','black','steel'])
-    b.peg((flank,-164,-119),X,6,152-flank,n=12)
+    pin = -194 if installed else -164
+    b.peg((flank,pin,-119),X,6,152-flank,n=12)
     b.panel((161,0,0),Y,Z,[(-217,-134),(-170,-133),(-155,-126),(-155,-111),
-            (-165,-108),(-181,-118),(-217,-121)],9,'steel',2)
-    b.stud((161,-165,-119),X,5,'screw')
+            (-165,-108),(-181,-111 if installed else -118),(-217,-112 if installed else -121)],9,'steel',2)
+    b.stud((161,pin-1,-119),X,5,'screw')
     b.peg((flank,-211,-127),X,6,152-flank,'bronze',12)
     b.stud((161,-210,-127),X,3.7,'screw')
     b.tag = 'harness guides'

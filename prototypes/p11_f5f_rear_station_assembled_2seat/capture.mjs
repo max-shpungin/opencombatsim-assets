@@ -3,11 +3,15 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 */
 // Local, offline Chrome process. Only the private child pipe accepts commands.
 import {spawn} from 'node:child_process';
-import {mkdirSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as sleep} from 'node:timers/promises';
+import {meter, sample, inspect} from './profile.mjs';
 
 const cyan = process.argv.includes('--cyan');
+const diagnose = process.argv.includes('--diagnose');
+const profile = process.argv.includes('--profile') || diagnose;
+if(cyan && profile)throw Error('Run --profile against the review packet');
 const scratch = fileURLToPath(new URL('./_renders/', import.meta.url));
 mkdirSync(scratch, {recursive:true});
 const chrome = process.env.CHROME_EXE || 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe';
@@ -60,7 +64,7 @@ async function screenshot(name) {
   writeFileSync(scratch + name + '.png',Buffer.from(snap.data,'base64'));
 }
 
-const timeout = setTimeout(() => {child.kill(); throw Error('Timed out waiting for Chrome')},420000);
+const timeout = setTimeout(() => {child.kill(); throw Error('Timed out waiting for Chrome')},profile?900000:420000);
 try {
   const target = await send('Target.createTarget', {url:'about:blank'});
   ({sessionId} = await send('Target.attachToTarget', {...target,flatten:true}));
@@ -68,14 +72,35 @@ try {
   await send('Network.emulateNetworkConditions',
     {offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   const frame = 'document.getElementById("gl-canvas")';
-  await size(1550,1070);
-  await send('Page.navigate',{url:new URL(cyan?'_renders/cyan.html':'review_packet.html',import.meta.url).href});
-  for(let n=0; n<150; n++) {
-    await sleep(400);
-    if(errors.length) throw Error(errors.join(' / '));
-    if(await evaluate('Number(document.querySelector("canvas")?.dataset.loaded||0)>=21')) break;
-    if(n===149) throw Error('Missing textures');
+  async function open(url){
+    await size(1550,1070);
+    await send('Page.navigate',{url:url.href});
+    for(let n=0; n<150; n++) {
+      await sleep(400);
+      if(errors.length) throw Error(errors.join(' / '));
+      if(await evaluate('Number(document.querySelector("canvas")?.dataset.loaded||0)>=21')) return;
+    }
+    throw Error('Missing textures');
   }
+  async function studio(){
+    await evaluate('document.body.classList.add("studio")');
+    await size(1200,800);
+    await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
+  }
+  const packet=new URL(cyan?'_renders/cyan.html':'review_packet.html',import.meta.url);
+  let original=null;
+  if(profile){
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+meter.toString()+')()'});
+    const baseline=new URL('_renders/archive/042b780/review_packet.html',import.meta.url);
+    if(!diagnose&&existsSync(baseline)){
+      await open(baseline);
+      await studio();
+      original=await sample(evaluate);
+      console.log('Original',original);
+    }
+    packet.hash='diagnostic';
+  }
+  await open(packet);
   const keys=await evaluate('Array.from(document.querySelectorAll("[data-cam]"),b=>b.dataset.cam)');
   console.log(keys,await evaluate(frame+'.dataset.loaded'));
   if(!cyan) await screenshot('packet');
@@ -86,20 +111,30 @@ try {
     if(count<100) throw Error('Seat filter');
   }
   await click('[data-station=null]');
-  await evaluate('document.body.classList.add("studio")');
-  await size(1200,800);
-  const capture=async key=>{
+  await studio();
+  const capture=async (key,axis=false)=>{
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
     const data=await evaluate('(()=>{const canvas='+frame+'; const g=canvas.getContext("webgl2");const p=g.getParameter(g.CURRENT_PROGRAM);const proj=g.getUniform(p,g.getUniformLocation(p,"u_proj"));return [g.getError(),360/Math.PI*Math.atan(1/proj[5]),proj[14]/(proj[10]-1),canvas.toDataURL().split(",")[1]]})()');
-    if(data[0] || data[1]<49.99 || data[1]>58.01 || data[2]>.005) throw Error(data.slice(0,3));
+    if(data[0] || (axis?Math.abs(data[1]-18)>.01:data[1]<49.99 || data[1]>58.01) || data[2]>.005)
+      throw Error(data.slice(0,3));
     writeFileSync(scratch+(cyan?'cyan_':'web_')+key+'.png',Buffer.from(data[3],'base64'));
     console.log(key,data.slice(0,3));
   };
   const wanted = process.argv.slice(2).filter(k=>k!=='--cyan');
+  if(profile){
+    await inspect({original,evaluate,click,size,scratch,diagnose});
+    await size(1200,800);
+  }
   for(const key of keys){
     if(wanted.length&&!wanted.includes(key)) continue;
     await click('[data-cam="'+key+'"]');
     await capture(key);
+    if(key==='mount'||key==='aft_mount'){
+      const lamp=(key==='mount'?'':'rear_')+'gear_warning_lamp';
+      await click('[data-cid="'+lamp+'"] button:last-child');
+      await capture(key+'_lit');
+      await click('#btn-reset-controls');
+    }
     if(key==='aoa'||key==='instructor_aoa'){
       for (const lens of ['slow','onspeed','fast']){
         const lamp=(key==='aoa'?'':'rear_')+'aoa_'+lens+'_lamp';
@@ -130,6 +165,19 @@ try {
       await capture('radar_override');
       await click('#btn-reset-controls');
     }
+  }
+  if(wanted.includes('verify')){
+    for(const offset of [-32,0,32]){
+      await click('[data-optic="'+offset+'"]');
+      await click('[data-sight="2"]');
+      await capture('optic_'+offset+'_grid',true);
+      await click('[data-sight="1"]');
+      await capture('optic_'+offset+'_infinity',true);
+    }
+    await click('[data-sight="0"]');
+    await capture('optic_off',true);
+    await click('[data-sight="1"]');
+    await click('[data-cam="pilot"]');
   }
   const modal = await evaluate('!document.getElementById("quick-compare").hidden');
   if (wanted.includes('verify') && !modal) throw Error('Comparison missing');

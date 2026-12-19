@@ -404,15 +404,16 @@ class Batch:
         return rings
 
     def screw(self, center, axis=1, sign=-1, r=4):
-        self.turn(center,axis,[(0,r),(sign*r*.23,r*.86)],STEEL,20 if r>=5 else 10,
+        n = (12 if r<6 else 16) if self.s.tandem and r>=5 else (20 if r>=5 else 10)
+        self.turn(center,axis,[(0,r),(sign*r*.23,r*.86)],STEEL,n,
                   'screw',caps=(False,True))
 
     def flush_screw(self, center, axis, sign, r):
-        # The installed tub contains a countersunk sheet-metal land.
-        # Keep its full 16-sided external rim and bake the inner groove
-        # into the shared head tile, avoiding the concealed annular return.
+        # Keep the countersunk sheet-metal land and bake the inner groove
+        # into the shared head tile. Preserve full-size hero fasteners.
         if self.s.tandem:
-            self.turn(center,axis,[(0,r),(.38*sign,r*.9)],STEEL,16,'screw',caps=(False,True))
+            self.turn(center,axis,[(0,r),(.38*sign,r*.9)],STEEL,10 if r<=4 else 12 if r<6 else 16,
+                      'screw',caps=(False,True))
             return
         # Rolled flange, dished steel head and relief-mapped slot.
         self.turn(center,axis,[(0,r),(.42*sign,r*.94),(.29*sign,r*.77)],
@@ -599,11 +600,14 @@ def build_tub(s):
     shape = [(0,-857),(316,-857),(380,-824),(440,-695),(440,-236),
              (459,-236),(459,-700),(393,-838),(321,-876),(0,-876)]
     for sign,x in ((-1,CONSOLE_LEFT_X_M/MM),(1,CONSOLE_RIGHT_X_M/MM)):
-        if s.tandem and s.stations:
-            # Share the forward boundary with the taper. Cap only the aft end.
+        if s.tandem:
+            # The two halves meet at X=0. Omit only the two opposing
+            # vertical walls buried between the deck and its lower skin.
             base,_ = shell.loft([[(sign*u,y,z) for u,z in shape]
-                                 for y in (aft,end)],GRAY,cap=False)
-            shell.face(base[::-1],GRAY)
+                                 for y in (aft,end)],GRAY,cap=not s.stations,buried=(0,))
+            if s.stations:
+                # The nose continues through the taper. Close only the aft end.
+                shell.face(base[::-1],GRAY)
         else:
             shell.plate(1,aft,end,[(sign*u,z) for u,z in shape],GRAY)
         if s.stations:
@@ -618,7 +622,7 @@ def build_tub(s):
                 profile += [(inner,-695),(inner,land),(edge,land),(edge,-224),(w,-224)]
                 profile += [(u*w/459,z) for u,z in shape[6:]]
                 return [(sign*u,y,z) for u,z in profile]
-            shell.loft([section(w,y) for w,y in wall],GRAY)
+            shell.loft([section(w,y) for w,y in wall],GRAY,buried=(0,) if s.tandem else ())
             shell.group = 'fixed'
         # The pressed shell itself is the fuselage-side skin. No second
         # set of access doors or stiffeners is visible behind it.
@@ -950,7 +954,11 @@ def build_glareshield(s):
         cowl.group = 'fixed'
     # Fold down the sight recess without bridging over the optical bay.
     inner = cowl.ring([(cowl.points[i].x,cowl.points[i].y,-102) for i in cutout])
-    cowl.bridge(cutout,inner,BLACK,False)
+    for i in range(1,len(cutout)):
+        # A vertical segment already lies on the return. Its projected
+        # strip has zero width and needs no triangles.
+        if (cowl.points[inner[i]]-cowl.points[inner[i-1]]).length>.0001:
+            cowl.face([cutout[i-1],cutout[i],inner[i],inner[i-1]],BLACK)
     return cowl.emit()
 
 
@@ -978,7 +986,7 @@ def rear_glareshield(s):
         # The full toe rests at -236, clear of the trim hardware below it.
         def shoe(y,x):
             return [(side*u,y,h) for u,h in (
-                (x,-224),(x+1,-220.5),(x+3,-218.5),(427,-218.5),
+                (x,-224),(x+1,-220.5),(min(x+3,426.5),-218.5),(427,-218.5),
                 (432,-220),(435,-224),(435,-235.8),(425,-236),
                 (x+5,-233.8),(x+1,-229))]
         cowl.loft([shoe(y,x) for y,x in ((622,424),(632,421),(642,414),
@@ -1163,32 +1171,35 @@ def mirrors(canopy, arch_y=530, sill=SILL, land=(399,358)):
             mid = (a+b)*.5
             tangent = (b-a).normalized()
             inward = Vector((-sign*tangent.z,0,sign*tangent.x))
-            # A 20-point racetrack flange with a flat land on the arch.
+            # A racetrack flange with a flat land on the arch.
             # The screw head is recessed into the machined top face.
+            rim = 12 if canopy.s.tandem else 20
+            swivel = 16 if canopy.s.tandem else 20
+            shaft = 12 if canopy.s.tandem else 16
             def flange(d,r):
                 for k in (0,1):
-                    for q in range(10):
-                        a = (k-.5+q/9)*pi
+                    for q in range(rim//2):
+                        a = (k-.5+q/(rim//2-1))*pi
                         yield (mid+inward*d+tangent*((1-2*k)*7+r*cos(a))+
                                Vector((0,540.5+r*sin(a),0)))
 
             def recess(d,r):
-                for i in range(20):
-                    a = tau*(i-4.5)/20
+                for i in range(rim):
+                    a = tau*(i-(rim-2)/4)/rim
                     yield mid+inward*d+tangent*(r*cos(a))+Vector((0,540.7+r*sin(a),0))
 
             canopy.group = 'arch clamp'
             plate = canopy.loft([flange(0,4.5),flange(3.2,4.5),flange(4,3.7),
                                  recess(4,3.1),recess(3.55,2.65)],ALLOY,cap=False)
-            canopy.face(plate[-1],'screw',[(.5+.49*cos(tau*i/20),.5+.49*sin(tau*i/20))
-                                           for i in range(20)])
+            canopy.face(plate[-1],'screw',[(.5+.49*cos(tau*i/rim),.5+.49*sin(tau*i/rim))
+                                           for i in range(rim)])
 
             # Mill a flat along the foot of the socket where it bears on
             # the flange. Round the lip around the exposed half of the ball.
             pin = mid+inward*8.5
             def socket(y,r):
-                for i in range(20):
-                    a = tau*i/20
+                for i in range(swivel):
+                    a = tau*i/swivel
                     yield (pin+Vector((0,y,0))+tangent*(r*sin(a))+
                            inward*max(-4.85 if y>=535 else -8,r*cos(a)))
             canopy.group = 'swivel'
@@ -1197,14 +1208,14 @@ def mirrors(canopy, arch_y=530, sill=SILL, land=(399,358)):
                 ALLOY,cap=False)
             canopy.face(cup[-1],ALLOY)
             canopy.turn(pin,1,[(518.4,2.2),(519.5,4.1),(521,5.35),(523,6.05),
-                               (524.5,6.2),(526,6)],STEEL,16)
+                               (524.5,6.2),(526,6)],STEEL,shaft)
 
             # Root the boss on the back, well inside the curved bezel.
             # Aim each stalk at its own ball to accommodate the pod yaw.
             base = centre-across*12+along*(-39 if j==5 else 39)
             def boss(d,r):
-                for i in range(16):
-                    a = tau*i/16
+                for i in range(shaft):
+                    a = tau*i/shaft
                     yield base+back*d+(across*cos(a)+along*sin(a))*r
             socket_base = canopy.loft([boss(d,r) for d,r in (
                 (10,8.5),(17,8.5),(19,7.6),(20,6.3))],BLACK,cap=False)
@@ -1218,8 +1229,8 @@ def mirrors(canopy, arch_y=530, sill=SILL, land=(399,358)):
             u = axis.cross(along).normalized()
             v = axis.cross(u)
             def stem(p,r):
-                for i in range(16):
-                    a = tau*i/16
+                for i in range(shaft):
+                    a = tau*i/shaft
                     yield p+(u*cos(a)+v*sin(a))*r
             canopy.loft([stem(anchor,5.2),stem(ball-axis*7,4.1),stem(ball-axis*3,4.1)],
                          SHADOW,cap=False)

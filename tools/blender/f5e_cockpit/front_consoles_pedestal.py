@@ -116,6 +116,17 @@ def assembly_tessellation(g):
             sides = n
         if not g.tandem:
             return original_turn(parent,name,center,profile,mat,basis,min(n,sides),bore,tooth,tile)
+        # In the installed cockpit a 12-sided 11.9 mm bushing or a 12.6 mm
+        # breaker differs from the 16-sided version by <0.22 mm radially.
+        # Keep all profile shoulders and the narrow reset band.
+        if name in ("Breaker","Round collar"):
+            sides = 12
+        if name=="Bar skirt":
+            # Leave the dished crown, omit only a 0.19 mm shoulder.
+            profile = [*profile[:3],*profile[4:]]
+            sides = 18
+        if name=="Recessed screw" and profile[0][0]<4.05:
+            sides = 8
         # Planar mounting lands are already supplied by the lightplate.
         # Open only concealed ends, keeping whole rings around each axis.
         mounted = ("Window ferrule","Round collar","Hex nut","Dzus","Recessed screw","Skirt","Breaker",
@@ -234,10 +245,68 @@ def installed_window(g, window):
     g.turn(rotor,"Spindle",g.ZERO,[(5.95,-9.7),(5.95,9.7)],g.RUBBER,g.SIDE)
 
 
+def installed_gear_wheel(g,gear):
+    """One moulded MS25165 shell, an axle, and a separately driven annular lamp."""
+    arm = next(o for o in gear.children_recursive if o.name=='Gear yoke')
+    lamp = next(o for o in arm.children if o.get('ocs_control_id')=='gear_warning_lamp')
+    center = lamp.location/MM
+    # Retain the yoke, hinge, both slotted heads and all control transforms.
+    # Replace the intersecting clear treads and end collars with one closed
+    # casting. The opaque hub seats inside its through-bore.
+    for obj in list(arm.children)+list(lamp.children):
+        if obj.type=='MESH' and obj.data.materials[0] in (g.AMBER,g.HONEY,g.NICKEL,g.RUBY):
+            bpy.data.objects.remove(obj,do_unlink=True)
+    # Preserve the full pitch of the engraved PRESS TO TEST arc. Develop
+    # the unmarked lower half into the remaining margin, without the old
+    # clamp that collapsed both end sectors to lines in UV space.
+    for ring in gear.children_recursive:
+        if not ring.name.startswith("Press ring"):
+            continue
+        mesh = ring.data
+        layer = mesh.uv_layers.active
+        for loop in mesh.loops:
+            v = mesh.vertices[loop.vertex_index].co/MM
+            span = g.atan2(v.x,v.z)*9.55
+            if abs(span)>10:
+                span = (1 if span>0 else -1)*(10+(abs(span)-10)*.22)
+            layer.data[loop.index].uv = g.BEZEL.uv(9.55-g.hypot(v.x,v.z),span)
+    dims = g.STD['lamps_knobs_grips']['ms25165_landing_gear_wheel_knob']
+    radius = dims['wheel_outer_diameter_mm']/2
+    half = dims['wheel_thickness_mm']/2
+    hub = dims['hub_recess_diameter_mm']/2
+    count = 2*dims['tread_rib_count']
+    # Different arc sections for the tread crests, valleys, rolled shoulders
+    # and rim. No blended surface crosses a second rib on the way to the lamp.
+    section = [(-half,hub,0),(-half,13.75,0),(-5.25,17.35,.33),
+               (-3.8,radius,.60),(3.8,radius,.60),(5.25,17.35,.33),
+               (half,13.75,0),(half,hub,0)]
+    verts = [(x,(r-d*(i%2))*cos(i*g.tau/count),(r-d*(i%2))*sin(i*g.tau/count))
+             for x,r,d in section for i in range(count)]
+    wheel = g.mesh_part(arm,'Tread and cheeks',center,verts,g.strip_faces(count,len(section),True),
+                        g.AMBER,smooth=True)
+    for f in wheel.data.polygons:
+        f.use_smooth = 1<=f.index//count<=5
+    acrylic = g.shader(g.AMBER).inputs
+    acrylic['Base Color'].default_value = (.151,.129,.089,1)
+    acrylic['Roughness'].default_value = .245
+    acrylic['Alpha'].default_value = .31
+    g.AMBER.use_backface_culling = True
+    # Full axle out to the countersunk screw lands. The small radial relief
+    # between the bore and axle allows for the different section counts.
+    g.turn(arm,'Knob axle',center,[(6.9,-7.5),(7.8,-7.1),(7.8,-6.9),(hub-.05,-6.9),
+           (hub-.05,6.9),(7.8,6.9),(7.8,7.1),(6.9,7.5)],g.NICKEL,g.SIDE,16)
+    ruby = g.shader(g.RUBY).inputs
+    ruby['Base Color'].default_value = (.051,.007,.004,1)
+    ruby['Emission Strength'].default_value = 0
+    g.turn(lamp,'Ruby diffuser',g.ZERO,[(15,-3),(15,3),(12,4.15),(hub,4.15),
+           (hub,-4.15),(12,-4.15)],g.RUBY,g.SIDE,20,True)
+
+
 def build_quadrant(g):
     gear, window, power = [g.pivot(name, None, Vector(pos)/MM) for name, pos in ORIGINS.items()]
     g.gear_assembly(gear)
     if g.tandem:
+        installed_gear_wheel(g,gear)
         face = next(o for o in gear.children if o.name=="Gear lightplate")
         thickness = g.PLATE["acrylic_faceplate_thickness_mm"]*MM
         face.location.y = MAIN_PANEL_Y_M-gear.location.y-thickness
@@ -297,15 +366,15 @@ def map_atlas(g, name):
     # Average ORM in linear space. Resolve supersampled legends and relief
     # to the 2048-pixel export limit, leaving smaller sheets at native size.
     color, orm, normal = g.ATLAS
-    packed = orm.reshape(g.SIZE//2, 2, g.SIZE//2, 2, 3).mean((1, 3), dtype=np.float32)
+    h,w = orm.shape[:2]
+    packed = orm.reshape(h//2, 2, w//2, 2, 3).mean((1, 3), dtype=np.float32)
     packed[:, :, 0] = 255 - 4 * np.rint((255-packed[:, :, 0])/4)
     if g.SIZE > 2048:
         # Filter the linear tangent vectors, then renormalize, never gamma-correct.
-        half = g.SIZE//2
-        vectors = normal.reshape(half, 2, half, 2, 3).mean((1, 3), dtype=np.float32) - 127.5
+        vectors = normal.reshape(h//2, 2, w//2, 2, 3).mean((1, 3), dtype=np.float32) - 127.5
         vectors /= np.maximum(np.linalg.norm(vectors, axis=2, keepdims=True), 1e-6)
         normal = np.rint(127.5 + 127.5*vectors).astype(np.uint8)
-        color = np.rint(color.reshape(half, 2, half, 2, 3).mean((1, 3))).astype(np.uint8)
+        color = np.rint(color.reshape(h//2, 2, w//2, 2, 3).mean((1, 3))).astype(np.uint8)
     g.map_materials([g.INK], name, color, packed, normal)
 
 
@@ -1166,7 +1235,7 @@ def canopy_pull(p,atlas,x,y,key,scale=1):
     handle = press(g.pivot("Canopy pull",p.root,(x,y,4.8)),
                    key,"canopy_latch_heavy",9)
     g.turn(handle,"Shank",(0,0,0),[(5.35,-14),(5.35,12),(6.35,15),(6.35,18)],g.STEEL,n=20)
-    stripe = atlas.tile("lower",49,18,g.BLACK)
+    stripe = atlas.tile("right" if atlas.name=="Instructor" else "lower",49,18,g.BLACK)
     stripe.stripe(0,0,48,17,11,g.YELLOW)
     stripe.bake(grain=0)
     # Soft elliptical grip with bulb ends, canted down to starboard.
@@ -1174,8 +1243,12 @@ def canopy_pull(p,atlas,x,y,key,scale=1):
                 (0,7.5),(8,7.1),(17.4,6.8),(20.6,5.9),(22.3,3.9),(23,.9)]
     verts = [Vector((scale*x,r*cos(a),.79*r*sin(a)-.005*x*x)) for x,r in sections
              for a in np.arange(16)*np.pi/8]
+    def uv(face,v):
+        if g.tandem and len(face.vertices)==16:
+            return stripe.uv((22 if v.x>0 else -22)+v.z+2.645,v.y)
+        return stripe.uv(v.x/scale,v.y)
     bar = g.mesh_part(handle,"Striped crossbar",(0,0,20),verts,g.strip_faces(16,len(sections)),
-                      g.INK,smooth=True,uv=lambda f,v: stripe.uv(v.x/scale,v.y))
+                      g.INK,smooth=True,uv=uv)
     bar.rotation_euler.z = radians(-13)
 
 

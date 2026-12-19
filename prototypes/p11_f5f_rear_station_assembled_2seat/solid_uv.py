@@ -63,7 +63,30 @@ def preserve_corners(uv, faces):
     print('Half precision tub UVs',np.count_nonzero(orig!=uv),'adjustments')
 
 
-def pack(path):
+def capture_sight(path):
+    """Read the actual exported display island, before packing shared hardware."""
+    raw = path.read_bytes()
+    end = 20+struct.unpack_from('<I',raw,12)[0]
+    doc = json.loads(raw[20:end])
+    node, = [n for n in doc['nodes'] if n['name']=='OpticalSight_CombinerGlass']
+    pr, = [p for p in doc['meshes'][node['mesh']]['primitives']
+           if doc['materials'][p['material']]['name']=='OCS_HUD']
+    def values(key, width):
+        acc = doc['accessors'][pr['attributes'][key]]
+        view = doc['bufferViews'][acc['bufferView']]
+        assert 'byteStride' not in view and acc['componentType']==5126
+        start = end+8+view.get('byteOffset',0)+acc.get('byteOffset',0)
+        return np.frombuffer(raw,'<f4',acc['count']*width,start).reshape(-1,width).copy()
+    vertices, uv = values('POSITION',3), values('TEXCOORD_0',2)
+    # The plate inclines at 40 degrees. It is the frontal aperture, not
+    # the slant length of the glass, that spans the 146 x 110 mm display.
+    expected = np.column_stack((.5+vertices[:,0]/.146,1-vertices[:,1]/.110))
+    assert np.max(abs(uv-expected))<2e-6
+    assert np.allclose(uv.min(0),[0,0]) and np.allclose(uv.max(0),[1,1])
+    return vertices, uv
+
+
+def pack(path, display):
     raw = path.read_bytes()
     end = 20+struct.unpack_from('<I',raw,12)[0]
     doc = json.loads(raw[20:end])
@@ -94,7 +117,11 @@ def pack(path):
     for position,prims in groups.items():
         points = read(position,3).astype('d')
         faces = np.concatenate([read(i,1) for i in sorted({pr['indices'] for pr in prims})]).reshape(-1,3)
-        uv = project(points,faces)
+        if any(doc['materials'][p['material']]['name']=='OCS_HUD' for p in prims):
+            assert len(prims)==1 and np.array_equal(points,display[0])
+            uv = display[1]
+        else:
+            uv = project(points,faces)
         for pr in prims:
             pr['attributes']['TEXCOORD_0'] = len(doc['accessors'])
         doc['accessors'].append(dict(bufferView=len(doc['bufferViews']),componentType=5126,
@@ -111,5 +138,5 @@ def pack(path):
     print(len(groups),'solid projections,',total,'bytes')
 
 
-if __name__=='__main__':
-    pack(Path(__file__).with_name('f5f_2seat.glb'))
+    final_vertices, final_uv = capture_sight(path)
+    assert np.array_equal(final_vertices, display[0]) and np.array_equal(final_uv, display[1])

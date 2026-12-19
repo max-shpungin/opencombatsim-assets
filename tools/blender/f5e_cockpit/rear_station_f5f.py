@@ -37,7 +37,7 @@ def rear_panel(front, emit=False):
     root = bpy.data.objects.new('F2_RearMainPanel', None)
     bpy.context.collection.objects.link(root)
     root.location = EYE + Vector((0, MAIN_PANEL_Y_M, 0))
-    p = front.repeater = main.Panel(root, front.m.copy())
+    p = front.repeater = main.Panel(root, front.m.copy(), installed=True)
     p.tiles = front.tiles
     # Fig 1-14. Two primary rows, four lower instruments and a six-dial J85 stack.
     main.backplate(root,p.m,rear=True)
@@ -114,6 +114,37 @@ def rear_panel(front, emit=False):
         part.pivot = (x,z,d+13)
 
 
+class InstructorAtlas(deck.Atlas):
+    """Pack the separate rear inserts at their full native texel pitch.
+
+    Keep the old 4096-wide supersample grid and its even/odd filter phase,
+    but use only 2048 rows. Each strip owns the full tile gutters.
+    """
+    def __init__(self,g):
+        super().__init__(g, 'Instructor')
+        self.g.ATLAS = self.g.ATLAS[:,:2048]
+        # The existing fastener tile at (2780,0) occupies the first 98
+        # rows of the lower strip. Adjacent columns do not cross its edge.
+        self.strips = dict(left=[0,1,850,2048,5.75],
+                           upper=[850,0,2320,1080,6.5],
+                           center=[850,1080,2320,1820,7.1],
+                           short=[850,1820,2320,2048,5.75],
+                           right=[2320,1,2780,2048,7.1],
+                           lower=[2780,self.strips['lower'][1],4096,1557,7.1],
+                           fuel=[2780,1557,4096,2048,7.1])
+
+    def tile(self,*args,**kw):
+        if not hasattr(self,'slot'):
+            self.strips['lower'][1] = 0
+        tile = super().tile(*args,**kw)
+        original = tile.uv
+        def rectangular(x,y):
+            u,v = original(x,y)
+            return u,2*v-1
+        tile.uv = rectangular
+        return tile
+
+
 def instructor_decks(g, scene):
     """Share the F-2 dual hardware and keep different equipment on the two carriers."""
     def duplicate(src, parent=None):
@@ -152,7 +183,7 @@ def instructor_decks(g, scene):
 
     before = {o.name for o in scene.objects}
     deck.pedestal_frame(g,rear=True)
-    atlas = deck.Atlas(g, 'Instructor')
+    atlas = InstructorAtlas(g)
     def plate(strip, name, x, z, w, h, y=682, tilt=90):
         return deck.Panel(atlas,strip,name,(x,y,z),0,size=(w,h),tilt=tilt)
 
@@ -183,12 +214,12 @@ def instructor_decks(g, scene):
     p.gauge(15,-11,28,'LOX')
     deck.inlet(p,-40,13)
     p.finish()
-    p = plate('lower','Rear jettison',366,-458,42,84)
+    p = plate('right','Rear jettison',366,-458,42,84)
     p.label('CANOPY',0,31)
     p.label('JETTISON',0,23,2.9)
     deck.canopy_pull(p,atlas,0,-5,'canopy_jettison',.78)
     p.finish()
-    p = plate('lower','Rear fuel lamps',248,-489,166,30)
+    p = plate('fuel','Rear fuel lamps',248,-489,166,30)
     for i,word in enumerate(('FUEL LOW','BOOST','BALANCE')):
         x = (i-1)*48
         tile = atlas.tile('upper',44,13,(74,44,18),.31)
@@ -211,7 +242,7 @@ def instructor_decks(g, scene):
     p.label('SOLO',17,-18,2.6)
     p.box(0,0,-22,61,58,30,g.TUB,2)
     p.finish()
-    p = plate('left','Manoeuvre',-355,-510.4,145.67,28,261.4125,0)
+    p = plate('short','Manoeuvre',-355,-510.4,145.67,28,261.4125,0)
     p.toggle(-40,0,key='aoa_manuv_sw')
     p.label('AOA MANUV',0,0)
     p.finish()
@@ -395,7 +426,7 @@ def airframe(out):
     rear = tub.build_tub_canopy_pedals(seat_id=1,mats=front.mats,tandem=True)
     for s in (front,rear):
         close_panel(s)
-        build_b8_stick(seat_id=s.seat,detail='assembly')
+        build_b8_stick(seat_id=s.seat,detail='assembly',installed=True)
         build_improved_ejection_seat(seat_id=s.seat,detail='assembly',installed=True)
     tandem(front)
     return front,rear
