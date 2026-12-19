@@ -130,6 +130,55 @@ ENCLOSURE.update({
     'aft_rib': ('Aft canopy return',(57,-1469,175),(264,-1730,17),58),
 })
 VIEWS.update(ENCLOSURE)
+# The pressure pair is a 72 mm stereo observation at the actual design eyes.
+# Narrow fields there magnify the view without moving the eye toward the panel.
+INSTRUMENTS = {}
+for seat, label, dy, dz in (('pilot','Pilot',0,0), ('rear','Instructor',-1430,130)):
+    for key,caption,eye,aim in (
+        ('flight','AVU and attitude',(-173,533,-167),(-182,690,-197)),
+        ('nav','Altitude and HSI',(-190,538,-272),(-185,692,-285)),
+        ('cage','Standby row',(-202,520,-321),(-188,690,-363)),
+        ('raking','Oblique instruments',(-58,481,-135),(-190,690,-261)),
+        ('uhf','ARC and TACAN',(-51,374,-447),(0,563,-515)),
+        ('transfer','Transfer and intercom',(128,374,-441),(16,556,-497)),
+        ('switches','Warning lamps',(205,182,-245),(363,215,-510)),
+        ('caution','Caution matrix',(343,382,-377),(355,409,-511)),
+        ('test','Lamp test and rheostats',(319,36 if not dy else 244,-289),
+                                             (355,76 if not dy else 286,-510)),
+        ('tacan','Channel selectors',(-7,425,-524),(0,549,-545)),
+        ('outboard','Quadrant outboard',(-287,283,-225),(-409,413,-360)),
+        ('mode','Palm rest and radar',(-342,147,-333),(-352,195,-506)),
+        ('hook','Hook and gear',(-260,545,-212),(-285,689,-286 if not dy else -340)),
+        ('quantity','Oxygen quantity',(327,550,-511),(364,684,-572 if not dy else -567)),
+        ('regulator','Oxygen regulator',(338,426,-374),(355,492,-510)),
+        ('light','Lighting panel',(290,132,-303),(351,202,-513)),
+        ('manuv','Flap controls',(-233,299,-301),(-355,280,-513))):
+        def shifted(p):
+            return (p[0], p[1]+dy, p[2]+dz)
+        INSTRUMENTS[seat+'_'+key] = (label+' '+caption, shifted(eye), shifted(aim),50)
+INSTRUMENTS.update({
+    'pilot_iff': ('IFF and code wheels', (341,282,-344), (355,305,-510), 50),
+    'pilot_antenna': ('Antenna and transfer', (339,156,-341), (358,210,-508), 50),
+    'pilot_aux': ('Gauge test', (333,162,-359), (410,215,-461), 50),
+    'pilot_compass': ('Magnetic compass', (241,448,-25), (269,560,-43), 50),
+    'pilot_stores': ('Stores selection', (-257,437,-395), (-245,675,-455), 50),
+    'pilot_program': ('ALE-40 and trim', (-346,21,-321), (-355,71,-510), 50),
+    'pilot_env': ('Cabin controls', (222,439,-398), (177,676,-455), 50),
+    'apq': ('APQ-159', (14,382,-244), (0,664,-298), 50),
+    'alr': ('IP-1310/ALR', (120,519,-237), (143,690,-251), 50),
+    'pilot_fuel': ('Fuel and oil', (263,528,-302), (295,692,-347), 50),
+    'pilot_jett': ('Emergency release', (-151,452,-331), (-200,665,-442), 50),
+    'rear_jett': ('Overrides and release', (-147,-946,-252), (-192,-758,-323), 50),
+    'rear_fuel': ('Fuel and oil repeater', (225,-908,-248), (225,-756,-326), 50),
+    'rear_gyro': ('Gyro warning', (-289,-921,-344), (-336,-745,-412), 50),
+    'rear_drum': ('Instructor flap drum', (-244,-913,-142), (-296,-741,-175), 50),
+    'rear_sequence': ('Ejection sequence', (148,-1000,-306), (98,-884,-396), 50),
+    'rear_pressure_l': ('Pressure, left eye', (-36,-1430,130), (132,-752,-338), 8),
+    'rear_pressure_r': ('Pressure, right eye', (36,-1430,130), (132,-752,-338), 8),
+    'pilot_pressure_l': ('Engine scales, left eye', (-36,0,0), (298,688,-235), 21),
+    'pilot_pressure_r': ('Engine scales, right eye', (36,0,0), (298,688,-235), 21),
+})
+VIEWS.update(INSTRUMENTS)
 # Additional matched proofs stay local to preserve the offline packet budget.
 POLISH = ('spine','bow_curve','rack_top','rack_foot','headbox','harness','hip',
           'oxygen','anti_g','inlet','aft_inlet','camera','trim','aft_trim','brow','fairing',
@@ -140,7 +189,7 @@ VR_DETAILS = ('bow_rail','mid_rail','tail_rail','seal_low','seal_slope','seal_re
               'pilot_six_l','pilot_six_r','rear_six_l','rear_six_r',
               'mirror','pilot_mirror_r','rear_mirror','rear_mirror_r')
 PANEL_DETAILS = ('main','aft_main','flaps','aft_chute','mount','aft_mount',
-                 'hood','aft_hood','engines','aft_engines') + POLISH + VR_DETAILS + tuple(ENCLOSURE)
+                 'hood','aft_hood','engines','aft_engines') + POLISH + VR_DETAILS + tuple(ENCLOSURE) + tuple(INSTRUMENTS)
 
 
 def lean_views():

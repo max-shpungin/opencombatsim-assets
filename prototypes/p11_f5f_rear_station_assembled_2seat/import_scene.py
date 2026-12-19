@@ -145,6 +145,9 @@ def audit(render_images=True):
     names = [n['name'] for n in nodes]
     parents = {names[i]:names[j] for j,n in enumerate(nodes) for i in n.get('children',[])}
     errors,bindings,normals,eyes,slots,distances = [],{}, {}, {}, {}, []
+    instruments = {}
+    instrument_seats = {}
+    interaction_fields = 0
     imported_nanite = 0
     for n in nodes:
         key = n['name']
@@ -162,17 +165,42 @@ def audit(render_images=True):
         if key in ('Shell_Front','Shell_Rear'):
             eyes[key] = position(c.get_world_location())
         expected = n.get('extras',{})
-        if 'ocs_control_id' in expected:
+        if 'ocs_control_id' in expected or 'ocs_instrument' in expected:
             user = c.get_asset_user_data_of_class(ue.InterchangeUserData)
             fields = {str(k):str(v) for k,v in user.get_editor_property('metadata').items()} if user else {}
+        if 'ocs_instrument' in expected:
+            source_text = fields.get('ocs_instrument','')
+            try:
+                record = json.loads(source_text)
+            except ValueError:
+                record = None
+            if record!=json.loads(expected['ocs_instrument']):
+                errors.append([key,'instrument mapping differs',source_text])
+            instruments[key] = hashlib.sha256(source_text.encode()).hexdigest()
+            station = fields.get('ocs_instrument_seat')
+            if station is None or float(station)!=expected['ocs_instrument_seat']:
+                errors.append([key,'instrument station differs',station])
+            else:
+                instrument_seats[key] = int(float(station))
+        if 'ocs_control_id' in expected:
             actual = {}
-            for tag in ('ocs_control_id','ocs_control_kind','ocs_seat_id','ocs_sound_profile'):
+            # UE represents glTF scalar metadata as strings. Keep full text on
+            # all new selectors and dual-function pushlights, including JSON
+            # labels. Vector travel in the source remains a runtime contract.
+            assert all(tag in expected for tag in
+                       ('ocs_control_id','ocs_control_kind','ocs_seat_id','ocs_sound_profile'))
+            for tag,ref in expected.items():
+                if not tag.startswith('ocs_') or isinstance(ref,(list,bool)):
+                    continue
                 value = fields.get(tag)
-                if tag=='ocs_seat_id' and value is not None:
+                if isinstance(ref,(int,float)) and value is not None:
                     value = float(value)
+                    if math.isclose(value,ref,rel_tol=0,abs_tol=1e-6):
+                        value = ref
                 actual[tag] = value
-                if value!=expected[tag]:
-                    errors.append([key,tag,value,expected[tag]])
+                interaction_fields += 1
+                if value!=ref:
+                    errors.append([key,tag,value,ref])
             bindings[key] = actual
         if not isinstance(c,ue.StaticMeshComponent):
             if 'mesh' in n:
@@ -204,6 +232,8 @@ def audit(render_images=True):
                   imported_nanite=imported_nanite,
                   method='InterchangeManager.import_scene',actors=len(components),source_nodes=len(nodes),
                   errors=errors,bindings=bindings,normal_maps=normals,combiner_materials=slots,
+                  instrument_sha256=instruments,instrument_seats=instrument_seats,
+                  interaction_fields=interaction_fields,
                   design_eye_uu=eyes,max_translation_error_uu=max(distances),uu_per_m=100,
                   frame='Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y).')
     (OUT/'editor.json').write_text(json.dumps(report,indent=2))

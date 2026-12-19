@@ -70,6 +70,7 @@ PRIMARY = ATI['three_inch_primary_3ati']['bezel_outer_width_mm']
 SECONDARY = ATI['two_inch_secondary_2ati']['bezel_outer_width_mm']
 OUTER, INNER = -228., -141.
 HOOK_LEFT = BAYS[0][2] + 3.
+F2_FLAP_CENTER = (-285., -284.)
 UPPER_ROW, MAIN_ROW, LOW_ROW = -197., -285., BOTTOM + 35.
 SCOPE_HALF_WIDTH = 76.
 GLASS_FOOT = LIP + 54.
@@ -317,6 +318,38 @@ def finishes():
     return m
 
 
+def chart_layout(tiles, pad, size=SIZE):
+    """Pack whole charts and gutters. Allow short rows alongside tall sleeves."""
+    # Free rectangles may overlap each other but never occupied charts. Starting
+    # with the long edges avoids letting tall narrow drums consume entire shelves.
+    gaps = [(0,0,size,size)]
+    for tile in sorted(tiles, key=lambda t: (-max(t.w,t.h), -t.w*t.h)):
+        w,h = tile.w+2*pad,tile.h+2*pad
+        places = [(min(b-y-h,r-x-w),max(b-y-h,r-x-w),y,x)
+                  for x,y,r,b in gaps if x+w<=r and y+h<=b]
+        if not places:
+            raise ValueError(f'Instrument chart {tile.w} x {tile.h} exceeds atlas')
+        _,_,top,left = min(places)
+        right,bottom = left+w,top+h
+        tile.left,tile.top = left+pad,top+pad
+        splits = set()
+        for x,y,r,b in gaps:
+            if left>=r or top>=b or right<=x or bottom<=y:
+                splits.add((x,y,r,b))
+                continue
+            if left>x:
+                splits.add((x,y,left,b))
+            if top>y:
+                splits.add((x,y,r,top))
+            if right<r:
+                splits.add((right,y,r,b))
+            if bottom<b:
+                splits.add((x,bottom,r,b))
+        gaps = [(x,y,r,b) for x,y,r,b in splits
+                if not any(u<=x and v<=y and s>=r and q>=b and (u,v,s,q)!=(x,y,r,b)
+                           for u,v,s,q in splits)]
+
+
 def atlas(tiles, mat):
     """Shelf-pack once at build time. Pad the borders for mip filtering."""
     verify_normal_concavity()
@@ -325,13 +358,19 @@ def atlas(tiles, mat):
     orm = np.full_like(color, (255, 150, 0))
     left = top = height = 0
     pad = 5
+    tandem = 'pitch globe' in tiles
+    if tandem:
+        chart_layout(tiles.values(), pad)
     for t in sorted(tiles.values(), key=lambda v: -v.h):
-        if left + t.w + pad * 2 > SIZE:
-            left, top, height = 0, top + height, 0
-        height = max(height, t.h + pad * 2)
-        if top + height > SIZE:
-            raise ValueError('P-08 legend sheet overflow')
-        t.left, t.top = left + pad, top + pad
+        if tandem:
+            left,top = t.left-pad,t.top-pad
+        else:
+            if left + t.w + pad * 2 > SIZE:
+                left, top, height = 0, top + height, 0
+            height = max(height, t.h + pad * 2)
+            if top + height > SIZE:
+                raise ValueError('P-08 legend sheet overflow')
+            t.left, t.top = left + pad, top + pad
         relief = heightfield_to_opengl_normal_rgb8(t.engrave, t.pp)
         packed = pack_orm_rgb8(t.ao, t.rough + .14 * t.engrave, np.full_like(t.ao, t.metal))
         for page, src in ((color, t.rgb), (normal, relief), (orm, packed)):
@@ -382,6 +421,7 @@ class Part:
 
     def __init__(self, name, pivot=(0, 0, 0)):
         self.name, self.pivot = name, pivot
+        self.extras = {}
         self.verts, self.faces, self.mats, self.smooth, self.maps = [], [], [], [], {}
 
     def points(self, positions):
@@ -407,7 +447,8 @@ class Part:
         self.bridge(a, b, mat)
         self.face(b, mat)
 
-    def block(self, x, z, w, h, back, front, mat, corner=1.6, bevel=.65, angle=0, *, mounted=False):
+    def block(self, x, z, w, h, back, front, mat, corner=1.6, bevel=.65, angle=0, *,
+              mounted=False, aperture=None):
         c = min(w*.4, h*.4, corner)
         b = min(c*.7, bevel, (front-back)*.45)
 
@@ -421,7 +462,19 @@ class Part:
             self.face(base[::-1], mat)
         self.bridge(base, sides, mat)
         self.bridge(sides, top, mat)
-        self.face(top, mat)
+        if aperture is None:
+            self.face(top, mat)
+        else:
+            # Recess for a gyro cap. The chart's annulus seats over the
+            # same shoulder and the panel closes the instrument well.
+            assert mounted and not angle and w==h
+            r,count = aperture
+            assert count==32
+            inner = list(range(len(self.verts),len(self.verts)+count))
+            self.wheel(x,z,[(r,front),(r,back)],mat,count,False)
+            corners = (21,27,29,35,37,43,45,51,53)
+            for i,(a,b) in enumerate(zip(corners,corners[1:])):
+                self.face([top[i],top[(i+1)%8]]+[inner[j%count] for j in range(b,a-1,-1)],mat)
 
     def wheel(self, x, z, profile, mat, count=32, caps=True, flutes=0):
         """Turned section in (radius, depth), traversed outside then inward."""
@@ -453,10 +506,19 @@ class Part:
     def emit(self, root, materials):
         # Keep the UVs and tangent stream off plain hardware. Parent printed
         # inserts to the moving mesh so all pickable parts retain their pivots.
+        group = self.extras.get('ocs_light_group')
+        if group and 'print' in self.mats:
+            name = 'art_'+group
+            if name not in materials:
+                ink = materials[name] = materials['print'].copy()
+                ink.name = 'F-2 '+group+' backlit artwork'
+                ink['ocs_light_group'] = group
+            self.mats = [name if mat=='print' else mat for mat in self.mats]
         if self.maps and len(self.maps) < len(self.faces):
             display = 'hud' in self.mats
             main = Part(self.name, self.pivot)
-            child = Part(self.name + '_Insert')
+            main.extras.update(self.extras)
+            child = Part(self.name.replace('Needle_', 'Pointer_') + '_Insert')
             remap = {main: {}, child: {}}
             for i, (f, mat, smooth) in enumerate(zip(self.faces, self.mats, self.smooth)):
                 dst = main if (i in self.maps) == display else child
@@ -492,6 +554,8 @@ class Part:
         bpy.context.collection.objects.link(obj)
         obj.parent = root
         obj.location = xyz(*self.pivot)
+        for key, value in self.extras.items():
+            obj[key] = value
         return obj
 
 
@@ -527,6 +591,8 @@ def backplate(root, materials, rear=False, installed=True):
     outer = (shoulder[:0:-1]+[(-x,z) for x,z in shoulder])
     fx = FLAP_WINDOW_ORIGIN_M[0]*1000+11
     fz = FLAP_WINDOW_ORIGIN_M[2]*1000-9
+    if rear:
+        fx,fz = F2_FLAP_CENTER
     bore = [(fx+12.5*cos(i*tau/32),fz-12.5*sin(i*tau/32)) for i in range(32)]
     # Just the hinge journal reaches into the casting. A blind mortise
     # replaces the full-depth 92 x 142 mm equipment bay.
@@ -601,6 +667,7 @@ class Panel:
         self.hardware = self.part('E3_Fasteners')
         self.fixed = self.part('E3_AncillaryHardware')
         self.bindings = {}
+        self.emitters = {}
 
     def part(self, name, pivot=(0, 0, 0)):
         p = Part(name, pivot)
@@ -653,10 +720,25 @@ class Panel:
         else:
             p = self.control(cid, (x, z, d), 'rotary', 'rotary_detent' if stops else 'rotary_smooth',
                              name=name, span=span, stops=stops or '0.0,1.0')
-        p.wheel(x,z,[(radius*.77,d-.3),(radius*.77,d+2.01)],'oxide',
-                12 if self.installed and radius<7 else 16,False)
-        p.wheel(x, z, [(radius, d+2), (radius, d+length-1), (radius*.88, d+length)],
-                mat, 32 if self.installed and radius<7 else 40, caps='front', flutes=radius*.065)
+        if self.installed:
+            # The knurl flares out from the spindle, including the underside
+            # visible on an extended cage knob. Keep the ratchet seat smooth.
+            count = 32 if radius<7 else 40
+            # The shoulder radius at the face is 0.77 of the handwheel OD
+            # ratio. Retain an extra 0.30 mm of spindle through the panel.
+            lower = p.wheel(x,z,[(radius*.734,d-.3)],'oxide',count//2,False)
+            j = len(p.verts)
+            p.wheel(x,z,[(radius,d+2),(radius,d+length-1),(radius*.88,d+length)],
+                    mat,count,caps='front',flutes=radius*.065)
+            for i,k in enumerate(lower):
+                valley = j+(2*i-1)%count
+                p.face([lower[i-1],k,valley],'oxide')
+                p.face([k,j+2*i,valley],'oxide')
+                p.face([lower[i-1],valley,j+(2*i-2)%count],'oxide')
+        else:
+            p.wheel(x,z,[(radius*.77,d-.3),(radius*.77,d+2.01)],'oxide',16,False)
+            p.wheel(x, z, [(radius, d+2), (radius, d+length-1), (radius*.88, d+length)],
+                    mat, 40, caps='front', flutes=radius*.065)
         if mark:
             p.block(x, z+radius*.38, 1.8, radius*.88, d+length-.2, d+length+.24, 'white', .24)
         return p
@@ -669,6 +751,12 @@ class Panel:
         p.solid([(x+u, z+v) for u, v in points], d, d+.45, color)
 
     def gauge(self, kind, x, z, *angles, side='', primary=False, size=1., od=None):
+        if self.installed and kind == 'RWR':
+            from .annunciators import rwr
+            return rwr(self,x,z)
+        if self.installed:
+            from .instruments import install
+            return install(self, kind, x, z, side, primary, size, od)
         spec = ATI['three_inch_primary_3ati' if primary else 'two_inch_secondary_2ati']
         w = size*spec['bezel_outer_width_mm']
         radius = size*spec['panel_cutout_diameter_mm']/2
@@ -791,39 +879,49 @@ class Panel:
         p.block(x,-235,38,80,0,5.5,'flat',6,1)
         self.label(p,'AUX|INTAKE|DOORS',x,-222,29,24,5.6,4.1)
         p.disc(x,-248,10,5.4,6.9,'oxide')
-        drum = Tile(15, 15, 9)
-        drum.rgb[(drum.x-drum.z) % 4 < 1.9] = INK
-        self.tiles['drum'] = drum
-        p.graphic(drum,x,-248,16,16,6.95,24)
+        if self.installed:
+            from .annunciators import aux
+            aux(self,x,-248)
+        else:
+            drum = Tile(15, 15, 9)
+            drum.rgb[(drum.x-drum.z) % 4 < 1.9] = INK
+            self.tiles['drum'] = drum
+            p.graphic(drum,x,-248,16,16,6.95,24)
         for dx,z in ((-11,-202),(11,-268)):
             self.screw(x+dx,z,5.5,2.2)
 
     def left_hardware(self, rear=False):
         p = self.fixed
-        p.block(OUTER, -138, 51, 23, 0, .8, 'flat', 3)
-        self.label(p, 'RADIO CALL', OUTER, -134, 39, 7, .86, 3.4)
-        self.label(p, '00306', OUTER, -143, 34, 8, .86, 4.1)
-        for x in (OUTER-22, OUTER+22):
-            self.screw(x, -138, .8, 2)
+        cx,cz = (16,-133) if rear else (OUTER,-138)
+        p.block(cx,cz,51,23,0,.8,'flat',3)
+        self.label(p,'RADIO CALL',cx,cz+4,39,7,.86,3.4)
+        self.label(p,'00306',cx,cz-5,34,8,.86,4.1)
+        for x in (cx-22,cx+22):
+            self.screw(x,cz,.8,2)
         if rear:
-            return self.chute_and_hook()
+            return self.chute_and_hook(rear=True)
         p.block(-85, -195, 16, 40, 0, 4, 'flat', 2)
-        p.disc(-85, -184, 6.1, 4, 6, 'oxide')
+        if self.installed:
+            p.wheel(-85,-184,[(6.1,4),(6.1,6.6),(5.8,6.94),(5.19,6.94),(5.19,4)],
+                    'oxide',16,False)
+        else:
+            p.disc(-85, -184, 6.1, 4, 6, 'oxide')
         erect = self.button('adi_fast_erect_btn', (-85, -184, 6), 2.2)
-        erect.disc(-85, -184, 4.8, 6, 11, 'knob')
+        erect.disc(-85, -184, 4.8, 6.56 if self.installed else 6, 11, 'knob')
         for x, word in ((-88, 'FAST'), (-82, 'ERECT')):
             self.label(p, '|'.join(word), x, -202, 5, 21, 4.1, 2.9)
 
         self.chute_and_hook()
 
-    def chute_and_hook(self):
+    def chute_and_hook(self,rear=False):
         p = self.fixed
         x, z, angle = -302, -213, -27
         p.wheel(x, z, [(16, 0), (16, 3), (14, 9), (11, 12)], 'grip')
         p.disc(x, z, 9, 12, 15, 'oxide')
         handle = self.control('drag_chute_handle', (x, z, 15), 'momentary', 'canopy_latch_heavy',
                               name='DragChute_T_Handle', travel=-12.)
-        handle.disc(x, z, 5, 8, 40, 'steel')
+        # At the 12 mm out-stop 2.5 mm of shaft remains in the collet.
+        handle.disc(x, z, 5, .5 if self.installed else 8, 40, 'steel')
         handle.wheel(x, z, [(7, 31), (9, 37), (12, 42)], 'ivory', 20)
         handle.block(x, z, 91, 18, 39, 52, 'white', 7, 2, angle)
         for sign, word in ((-1, 'DRAG'), (1, 'CHUTE')):
@@ -831,7 +929,7 @@ class Panel:
             self.label(handle, word, x+u, z+v, 27, 10, 52.09, 5.1, INK, BLACK, angle)
         handle.wheel(x, z, [(10, 51), (9, 54), (6, 57), (3, 58)], 'ivory', 24)
 
-        x, z = HOOK_LEFT+11, MAIN_ROW
+        x, z = (F2_FLAP_CENTER[0],-356) if rear else (HOOK_LEFT+11,MAIN_ROW)
         p = self.part('HookGuard')
         p.block(x, z-4, 22, 69, 0, 5, 'flat', 2)
         for dz in (-34, 25):
@@ -839,13 +937,32 @@ class Panel:
         for sign in (-1, 1):
             p.block(x, z+sign*11, 21, 4, 5, 19, 'rim', 1.3)
             p.block(x, z+sign*11, 18, 1.1, 18.95, 19.35, 'steel', .25)
-        p.disc(x, z, 9, 5, 10, 'oxide')
+        if self.installed:
+            p.wheel(x,z,[(9,5),(9,10),(8.77,10.29),(7.95,10.29),(7.95,5)],'oxide',24,False)
+        else:
+            p.disc(x, z, 9, 5, 10, 'oxide')
         btn = self.button('arresting_hook_btn', (x, z, 9), 4., 'ArrestingHook_Plunger')
-        btn.wheel(x, z, [(7.5, -1), (7.5, 14), (6.3, 15.5), (4.5, 16)], 'red', 24)
-        self.label(p, 'HOOK|PUSH', x, z-23, 19, 15, 5.08, 4.1)
+        btn.wheel(x, z, [(7.5, 9.27 if self.installed else -1), (7.5, 14),
+                         (6.3, 15.5), (4.5, 16)], 'red', 24)
+        if self.installed:
+            from .annunciators import lens
+            mat = self.m['arresting_hook_btn'] = self.m['amber'].copy()
+            mat.name = 'Hook warning pushlight'
+            btn.wheel(x,z,[(4.4,15.96),(4.36,16.27),(3.55,16.7)],
+                      'arresting_hook_btn',16,'front')
+            lens(self,btn,'yellow',printed=False)
+        if self.installed:
+            self.label(p, 'HOOK|PUSH', x, z-26.64, 18.4, 10, 5.08, 3.42)
+        else:
+            self.label(p, 'HOOK|PUSH', x, z-23, 19, 15, 5.08, 4.1)
 
     def annunciators(self):
-        for sign, side in ((-1, 'L'), (1, 'R')):
+        if self.installed:
+            from .annunciators import fire,frame,master,lens
+            for x in (-87,87):
+                fire(self,x,-280,False)
+            master(self,179,LOW_ROW,False)
+        for sign, side in (() if self.installed else ((-1, 'L'), (1, 'R'))):
             x = X_CENTER + sign*(SCOPE_HALF_WIDTH+11)
             cid = 'fire_warning_' + side.lower() + '_lamp'
             p = self.lamp(cid, (x, -280, 0), 'red', 'FireBar_' + side)
@@ -853,12 +970,14 @@ class Panel:
             p.block(x, -280, 12, 61, 7, 9, cid, 1.2)
             self.label(p, 'F|I|R|E', x, -280, 11, 59, 9.1, 6, (88, 26, 21), (206, 144, 120))
 
-        p = self.button('master_caution_btn', (176, LOW_ROW, 0), 2.2, 'MasterCaution')
-        p.block(176, LOW_ROW, 16, 60, 0, 6, 'grip')
-        self.label(p, 'C|A|U|T|I|O|N', 176, LOW_ROW, 12, 55, 6.1, 4.6, BLACK, GOLD)
+        if not self.installed:
+            p = self.button('master_caution_btn', (176, LOW_ROW, 0), 2.2, 'MasterCaution')
+            p.block(176, LOW_ROW, 16, 60, 0, 6, 'grip')
+            self.label(p, 'C|A|U|T|I|O|N', 176, LOW_ROW, 12, 55, 6.1, 4.6, BLACK, GOLD)
         p = self.part('E3_Annunciators')
+        rise = 5 if self.installed else 0
         plate = build_mil_dtl_7788_lightplate(
-            'E3_LampCarrier', 124, 49, location_m=xyz(132, -211, 1.6),
+            'E3_LampCarrier', 124, 49, location_m=xyz(132, -211+rise, 1.6),
             rot_deg=(90, 0, 0), parent=self.root)
         plate.data.transform(plate.rotation_euler.to_matrix().to_4x4())
         plate.rotation_euler = (0, 0, 0)
@@ -869,21 +988,33 @@ class Panel:
                 (('T', 't'), ('SYS TEST', 'sys_test'), ('UNK', 'unknown'),
                  ('ACT/PWR', 'sep'), ('POWER', 'pwr'))]
         for row, words in enumerate(rows):
-            z = -200.5-row*21
+            z = -200.5-row*21+rise
             for col, (word, key) in enumerate(words):
                 x = 86+col*18.2
-                p.block(x, z, 17.9, 18.4, depth-.1, depth+3, 'oxide', .9)
+                if self.installed:
+                    frame(p,x,z,18,18.72,depth,3.15,.36,.94,'oxide')
+                else:
+                    p.block(x, z, 17.9, 18.4, depth-.1, depth+3, 'oxide', .9)
                 cap = self.button('rwr_'+key+'_btn', (x, z, depth+3), .8)
                 cap.block(x, z, 16.8, 17, depth+3, depth+4, 'knob', .8)
-                self.label(cap, word, x, z, 16, 13, depth+4.1, min(2.65, 16/len(word)), BLACK, INK)
+                if self.installed and key=='unknown':
+                    from .annunciators import ship
+                    ship(self,cap,x,z,depth+4.1)
+                else:
+                    self.label(cap, word, x, z, 16, 13, depth+4.1, min(2.65, 16/len(word)), BLACK, INK)
+                if self.installed:
+                    lens(self,cap,'red' if key=='launch' else 'white')
             word = ('AUDIO', 'DIM')[row]
             self.knob('rwr_'+word.lower()+'_knob', 178, z-2, depth, 6.2, 12, 'knob', True)
             self.label(p, word, 178, z+7, 14, 4.4, depth+.1, 2.5)
         for x in (74, 190):
             for z in (-194, -228):
-                self.screw(x, z, depth, 2.1)
+                self.screw(x, z+rise, depth, 2.1)
 
     def scope(self, x=X_CENTER, z=BOTTOM+78, *, face=39):
+        if self.installed:
+            from .annunciators import radar
+            return radar(self,x,z,face,rear=face<39)
         p = self.part('RadarScope_APQ159', (x, z, 0))
         p.block(x, z, 146, 145, 0, face-11, 'flat', 10, 2)
         p.block(x, z, 2*SCOPE_HALF_WIDTH, 150, face-11, face-4, 'rim', 8, 1.6)
@@ -915,6 +1046,8 @@ class Panel:
     def upper_housing(self):
         cx = X_CENTER
         p = self.part('E3_UpperHousing', (cx, -149.5, 0))
+        if self.installed:
+            p.extras['ocs_light_group'] = 'sight'
         p.block(cx, -149.5, 134, 89, 0, 57, 'flat', 6, 2)
         p.block(cx, -149.5, 136, 89, 56, 69, 'grip', 4, 1.5)
         for dx in (-60, 60):
@@ -925,32 +1058,77 @@ class Panel:
         selector = self.knob('sight_mode_selector', x, z, 69, KNOB['pointer_bar_2p_skirt_diameter_mm']/2,
                              KNOB['knob_height_mm'], name='SightMode_Dial', span=120.,
                              stops='0.0,0.25,0.5,0.75,1.0')
-        selector.block(x-2, z, 24, 7, 84, 88, 'rim', 2, 1)
-        selector.block(x-10, z, 7, 1.6, 88, 88.3, 'ivory', .4)
-        for a, word in [(-90, 'OFF'), (-55, 'MSL'), (-13, 'A/A1'), (34, 'A/A2'), (77, 'MAN')]:
-            u, v = radial(a, 23)
-            self.label(p, word, x+u, z+v, 14, 6, 69.12, 3.35)
-        self.label(p, 'MODE', x, -177, 23, 7, 69.12, 4.1)
+        if self.installed:
+            # Clockwise 120 degree selector. The pointer is modelled at OFF.
+            selector.extras.update(ocs_rest=0.,ocs_pointer_deg=-60.,
+                                   ocs_stops_deg='-60,-30,0,30,60',
+                                   ocs_legend='OFF,MSL,A/A1,A/A2,MAN')
+            u,v = radial(-60,2)
+            selector.block(x+u,z+v,7,24,84,88,'rim',2,1,-60)
+            selector.block(x+5*u,z+5*v,1.6,7,88,88.3,'ivory',.4,.1,-60)
+            for i,word in enumerate(('OFF','MSL','A/A1','A/A2','MAN')):
+                a = -60+30*i
+                u,v = radial(a,23.6)
+                self.label(p,word,x+u,z+v,len(word)*2.86,5.5,69.12,2.94)
+                u,v = radial(a,17.6)
+                p.block(x+u,z+v,.94,2.53,69,69.13,'ivory',.28,.04,a,mounted=True)
+        else:
+            selector.block(x-2, z, 24, 7, 84, 88, 'rim', 2, 1)
+            selector.block(x-10, z, 7, 1.6, 88, 88.3, 'ivory', .4)
+            for a, word in [(-90, 'OFF'), (-55, 'MSL'), (-13, 'A/A1'), (34, 'A/A2'), (77, 'MAN')]:
+                u, v = radial(a, 23)
+                self.label(p, word, x+u, z+v, 14, 6, 69.12, 3.35)
+        self.label(p, 'MODE', x, -182 if self.installed else -177, 23, 7, 69.12, 4.1)
         self.knob('sight_reticle_int_knob', cx, -158, 69, 8.7, 14, 'knob', True, name='E3_RetIntKnob')
-        self.label(p, 'RET INT', cx, -177, 32, 8, 69.12, 3.9)
+        self.label(p, 'RET INT', cx, -182 if self.installed else -177, 32, 8, 69.12, 3.9)
         p.block(cx, -119, 46, 18, 69, 72, 'rim', 2)
         p.block(cx, -119, 36, 10, 72, 73, 'shadow', 3)
         p.block(cx, -119, 33, 7.5, 73, 74, 'ivory', 3)
         for dx in (-4, 4):
             p.block(cx+dx, -119, .9, 7.5, 74, 74.2, 'oxide', .2)
         p.disc(cx, -119, 2.6, 74, 74.6, 'rim', 16)
-        self.knob('sight_reticle_depr_knob', cx+42, -141, 69, 8.5, 14, 'knob', True,
-                  stops='0.0,0.25,0.5,0.75,1.0')
-        self.label(p, 'RET|DEPR', cx+42, -161, 22, 14, 69.12, 4.1)
+        depress = self.knob('sight_reticle_depr_knob', cx+42, -141, 69, 8.5, 14, 'knob',
+                            not self.installed,stops='0.0,0.25,0.5,0.75,1.0')
+        self.label(p, 'RET|DEPR', cx+42, -168 if self.installed else -161, 22, 14, 69.12, 4.1)
         p.block(cx+42, -118, 26, 13, 69, 71, 'rim', 1)
-        for dx in (-7, 0, 7):
-            self.label(p, '0', cx+42+dx, -118, 6.6, 9.5, 71.12, 5.3)
+        if self.installed:
+            from .instruments import counter,signal
+            depress.extras.update(ocs_input='reticle_mils',ocs_input_values='0,25,50,75,100',
+                                  ocs_rest=0.,ocs_shape_rest=0.)
+            counter(self,'Reticle',signal('reticle_mils',0,999,0),cx+42,-118,71.12,
+                    6.85,9.5,[100,10,1],group='sight')
+        else:
+            for dx in (-7, 0, 7):
+                self.label(p, '0', cx+42+dx, -118, 6.6, 9.5, 71.12, 5.3)
 
         strip = self.part('E3_LowerStrip', (cx, -216.25, 0))
+        if self.installed:
+            strip.extras['ocs_light_group'] = 'sight'
         strip.block(cx, -216.25, 136, 43.5, 0, 62, 'knob', 3)
         strip.block(cx, -204, 134, 18, 62, 67, 'rim', 2)
         for dx, word, cid in ((-45, 'PNL LT', 'panel_light_knob'), (45, '1-BIT-2', 'panel_bit_test_sw')):
-            self.knob(cid, cx+dx, -225, 62, 7.6, 15)
+            if self.installed and cid=='panel_bit_test_sw':
+                # BIT is a spring-centred bat. PNL LT is a push-on, push-off.
+                x,z = cx+dx,-225
+                sw = SPECS['switches_mil_s_3950']['ms24523_bat_toggle']
+                r = sw['hex_nut_across_flats_mm']/sqrt(3)
+                strip.wheel(x,z,[(r,62),(r,63.56),(r-.56,64)],'oxide',6,'front')
+                strip.wheel(x,z,[(5.95,64),(5.95,64.88),(5.62,65.03),(5.95,65.19),
+                                  (5.95,65.89),(5.56,66.2),(3.1,66.2),(3.1,64.2)],
+                            'steel',16,False)
+                bat = self.control(cid,(x,z,66.2),'toggle_3pos','bat_toggle_snap',
+                                   axis='x',span=2*sw['throw_half_angle_deg'],stops='0.0,0.5,1.0')
+                bat.wheel(x,z,[(1.8,65.4),(2.78,80.5),(3.05,82.2),(1.89,83.46)],'steel',10)
+                bat.extras.update(ocs_spring_rest=.5,ocs_legend='1,BIT,2')
+            elif self.installed:
+                x,z = cx+dx,-225
+                strip.wheel(x,z,[(7.35,62),(7.35,64.5),(6.71,65.2),(5.41,65.2),
+                                 (5.41,62.2)],'oxide',16,False)
+                cap = self.button('sight_panel_light_btn',(x,z,64.1),1.65)
+                cap.wheel(x,z,[(5.07,64.1),(5.07,69.6),(4.47,70.1)],'knob',16)
+                cap.extras.update(ocs_legend='PUSH ON / OFF')
+            else:
+                self.knob(cid, cx+dx, -225, 62, 7.6, 15)
             self.label(strip, word, cx+dx, -205, 30, 9, 67.12, 3.6, (73, 68, 56))
         for dx in (-23, 0, 23):
             self.screw(cx+dx, -225, 62, 2.5)
@@ -987,7 +1165,12 @@ class Panel:
         p.face(rim,'shadow')
         p.solid([(cx+u,-79+v) for u,v in ((52,-7),(96,-7),(96,7),(52,7))],
                 81.95,82.45,'oxide')
-        self.label(p, 'NO FILM', cx+74, -79, 40, 11, 82.51, 4.2, BLACK, ORANGE)
+        if self.installed:
+            from .instruments import flag,signal
+            flag(self,'Camera',signal('no_film',0,1,1),cx+74,-79,82.51,
+                 33,8.5,('','NO FILM'),((BLACK,ORANGE),)*2,group='sight')
+        else:
+            self.label(p, 'NO FILM', cx+74, -79, 40, 11, 82.51, 4.2, BLACK, ORANGE)
         self.label(p, 'LOAD|LOCK', cx-38, -79, 24, 16, 82.12, 3.8)
         for dx in (-101, 101):
             self.screw(cx+dx, -79, 82, 3.3)
@@ -1004,7 +1187,7 @@ class Panel:
         x, z, d = X_CENTER, GLASS_FOOT, 19
         half, height, slope = 73, 110, tan(radians(40))
         base = self.part('CollimatorBase')
-        base.block(x, z-1, 169, 2, 1, 39, 'oxide', .9)
+        base.block(x, z-1, 169, 2, 1, 39, 'oxide', .9,.38 if self.installed else .65)
         # The display UVs use projected height. The laminated edge and both
         # shoes follow the same inclined plane, including the rounded crown.
         p = self.part('OpticalSight_CombinerGlass', (x, z, d))
@@ -1027,8 +1210,11 @@ class Panel:
         self.indexer(ix, iz)
 
     def indexer(self, ix, iz):
+        if self.installed:
+            from .annunciators import indexer
+            return indexer(self,ix,iz)
         p = self.part('AOA_Indexer', (ix, iz, 0))
-        n = 18 if self.installed else 24
+        n = 24
         p.block(ix, iz, 21, 66, 8, 38, 'grip', 4)
         for offset, state, color in ((18, 'slow', 'green'), (0, 'onspeed', 'amber'), (-18, 'fast', 'red')):
             h = iz+offset
@@ -1101,14 +1287,26 @@ def build_front_main_panel(parent=None, *, batch=True, repeater=None):
         repeater(panel)
     atlas(panel.tiles, materials['print'])
     if repeater:
+        from .annunciators import finish_lenses
+        finish_lenses(panel)
+        finish_lenses(panel.repeater)
         repeater(panel, emit=True)
+        materials.update((key,mat) for key,mat in panel.repeater.m.items()
+                         if key.startswith('art_'))
     for part in panel.parts:
         obj = part.emit(root, materials)
         if part in panel.bindings:
             binding, travel, lens = panel.bindings[part]
             stamp_ocs_control_extras(obj, seat_id=0, **binding)
+            if panel.installed and binding['control_id']=='stby_adi_cage_knob':
+                from .instrument_mounts import cage
+                cage(obj)
             if travel is not None:
                 obj['ocs_travel_mm'] = travel
+            if panel.installed and binding['control_id']=='sight_panel_light_btn':
+                from .avionics import shaft_compatibility
+                shaft_compatibility(obj,'panel_light_knob','rotary','y',270,'rotary_smooth',
+                                    'Sight panel push-on/off command')
             if lens:
                 obj['ocs_lens_material'] = lens
     if batch:

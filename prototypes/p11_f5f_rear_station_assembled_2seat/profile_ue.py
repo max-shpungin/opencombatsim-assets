@@ -25,6 +25,26 @@ ENGINE_WARMUP = 24
 ENGINE_FRAMES = 48
 
 
+def import_formats(scene, models, out):
+    """Query the assembled LOD0 build settings without changing them."""
+    rows = {}
+    for mesh in models:
+        item = mesh.static_mesh
+        key = mesh.get_owner().get_actor_label()
+        settings = scene.editor.get_lod_build_settings(item, 0)
+        full_uv = next((name for name in dir(settings)
+                        if name.replace("_", "") == "usefullprecisionuvs"), "use_full_precision_u_vs")
+        rows[key] = {
+            "mesh": item.get_name(),
+            "full_precision_uvs": bool(settings.get_editor_property(full_uv)),
+            "high_precision_tangents": bool(settings.get_editor_property("use_high_precision_tangent_basis")),
+            "recompute_tangents": bool(settings.get_editor_property("recompute_tangents")),
+            "recompute_normals": bool(settings.get_editor_property("recompute_normals")),
+        }
+    assert len(rows) == len(models)
+    (out / "lod0.json").write_text(json.dumps(rows, indent=2, sort_keys=True) + "\n")
+
+
 def editor_measure():
     import unreal as ue
     sys.path.insert(0, str(HERE))
@@ -46,6 +66,7 @@ def editor_measure():
         if mesh and mesh.static_mesh and mesh.static_mesh.get_name().startswith("SM_"):
             mesh.set_visible_in_scene_capture_only(True)
             models.append(mesh)
+    import_formats(scene, models, out)
     camera, lens, target = scene.setup_camera()
     world = scene.world
     script = getattr(ue, "EditorPythonScripting", None) or ue.EditorPythonScriptingLibrary

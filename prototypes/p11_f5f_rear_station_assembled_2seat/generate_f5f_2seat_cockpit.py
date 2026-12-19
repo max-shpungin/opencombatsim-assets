@@ -43,7 +43,8 @@ def batch():
             'CockpitTub_Front','CockpitTub_Rear','WindscreenBow_Front',
             'EjectionSeat_Front','EjectionSeat_Rear','Intercockpit_Bulkhead','Intercockpit_Windblast_Screen'}
     def protected(o):
-        return o and ('ocs_control_id' in o or o.name in keep or 'Needle_' in o.name or protected(o.parent))
+        return o and ('ocs_control_id' in o or 'ocs_instrument' in o or
+                      o.name in keep or 'Needle_' in o.name or protected(o.parent))
     scene = bpy.context.scene
     for o in list(scene.objects):
         if o.type != 'MESH' or protected(o):
@@ -90,6 +91,12 @@ def build():
     inventory()
     f2.airframe(OUT)
     inventory()
+    bpy.context.view_layer.update()
+    for obj in bpy.context.scene.objects:
+        if 'ocs_instrument' in obj:
+            seat = int(obj.name.startswith('Rear_'))
+            assert (obj.matrix_world.translation.y < -.5) == bool(seat), obj.name
+            obj['ocs_instrument_seat'] = seat
     verify_precise_controls()
     from clearance import inspect
     errors = inspect(OUT)

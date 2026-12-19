@@ -6,6 +6,7 @@ import bpy
 from mathutils import Vector
 from . import DESIGN_EYE_REAR_M, MAIN_PANEL_Y_M
 from . import front_consoles_pedestal as deck
+from . import avionics as f2
 from . import front_main_panel as main
 from . import tub_canopy_pedals as tub
 from .tub_canopy_pedals import Batch, GRAY, STEEL, TRIM, BLACK, RUBBER, SHADOW
@@ -29,6 +30,9 @@ def rear_panel(front, emit=False):
                 props, travel, lens = panel.bindings[part]
                 props['control_id'] = 'rear_' + props['control_id']
                 stamp_ocs_control_extras(obj, seat_id=1, **props)
+                if props['control_id']=='rear_stby_adi_cage_knob':
+                    from .instrument_mounts import cage
+                    cage(obj)
                 if travel is not None:
                     obj['ocs_travel_mm'] = travel
                 if lens:
@@ -49,66 +53,38 @@ def rear_panel(front, emit=False):
         p.gauge(kind,-240+64*i,-363,*a)
     p.gauge('Clock',-54,-202,54,-61)
     p.gauge('Trim',-155,-131,-79,od=37.5)
-    p.fixed.block(0,-82,30,5,5,40,'rim',2)
-    p.indexer(0,-47)
-    p.scope(69,-289,face=19)
-    # One engraved face, with a turned reflector and a domed filter per mode.
-    modes = ((49,'MSL','fcs'),(73,'DF','camera'),(97,'GUNS','mode'),(121,'MAN',None))
-    plate = p.part('VideoTrimPlate')
-    plate.block(69,-180,150,61,0,5.5,'rim',3,.7,mounted=True)
-    t = p.tiles['VideoTrim'] = main.Tile(147,58,3.4,(33,35,38))
-    t.text('VIDEO',-51,16,4)
-    t.text('TRIM',-51,10,4)
-    t.line((-31,-23),(-31,23),.55)
-    for x,word,_ in modes:
-        t.text(word,x-69,10,3.8)
-    t.ink()
-    plate.graphic(t,69,-180,147,58,5.56)
-    for x in (0,138):
-        for z in (-155,-205):
-            p.screw(x,z,5.5,2.8)
-    p.knob('video_trim',18,-188,5.5,10,16,'ivory')
-    for x,word,code in modes:
-        z = -189
-        plate.wheel(x,z,[(8.6,5.45),(8.6,9),(7.9,9.8),(6.5,9.8),
-                         (6,9.15),(6,7.7)],'oxide',20,False)
-        key = code+'_lamp' if code else 'ManualFilter'
-        if code:
-            lamp = p.lamp(key,(x,z,7.7),'amber','F2_'+code)
-        else:
-            # Fig 1-14 has four windows. Only three have simulator bindings.
-            lamp = plate
-            p.m[key] = p.m['amber'].copy()
-        bs = p.m[key].node_tree.nodes['Principled BSDF'].inputs
-        bs['Roughness'].default_value = .14
-        bs['Base Color'].default_value = (.36,.108,.009,1)
-        lamp.wheel(x,z,[(6.05,7.65),(5.96,9),(4.6,9.8),(2.5,10.3)],key,20,caps='front')
-    for x,side in [(-86,'l'),(114,'r')]:
-        key = 'fire_'+side+'_lamp'
-        lamp = p.lamp(key,(x,-134,0),'red','F2_Fire_'+side)
-        lamp.block(x,-134,49,21,0,5,key)
-        p.label(lamp,'FIRE',x,-134,44,17,5.1,6,(122,35,25))
-    caution = p.button('master_caution_btn',(-32,-134,0),2)
-    caution.block(-32,-134,49,22,0,6,'knob')
-    p.label(caution,'MASTER|CAUTION',-32,-134,45,19,6.1,4,main.BLACK,main.GOLD)
+    from . import annunciators as lamps
+    # Seat the 66 mm case directly on the -80.5 mm land of the raised
+    # shoe in enclosure.aft_brow. A taller riser blocks the sightline
+    # through the lower opening of the front bow.
+    p.indexer(0,-47.5)
+    p.scope(104,-296,face=19)
+    lamps.video(p,104,-178)
+    for x in (-221,159):
+        lamps.fire(p,x,-134,True)
+    lamps.master(p,-89,-134,True)
     for i,side in enumerate(('_L','_R')):
         for j,(kind,a) in enumerate((('RPM',3),('EGT',89),('Nozzle',10))):
-            p.gauge(kind,276+66*i,-222-j*67,a+i*2,side=side)
-    for x in (243,309,375):
+            p.gauge(kind,270+66*i,-222-j*67,a+i*2,side=side,od=60.3)
+    for x in (237,303,369):
         for z in (-188,-255.5,-322.5,-389):
             p.screw(x,z,0,2.65)
-    # Fig 1-14 locates the auxiliary doors indicator above the engine pair.
+    # A cut-away auxiliary door indicator follows the sloping top of the
+    # panel. The FCR telltale is separate, between the tube and engine pair.
     aux = p.part('AuxIntakeDoors')
-    aux.block(292,-170,96,25,0,5.5,'flat',4)
-    aux.disc(258,-170,9,5.4,6.9,'oxide')
-    aux.graphic(p.tiles['drum'],258,-170,15,15,6.95,24)
-    p.label(aux,'AUX INTAKE DOORS',303,-170,63,12,5.6,3.8)
+    aux.solid([(211,-186),(330,-186),(330,-169),(244,-141),
+               (216,-132),(211,-136)],0,5.5,'flat')
+    aux.disc(247,-168,9,5.37,6.9,'oxide')
+    lamps.aux(p,247,-168)
+    p.label(aux,'AUX|INTAKE|DOORS',281,-171,38,22,5.6,3.97)
+    for x,z in [(220,-147),(320,-177)]:
+        p.screw(x,z,5.5,2.45)
     # Fig 1-20. Lower vertical carrier starts 18 mm aft of the upper face.
     start = len(p.parts)
     for i,(kind,a) in enumerate((('FuelFlow',(33,60)),('FuelQty',(72,58)),('Oil',(169,191)))):
-        p.gauge(kind,186+65*i,-439,*a,od=57.53)
+        p.gauge(kind,191+62*i,-434,*a,od=57.53)
     for sign in (-1,1):
-        p.gauge('Hydraulic',126+sign*21,-468,117,side=str(sign),od=37.5)
+        p.gauge('Hydraulic',130+sign*20,-468,117,side=str(sign),od=37.5)
     for part in p.parts[start:]:
         x,z,d = part.pivot
         part.pivot = (x,z,d+13)
@@ -127,9 +103,15 @@ class InstructorAtlas(deck.Atlas):
         # rows of the lower strip. Adjacent columns do not cross its edge.
         self.strips = dict(left=[0,1,850,2048,5.75],
                            upper=[850,0,2320,1080,6.5],
-                           center=[850,1080,2320,1820,7.1],
-                           short=[850,1820,2320,2048,5.75],
-                           right=[2320,1,2780,2048,7.1],
+                           center=[850,1080,1310,1820,7.1],
+                           port=[1310,1080,1770,1504,7.1],
+                           stbd=[1770,1080,2230,1504,7.1],
+                           cheek=[2310,1142,2510,1820,7.1],
+                           short=[850,1820,1720,2048,5.75],
+                           pressure=[1720,1504,2310,2048,15.8],
+                           right=[2320,1,2780,802,7.1],
+                           button=[2320,802,2780,1142,9.0],
+                           wheels=[2510,1142,2780,2048,8.0],
                            lower=[2780,self.strips['lower'][1],4096,1557,7.1],
                            fuel=[2780,1557,4096,2048,7.1])
 
@@ -157,46 +139,62 @@ def instructor_decks(g, scene):
         if 'ocs_control_id' in o:
             o['ocs_control_id'] = 'rear_'+o['ocs_control_id'].removeprefix('front_')
             o['ocs_seat_id'] = 1
+            for key in ('ocs_alias_of','ocs_alias_id','ocs_coaxial'):
+                if key in o:
+                    o[key] = 'rear_'+o[key]
             if o['ocs_control_kind'] == 'indicator_lamp':
                 o.data = src.data.copy()
                 for slot in o.material_slots:
                     if slot.material and ('Lens' in slot.name or 'lamp' in slot.name.lower()):
+                        lens = slot.name==o.get('ocs_lens_material')
                         slot.material = slot.material.copy()
+                        if lens:
+                            slot.material.name = o['ocs_control_id']+'_LensMat'
+                            o['ocs_lens_material'] = slot.material.name
         for child in src.children:
             duplicate(child,o)
         return o
 
-    shared = set(deck.ORIGINS) | {
+    shared = (set(deck.ORIGINS)-{'flap_position_window_bezel'}) | {
         'Console_left','Console_right','Forward stowage','Radar console','Blanking plate',
-        'Anti G test','Left breakers','Oxygen regulator','Caution lights','Lighting','Map case',
-        'Service cover','Right breakers','Vertical carrier L','Vertical carrier R',
+        'Anti G test','Left breakers','Oxygen regulator','Caution lights','Map case',
+        'Right breakers','Vertical carrier L','Vertical carrier R',
         'Center pedestal','Rudder adjustment','AN ARC-164 UHF',
-        'AN ARN-118 TACAN','Pedestal breakers'}
+        'AN ARN-118 TACAN','Navigation mode'}
     for name in sorted(shared):
         obj = duplicate(scene.objects[name])
-        if name in ('Lighting','Map case'):
-            obj.location.y += .180975
+        if name=='Map case':
+            obj.location.y += .20955
     for side in 'lr':
         for seat,other in (('front','rear'),('rear','front')):
             lever = next(o for o in scene.objects if o.get('ocs_control_id') == seat+'_throttle_'+side)
             lever['ocs_linked_control'] = other+'_throttle_'+side
 
+    atlas = InstructorAtlas(g)
+    f2.regulator_charts(atlas,scene)
+    # The three clipped pedestal cheeks share a sheet. Intercom goes on
+    # both port wings, COMM ANT and ejection sequence on alternate right wings.
+    f2.radio_wings(atlas)
+    g.consolidate()
+    duplicate(scene.objects['Intercom'])
     before = {o.name for o in scene.objects}
     deck.pedestal_frame(g,rear=True)
-    atlas = InstructorAtlas(g)
     def plate(strip, name, x, z, w, h, y=682, tilt=90):
         return deck.Panel(atlas,strip,name,(x,y,z),0,size=(w,h),tilt=tilt)
 
     p = plate('upper','Override',-190,-454,224,104)
-    for x,key,word in ((-53,'radar_recon','RADAR/RECON'),(-4,'comm_nav','COMM/NAV')):
-        p.cover(x,0,key+'_override_guard',key+'_override_sw',arrow=True)
-        p.label('ON',x,31)
-        p.label(word,x,-33,3.4)
-        p.label('OVERRIDE',x,-40,3.1)
+    for x,key,word in ((-58,'radar_recon','RADAR'),(-4,'comm_nav','COMM/NAV')):
+        p.cover(x,15.5,key+'_override_guard',key+'_override_sw',arrow=True)
+        p.label('ON',x,42.4,3.08)
+        p.label(word,x,-33.88 if x<-30 else -36.3,3.16)
+        if x<-30:
+            p.label('RECON',x,-39,3.16)
+        p.label('OVERRIDE',x,-44.2 if x<-30 else -42.2,3.14)
     p.line(-28,-45,-28,43)
     p.line(20,-45,20,43)
     p.t.stripe(63,6,48,46,11,g.YELLOW)
-    p.button(63,6,16,g.GOLD,key='emer_all_jett_btn')
+    f2.emergency(p,63,6,16)
+    p.label('PUSH',63,35,3.02)
     p.label('EMERGENCY',63,-27)
     p.label('ALL JETTISON',63,-35)
     p.finish()
@@ -204,11 +202,13 @@ def instructor_decks(g, scene):
     for x,side in ((-44,'l'),(-17,'r')):
         p.cover(x,-18,'fuel_shutoff_'+side+'_guard','fuel_shutoff_'+side+'_sw')
         p.button(x+57,21,9,key='engine_start_'+side+'_btn')
-        p.label(side.upper(),x+57,34)
-    p.label('FUEL SHUTOFF',-31,12,3)
+        p.label('LEFT' if side=='l' else 'RIGHT',x+57,34,2.53)
+        p.label('PUSH',x+58.2,1.7,2.58)
+        p.label('LEFT' if side=='l' else 'RIGHT',x,10,2.53)
+    p.label('FUEL SHUTOFF',-31,17,3)
     p.label('ENGINE START',26,42)
-    p.label('COMPASS',30,-14)
-    p.label('DIRECT GYRO',30,-22)
+    f2.legend_lens(p,30,-20,38.1,19,'compass_direct_gyro_lamp',
+                   'COMPASS|DIRECT|GYRO','yellow',height=3.38)
     p.finish()
     p = plate('lower','Rear oxygen',349,-556,140,99)
     p.gauge(15,-11,28,'LOX')
@@ -219,33 +219,20 @@ def instructor_decks(g, scene):
     p.label('JETTISON',0,23,2.9)
     deck.canopy_pull(p,atlas,0,-5,'canopy_jettison',.78)
     p.finish()
-    p = plate('fuel','Rear fuel lamps',248,-489,166,30)
-    for i,word in enumerate(('FUEL LOW','BOOST','BALANCE')):
-        x = (i-1)*48
-        tile = atlas.tile('upper',44,13,(74,44,18),.31)
-        tile.legend(word,0,0,3.85)
-        tile.bake(ink=(255,195,97),grain=0)
-        p.box(x,0,1.6,46.5,16,3.2,g.DARK,.8)
-        lamp = g.plate(p.root,word,(x,0,2.05),g.rect(43,12.5),3.5,
-                       g.CAP,.55,tile=tile)
-        deck.bind(lamp,'fuel_warning_'+str(i),'indicator_lamp','z',0,'0.0,1.0','silent_lamp')
-        atlas.lenses.append(lamp)
+    p = plate('fuel','Rear fuel lamps',252,-486,162,42)
+    for i,word in enumerate(('CENTERLINE|ON','PYLONS|ON','SPARE',
+                             'LEFT BOOST|OFF','CROSSFEED|ON','RIGHT BOOST|OFF','SPARE')):
+        x = (i%3-1)*41 if i<6 else 0
+        y = 12-i//3*12
+        lens = f2.legend_lens(p,x,y,40,10.8,'fuel_warning_'+str(i),word,
+                              'green' if i<3 else 'yellow',height=2.93)
+        lens['ocs_lamp_test_only'] = int(word=='SPARE')
     p.finish()
-    p = plate('center','Rear intercom',0,-588,145,28,537,76)
-    p.toggle(-47,0,key='intercom_sw')
-    p.label('INTERCOM',-15,0)
-    p.finish()
-    p = plate('center','Sequence selector',106,-523,61,58,559,76)
-    p.knob(0,-4,0,10,g.BONE,key='ejection_sequence',span=80,stops='0.0,0.5,1.0')
-    p.label('EJECT SEQ',0,19,3.2)
-    p.label('BOTH',-17,-18,2.6)
-    p.label('SOLO',17,-18,2.6)
-    p.box(0,0,-22,61,58,30,g.TUB,2)
-    p.finish()
-    p = plate('short','Manoeuvre',-355,-510.4,145.67,28,261.4125,0)
-    p.toggle(-40,0,key='aoa_manuv_sw')
-    p.label('AOA MANUV',0,0)
-    p.finish()
+    f2.sequence(deck.Panel(atlas,'center','Sequence selector',(106,559,-523),0,
+                           size=(61,58),tilt=76,fasteners=[(-24,-22)]))
+    deck.Panel(atlas,'short','Rear throttle apron',(-355,261.4125,-510.4),3,light=True).finish()
+    f2.maneuver(atlas,True)
+    deck.Panel(atlas,'upper','Aft service cover',(355,-119.5875,-510.4),3,light=True).finish()
     for x,y,h in ((-355,66.15,152.4),(355,-14.8125,180.975)):
         p = deck.Panel(atlas,'left','Service blank',(x,y,-510.4),round(h/9.525),light=True)
         if x>0:
@@ -263,10 +250,14 @@ def instructor_decks(g, scene):
             continue
         if not o.parent:
             o.location += EYE
+        if 'ocs_instrument' in o:
+            o.name = 'Rear_'+o.name.split('.')[0]
         if 'ocs_control_id' in o:
             key = 'rear_'+o['ocs_control_id']
             o['ocs_control_id'] = key
             o['ocs_seat_id'] = 1
+            if 'ocs_coaxial' in o:
+                o['ocs_coaxial'] = 'rear_'+o['ocs_coaxial']
             if key in deck.SPEC:
                 o['ocs_sound_profile'] = deck.SPEC[key]['ocs_sound_profile']
 

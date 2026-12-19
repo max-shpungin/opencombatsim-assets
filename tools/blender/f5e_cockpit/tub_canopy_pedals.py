@@ -7,7 +7,7 @@ station with seat_id=1 and reuse the first station's materials. The two bulkhead
 limits are local Y in metres. The rear station omits the single-seat windscreen
 and canopy by default so the tandem installation can supply its own glazing.
 """
-from math import cos, sin, pi, radians, tau
+from math import cos, sin, pi, radians, tau, sqrt
 from pathlib import Path
 import struct
 import zlib
@@ -212,6 +212,19 @@ def paint_atlas(tandem=False):
                     label(s,u,-48-j*47,33)
             for j,s in enumerate(('CAUTION','MOVE CANOPY HANDLE','TO LOCKED POSITION','BEFORE FLIGHT')):
                 label(s,0,147-43*j,32,(97,43,33))
+        elif key == 'card' and tandem:
+            # Twelve separately padded sectors around the compass float. The
+            # visible area keeps about ten pixels per mm. North is at the top
+            # left of this private atlas region. The card reads right to left.
+            ink(x==x, (12,16,18))
+            for i,text in enumerate(('N','3','6','E','12','15','S','21','24','W','30','33')):
+                cx,cz = (i%4-1.5)*w/4,(1-i//4)*h/3
+                label(text,cx,12+cz,50)
+                for mark in range(-2,3):
+                    hgt = 22 if mark%2==0 else 13
+                    ink((abs(x-(cx+mark*20))<2.7)&(z>cz-43)&(z<cz-43+hgt))
+                # Half a tick at each sector boundary.
+                ink((np.abs(np.abs(x-cx)-59)<2)&(z>cz-43)&(z<cz-30))
         elif key == 'card':
             ink(x==x,(10,15,18))
             for i in range(-12,13):
@@ -1445,6 +1458,65 @@ def build_canopy(s, shell):
 COMPASS_LIGHT = (312,568,-53)
 
 
+def wet_card(s,bow,x,z):
+    """An open-front compass bowl and a rigid magnetic card. TO fig 1-58."""
+    import json
+    from .instruments import signal
+    # Hollow mounting flange and rolled front bezel, open to the float.
+    def aperture(y,w,h):
+        def edge(v):
+            return (1 if v>=0 else -1)*sqrt(abs(v))
+        return [(x+w*edge(cos(i*tau/48)),y,z+h*edge(sin(i*tau/48))) for i in range(48)]
+    def flange(y):
+        return [(x+u,y,z+v) for u,v in rounded_outline(35.5,37.5,8,11)]
+    # Concentric fastener land. The float just clears the corners of this
+    # bore throughout a complete turn, including the rear return.
+    def bore(y):
+        return [(x+u,y,z+v) for u,v in rounded_outline(26.6,11,3,11)]
+    # The back step seats into the folded bracket by 0.2 mm. Placing both
+    # complete faces at y=570 would put overlapping metal on one plane.
+    bow.loft([bore(559),flange(559),flange(570.2),bore(570.2),bore(559)],BLACK,cap=False)
+    bezel = bow.turn((x,0,z),1,[(559,34),(553,34),(551.75,33.66),
+                    (550.84,32.75),(550.5,31.5)],GRIP,48,caps=(False,False))
+    opening = bow.ring(aperture(550.5,25,15.7))
+    bow.bridge(bezel[-1],opening,GRIP)
+    bow.loft([aperture(559,25,11),aperture(550.5,25,15.7),aperture(547.5,25,15.7),
+              aperture(547.5,22.5,13.4),aperture(550,22.5,13.4)],BLACK,cap=False)
+    bow.face(bow.ring(aperture(547.35,23,14.1)),'glass')
+    bow.block((x,548.5,z),(.7,.5,28.7),ALLOY)
+    # The card rotates about the vertical bearing. VIEWED against the fixed
+    # lubber, a clockwise heading change moves the numbers to the right.
+    y = 575.5
+    rotor = Batch(s,'Dial_MagneticCompass',(x,y,z))
+    rotor.group = 'compass float'
+    measurement = signal('magnetic_deg',0,360,244)
+    edges = [[], []]
+    # Heading sectors descend as the physical circumference advances. Keep
+    # both end profiles in geometric winding order across the eleven joins.
+    for i in reversed(range(12)):
+        rows = []
+        for j in range(5):
+            a = radians(measurement[1][2]-30*i+7.5*j-15)
+            rows.append(rotor.ring((x+24.35*sin(a),y-24.35*cos(a),z+v) for v in (-5.05,5.05)))
+            if j<4:
+                for edge,index in zip(edges,rows[-1]):
+                    edge.append(index)
+        for j,(a,b) in enumerate(zip(rows,rows[1:])):
+            u = i%4*128+4+j*30
+            v = 304-i//4*(304/3)-4
+            uv = [((s0-1)/510,(t-1)/302) for s0,t in
+                  ((u,v-93),(u+30,v-93),(u+30,v),(u,v))]
+            rotor.face([a[0],b[0],b[1],a[1]],'card',uv)
+    # A dark float top, underside and axle remain behind the window.
+    rotor.face(edges[0][::-1],SHADOW)
+    rotor.face(edges[1],SHADOW)
+    bow.turn((x,y,z),2,[(-32.2,1),(-4.8,1)],STEEL,caps=(False,False))
+    made = rotor.emit()
+    key,limits = measurement
+    made['ocs_instrument'] = json.dumps(dict(group='compass',axis='y',
+        inputs={key:limits},angle=[[key,[[0,0],[360,360]]]]),separators=(',',':'))
+
+
 def build_compass(s, bow):
     # One folded sheet. Five consecutive bow chords define its outboard
     # return, including the exact bearing line on the black arch at Y 580.
@@ -1468,17 +1540,21 @@ def build_compass(s, bow):
     # A single rear can with an alloy band. Keep the case behind the
     # dial narrow enough for an uninterrupted lightplate on its right.
     bow.group = 'compass housing'
-    bow.turn((x,0,z),1,[(570,32),(584,32),(610,32),(630,32),(638,29),(642,24)],
+    bow.turn((x,0,z),1,[(570.2 if s.tandem else 570,32),(584,32),(610,32),(630,32),(638,29),(642,24)],
              SHADOW,32,caps=(False,True),bands={1:ALLOY})
-    bow.block((x,564.6,z),(71,11.2,75),BLACK,8,corner_segs=7)
+    if s.tandem:
+        wet_card(s,bow,x,z)
+    else:
+        bow.block((x,564.6,z),(71,11.2,75),BLACK,8,corner_segs=7)
     for du in (-28,28):
         for dh in (-30,30):
             bow.turn((x+du,559,z+dh),1,[(0,4.2),(-2,4.2)],SHADOW,caps=(False,True))
             bow.screw((x+du,557,z+dh),r=3)
-    bow.turn((x,0,z),1,[(559,34),(553,34),(551.75,33.66),(550.84,32.75),
-                        (550.5,31.5)],GRIP,48,caps=(False,True))
-    bow.block((x,549.15,z),(53,3.3,36),BLACK,6,1,'card')
-    bow.face(bow.ring([(x+u,547.35,z+v) for u,v in rounded_outline(26,17,5.5,5)]),'glass')
+    if not s.tandem:
+        bow.turn((x,0,z),1,[(559,34),(553,34),(551.75,33.66),(550.84,32.75),
+                            (550.5,31.5)],GRIP,48,caps=(False,True))
+        bow.block((x,549.15,z),(53,3.3,36),BLACK,6,1,'card')
+        bow.face(bow.ring([(x+u,547.35,z+v) for u,v in rounded_outline(26,17,5.5,5)]),'glass')
     for sign in (-1,1):
         bow.block((x,546.65,z+sign*21),(48,8.3,5),BLACK,2)
         for dx in (-19,19):

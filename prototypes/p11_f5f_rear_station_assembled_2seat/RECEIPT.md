@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-11` (base `main` @ `d35cea1`)
-- **Completed (UTC)**: `2026-12-19T09:05:33+00:00`
+- **Completed (UTC)**: `2026-12-19T12:58:57+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17716.6 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18825.0 KB)
 
 ## Plain-English Summary
-Pass 2 rebuilt both coamings, sill recesses, canopy joints and seals, divider, aft service runs, pedal castings and heel pans. Verified all 354 bindings and 47 needles, 4795 mechanical poses plus 3588 paired canopy and lock positions, 215407 closure rays, 81 matched WebGL and UE 5.9 views and the offline packet. Kept 239597 triangles and 21 textures. Physical headset and live simulator checks remain outstanding.
+Pass 3 rebuilt the pilot and instructor instruments, radar and warning panels, F-2 transfers and radios. The offline review packet exercises 148 inputs and 175 driven mechanisms. Verified 411 control bindings, 59 independent needles, 5007 primary poses, 34941 instrument poses, 215407 closure rays and 135 matched WebGL and UE 5.9 views. The GLB has 248945 triangles and 21 textures. Hardware, finish, headset and live simulation work remain.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
@@ -103,6 +103,7 @@ Pass 2 rebuilt both coamings, sill recesses, canopy joints and seals, divider, a
 - `prototypes/p10c_f5e_improved_ejection_seat/f5e_ejection_seat.glb`
 - `prototypes/p10c_f5e_improved_ejection_seat/generate_f5e_ejection_seat.py`
 - `prototypes/p10c_f5e_improved_ejection_seat/review_packet.html`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/INSTRUMENTS.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/P11_REFINEMENT.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/README.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.json`
@@ -112,13 +113,20 @@ Pass 2 rebuilt both coamings, sill recesses, canopy joints and seals, divider, a
 - `prototypes/p11_f5f_rear_station_assembled_2seat/capture.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/clearance.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/compare_revisions.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/compare_sightlines.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/contact_review.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/import_scene.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_audit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_checks.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_clearance.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_shader.glsl`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/instruments.js`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/interiors.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/macro_sheet.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/mesh_contract.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/motion_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/pack_maps.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/profile.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/profile_ue.py`
@@ -127,10 +135,12 @@ Pass 2 rebuilt both coamings, sill recesses, canopy joints and seals, divider, a
 - `prototypes/p11_f5f_rear_station_assembled_2seat/revision_check.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/run_ue.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/seams.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/selector_plates.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_enclosure.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_eyes.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/verify_neck.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/views.py`
 - `prototypes/ue5_harness/.gitignore`
 - `prototypes/ue5_harness/Config/DefaultEngine.ini`
@@ -653,10 +663,15 @@ Pass 2 rebuilt both coamings, sill recesses, canopy joints and seals, divider, a
 - `prototypes/ue5_harness/parity.py`
 - `prototypes/ue5_harness/run.py`
 - `prototypes/ue5_harness/source_contract.py`
+- `tools/blender/f5e_cockpit/annunciators.py`
+- `tools/blender/f5e_cockpit/avionics.py`
 - `tools/blender/f5e_cockpit/b8_stick.py`
 - `tools/blender/f5e_cockpit/ejection_seat.py`
 - `tools/blender/f5e_cockpit/enclosure.py`
 - `tools/blender/f5e_cockpit/front_consoles_pedestal.py`
 - `tools/blender/f5e_cockpit/front_main_panel.py`
+- `tools/blender/f5e_cockpit/instrument_art.py`
+- `tools/blender/f5e_cockpit/instrument_mounts.py`
+- `tools/blender/f5e_cockpit/instruments.py`
 - `tools/blender/f5e_cockpit/rear_station_f5f.py`
 - `tools/blender/f5e_cockpit/tub_canopy_pedals.py`

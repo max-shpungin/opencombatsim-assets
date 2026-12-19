@@ -11,7 +11,8 @@ from mathutils.bvhtree import BVHTree
 
 def body(obj):
     while obj:
-        if ('ocs_control_id' in obj and obj.get('ocs_control_kind')!='indicator_lamp') or 'Needle_' in obj.name:
+        if (('ocs_control_id' in obj and obj.get('ocs_control_kind')!='indicator_lamp')
+                or 'ocs_instrument' in obj or 'Needle_' in obj.name):
             return obj
         obj = obj.parent
 

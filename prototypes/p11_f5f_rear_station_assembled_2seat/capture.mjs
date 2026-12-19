@@ -7,12 +7,20 @@ import {existsSync, mkdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {meter, sample, inspect} from './profile.mjs';
+import {verifyInstruments,verifySelections} from './instrument_checks.mjs';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 
 const device = process.argv.includes('--device');
 const cyan = process.argv.includes('--cyan');
 if(device && process.argv.length!==3)throw Error('Use --device alone for hardware measurements');
 const diagnose = process.argv.includes('--diagnose');
 const enclosure = process.argv.includes('--enclosure');
+const checks = process.argv.includes('--instrument-check');
+const layout = process.argv.includes('--layout');
+if(layout && process.argv.length!==3)throw Error('Use --layout separately');
+const instruments = checks||process.argv.includes('--instruments');
+if(instruments && process.argv.length!==3)throw Error('Use --instruments by itself');
 if(enclosure && (process.argv.includes('--profile')||diagnose))
   throw Error('Run --enclosure separately from --profile or --diagnose');
 const profile = process.argv.includes('--profile') || diagnose || enclosure;
@@ -129,9 +137,86 @@ session: try {
     }
     packet.hash='diagnostic';
   }
+  if(instruments)packet.hash='diagnostic';
   await open(packet);
   const keys=await evaluate('Array.from(document.querySelectorAll("[data-cam]"),b=>b.dataset.cam)');
   console.log(keys,await evaluate(frame+'.dataset.loaded'));
+  if(layout){
+    const test=async fn=>evaluate('('+fn.toString()+')()');
+    const metrics=()=>({
+      width:innerWidth,height:innerHeight,
+      overlap:((hud,help)=>hud.width&&help.width&&hud.right>help.left)(
+        document.querySelector('.viewport-hud').getBoundingClientRect(),
+        document.querySelector('.viewport-help').getBoundingClientRect()),
+      overflow:['.app','.workspace','.viewport-pane','.toolbar','#camera-filter','#grp-camera',
+        '#tab-controls','#controls-list','footer'].filter(q=>{
+        const el=document.querySelector(q);
+        return el.scrollWidth>el.clientWidth+1;
+      }),
+      view:[document.querySelector('#gl-canvas').clientWidth,document.querySelector('#gl-canvas').clientHeight],
+      controls:document.querySelectorAll('.ctrl-row').length,
+      cameras:document.querySelectorAll('[data-cam]:not([hidden])').length
+    });
+    const report={viewports:[]};
+    const sizes=[[1200,768],[1550,1070],[1920,1080],[820,960],[760,970],[390,844],[320,640]];
+    for(const pair of sizes){
+      await size(...pair);
+      await screenshot('layout_'+pair.join('x'));
+      report.viewports.push(await test(metrics));
+    }
+    await size(1200,768);
+    report.filters=await test(()=>{
+      const query=s=>document.querySelector(s);
+      const buttons=s=>Array.from(document.querySelectorAll(s));
+      const byText=(s,name)=>buttons(s).find(b=>b.textContent===name).click();
+      const change=(field,value)=>{
+        const el=query(field);
+        el.value=value;
+        el.dispatchEvent(new Event('input'));
+        return el;
+      };
+      if(query('select'))throw Error('Unexpected dropdown in reviewer');
+      const options=buttons('#camera-filter button');
+      const categories={};
+      for(const b of options){
+        b.click();
+        const cams=buttons('[data-cam]:not([hidden])');
+        if(!cams.length||cams.some(c=>b.textContent!=='All'&&c.dataset.category!==b.textContent))
+          throw Error('Camera category '+b.textContent);
+        categories[b.textContent]=cams.length;
+      }
+      if(options.length!==6||Object.values(categories).reduce((a,b)=>a+b)!==2*categories.All)
+        throw Error('Incomplete camera categories');
+      byText('#camera-filter button','Instruments');
+      const find=change('#camera-filter input','Rear_regulator');
+      if(buttons('[data-cam]:not([hidden])').length!==1)throw Error('Camera search');
+      find.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
+      if(!query('[data-cam=rear_regulator]').classList.contains('active'))throw Error('Enter camera');
+      find.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+      if(find.value)throw Error('Failed to clear camera search');
+      query('[data-station="1"]').click();
+      byText('#controls-filter button','Lamps');
+      change('.ctrl-search','gear warning');
+      if(buttons('.ctrl-row').length!==1||!query('[data-cid=rear_gear_warning_lamp]'))
+        throw Error('Station, type and control search');
+      query('[data-demo=turn]').click();
+      if(!query('[data-demo=turn].active'))throw Error('Demo selection');
+      return categories;
+    });
+    await screenshot('layout_filters');
+    await click('#btn-reset-controls');
+    if(!await evaluate('document.querySelector("[data-demo=trim]").classList.contains("active")'))
+      throw Error('Demo reset');
+    if(errors.length)throw Error(errors.join(' / '));
+    writeFileSync(scratch+'layout.json',JSON.stringify(report,null,2)+'\n');
+    console.log(report);
+    for(const r of report.viewports) {
+      if(r.overlap||r.overflow.length||r.cameras!==keys.length||r.controls<411||
+          r.view[0]<Math.min(r.width,320)||r.view[1]<Math.min(r.height*.3,175))
+        throw Error('Layout '+JSON.stringify(r));
+    }
+    break session;
+  }
   if(!cyan) await screenshot('packet');
   for(const seat of [0,1]){
     await click('[data-station="'+seat+'"]');
@@ -141,15 +226,81 @@ session: try {
   }
   await click('[data-station=null]');
   await studio();
-  const capture=async (key,axis=false)=>{
+  const capture=async (key,axis=false,suffix='')=>{
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
     const data=await evaluate('(()=>{const canvas='+frame+'; const g=canvas.getContext("webgl2");const p=g.getParameter(g.CURRENT_PROGRAM);const proj=g.getUniform(p,g.getUniformLocation(p,"u_proj"));return [g.getError(),360/Math.PI*Math.atan(1/proj[5]),proj[14]/(proj[10]-1),canvas.toDataURL().split(",")[1]]})()');
     const wide=key==='pilot_enclosure'||key==='rear_enclosure';
-    if(data[0] || (axis?Math.abs(data[1]-18)>.01:wide?Math.abs(data[1]-84)>.01:data[1]<49.99 || data[1]>58.01) || data[2]>.005)
+    const pressure=/^(pilot|rear)_pressure_[lr]$/.test(key);
+    const expected=axis?18:wide?84:pressure?(key.startsWith('rear')?8:21):null;
+    if(data[0] || (expected!==null?Math.abs(data[1]-expected)>.01:data[1]<49.99 || data[1]>58.01) || data[2]>.005)
       throw Error(data.slice(0,3));
-    writeFileSync(scratch+(cyan?'cyan_':'web_')+key+'.png',Buffer.from(data[3],'base64'));
-    console.log(key,data.slice(0,3));
+    writeFileSync(scratch+(cyan?'cyan_':'web_')+key+suffix+'.png',Buffer.from(data[3],'base64'));
+    console.log(key+suffix,data.slice(0,3));
   };
+  if(instruments) {
+    const proof=await evaluate('('+verifyInstruments.toString()+')()');
+    await size(480,320);
+    await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
+    proof.selection=await evaluate('('+verifySelections.toString()+')()');
+    await size(1200,800);
+    proof.sha256=createHash('sha256').update(readFileSync(new URL('f5f_2seat.glb',import.meta.url))).digest('hex');
+    writeFileSync(scratch+'instruments.json',JSON.stringify(proof,null,2)+'\n');
+    console.log(proof.controls,'controls',proof.commands,'poses',proof.mechanisms,'mechanisms',proof.lamps,'lamps');
+    if(checks) {
+      if(errors.length)throw Error(errors.join(' / '));
+      break session;
+    }
+    const series=async (sample,cams,values={},suffix=sample)=>{
+      await click('[data-demo="'+sample+'"]');
+      await evaluate('ocsProbe.set('+JSON.stringify(values)+')');
+      for(const key of cams.split(' ')) {
+        if(!keys.includes(key))throw Error('Missing camera '+key);
+        await click('[data-cam="'+key+'"]');
+        await capture(key,false,'_'+suffix);
+      }
+    };
+    await series('turn','pilot wso main aft_main pilot_flight rear_flight pilot_nav rear_nav pilot_cage rear_cage engines aft_engines pilot_fuel rear_fuel camera apq alr repeat video pilot_pressure_l rear_pressure_l rear_pressure_r pilot_uhf rear_uhf');
+    await series('flags','pilot_flight rear_flight pilot_cage rear_cage pilot_nav rear_nav rear_drum flaps');
+    await series('flags','pilot_quantity rear_quantity');
+    await series('turn','pilot_quantity rear_quantity pilot_regulator rear_regulator');
+    await series('test0','main aft_main pilot_switches pilot_light apq alr aoa mount pilot_jett');
+    await series('test1','main aft_main rear_switches rear_light repeat video instructor_aoa aft_mount rear_fuel rear_gyro rear_jett');
+    await series('dim','pilot wso main aft_main pilot_light rear_light apq alr pilot_nav aft_engines pilot_uhf');
+    await series('dim','pilot_stores camera pilot_compass pilot_flight rear_flight rear_uhf rear_tacan');
+    await series('test0','pilot_caution pilot_iff pilot_hook');
+    await series('test1','rear_caution rear_hook');
+    await click('[data-demo=trim]');
+    for(const pattern of ['slow','slightlySlow','onSpeed','slightlyFast','fast']){
+      for(const [seat,key] of ['aoa','instructor_aoa'].entries()){
+        await evaluate('ocsInstruments.indexer('+seat+',"'+pattern+'")');
+        await click('[data-cam="'+key+'"]');
+        await capture(key,false,'_'+pattern);
+      }
+    }
+    await series('turn','pilot_tacan rear_tacan pilot_iff pilot_program pilot_compass');
+    const chart={uhf_preset_chart_guard:1,rear_uhf_preset_chart_guard:1};
+    await series('trim','pilot_uhf rear_uhf radio pedestal',chart,'open');
+    await series('trim','pilot_uhf rear_uhf',{...chart,uhf_preset_set_btn:1,rear_uhf_preset_set_btn:1},'set');
+    for(const [val,key] of [[0,'solo'],[1,'dual']]){
+      await series('trim','pilot_flight rear_flight pilot_cage rear_cage',
+                   {adi_pitch_trim_knob:val,rear_adi_pitch_trim_knob:val,
+                    stby_adi_cage_knob:val,rear_stby_adi_cage_knob:val},'trim'+val);
+      await series('trim','rear_sequence',{rear_ejection_sequence:val},key);
+      await series('trim','pilot_manuv rear_manuv pilot_outboard rear_outboard pilot_stores pilot_env',
+                   {aoa_manuv_sw:val,rear_aoa_manuv_sw:val,bombs_arm_sw:val,cabin_temp_sw:val},'stop'+val);
+    }
+    await series('trim','pilot_stores pilot_jett pilot_env',{master_arm_guard:1,master_arm_sw:1,
+      bombs_arm_sw:.75,external_stores_knob:1,select_jett_pull_btn:1,select_jett_sw:0,cabin_temp_sw:.75},'operate');
+    await series('trim','rear_sequence pilot_iff pilot_cage rear_cage pilot_tacan rear_tacan',
+      {rear_ejection_sequence_pull_btn:1,iff_master_pull_btn:1,iff_code_pull_btn:1,
+       stby_adi_pull_btn:1,rear_stby_adi_pull_btn:1,tacan_band_sw:1,rear_tacan_band_sw:1},'extended');
+    await series('turn','apq repeat alr',{radar_scale_knob:.9,radar_cursor_knob:0,
+       radar_pers_knob:.22,rear_radar_pitch_knob:0,rear_video_trim:.1,
+       rwr_int_knob:.1,rwr_dim_knob:.12},'gain');
+    await click('[data-demo=trim]');
+    if(errors.length) throw Error(errors.join(' / '));
+    break session;
+  }
   const wanted = process.argv.slice(2).filter(k=>k!=='--cyan');
   if(profile){
     await inspect({original,evaluate,click,size,scratch,diagnose,enclosure});

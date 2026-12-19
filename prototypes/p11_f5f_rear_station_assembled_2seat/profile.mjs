@@ -237,17 +237,18 @@ function install(){
   window.auditIndicators=()=>{
     const lamps=probe.indicators(),results={};
     for(const {id,material,on,off,box,seat} of lamps){
+      if(Object.hasOwn(results,id))throw Error('Duplicate lens '+id);
       const target=box.slice(0,3);
       const ray=[0,.13*seat,1.43*seat].map((v,i)=>v-target[i]);
       const eye=ray.map((v,i)=>target[i]+.082*v/Math.hypot(...ray));
       const camera={eye,target,fov:42};
-      probe.set({[id]:0});
+      probe.lamp(id,0);
       probe.frame(camera);
       const before=pixels();
-      probe.set({[id]:1});
+      probe.lamp(id,1);
       probe.frame(camera);
       const delta=compare(before,pixels());
-      probe.set({[id]:0});
+      probe.lamp(id,0);
       results[id]={material,on,off,delta};
     }
     return results;
@@ -308,6 +309,19 @@ export async function inspect({original,evaluate,click,size,scratch,diagnose,enc
   report.control=await evaluate('auditControls()');
   console.log('Independent responses',report.control);
   report.rgba8=await evaluate('auditUpload()');
+  // Exercise animated UV wheels, steerable hands, both tubes, dimming
+  // and lamps through the same unculled pixel comparison as the rest pose.
+  for(const [demo,cameras] of Object.entries({
+    turn:['pilot_nav','rear_nav','pilot_flight','rear_flight','engines','aft_engines','apq','alr','repeat'],
+    flags:['pilot_cage','rear_cage'],dim:['main','aft_main'],test0:['pilot_caution'],test1:['rear_caution']
+  })) {
+    await click('[data-demo="'+demo+'"]');
+    for(const camera of cameras){
+      await click('[data-cam="'+camera+'"]');
+      await pair(demo+'_'+camera);
+    }
+  }
+  await click('[data-demo=trim]');
   const focal=info.focus,dist=Math.hypot(...focal);
   for(const ipd of [58,64,72]){
     for(const mode of ['glass','infinity']){
@@ -344,6 +358,14 @@ export async function inspect({original,evaluate,click,size,scratch,diagnose,enc
   await size(560,560);
   report.indicators=await evaluate('auditIndicators()');
   const dark=Object.entries(report.indicators).filter(([,v])=>!v.delta.over2);
+  const file=readFileSync(new URL('f5f_2seat.glb',import.meta.url));
+  const doc=JSON.parse(file.subarray(20,20+file.readUInt32LE(12)).toString());
+  const expected=doc.nodes.filter(n=>n.extras?.ocs_control_kind==='indicator_lamp'||n.extras?.ocs_lens_material)
+    .map(n=>n.extras.ocs_control_id).sort();
+  const seen=Object.keys(report.indicators).sort();
+  if(expected.length<110||String(seen)!==String(expected))
+    throw Error('GLB / viewer indicator coverage '+JSON.stringify({
+      missing:expected.filter(k=>!seen.includes(k)),extra:seen.filter(k=>!expected.includes(k))}));
   console.log('Responding indicators',Object.keys(report.indicators).length-dark.length,'misses',dark.map(([id])=>id));
   for(const station of [0,1])for(const side of [-1,1]){
     const tag=(station?'aft':'front')+(side<0?'_L':'_R');
@@ -384,7 +406,7 @@ export async function inspect({original,evaluate,click,size,scratch,diagnose,enc
       interior:masks.reduce((n,v)=>n+v.coverage.interior,0)};
   writeFileSync(scratch+'profile.json',JSON.stringify(report,null,2)+'\n');
   console.log('Comparison',report.comparison,'sidedness',report.sidedness,'wire',report.wire);
-  if(dark.length||Object.keys(report.indicators).length!==66)throw Error('Indicator response');
+  if(dark.length||seen.length!==expected.length)throw Error('Indicator response');
   if(report.sidedness.interior)throw Error('Interior coverage disagreement');
   if(report.comparison.changed)throw Error('Pixel disagreement');
 }

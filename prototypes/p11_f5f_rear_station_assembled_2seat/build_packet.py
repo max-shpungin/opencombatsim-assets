@@ -12,7 +12,8 @@ import sys
 from PIL import Image, ImageStat
 
 sys.dont_write_bytecode = True
-from views import VIEWS, PAIRS, PANEL_DETAILS, lean_views, enclosure_views
+from views import VIEWS, PAIRS, PANEL_DETAILS, INSTRUMENTS, ENCLOSURE, POLISH, VR_DETAILS
+from views import lean_views, enclosure_views
 HERE = Path(__file__).resolve().parent
 OUT = HERE/'_renders'
 ROOT = HERE.parents[1]
@@ -68,7 +69,37 @@ def evidence():
     report['capture_format'] = 'Original 1200 x 800 PNG pairs embedded in the offline packet'
     report['concavity'] = 'Both lower inner edges brighter than upper edges under the same key. See groove luminance.'
     report['control_count'] = len(report['bindings'])
-    report['verified_fields'] = 4*report['control_count']
+    report['verified_fields'] = report['interaction_fields']
+    assert report['verified_fields']>=4*report['control_count']
+    mechanism_count = len(report['instrument_sha256'])
+    assert report['instrument_sha256'].keys()==report['instrument_seats'].keys()
+    assert set(report['instrument_seats'].values())=={0,1}
+    panel = json.loads((OUT/'instrument_clearance.json').read_bytes())
+    checked = json.loads((OUT/'instruments.json').read_bytes())
+    assert panel['sha256']==checked['sha256']==report['sha256']
+    assert checked['controls']==report['control_count']
+    assert checked['mechanisms']==mechanism_count>=175
+    assert not panel['errors'] and sum(panel['poses'].values())==panel['total']>=34941
+    assert sum(panel['door_press'].values())>=4028
+    assert sum(r['poses'] for r in panel['standby'].values())>=154
+    assert len(panel['range_flags'])==2 and len(checked['nav'])==6
+    assert len(checked['gains'])>=16 and len(checked['pitch'])==6
+    assert checked['lamps']>=110 and len(checked['indexers'])==12
+    assert len(checked['oxygen'])==32
+    assert checked['selection'].keys()==checked['nestedSurfaces'].keys()
+    assert len(checked['selection'])>=23 and min(q['pixels'] for q in checked['selection'].values())>0
+    assert len(panel['sightlines'])==10
+    assert all(r['rays']>0 and not r['hidden'] for r in panel['sightlines'].values())
+    report['instrument_audit'] = dict(
+        mappings=mechanism_count,poses=panel['total'],assemblies=len(panel['poses']),
+        coupled_chart_cases=sum(panel['door_press'].values()),nested_axes=panel['linked'],
+        channels=len(checked['signals']),lights=checked['lamps'],pushlights=checked['presses'],
+        stops=checked['stops'],spring_returns=checked['returns'],aliases=checked['aliases'],
+        signed_rotaries=checked['clockwise'],coaxial=checked['coaxial'],
+        gain_controls=checked['gains'],pitch_trim=checked['pitch'],rails=panel['standby'],
+        range_flags=panel['range_flags'],course_windows=checked['nav'],
+        oxygen_marks=checked['oxygen'],sightlines=panel['sightlines'],selection=checked['selection'],
+        actuations=checked['commands'],legacy_stops=checked['legacy'],indexers=checked['indexers'])
     report['clearance'] = json.loads((OUT/'clearance.json').read_bytes())
     assert not report['clearance']['unintended'] and report['clearance']['total']>=2947
     eyes = json.loads((OUT/'eyes.json').read_bytes())
@@ -92,7 +123,19 @@ MOTION = """
           const local = /^(stick_|trim_|radar_search|weapon_release|pitch_damper_cutoff|nosewheel_steering)/.test(id);
           const ai = (local ? "xyz" : "xzy").indexOf(axis);
           const sign = !local && axis==="y" ? -1 : 1;
-          if (nd.extras.ocs_travel_m) {
+          if (nd.extras.ocs_alias_of) {
+            // Only the concentric child applies the common shaft's motion.
+          } else if (nd.gate) {
+            const i=nd.stops.indexOf(nearest(nd.stops,val));
+            q=quatMul(q,quatFromAxisAngle("xyz"[ai],nd.gate[i]*radian));
+          } else if (nd.degrees) {
+            const index=nd.stops.indexOf(nearest(nd.stops,val));
+            const delta=nd.degrees[index]-nd.extras.ocs_pointer_deg;
+            q=quatMul(q,quatFromAxisAngle("xyz"[ai],-delta*radian));
+          } else if (nd.extras.ocs_pull_mm) {
+            const frame = mat4FromTRS([0,0,0],q,[1,1,1]);
+            for(let j=0;j<3;++j)t[j]+=frame[4+j]*val*nd.extras.ocs_pull_mm*.001;
+          } else if (nd.extras.ocs_travel_m) {
             t = t.map((v,i)=>v+val*nd.extras.ocs_travel_m[i]);
           } else if (id==="flap_thumb_switch") {
             t[2] -= (val-1)*.0042;
@@ -101,15 +144,17 @@ MOTION = """
             const frame = mat4FromTRS([0,0,0],q,[1,1,1]);
             for(let j=0;j<3;++j) t[j] += frame[ai*4+j]*sign*val*nd.extras.ocs_travel_mm*.001;
           } else if (kind!=="indicator_lamp") {
-            let f = kind==="toggle_3pos" ? (val-1)*.5 : val-.5;
+            let f = val-(nd.extras.ocs_shape_rest??.5);
             if (kind==="guard" || kind==="momentary" ||
                 /^(tandem_canopy|canopy_lever|toe_brake|ejection_handgrip|firing_trigger)/.test(id)) f=val;
             else if (id==="gear_handle") f=-val;
+            else if (nd.extras.ocs_direction) f*=nd.extras.ocs_direction;
             else if (/^(throttle_[lr]$|flap_lever|radar_tdc_slew_cap|uhf_function|uhf_freq_mode|tacan_mode|radar_range|radar_mode|ale40_|external_stores)/.test(id)
                     || (kind==="toggle_2pos" && axis==="x")) f*=-1;
             q=quatMul(q,quatFromAxisAngle("xyz"[ai],sign*f*rangeDeg*Math.PI/180));
           }
         }
+        if(nd.instrument)q=positionInstrument(nd,t,q);
 
 """
 CHECK_TRAVEL = """
@@ -154,8 +199,22 @@ LOOK = """
     state.orbitYaw = Math.atan2(d[0],d[2]);
 """
 STYLE = """
-  #grp-camera {flex-basis:100%;display:flex;gap:4px;flex-wrap:wrap;border:0}
-  #grp-camera .pill {padding:4px 8px;font-size:11px}
+  .app {grid-template-columns:minmax(0,1fr)}
+  .app * {scrollbar-color:#3d5367 #0d141c;scrollbar-width:thin}
+  .toolbar {max-height:46%;overflow:auto;flex-shrink:0}
+  .tool-group {min-width:0;max-width:100%}
+  .viewport-hud {max-width:calc(42% - 18px);overflow-wrap:anywhere}
+  .viewport-help {max-width:calc(58% - 18px);white-space:normal}
+  #grp-camera,#camera-filter {flex-basis:100%;display:flex;gap:4px;flex-wrap:wrap;border:0;
+    align-content:start;align-items:center;justify-content:flex-start}
+  #grp-camera {max-height:clamp(78px,13vh,133px);overflow:auto;overscroll-behavior:contain}
+  #grp-camera .pill,#camera-filter .pill {padding:4px 8px;font-size:11px}
+  #grp-camera .pill[hidden] {display:none}
+  #camera-filter input {width:170px;min-width:0;border-radius:5px;padding:4px 8px;
+    color:inherit;background:#0c131b;border:1px solid #29394c;font:inherit;font-size:11px}
+  #camera-filter span {font-size:11px;color:#95a9b9;margin-left:5px}
+  .samples {margin-bottom:9px}
+  .samples .ctrl-meta {margin-bottom:6px}
   #grp-lod,[data-tab=audio] {display:none}
   .tab-bar {grid-template-columns:1fr 1fr 1fr}
   .ctrl-id {font-size:12px;overflow-wrap:anywhere}
@@ -163,7 +222,6 @@ STYLE = """
   .ctrl-head,.toolbar,.tool-group,.large-actions {flex-wrap:wrap}
   .ctrl-slider {accent-color:var(--emerald-bright)}
   .ctrl-meta {font-size:11px}
-  .viewport-help {max-width:94%;white-space:normal}
   .ctrl-id {max-width:100%;min-width:0;white-space:normal}
   .ctrl-meta {overflow-wrap:anywhere;white-space:normal}
   .ctrl-slider {width:100%;min-width:0}
@@ -174,11 +232,23 @@ STYLE = """
     #grp-camera {max-height:82px;overflow:auto}
     .toolbar {gap:5px;padding:5px}
     .tool-group {border:0;padding:0}
-    .workspace {grid-template-columns:minmax(0,1fr) 320px}
+    .workspace {grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr)}
   }
-  @media(max-width:790px) {
+  @media(max-width:960px) {
     .workspace {grid-template-columns:minmax(0,1fr);grid-template-rows:62% 38%}
     .viewport-hud {display:none}
+    #grp-camera {max-height:56px}
+    #camera-filter span {display:none}
+  }
+  @media(max-width:550px) {
+    header {padding:0 8px}
+    #hdr-class {display:none}
+    .brand {gap:6px}
+    .toolbar .pill,#grp-camera .pill,#camera-filter .pill {padding:4px 6px}
+    #camera-filter input {width:100%}
+    .app {grid-template-rows:40px minmax(0,1fr) 25px}
+    .tab-body {padding:8px}
+    #pair.split {grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   }
 """
 
@@ -217,7 +287,19 @@ def build(pairs, cyan=False):
         (OUT/'enclosure_views.json').write_text(json.dumps(
             dict(sha256=contract['sha256'], poses=enclosure_views()),indent=2))
         page = re.sub(r'gl\.clearColor\([^)]+\);','gl.clearColor(0,1,1,1);',page)
-    buttons = ''.join(f'<button class="pill" data-cam="{key}">{row[0]}</button>' for key,row in cameras.items())
+    def category(key):
+        if key in INSTRUMENTS:
+            return 'Instruments'
+        if key in ENCLOSURE or key.startswith('lean_'):
+            return 'Enclosure'
+        if key in VR_DETAILS:
+            return 'VR'
+        if key in POLISH:
+            return 'Hardware'
+        return 'Cockpit'
+    buttons = ''.join(
+        f'<button class="pill" data-cam="{key}" data-category="{category(key)}">{row[0]}</button>'
+        for key,row in cameras.items())
     span('          <span class="tool-label">Cam','        </div>',buttons+'\n')
     change('</style>',STYLE+'</style>')
     change('  function applyCameraPreset', '  const views='+json.dumps(cameras)+';\n  function applyCameraPreset')
@@ -225,19 +307,10 @@ def build(pairs, cyan=False):
     span('    const fovDeg =','    const proj =',
          '    const fovDeg=options.fov??views[state.camPreset][3], zNear=options.near??.003;\n')
     span('          if (kind === "momentary") {','        if (nd.motion',MOTION)
-    change('    if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") return 0.5;',
-           '''    if (/tandem_canopy|toe_brake|ejection_handgrip|firing_trigger/.test(ctrl.control_id)) return 0;
-    if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") return 0.5;''')
-    change('state.controlValues[ctrl.control_id] = val;', '''state.controlValues[ctrl.control_id] = val;
-          const peer = activeScene().nodes.find(n=>n.extras?.ocs_control_id===ctrl.control_id)?.extras.ocs_linked_control;
-          if(peer){
-            state.controlValues[peer]=val;
-            const slider=document.querySelector('[data-cid="'+peer+'"] input');
-            if(slider){
-              slider.value=val*100;
-              slider.nextElementSibling.textContent="Position: "+slider.value+"% · detent @ 0.78";
-            }
-          }''')
+    span('  function defaultControlValue(ctrl) {','  for (const c of PAYLOAD.controls) {\n    state.controlValues',
+         '  function defaultControlValue(ctrl) {return restPosition(ctrl)}\n')
+    change('state.controlValues[ctrl.control_id] = val;', '''actuator(activeScene(),ctrl.control_id,val);
+          updateWidgets(ctrl.control_id);''')
     change('    if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);\n','')
     change('1.35, 1.30, 1.20','1.96, 1.89, 1.76')
     change('0.36, 0.48, 0.64','0.48, 0.58, 0.71')
@@ -247,21 +320,34 @@ def build(pairs, cyan=False):
     span('  function readAccessor(', '  function buildWireIndices(', '')
     change('new Uint32Array(idx.length * 2)', 'new idx.constructor(idx.length * 2)')
     span('  function makeDisplayTexture(', '  function createSolidTexture(',
-         (HERE/'renderer.js').read_text('utf8')+'\n')
+         (HERE/'instruments.js').read_text('utf8')+'\n'+(HERE/'renderer.js').read_text('utf8')+'\n')
     span('    const meshes = (doc.meshes', '    const nodes = (doc.nodes',
          '    const streams = buildStreams(doc,bin,materials,'+json.dumps(contract['closed'])+');\n'
          '    const meshes = streams.meshes;\n')
     change('    return scene;','    scene.batches=makeBatches(scene,streams);\n    return scene;')
     change('  uniform mat4 u_model;', '''  layout(location=4) in mat4 u_model;
   layout(location=8) in vec4 a_response;
-  flat out vec4 v_response;''')
-    change('    vec4 wp = u_model', '    v_response=a_response;\n    vec4 wp = u_model')
+  flat out vec4 v_response;
+  out vec4 v_instrument;''')
+    change('    vec4 wp = u_model * vec4(a_pos, 1.0);','''    v_response=a_response;
+    v_instrument=vec4(a_pos.xy*u_model[2].w,u_model[1].w,u_model[2].w);
+    vec4 wp=vec4((u_model*vec4(a_pos,1.)).xyz,1.);''')
+    change('v_uv = a_uv;','v_uv = a_uv+vec2(0.,u_model[0].w);')
     change('  uniform vec3 u_emissive;\n  uniform float u_highlight;', '''  flat in vec4 v_response;
   #define u_emissive max(vec3(0.),v_response.xyz)
   #define u_highlight v_response.w
   uniform int u_sight_mode;
   uniform vec4 u_glass;
-  uniform vec2 u_span;''')
+  uniform vec2 u_span;\n'''+(HERE/'instrument_shader.glsl').read_text('utf8'))
+    change('    vec3 emis = u_emissive;', '''    vec3 emis = u_emissive;
+    if (v_instrument.z > .5) emis+=phosphor(v_instrument.xy,v_instrument.z,baseTexLin.g);
+    else if (v_instrument.z < -.5) {
+      // Printed lenses transmit more at the engraved legends. The dark
+      // lands still pick up a small amount of diffuse internal scatter.
+      emis*=.026+1.58*max(baseTexLin.r,max(baseTexLin.g,baseTexLin.b));
+    } else if(v_instrument.w>0.) {
+      emis+=vec3(.52,.35,.18)*albedo*v_instrument.w;
+    }''')
     change('max(u_base_color.rgb, vec3(0.0)) * baseTexLin',
            '(v_response.x < 0. ? -v_response.xyz : max(u_base_color.rgb, vec3(0.0))) * baseTexLin')
     change('    if (u_shade_mode == 3) {','''    if (u_shade_mode >= 4) {
@@ -281,8 +367,9 @@ def build(pairs, cyan=False):
       }
       vec4 glyph = texture(u_disp_tex,st);
       if(denom < -0.001 && all(greaterThanEqual(st,vec2(0))) && all(lessThanEqual(st,vec2(1)))) {
-        emis += glyph.rgb * glyph.a * 2.4;
-        alpha = max(alpha, glyph.a*.97);
+        float gain = u_sight_mode == 1 ? u_reticle_gain : 1.;
+        emis += glyph.rgb * glyph.a * (2.4*gain);
+        alpha = max(alpha,glyph.a*.97*min(1.,gain));
       }
     }
 ''')
@@ -327,11 +414,17 @@ def build(pairs, cyan=False):
     window.ocsProbe={
       frame:options=>{drawFrame(options);return sc.stats},
       camera:key=>applyCameraPreset(key),
-      set:values=>{Object.assign(state.controlValues,values);updateSceneWorldMatrices(sc)},
+      set:values=>{for(const [id,v] of Object.entries(values))actuator(sc,id,v);updateSceneWorldMatrices(sc)},
+      lamp:(id,v)=>commandLamp(sc,id,v),
+      signalPoses:()=>Object.fromEntries(sc.nodes.filter(n=>n.instrument).map(n=>
+        [n.name,{seat:n.station,pose:[...n.worldMat],scroll:n.scroll||0,mapping:n.instrument}])),
+      lights:()=>lightingLevels(sc),
+      scopeLevels,
       select:id=>{state.selectedControlId=id},
+      surfaces:()=>Object.fromEntries([...b.selection].map(([id,ids])=>[id,[...ids]])),
       control:id=>state.controlValues[id],
       upload:(pixels,width,height)=>sc.screen.upload(pixels,width,height),
-      indicators:()=>b.indicators.map(item=>({id:item.control,seat:item.node.extras.ocs_seat_id,
+      indicators:()=>b.indicators.map(item=>({id:item.control,seat:item.node.station,
         box:[...worldBounds(item)],material:item.p.material.name,on:item.on,off:item.off})),
       info:()=>({memory:{...b.memory},batches:b.ordered.length,shapes:b.shapes,buffers:b.buffers,
           materials:b.materials,states:b.states,focus:sc.focus,blockers:b.blockers.length})
@@ -362,7 +455,13 @@ def build(pairs, cyan=False):
     change('? ["OFF", "LIT"]', '? (/oxygen_flow_indicator$/.test(ctrl.control_id) ? ["BLACK","WHITE"] : ["OFF","LIT"])')
     change('    if (q && !String(ctrl.control_id', '    if (q && !String(ctrl.control_id).replaceAll("_"," ").includes(q) && !String(ctrl.control_id')
     change('Seat 1 · WSO / RIO','Seat 1 · Instructor')
-    change('  applyCameraPreset("hero");\n  renderControlsFilter',CHECK_TRAVEL+'  applyCameraPreset("pilot");\n  renderControlsFilter')
+    span('        if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") {\n          const sl =',
+         '        host.appendChild(row);',
+         '        controlWidget(ctrl,row,selectControl);\n')
+    change('    state.flight = {};\n    updateSceneWorldMatrices(activeScene());',
+           '    state.flight = {};\n    resetPanel(activeScene());\n    updateSceneWorldMatrices(activeScene());')
+    change('  applyCameraPreset("hero");\n  renderControlsFilter',
+           CHECK_TRAVEL+'  applyCameraPreset("pilot");\n  prepareDemos();\n  renderControlsFilter')
     if cyan:
         change('  applyCameraPreset("pilot");','  applyCameraPreset("bow_rail");')
     if pairs:

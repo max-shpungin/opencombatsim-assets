@@ -11,7 +11,7 @@ ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(ROOT/'tools/blender'))
 from render_ref_comparison import fit_tile, REF_COMPARISON_MARKER_KEY
-from views import PANEL_DETAILS, POLISH, VR_DETAILS, ENCLOSURE, VIEWS, lean_views
+from views import PANEL_DETAILS, POLISH, VR_DETAILS, ENCLOSURE, INSTRUMENTS, VIEWS, lean_views
 
 pack = 'f5e_f2_full_cockpit_2seat'
 views = ROOT/'reference_docs/visual_refs/packs'/pack/'views'
@@ -75,6 +75,49 @@ meta.add_text(REF_COMPARISON_MARKER_KEY,'1')
 meta.add_text('OCS_REF_PACK_ID',pack)
 page.save(OUT/'macro_comparison.png',pnginfo=meta)
 
+# Keep the original study sheet intact. A second set puts the dynamic
+# evidence beside the existing views at the same field of view and scale.
+studies = [
+    ('owner_07','pilot_nav','pilot_nav_turn','pilot_nav_flags'),
+    ('owner_08','pilot_cage','pilot_cage_trim0','pilot_cage_extended'),
+    ('03_manual','pilot_flight','pilot_flight_turn','pilot_flight_flags'),
+    ('04_manual','rear_flight_turn','rear_nav_turn','rear_cage_flags'),
+    ('owner_09','camera','camera_turn','camera_dim'),
+    ('owner_13','pilot_compass','pilot_compass_turn','pilot_compass_dim'),
+    ('owner_10','engines','engines_turn','pilot_pressure_l'),
+    ('owner_11','aft_engines','aft_engines_turn','aft_engines_dim'),
+    ('15_manual','pilot_fuel_turn','rear_pressure_l','rear_pressure_r'),
+    ('owner_02','apq','apq_turn','apq_gain'),
+    ('owner_12','alr','alr_turn','alr_gain'),
+    ('04_manual','repeat_turn','repeat_gain','video_test1'),
+    ('owner_14','pilot_stores','pilot_stores_operate','pilot_stores_dim'),
+    ('owner_15','pilot_jett','pilot_jett_operate','pilot_jett_test0'),
+    ('owner_16','pilot_hook','pilot_switches','pilot_switches_test0'),
+    ('owner_17','pilot_env','pilot_env_operate','pilot_env_stop1'),
+    ('17_manual','pilot_fuel','pilot_quantity','pilot_outboard'),
+    ('18_manual','rear_jett','rear_fuel_test1','rear_gyro_test1'),
+    ('08_manual','radio','radio_open','pilot_uhf_turn'),
+    ('21_manual','pedestal','pedestal_open','rear_uhf_turn'),
+    ('21_manual','rear_sequence_solo','rear_sequence','rear_sequence_dual'),
+    ('06_manual','rear_transfer','rear_tacan_turn','rear_light_dim'),
+    ('19_manual','pilot_transfer','pilot_tacan_turn','pilot_antenna'),
+    ('owner_19','pilot_program','pilot_program_turn','pilot_manuv'),
+    ('owner_20','pilot_mode','rear_mode','rear_manuv'),
+    ('owner_21','pilot_caution','pilot_caution_test0','rear_caution_test1'),
+    ('owner_22','pilot_iff','pilot_iff_turn','pilot_iff_extended'),
+    ('owner_23','pilot_light','pilot_light_dim','rear_light'),
+    ('04_manual','rear_drum','rear_drum_flags','rear_hook_test1'),
+    ('09_photo','aoa_slightlySlow','instructor_aoa_slightlyFast','aoa_test0')]
+for i in range(0,len(studies),6):
+    w,h = 730,514
+    page = Image.new('RGB',(4*w,6*h))
+    for j,(ref,*keys) in enumerate(studies[i:i+6]):
+        path = next(views.glob(ref+'*'))
+        page.paste(fit_tile(path,path.stem,w,h),(0,j*h))
+        for k,key in enumerate(keys,1):
+            page.paste(fit_tile(OUT/f'web_{key}.png',key,w,h),(k*w,j*h))
+    page.save(OUT/f'instrument_study_{1+i//6}.png',pnginfo=meta)
+
 # An overview of the installed geometry, using only original WebGL2 captures.
 details = [
     ('switches','Fuel switches and collars'), ('jettison','Canopy jettison'), ('gen','L GEN and console cheek'),
@@ -103,7 +146,10 @@ def compare(name,keys):
     comparison.save(OUT/name)
 
 
-compare('main_panels.png',[k for k in PANEL_DETAILS if k not in POLISH+VR_DETAILS+tuple(ENCLOSURE)])
+compare('main_panels.png',[k for k in PANEL_DETAILS
+                           if k not in POLISH+VR_DETAILS+tuple(ENCLOSURE)+tuple(INSTRUMENTS)])
+for i in range(0,len(INSTRUMENTS),6):
+    compare(f'instrument_pairs_{1+i//6}.png',list(INSTRUMENTS)[i:i+6])
 for i in range(4):
     compare(f'enclosure_{i+1}.png',list(ENCLOSURE)[5*i:5*i+5])
 for i in range(3):

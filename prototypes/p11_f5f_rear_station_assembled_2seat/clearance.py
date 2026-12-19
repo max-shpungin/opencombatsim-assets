@@ -156,9 +156,10 @@ def inspect(out, quick=False):
         p = pitch.matrix_world.translation
         # A world-Y separating plane between the complete stick and the
         # fixed rack gives a conservative distance bound at every roll.
-        rack = [bpy.data.objects[('Rear_' if s=='Rear' else '')+key] for key in
-                ('Pedestal frame','Center pedestal','Pedestal breakers','Rudder adjustment',
-                 'AN ARC-164 UHF','AN ARN-118 TACAN')]
+        rack = [bpy.data.objects[stem+key] for key in
+                ('Pedestal frame','Center pedestal','Card_sleeves' if stem else 'Pedestal breakers',
+                 'Rudder adjustment','AN ARC-164 UHF','AN ARN-118 TACAN','Intercom','Navigation mode')]
+        rack.append(bpy.data.objects['Sequence selector' if stem else 'Communication antenna'])
         for name in ('pitch','scale','cursor','bright','video','pers'):
             knob = controls[stem.lower()+'radar_'+name+'_knob']
             assert not trees[rack[0]][1].overlap(trees[knob][1]),knob.name
@@ -194,6 +195,10 @@ def inspect(out, quick=False):
                 end = 16 if start else -42 if 'gear_handle' in key else span
                 samples = 3 if quick else abs(end-start)
                 ignore = [o.parent.name] if o.parent and o.parent.type=='MESH' else []
+                if key.endswith('uhf_preset_chart_guard'):
+                    # The covered SET switch, tray, rolled lip, bearing and
+                    # pin have finite clearances even at the pivot itself.
+                    ignore = []
                 if 'canopy_lever' in key or 'rudder' in key:
                     ignore.append('SillFittings_'+s)
                 sweep(o,((j,rotation(o.matrix_world.translation,start+(end-start)*j/samples))

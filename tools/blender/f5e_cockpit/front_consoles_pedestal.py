@@ -28,6 +28,7 @@ from . import (
     MAIN_PANEL_BOTTOM_Z_M, MAIN_PANEL_Y_M, CONSOLE_LEFT_X_M, CONSOLE_RIGHT_X_M,
     CONSOLE_TOP_Z_M, CONSOLE_RAIL_WIDTH_M, PEDESTAL_ORIGIN_M,
 )
+from . import avionics as f2
 
 REPO = Path(__file__).resolve().parents[3]
 P02 = REPO / "prototypes/p02_f5e_gear_flap_panel/generate_f5e_gear_flap_panel.py"
@@ -217,32 +218,82 @@ def open_mounting_face(obj):
     bm.free()
 
 
-def installed_window(g, window):
+def rear_window_legend(g, window):
+    """Flanged vertical lightplate between the aft gear and altimeter."""
+    # The circular seating land follows the tapered outside of the ferrule.
+    # The two studs and the 5.5 mm flange reach the actual panel casting.
+    verts = []
+    for r,d in [(13,0),(12.34,5.5),(0,5.5),(0,0)]:
+        for a in np.arange(32)*g.tau/32:
+            u,v = cos(a),sin(a)
+            radius = r or min(13.71/max(abs(u),1e-6),31/max(abs(v),1e-6))
+            verts.append((radius*u,-d,radius*v))
+    g.mesh_part(window,'Rear mounting flange',(11,-6.5,-9),verts,
+                g.strip_faces(32,4)[:-2],g.SATIN)
+    g.mesh_part(window,'Rear flap legend',(11,-12.056,11.13),
+                [(a,0,b) for a,b in g.rect(23.1,5.35)],[(0,1,2,3)],g.INK,
+                uv=lambda face,p:g.FLAP.uv(10+p.x,7.8+p.z))
+    for z in (-26.4,26.4):
+        g.screw(window,(11,-12,z-9),g.FRONT,z,3.35)
+
+
+def installed_window(g, window, rear=False):
     """Seat the P-02 legend and drum directly on the tandem panel."""
     # The P-02 legend's back is 6.5 mm aft of its origin. Retain the
     # registration of its two fasteners and tile on the new mounting plane.
     window.location.y = MAIN_PANEL_Y_M + .0065
     shape = [(-24,-9),(-3,-9),(-2,-4),(1,1.2),(5,3.6),(10,4.3),
              (24,4.3),(24,21),(2,21),(-24,-2)]
-    legend = g.plate(window,"Clipped legend",(0,-9.25,0),shape,5.5,
-                     g.SATIN,1,g.FRONT,g.FLAP)
-    open_mounting_face(legend)
-    for x,z in g.FLAP_BOLTS:
-        g.screw(window,(x,-12,z),g.FRONT,x+z)
+    if rear:
+        rear_window_legend(g,window)
+    else:
+        legend = g.plate(window,"Clipped legend",(0,-9.25,0),shape,5.5,
+                         g.SATIN,1,g.FRONT,g.FLAP)
+        open_mounting_face(legend)
+        for x,z in g.FLAP_BOLTS:
+            g.screw(window,(x,-12,z),g.FRONT,x+z)
     # Return the lip over the 12.5 mm bore. The inner cone clears the
     # corners of the pentagon as the drum changes indication.
     g.turn(window,"Window ferrule",(11,-6.5,-9),
            [(13,0),(12.2,6.7),(11.5,7.6),(10.05,7.6),(10.05,6.7),
             (12.37,4.2),(12.37,0)],g.DARK,g.FRONT,32,bore=True)
-    for sign in (-1,1):
-        chord = [(u,sign*(10.05**2-u**2)**.5) for u in np.linspace(-8.85,8.85,17)]
-        g.plate(window,"Eyebrow",(11,-13.5,-9),chord,.9,g.CAP,.14,g.FRONT)
+    # A single rectangular mask seats against the shoulder of the round
+    # ferrule. Its rounded corners cover the journals through the eye box.
+    ring = []
+    for i in range(32):
+        a = i*g.tau/32
+        u,v = cos(a),sin(a)
+        reach = min(9.6,(8.84 if u>0 else 7.42)/max(1e-8,abs(u)),
+                    (5.62 if v>0 else 3.49)/max(1e-8,abs(v)))
+        ring.append((u,v,reach))
+    lands = [(u*(r if inner else 10.05),d,v*(r if inner else 10.05))
+             for inner,d in [(False,-.41),(True,-.41),(True,.41)] for u,v,r in ring]
+    g.mesh_part(window,'Flap drum mask',(11,-13.53,-9),lands,g.strip_faces(32,3)[:-2],g.CAP)
     rotor = g.control("flap_position_indicator",window,(11,-4.55,-9),axis="x",throw=288)
-    for index,word in enumerate(("UP","FXD","AUTO","FULL","Barber pole")):
-        basis = Matrix.Rotation(radians(72*(2-index)),3,"X") @ g.FRONT
-        g.plate(rotor,"Flap_drum "+word,basis.col[2]*6.25,g.rect(18,9.8),
-                .94,g.RUBBER,.14,basis,g.FACES,(0,(2-index)*12))
-    g.turn(rotor,"Spindle",g.ZERO,[(5.95,-9.7),(5.95,9.7)],g.RUBBER,g.SIDE)
+    if rear:
+        rotor.name = 'Rear_flap_position_indicator'
+        rotor['ocs_control_id'] = 'rear_flap_position_indicator'
+        rotor['ocs_seat_id'] = 1
+    rotor['ocs_legend'] = 'UP,FXD,AUTO,FULL,Barber pole'
+    # Fig 1-52. The flap fractions are airframe positions, not drum legends.
+    # A single pentagonal drum avoids five overlapping end plates.
+    verts = [(x,-7.96*cos(a),-7.96*sin(a)) for x in (-9,9)
+             for a in (radians(180-i*72) for i in range(5))]
+    def uv(face,point):
+        n = face.normal
+        if abs(n.x)>.5:
+            return None
+        i = round(g.atan2(-n.z,-n.y)/radians(72))
+        return g.FACES.uv(point.x,point.y*n.z-point.z*n.y+12*i)
+    wheel = g.mesh_part(rotor,'Indication drum',g.ZERO,verts,g.strip_faces(5,2),g.RUBBER,uv=uv)
+    wheel.data.materials.append(g.INK)
+    for face in wheel.data.polygons:
+        if abs(face.normal.x)<.5:
+            face.material_index = 1
+    g.turn(rotor,'Spindle',g.ZERO,[(1.28,-12.07),(1.28,12.07)],g.STEEL,g.SIDE,n=10)
+    for a,b in ((-12.53,-11.15),(11.15,12.53)):
+        g.turn(window,'Journal',(11,-4.55,-9),[(2.25,a),(2.25,b),(1.62,b),(1.62,a)],
+               g.DARK,g.SIDE,n=10,bore=True)
 
 
 def installed_gear_wheel(g,gear):
@@ -314,6 +365,12 @@ def build_quadrant(g):
         bpy.data.objects.remove(carrier,do_unlink=True)
         open_mounting_face(next(o for o in face.children if o.name=="Notched acrylic"))
         installed_window(g,window)
+        from . import DESIGN_EYE_REAR_M
+        from .front_main_panel import F2_FLAP_CENTER
+        x,z = F2_FLAP_CENTER
+        aft = g.pivot("Rear_flap_position_window_bezel",None,(x-11,0,z+9))
+        installed_window(g,aft,rear=True)
+        aft.location += Vector(DESIGN_EYE_REAR_M)
     else:
         g.flap_window(window)
     g.quadrant(power)
@@ -391,6 +448,21 @@ class Atlas:
         self.strips = dict(right=[0, 0, 738, 4096, 4.65], left=[738, 0, 1640, 4096, 5.75],
                            upper=[1640, 0, 4096, 1500, 6.5], center=[1640, 1500, 2780, 4096, 7.1],
                            lower=[2780, 1500, 4096, 4096, 7.1])
+        if g.tandem and name=='Console':
+            # Reuse the margins of the console sheet at native pitch. Packing
+            # the aft-only lighting and card inserts here also preserves room
+            # for the longer F-2 annunciator strip on the instructor sheet.
+            self.strips['right'][3] = 3560
+            self.strips['left'][3] = 3240
+            self.strips['lower'][3] = 3200
+            self.strips['upper'][2] = self.strips['lower'][2] = 3800
+            self.strips['cheek'] = [3800,0,4096,3200,7.1]
+            self.strips.update(aft_light=[738,3240,1640,4096,4.65],
+                               correction=[2780,3200,3836,3895,7.1],
+                               chart=[2780,3895,3836,4096,6.0],
+                               wheels=[3836,3200,4096,4096,8.0],
+                               button=[0,3560,336,4096,9.0],
+                               small=[336,3560,738,4096,8.0])
         self.slot = self.tile("lower", 12, 12, (86, 89, 93), .38, .68)
         s = self.slot
         s.relief_cut(np.maximum(abs(s.x)-3.7, abs(s.z)-.7), .95, .56)
@@ -406,16 +478,24 @@ class Atlas:
 
     def finish(self):
         map_atlas(self.g, self.name)
+        for obj,slot,group in getattr(self,'lighting',()):
+            ink = self.g.INK.copy()
+            ink.name = 'F-2 '+group+' legend plate'
+            ink['ocs_light_group'] = group
+            obj.data.materials[slot] = ink
         # Copies share the same three image resources. Each tile still has
         # its own material instance so clients can set emission independently.
         for obj in self.lenses:
             lens = self.g.INK.copy()
             lens.name = obj["ocs_control_id"] + "_LensMat"
-            lens["ocs_lens_rgb"] = [1.0, .38, .035]
+            light = f2.lens_color(obj.get("ocs_lens_color","amber"))
+            lens["ocs_lens_rgb"] = list(light)
             bs = self.g.shader(lens)
-            bs.inputs["Emission Color"].default_value = (1, .38, .035, 1)
+            bs.inputs["Emission Color"].default_value = (*light, 1)
             bs.inputs["Emission Strength"].default_value = .002
             obj.data.materials[1] = lens
+            if self.g.tandem:
+                obj["ocs_lens_material"] = lens.name
 
 
 def twist(degrees):
@@ -424,8 +504,10 @@ def twist(degrees):
 
 class Panel:
     """Physical face, legends and panel-local fittings batched into a rigid mesh."""
-    def __init__(self, atlas, strip, name, center, units, *, size=None, light=False, tilt=0):
+    def __init__(self, atlas, strip, name, center, units, *, size=None, light=False, tilt=0,
+                 fasteners=None):
         self.g = g = atlas.g
+        self.atlas = atlas
         self.root = g.pivot(name, None, center)
         self.root.rotation_euler.x = radians(tilt)
         self.light = light
@@ -440,12 +522,14 @@ class Panel:
                                              face_material=g.TUB if light else g.SATIN,
                                              backplate_material=g.TUB, parent=self.root)
         face.data.materials.append(g.INK)
+        if g.tandem and name=='Left vertical':
+            atlas.lighting = [(face,3,'armament')]
         face.data.update()
         for poly in face.data.polygons:
             if poly.normal.z > .999 and poly.center.z > .005:
                 poly.material_index = 3
         g.project(face, lambda f, v: t.uv(v.x, v.y) if f.material_index == 3 else None)
-        for x, y in studs:
+        for x, y in studs if fasteners is None else fasteners:
             a = 19*x+7*y
             g.turn(self.root, "Dzus", (x, y, -.14), [(4.75, 0), (4.7, .7), (4.1, 1.29)],
                    g.INK, twist(a), 8, tile=atlas.slot)
@@ -494,11 +578,21 @@ class Panel:
     def button(self, x, y, r=6, mat=None, height=6, key=None):
         g = self.g
         self.seat(x, y, r+1.6)
-        self.disc(x, y, r+1.7, 3, g.GRAPHITE)
-        cap = self.disc(x, y, r, height, mat or g.CAP, 2.8)
+        if g.tandem:
+            # The skirt enters the open body at all positions. A short land
+            # leaves the sleeve visible around the crown, even at full press.
+            n = 24 if r>10 else 14
+            g.turn(self.root,'Rolled lip',(x,y,0),
+                   [(r+1.7,0),(r+1.21,3),(r+.59,3),(r+.59,.16)],
+                   g.GRAPHITE,n=n,bore=True)
+            cap = self.disc(x,y,r,height,mat or g.CAP,2.8,n)
+        else:
+            self.disc(x, y, r+1.7, 3, g.GRAPHITE)
+            cap = self.disc(x, y, r, height, mat or g.CAP, 2.8)
         if key:
             press(cap, key)
         self.ring(x, y, r+2.8)
+        return cap
 
     def toggle(self, x, y, angle=15, tip=None, key=None, three=False, axis="x"):
         g = self.g
@@ -535,14 +629,15 @@ class Panel:
         radius, half_pin, n = 1.0, w/2 + 2.4, 9
         # Use the exposed shaft between the moving cheeks. The concealed
         # portions terminate in steel end faces sharing the ear's rim.
-        span = w/2 - wall
+        span = w/2+.22 if g.tandem else w/2-wall
         g.turn(self.root, "Hinge shaft", hinge, [(radius, -span), (radius, span)], g.STEEL, g.SIDE, n)
         arc = [(2.65*cos(a), 2.65*sin(a)) for a in np.linspace(0, radians(180), n-2)]
         outline = [(2.65, -height), *arc, (-2.65, -height)]
         ring = [(radius*cos(a), radius*sin(a)) for a in (radians(360*i/n) for i in range(-2, n-2))]
         for side in (-1, 1):
+            seat = w/2+.18 if g.tandem else w/2
             verts = [(side*x, y, z) for x, points in
-                     ((w/2, outline), (half_pin, outline), (half_pin, ring)) for y, z in points]
+                     ((seat, outline), (half_pin, outline), (half_pin, ring)) for y, z in points]
             ear = g.mesh_part(self.root, "Hinge ear", hinge, verts, g.strip_faces(n, 3), g.DARK)
             ear.data.materials.append(g.STEEL)
             for f in ear.data.polygons:
@@ -557,7 +652,7 @@ class Panel:
         w, length, high, wall, pin = (spec[k] for k in
             ("channel_width_mm", "channel_length_mm", "channel_height_closed_mm",
              "wall_thickness_mm", "hinge_pin_offset_z_mm"))
-        self.toggle(x, y, key=switch, three=three)
+        switch = self.toggle(x, y, key=switch, three=three)
         hinge = (x, y+length/2-3, pin)
         part = bind(g.pivot(key, self.root, hinge), key, "guard", "x", -spec["open_angle_deg"],
                     "0.0,1.0", "guard_cover_flip")
@@ -603,6 +698,7 @@ class Panel:
                 bm.free()
                 mesh.update()
         self.guard_hinge(hinge, w, wall)
+        return switch
 
     def bar_knob(self, x, y, angle=0, r=10.8, mat=None, key=None, span=120, stops=None):
         """Rounded cast bar with a dished skirt and a paint-filled groove."""
@@ -647,6 +743,7 @@ class Panel:
             if min(face.vertices) >= len(coords)-32:
                 face.use_smooth = False
                 face.material_index = int(min(face.vertices) >= len(coords)-16)
+        return parent
 
     def palm_casting(self, ctrl):
         """Loft transverse stations with the wheel well in the cage itself."""
@@ -818,8 +915,11 @@ class Panel:
                 11.76*size, paint, .86*size, basis)
         loc = Vector((x, y, size*15.94)) + basis.col[1]*(size*6.2)
         g.block(parent, "Index", loc, (size*1.35, size*11.5, .24), g.BONE, basis=basis)
+        return parent
 
     def gauge(self, x, y, radius, label):
+        if self.g.tandem:
+            return f2.oxygen_meter(self,x,y,radius,label)
         g = self.g
         self.seat(x, y, radius)
         g.collar(self.root, (x, y, 0), radius, radius-3, 5.4, g.DARK, n=32)
@@ -1069,64 +1169,71 @@ def consoles(atlas):
             p.box(0, -5, 4, 23, 7, 3, g.NICKEL, 1)
             p.finish()
             y -= 23*pitch  # mounting tray, original P-02 half-pitch offset
-            p = next_panel("Nose strut", 3)
-            p.toggle(27, 0, key="nose_strut_sw")
-            p.label("NOSE STRUT", -19, 0, 4)
-            p.label("EXTEND", 48, 5, 2.65)
-            p.label("RETRACT", 48, -5, 2.65)
-            p.finish()
-            p = next_panel("Radar console", 11)
-            p.label("RADAR", 33, 46.5, 3.2)
-            p.line(3, -47, 3, 47)
-            p.label("RANGE", 33, 40.5, 2.55)
-            p.bar_knob(33, 15, 0, 10.0, key="radar_range_knob", span=120, stops="0.0,0.3333,0.6667,1.0")
-            for a, txt in zip((60, 20, -20, -60), ("5", "10", "20", "40")):
-                v = twist(a).col[1]
-                p.line(33+v.x*12.5, 15+v.y*12.5, 33+v.x*15, 15+v.y*15, .85)
-                p.label(txt, 33+v.x*20.0, 15+v.y*19.0, 2.3)
-            p.bar_knob(33, -24, 0, 10.0, key="radar_mode_knob", span=120, stops="0.0,0.3333,0.6667,1.0")
-            for a, txt in zip((60, 20, -20, -60), ("OFF", "STBY", "OPER", "TEST")):
-                v = twist(a).col[1]
-                p.line(33+v.x*12.5, -24+v.y*12.5, 33+v.x*15, -24+v.y*15, .85)
-                p.label(txt, 33+v.x*21.5, -24+v.y*19.5, 2.25)
-            p.label("MODE", 33, -44.5, 2.65)
-            # Consolidation folds the stationary casting into the console
-            # while retaining the wheel, button and nested slew pivots.
-            p.box(-29, 0, 2.0, 56, 86, 4.0, g.RUBBER, 1.2)
-            p.palm_casting(g.pivot("Fixed palm rest", p.root, (-29, 0, 4.0)))
-            p.finish()
-            p = next_panel("Programmer", 8)
-            p.label("CHAFF", -38, 32, 3.3)
-            p.knob(-38, 4, 0, 8.8, key="ale40_chaff_knob", ticks=4, span=120, stops="0.0,0.3333,0.6667,1.0")
-            for a, txt in zip((60, 20, -20, -60), ("OFF", "SGL", "PRGM", "MULT")):
-                v = twist(a).col[1]
-                p.label(txt, -38+v.x*19.5, 4+v.y*19.0, 2.05)
-            p.label("00", -38, -21, 4.6)
-            p.line(-47, -27, -29, -27)
-            p.line(-17, -32, -17, 32)
-            p.label("FLARE", 3, 32, 3.3)
-            p.knob(3, 4, 0, 8.8, key="ale40_flare_knob", ticks=3, span=90, stops="0.0,0.5,1.0")
-            for a, txt in zip((45, 0, -45), ("OFF", "SGL", "PRGM")):
-                v = twist(a).col[1]
-                p.label(txt, 3+v.x*18.5, 4+v.y*18.5, 2.05)
-            p.label("00", 3, -21, 4.6)
-            p.line(-6, -27, 12, -27)
-            p.line(23, -32, 23, 32)
-            p.label("FLARE", 44, 30, 2.55)
-            p.label("JETT", 44, 24, 2.55)
-            p.cover(44, -6, "flare_jettison_guard", "flare_jettison_sw", hazard=True)
-            p.finish()
-            p = next_panel("Stability augmenter", 8)
-            p.label("DAMPER", -27, 29, 3.97)
-            p.label("RUDDER TRIM", 32, 29, 3.18)
-            p.toggle(-42, 4, key="pitch_damper_sw")
-            p.toggle(-14, 4, key="yaw_damper_sw")
-            p.label("PITCH", -42, -14)
-            p.label("YAW", -14, -14)
-            p.line(3, -29, 3, 30)
-            p.knob(32, 0, 0, 14, g.CAP, key="rudder_trim_knob", ticks=15)
-            p.label("L     0     R", 32, -25)
-            p.finish()
+            if g.tandem:
+                next_panel("Throttle apron",3,True).finish()
+                f2.maneuver(atlas)
+                f2.radar_controls(next_panel("Radar console",11))
+                f2.programmer(next_panel("Programmer",8))
+                f2.stability(next_panel("Stability augmenter",8))
+            else:
+                p = next_panel("Nose strut", 3)
+                p.toggle(27, 0, key="nose_strut_sw")
+                p.label("NOSE STRUT", -19, 0, 4)
+                p.label("EXTEND", 48, 5, 2.65)
+                p.label("RETRACT", 48, -5, 2.65)
+                p.finish()
+                p = next_panel("Radar console", 11)
+                p.label("RADAR", 33, 46.5, 3.2)
+                p.line(3, -47, 3, 47)
+                p.label("RANGE", 33, 40.5, 2.55)
+                p.bar_knob(33, 15, 0, 10.0, key="radar_range_knob", span=120, stops="0.0,0.3333,0.6667,1.0")
+                for a, txt in zip((60, 20, -20, -60), ("5", "10", "20", "40")):
+                    v = twist(a).col[1]
+                    p.line(33+v.x*12.5, 15+v.y*12.5, 33+v.x*15, 15+v.y*15, .85)
+                    p.label(txt, 33+v.x*20.0, 15+v.y*19.0, 2.3)
+                p.bar_knob(33, -24, 0, 10.0, key="radar_mode_knob", span=120, stops="0.0,0.3333,0.6667,1.0")
+                for a, txt in zip((60, 20, -20, -60), ("OFF", "STBY", "OPER", "TEST")):
+                    v = twist(a).col[1]
+                    p.line(33+v.x*12.5, -24+v.y*12.5, 33+v.x*15, -24+v.y*15, .85)
+                    p.label(txt, 33+v.x*21.5, -24+v.y*19.5, 2.25)
+                p.label("MODE", 33, -44.5, 2.65)
+                # Consolidation folds the stationary casting into the console
+                # while retaining the wheel, button and nested slew pivots.
+                p.box(-29, 0, 2.0, 56, 86, 4.0, g.RUBBER, 1.2)
+                p.palm_casting(g.pivot("Fixed palm rest", p.root, (-29, 0, 4.0)))
+                p.finish()
+                p = next_panel("Programmer", 8)
+                p.label("CHAFF", -38, 32, 3.3)
+                p.knob(-38, 4, 0, 8.8, key="ale40_chaff_knob", ticks=4, span=120, stops="0.0,0.3333,0.6667,1.0")
+                for a, txt in zip((60, 20, -20, -60), ("OFF", "SGL", "PRGM", "MULT")):
+                    v = twist(a).col[1]
+                    p.label(txt, -38+v.x*19.5, 4+v.y*19.0, 2.05)
+                p.label("00", -38, -21, 4.6)
+                p.line(-47, -27, -29, -27)
+                p.line(-17, -32, -17, 32)
+                p.label("FLARE", 3, 32, 3.3)
+                p.knob(3, 4, 0, 8.8, key="ale40_flare_knob", ticks=3, span=90, stops="0.0,0.5,1.0")
+                for a, txt in zip((45, 0, -45), ("OFF", "SGL", "PRGM")):
+                    v = twist(a).col[1]
+                    p.label(txt, 3+v.x*18.5, 4+v.y*18.5, 2.05)
+                p.label("00", 3, -21, 4.6)
+                p.line(-6, -27, 12, -27)
+                p.line(23, -32, 23, 32)
+                p.label("FLARE", 44, 30, 2.55)
+                p.label("JETT", 44, 24, 2.55)
+                p.cover(44, -6, "flare_jettison_guard", "flare_jettison_sw", hazard=True)
+                p.finish()
+                p = next_panel("Stability augmenter", 8)
+                p.label("DAMPER", -27, 29, 3.97)
+                p.label("RUDDER TRIM", 32, 29, 3.18)
+                p.toggle(-42, 4, key="pitch_damper_sw")
+                p.toggle(-14, 4, key="yaw_damper_sw")
+                p.label("PITCH", -42, -14)
+                p.label("YAW", -14, -14)
+                p.line(3, -29, 3, 30)
+                p.knob(32, 0, 0, 14, g.CAP, key="rudder_trim_knob", ticks=15)
+                p.label("L     0     R", 32, -25)
+                p.finish()
             next_panel("Blanking plate", 5, True).finish()
             p = next_panel("Anti G test", 6)
             p.button(0, 3, 9, g.BONE, key="anti_g_test_btn")
@@ -1135,72 +1242,84 @@ def consoles(atlas):
             breakers(next_panel("Left breakers", 10), "28 VOLT DC", 3, 5)
         else:
             oxygen_regulator(next_panel("Oxygen regulator", 9), well)
-            p = next_panel("Caution lights", 8)
-            p.label("CAUTION", -42, 28, 3.75)
-            p.label("LAMP TEST", 17, 28)
-            p.button(45, 28, 4.4, g.BONE, 4.4, key="caution_lamp_test_btn")
-            legends = ("L GEN", "R GEN", "L FUEL", "R FUEL", "OXY LOW", "CANOPY", "HYD 1", "HYD 2",
-                       "L OIL", "R OIL", "FLAPS", "TRIM", "PITCH", "YAW", "CABIN", "ICE",
-                       "L INLET", "R INLET", "FUEL", "DC BUS")
-            for j, text in enumerate(legends):
-                u, v = (j%4-1.5)*30, 14.5-(j//4)*10.65
-                t = p.t
-                d = np.maximum(abs(t.x-u)-14.45, abs(t.z-v)-4.95)
-                t.relief_cut(abs(d)-.32)
-                t.color[d < 0] = (44, 38, 29)
-                p.label(text, u, v, 2.67)
-                t.mask[d < 0] *= .47
-                key = "caution_lamp_"+text.lower().replace(" ", "_")
-                lens = g.plate(p.root, key, (u, v, .85), g.rect(29.05, 10.05), 1.7,
-                               g.CAP, .36, tile=t, offset=(u, v))
-                bind(lens, key, "indicator_lamp", "z", 0, "0.0,1.0", "silent_lamp")
-                atlas.lenses.append(lens)
-            p.finish()
-            p = next_panel("IFF SIF", 14)
-            p.label("IFF / SIF", 0, 57, 4.25)
-            for u in (-44, 0, 44):
-                p.knob(u, 33, u+30, 10.3, g.CAP, key=f"iff_selector_{u//44+2}", ticks=7,
-                       stops="0.0,0.17,0.33,0.5,0.67,0.83,1.0")
-            p.line(-58, 13, 58, 13)
-            for i, u in enumerate(range(-50, 51, 20)):
-                title = ("M1", "M2", "M3", "C", "TEST", "MON")[i]
-                p.toggle(u, -6, key="iff_"+title.lower()+"_sw")
-                p.label(title, u, 7, 2.6)
-            for i in range(6):
-                u = (i-2.5)*15
-                p.label("102400"[i], u, -31, 6.3)
-                key = f"iff_digit_wheel_{i+1}"
-                wheel = g.turn(p.root, key, (u, -45, 0), [(6.3, -5), (6.3, 5)], g.GRAPHITE,
-                               g.SIDE, 20, tooth=.84)
-                bind(wheel, key, "rotary", "x", 315, "0.0,0.143,0.286,0.429,0.571,0.714,0.857,1.0",
-                     "rotary_detent")
-            p.label("MODE 1           MODE 3/A", 0, -58, 2.65)
-            p.finish()
-            p = next_panel("Compass", 5)
-            p.toggle(-42, 0, key="compass_mode_sw", three=True)
-            p.label("COMPASS", -12, 7)
-            p.label("DIR GYRO", -12, -3, 2.6)
-            p.label("MAG", -12, -10, 2.6)
-            p.line(6, -16, 6, 16)
-            p.button(25, 0, 6, key="fuel_oxygen_gauge_test_btn")
-            p.label("FUEL", 47, 6, 2.6)
-            p.label("OXY", 47, 0, 2.6)
-            p.label("TEST", 47, -6, 2.6)
-            p.finish()
-            p = next_panel("Lighting", 18)
-            p.label("LIGHTING CONTROL", 0, 75, 4.45)
-            p.line(-57, 66, 57, 66)
-            for i, label in enumerate(("FLOOD", "FLT INSTR", "NAV", "INTERIOR", "ENG INSTR",
-                                       "FORMATION", "WARNING", "CONSOLE", "BEACON")):
-                u, v = (i%3-1)*41, 46-(i//3)*48
-                key = "lighting_"+label.lower().replace(" ", "_")
-                if i in (3, 6, 8):
-                    p.toggle(u, v, key=key+"_sw")
-                else:
-                    p.knob(u, v, (i*41)%119-64, 10.7, key=key+"_knob", ticks=9)
-                p.label(label, u, v-20, 3.1)
-            p.line(21, -74, 21, 63)
-            p.finish()
+            if g.tandem:
+                f2.caution_matrix(next_panel("Caution lights",8))
+                f2.iff(next_panel("IFF SIF",14))
+                f2.compass_block(next_panel("Compass",5))
+                f2.oxygen_test(atlas)
+                f2.transfer(next_panel("Transfer",3))
+                p = next_panel("Lighting",18)
+                f2.lighting(p)
+                x0,y0,z0 = p.root.location/MM
+                p = Panel(atlas,"aft_light","Rear_Lighting",(x0,y0+22*pitch,z0),18)
+                f2.lighting(p,True)
+            else:
+                p = next_panel("Caution lights", 8)
+                p.label("CAUTION", -42, 28, 3.75)
+                p.label("LAMP TEST", 17, 28)
+                p.button(45, 28, 4.4, g.BONE, 4.4, key="caution_lamp_test_btn")
+                legends = ("L GEN", "R GEN", "L FUEL", "R FUEL", "OXY LOW", "CANOPY", "HYD 1", "HYD 2",
+                           "L OIL", "R OIL", "FLAPS", "TRIM", "PITCH", "YAW", "CABIN", "ICE",
+                           "L INLET", "R INLET", "FUEL", "DC BUS")
+                for j, text in enumerate(legends):
+                    u, v = (j%4-1.5)*30, 14.5-(j//4)*10.65
+                    t = p.t
+                    d = np.maximum(abs(t.x-u)-14.45, abs(t.z-v)-4.95)
+                    t.relief_cut(abs(d)-.32)
+                    t.color[d < 0] = (44, 38, 29)
+                    p.label(text, u, v, 2.67)
+                    t.mask[d < 0] *= .47
+                    key = "caution_lamp_"+text.lower().replace(" ", "_")
+                    lens = g.plate(p.root, key, (u, v, .85), g.rect(29.05, 10.05), 1.7,
+                                   g.CAP, .36, tile=t, offset=(u, v))
+                    bind(lens, key, "indicator_lamp", "z", 0, "0.0,1.0", "silent_lamp")
+                    atlas.lenses.append(lens)
+                p.finish()
+                p = next_panel("IFF SIF", 14)
+                p.label("IFF / SIF", 0, 57, 4.25)
+                for u in (-44, 0, 44):
+                    p.knob(u, 33, u+30, 10.3, g.CAP, key=f"iff_selector_{u//44+2}", ticks=7,
+                           stops="0.0,0.17,0.33,0.5,0.67,0.83,1.0")
+                p.line(-58, 13, 58, 13)
+                for i, u in enumerate(range(-50, 51, 20)):
+                    title = ("M1", "M2", "M3", "C", "TEST", "MON")[i]
+                    p.toggle(u, -6, key="iff_"+title.lower()+"_sw")
+                    p.label(title, u, 7, 2.6)
+                for i in range(6):
+                    u = (i-2.5)*15
+                    p.label("102400"[i], u, -31, 6.3)
+                    key = f"iff_digit_wheel_{i+1}"
+                    wheel = g.turn(p.root, key, (u, -45, 0), [(6.3, -5), (6.3, 5)], g.GRAPHITE,
+                                   g.SIDE, 20, tooth=.84)
+                    bind(wheel, key, "rotary", "x", 315, "0.0,0.143,0.286,0.429,0.571,0.714,0.857,1.0",
+                         "rotary_detent")
+                p.label("MODE 1           MODE 3/A", 0, -58, 2.65)
+                p.finish()
+                p = next_panel("Compass", 5)
+                p.toggle(-42, 0, key="compass_mode_sw", three=True)
+                p.label("COMPASS", -12, 7)
+                p.label("DIR GYRO", -12, -3, 2.6)
+                p.label("MAG", -12, -10, 2.6)
+                p.line(6, -16, 6, 16)
+                p.button(25, 0, 6, key="fuel_oxygen_gauge_test_btn")
+                p.label("FUEL", 47, 6, 2.6)
+                p.label("OXY", 47, 0, 2.6)
+                p.label("TEST", 47, -6, 2.6)
+                p.finish()
+                p = next_panel("Lighting", 18)
+                p.label("LIGHTING CONTROL", 0, 75, 4.45)
+                p.line(-57, 66, 57, 66)
+                for i, label in enumerate(("FLOOD", "FLT INSTR", "NAV", "INTERIOR", "ENG INSTR",
+                                           "FORMATION", "WARNING", "CONSOLE", "BEACON")):
+                    u, v = (i%3-1)*41, 46-(i//3)*48
+                    key = "lighting_"+label.lower().replace(" ", "_")
+                    if i in (3, 6, 8):
+                        p.toggle(u, v, key=key+"_sw")
+                    else:
+                        p.knob(u, v, (i*41)%119-64, 10.7, key=key+"_knob", ticks=9)
+                    p.label(label, u, v-20, 3.1)
+                p.line(21, -74, 21, 63)
+                p.finish()
             p = next_panel("Map case", 13, True)
             for u in (-52, 52):
                 p.box(u, 0, 2, 6, 108, 5, g.TUB, 1.7)
@@ -1210,7 +1329,8 @@ def consoles(atlas):
             p.label("MAP CASE", 0, -26, 7)
             p.label("NO STEP", 0, -46, 5)
             p.finish()
-            next_panel("Service cover", 3, True).finish()
+            if not g.tandem:
+                next_panel("Service cover", 3, True).finish()
             breakers(next_panel("Right breakers", 8), "115 / 200 V AC", 2, 4)
         assert abs(front-y-length) < .001
 
@@ -1267,115 +1387,127 @@ def vertical_panels(atlas):
                 22, g.TUB, 2.2, g.FRONT)
         g.screw(shell, (side*352, 7, -213), g.FRONT)
     p = Panel(atlas, "upper", "Left vertical", (-239, y, z-55), 0, size=(326, 106), tilt=90)
-    p.line(-114, 45, -114, -42)
-    p.label("LG DOWN", -136, 42, 2.75)
-    p.disc(-136, 21, 9.5, 10, g.GRAPHITE)
-    release = press(g.pivot("Alternate gear pull", p.root, (-136, 21, 10)),
-                    "alternate_gear_handle", "gear_handle_clunk", 10)
-    g.turn(release, "Stem", (0, 0, 0), [(3.6, -9), (3.6, 5)], g.STEEL, n=12)
-    g.block(release, "Handle", (0, 0, 5), (12, 30, 9), g.GOLD, 2.0, twist(-14))
-    p.label("MSL VOL", -136, -6, 2.55)
-    p.label("INC", -136, -13, 2.15)
-    msl_vol = g.turn(p.root, "missile_volume_knob", (-136, -29, 0),
-                     [(10.2, 0), (10.2, 3.2), (8.2, 4.0), (8.2, 13.5), (7.5, 14.2)], g.TUB, n=20, tooth=.48)
-    bind(msl_vol, "missile_volume_knob", "rotary", "z", 250.0, "0.0,1.0", "rotary_smooth")
-    p.label("INTERVAL", -93, 40, 2.8)
-    p.label(".06", -93, 33, 2.25)
-    p.label(".10", -79, 19, 2.25)
-    p.label(".14", -93, 5, 2.25)
-    p.toggle(-93, 19, key="armt_interval_sw", three=True)
-    p.label("BOMBS ARM", -58, 42, 2.7)
-    p.label("NOSE", -58, 34, 2.2)
-    p.label("TAIL", -58, 4, 2.2)
-    p.toggle(-58, 19, tip=g.BONE, key="bombs_arm_sw", three=True)
-    p.line(-39, 46, -39, -8)
-    p.cover(-22, 18, "master_arm_guard", "master_arm_sw", three=True, arrow=True)
-    for j, text in enumerate(("GUNS MSL", "& CAMR", "OFF", "CAMR ONLY")):
-        p.label(text, 5, (38, 33, 19, 3)[j], 2.68)
-    p.line(23, 46, 23, -8)
-    p.label("EXTERNAL STORES", 62, 43, 2.75)
-    p.label("SAFE", 62, 35, 2.3)
-    p.label("BOMB", 44, 29, 2.2)
-    p.label("RIPL", 38, 17, 2.2)
-    p.label("RKT", 82, 29, 2.2)
-    p.knob(62, 16, 0, 12.5, key="external_stores_knob", ticks=4, span=150, stops="0.0,0.3333,0.6667,1.0")
-    p.line(100, 46, 100, -42)
-    p.label("EMER ALL JETT", 130, 44, 2.65)
-    p.t.stripe(130, 18, 43, 41, 12, g.YELLOW)
-    p.button(130, 18, 14, g.GOLD, 9, key="emer_all_jett_btn")
-    g.collar(p.root, (116, -27, 0), 11.2, 9.2, 9.5, g.RED, n=20)
-    p.button(116, -27, 6.2, g.RED, 6.0, key="select_jett_btn")
-    p.toggle(142, -27, key="select_jett_sw", three=True)
-    p.label("SELECT JETT", 128, -9, 2.55)
-    p.label("ALL", 142, -45, 2.2)
-    p.line(-105, -10, 91, -10)
-    p.line(-23, -10, -12, -3)
-    p.line(-12, -3, -1, -10)
-    for i in range(7):
-        u = -96+i*29
-        p.toggle(u, -28, tip=g.GOLD if i in (0, 3, 6) else None, key=f"armt_pos_{i+1}_sw")
-        p.line(u, -9, u, -14)
-        p.label("OFF", u, -40, 2.05)
-    p.label("ARMT POSITION SELECT", -9, -47, 2.65)
-    p.finish()
+    if g.tandem:
+        f2.armament(p)
+    else:
+        p.line(-114, 45, -114, -42)
+        p.label("LG DOWN", -136, 42, 2.75)
+        p.disc(-136, 21, 9.5, 10, g.GRAPHITE)
+        release = press(g.pivot("Alternate gear pull", p.root, (-136, 21, 10)),
+                        "alternate_gear_handle", "gear_handle_clunk", 10)
+        g.turn(release, "Stem", (0, 0, 0), [(3.6, -9), (3.6, 5)], g.STEEL, n=12)
+        g.block(release, "Handle", (0, 0, 5), (12, 30, 9), g.GOLD, 2.0, twist(-14))
+        p.label("MSL VOL", -136, -6, 2.55)
+        p.label("INC", -136, -13, 2.15)
+        msl_vol = g.turn(p.root, "missile_volume_knob", (-136, -29, 0),
+                         [(10.2, 0), (10.2, 3.2), (8.2, 4.0), (8.2, 13.5), (7.5, 14.2)], g.TUB, n=20, tooth=.48)
+        bind(msl_vol, "missile_volume_knob", "rotary", "z", 250.0, "0.0,1.0", "rotary_smooth")
+        p.label("INTERVAL", -93, 40, 2.8)
+        p.label(".06", -93, 33, 2.25)
+        p.label(".10", -79, 19, 2.25)
+        p.label(".14", -93, 5, 2.25)
+        p.toggle(-93, 19, key="armt_interval_sw", three=True)
+        p.label("BOMBS ARM", -58, 42, 2.7)
+        p.label("NOSE", -58, 34, 2.2)
+        p.label("TAIL", -58, 4, 2.2)
+        p.toggle(-58, 19, tip=g.BONE, key="bombs_arm_sw", three=True)
+        p.line(-39, 46, -39, -8)
+        p.cover(-22, 18, "master_arm_guard", "master_arm_sw", three=True, arrow=True)
+        for j, text in enumerate(("GUNS MSL", "& CAMR", "OFF", "CAMR ONLY")):
+            p.label(text, 5, (38, 33, 19, 3)[j], 2.68)
+        p.line(23, 46, 23, -8)
+        p.label("EXTERNAL STORES", 62, 43, 2.75)
+        p.label("SAFE", 62, 35, 2.3)
+        p.label("BOMB", 44, 29, 2.2)
+        p.label("RIPL", 38, 17, 2.2)
+        p.label("RKT", 82, 29, 2.2)
+        p.knob(62, 16, 0, 12.5, key="external_stores_knob", ticks=4, span=150, stops="0.0,0.3333,0.6667,1.0")
+        p.line(100, 46, 100, -42)
+        p.label("EMER ALL JETT", 130, 44, 2.65)
+        p.t.stripe(130, 18, 43, 41, 12, g.YELLOW)
+        p.button(130, 18, 14, g.GOLD, 9, key="emer_all_jett_btn")
+        g.collar(p.root, (116, -27, 0), 11.2, 9.2, 9.5, g.RED, n=20)
+        p.button(116, -27, 6.2, g.RED, 6.0, key="select_jett_btn")
+        p.toggle(142, -27, key="select_jett_sw", three=True)
+        p.label("SELECT JETT", 128, -9, 2.55)
+        p.label("ALL", 142, -45, 2.2)
+        p.line(-105, -10, 91, -10)
+        p.line(-23, -10, -12, -3)
+        p.line(-12, -3, -1, -10)
+        for i in range(7):
+            u = -96+i*29
+            p.toggle(u, -28, tip=g.GOLD if i in (0, 3, 6) else None, key=f"armt_pos_{i+1}_sw")
+            p.line(u, -9, u, -14)
+            p.label("OFF", u, -40, 2.05)
+        p.label("ARMT POSITION SELECT", -9, -47, 2.65)
+        p.finish()
     p = Panel(atlas, "lower", "Engine start", (-349, y, z-158.5), 0, size=(140, 99), tilt=90)
-    # Center the bat between the two fuel guard sweep envelopes.
-    p.label("LDG & TAXI", -35, 40, 2.9)
-    p.toggle(-35, 25, key="landing_taxi_light_sw", three=True)
-    p.label("ENGINE START", 21, 41)
-    for i, text in ((1, "L"), (41, "R")):
-        p.button(i, 19, 9, key="engine_start_"+text.lower()+"_btn")
-        p.label(text, i-14, 29)
-    p.line(-63, 3, 60, 3)
-    for i, side in ((-49, "l"), (-21, "r")):
-        p.cover(i, -21, "fuel_shutoff_"+side+"_guard", "fuel_shutoff_"+side+"_sw")
-        p.label(side, i, 7, 2.9)
-    p.label("FUEL SHUTOFF", -35, 12, 2.65)
-    p.label("ARMT LIGHT", 28, -5)
-    p.knob(28, -26, -36, key="armt_light_knob", ticks=7)
-    p.finish()
+    if g.tandem:
+        f2.engine_start(p)
+    else:
+        # Center the bat between the two fuel guard sweep envelopes.
+        p.label("LDG & TAXI", -35, 40, 2.9)
+        p.toggle(-35, 25, key="landing_taxi_light_sw", three=True)
+        p.label("ENGINE START", 21, 41)
+        for i, text in ((1, "L"), (41, "R")):
+            p.button(i, 19, 9, key="engine_start_"+text.lower()+"_btn")
+            p.label(text, i-14, 29)
+        p.line(-63, 3, 60, 3)
+        for i, side in ((-49, "l"), (-21, "r")):
+            p.cover(i, -21, "fuel_shutoff_"+side+"_guard", "fuel_shutoff_"+side+"_sw")
+            p.label(side, i, 7, 2.9)
+        p.label("FUEL SHUTOFF", -35, 12, 2.65)
+        p.label("ARMT LIGHT", 28, -5)
+        p.knob(28, -26, -36, key="armt_light_knob", ticks=7)
+        p.finish()
 
     p = Panel(atlas, "upper", "Right vertical", (239, y, z-55), 0, size=(326, 106), tilt=90)
-    p.label("CABIN PRESS", -116.5, 43)
-    cabin_y = 4.5
-    p.cover(-143, cabin_y, "cabin_press_guard", "cabin_press_ram_dump_sw", three=True)
-    for v, label in ((14, "RAM"), (9.5, "DUMP"), (0, "NORMAL"), (-8, "DEFOG"), (-12.5, "ONLY")):
-        p.label(label, -121, cabin_y+v, 2.52)
-    p.label("CABIN TEMP", -76, 43)
-    p.toggle(-99, 20, key="cabin_temp_sw", three=True)
-    p.label("AUTO", -99, 35, 2.57)
-    p.label("MAN", -99, 6, 2.57)
-    p.knob(-62, 18, 32, 12, key="cabin_temp_knob", ticks=7)
-    p.label("COLD", -78, 4, 2.48)
-    p.label("HOT", -45, 4, 2.48)
-    p.knob(-120, -27, 45, 11, key="canopy_defog_knob", ticks=7)
-    p.label("CANOPY DEFOG", -120, -46, 2.7)
-    p.line(-35, 48, -35, -47)
-    for u, text in ((-87, "PITOT"), (-54, "ENGINE")):
-        p.label(text, u, -11, 2.84)
-        p.toggle(u, -25, key=text.lower()+"_heat_sw")
-    p.label("ANTI-ICE", -70, -45, 2.8)
-    p.label("EXT FUEL", 10, 44)
-    p.line(-34, 6, 149, 6)
-    for u, text, key in ((-9, "CL", "ext_fuel_center"), (31, "PYLONS", "ext_fuel_pylons"),
-                         (111, "AUTO BAL", "fuel_auto_balance")):
-        p.toggle(u, 22, key=key+"_sw")
-        p.label(text, u, 36, 2.6)
-        p.label("OFF", u, 10, 2.35)
-    p.label("INT FUEL", 32, -2)
-    for u, text, key in ((-9, "L BOOST PUMP", "fuel_boost_l"), (33, "CROSSFEED", "crossfeed"),
-                         (75, "R BOOST PUMP", "fuel_boost_r")):
-        p.toggle(u, -21, key=key+"_sw")
-        p.label(text, u, -38, 2.6)
-    p.label("CANOPY JETTISON", 126, -2, 2.8)
-    canopy_pull(p,atlas,126,-26,"canopy_jettison_handle")
-    p.finish()
+    if g.tandem:
+        f2.right_vertical(p)
+    else:
+        p.label("CABIN PRESS", -116.5, 43)
+        cabin_y = 4.5
+        p.cover(-143, cabin_y, "cabin_press_guard", "cabin_press_ram_dump_sw", three=True)
+        for v, label in ((14, "RAM"), (9.5, "DUMP"), (0, "NORMAL"), (-8, "DEFOG"), (-12.5, "ONLY")):
+            p.label(label, -121, cabin_y+v, 2.52)
+        p.label("CABIN TEMP", -76, 43)
+        p.toggle(-99, 20, key="cabin_temp_sw", three=True)
+        p.label("AUTO", -99, 35, 2.57)
+        p.label("MAN", -99, 6, 2.57)
+        p.knob(-62, 18, 32, 12, key="cabin_temp_knob", ticks=7)
+        p.label("COLD", -78, 4, 2.48)
+        p.label("HOT", -45, 4, 2.48)
+        p.knob(-120, -27, 45, 11, key="canopy_defog_knob", ticks=7)
+        p.label("CANOPY DEFOG", -120, -46, 2.7)
+        p.line(-35, 48, -35, -47)
+        for u, text in ((-87, "PITOT"), (-54, "ENGINE")):
+            p.label(text, u, -11, 2.84)
+            p.toggle(u, -25, key=text.lower()+"_heat_sw")
+        p.label("ANTI-ICE", -70, -45, 2.8)
+        p.label("EXT FUEL", 10, 44)
+        p.line(-34, 6, 149, 6)
+        for u, text, key in ((-9, "CL", "ext_fuel_center"), (31, "PYLONS", "ext_fuel_pylons"),
+                             (111, "AUTO BAL", "fuel_auto_balance")):
+            p.toggle(u, 22, key=key+"_sw")
+            p.label(text, u, 36, 2.6)
+            p.label("OFF", u, 10, 2.35)
+        p.label("INT FUEL", 32, -2)
+        for u, text, key in ((-9, "L BOOST PUMP", "fuel_boost_l"), (33, "CROSSFEED", "crossfeed"),
+                             (75, "R BOOST PUMP", "fuel_boost_r")):
+            p.toggle(u, -21, key=key+"_sw")
+            p.label(text, u, -38, 2.6)
+        p.label("CANOPY JETTISON", 126, -2, 2.8)
+        canopy_pull(p,atlas,126,-26,"canopy_jettison_handle")
+        p.finish()
     p = Panel(atlas, "lower", "Generators and oxygen", (349, y, z-158.5), 0, size=(140, 99), tilt=90)
-    p.toggle(-38, 18, key="batt_master_sw")
-    p.label("BATT", -38, 36, 4.2)
-    for u, text in ((-52, "L GEN"), (-22, "R GEN")):
-        p.toggle(u, -19, key="generator_"+text[0].lower()+"_sw", three=True)
-        p.label(text, u, -4, 3.68)
+    if g.tandem:
+        f2.generator_switches(p)
+    else:
+        p.toggle(-38, 18, key="batt_master_sw")
+        p.label("BATT", -38, 36, 4.2)
+        for u, text in ((-52, "L GEN"), (-22, "R GEN")):
+            p.toggle(u, -19, key="generator_"+text[0].lower()+"_sw", three=True)
+            p.label(text, u, -4, 3.68)
     dial = g.STD["instruments_ms33638"]["two_inch_secondary_2ati"]
     radius = dial["panel_cutout_diameter_mm"]/2
     assert np.hypot(43-19,29+19)-radius-18 >= 5
@@ -1441,83 +1573,88 @@ def pedestal(atlas):
         location = origin + local.col[1]*(y+units*pitch/2)
         return Panel(atlas, "center", name, location, units, tilt=angle, light=light)
 
-    p = row("AN ARC-164 UHF", 12)
-    p.label("AN/ARC-164 UHF", -23, 49, 3.6)
-    p.label("PRESET", 30, 49, 2.88)
-    p.label("CHAN", 48, 28, 2.9)
-    p.knob(48, 8, -30, 9, key="uhf_channel_knob",
-           stops=",".join(f"{i/19:.4f}" for i in range(20)))
-    # Individual cylindrical drum windows with a shared engraved texture.
-    # Arc length across the cylinder keeps the numbers evenly spaced.
-    for i, digit in enumerate("25100"):
-        u = -45+i*14
-        p.box(u, 33, 2.2, 13.9, 23, 4.4, g.GRAPHITE, .48)
-        p.box(u, 33, 4.5, 12.3, 21, 1.2, g.RUBBER)
-        for side in (-1, 1):
-            p.box(u, 33+side*8, 7.4, 13.85, 5.5, 3.6, g.DARK, .45)
-        tile = atlas.tile("lower", 13, 23, (226, 219, 195), .45)
-        tile.legend(digit, 0, 0, 6.65)
-        tile.bake(ink=(23, 24, 27), grain=0)
-        verts = [(x, 16*sin(a), 16*cos(a)) for a in np.linspace(-.65, .65, 11) for x in (-5.5, 5.5)]
-        faces = [(k, k+1, k+3, k+2) for k in range(0, 20, 2)]
-        drum = g.mesh_part(p.root, "Tuning drum", (u, 33, -7.6), verts, faces, g.INK, smooth=True,
-                           uv=lambda f, v: tile.uv(v.x, 16*g.atan2(v.y, v.z)))
-        if drum.data.polygons[0].normal.z < 0:
-            drum.data.flip_normals()
-        p.knob(u, 9, 12, 5.6, g.TUB, key=f"uhf_tuning_{i+1}_knob", span=324,
-               stops=",".join(f"{k/9:.4f}" for k in range(10)))
-    p.label("04", 30, 36, 6.2)
-    p.ring(30, 36, 9)
-    p.label("MHZ", -17, -3, 2.4)
-    p.line(-58, -8, 57, -8)
-    p.knob(-40, -33, 0, key="uhf_function_knob")
-    for a, text in zip((60, 20, -20, -60), ("OFF", "MAIN", "BOTH", "ADF")):
-        v = twist(a).col[1]
-        p.line(-40+v.x*14, -33+v.y*14, -40+v.x*17, -33+v.y*17, .9)
-        p.label(text, -40+v.x*23, -33+v.y*21, 2.54)
-    p.button(-16, -40, 4.3, key="uhf_tone_btn")
-    p.label("TONE", -16, -51, 2.6)
-    p.knob(-3, -22, 28, 7.5, g.CAP, key="uhf_volume_knob")
-    p.label("VOL", -3, -12, 2.6)
-    p.toggle(12, -37, key="uhf_squelch_sw", axis="y")
-    p.label("OFF", 3, -46, 2.4)
-    p.label("ON", 21, -46, 2.4)
-    p.label("SQUELCH", 12, -51, 2.6)
-    p.knob(41, -36, 0, 10.5, key="uhf_freq_mode_knob", span=100, stops="0.0,0.5,1.0")
-    for a, text in zip((50, 0, -50), ("MANUAL", "PRESET", "GUARD")):
-        v = twist(a).col[1]
-        p.line(41+v.x*13, -36+v.y*13, 41+v.x*16, -36+v.y*16, .9)
-        p.label(text, 41+v.x*20, -36+v.y*22, 2.46)
-    p.finish()
-    p = row("AN ARN-118 TACAN", 7)
-    p.label("AN/ARN-118 TACAN", -32, 24, 3.2)
-    p.label("0 8 3 X", -32, 9, 6.5)
-    for x, v, w, h in ((-32, 17, 56, 2), (-32, 1, 56, 2), (-59, 9, 2, 16), (-5, 9, 2, 16)):
-        p.box(x, v, 1.5, w, h, 3, g.GRAPHITE)
-    for u in (-48, -16):
-        p.knob(u, -16, u, 7.6, key="tacan_channel_"+("tens" if u == -48 else "units"),
-               span=324, stops=",".join(f"{k/9:.4f}" for k in range(10)))
-    p.label("CHAN", -32, -4.3, 2.55)
-    p.button(-32, -16, 4, key="tacan_test_btn")
-    p.label("TEST", -32, -27, 2.6)
-    p.toggle(7, 12, key="tacan_band_sw")
-    p.label("X", 18, 18, 2.8)
-    p.label("Y", 18, 6, 2.8)
-    p.knob(31, 18, -60, 7, g.CAP, key="tacan_volume_knob")
-    p.label("VOL", 46, 18, 2.7)
-    p.knob(39, -16, 0, 10, key="tacan_mode_knob", span=120, stops="0.0,0.33,0.67,1.0")
-    for a, text in zip((60, 20, -20, -60), ("OFF", "REC", "T/R", "A/A")):
-        v = twist(a).col[1]
-        p.line(39+v.x*12, -16+v.y*12, 39+v.x*15, -16+v.y*15, .9)
-        p.label(text, 39+v.x*20, -16+v.y*20, 2.55)
-    p.finish()
-    p = row("Transfer", 3)
-    p.label("INTERCOM", -40, 8, 3)
-    p.toggle(-41, -3, key="intercom_sw")
-    for u,word in ((-7, "COMM"), (20, "RADAR"), (47, "NAV")):
-        p.label(word, u, 8, 2.75)
-        p.toggle(u, -3, key="transfer_"+word.lower()+"_sw")
-    p.finish()
+    if g.tandem:
+        f2.arc164(row("AN ARC-164 UHF",12))
+        f2.tacan(row("AN ARN-118 TACAN",7))
+        f2.navigation(row("Navigation mode",3))
+    else:
+        p = row("AN ARC-164 UHF", 12)
+        p.label("AN/ARC-164 UHF", -23, 49, 3.6)
+        p.label("PRESET", 30, 49, 2.88)
+        p.label("CHAN", 48, 28, 2.9)
+        p.knob(48, 8, -30, 9, key="uhf_channel_knob",
+               stops=",".join(f"{i/19:.4f}" for i in range(20)))
+        # Individual cylindrical drum windows with a shared engraved texture.
+        # Arc length across the cylinder keeps the numbers evenly spaced.
+        for i, digit in enumerate("25100"):
+            u = -45+i*14
+            p.box(u, 33, 2.2, 13.9, 23, 4.4, g.GRAPHITE, .48)
+            p.box(u, 33, 4.5, 12.3, 21, 1.2, g.RUBBER)
+            for side in (-1, 1):
+                p.box(u, 33+side*8, 7.4, 13.85, 5.5, 3.6, g.DARK, .45)
+            tile = atlas.tile("lower", 13, 23, (226, 219, 195), .45)
+            tile.legend(digit, 0, 0, 6.65)
+            tile.bake(ink=(23, 24, 27), grain=0)
+            verts = [(x, 16*sin(a), 16*cos(a)) for a in np.linspace(-.65, .65, 11) for x in (-5.5, 5.5)]
+            faces = [(k, k+1, k+3, k+2) for k in range(0, 20, 2)]
+            drum = g.mesh_part(p.root, "Tuning drum", (u, 33, -7.6), verts, faces, g.INK, smooth=True,
+                               uv=lambda f, v: tile.uv(v.x, 16*g.atan2(v.y, v.z)))
+            if drum.data.polygons[0].normal.z < 0:
+                drum.data.flip_normals()
+            p.knob(u, 9, 12, 5.6, g.TUB, key=f"uhf_tuning_{i+1}_knob", span=324,
+                   stops=",".join(f"{k/9:.4f}" for k in range(10)))
+        p.label("04", 30, 36, 6.2)
+        p.ring(30, 36, 9)
+        p.label("MHZ", -17, -3, 2.4)
+        p.line(-58, -8, 57, -8)
+        p.knob(-40, -33, 0, key="uhf_function_knob")
+        for a, text in zip((60, 20, -20, -60), ("OFF", "MAIN", "BOTH", "ADF")):
+            v = twist(a).col[1]
+            p.line(-40+v.x*14, -33+v.y*14, -40+v.x*17, -33+v.y*17, .9)
+            p.label(text, -40+v.x*23, -33+v.y*21, 2.54)
+        p.button(-16, -40, 4.3, key="uhf_tone_btn")
+        p.label("TONE", -16, -51, 2.6)
+        p.knob(-3, -22, 28, 7.5, g.CAP, key="uhf_volume_knob")
+        p.label("VOL", -3, -12, 2.6)
+        p.toggle(12, -37, key="uhf_squelch_sw", axis="y")
+        p.label("OFF", 3, -46, 2.4)
+        p.label("ON", 21, -46, 2.4)
+        p.label("SQUELCH", 12, -51, 2.6)
+        p.knob(41, -36, 0, 10.5, key="uhf_freq_mode_knob", span=100, stops="0.0,0.5,1.0")
+        for a, text in zip((50, 0, -50), ("MANUAL", "PRESET", "GUARD")):
+            v = twist(a).col[1]
+            p.line(41+v.x*13, -36+v.y*13, 41+v.x*16, -36+v.y*16, .9)
+            p.label(text, 41+v.x*20, -36+v.y*22, 2.46)
+        p.finish()
+        p = row("AN ARN-118 TACAN", 7)
+        p.label("AN/ARN-118 TACAN", -32, 24, 3.2)
+        p.label("0 8 3 X", -32, 9, 6.5)
+        for x, v, w, h in ((-32, 17, 56, 2), (-32, 1, 56, 2), (-59, 9, 2, 16), (-5, 9, 2, 16)):
+            p.box(x, v, 1.5, w, h, 3, g.GRAPHITE)
+        for u in (-48, -16):
+            p.knob(u, -16, u, 7.6, key="tacan_channel_"+("tens" if u == -48 else "units"),
+                   span=324, stops=",".join(f"{k/9:.4f}" for k in range(10)))
+        p.label("CHAN", -32, -4.3, 2.55)
+        p.button(-32, -16, 4, key="tacan_test_btn")
+        p.label("TEST", -32, -27, 2.6)
+        p.toggle(7, 12, key="tacan_band_sw")
+        p.label("X", 18, 18, 2.8)
+        p.label("Y", 18, 6, 2.8)
+        p.knob(31, 18, -60, 7, g.CAP, key="tacan_volume_knob")
+        p.label("VOL", 46, 18, 2.7)
+        p.knob(39, -16, 0, 10, key="tacan_mode_knob", span=120, stops="0.0,0.33,0.67,1.0")
+        for a, text in zip((60, 20, -20, -60), ("OFF", "REC", "T/R", "A/A")):
+            v = twist(a).col[1]
+            p.line(39+v.x*12, -16+v.y*12, 39+v.x*15, -16+v.y*15, .9)
+            p.label(text, 39+v.x*20, -16+v.y*20, 2.55)
+        p.finish()
+        p = row("Transfer", 3)
+        p.label("INTERCOM", -40, 8, 3)
+        p.toggle(-41, -3, key="intercom_sw")
+        for u,word in ((-7, "COMM"), (20, "RADAR"), (47, "NAV")):
+            p.label(word, u, 8, 2.75)
+            p.toggle(u, -3, key="transfer_"+word.lower()+"_sw")
+        p.finish()
     p = row("Rudder adjustment", 5, True)
     p.label("RUDDER PEDAL ADJ", 0, 15, 3.6)
     p.box(0, -2, 1.1, 78, 22, 2.2, g.DARK, 1)
@@ -1532,7 +1669,12 @@ def pedestal(atlas):
               (14,5.8,1),(26,7,0),(30,6,0),(31,3,0)]]
     loft_station_profiles("Cast T pull", rings, parent=pull, material=g.CAP, subd_levels=0 if g.tandem else 1)
     p.finish()
-    breakers(row("Pedestal breakers", 10), "28 VOLT DC", 4, 3)
+    p = row("Pedestal breakers",10)
+    breakers(p,"28 VOLT DC",4,3)
+    if g.tandem:
+        p = Panel(atlas,'correction','Rear_Card_sleeves',p.root.location/MM,10,tilt=angle)
+        f2.correction_cards(p)
+        f2.aft(p)
     assert abs(y-top+height) < .001
 
 

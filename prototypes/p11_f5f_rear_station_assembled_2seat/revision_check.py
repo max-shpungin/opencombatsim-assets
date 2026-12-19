@@ -8,6 +8,7 @@ import gzip
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import re
 import struct
@@ -27,6 +28,59 @@ PACKET = "review_packet.html"
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def warning_windows(doc, blob):
+    """Read the actual blank and deployed cells, including the dark gutter.
+
+    The corners of the rotated OFF window on the AoA indicator resolve the
+    adjacent white cell if only its UV centre or nearest texels are checked.
+    The oxygen windows on the two deck atlases have a printed border.
+    """
+    sheets = {}
+    checked = set()
+    for node in doc["nodes"]:
+        drive = json.loads(node.get("extras",{}).get("ocs_instrument","{}"))
+        if "v" not in drive:
+            continue
+        key, step, _, _ = drive["v"]
+        if key not in {"alpha_off", "pneumatic", "hsi_df", "oxygen_off", "no_film"}:
+            continue
+        primitive, = doc["meshes"][node["mesh"]]["primitives"]
+        surface = doc["materials"][primitive["material"]]["pbrMetallicRoughness"]
+        sheet = doc["textures"][surface["baseColorTexture"]["index"]]["source"]
+        if sheet not in sheets:
+            view = doc["bufferViews"][doc["images"][sheet]["bufferView"]]
+            offset = view.get("byteOffset",0)
+            raw = blob[offset:offset+view["byteLength"]]
+            sheets[sheet] = Image.open(io.BytesIO(raw)).convert("RGB")
+        page = sheets[sheet]
+        uv = doc["accessors"][primitive["attributes"]["TEXCOORD_0"]]
+        assert uv["type"]=="VEC2" and uv["componentType"]==5126
+        view = doc["bufferViews"][uv["bufferView"]]
+        start = view.get("byteOffset",0)+uv.get("byteOffset",0)
+        x, y = zip(*(struct.unpack_from("<2f", blob, start+i*view.get("byteStride",8))
+                     for i in range(uv["count"])))
+        def peaks(cell, pad):
+            box = (math.floor(min(x)*page.width)-pad,
+                   math.floor((min(y)+cell*step)*page.height)-pad,
+                   math.ceil(max(x)*page.width)+pad,
+                   math.ceil((max(y)+cell*step)*page.height)+pad)
+            assert 0<=box[0]<box[2]<=page.width and 0<=box[1]<box[3]<=page.height
+            return [high for _,high in page.crop(box).getextrema()]
+        datum = drive["inputs"][key][2]
+        assert datum==(1 if key=="no_film" else 0)
+        assert max(peaks(-datum,2 if key=="oxygen_off" else 4))<48, node["name"]
+        if key=="no_film":
+            red, green, blue = peaks(1-datum,0)
+            assert red>160 and red>green>blue, node["name"]
+        else:
+            assert min(peaks(1-datum,0))>160, node["name"]
+        if key=="hsi_df":
+            red, green, blue = peaks(2,0)
+            assert red>160 and max(green,blue)<100, node["name"]
+        checked.add((node["extras"]["ocs_instrument_seat"],key))
+    assert len(checked)==9, checked
 
 
 def at(revision, name):
@@ -59,6 +113,18 @@ def measure(revision=None):
     for name, extras in ids.items():
         for key in ("ocs_control_id", "ocs_control_kind", "ocs_seat_id", "ocs_sound_profile"):
             assert report["bindings"][name][key] == extras[key], (name, key)
+    instruments = {name:digest(nd["extras"]["ocs_instrument"].encode()) for name, nd in nodes.items()
+                   if "ocs_instrument" in nd.get("extras", {})}
+    if instruments:
+        warning_windows(model,blob)
+        assert report["instrument_sha256"] == instruments
+        assert report["instrument_seats"] == {
+            name:nodes[name]["extras"]["ocs_instrument_seat"] for name in instruments}
+        assert set(report["instrument_seats"].values()) == {0,1}
+        for name, extras in ids.items():
+            for key, value in extras.items():
+                if key.startswith("ocs_") and not isinstance(value,(bool,list)):
+                    assert report["bindings"][name][key] == value, (name,key)
     for shell, ref in (("Shell_Front", (0, 0, 0)), ("Shell_Rear", (-143, 0, 13))):
         assert all(abs(a - b) < .001 for a, b in zip(report["design_eye_uu"][shell], ref, strict=True))
     assert report["combiner_materials"].get("0") == "OCS_HUD"

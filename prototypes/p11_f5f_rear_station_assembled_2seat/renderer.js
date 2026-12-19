@@ -119,6 +119,7 @@ function buildStreams(doc,bin,materials,closed) {
     }
     return {...shapes.get(key),material:m,state:material(p.material),
             lensRGB:doc.materials[p.material].extras?.ocs_lens_rgb,
+            lightGroup:doc.materials[p.material].extras?.ocs_light_group,
             closed:closedKeys.has(mi+"/"+pi),alpha:!!m.alphaBlend};
   }));
   return {meshes,array,memory,materials:materials.length,states:states.size,
@@ -126,22 +127,36 @@ function buildStreams(doc,bin,materials,closed) {
 }
 
 function makeBatches(sc,streams) {
+  prepareInstruments(sc);
   const {array,memory}=streams;
-  const groups=new Map(), blockers=[], indicators=[];
+  const groups=new Map(), blockers=[], indicators=[], selection=new Map();
   let count=0;
   for(const node of sc.nodes) {
     if(node.mesh<0)continue;
     const parts=sc.meshes[node.mesh];
-    const lamp=node.extras.ocs_control_kind==="indicator_lamp";
+    const e=node.owner.extras;
+    const lamp=e.ocs_control_kind==="indicator_lamp";
+    if(e.ocs_control_id) {
+      // A parent pivot without its own mesh operates the closest attached
+      // control surface. Do not highlight neighbouring parts of an assembly
+      // once a mesh-bearing parent is reached.
+      for(let pivot=node.owner;pivot;pivot=pivot.parent) {
+        if(pivot!==node.owner&&pivot.mesh>=0)break;
+        const id=pivot.extras.ocs_control_id;
+        if(!id)continue;
+        if(!selection.has(id))selection.set(id,new Set());
+        selection.get(id).add(e.ocs_control_id);
+      }
+    }
     // Material extras identify the flow shutters and grouped legends. The
     // instrument pack also names individual lenses. Legacy gear telltales
     // are the only emitting subpart of their switch.
-    const lens=lamp?parts.filter(p=>p.lensRGB||p.material.name===node.extras.ocs_lens_material||
-                     parts.length===1||p.material.emissive.some(x=>x>0)):[];
-    if(lamp&&lens.length!==1)throw Error("Ambiguous indicator "+node.name);
+    const lens=e.ocs_lens_material?parts.filter(p=>p.material.name===e.ocs_lens_material):
+      lamp?parts.filter(p=>p.lensRGB||parts.length===1||p.material.emissive.some(x=>x>0)):[];
+    if(lens.length>1)throw Error("Ambiguous indicator "+node.name);
     for(const p of parts) {
-      const m=p.material, control=node.extras.ocs_control_id;
-      const moving=!!control||node.name.includes("Needle_");
+      const m=p.material,control=e.ocs_control_id;
+      const moving=!!control||!!node.instrument||node.name.includes("Needle_");
       // Blend each transparent part independently in camera-depth order.
       const key=p.alpha?"layer"+count:[p.state,p.shape,p.closed].join("/");
       if(!groups.has(key))groups.set(key,{p,entries:[]});
@@ -160,7 +175,12 @@ function makeBatches(sc,streams) {
           on=color.map(v=>v*1.35/power);
         }
       }
-      const entry={node,control,p,moving,on,off,selectable:!lamp||isLens,bounds:new Float64Array(6)};
+      const tube=node.instrument?.tube;
+      const etched=!!m.baseTex&&/engraved|legend|quadrant|instructor/i.test(m.name);
+      const role=tube?(tube==="ALR"?1:2+node.station):isLens&&m.baseTex?-1:0;
+      const group=node.lighting||p.lightGroup||(etched?"console":null);
+      const entry={node,control,p,moving,on,off,isLens,role,group,selectable:!lamp||isLens,
+                   bounds:new Float64Array(6)};
       if(isLens)indicators.push(entry);
       groups.get(key).entries.push(entry);
       count++;
@@ -181,6 +201,10 @@ function makeBatches(sc,streams) {
       }
     }
   }
+  const found=new Set(indicators.map(x=>x.control));
+  if(found.size!==indicators.length)throw Error("Duplicate emitting lens");
+  for(const id of sc.panel.indicators)if(!found.has(id))throw Error("Missing emitting lens "+id);
+  for(const id of sc.panel.nodes.keys())if(!selection.has(id))throw Error("No control surface "+id);
   const rows=new Float32Array(count*20), instances=gl.createBuffer();
   memory.instanceBytes=rows.byteLength;
   gl.bindBuffer(gl.ARRAY_BUFFER,instances);
@@ -211,7 +235,7 @@ function makeBatches(sc,streams) {
   gl.bindVertexArray(null);
   const ordered=Array.from(groups.values()).sort((a,b)=>a.p.state-b.p.state);
   blockers.sort((a,b)=>b.area-a.area);
-  return {ordered,rows,instances,blockers,indicators,memory,shapes:streams.shapes,buffers:streams.buffers,
+  return {ordered,rows,instances,blockers,indicators,selection,memory,shapes:streams.shapes,buffers:streams.buffers,
           materials:streams.materials,states:streams.states};
 }
 
@@ -279,6 +303,8 @@ function drawCockpit(sc,view,proj,eye,options={}) {
   const planes=frustum(view,proj);
   const volumes=full||wire||options.occlusion===false?[]:shadowVolumes(b.blockers,eye,planes[5]);
   const opaque=[],blend=[];
+  const levels=lightingLevels(sc);
+  const selected=b.selection.get(state.selectedControlId);
   for(const g of b.ordered) {
     g.count=0;
     g.exterior=g.p.closed&&!wire;
@@ -294,8 +320,18 @@ function drawCockpit(sc,view,proj,eye,options={}) {
       }
       const start=g.first+20*g.count++;
       b.rows.set(item.node.worldMat,start);
-      b.rows.set(state.controlValues[item.control]>.5?item.on:item.off,start+16);
-      b.rows[start+19]=item.selectable && item.control && item.control===state.selectedControlId ? .08 : 0;
+      // The model's affine bottom row is reconstructed in the shader. Keep
+      // scroll and lighting per instance even for wheels sharing a chart.
+      const lighting=levels[item.node.station];
+      b.rows[start+3]=item.node.scroll||0;
+      b.rows[start+7]=item.role;
+      b.rows[start+11]=item.role>0?1000/item.node.instrument.radius:
+        item.isLens||!item.group?0:(lighting[item.group]||0)+.12*lighting.flood;
+      if(item.isLens) {
+        const signal=lampLevel(sc,item.control);
+        for(let j=0;j<3;j++)b.rows[start+16+j]=item.on[j]*signal;
+      } else b.rows.set(item.off,start+16);
+      b.rows[start+19]=item.selectable && selected?.has(item.control) ? .08 : 0;
       if(g.p.alpha)g.depth=-(view[2]*box[0]+view[6]*box[1]+view[10]*box[2]+view[14]);
     }
     if(!g.count)continue;
@@ -309,6 +345,7 @@ function drawCockpit(sc,view,proj,eye,options={}) {
   gl.activeTexture(gl.TEXTURE3);
   sc.screen.update(mode===2||mode===3);
   gl.uniform1i(uniform("u_sight_mode"),mode);
+  scopeSignals(sc);
   gl.uniform4f(uniform("u_glass"),...sc.focus,GLASS.k);
   gl.uniform2f(uniform("u_span"),GLASS.w,GLASS.h);
   gl.bindBuffer(gl.ARRAY_BUFFER,b.instances);
