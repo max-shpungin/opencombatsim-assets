@@ -163,6 +163,12 @@ def inspect(out, quick=False):
             knob = controls[stem.lower()+'radar_'+name+'_knob']
             assert not trees[rack[0]][1].overlap(trees[knob][1]),knob.name
         panel_fit[s]['radar_knob_clearances_checked'] = 6
+        if stem:
+            case = bpy.data.objects['Rear_RadarScope_APQ159']
+            assert not trees[rack[0]][1].overlap(trees[case][1])
+            panel_fit[s]['repeater_to_rack_gap_mm'] = round(
+                1000*(trees[case][0][2][0]-trees[rack[0]][0][2][1]),3)
+            assert panel_fit[s]['repeater_to_rack_gap_mm']>0
         tips = mesh([pitch,*pitch.children_recursive])[0]
         aft_face = min(v.y for v in mesh(rack)[0])
         poses = [rotation(p,-11)@rotation(p,roll,'Y') for roll in range(-12,13)]

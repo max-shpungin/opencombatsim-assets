@@ -35,18 +35,35 @@ def cm(p):
 
 
 def render():
+    # Only the key scatters through the atmosphere. Keep the other two
+    # lights as restrained studio fills in the cockpit.
+    actors.spawn_actor_from_class(ue.SkyAtmosphere,ue.Vector(),transient=True)
     for vector,energy,rgb,spec in [
         ((460,-320,840),1.92,(1.,.96,.89),1.),
-        ((-650,-850,150),.72,(.85,.92,1.),.15),
-        ((-400,350,-650),.51,(.8,.87,1.),0.)]:
+        ((-650,-850,150),.38,(.85,.92,1.),.15),
+        ((-400,350,-650),.34,(.8,.87,1.),0.)]:
         rot = ue.MathLibrary.find_look_at_rotation(cm(vector),ue.Vector())
         a = actors.spawn_actor_from_class(ue.DirectionalLight,ue.Vector(),rot,transient=True)
         light = a.get_component_by_class(ue.DirectionalLightComponent)
         light.set_mobility(ue.ComponentMobility.MOVABLE)
+        light.set_atmosphere_sun_light(spec==1.)
         light.set_intensity(energy)
         light.set_light_color(ue.LinearColor(*rgb,1.))
         light.set_specular_scale(spec)
         light.set_cast_shadows(False)
+    env = actors.spawn_actor_from_class(ue.SkyLight,ue.Vector(0,0,200),transient=True)
+    sky = env.get_component_by_class(ue.SkyLightComponent)
+    sky.set_mobility(ue.ComponentMobility.MOVABLE)
+    sky.set_editor_property('source_type',ue.SkyLightSourceType.SLS_CAPTURED_SCENE)
+    sky.set_lower_hemisphere_color(ue.LinearColor(.075,.095,.12,1.))
+    sky.set_intensity(.66)
+    # UE 5.9 skips the real-time main-view pass for SceneCapture2D.
+    # Refresh the movable captured scene explicitly in the offscreen editor.
+    sky.set_real_time_capture(False)
+    sky.set_editor_property('sky_distance_threshold',120.)
+    ue.AutomationLibrary.finish_loading_before_screenshot()
+    sky.recapture_sky()
+    ue.SystemLibrary.execute_console_command(world,'r.SkylightRecapture')
     camera = actors.spawn_actor_from_class(ue.SceneCapture2D,ue.Vector(),transient=True)
     lens = camera.get_component_by_class(ue.SceneCaptureComponent2D)
     lens.capture_every_frame = lens.capture_on_movement = False

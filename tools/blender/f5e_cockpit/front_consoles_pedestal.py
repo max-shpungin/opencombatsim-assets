@@ -1311,6 +1311,41 @@ def vertical_panels(atlas):
     p.finish()
 
 
+def pedestal_frame(g, *, rear=False):
+    origin = Vector(PEDESTAL_ORIGIN_M)/MM
+    local = Matrix.Rotation(radians(76), 3, "X")
+    # The sloping radio rack bears on a folded plinth between the heel pans.
+    frame = g.pivot("Rear_Pedestal frame" if rear else "Pedestal frame", None, (0, 0, 0))
+    # Follow the face normal in rack coordinates, with the first land
+    # 9 mm behind the rail. The lower return carries load to the heel pan.
+    def skirt_edge(z):
+        return origin.y+(z-origin.z)*local.col[1].y/local.col[1].z+10
+    for sign in (-1,1):
+        g.plate(frame,"Rack skirt",(sign*69,0,0),
+                [(504,-852),(504,-758),(skirt_edge(-740),-740),
+                 (skirt_edge(-403),-403),(708,-403),(708,-852)],4,g.TUB,1,g.SIDE)
+        g.block(frame,"Foot flange",(sign*76,606,-849),(14,211,9),g.DARK,1)
+    g.block(frame,"Floor boot",(0,558,-801),(132,105,106),g.TUB,3)
+    if rear:
+        # The offset repeater has no centreline eyebrow. Close the rack
+        # immediately behind the rail, below the vertical carrier lip.
+        g.plate(frame,"Rack cap",(0,0,0),
+                [(597.2,-402),(707,-402),(707,-415),(635,-415),(599,-407)],
+                149.1,g.SATIN,.45,g.SIDE)
+    else:
+        # A slim folded eyebrow bridges the rack to the underside of the radar.
+        g.plate(frame,"Upper saddle",(0,0,0),
+                [(584.45,-399.04),(587,-397.9),(636,-397.4),(658,-397.1),
+                 (707,-396.9),(707,-415),(635,-415),(599,-407),(597.2,-402.2)],
+                149.1,g.SATIN,.32,g.SIDE)
+        g.plate(frame,"Scope collar",(0,0,0),
+                [(600,-398),(622,-396.6),(644,-395.7),(660,-395.3),(672,-394.5),
+                 (694,-394.5),(703,-396),(703,-402),(623,-401)],134,g.CAP,.48,g.SIDE)
+    for sign in (-1,1):
+        for v in (517,675):
+            g.screw(frame,(sign*77,v,-844.5),UP,sign*29,3)
+
+
 def pedestal(atlas):
     g = atlas.g
     origin = Vector(PEDESTAL_ORIGIN_M)/MM
@@ -1324,29 +1359,7 @@ def pedestal(atlas):
     g.block(support, "Pedestal body", (0, top-height/2, -55), (146, height, 95.8), g.TUB, 3)
     for u in (-73.4, 73.4):
         g.block(support, "Pedestal rail", (u, top-height/2, -7), (2.3, height, 13), g.DARK, .84)
-    # The sloping radio rack bears on a folded plinth between the heel pans.
-    frame = g.pivot("Pedestal frame", None, (0, 0, 0))
-    # Follow the face normal in rack coordinates, with the first land
-    # 9 mm behind the rail. The lower return carries load to the heel pan.
-    def skirt_edge(z):
-        return origin.y+(z-origin.z)*local.col[1].y/local.col[1].z+10
-    for sign in (-1,1):
-        g.plate(frame,"Rack skirt",(sign*69,0,0),
-                [(504,-852),(504,-758),(skirt_edge(-740),-740),
-                 (skirt_edge(-403),-403),(708,-403),(708,-852)],4,g.TUB,1,g.SIDE)
-        g.block(frame,"Foot flange",(sign*76,606,-849),(14,211,9),g.DARK,1)
-    g.block(frame,"Floor boot",(0,558,-801),(132,105,106),g.TUB,3)
-    # A slim folded eyebrow bridges the rack to the underside of the radar.
-    g.plate(frame,"Upper saddle",(0,0,0),
-            [(584.45,-399.04),(587,-397.9),(636,-397.4),(658,-397.1),
-             (707,-396.9),(707,-415),(635,-415),(599,-407),(597.2,-402.2)],
-            149.1,g.SATIN,.32,g.SIDE)
-    g.plate(frame,"Scope collar",(0,0,0),
-            [(600,-398),(622,-396.6),(644,-395.7),(660,-395.3),(672,-394.5),
-             (694,-394.5),(703,-396),(703,-402),(623,-401)],134,g.CAP,.48,g.SIDE)
-    for sign in (-1,1):
-        for v in (517,675):
-            g.screw(frame,(sign*77,v,-844.5),UP,sign*29,3)
+    pedestal_frame(g)
     y = top
 
     def row(name, units, light=False):

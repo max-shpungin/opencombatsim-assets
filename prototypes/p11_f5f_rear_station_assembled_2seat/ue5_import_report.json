@@ -1,6 +1,6 @@
 {
   "engine": "5.9.0-61469031+++UE5+Release-5.9",
-  "sha256": "c2889173c0ac873fa382c400253348dea5a48ca369da459517f0008ef3946973",
+  "sha256": "1c19707f35e595d36cef36042eb85a2d2cdc4623e9a720ec34ee5d46542feb93",
   "method": "InterchangeManager.import_scene",
   "actors": 447,
   "source_nodes": 446,
@@ -2202,10 +2202,14 @@
         56
       ],
       "web": {
-        "png_sha256": "49c6bda1c733efe2ae6716d242e40258906f6d31d4da2d3aecb9849be50bd34b"
+        "png_sha256": "c739b4a3f9c75a41219b1170ec7c82322fd2eb2828ebbfb97a9237bcf45177ce"
       },
       "ue": {
-        "png_sha256": "2d5dd3c8a18bc0fd37b23160910e4e6d4281c67c27b90ea2b6c1aed2d2d3fa6a"
+        "png_sha256": "f102776f668d88bdf975fbbe06c8785b1d05840dab7f7b9a13a9c51026941c25",
+        "mirror_luminance": [
+          113.66,
+          111.65
+        ]
       }
     },
     "wso": {
@@ -2224,10 +2228,14 @@
         56
       ],
       "web": {
-        "png_sha256": "f03cef4d85b7d7825f9010f52f3581724fc0f16afcf5aa5665e1c4888b8e1a5b"
+        "png_sha256": "0226a90075d07ede862b1c573e21b679dcc0a3500fea64c2c6a227bc9c96da88"
       },
       "ue": {
-        "png_sha256": "04d12c53e82e644e664f2b4830c4b799b3e075fa15a8748d93bf85bc85e868b2"
+        "png_sha256": "121a5fd22072425f99fd23e46a2de6d5f41749cd62099f69bfcf9cda11c459e8",
+        "mirror_luminance": [
+          109.23,
+          107.52
+        ]
       }
     },
     "hero": {
@@ -2246,10 +2254,10 @@
         52
       ],
       "web": {
-        "png_sha256": "98627dec54b0c5f33bc47b85f2764010be86d3b2206f87193a7c93cdfef6bf5c"
+        "png_sha256": "4eead22c82c0ad29e3faaf6a4f1f5db63e586d4a0ab7e1d95aa2df651a388e7f"
       },
       "ue": {
-        "png_sha256": "8115bd2cef90019f422a7841263c860c186f0d6465cd3f22663e030adf289e01"
+        "png_sha256": "65181155e27d0c6078c523b30cdc1f9dd05c3107c9984f15fb12908bb25e4a1a"
       }
     },
     "groove": {
@@ -2268,14 +2276,14 @@
         50
       ],
       "web": {
-        "png_sha256": "591b84b98622273a4d4ee666c3392513c27c50de685d98b31703a7f32a3916f1",
+        "png_sha256": "e34c927389ad22660ae2c65b427fc51c27c8bf1a4bd6e0aaa587cd1bbebf0a3f",
         "upper": 25.5,
         "lower": 54.14
       },
       "ue": {
-        "png_sha256": "31d23e941e670125847b6acedf7167dbd343e7e196ce78aea24b2fd6cb0bc678",
-        "upper": 1.94,
-        "lower": 83.83
+        "png_sha256": "e43e90b89500206ab0051a83d762dd1ff036713f800153b81c73f87b24b4ec17",
+        "upper": 13.77,
+        "lower": 77.46
       }
     }
   },
@@ -2296,10 +2304,10 @@
         50
       ],
       "web": {
-        "png_sha256": "ceb3790d58c1c75ce92bbef366e4044b84480bef3e746d023353463efaf817ce"
+        "png_sha256": "ce6c113c82590d18631ce47051adb0004cbbcc0b905fc0785c8558af48a54ac2"
       },
       "ue": {
-        "png_sha256": "5779c8341f7d6cd5d6e1837322d881a47e0dd136ce3966ef5396b8354c3d1e8f"
+        "png_sha256": "a9ea35503821a7151ab6059140ed0a73e60e73cfd1e5ff324e885ff4a0679006"
       }
     },
     "aft_main": {
@@ -2318,10 +2326,10 @@
         50
       ],
       "web": {
-        "png_sha256": "575c51a7cc1107c791fad0f5a30a89c6df172c5051efe937443c0811e042df10"
+        "png_sha256": "15c053f04b4a75b24dbfb7f0ede373ead947732384b75f6530fd209656d189da"
       },
       "ue": {
-        "png_sha256": "2baff855df65417f68cf5f886a9e77d799ed4efdeda1c101dbbd9db23c8f7c67"
+        "png_sha256": "3ce09a2321dadc7a9019c3eb931445c3dca63cda477e7e78a71a068be9c2b31f"
       }
     },
     "flaps": {
@@ -2340,10 +2348,10 @@
         50
       ],
       "web": {
-        "png_sha256": "92b9c21c2534d5b6455c1c4fd7de8a98c7064953f3d022bf5540a4f79ebfe376"
+        "png_sha256": "2a5583c65873a1fd43e8191afad61db0fc8bfb1faa5c9b2041d1e4b341a6912b"
       },
       "ue": {
-        "png_sha256": "ca6cc447080197c54c5cb1ef175007fb8aa02450fd6433c23efdfa449594bc0e"
+        "png_sha256": "81073946be85af162075778e22db238ef191cd4fa33c20337ff469d20ebd0dc8"
       }
     },
     "aft_chute": {
@@ -2362,10 +2370,10 @@
         52
       ],
       "web": {
-        "png_sha256": "a4b0f83074bf405a9682cbab8a93b6b2c3db9006caacb7e684cae4f7a4f4bff6"
+        "png_sha256": "440527611d6dee3460cbcff70238f85f6c81c3813c3d9bc3b0946a1a7eefb952"
       },
       "ue": {
-        "png_sha256": "b97cd82806484d4fcc94b40fee92afb486a9a99275c9cb22218e574f26bb05cc"
+        "png_sha256": "d8d57a9448718d26409ca50fa368e27bbb6a67949cec229d2556142cf1dde349"
       }
     },
     "mount": {
@@ -2384,10 +2392,10 @@
         50
       ],
       "web": {
-        "png_sha256": "c924a8922e9953e57ce9bd6c849adeaba32ad493c071c3ef96f1b86c81a971c0"
+        "png_sha256": "ea579db9565c0cd5fb29a94fe44daff717355dc40d43e171ac795dd2d92595d9"
       },
       "ue": {
-        "png_sha256": "217c721eb7e42d5316a402bc197d4ec59c9c4304f3121b771ccb69dd400822c0"
+        "png_sha256": "aafb09ba72232ac705e2aa1075fa544c8206bc480126eb94cbc8bd945b6fd72a"
       }
     },
     "aft_mount": {
@@ -2406,10 +2414,10 @@
         50
       ],
       "web": {
-        "png_sha256": "deed75430b9405e568b2bd659d8354d5152e1f84d05087c476394e88e445772e"
+        "png_sha256": "c91a9104504de30ecc2b03cc3aeeca25f63aa681502044a6056a0ae35b7516b9"
       },
       "ue": {
-        "png_sha256": "636ef36aa938d0ba472e5aba00d0e4fe4802ecb5370313571dcf6a0bb02df1a3"
+        "png_sha256": "682ccd5de70623bb6bfa8a598e25d3aed6384205395ddf8c4d6ca6520ab9da10"
       }
     },
     "hood": {
@@ -2428,10 +2436,10 @@
         50
       ],
       "web": {
-        "png_sha256": "ad1eeb986a412fce5fc0432759874a7a833defc2f904fe00937fe8fcbf7f416e"
+        "png_sha256": "f31112dfaaa861fe1120c0e8246a1095c6d3c381211c3c189041cf185c2cec6f"
       },
       "ue": {
-        "png_sha256": "e33f8d9d21e7ba9274b31bfd62d391ff1bbef7e25cdb114460f8f97c8054b440"
+        "png_sha256": "0510854e44fb30e43e804d9fd533245335072f720fa449a70b0ba64a0791fc33"
       }
     },
     "aft_hood": {
@@ -2450,10 +2458,10 @@
         50
       ],
       "web": {
-        "png_sha256": "353fabb3aa148e7be81c02621151a607623a3a6ef7f664a14dd547e9adcf4a54"
+        "png_sha256": "be1e5e3518f09d37199e399242c57acc17e3bff1b9afd55803891b86bc733dd4"
       },
       "ue": {
-        "png_sha256": "5010ad7e9bd13d586bcc59df3cd74e03faa175d720685d2b9e37b514da813d09"
+        "png_sha256": "b5086b938c1c786dbd04a5caf90b853fd10a97bba8b027aa2a84124f68fc2f2e"
       }
     },
     "engines": {
@@ -2472,10 +2480,10 @@
         50
       ],
       "web": {
-        "png_sha256": "a6d90a9080535e0d589c572e726f9bae0739264d799af7325da5ee3e036e7b7f"
+        "png_sha256": "703573c282230bef6ee8343f208fe25b270aecefb2c4d5c6f7cf452409188b61"
       },
       "ue": {
-        "png_sha256": "feadf46923714d6b485f399b484b5b30a79945af01791401458a0558213390c8"
+        "png_sha256": "e6f0b1bd09e5a61f92753e78d193efd2a261a652704cf191cd5046c4fa8abc23"
       }
     },
     "aft_engines": {
@@ -2494,10 +2502,10 @@
         50
       ],
       "web": {
-        "png_sha256": "09945bece18d36c1872779862743f682012cc3f15c59d68d769c251b24a16c8b"
+        "png_sha256": "ec613074fd035d22f7cb20d47ae043718ddb77476aee0df1a57b95907f925dcc"
       },
       "ue": {
-        "png_sha256": "d225d5e01ac9c67f88e40ccb7c02cfc3d576238b1c56916eb51245da1d5fff71"
+        "png_sha256": "e1daabca4248124e8934c4ab07a3edd6403f7b47f542c7d54941d37314f2bdc0"
       }
     },
     "spine": {
@@ -2516,10 +2524,10 @@
         50
       ],
       "web": {
-        "png_sha256": "d87628ea7cd6966b4347360792fc076b4b154a4cba9504145ab82edef84f5bdd"
+        "png_sha256": "46485a9499dfc361a92e8db29302b50e55f80e5e1a9220ce2c0ab3ae37aa9f8b"
       },
       "ue": {
-        "png_sha256": "df7163bd50f325e56bff459ec71c1994c93266f173860cb76dd7349e194cfdef"
+        "png_sha256": "ae15222f8c81cb6d6794674b038fe3b83f3c8fe53e6502a6ddb8fd3fe51b7307"
       }
     },
     "bow_curve": {
@@ -2538,10 +2546,10 @@
         50
       ],
       "web": {
-        "png_sha256": "48d86bdc4d6204f15b8ac81506a0086b2b4a7b147a3e0a34c744f4e786346b58"
+        "png_sha256": "ba325c9fc94d48c0b8535d475ca4ef2c7e038cb3bd075d30a47656c8c4a34124"
       },
       "ue": {
-        "png_sha256": "78e0e87d860070f86488da8156fe3c09464c83192a80e31a4f9618095a03e29f"
+        "png_sha256": "02af31775aef23abcc18919169918396dfb49e8c150c6588458d8ab46ce2766f"
       }
     },
     "rack_top": {
@@ -2560,10 +2568,10 @@
         50
       ],
       "web": {
-        "png_sha256": "dab1222ab7a2af66040a17963f08869f85c7c00e02f00d1fa85a49522caf7601"
+        "png_sha256": "c1d13fc5336ca8213f1a80d39d415ccb1ac43a84324adfd8db6ffe2421b23a1f"
       },
       "ue": {
-        "png_sha256": "d59d78980d25b057ac20527a2d4171f367f4fe961e5e577d8ff61610950b3f5c"
+        "png_sha256": "d9ae9941c42679d0a07a42897974b82af44ffcba5113e3b71f6f0714504a3600"
       }
     },
     "rack_foot": {
@@ -2585,7 +2593,7 @@
         "png_sha256": "4188e2a475af5bb746897fad44517017014eb105a89d3324806d4868e722def8"
       },
       "ue": {
-        "png_sha256": "e7ee0d3e397704d384ee2871b8a952fea369c1b8fbd784ee3d559e6443475b82"
+        "png_sha256": "e52ba5153d2c7ba25396a95d045f58b296cf3755c38f44d63a8730cf579a7004"
       }
     },
     "headbox": {
@@ -2604,10 +2612,10 @@
         51
       ],
       "web": {
-        "png_sha256": "e34e409a9c434550da40a7adc2860afe845c6a693cac753b63ffb26043efef4d"
+        "png_sha256": "e6560ecc00cafe250c3a74c4fc9913e6d1b69737e31bdb22230e7007b927bf4e"
       },
       "ue": {
-        "png_sha256": "c3302cc9a06bc25f832d29187b92f651a0fbc27330c94b7d46e3191db415abf7"
+        "png_sha256": "6245567073d00251fd5f5dc72ad329690b9bbf387763502680018828c0023b3c"
       }
     },
     "harness": {
@@ -2626,10 +2634,10 @@
         54
       ],
       "web": {
-        "png_sha256": "1364242f9bd07c547f038d403af823c6ef9dd68eccfd85db7264c2ef63f34d85"
+        "png_sha256": "f7c2f208a5820a5affe4fc64649ce6661bbc41ac9ed52ff62d8d30f34a8282a8"
       },
       "ue": {
-        "png_sha256": "b2f02d6d3a3028b28d12c407817626aac04f8531aa8fabd33837676f73df1e71"
+        "png_sha256": "5fb3c17639a6a92fa5dd449e551fbb5d70d3355bd8db4dd2806b4f95dc5e9440"
       }
     },
     "hip": {
@@ -2648,10 +2656,10 @@
         50
       ],
       "web": {
-        "png_sha256": "1f90f70e5f39a7c9713653ea0fcbc8bb1356545ab23f7b2c8caa739e5212d086"
+        "png_sha256": "df73627b577be8aefd5b9691f98f52ea047b9fa29158902a463122411e5dd29a"
       },
       "ue": {
-        "png_sha256": "cc226ecb8baf36d00f0632ccc3ca4f321d3d116cb280572602f6be92dc8da8de"
+        "png_sha256": "c82e42158865c89b504cc7677932c622bf47cc579f811e88f9ebaa2e9eca6ce0"
       }
     },
     "oxygen": {
@@ -2670,10 +2678,10 @@
         58
       ],
       "web": {
-        "png_sha256": "3a4ab3517fd349e390076c46db2684dbf9f4b6ec7846ac85bb5275abfa7db947"
+        "png_sha256": "5ec7f1aff5d60f458a84296ce6b08b9fa6d198686d815b15c31a68d4a444933f"
       },
       "ue": {
-        "png_sha256": "9396c7202ac7193a4e415a04a737e5a38dc2d9260d7b5ca1b57761891cad5b9a"
+        "png_sha256": "6f46e237bc0e9ea92bf292d4496ed8e9fd573c3fe5cdec98dafe57b026831043"
       }
     },
     "anti_g": {
@@ -2692,10 +2700,10 @@
         51
       ],
       "web": {
-        "png_sha256": "e203c8e8f3ac800e773ad5460728d31bee7ed67e5454a40ea38b719edcd0c450"
+        "png_sha256": "03a868f1d80fc04d9fee8b72eca186f23f9ba4e8d16394881359071ceed318e2"
       },
       "ue": {
-        "png_sha256": "8accf19269dba3f3da8f7537f43340879a9087208d60f4dbb7dce615bd768f4f"
+        "png_sha256": "a3d56471887c55b199c4ce26763d0e4efbb051174c2b99ef41dab67d12735f92"
       }
     },
     "inlet": {
@@ -2714,10 +2722,10 @@
         50
       ],
       "web": {
-        "png_sha256": "938214bf71e22888233b710950760e4048d5eee1faa967fe89f7acadf7aebb23"
+        "png_sha256": "ebb5f9ba5dbd4dd0b4c63e05451a703ea1c7f4c092ade279a647cd8bc8b22b4d"
       },
       "ue": {
-        "png_sha256": "8f99b1d8671514f2e6362acc43972ab6f45cc1daf8a6d0f8d3af87af807d0a0b"
+        "png_sha256": "47bf9ebb9f2412370f80fb8a8e4e5136ae17a1e67c831b9762c05cd9aa4febfd"
       }
     },
     "aft_inlet": {
@@ -2736,10 +2744,10 @@
         50
       ],
       "web": {
-        "png_sha256": "984742cc7b2845d6ceb5b522fb5d540fb265ca12a67f13587af82f93b0f03725"
+        "png_sha256": "b8dfe06291b22e7c77b188ab14260e19d4c8ed9183a0c1604d9a96ed8cd9e4e1"
       },
       "ue": {
-        "png_sha256": "0f679aa1477c522b4065ea9f18281fb91271f50cbcaa2eb812ec3f73d77b62b8"
+        "png_sha256": "fc8a298c3540232f8970074d289b40a5eebec52f99a0cf110de15023f326324a"
       }
     },
     "camera": {
@@ -2758,10 +2766,10 @@
         50
       ],
       "web": {
-        "png_sha256": "d0e2e21bf3f8a7af3180e9d5ecb10a0d49fbb4b32d6bf4ce40ef1a40a953150f"
+        "png_sha256": "4164d4280f22972890b5bdbeedde55357b7f837961307c6cfe6966fda25a25e9"
       },
       "ue": {
-        "png_sha256": "c7997bcb0b21f3858a547502248dbcf51f34f6ab7d367c01dfbc74366576f1aa"
+        "png_sha256": "079cd791ec907573027b6499245ad92536aaf8ef6980349b3d66dd0f8b00a9fb"
       }
     },
     "trim": {
@@ -2780,10 +2788,10 @@
         50
       ],
       "web": {
-        "png_sha256": "eb27887c662c2c077893052baacecac2a6680bbce057a6e3ea758228418e0ebe"
+        "png_sha256": "9ce01f57dad644b001eafb27c48184e7d376bdcd9ce1b4d31d78852a17415b22"
       },
       "ue": {
-        "png_sha256": "34de64f379cda73cddb1965e4c9348a9c4db9d2756a590d931920e377d67f19c"
+        "png_sha256": "b089dfe74d17f7e986b5508d54bb98f9349a5e50ba727aef11f1572011cb4fb9"
       }
     },
     "aft_trim": {
@@ -2802,10 +2810,10 @@
         50
       ],
       "web": {
-        "png_sha256": "f1e58f0b218cd5423218e32f41c4b45d96ba48c6062dc3397ff584e14c506121"
+        "png_sha256": "2f9f7ad19d8a88c02457de30bd9dab778227bb154bf0568e0a4ca2f05ca901ec"
       },
       "ue": {
-        "png_sha256": "2ca64ea07bdee8e1f82f0e0b2e5b60963354a982a6b44cb0a30817792639f281"
+        "png_sha256": "e2262c832f28365a6bdce11fff069f3216260988044c4924e320863c6b649d6c"
       }
     },
     "brow": {
@@ -2824,10 +2832,10 @@
         50
       ],
       "web": {
-        "png_sha256": "71b5f88bb1e34ed6be6d51520a5d93b5c4d843ea0ceb4469de61e360cadd1cd7"
+        "png_sha256": "ab47f730fbc500b74db88f46e022b92d24185354f68e72782e335eab5f14cacf"
       },
       "ue": {
-        "png_sha256": "97896ab58885eb4a3287f96e190e91507ed6f139340136ec393b8959d89a16ee"
+        "png_sha256": "646902c204bf7526fbe03f8df1ddc97585f0f0ac99e522080edf549196b71ffd"
       }
     },
     "fairing": {
@@ -2846,10 +2854,10 @@
         55
       ],
       "web": {
-        "png_sha256": "b354577a0965d9c153d8165910916dad1b00ce203998b23a0e62026956d6a385"
+        "png_sha256": "5941b183bcec2d23bf27310482a8e4e0f3ee772710d22c0704741b84bba30688"
       },
       "ue": {
-        "png_sha256": "120a86acf1231ea80a0e3f1bb7ef4c4198363a0fdb237e3f5846e6e8df2d9f60"
+        "png_sha256": "e79a96eb1dfab7bc42ff690f2b7328bb82768e259916e97af1290c6552d34be7"
       }
     },
     "video": {
@@ -2868,10 +2876,10 @@
         50
       ],
       "web": {
-        "png_sha256": "b3b3543fa008181989b7b172940a64bc66890b16196d8f60cc4e86f4fb6baf84"
+        "png_sha256": "17aebad153904106f7c8ae0d25b93b7c4bfd6517d6006075b1628687f23f841d"
       },
       "ue": {
-        "png_sha256": "d895baa71b5baba1dca1d8aea4ef7fb3ccabe09daba4d9e83ca6481d79db5ede"
+        "png_sha256": "63d7d83764d0371162705cff4eb5616fc77dc1bc510135a83da4b26804e9e0ac"
       }
     },
     "scope_case": {
@@ -2890,10 +2898,10 @@
         52
       ],
       "web": {
-        "png_sha256": "00b48edda28bc8fec96feed9e969d7bfb90ed84d4bb4ab36a180cf073324457f"
+        "png_sha256": "5a14e73486d14cc4221c6820c4c9f4b671cfeef2e902cb80abe4b6bb069bacc3"
       },
       "ue": {
-        "png_sha256": "ba2919c10dfbf93cd717b114ffb813b764f83a920de88e8960dc469652117cb9"
+        "png_sha256": "7cd002a7d2295a6fad1a2b335d7e05065d11f5a067f24523369d53785b4d10b6"
       }
     },
     "capsules": {
@@ -2912,10 +2920,10 @@
         50
       ],
       "web": {
-        "png_sha256": "f2236ec7e2a84fd381d5424994331072603b9ce6d7a3b41ca32c0d7f90a6f519"
+        "png_sha256": "5c81dfbea79f490c6589924c5ada98d16b36c627271e83a395f7ab4bcc8d95b0"
       },
       "ue": {
-        "png_sha256": "fe328316c7d11c0c4fc3dca72452035d2022aae136d11ee81b3ee4f3c572709e"
+        "png_sha256": "e69fa8fbcaa45bc1df663d81642fb03ffce0a5d9ecbab698bd6397d762ba6fac"
       }
     },
     "aft_corner": {
@@ -2934,10 +2942,10 @@
         50
       ],
       "web": {
-        "png_sha256": "c7b30ba677206a0a1b2725dd686981ac0d0a7c000281bdea508e33b13ecfbb33"
+        "png_sha256": "d6a7dd7666b145726d3337a7191d702b9502cd4c784552a55b5cef01c1973572"
       },
       "ue": {
-        "png_sha256": "f942c036cb1024fbd038e15aabbb6d9d5a75995f35817770ae2f276d13dabda3"
+        "png_sha256": "bfea1b5c16f9fedc942680ae7315f2368837326c9038386bfaca5ceb233cb024"
       }
     },
     "striker": {
@@ -2956,10 +2964,10 @@
         50
       ],
       "web": {
-        "png_sha256": "6a0fb89e0a83ac2ad084b862a8866500190fc5428a1ba972995bd390c7a37376"
+        "png_sha256": "2fb8b9de47e210f9f27d1e28af80522b67b0399952d9516971c285352a194f53"
       },
       "ue": {
-        "png_sha256": "38b3d2c7247e0cac223e4cfc05bd7e249b6cb393062ec415de8d4de3f6c3edf5"
+        "png_sha256": "da0e50efee2a2d252e99fad26d8670c7db0a7ade032bf768488859e908f434a4"
       }
     },
     "aft_post": {
@@ -2978,10 +2986,10 @@
         54
       ],
       "web": {
-        "png_sha256": "4dea46900d352801312cab5d150877fa0427b9267e162e5bd74ed53349972094"
+        "png_sha256": "6d3317b10bd8e103fcf4c5645f051ac85a43dea4d65bb24148bd7ddfe03a45b1"
       },
       "ue": {
-        "png_sha256": "c779e60ee61d0eb42e4339b068d2adc3a809770682da820ad6de8b05fc95bbea"
+        "png_sha256": "acc6185c03fb9164d5fd7601dab44cedcf5b1771ad5c5f8f252b4aa45ec50912"
       }
     },
     "foot_post": {
@@ -3003,7 +3011,7 @@
         "png_sha256": "56585f47ba08d71ada7a2a882a91dacf8026fb2f2c2a1f3a7929ccaed1c7b26a"
       },
       "ue": {
-        "png_sha256": "fb590266850c9e6a08e80fc05c3ce0ef28b102cf7fe8b528c6aedc442cd94570"
+        "png_sha256": "2405313eed84ed9b56e438781c66289dbba084c30adf548bffd0ca6f80f1ab4f"
       }
     },
     "cheek": {
@@ -3022,10 +3030,10 @@
         53
       ],
       "web": {
-        "png_sha256": "a8f0f0f4829184e0b857da4d4024005b38f3739a2aed389214066ba104133082"
+        "png_sha256": "38414de53e5518572d68bfbe58634ab11112f57582f6d2c120fb5ab2d93dafac"
       },
       "ue": {
-        "png_sha256": "e8e3bd4ede8e1a1d334a2853f033f030dbfc7ecc19bc843dd4a5f363d05e89ea"
+        "png_sha256": "6111240c60a536756554944afdfa060f8d3537550924305e9b4df76e6775f8e6"
       }
     },
     "aft_cheek": {
@@ -3044,10 +3052,10 @@
         54
       ],
       "web": {
-        "png_sha256": "996eb10dbaeebcb3f09b87c837ac784104abf3e65eb8d8b41dff3f17525e4034"
+        "png_sha256": "0a8ebcc5593f640a520c4c51d6b119c6e8e81cec187a92e515dfce29c132e6fc"
       },
       "ue": {
-        "png_sha256": "d86c0a4f89b96d3bb081b2e9d522bf1a786dc2105e43fbb9c5b6b4c20253eeb2"
+        "png_sha256": "a913877c570906718fb66115fe57802ac3189011654ac34ffacddd7e3d1c6b6b"
       }
     },
     "well": {
@@ -3066,10 +3074,10 @@
         50
       ],
       "web": {
-        "png_sha256": "ffcabd832fa13644709f9965178d70070841d8a7389b722c45aa01fa16c3fb28"
+        "png_sha256": "8de84f25859969aa251b8afc935da0ea4fa6ae52ae40e1de91a2fad47b320d81"
       },
       "ue": {
-        "png_sha256": "01a6cfee2873f3e45c33456447c2172b084db5111f74194404e8b9fc499a8cab"
+        "png_sha256": "f85dcda911c8f4ab55681490d16d823b9c4642103460d285a6d1a3fa7f33366a"
       }
     },
     "aft_well": {
@@ -3088,12 +3096,459 @@
         50
       ],
       "web": {
-        "png_sha256": "d1a31c2e25e71c0cc5d5040fdebf6aefb3bf5e17adc6a4c135161c1dc7d89ecd"
+        "png_sha256": "18e04c2f45cd13e79904f24deb18dccc6bb306e774f0247bf7f35dd009abce16"
       },
       "ue": {
-        "png_sha256": "25a5f15c3bf4d55e3839e681ded267f8ad87db86fb3cfd915750548f14787838"
+        "png_sha256": "7022120316bedd8d97630fb6561bf3721197f90b5d3c0a1674a10d6c8a61cb00"
+      }
+    },
+    "bow_rail": {
+      "view": [
+        "Front bow foot",
+        [
+          238,
+          361,
+          -146
+        ],
+        [
+          427,
+          548,
+          -193
+        ],
+        51
+      ],
+      "web": {
+        "png_sha256": "0ff044ac1b7f7d65bd992060e1423b7b441e5413622c1d57e82c5f594f65698c"
+      },
+      "ue": {
+        "png_sha256": "c9ed690e05df92e8214fcba2dc27100f9776d7958e44c9cce744c234fe266cbc"
+      }
+    },
+    "mid_rail": {
+      "view": [
+        "Tandem arch foot",
+        [
+          -222,
+          -1141,
+          18
+        ],
+        [
+          -421,
+          -862,
+          -57
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "9938f2000060511b1e7a4e972814bdedbfaf6bb24a4d39720c47ac5bc3d514dc"
+      },
+      "ue": {
+        "png_sha256": "e507e88b2b9eede0fa48d6129fd07ac51f3788b936fd188e59d56844525fd884"
+      }
+    },
+    "tail_rail": {
+      "view": [
+        "Aft arch foot",
+        [
+          246,
+          -1511,
+          14
+        ],
+        [
+          423,
+          -1720,
+          -65
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "8e8be818e062219740446ef8c2ca8ecca44045df22783d96830f0dac048e106a"
+      },
+      "ue": {
+        "png_sha256": "e11adc753c13cec33f47da5390a751f45fe52cca5f6eaf8c5d8d9a57f3df94e5"
+      }
+    },
+    "seal_low": {
+      "view": [
+        "Front sill seal",
+        [
+          257,
+          403,
+          -248
+        ],
+        [
+          428,
+          519,
+          -220
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "4b8f0c0b76cae1124a52572f58b8381aec2975f1f5af9689d457d49bc09e533b"
+      },
+      "ue": {
+        "png_sha256": "e36e1eb742af5c6ae5a5ff79851905b3929d9514b0c344cf9465ee1558789c2f"
+      }
+    },
+    "seal_slope": {
+      "view": [
+        "Sloping seal",
+        [
+          -260,
+          -24,
+          -164
+        ],
+        [
+          -429,
+          -192,
+          -159
+        ],
+        51
+      ],
+      "web": {
+        "png_sha256": "6406dc2e856ce0f5e2722a9788925b336d92656d3894e3a5eb8065a484d92b44"
+      },
+      "ue": {
+        "png_sha256": "fea0d898d377989d7153fe71f9d8d807df29d9525babd8b55bad9a34f63984f1"
+      }
+    },
+    "seal_rear": {
+      "view": [
+        "Aft sill seal",
+        [
+          239,
+          -1246,
+          -111
+        ],
+        [
+          432,
+          -1147,
+          -91
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "ed3ba4c9d341ff93abe1cfc4cf5bee3bfd4b5a98823e736829306f159ff17c55"
+      },
+      "ue": {
+        "png_sha256": "fdf74adde20272668ccfbb69361f748e21d77cfba2b4a98ca8f260d8049b901d"
+      }
+    },
+    "bow_shoe": {
+      "view": [
+        "Windscreen shoe",
+        [
+          -272,
+          385,
+          -205
+        ],
+        [
+          -424,
+          575,
+          -216
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "27ecfab5e61052cde65fcd29ce20580cc848163ddf7b8148ccc53397dfbeb387"
+      },
+      "ue": {
+        "png_sha256": "974a7b78163f4a38d8639c1b6f1e8c5ac4e4951861d2f298578e9b1fc58766a6"
+      }
+    },
+    "pilot_port": {
+      "view": [
+        "Pilot port corner",
+        [
+          -232,
+          413,
+          -225
+        ],
+        [
+          -414,
+          680,
+          -244
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "15211c860fc58ab442fc33f4d3fb76e295076e76f2b7243718a3755f0e3e30bf"
+      },
+      "ue": {
+        "png_sha256": "9ca24d5fe8847a473c29428bffda78205b26924446dcb947f23de3759ddae66b"
+      }
+    },
+    "pilot_stbd": {
+      "view": [
+        "Pilot starboard corner",
+        [
+          257,
+          393,
+          -243
+        ],
+        [
+          416,
+          679,
+          -234
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "4dc0daac0e6d3fe51bd4a8781f0562bc5449db7b5778fea6ae3b7975c560cb26"
+      },
+      "ue": {
+        "png_sha256": "66bd5124bb60b675fc8ff54bbde24a91f4398649fe7a3cfaf77661ae44c991e9"
+      }
+    },
+    "rear_port": {
+      "view": [
+        "Instructor port corner",
+        [
+          -237,
+          -1035,
+          -115
+        ],
+        [
+          -414,
+          -752,
+          -111
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "a7e7a1393e94f37c96a2e6068436639d125d7d1c4188bfb50a74f862151fec0c"
+      },
+      "ue": {
+        "png_sha256": "9c0258301e7e6c7cf85a482de86c8c13d3958e9f5ffdd9f8a455be822fb14912"
+      }
+    },
+    "rear_stbd": {
+      "view": [
+        "Instructor starboard corner",
+        [
+          257,
+          -1042,
+          -122
+        ],
+        [
+          416,
+          -750,
+          -107
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "dc71b9f4dd71dba00d71dd5fc55d331504309b91c64ee9f32a01b6f0943b4634"
+      },
+      "ue": {
+        "png_sha256": "407b0decde493e92778fdcd8ecf5d972b38f1702f630f8073dc1eda12f50c8c0"
+      }
+    },
+    "rear_cap": {
+      "view": [
+        "Repeater underside",
+        [
+          161,
+          -1014,
+          -294
+        ],
+        [
+          50,
+          -796,
+          -238
+        ],
+        50
+      ],
+      "web": {
+        "png_sha256": "8e424dd0d409eeb2843ca79ecabbd6bf7d74735e3e25b9cbeb3f7a001595f17f"
+      },
+      "ue": {
+        "png_sha256": "21acf4ce46c5e604e7eb7899bb98e71a9795b052812b300011d78d7cdcbe5efe"
+      }
+    },
+    "pilot_six_l": {
+      "view": [
+        "Pilot aft left",
+        [
+          -231,
+          -91,
+          1
+        ],
+        [
+          -391,
+          -371,
+          -100
+        ],
+        51
+      ],
+      "web": {
+        "png_sha256": "28ee7dc36b5b3c7aacbf0f70028bcf5db4d69d6000429f1635adb42460bf9d72"
+      },
+      "ue": {
+        "png_sha256": "a1adb1406cb590a812771375706f0266b0862c592cda14f3b8f81450eeac5b72"
+      }
+    },
+    "pilot_six_r": {
+      "view": [
+        "Pilot aft right",
+        [
+          232,
+          -102,
+          -35
+        ],
+        [
+          400,
+          -371,
+          -106
+        ],
+        51
+      ],
+      "web": {
+        "png_sha256": "7f93b941223fe3bfa7b58723219976cfbbdf523f880200d01fecd74440188d02"
+      },
+      "ue": {
+        "png_sha256": "6efdc40d88cab5779cca8f6aef3c141ce0d00a42e3ca852795fc13111dce05da"
+      }
+    },
+    "rear_six_l": {
+      "view": [
+        "Instructor aft left",
+        [
+          -280,
+          -1483,
+          35
+        ],
+        [
+          -397,
+          -1731,
+          -104
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "909734560343bc6b65538d35f16552e95b4f1aa5017b2477643943111c9f575d"
+      },
+      "ue": {
+        "png_sha256": "f051e2eff3434a9ca1d51a80e4fc44e65c6d07fdbf54d8e948f9efd901deaf1a"
+      }
+    },
+    "rear_six_r": {
+      "view": [
+        "Instructor aft right",
+        [
+          278,
+          -1459,
+          -37
+        ],
+        [
+          404,
+          -1726,
+          -149
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "c68da7b82291f09bbe2aca9fc0d4fdd0e0eceddbba467181e96be62a75e4397d"
+      },
+      "ue": {
+        "png_sha256": "70db062879054ad4baf5902c652d326efe7e525d7d766739ac5d997dc2b4591f"
+      }
+    },
+    "mirror": {
+      "view": [
+        "Mirror",
+        [
+          -267,
+          300,
+          -7
+        ],
+        [
+          -348,
+          487,
+          -26
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "cf5a5f99265f7d220fede378f03b6efde9f6b131c1887e6f57b4a4ecdb3b98f5"
+      },
+      "ue": {
+        "png_sha256": "5cb553834c8752fe37204e96b9f332493b44bf2818e3f8afd3fa9c01fe0e483c"
+      }
+    },
+    "pilot_mirror_r": {
+      "view": [
+        "Pilot right mirror",
+        [
+          221,
+          281,
+          -52
+        ],
+        [
+          347,
+          485,
+          -26
+        ],
+        51
+      ],
+      "web": {
+        "png_sha256": "807f903ccf155f94925a3838ebc7e9473bbe01c2b8b0efc8fb39a48e01d9b3ca"
+      },
+      "ue": {
+        "png_sha256": "d09499dada7ed5991dc2db5c9eeaeed07a43e184b217fc5da819219919b0a7c8"
+      }
+    },
+    "rear_mirror": {
+      "view": [
+        "Rear mirror",
+        [
+          -225,
+          -1113,
+          149
+        ],
+        [
+          -349,
+          -914,
+          115
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "38a07dd13f73df4e4d603ea02a76e6210a002c8b913d864ab4b53a5d92cf3075"
+      },
+      "ue": {
+        "png_sha256": "e11d4bf5faf0f96127da5eaaeae5861c7dc15dea4860c853fb1104855fc6fedc"
+      }
+    },
+    "rear_mirror_r": {
+      "view": [
+        "Instructor right mirror",
+        [
+          221,
+          -1113,
+          105
+        ],
+        [
+          346,
+          -915,
+          116
+        ],
+        52
+      ],
+      "web": {
+        "png_sha256": "a3aa23fc6f3f846ff02f70b9f5e91382394d8325db00b8a8ffc59a490e0cb996"
+      },
+      "ue": {
+        "png_sha256": "4611ee1f06aa8e3b2e1da0c64e471b7e76b493f281421513323d86a1cc45dec2"
       }
     }
+  },
+  "mirror_sampling": {
+    "left_x": 14,
+    "right_x": 1154,
+    "y": 45,
+    "width": 32,
+    "height": 60
   },
   "groove_sampling": {
     "x": 586,
@@ -3161,13 +3616,18 @@
         "dials": 6,
         "hood_checks": 9,
         "outboard_mm": 372.165,
-        "radar_knob_clearances_checked": 6
+        "radar_knob_clearances_checked": 6,
+        "repeater_to_rack_gap_mm": 38.0
       }
     },
     "closed_canopy": {
-      "triangles": 22609,
+      "triangles": 22907,
       "overlaps": {},
-      "first_mm": {}
+      "first_mm": {},
+      "bow_split_mm": [
+        -0.0,
+        -0.0
+      ]
     },
     "full_forward_pedestal_gap_min_mm": {
       "Front": 127.285,
@@ -3207,14 +3667,21 @@
     },
     "total": 2947,
     "unintended": {},
-    "buried_triangles_removed": 11851,
+    "buried_triangles_removed": 11354,
     "closure_rays": {
       "tail_-1": 1125,
+      "sill_-1": 34230,
+      "trim_0_-1": 2448,
       "wall_0_-1": 22890,
+      "trim_1_-1": 2448,
       "wall_1_-1": 22890,
       "tail_1": 1125,
+      "sill_1": 34230,
+      "trim_0_1": 2448,
       "wall_0_1": 22890,
+      "trim_1_1": 2448,
       "wall_1_1": 22890,
+      "diaphragm": 20725,
       "intercockpit": 22620
     }
   }

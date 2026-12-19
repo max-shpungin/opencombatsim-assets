@@ -10,10 +10,10 @@ SEAM_PARTS = ('TandemCanopy_Clamshell','WindscreenBow_Front','Intercockpit_Bulkh
 
 
 def check_closures():
-    """Sight along Y through the installed joints after the buried-face pass."""
+    """Check sight lines through the installed joints after the buried-face pass."""
     import bpy
     from mathutils.bvhtree import BVHTree
-    names = SEAM_PARTS + ('Glareshield_Rear','PressureReturn_Front','PressureReturn_Rear')
+    names = SEAM_PARTS + ('Glareshield_Front','Glareshield_Rear','PressureReturn_Front','PressureReturn_Rear')
     xyz,faces = [],[]
     for obj in bpy.context.scene.objects:
         if obj.name not in names and not any(k in obj.name for k in ('MainPanelCasting','Vertical carrier')):
@@ -36,15 +36,41 @@ def check_closures():
         assert not misses,(name,misses[:3])
     for sign in (-1,1):
         grid('tail_'+str(sign),-1744,18,sign*np.arange(414,425.01,.25),np.arange(-92,-85.99,.25))
+        # Trace across the entire seal, including the pitch breaks. At low
+        # eye height the nearest opaque face must be inside the rail width.
+        ys = np.arange(-1729.75,551.99,1.)
+        hs = np.interp(ys,[-1730,-390,-310,-110,0,552],[-88,-88,-112,-183,-218,-218])
+        count = 0
+        for y,h in zip(ys,hs):
+            for dz in range(-9,6):
+                hit = tree.ray_cast((sign*409,y,h+dz),(sign,0,0),51)[0]
+                assert hit is not None,('sill',sign,y,h+dz)
+                count += 1
+        checks[f'sill_{sign}'] = count
         for seat in (0,1):
+            grid(f'trim_{seat}_{sign}',638-seat*1430,89,
+                 sign*np.arange(407,425,.5),np.arange(-270,-236,.5)+seat*130)
             grid(f'wall_{seat}_{sign}',651-seat*1430,90,
                  sign*np.arange(400,435,.5),np.arange(-596.5,-270,1)+seat*130)
+    grid('diaphragm',-1736,8,np.arange(-414,414.1,1),np.arange(-94,-87.99,.25))
     grid('intercockpit',-693,344,np.arange(-376,377,2),np.arange(-102,-72,.5))
     return checks
 
 
 def check_seams(triangles):
     # Work in mm. Disregard contacts along a single vertex or shared edge.
+    # Compare the two lower bow lands independently. The fixed node
+    # also carries the compass and dial fasteners, well above the shoe.
+    split_mm = []
+    for side in (-1,1):
+        def land(name):
+            p = triangles[name].reshape(-1,3)
+            return p[(side*p[:,0]>.375) & (p[:,2]<-.115),1]
+        front = land('TandemCanopy_Clamshell').max()
+        fixed = land('WindscreenBow_Front').min()
+        gap = 1000*(fixed-front)
+        assert abs(gap)<.001,('bow split',side,gap)
+        split_mm.append(round(float(gap),3))
     names, arrays = [],[]
     for name in SEAM_PARTS:
         t = np.array(triangles[name],dtype=float)*1000
@@ -85,4 +111,5 @@ def check_seams(triangles):
                 counts[pair] += 1
                 samples.setdefault(pair,np.round(tri[i].mean(axis=0),2).tolist())
     print('Coplanar triangles',len(tri),dict(counts),samples,flush=True)
-    return dict(triangles=len(tri),overlaps=dict(counts),first_mm=samples)
+    return dict(triangles=len(tri),overlaps=dict(counts),first_mm=samples,
+                bow_split_mm=split_mm)

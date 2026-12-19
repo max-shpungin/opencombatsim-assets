@@ -86,6 +86,24 @@ VIEWS = {
     'aft_cheek': ('11  Instructor return', (-228,-1063,-158), (-417,-750,-238), 54),
     'well': ('12  Generator well', (216,482,-403), (348,598,-583), 50),
     'aft_well': ('12  Fuel shutoff well', (-210,-953,-273), (-345,-824,-452), 50),
+    'bow_rail': ('Front bow foot', (238,361,-146), (427,548,-193), 51),
+    'mid_rail': ('Tandem arch foot', (-222,-1141,18), (-421,-862,-57), 50),
+    'tail_rail': ('Aft arch foot', (246,-1511,14), (423,-1720,-65), 50),
+    'seal_low': ('Front sill seal', (257,403,-248), (428,519,-220), 50),
+    'seal_slope': ('Sloping seal', (-260,-24,-164), (-429,-192,-159), 51),
+    'seal_rear': ('Aft sill seal', (239,-1246,-111), (432,-1147,-91), 50),
+    'bow_shoe': ('Windscreen shoe', (-272,385,-205), (-424,575,-216), 52),
+    'pilot_port': ('Pilot port corner', (-232,413,-225), (-414,680,-244), 50),
+    'pilot_stbd': ('Pilot starboard corner', (257,393,-243), (416,679,-234), 50),
+    'rear_port': ('Instructor port corner', (-237,-1035,-115), (-414,-752,-111), 50),
+    'rear_stbd': ('Instructor starboard corner', (257,-1042,-122), (416,-750,-107), 50),
+    'rear_cap': ('Repeater underside', (161,-1014,-294), (50,-796,-238), 50),
+    'pilot_six_l': ('Pilot aft left', (-231,-91,1), (-391,-371,-100), 51),
+    'pilot_six_r': ('Pilot aft right', (232,-102,-35), (400,-371,-106), 51),
+    'rear_six_l': ('Instructor aft left', (-280,-1483,35), (-397,-1731,-104), 52),
+    'rear_six_r': ('Instructor aft right', (278,-1459,-37), (404,-1726,-149), 52),
+    'pilot_mirror_r': ('Pilot right mirror', (221,281,-52), (347,485,-26), 51),
+    'rear_mirror_r': ('Instructor right mirror', (221,-1113,105), (346,-915,116), 52),
 }
 PAIRS = ('pilot','wso','hero','groove')
 # Additional matched proofs stay local to preserve the offline packet budget.
@@ -93,5 +111,26 @@ POLISH = ('spine','bow_curve','rack_top','rack_foot','headbox','harness','hip',
           'oxygen','anti_g','inlet','aft_inlet','camera','trim','aft_trim','brow','fairing',
           'video','scope_case','capsules','aft_corner','striker','aft_post','foot_post',
           'cheek','aft_cheek','well','aft_well')
+VR_DETAILS = ('bow_rail','mid_rail','tail_rail','seal_low','seal_slope','seal_rear','bow_shoe',
+              'pilot_port','pilot_stbd','rear_port','rear_stbd','rear_cap',
+              'pilot_six_l','pilot_six_r','rear_six_l','rear_six_r',
+              'mirror','pilot_mirror_r','rear_mirror','rear_mirror_r')
 PANEL_DETAILS = ('main','aft_main','flaps','aft_chute','mount','aft_mount',
-                 'hood','aft_hood','engines','aft_engines') + POLISH
+                 'hood','aft_hood','engines','aft_engines') + POLISH + VR_DETAILS
+
+
+def lean_views():
+    """Cyan-background inspection cameras. Include both sides at each eye."""
+    views = {k:VIEWS[k] for k in VR_DETAILS}
+    for seat,dy,dz in ((0,0,0),(1,-1430,130)):
+        for side,sign in (('L',-1),('R',1)):
+            for label,eye,aim in (
+                ('low',(206,124,-204),(428,450,-221)),
+                ('high',(155,95,91),(407,611,-189)),
+                ('aft',(190,-28,44),(420,-333,-213))):
+                def offset(p):
+                    return (sign*p[0],p[1]+dy,p[2]+dz)
+                key = f'lean_{seat}_{side}_{label}'
+                views[key] = (f'Seat {seat} {side} {label}',offset(eye),offset(aim),56)
+    assert len(views)==32
+    return views

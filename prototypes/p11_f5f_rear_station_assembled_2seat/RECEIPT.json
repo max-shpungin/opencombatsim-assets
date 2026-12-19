@@ -4,20 +4,20 @@
   "title": "Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)",
   "asset_class": "cockpit",
   "branch": "proto/p-11",
-  "base_main_sha": "f3b2a0d",
-  "completed_utc": "2026-12-18T23:47:21+00:00",
+  "base_main_sha": "9ec96f3",
+  "completed_utc": "2026-12-19T05:40:23+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
-  "review_packet_bytes": 17925105,
-  "summary": "Smooth convex canopy spine, sealed continuous rear hood & sidewall joins, hero seatback/headbox/hip UVs/belts/hoses, finished console decks & sill brackets, and authentic Fig 1-14/1-20 rear panels",
+  "review_packet_bytes": 17920951,
+  "summary": "VR-clean canopy arch/rail joins, sealed sill & dash-tub corners, non-clipping rear brow/pedestal, closed check-six seams, and UE5 SkyLight mirror reflections",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5f_2seat",
     "asset_class": "cockpit",
     "display_name": "F-5F Tiger II - F-2 tandem cockpit",
     "primary_file": "f5f_2seat.glb",
-    "file_bytes": 13535312,
+    "file_bytes": 13534148,
     "copyright_ok": true,
     "gltf": {
       "displays": {
@@ -14345,7 +14345,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 276
+          "triangle_count": 277
         },
         {
           "name": "Instructor_Fittings",
@@ -14795,7 +14795,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1441
+          "triangle_count": 1405
         },
         {
           "name": "Instructor_Panels",
@@ -14825,7 +14825,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 1524
+          "triangle_count": 1526
         },
         {
           "name": "Instructor_Panels",
@@ -14975,7 +14975,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 6,
-          "triangle_count": 3829
+          "triangle_count": 3831
         },
         {
           "name": "Instructor_Panels",
@@ -15035,7 +15035,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 8,
-          "triangle_count": 3066
+          "triangle_count": 3010
         },
         {
           "name": "Instructor_Panels",
@@ -15245,7 +15245,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 15,
-          "triangle_count": 5291
+          "triangle_count": 5200
         },
         {
           "name": "Instructor_Panels",
@@ -16625,7 +16625,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 518
+          "triangle_count": 510
         },
         {
           "name": "Pilot_Fittings",
@@ -16835,7 +16835,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 5588
+          "triangle_count": 5586
         },
         {
           "name": "Pilot_Fittings",
@@ -17525,7 +17525,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 15,
-          "triangle_count": 5290
+          "triangle_count": 5326
         },
         {
           "name": "Pilot_Panels",
@@ -22535,7 +22535,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 7967
+          "triangle_count": 7940
         },
         {
           "name": "CompassLight_Front",
@@ -22595,7 +22595,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 516
+          "triangle_count": 608
         },
         {
           "name": "Intercockpit_Windblast_Screen",
@@ -22775,7 +22775,7 @@
           "control_id": "tandem_canopy",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 13078
+          "triangle_count": 13038
         },
         {
           "name": "TandemCanopy_Clamshell",
@@ -22865,7 +22865,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 3418
+          "triangle_count": 3536
         },
         {
           "name": "WindscreenBow_Front",
@@ -22955,7 +22955,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 7291
+          "triangle_count": 7425
         },
         {
           "name": "Brake_Rear_l",
@@ -24729,7 +24729,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 249457,
+      "total_triangles": 249582,
       "texture_count": 21,
       "max_texture_dim": 2048,
       "node_names": [

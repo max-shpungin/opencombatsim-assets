@@ -7,6 +7,7 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as sleep} from 'node:timers/promises';
 
+const cyan = process.argv.includes('--cyan');
 const scratch = fileURLToPath(new URL('./_renders/', import.meta.url));
 mkdirSync(scratch, {recursive:true});
 const chrome = process.env.CHROME_EXE || 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe';
@@ -68,7 +69,7 @@ try {
     {offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   const frame = 'document.getElementById("gl-canvas")';
   await size(1550,1070);
-  await send('Page.navigate',{url:new URL('review_packet.html',import.meta.url).href});
+  await send('Page.navigate',{url:new URL(cyan?'_renders/cyan.html':'review_packet.html',import.meta.url).href});
   for(let n=0; n<150; n++) {
     await sleep(400);
     if(errors.length) throw Error(errors.join(' / '));
@@ -77,7 +78,7 @@ try {
   }
   const keys=await evaluate('Array.from(document.querySelectorAll("[data-cam]"),b=>b.dataset.cam)');
   console.log(keys,await evaluate(frame+'.dataset.loaded'));
-  await screenshot('packet');
+  if(!cyan) await screenshot('packet');
   for(const seat of [0,1]){
     await click('[data-station="'+seat+'"]');
     const count=await evaluate('document.querySelectorAll(".ctrl-row").length');
@@ -91,10 +92,10 @@ try {
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
     const data=await evaluate('(()=>{const canvas='+frame+'; const g=canvas.getContext("webgl2");const p=g.getParameter(g.CURRENT_PROGRAM);const proj=g.getUniform(p,g.getUniformLocation(p,"u_proj"));return [g.getError(),360/Math.PI*Math.atan(1/proj[5]),proj[14]/(proj[10]-1),canvas.toDataURL().split(",")[1]]})()');
     if(data[0] || data[1]<49.99 || data[1]>58.01 || data[2]>.005) throw Error(data.slice(0,3));
-    writeFileSync(scratch+'web_'+key+'.png',Buffer.from(data[3],'base64'));
+    writeFileSync(scratch+(cyan?'cyan_':'web_')+key+'.png',Buffer.from(data[3],'base64'));
     console.log(key,data.slice(0,3));
   };
-  const wanted = process.argv.slice(2);
+  const wanted = process.argv.slice(2).filter(k=>k!=='--cyan');
   for(const key of keys){
     if(wanted.length&&!wanted.includes(key)) continue;
     await click('[data-cam="'+key+'"]');

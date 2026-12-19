@@ -627,7 +627,8 @@ def build_tub(s):
         shell.group = 'liner'
         # The pressed liner turns into the shell beyond the trim flange.
         top = -234 if s.tandem else -236
-        stop = liner_end-2 if s.tandem else liner_end
+        # Carry the liner behind the trim end and the casting face.
+        stop = liner_end+1 if s.tandem else liner_end
         shell.plate(0,sign*435,sign*(442 if s.tandem else 440),
                     [(aft+12,top),(stop,top),(stop,-505),(stop-6,-511),(aft+12,-511)],GRAY)
         for y in (201,603):
@@ -637,20 +638,19 @@ def build_tub(s):
                     flush_head(shell,sign,433.4,y+dy,-433+dz,3.1)
         shell.group = 'sill trim'
         if s.stations:
-            # One continuous trim face. Roll the lower edge out from the
-            # bow, then clip the forward corner against the panel station.
+            # Terminate both liner lands on the casting, square at the joint.
             def trim_section(x,drop):
                 return [(sign*x,y,z) for y,z in (
-                    (aft+5,-236),(liner_end,-236),(liner_end,-260),
-                    (liner_end-10+drop,-270+drop),(BOW+10,-270+drop),
+                    (aft+5,-236),(liner_end,-236),(liner_end,-270),
+                    (BOW+10,-270+drop),
                     (BOW,-270),(aft+9,-270),(aft+5,-266))]
             shell.loft([trim_section(x,d) for x,d in
                         ((425,1.25),(426.5,.32),(428,0),(437 if s.tandem else 435,0))],TRIM)
             for y in range(BOW,round(liner_end)-12,77):
                 flush_head(shell,sign,425,y,-249,3.35)
         else:
-            stop = end-2 if s.tandem else end
-            shell.plate(0,sign*425,sign*(437 if s.tandem else 435),[(aft+5,-236),(stop,-236),(stop,-258),
+            stop = liner_end if s.tandem else end
+            shell.plate(0,sign*425,sign*(437 if s.tandem else 435),[(aft+5,-236),(stop,-236),
                         (stop,-270),(aft+9,-270),(aft+5,-266)],TRIM)
         shell.block((sign*434,(aft+17+liner_end)/2,-271.5),(2,liner_end-aft-17,3),SHADOW)
         # Shallow keeper inserts. Flush dark seats, no hidden back boxes.
@@ -675,7 +675,10 @@ def build_tub(s):
                     (425,HINGE+direction*16),(419,HINGE+direction*22)]
             shell.plate(2,-236,-224,[(sign*u,y) for u,y in plan],TRIM)
         shell.group = 'fixed'
-        for y in range(round(aft)+28,round(end)-12,77):
+        for y in range(round(aft)+28,round(min(end,liner_end))-12,77):
+            # Leave the tangent of the rear corner unobstructed.
+            if s.tandem and s.seat and y==round(aft)+105:
+                y += 16
             flush_head(shell,sign,425,y,-249,3.35)
         for y in (aft+64,-145,61,288,514):
             flush_head(shell,sign,435,y,-285,4)
@@ -751,6 +754,24 @@ def build_tub(s):
         # Radius the post into the liner and follow the lower chine.
         corners = ((aft,1,((15,0),(54,0),(69,1),(76,4),(80,9),(82,15))),
                    (fore,scale,((-46.5,6),(-43.5,1),(-39.5,0),(-18.5,0),(-14.5,1),(-11.5,6))))
+        if s.seat and s.tandem:
+            # Start at the deck nose and widen the radius down the rolled
+            # return. The ends of each arc meet the diaphragm and liner.
+            rows = []
+            for z,y,inner,r in ((-221.94,-300.7,421,15),(-236.2,-300.7,421,22),
+                                (-244,-300.7,424.8,26),(-270,-300.7,424.8,30),
+                                (-280,-300.7,431,31),(-290,-300.7,435,32),
+                                (-301,-300.7,435,34),(-318,-302,435,34),
+                                (-332,-308,435,34),(-348,-323,435,34),
+                                (-357,-340,435,34),(-362,-355,435,34),
+                                (-695,-352,435,34),(-769,-352,397,34)):
+                start = inner-r
+                arc = [(start+r*sin(i*pi/12),y+r*(1-cos(i*pi/12))) for i in range(7)]
+                contour = [(start-6,y-.45),*arc,(inner+2,y+r+2),
+                           (inner+4,y-3),(start-6,y-3)]
+                rows.append([(sign*x,v,z) for x,v in contour])
+            shell.loft(rows,GRAY)
+            corners = corners[1:]
         for centre,k,stations in corners:
             shell.loft([[(sign*u*k,centre+dy,z) for u,z in (
                 (391+d,-767),(391+d,-251),(393+d,-244),(400+d,-239),
@@ -866,20 +887,24 @@ def build_glareshield(s):
         sections = []
         roll = [(0,-10),(0,-6),(2,-2),(6,0),(12,1)]
         for t,(dy,dz) in zip(s.stations[:start],roll,strict=True):
-            w,y = footprint(t,-12)
-            sections.append([(side*x,lip_y(x)+dy,z+dz) for x,z in half[:-1]]+
-                            [(side*w,y,SILL)])
-        # Land the rolled corner on the rail instead of folding the
-        # last millimetre below it and exposing the underside of the lip.
-        for row in sections:
-            for j in (-3,-2):
-                x,y,z = row[j]
-                row[j] = (x,y,max(z,SILL))
+            # End each roll inside the bullnose at its own longitudinal
+            # station. Pulling the first corner back to BOW makes a thin fin.
+            row = [(side*x,lip_y(x)+dy,z+dz) for x,z in half[:-2]]
+            x,z = half[-2]
+            row.extend(((side*x,lip_y(x)+dy,SILL+dz*.53),
+                        (side*419,lip_y(419)+dy,SILL-2.3+dz*.24)))
+            sections.append(row)
         lip = cowl.loft(sections,BLACK,cap=False,closed=False)
         edge = deck[0][:n][::-1] if side<0 else deck[0][-n:]
         cowl.bridge(lip[-1],edge,BLACK,False)
         sidewall = [row[0] for row in lip]
         cutout = sidewall+cutout if side<0 else cutout+sidewall[::-1]
+        # Return the lower skin to the grey casting. End the last chord
+        # within the rolled shoe instead of leaving a visible sheet edge.
+        lower = lip[0][-10:]
+        lining = cowl.ring([(cowl.points[i].x,PLANE+1,cowl.points[i].z-1.2)
+                            for i in lower])
+        cowl.bridge(lower,lining,BLACK,False)
         # Rolled piping follows the curve of the aft edge.
         cowl.loft([[(side*x,lip_y(x)+4+1.5*cos(a*pi/3),z-1.4+1.6*sin(a*pi/3))
                     for a in range(5)] for x,z in half[:-1]],GRIP,cap=False,closed=False)
@@ -907,11 +932,11 @@ def build_glareshield(s):
                 a = 419-18*t*t*(3-2*t)
             else:
                 t = (y-wing_y)/(liner_end-wing_y)
-                a = 401+(w-401.5)*t*t*(3-2*t)
+                a = 401+5*t*t*(3-2*t)
             # Fade the bullnose into the deck at the panel. The larger
             # elliptical underside is tangent to the trim's top surface.
             r = min(4,.8*(w-a))
-            profile = [(w,SILL)]
+            profile = [(w,SILL-.15)]
             for j in range(5):
                 theta = j*pi/8
                 profile.append((a+r*(1-sin(theta)),SILL-r*(1-cos(theta))))
@@ -932,14 +957,14 @@ def build_glareshield(s):
 def rear_glareshield(s):
     """One rolled brow and the closed deck against the windblast bulkhead."""
     cowl = Batch(s,'Glareshield_'+s.suffix)
-    half = panel_arch()
+    half = panel_arch()[:-2]+[(421,-220)]
     path = [(-x,z) for x,z in reversed(half)]+[(0,half[0][1])]+half
     skin,welt = [],[]
     for x,z in path:
         y = PLANE-86+44*(x/425)**2
         # The shallow ramp ends under the windblast frame. Turn the skin
         # down past the bulkhead's top and carry the cheeks into the sill.
-        h = -176+(z-half[0][1])*.44
+        h = -176+(z-half[0][1])*.39
         skin.append([(x,v,t) for v,t in (
             (y,z-6),(y+2,z-2),(y+6,z),(y+16,z+1),(PLANE+22,z-1),
             (825,.76*z+.24*h),(999,h+4),(1031,h),(1038,h-3),
@@ -949,33 +974,57 @@ def rear_glareshield(s):
     cowl.loft(skin,BLACK)
     cowl.loft(welt,GRIP,cap=False,closed=False)
     for side in (-1,1):
+        # One rounded rubber return under the last two brow chords.
+        # The full toe rests at -236, clear of the trim hardware below it.
         def shoe(y,x):
             return [(side*u,y,h) for u,h in (
-                (x,-223),(x+1,-221.3),(x+3,-220.5),(430,-220.5),
-                (433,-222),(433,-235.5),(426,-235.5),(x+2,-229))]
-        cowl.loft([shoe(y,x) for y,x in ((621,424),(638,419),(654,414),
-                     (667,414),(689,420),(701,423),(729,420),(812,418),
-                     (966,418),(1038,414))],BLACK)
-        for y in range(652,1010,54):
-            cowl.screw((side*427,y,-220.5),2,1,3)
-        cowl.block((side*428,880,-252),(16,326,35),BLACK,2,axis=1)
+                (x,-224),(x+1,-220.5),(x+3,-218.5),(427,-218.5),
+                (432,-220),(435,-224),(435,-235.8),(425,-236),
+                (x+5,-233.8),(x+1,-229))]
+        cowl.loft([shoe(y,x) for y,x in ((622,424),(632,421),(642,414),
+                   (653,407),(671,404),(690,405),(703,410),(733,416),
+                   (966,420),(1039,422))],BLACK)
+        # The forward skirt is behind the panel plane and inside the tub.
+        cowl.plate(0,side*420,side*436,[(701,-235),(717,-270),
+                   (1037,-270),(1037,-229),(733,-229)],BLACK)
     return cowl.emit()
+
+
+def bow_foot(y):
+    """Top of the fixed scarf from the split line to the screen gasket."""
+    return 29*(BOW-y)/(BOW-JOINT)
+
+
+def landing(width,height,i,steps,foot):
+    # Re-space the first two chords above the land. Keep the elliptical
+    # crown and all the mirror swivel seats at their original stations.
+    j = min(i,steps-i)
+    weight = max(0,1-j/2)**2
+    dz = height*sin(pi*i/steps)+weight*foot
+    x = width*(max(0.,1-(dz/height)**2))**.5
+    if j<4:
+        # The inside cheek rolls out to the flat between the two rail radii.
+        toe = max(x,419.4+.15*(width-392))
+        x += (toe-x)*(1-j/4)**2
+    return (x if i<=steps//2 else -x),dz
 
 
 def arch(body, profiles, key, steps=40, *, buried=(), sill=SILL, caps=True):
     """A common half ellipse for all meeting bows, gaskets and glazing stations."""
     sections = []
     for i in range(steps+1):
-        a = pi*i/steps
-        # Ease the inner cheeks onto the shoe over the last two spans.
-        # Keep the outer crown, the panes and all clamp lands unchanged.
-        def width(y,w):
-            if y<530 or w>415:
-                return w
-            weight = max(0,1-min(i,steps-i)/2)**2
-            return w+(421+.30*(w-392)-w)*weight
-        sections.append([(width(y,w)*cos(a),y,sill+h*sin(a)) for y,w,h in profiles])
-    body.loft(sections,key,cap=caps,buried=buried)
+        row = []
+        for y,w,h in profiles:
+            if body.s.tandem:
+                foot = bow_foot(y) if body.name.startswith('WindscreenBow') else 29
+                x,z = landing(w,h,i,steps,foot)
+            else:
+                a = pi*i/steps
+                weight = max(0,1-min(i,steps-i)/2)**2 if y>=530 and w<=415 else 0
+                x,z = (w+(421+.30*(w-392)-w)*weight)*cos(a),h*sin(a)
+            row.append((x,y,sill+z))
+        sections.append(row)
+    body.loft(sections,key,cap=caps and not body.s.tandem,buried=buried)
 
 
 def glazing(body, stations):
@@ -1050,10 +1099,18 @@ def build_windscreen(s):
         outline = [(sign*u,z) for u,z in
                    ((419,-224),(459,-224),(459,-220),(457,-218),(421,-218),(419,-220))]
         if s.tandem:
-            # The shoe closes the arch bases. The sill covers the front end.
-            aft,_ = bow.loft([[(x,y,z) for x,z in outline] for y in (JOINT,BOW)],
-                              BLACK,cap=False)
-            bow.face(aft[::-1],BLACK)
+            # Match the rail end at the split, then lower the seat to the
+            # windscreen. The full-width web closes the sill underneath.
+            def scarf(y,t):
+                top = SILL+bow_foot(y)
+                inside = 413+6*t
+                outer = 451.1+7.9*t
+                return [(sign*x,y,z) for x,z in (
+                    (inside,-220-3*t),(421,-226.2),(454,-226.2),
+                    (outer,-222),(outer,top-3),(outer-3,top),
+                    (419.15,top),(inside,top-3.5+1.5*t))]
+            bow.loft([scarf(y,t) for y,t in ((JOINT,0),(559,.12),
+                      (572,.5),(585,.94),(590.25,1))],BLACK)
         else:
             bow.plate(1,JOINT,BOW,outline,BLACK)
     return bow

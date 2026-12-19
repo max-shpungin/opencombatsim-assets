@@ -139,7 +139,7 @@ def instructor_decks(g, scene):
         'Console_left','Console_right','Forward stowage','Radar console','Blanking plate',
         'Anti G test','Left breakers','Oxygen regulator','Caution lights','Lighting','Map case',
         'Service cover','Right breakers','Vertical carrier L','Vertical carrier R',
-        'Center pedestal','Pedestal frame','Rudder adjustment','AN ARC-164 UHF',
+        'Center pedestal','Rudder adjustment','AN ARC-164 UHF',
         'AN ARN-118 TACAN','Pedestal breakers'}
     for name in sorted(shared):
         obj = duplicate(scene.objects[name])
@@ -151,6 +151,7 @@ def instructor_decks(g, scene):
             lever['ocs_linked_control'] = other+'_throttle_'+side
 
     before = {o.name for o in scene.objects}
+    deck.pedestal_frame(g,rear=True)
     atlas = deck.Atlas(g, 'Instructor')
     def plate(strip, name, x, z, w, h, y=682, tilt=90):
         return deck.Panel(atlas,strip,name,(x,y,z),0,size=(w,h),tilt=tilt)
@@ -292,7 +293,8 @@ def tandem(front):
         return 436+6*t*(2-t)-max(0,y/530)**2
     def pane(y):
         h = next(h+(y-a)*(k-h)/(b-a) for (a,h),(b,k) in zip(ribs,ribs[1:]) if a<=y<=b)
-        return section(y,h,breadth(y),crown(y))
+        return [(x,y,h+dz) for i in range(41)
+                for x,dz in [tub.landing(breadth(y),crown(y)-h,i,40,29)]]
     aft = [-1705,-1650,-1580,-1500,-1400,-1280,-1150,-1010,-880]
     front_pane = [-850,-740,-620,-505,-390,-310,-210,-110,0,110,205,290,364,427,482,530]
     ys = aft+front_pane
@@ -320,17 +322,20 @@ def tandem(front):
             tub.arch(lid,rubber,RUBBER,buried=(0,),sill=h)
     tub.mirrors(lid,arch_y=-875,sill=-88,land=(399,crown(-865)+88-41))
     # Inset the tail below the arch return. Keep the hinge clear of the aft seal.
-    lid.plate(1,-1734.8,-1730.7,[(x,z) for x,y,z in section(-1730,-87.4,425,278)],GRAY)
-    # Roll the deck down the aft diaphragm instead of leaving a square
-    # ledge across the corner posts. The last land enters the tub wall.
-    bed.plate(0,-416,416,[(-1797,-92),(-1735,-92),(-1732,-95),(-1732,-175),
-                          (-1735,-193),(-1744,-210),(-1761,-224),(-1785,-232),
-                          (-1797,-232)],GRAY)
-    # Continuous raised bulb under the tail and both outboard rail ends.
-    seal.plate(0,-426,426,[(-1797.8,-92.3),(-1797.8,-89.2),(-1741,-89.2),
-                            (-1735,-87.2),(-1732,-86.9),(-1729,-87.25),(-1729,-92.3)],RUBBER)
+    # Turn the lower edge of the travelling diaphragm into the raised
+    # deck nose. Only the compressed rubber core crosses the split line.
+    lid.plate(1,-1734.8,-1730.7,[(x,z) for x,y,z in section(-1730,-91.7,426,278)],GRAY)
+    bed.plate(0,-417,417,[(-1797,-94),(-1742,-94),(-1735,-92.2),(-1732,-91.95),
+                          (-1730.7,-91.85),(-1730.7,-171),(-1732,-188),(-1738,-202),
+                          (-1753,-218),(-1770,-227),(-1785,-232),(-1797,-232)],GRAY)
+    seal.plate(0,-425.7,425.7,[(-1797.8,-94.3),(-1797.8,-92.9),(-1741,-92.9),
+                            (-1735,-91.5),(-1732,-91.3),(-1730.82,-91.48),(-1730.82,-94.3)],RUBBER)
     bed.block((0,-380,-475),(890,21,517),GRAY)
-    bed.block((0,-378,-160),(831,20,126),BLACK)
+    # The top return follows the inclined sill out to its inboard web.
+    bed.loft([[(x,y,z) for x,z in ((-426,-223),(426,-223),(426,top-2),
+              (423,top),(400,top), (390,-96.6),(-390,-96.6),(-400,top),
+              (-423,top),(-426,top-2))]
+              for y,top in ((-388,-96.6),(-368,-102.6))],BLACK)
     # Fixed windblast screen. The clear pane shares the frame's inner
     # arc and terminates in its sill channel behind the front headrest.
     screen = Batch(front,'Intercockpit_Windblast_Screen')
@@ -344,13 +349,24 @@ def tandem(front):
     for sign in (-1,1):
         def rail(data,shape):
             return [[(sign*x,y,h+dz) for x,dz in shape] for y,h in data]
-        stations = ribs+[(550,-218)]
-        lid.loft(rail(stations,[(413,4),(417,2),(449,2),(451,4),(451,22),
-                                (446,29),(419,29),(413,23)]),TRIM)
-        # A compression bead touches the rail along one edge. Faces to
-        # either side slope away, avoiding any overlapping contact planes.
-        seal.loft(rail(ribs+[(548.5,-218)],[(422,-6),(437,-8),(455,-6),(451,-1),
-                                 (440,.1),(436,2),(432,.1),(418,-1)]),RUBBER)
+        stations = [(-1735,-88),*ribs[1:],(tub.JOINT,-218)]
+        sill = rail(stations,[(413,4),(417,2),(449,2),(451,4),(451,22),
+                              (446,29),(419,29),(413,23)])
+        # Touch the fixed shoe only along the inboard edge. Relieve the
+        # end face by 0.19 mm across the width, clear of the fixed bow.
+        sill[-1] = [(x,y-.005*(abs(x)-413),z) for x,y,z in sill[-1]]
+        lid.loft(sill,TRIM)
+        # Slightly crowned faces compress into both lands. The broad
+        # shoulders stay full-height throughout the changes in sill slope.
+        seal.loft(rail([(-1730.72,-88),*ribs[1:],(552.1,-218)],
+                       [(420,-6.9),(423,-8.08),(438,-8.37),(453,-8.1),
+                        (454,-6.8),(454,.15),(451,2.05),(437,2.3),
+                        (421,2.08),(420,1.15)]),RUBBER)
+        # Radiused windblast-frame foot, fading into the sloping cap.
+        bed.loft([[(sign*x,y,z) for x,z in (
+            (382,-104),(382,-72),(388,-72),(389.7,-78),(392,h+9.5),
+            (395,h+6.5),(400,h+3.6),(406,h+2),(413,h+1),(422,h+.4),(425,-104))]
+            for y,h in ((-390.4,-88),(-365.2,-95.44))],BLACK)
         bed.group = 'longeron'
         bed.loft([[(sign*x,y,z) for x,z in ((421,-236),(457,-236),(457,h-11),
                     (454,h-8),(424,h-8),(421,h-11))] for y,h in ribs[1:5]],

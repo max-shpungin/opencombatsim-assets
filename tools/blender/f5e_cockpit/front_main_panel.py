@@ -532,7 +532,10 @@ def backplate(root, materials, rear=False, installed=True):
     # replaces the full-depth 92 x 142 mm equipment bay.
     gx,gz = GEAR_SUBPANEL_ORIGIN_M[0]*1000,GEAR_SUBPANEL_ORIGIN_M[2]*1000-4
     slot = [(gx+x,gz+z) for x,z in rounded(12,19,2)[::-1]]
-    rim = [(x*424/425,-237+(z+237)*.994) for x,z in outer]
+    # The side lands are square, including the shoulder at the trim step.
+    # Ease the front bevel out on the two chords above each land.
+    rim = [(x,-237+(z+237)*(.994+.006*max(0,(abs(x)-410)/15)))
+           if abs(x)<425 else (x,z) for x,z in outer]
     loops = [rim,slot,bore] if installed else standalone_outline()
     verts, edges = [], []
     for outline in loops:

@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageStat
 
 sys.dont_write_bytecode = True
-from views import VIEWS, PAIRS, PANEL_DETAILS
+from views import VIEWS, PAIRS, PANEL_DETAILS, lean_views
 HERE = Path(__file__).resolve().parent
 OUT = HERE/'_renders'
 ROOT = HERE.parents[1]
@@ -48,12 +48,21 @@ def evidence():
             if key in PAIRS:
                 pairs.setdefault(key,[]).append('data:image/png;base64,'+base64.b64encode(png).decode())
             row[engine] = dict(png_sha256=hashlib.sha256(png).hexdigest())
+            if engine=='ue' and key in ('pilot','wso'):
+                # Both design eyes frame the mirror glass near the upper
+                # corners. Sample inside the reflective faces, away from rims.
+                gray = im.convert('L')
+                mirrors = [round(ImageStat.Stat(gray.crop((x,45,x+32,105))).mean[0],2)
+                           for x in (14,1154)]
+                row[engine]['mirror_luminance'] = mirrors
+                assert min(mirrors)>65,(key,mirrors)
             if key=='groove':
                 gray = im.convert('L')
                 high,low = [round(ImageStat.Stat(gray.crop((586,y,614,y+6))).mean[0],2)
                             for y in (410,425)]
                 row[engine].update(upper=high,lower=low)
                 assert low-high>10,(engine,high,low)
+    report['mirror_sampling'] = dict(left_x=14,right_x=1154,y=45,width=32,height=60)
     report['groove_sampling'] = dict(x=586,width=28,height=6,upper_y=410,lower_y=425)
     report['key_light_direction_gltf'] = [0.46,0.84,0.32]
     report['capture_format'] = 'Original 1200 x 800 PNG pairs embedded in the offline packet'
@@ -160,7 +169,7 @@ STYLE = """
 """
 
 
-def build(pairs):
+def build(pairs, cyan=False):
     subprocess.run([sys.executable,BUILDER,'--manifest',HERE/'asset_manifest.toml',
                     '--out',OUT/'template.html'],check=True)
     page = (OUT/'template.html').read_text('utf8')
@@ -182,10 +191,16 @@ def build(pairs):
     const stream = compressed.stream().pipeThrough(new DecompressionStream("gzip"));
     const bytes = new Uint8Array(await new Response(stream).arrayBuffer());''')
     change('state.scenes.push(buildGlSceneFromLod(lod))','state.scenes.push(await buildGlSceneFromLod(lod))')
-    buttons = ''.join(f'<button class="pill" data-cam="{key}">{row[0]}</button>' for key,row in VIEWS.items())
+    cameras = VIEWS
+    if cyan:
+        # Preserve the production clear colour and CSP in the owner packet.
+        # The local sweep uses the same mesh, shaders and camera transforms.
+        cameras = lean_views()
+        page = re.sub(r'gl\.clearColor\([^)]+\);','gl.clearColor(0,1,1,1);',page)
+    buttons = ''.join(f'<button class="pill" data-cam="{key}">{row[0]}</button>' for key,row in cameras.items())
     span('          <span class="tool-label">Cam','        </div>',buttons+'\n')
     change('</style>',STYLE+'</style>')
-    change('  function applyCameraPreset', '  const views='+json.dumps(VIEWS)+';\n  function applyCameraPreset')
+    change('  function applyCameraPreset', '  const views='+json.dumps(cameras)+';\n  function applyCameraPreset')
     span('    const setEyeLook =','    document.querySelectorAll("#grp-camera',LOOK)
     span('    const fovDeg =','    const proj =','    const fovDeg=views[state.camPreset][3], zNear=.003;\n')
     span('          if (kind === "momentary") {','        if (nd.motion',MOTION)
@@ -231,6 +246,8 @@ def build(pairs):
     change('    if (q && !String(ctrl.control_id', '    if (q && !String(ctrl.control_id).replaceAll("_"," ").includes(q) && !String(ctrl.control_id')
     change('Seat 1 · WSO / RIO','Seat 1 · Instructor')
     change('  applyCameraPreset("hero");\n  renderControlsFilter',CHECK_TRAVEL+'  applyCameraPreset("pilot");\n  renderControlsFilter')
+    if cyan:
+        change('  applyCameraPreset("pilot");','  applyCameraPreset("bow_rail");')
     if pairs:
         change('    <button class="pill" id="close-large">',
                ''.join(f'<button class="pill" data-pair="{k}">{VIEWS[k][0]}</button>' for k in pairs)+
@@ -253,9 +270,11 @@ def build(pairs):
         digest = base64.b64encode(hashlib.sha256(block.encode()).digest()).decode()
         page = re.sub(tag+"-src 'sha256-[^']+'",tag+"-src 'sha256-"+digest+"'",page)
     assert len(page.encode())<=20000000 and '<select' not in page.lower()
-    TARGET.write_bytes(page.encode())
-    print('Packet',TARGET.stat().st_size)
+    target = OUT/'cyan.html' if cyan else TARGET
+    target.write_bytes(page.encode())
+    print('Packet',target.stat().st_size)
 
 
 if __name__=='__main__':
-    build({} if '--preview' in sys.argv else evidence())
+    cyan = '--cyan' in sys.argv
+    build({} if cyan or '--preview' in sys.argv else evidence(),cyan)

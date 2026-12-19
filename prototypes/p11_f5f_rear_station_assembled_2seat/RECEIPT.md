@@ -1,14 +1,14 @@
 # Prototype Completion Receipt — P-11: Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-11` (base `main` @ `f3b2a0d`)
-- **Completed (UTC)**: `2026-12-18T23:47:21+00:00`
+- **Branch**: `proto/p-11` (base `main` @ `9ec96f3`)
+- **Completed (UTC)**: `2026-12-19T05:40:23+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17505.0 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17500.9 KB)
 
 ## Plain-English Summary
-Smooth convex canopy spine, sealed continuous rear hood & sidewall joins, hero seatback/headbox/hip UVs/belts/hoses, finished console decks & sill brackets, and authentic Fig 1-14/1-20 rear panels
+VR-clean canopy arch/rail joins, sealed sill & dash-tub corners, non-clipping rear brow/pedestal, closed check-six seams, and UE5 SkyLight mirror reflections
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
