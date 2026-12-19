@@ -698,23 +698,33 @@ def frame(b):
 
 def head(b):
     b.tag = 'canister'
-    # Port cover is broad and flat on the lower flank. The shoulder
-    # contracts through the crown much later than the opposite cheek.
+    # Equal half-sections reserve a flat mounting land on either cheek.
+    flank = 146
     rows = []
-    for z,l,r,y0,y1,rad in [(-164,-191,136,-252,-129,18),(-158,-200,145,-262,-120,17),
-            (-144,-203,148,-266,-118,15),(-57,-203,148,-266,-120,15),
-            (-44,-201,145,-266,-122,18),(-25,-190,133,-266,-125,20),
-            (0,-165,113,-266,-127,23),(42,-127,96,-266,-133,23),
-            (88,-101,83,-265,-142,19),(99,-94,78,-261,-147,16),
-            (103,-88,73,-255,-151,15)]:
-        rows.append([((l+r)/2+x,(y0+y1)/2+y,z)
-                     for x,y in rounded(r-l,y1-y0,rad,b.res(3,2))])
+    for z,half,y0,y1,rad in [(-164,133,-252,-129,18),(-158,143,-262,-120,17),
+            (-148,flank,-266,-118,15),(-50,flank,-266,-120,15),
+            (-37,144,-266,-122,17),(-22,136,-266,-124,20),
+            (8,114,-266,-128,23),(43,97,-266,-134,23),(86,90,-265,-142,19),
+            (98,87,-261,-147,16),(103,82,-255,-151,15)]:
+        rows.append([(x,(y0+y1)/2+y,z)
+                     for x,y in rounded(2*half,y1-y0,rad,4)])
     b.loft(rows,'gull')
+
+    # Fig. 1-70, left drogue chute container cover. A dark joint at the
+    # mounting plane leads into the drawn sidewall and its rolled bevel.
+    b.tag = 'drogue cover'
+    proud = 18
+    cover = []
+    for dx,inset_mm in [(0,0),(1.6,0),(3,.5),(14,2.6),(proud,6)]:
+        cover.append([(-flank-dx,-193-u,-99+v) for u,v in
+                      rounded(112-2*inset_mm,90-2*inset_mm,14-inset_mm,2)])
+    b.loft(cover,'gull',sides=['black','gull','gull','gull'])
+    face = -flank-proud
     b.tag = 'warning'
-    b.pad((-203.34,-199,-100),-Y,Z,82,72,3,.45,'black',.1,'danger')
-    for y in (-243,-140):
-        for z in (-135,-67):
-            b.stud((-203,y,z),-X,4,'screw')
+    b.pad((face-.45,-193,-99),-Y,Z,72,62,3,.45,'black',.1,'danger')
+    for y in (-236,-150):
+        for z in (-131,-67):
+            b.stud((face,y,z),-X,3.7,'screw')
     b.pad((0,-266.62,1),X,Z,142,54,5,.8,'black',.2,'plate')
     for s in (-1,1):
         for z in (-115,-38):
@@ -728,9 +738,11 @@ def head(b):
         blade = []
         for z,heel,edge,w in [(-.5,-34,33,5),(4,-28,32,3.9),(19,-10,29,3.4),
                               (28,2,27,3),(32,11,26,2.65),(33,17,23,2.2)]:
+            # Leave a narrow flat where the two bevels meet at the tip.
+            bevel = min(3,.45*(edge-heel))
             blade.append([foot+x*X+y*Y+z*Z for x,y in
-                          [(0,heel),(w,heel+3),(w,edge-3),(.7,edge),
-                           (-.7,edge),(-w,edge-3),(-w,heel+3)]])
+                          [(0,heel),(w,heel+bevel),(w,edge-bevel),(.7,edge),
+                           (-.7,edge),(-w,edge-bevel),(-w,heel+bevel)]])
         b.loft(blade,'steel')
         b.tag = 'breaker screws'
         for x in (-10,10):
@@ -746,7 +758,7 @@ def head(b):
             (89,155,-150,67,7),(104,110,-162,46,4),(105,70,-166,29,3)]:
         row = []
         for x,a in rounded(w,depth,depth*.42,2):
-            row.append(Vector((x-4,y+a+bow*(2*x/w)**2,z-6*(2*x/w)**2))*.001)
+            row.append(Vector((x,y+a+bow*(2*x/w)**2,z-6*(2*x/w)**2))*.001)
         rows.append(row)
     form = loft_station_profiles('Improved headrest',rows,cap_ends=True,subd_levels=1)
     mesh = form.data
@@ -777,7 +789,7 @@ def head(b):
     path.extend([Vector((-v.x,v.y)) for v in path[-2:0:-1]])
     points,normals = [],[]
     for x,z in path:
-        p,normal,_,_ = hull.ray_cast(Vector((x-4,0,z)),-Y)
+        p,normal,_,_ = hull.ray_cast(Vector((x,0,z)),-Y)
         assert p is not None,(x,z)
         points.append(p)
         normals.append(normal if normal.y>0 else -normal)
@@ -801,18 +813,29 @@ def head(b):
     # Two trunnions carry the barrel above a pinned bellcrank.
     axis = (Y+.06*Z).normalized()
     p = Vector((177,-261,-98))
-    for d in (21,102):
-        b.panel(p+axis*d+15*X,Y,Z,rounded(24,57,10,b.res(5,3)),48,'gull',2.5)
-        b.stud(p+axis*d+15*X,X,5,'screw')
+    # Each bracket starts on the starboard land and bears on a 14 mm
+    # journal. The inside bends are tangent to the barrel in its own frame.
+    up = X.cross(axis)
+    root = flank-p.x
+    # The barrel has a vertex on X and a flat across the top. Seat the
+    # underside on the actual flat at each detail level.
+    segments = 10 if b.rig.installed else b.res(18,14)
+    land = 14*cos(pi/segments)
+    saddle = [(root,-10),(-14,-10),(-14,3.76),(-10.26,10.26),(-5,land),
+              (11,land),(15,16),(15,25),(12,27),(root,27)]
+    for d in (24,102):
+        centre = p+axis*d
+        b.panel(centre-9*axis,X,up,saddle,18,'gull',1.6)
+        b.stud(centre+15*X+20.5*up,X,3.6,'screw')
     b.lathe(p,axis,[(11,0),(16,3),(16,11),(14,14),(14,34),(17,37),(17,84),
                     (14,88),(14,115),(8,122),(8,138),(5,141)],
-            'steel',b.res(18,14),sides=['steel','black','steel','steel','bronze','black',
+            'steel',segments,sides=['steel','black','steel','steel','bronze','black',
                                         'bronze','steel','gull','black','steel'])
-    b.peg((144,-164,-119),X,6,13,n=12)
+    b.peg((flank,-164,-119),X,6,152-flank,n=12)
     b.panel((161,0,0),Y,Z,[(-217,-134),(-170,-133),(-155,-126),(-155,-111),
             (-165,-108),(-181,-118),(-217,-121)],9,'steel',2)
     b.stud((161,-165,-119),X,5,'screw')
-    b.peg((145,-211,-127),X,6,12,'bronze',12)
+    b.peg((flank,-211,-127),X,6,152-flank,'bronze',12)
     b.stud((161,-210,-127),X,3.7,'screw')
     b.tag = 'harness guides'
     for s in (-1,1):

@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-11` (base `main` @ `9ec96f3`)
-- **Completed (UTC)**: `2026-12-19T05:40:23+00:00`
+- **Completed (UTC)**: `2026-12-19T05:57:12+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17500.9 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17514.0 KB)
 
 ## Plain-English Summary
-VR-clean canopy arch/rail joins, sealed sill & dash-tub corners, non-clipping rear brow/pedestal, closed check-six seams, and UE5 SkyLight mirror reflections
+Symmetric Northrop Improved Seat headbox with distinct bolted port drogue chute cover
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`

@@ -1,6 +1,6 @@
 {
   "engine": "5.9.0-61469031+++UE5+Release-5.9",
-  "sha256": "1c19707f35e595d36cef36042eb85a2d2cdc4623e9a720ec34ee5d46542feb93",
+  "sha256": "4b46f4615fe57f99f5a4ba76751a6aa5fbe4b2a7abdc1b98cc4a2eb20c7d269e",
   "method": "InterchangeManager.import_scene",
   "actors": 447,
   "source_nodes": 446,
@@ -2228,10 +2228,10 @@
         56
       ],
       "web": {
-        "png_sha256": "0226a90075d07ede862b1c573e21b679dcc0a3500fea64c2c6a227bc9c96da88"
+        "png_sha256": "f9a713c35b7454ebb163f3837c5737534cfae95bf57e03c27348a0383cfbf60c"
       },
       "ue": {
-        "png_sha256": "121a5fd22072425f99fd23e46a2de6d5f41749cd62099f69bfcf9cda11c459e8",
+        "png_sha256": "054aff13b8b604d8b57a4e850398b0023965ec926ce3d0a000831e119a097cd1",
         "mirror_luminance": [
           109.23,
           107.52
@@ -2254,10 +2254,10 @@
         52
       ],
       "web": {
-        "png_sha256": "4eead22c82c0ad29e3faaf6a4f1f5db63e586d4a0ab7e1d95aa2df651a388e7f"
+        "png_sha256": "0c326ecb03fc045152e8b3638d2b4e57abdafb13ee2a3b767a54f659b1421197"
       },
       "ue": {
-        "png_sha256": "65181155e27d0c6078c523b30cdc1f9dd05c3107c9984f15fb12908bb25e4a1a"
+        "png_sha256": "8afe3953cc1278e5ca1e2ed57cd5001e81f4dc74bdee546e56ac3b672727ae9e"
       }
     },
     "groove": {
@@ -2458,10 +2458,10 @@
         50
       ],
       "web": {
-        "png_sha256": "be1e5e3518f09d37199e399242c57acc17e3bff1b9afd55803891b86bc733dd4"
+        "png_sha256": "be4096b91b90fd44cee2d1e20bc4d049afc7f34b2cac4d7123746802deea4b57"
       },
       "ue": {
-        "png_sha256": "b5086b938c1c786dbd04a5caf90b853fd10a97bba8b027aa2a84124f68fc2f2e"
+        "png_sha256": "0569dbf5dfabfc43de937a3a8763273ad89643bde8f30e782972af226f2dbe7b"
       }
     },
     "engines": {
@@ -2524,10 +2524,10 @@
         50
       ],
       "web": {
-        "png_sha256": "46485a9499dfc361a92e8db29302b50e55f80e5e1a9220ce2c0ab3ae37aa9f8b"
+        "png_sha256": "3aae0248471bea55e4c52fb531bcbd501bbeb1f78a37f13f85cebdb706ff343a"
       },
       "ue": {
-        "png_sha256": "ae15222f8c81cb6d6794674b038fe3b83f3c8fe53e6502a6ddb8fd3fe51b7307"
+        "png_sha256": "6fde27fb7c4ece99d4af41863734d5f76bd4faea1444e81db748e2e5da20a226"
       }
     },
     "bow_curve": {
@@ -2546,10 +2546,10 @@
         50
       ],
       "web": {
-        "png_sha256": "ba325c9fc94d48c0b8535d475ca4ef2c7e038cb3bd075d30a47656c8c4a34124"
+        "png_sha256": "26e68cc47c78231c8f22b8f4d921683000fccb4a6b143bf3209fdaf40669e652"
       },
       "ue": {
-        "png_sha256": "02af31775aef23abcc18919169918396dfb49e8c150c6588458d8ab46ce2766f"
+        "png_sha256": "3610f4a12b529fdda287daa52c7c6369f493b4e3ab214fb469b081946b8dc7e2"
       }
     },
     "rack_top": {
@@ -2612,10 +2612,10 @@
         51
       ],
       "web": {
-        "png_sha256": "e6560ecc00cafe250c3a74c4fc9913e6d1b69737e31bdb22230e7007b927bf4e"
+        "png_sha256": "cf375ca8f364d089bfb9de830370914295b1987b1d44d97f2d9e10cfa5ea30f5"
       },
       "ue": {
-        "png_sha256": "6245567073d00251fd5f5dc72ad329690b9bbf387763502680018828c0023b3c"
+        "png_sha256": "ea6263fdfc281c539f1611f626cf2e6a75942060853aa38475177b1fb3c09723"
       }
     },
     "harness": {
@@ -2634,10 +2634,10 @@
         54
       ],
       "web": {
-        "png_sha256": "f7c2f208a5820a5affe4fc64649ce6661bbc41ac9ed52ff62d8d30f34a8282a8"
+        "png_sha256": "2f35e55012f12b55ea436609b764bac06757ca707b2b1355b481ac77d542893b"
       },
       "ue": {
-        "png_sha256": "5fb3c17639a6a92fa5dd449e551fbb5d70d3355bd8db4dd2806b4f95dc5e9440"
+        "png_sha256": "a9c00ec59f080d2723d7e97d2853a86f8a98ece2cc1922885f5c187392c01be4"
       }
     },
     "hip": {
@@ -2700,10 +2700,10 @@
         51
       ],
       "web": {
-        "png_sha256": "03a868f1d80fc04d9fee8b72eca186f23f9ba4e8d16394881359071ceed318e2"
+        "png_sha256": "ec9e34944fba3dca0513bdb54f923709fdd6293c7517d553f1591335427d763e"
       },
       "ue": {
-        "png_sha256": "a3d56471887c55b199c4ce26763d0e4efbb051174c2b99ef41dab67d12735f92"
+        "png_sha256": "8c15d9c35fafa0554e6414ea4ce213141ab80d148bdf50f2b4ff9a861cca9462"
       }
     },
     "inlet": {
@@ -2810,10 +2810,10 @@
         50
       ],
       "web": {
-        "png_sha256": "2f9f7ad19d8a88c02457de30bd9dab778227bb154bf0568e0a4ca2f05ca901ec"
+        "png_sha256": "4eb9c79cb347290d366c0c9a07febefa4ebc1d6ae9bb6bf00fd8cc2cdba9f502"
       },
       "ue": {
-        "png_sha256": "e2262c832f28365a6bdce11fff069f3216260988044c4924e320863c6b649d6c"
+        "png_sha256": "14119409dade47162d367c1fce90731a0a85535cb8b1c718219c501676956abf"
       }
     },
     "brow": {
@@ -2832,10 +2832,10 @@
         50
       ],
       "web": {
-        "png_sha256": "ab47f730fbc500b74db88f46e022b92d24185354f68e72782e335eab5f14cacf"
+        "png_sha256": "1be38d60d7227dcb5affb4a0025e36c471868e627668e9298b18240ddccc557b"
       },
       "ue": {
-        "png_sha256": "646902c204bf7526fbe03f8df1ddc97585f0f0ac99e522080edf549196b71ffd"
+        "png_sha256": "ca4c7ef257b74aff4c15c938b32567508aa36dff24bfd6a7e129cba1c3390f05"
       }
     },
     "fairing": {
@@ -2854,10 +2854,10 @@
         55
       ],
       "web": {
-        "png_sha256": "5941b183bcec2d23bf27310482a8e4e0f3ee772710d22c0704741b84bba30688"
+        "png_sha256": "6802c3f10ca0be9b6fec78391d00f7e9ac8147433d01fac2cbb17972ed02f465"
       },
       "ue": {
-        "png_sha256": "e79a96eb1dfab7bc42ff690f2b7328bb82768e259916e97af1290c6552d34be7"
+        "png_sha256": "12115fd9e82df1ec19b58bf6aa40bb88b623b7bf017da0918e18fd59d1cc2c59"
       }
     },
     "video": {
@@ -3382,10 +3382,10 @@
         51
       ],
       "web": {
-        "png_sha256": "28ee7dc36b5b3c7aacbf0f70028bcf5db4d69d6000429f1635adb42460bf9d72"
+        "png_sha256": "6d91d2793e559dab59be7baf89f633748cda0b8db55f5d34f47a993410ee09ee"
       },
       "ue": {
-        "png_sha256": "a1adb1406cb590a812771375706f0266b0862c592cda14f3b8f81450eeac5b72"
+        "png_sha256": "cc27c011f880efa4a637187d96503aa0233db64fe1323882c274f9b07a72f20d"
       }
     },
     "pilot_six_r": {
@@ -3514,10 +3514,10 @@
         52
       ],
       "web": {
-        "png_sha256": "38a07dd13f73df4e4d603ea02a76e6210a002c8b913d864ab4b53a5d92cf3075"
+        "png_sha256": "d40848c136863ce16f3a216491b7c837c534c24182ab468bb677f173c96b92bb"
       },
       "ue": {
-        "png_sha256": "e11d4bf5faf0f96127da5eaaeae5861c7dc15dea4860c853fb1104855fc6fedc"
+        "png_sha256": "1732132ec02d19b267927c881ffbfbce998a00f72eba4f02de0ac31e2b9adeb9"
       }
     },
     "rear_mirror_r": {

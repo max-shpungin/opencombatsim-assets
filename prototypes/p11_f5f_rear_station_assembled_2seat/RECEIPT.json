@@ -5,19 +5,19 @@
   "asset_class": "cockpit",
   "branch": "proto/p-11",
   "base_main_sha": "9ec96f3",
-  "completed_utc": "2026-12-19T05:40:23+00:00",
+  "completed_utc": "2026-12-19T05:57:12+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
-  "review_packet_bytes": 17920951,
-  "summary": "VR-clean canopy arch/rail joins, sealed sill & dash-tub corners, non-clipping rear brow/pedestal, closed check-six seams, and UE5 SkyLight mirror reflections",
+  "review_packet_bytes": 17934339,
+  "summary": "Symmetric Northrop Improved Seat headbox with distinct bolted port drogue chute cover",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5f_2seat",
     "asset_class": "cockpit",
     "display_name": "F-5F Tiger II - F-2 tandem cockpit",
     "primary_file": "f5f_2seat.glb",
-    "file_bytes": 13534148,
+    "file_bytes": 13541852,
     "copyright_ok": true,
     "gltf": {
       "displays": {
@@ -5765,7 +5765,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 18068
+          "triangle_count": 18264
         },
         {
           "name": "firing_trigger_l_Rear",
@@ -5975,7 +5975,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 18068
+          "triangle_count": 18264
         },
         {
           "name": "emer_all_jett_btn",
@@ -24729,7 +24729,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 249582,
+      "total_triangles": 249974,
       "texture_count": 21,
       "max_texture_dim": 2048,
       "node_names": [
