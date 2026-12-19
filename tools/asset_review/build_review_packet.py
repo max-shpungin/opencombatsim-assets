@@ -894,7 +894,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     // glTF baseColorFactor is linear; decode sRGB on baseColorTexture samples only
     vec3 baseTexLin = u_has_base_tex > 0.5 ? pow(max(baseSample.rgb, vec3(0.0)), vec3(2.2)) : vec3(1.0);
     vec3 albedo = max(u_base_color.rgb, vec3(0.0)) * baseTexLin;
-    float alpha = clamp(u_base_color.a * baseSample.a, 0.08, 1.0);
+    float alpha = clamp(u_base_color.a * baseSample.a, 0.0, 1.0);
     float ao = 1.0;
     float rough = clamp(u_roughness, 0.06, 1.0);
     float metal = clamp(u_metallic, 0.0, 1.0);
@@ -1081,6 +1081,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         roughness: typeof pbr.roughnessFactor === "number" ? pbr.roughnessFactor : (hasOrmTex ? 1.0 : 0.55),
         emissive: m.emissiveFactor || [0, 0, 0],
         alphaBlend: m.alphaMode === "BLEND" || (pbr.baseColorFactor && pbr.baseColorFactor[3] < 0.99),
+        cullBack: PAYLOAD.asset_class === "airframe" && m.alphaMode === "BLEND" && !m.doubleSided,
         baseTex: typeof baseTexIdx === "number" ? textures[baseTexIdx] : null,
         normTex: typeof normTexIdx === "number" ? textures[normTexIdx] : null,
         ormTex: typeof ormTexIdx === "number" ? textures[ormTexIdx] : null,
@@ -1326,13 +1327,23 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       state.orbitPitch = Math.asin(Math.max(-0.98, Math.min(0.98, dy / dist)));
       state.orbitYaw = Math.atan2(dx, dz);
     }};
-    if (sc.nodes.some(n => n.motion?.group === "Slats")) {{
+    if (sc.nodes.some(n => n.motion)) {{
       const views = {{
         hero:[[-12.8,6.3,-10.3],[0,1.52,-.74]], pilot:[[-2.45,2.75,-3.33],[0,1.91,-1.85]],
         wso:[[-4.6,3.3,11.9],[0,2.1,5.52]], top:[[.01,31,1.9],[0,1.4,0]],
         closeup:[[-5.5,-2.1,-1.37],[0,1,1.1]]
       }};
-      setEyeLook(...(location.hash === "#seam" ? [[-2.35,1.75,1.066],[0,1.75,1.066]] : views[preset]));
+      // Repeatable Free-Fly inspection from a local file. Six metres-based
+      // glTF coordinates specify the eye and target on initial load.
+      const shot = new URLSearchParams(location.hash.slice(1)).get("view");
+      const coords = shot?.split(",").map(Number);
+      if (preset === "hero" && coords?.length === 6 && coords.every(Number.isFinite)) {{
+        setEyeLook(coords.slice(0,3), coords.slice(3));
+        state.orbitPitch = Math.asin(Math.max(-.999999, Math.min(.999999,
+          (coords[1]-coords[4])/state.orbitDist)));
+      }} else {{
+        setEyeLook(...(location.hash === "#seam" ? [[-2.35,1.75,1.066],[0,1.75,1.066]] : views[preset]));
+      }}
     }} else if (preset === "pilot" && sc.pilotSeatBounds) {{
       const b = sc.pilotSeatBounds;
       const cx = 0.5 * (b.min[0] + b.max[0]);
@@ -1395,12 +1406,12 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     lodGroup.appendChild(btn);
   }});
 
-  const tiger = activeScene()?.nodes.some(n => n.motion?.group === "Slats");
+  const tiger = activeScene()?.nodes.some(n => n.motion);
   if (tiger) {{
     document.querySelector('[data-cam="pilot"]').textContent = "Canopy";
     document.querySelector('[data-cam="wso"]').textContent = "Tail";
     document.querySelector('[data-cam="closeup"]').textContent = "Belly";
-    if (["#studio","#seam"].includes(location.hash)) document.body.classList.add("studio");
+    if (["#studio","#seam"].includes(location.hash) || location.hash.startsWith("#view=")) document.body.classList.add("studio");
     if (location.hash === "#seam") state.shadeMode = "normal";
   }}
   // Camera / Lighting / View buttons
@@ -1497,9 +1508,12 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 
   function renderFlight(host) {{
     document.querySelector(".ctrl-heading h3").textContent = "Flight controls";
-    byId("hdr-controls").textContent = "7 stations";
-    byId("hud-active-ctrl").textContent = "Gear down · Stores fitted";
+    const groups = new Set(activeScene().nodes.map(n => n.motion?.group));
+    const loaded = groups.has("Stores");
+    byId("hdr-controls").textContent = loaded ? "7 stations" : "Flight controls";
+    byId("hud-active-ctrl").textContent = loaded ? "Gear down · Stores fitted" : "Neutral";
     for (const [key,title,bipolar] of [["Slats","LE flaps"],["Flaps","TE flaps"],["Roll","Ailerons",1],["Pitch","Stabilators",1],["Yaw","Rudder",1],["Brakes","Speedbrakes"],["Gear","Gear retraction"]]) {{
+      if (!groups.has(key)) continue;
       const line = document.createElement("label");
       line.className = "flight-line";
       line.innerHTML = title + '<input type="range" max="100"><output>0%</output>';
@@ -1523,6 +1537,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     const actions = {{ Gear: ["Gear up","Gear down"], Brakes: ["Brakes out","Brakes in"] }};
     loads.className = "ctrl-pills";
     for (const [key,title] of [["Gear","Gear up"],["Brakes","Brakes out"],["Stores","Clean wing"]]) {{
+      if (!groups.has(key)) continue;
       const btn = document.createElement("button");
       btn.className = "pill";
       btn.textContent = title;
@@ -1549,7 +1564,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   function renderControlsPanel() {{
     const host = document.getElementById("controls-list");
     host.innerHTML = "";
-    if (activeScene()?.nodes.some(n => n.motion?.group === "Slats")) return renderFlight(host);
+    if (activeScene()?.nodes.some(n => n.motion)) return renderFlight(host);
     if (!PAYLOAD.controls.length) {{
       host.innerHTML = '<div class="card"><div class="ctrl-meta">Zero interactive <code>ocs_control_id</code> nodes declared on this asset class.</div></div>';
       return;
@@ -2107,7 +2122,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         gl.depthMask(true);
       }} else {{
         gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        // Blend glazing over the scene while retaining the opaque canvas.
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
       }}
       for (const nd of sc.nodes) {{
@@ -2123,6 +2139,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         for (const pr of prims) {{
           const m = pr.material;
           if (opaquePass === m.alphaBlend) continue;
+          if (m.cullBack) gl.enable(gl.CULL_FACE);
           gl.uniform4fv(locBase, m.baseColor);
           gl.uniform1f(locMetal, m.metallic);
           gl.uniform1f(locRough, m.roughness);
@@ -2168,6 +2185,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
             gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.ebo);
             gl.drawElements(gl.TRIANGLES, pr.indexCount, gl.UNSIGNED_INT, 0);
           }}
+          if (m.cullBack) gl.disable(gl.CULL_FACE);
         }}
       }}
       gl.depthMask(true);
@@ -2198,6 +2216,13 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
   for (const c of PAYLOAD.controls) {{
     state.controlValues[c.control_id] = defaultControlValue(c);
+  }}
+  if (tiger && location.hash.startsWith("#view=")) {{
+    const params = new URLSearchParams(location.hash.slice(1));
+    for (const key of ["Pitch","Yaw"]) {{
+      const amount = Number(params.get(key));
+      if (Number.isFinite(amount)) state.flight[key] = Math.max(-1,Math.min(1,amount));
+    }}
   }}
   for (const sc of state.scenes) {{
     updateSceneWorldMatrices(sc);
