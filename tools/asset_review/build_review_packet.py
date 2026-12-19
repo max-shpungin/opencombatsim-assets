@@ -409,6 +409,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   .wipe-overlay {{ clip-path:inset(0 var(--right,50%) 0 0);border:0 }}
   .flight-line {{ display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:8px;margin:12px 0;font-size:12px }}
   .flight-line output {{ color:var(--emerald-bright);font:11px var(--font-mono);text-align:right }}
+  .flight-cameras {{ margin:12px 0 16px; padding:10px 0; border-block:1px solid var(--border) }}
+  .flight-cameras .ctrl-meta {{ width:100%;margin-bottom:4px }}
   .flight-line input {{ width:100%;min-width:0;accent-color:var(--emerald) }}
   .studio #gl-canvas {{ position:fixed;inset:0;z-index:10;width:100vw;height:100vh }}
 </style>
@@ -798,6 +800,111 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
 
   // ---------- WebGL2 Shaders ----------
+  const SHADOW_SIZE = 2048;
+  const DEPTH_VS = `#version 300 es
+  layout(location = 0) in vec3 a_pos;
+  uniform mat4 u_light_vp;
+  uniform mat4 u_model;
+  void main() {{
+    gl_Position = u_light_vp * u_model * vec4(a_pos, 1.0);
+  }}`;
+  const DEPTH_FS = `#version 300 es
+  precision highp float;
+  void main() {{}}`;
+
+  // Hardware comparison filters four depth tests per tap. Keep the kernel
+  // in light texels so the penumbra is independent of camera zoom.
+  const SHADOW_GLSL = `
+  uniform highp sampler2DShadow u_shadow;
+  uniform mat4 u_light_vp;
+  uniform float u_world_texel;
+  const float texel = 1.0 / ${{SHADOW_SIZE}}.0;
+  vec3 shadowCoord(vec3 world) {{
+    return (u_light_vp * vec4(world,1.0)).xyz * 0.5 + 0.5;
+  }}
+  float visibility(vec3 q, vec2 depthSlope) {{
+    if (any(lessThan(q,vec3(0.0))) || any(greaterThan(q,vec3(1.0)))) return 1.0;
+    float light = 0.0;
+    for (int x = -1; x <= 1; ++x)
+      for (int y = -1; y <= 1; ++y) {{
+        vec2 offset = vec2(x,y)*texel;
+        light += texture(u_shadow, vec3(q.xy+offset, q.z+dot(depthSlope,offset)));
+      }}
+    return light / 9.0;
+  }}
+  `;
+
+  // Cast view rays onto the y=0 studio floor. The backdrop never writes
+  // scene depth, so below-ground close-ups and the belly view stay clear.
+  const STUDIO_VS = `#version 300 es
+  out vec2 v_clip;
+  void main() {{
+    v_clip = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2) * 2.0 - 1.0;
+    gl_Position = vec4(v_clip,0.0,1.0);
+  }}`;
+  const STUDIO_FS = `#version 300 es
+  precision highp float;
+  ${{SHADOW_GLSL}}
+  in vec2 v_clip;
+  uniform mat4 u_view;
+  uniform mat4 u_proj;
+  uniform vec3 u_cam_pos;
+  uniform vec3 u_center_radius;
+  uniform int u_light_mode;
+  uniform bool u_floor;
+  uniform vec3 u_contacts[3];
+  out vec4 out_color;
+
+  float groundShade(vec3 p) {{
+    vec3 q = shadowCoord(p);
+    float shade = 1.0 - visibility(q,vec2(0.0));
+    // A broad second footprint softens the cast silhouette on the floor.
+    // Keep a much tighter core where each tyre blocks ambient light.
+    float soft = 0.0;
+    vec2 offset = vec2(1.0,0.0);
+    for (int i = 0; i < 16; ++i) {{
+      offset = mat2(-0.73737,0.67549,-0.67549,-0.73737) * offset;
+      vec2 delta = offset * sqrt(float(i)+0.5) * 2.6 * u_world_texel;
+      vec3 tap = shadowCoord(p + vec3(delta.x,0.0,delta.y));
+      if (all(lessThan(abs(tap-0.5),vec3(0.5)))) soft += 1.0 - texture(u_shadow,tap);
+    }}
+    float ink = mix(shade,soft/16.0,0.68);
+    float r = length(p.xz-u_center_radius.xy) / u_center_radius.z;
+    ink *= (u_light_mode == 1 ? 0.21 : 0.39) * (1.0-smoothstep(0.78,1.32,r));
+    for (int i=0;i<3;i++) {{
+      vec3 pad = u_contacts[i];
+      if (pad.z > 0.0) {{
+        vec2 d = (p.xz-pad.xy) / (pad.z * vec2(0.72,1.0));
+        ink += 0.58 * exp(-dot(d,d)*1.8);
+      }}
+    }}
+    return min(ink,0.84);
+  }}
+
+  void main() {{
+    vec3 ray = normalize(transpose(mat3(u_view)) *
+      vec3(v_clip.x/u_proj[0][0],v_clip.y/u_proj[1][1],-1.0));
+    bool twilight = u_light_mode == 2;
+    vec3 zenith = twilight ? vec3(0.025,0.049,0.096) :
+                  u_light_mode == 1 ? vec3(0.64,0.72,0.80) : vec3(0.35,0.59,0.81);
+    vec3 horizon = twilight ? vec3(0.26,0.30,0.38) : vec3(0.966,0.981,0.995);
+    vec3 floorCol = twilight ? vec3(0.075,0.088,0.127) : vec3(0.60,0.675,0.75);
+    // Keep the curved sweep in frame at narrow fields of view. Return
+    // to the real pole colours for top and underside inspections.
+    float sweep = 0.68*(1.0-smoothstep(0.42,0.95,abs(u_view[1][2])));
+    float elevation = mix(ray.y,0.68*v_clip.y-0.10,sweep);
+    float sky = smoothstep(0.0,0.62,elevation+0.06);
+    float ground = smoothstep(0.0,0.70,-elevation+0.04);
+    vec3 col = mix(mix(horizon,zenith,sky),floorCol,ground);
+    col *= 1.0 - 0.055 * dot(v_clip,v_clip);
+    if (u_floor && ray.y < -0.0001) {{
+      vec3 p = u_cam_pos - ray * (u_cam_pos.y/ray.y);
+      if (length(p.xz-u_center_radius.xy) < 1.32*u_center_radius.z)
+        col *= 1.0 - groundShade(p);
+    }}
+    out_color = vec4(col,1.0);
+  }}`;
+
   const PBR_VS = `#version 300 es
   precision highp float;
   layout(location = 0) in vec3 a_pos;
@@ -823,6 +930,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 
   const PBR_FS = `#version 300 es
   precision highp float;
+  ${{SHADOW_GLSL}}
   in vec3 v_world_pos;
   in vec3 v_world_norm;
   in vec4 v_world_tan;
@@ -849,6 +957,34 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   uniform sampler2D u_orm_tex;
   uniform sampler2D u_disp_tex;
   out vec4 out_color;
+
+  // Rectangular emitters on a tangent plane above the studio. As the
+  // reflection cone widens, spread each emitter and conserve its energy.
+  float softbox(vec2 p, vec2 extent, float blur) {{
+    vec2 edge = abs(p)-extent;
+    vec2 falloff = 1.0-smoothstep(vec2(-blur),vec2(blur),edge);
+    return falloff.x*falloff.y * extent.y/(extent.y+blur);
+  }}
+  vec3 environment(vec3 R, vec3 L, float rough) {{
+    float blur = rough*rough;
+    float width = 0.065 + 0.58*blur;
+    float horizon = exp(-abs(R.y)/width) * (0.065/width);
+    vec3 dome = mix(u_ground_col*0.62, u_sky_col*1.45,
+                    smoothstep(-0.12-blur,0.23+blur,R.y));
+    dome += u_sky_col * (0.7*max(R.y,0.0)) + vec3(1.7,1.63,1.53)*horizon;
+    vec2 p = R.xz / max(0.06,R.y);
+    float spread = 0.022 + 1.95*blur;
+    float boxes = softbox(p.yx-vec2(-0.12,-0.88),vec2(2.5,0.125),spread)
+                + softbox(p.yx-vec2(0.22,0.67),vec2(2.1,0.095),spread);
+    dome += vec3(5.8,6.05,6.3) * boxes * smoothstep(0.04,0.25,R.y);
+    float cone = 0.00024 + 0.16*blur*blur;
+    float sun = exp((min(dot(R,L),1.0)-1.0)/cone);
+    return dome + u_sun_col * (0.009/cone)*sun;
+  }}
+
+  vec3 aces(vec3 x) {{
+    return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);
+  }}
 
   vec3 perturbNormal(vec3 N, vec4 worldTan, vec3 pos, vec2 uv) {{
     if (u_has_norm_tex < 0.5) return normalize(N);
@@ -896,12 +1032,12 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     vec3 albedo = max(u_base_color.rgb, vec3(0.0)) * baseTexLin;
     float alpha = clamp(u_base_color.a * baseSample.a, 0.0, 1.0);
     float ao = 1.0;
-    float rough = clamp(u_roughness, 0.06, 1.0);
+    float rough = clamp(u_roughness, 0.045, 1.0);
     float metal = clamp(u_metallic, 0.0, 1.0);
     if (u_has_orm_tex > 0.5) {{
       vec3 orm = texture(u_orm_tex, v_uv).rgb;
       ao = orm.r;
-      rough = clamp(rough * orm.g, 0.06, 1.0);
+      rough = clamp(rough * orm.g, 0.045, 1.0);
       metal = clamp(metal * orm.b, 0.0, 1.0);
     }}
 
@@ -909,25 +1045,48 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     vec3 L = normalize(u_sun_dir);
     vec3 H = normalize(V + L);
     float NdotL = max(dot(N, L), 0.0);
-    float NdotV = max(dot(N, V), 0.001);
-    float NdotH = max(dot(N, H), 0.0);
-    float HdotV = max(dot(H, V), 0.0);
+    float NdotV = clamp(dot(N, V), 0.001, 1.0);
+    float NdotH = clamp(dot(N, H),0.0,1.0);
+    float HdotV = clamp(dot(H, V), 0.0, 1.0);
 
-    vec3 F0 = mix(vec3(0.04), albedo, metal);
-    vec3 F = F0 + (1.0 - F0) * pow(1.0 - HdotV, 5.0);
-    float a2 = rough * rough;
-    float denom = NdotH * NdotH * (a2 - 1.0) + 1.0;
-    float D = a2 / (3.14159265 * denom * denom + 1e-5);
+    // Bias in world texels along the unperturbed normal. Bump mapping
+    // affects the BRDF without moving the shadow lookup around a rivet.
+    vec3 Ng = normalize(v_world_norm) * (gl_FrontFacing ? 1.0 : -1.0);
+    float slope = 1.0 - abs(dot(Ng,L));
+    vec3 receiver = v_world_pos + u_world_texel*(Ng*(0.18+0.72*slope) + 0.11*L);
+    // Predict the receiver plane's depth separately at each PCF tap.
+    // This avoids diagonal self-shadow bands across long, sloping skins.
+    vec3 q = shadowCoord(v_world_pos);
+    vec3 dx = dFdx(q), dy = dFdy(q);
+    vec3 plane = cross(dx,dy);
+    vec2 depthSlope = abs(plane.z) > 1e-12 ? clamp(-plane.xy/plane.z,-4.0,4.0) : vec2(0.0);
+    float lit = visibility(shadowCoord(receiver),depthSlope);
+    bool glass = alpha < 0.95 && rough < 0.25 && alpha > 0.001;
+    vec3 F0 = glass ? vec3(0.04) : mix(vec3(0.04),albedo,metal);
+    vec3 F = F0 + (1.0-F0)*pow(1.0-HdotV,5.0);
+    float a = rough*rough;
+    float a2 = a*a;
+    float denom = NdotH*NdotH*(a2-1.0)+1.0;
+    float D = a2 / max(3.14159265*denom*denom,1e-10);
     float k = (rough + 1.0) * (rough + 1.0) / 8.0;
     float G = (NdotV / (NdotV * (1.0 - k) + k)) * (NdotL / (NdotL * (1.0 - k) + k));
-    vec3 spec = (D * G * F) / (4.0 * NdotV * NdotL + 1e-4) * (1.0 + u_glint_boost);
-    vec3 kD = (1.0 - F) * (1.0 - metal);
-    vec3 direct = (kD * albedo / 3.14159265 + spec) * u_sun_col * NdotL;
+    vec3 spec = D*G*F / (4.0*NdotV*NdotL+1e-5);
+    vec3 kD = (1.0-F)*(1.0-metal);
+    vec3 direct = (kD*albedo/3.14159265 + spec*(1.0+u_glint_boost))*u_sun_col*NdotL*lit;
 
-    float hemi = N.y * 0.5 + 0.5;
-    vec3 amb = mix(u_ground_col, u_sky_col, hemi) * albedo * ao * (1.0 - metal * 0.55);
-    float fresnelRim = pow(1.0 - NdotV, 3.5) * (0.18 + u_glint_boost * 0.45);
-    vec3 envSpec = mix(u_ground_col, u_sky_col, clamp(reflect(-V, N).y * 0.5 + 0.5, 0.0, 1.0)) * F0 * (1.0 - rough * 0.7) * 0.65;
+    vec3 irr = mix(u_ground_col,u_sky_col,N.y*0.5+0.5);
+    vec3 amb = irr*albedo*ao*(1.0-metal*0.65)*mix(0.72,1.0,lit);
+    vec3 R = reflect(-V,N);
+    float grazing = pow(1.0-NdotV,5.0);
+    vec3 reflectance = F0 + (max(vec3(1.0-rough),F0)-F0)*grazing;
+    if (glass) {{
+      float fresnel = 0.04 + 0.96*grazing;
+      alpha = mix(alpha,0.88,fresnel);
+      // Straight alpha blending attenuates the reflected radiance too.
+      reflectance = vec3(fresnel / alpha);
+    }}
+    vec3 envSpec = environment(R,L,rough)*reflectance*(1.0-0.74*rough)
+                 * ao*mix(0.32,1.0,lit);
 
     vec3 emis = u_emissive;
     if (u_has_disp_tex > 0.5) {{
@@ -935,12 +1094,10 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       emis += disp.rgb * 1.15;
     }}
     if (u_highlight > 0.01) {{
-      emis += vec3(0.95, 0.65, 0.12) * (0.28 + fresnelRim) * u_highlight;
+      emis += vec3(0.95, 0.65, 0.12) * 0.32 * u_highlight;
     }}
-
-    vec3 col = direct + amb + envSpec + emis + vec3(0.18, 0.25, 0.30) * fresnelRim;
-    col = col / (col + vec3(${{PAYLOAD.asset_class === "airframe" ? "0.91" : "1.0"}}));
-    col = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
+    vec3 col = aces(max(0.78*(direct + amb + envSpec) + emis,vec3(0.0)));
+    col = pow(col,vec3(1.0/2.2));
     out_color = vec4(col, alpha);
   }}`;
 
@@ -981,6 +1138,31 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
 
   const pbrProg = compileProgram(gl, PBR_VS, PBR_FS);
+  const depthProg = compileProgram(gl, DEPTH_VS, DEPTH_FS);
+  const studioProg = compileProgram(gl, STUDIO_VS, STUDIO_FS);
+
+  function createShadowMap() {{
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SHADOW_SIZE, SHADOW_SIZE);
+    for (const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])
+      gl.texParameteri(gl.TEXTURE_2D, key, gl.LINEAR);
+    for (const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])
+      gl.texParameteri(gl.TEXTURE_2D, key, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, texture, 0);
+    gl.drawBuffers([gl.NONE]);
+    gl.readBuffer(gl.NONE);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+      throw Error("Incomplete studio depth framebuffer");
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    return {{ fbo, texture }};
+  }}
+
   const gridProg = compileProgram(gl, GRID_VS, GRID_FS);
   const WHITE_TEX = createSolidTexture(gl, [255, 255, 255, 255]);
   const FLAT_NORM_TEX = createSolidTexture(gl, [128, 128, 255, 255]);
@@ -1080,7 +1262,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         metallic: typeof pbr.metallicFactor === "number" ? pbr.metallicFactor : (hasOrmTex ? 1.0 : 0.15),
         roughness: typeof pbr.roughnessFactor === "number" ? pbr.roughnessFactor : (hasOrmTex ? 1.0 : 0.55),
         emissive: m.emissiveFactor || [0, 0, 0],
-        alphaBlend: m.alphaMode === "BLEND" || (pbr.baseColorFactor && pbr.baseColorFactor[3] < 0.99),
+        alphaBlend: m.alphaMode === "BLEND" || (pbr.baseColorFactor?.[3] ?? 1) < 0.99,
         cullBack: PAYLOAD.asset_class === "airframe" && m.alphaMode === "BLEND" && !m.doubleSided,
         baseTex: typeof baseTexIdx === "number" ? textures[baseTexIdx] : null,
         normTex: typeof normTexIdx === "number" ? textures[normTexIdx] : null,
@@ -1089,7 +1271,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       }};
     }});
 
-    const meshes = (doc.meshes || []).map((mesh) => {{
+    const gearMeshes = new Set((doc.nodes || []).filter(n => n.name?.startsWith("LandingGear_")).map(n => n.mesh));
+    const meshes = (doc.meshes || []).map((mesh,meshIndex) => {{
       const prims = [];
       for (const pr of mesh.primitives || []) {{
         if (typeof pr.attributes?.POSITION !== "number") continue;
@@ -1154,6 +1337,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         }}
         prims.push({{
           vao, ebo, wireEbo,
+          tyrePoints: gearMeshes.has(meshIndex) ? pos : null,
           indexCount: idx.length,
           wireCount: wireIdx.length,
           triCount: Math.floor(idx.length / 3),
@@ -1183,10 +1367,16 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     }}));
 
     const roots = (doc.scenes && doc.scenes[doc.scene || 0]?.nodes) || nodes.map((_, i) => i);
+    // A fit preview shares one buffer set between the installed and isolated views.
+    const markModule = i => {{
+      nodes[i].modulePart = true;
+      nodes[i].children.forEach(markModule);
+    }};
+    nodes.filter(n => n.name === "WingsGearStores").forEach(n => markModule(n.index));
     const scene = {{
       level: lodEntry.level,
       label: lodEntry.label,
-      nodes, roots, meshes,
+      nodes, roots, meshes, pose: 0, contacts: new Float32Array(9),
       boundsMin: [Infinity, Infinity, Infinity],
       boundsMax: [-Infinity, -Infinity, -Infinity],
       center: [0, 0.5, 0],
@@ -1199,6 +1389,25 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     }};
 
     updateSceneWorldMatrices(scene);
+    // Derive ambient contact patches from the actual tread vertices.
+    // Use the neutral pose even when a hash requests retracted gear.
+    let contact = 0;
+    for (const nd of scene.nodes) {{
+      if (!gearMeshes.has(nd.mesh) || nd.mesh < 0 || contact >= 3) continue;
+      let x0=Infinity, x1=-Infinity, z0=Infinity, z1=-Infinity;
+      for (const pr of scene.meshes[nd.mesh]) {{
+        const pos = pr.tyrePoints;
+        for (let i=0;i<pos.length;i+=3) {{
+          const [x,y,z] = transformPoint(nd.worldMat,pos.subarray(i,i+3));
+          if (Math.abs(y) > 0.018) continue;
+          x0=Math.min(x0,x); x1=Math.max(x1,x);
+          z0=Math.min(z0,z); z1=Math.max(z1,z);
+        }}
+      }}
+      if (x1>x0 && z1>z0)
+        scene.contacts.set([(x0+x1)/2,(z0+z1)/2,Math.max(x1-x0,z1-z0)],3*contact++);
+    }}
+    for (const prims of meshes) for (const pr of prims) pr.tyrePoints = null;
     for (const nd of scene.nodes) {{
       if (nd.name.toLowerCase().includes("hud")) {{
         scene.hudPos = [nd.worldMat[12], nd.worldMat[13], nd.worldMat[14]];
@@ -1250,6 +1459,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 
   function updateSceneWorldMatrices(scene) {{
     if (!scene) return;
+    scene.pose++;
     const visit = (idx, parentMat) => {{
       const nd = scene.nodes[idx];
       let local;
@@ -1257,7 +1467,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         local = nd.matrix;
       }} else {{
         let t = [...nd.translation];
-        let q = [...nd.rotation];
+        let q = [...nd.rotation], scale = nd.scale;
         const cid = nd.extras?.ocs_control_id;
         if (cid && Object.prototype.hasOwnProperty.call(state.controlValues, cid)) {{
           const val = state.controlValues[cid];
@@ -1292,9 +1502,17 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           if (group === "Doors") value = Math.min(1,t/.15,(1-t)/.15);
           if (group === "NoseDoors") value = Math.max(0,(t-.85)/.15);
           const a = Math.abs(value)*travel[value<0 ? 0 : 1]*Math.PI/360;
-          q = quatMul(q, [...axis.map(c => c*Math.sin(a)/Math.hypot(...axis)),Math.cos(a)]);
+          if (nd.motion.jack) {{
+            const {{origin:o,pin:p}} = nd.motion.jack;
+            const y = o[1] + Math.cos(2*a)*p[1] - Math.sin(2*a)*p[2];
+            const z = o[2] + Math.sin(2*a)*p[1] + Math.cos(2*a)*p[2];
+            q = quatFromAxisAngle("x", -Math.atan2(y,z));
+            if (nd.motion.extend) scale = [1,1,Math.hypot(y,z)/Math.hypot(o[1]+p[1],o[2]+p[2])];
+          }} else {{
+            q = quatMul(q, [...axis.map(c => c*Math.sin(a)/Math.hypot(...axis)),Math.cos(a)]);
+          }}
         }}
-        local = mat4FromTRS(t, q, nd.scale);
+        local = mat4FromTRS(t, q, scale);
       }}
       nd.worldMat = mat4Mul(parentMat, local);
       for (const ch of nd.children) visit(ch, nd.worldMat);
@@ -1461,7 +1679,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   function renderControlsFilter() {{
     const fhost = document.getElementById("controls-filter");
     if (!fhost) return;
-    if (PAYLOAD.controls.length <= 15) {{
+    if (PAYLOAD.controls.length <= 15 || tiger) {{
       fhost.innerHTML = "";
       return;
     }}
@@ -1510,9 +1728,67 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     document.querySelector(".ctrl-heading h3").textContent = "Flight controls";
     const groups = new Set(activeScene().nodes.map(n => n.motion?.group));
     const loaded = groups.has("Stores");
-    byId("hdr-controls").textContent = loaded ? "7 stations" : "Flight controls";
-    byId("hud-active-ctrl").textContent = loaded ? "Gear down · Stores fitted" : "Neutral";
-    for (const [key,title,bipolar] of [["Slats","LE flaps"],["Flaps","TE flaps"],["Roll","Ailerons",1],["Pitch","Stabilators",1],["Yaw","Rudder",1],["Brakes","Speedbrakes"],["Gear","Gear retraction"]]) {{
+    const mounts = groups.has("Stations");
+    byId("hdr-controls").textContent = loaded || mounts ? "7 stations" : "Flight controls";
+    byId("hud-active-ctrl").textContent = loaded ? "Gear down · Stores fitted" :
+        mounts ? "Gear down · Empty stations" : "Neutral";
+    if (groups.has("Nozzles") && groups.has("Pitch")) {{
+      const bar = document.createElement("div");
+      bar.className = "ctrl-pills";
+      for (const [name,isolated] of [["P-12a + P-12b",false],["P-12b only",true]]) {{
+        const b = document.createElement("button");
+        b.className = "pill" + (Boolean(state.flight.isolate) === isolated ? " active" : "");
+        b.textContent = name;
+        b.onclick = () => {{
+          state.flight.isolate = isolated;
+          state.dirty = true;
+          for (const item of bar.children) item.classList.toggle("active",item === b);
+        }};
+        bar.appendChild(b);
+      }}
+      host.appendChild(bar);
+      const stations = document.createElement("div");
+      stations.className = "ctrl-pills flight-cameras";
+      stations.innerHTML = '<div class="ctrl-meta">Free-Fly ON · Inspect hardware</div>';
+      for (const [title,eye,target] of [
+        ["J85",[-.64,1.93,8.44],[0,1.66,7.1]],
+        ["Flameholder",[.222,1.66,7.41],[.222,1.66,6.57]],
+        ["LEX",[-2.44,2.52,-1.71],[-1,1.33,-.05]],
+        ["Aux vent",[-1.88,1.695,3.34],[-.72,1.55,3.56]],
+        ["Nose gear",[2.26,.26,-4.30],[0,.57,-3.48]],
+        ["Main gear",[.37,.267,4],[1.83,.672,2.06]],
+        ["Brakes",[.997,-.273,.1],[.451,.812,1.15]],
+        ...(mounts ? [
+          ["Rail",[4.502,1.565,2.28],[4.042,1.335,2.50]],
+          ["Rack",[2.82,.50,1.91],[2.405,1.045,2.05]],
+          ["Nose bay",[.025,.53,-3.75],[0,1.395,-3.58]],
+          ["Main bay",[.79,.53,2.17],[.575,1.31,2.09]],
+          ["Doors",[1.055,.513,2.23],[.31,.923,2.06]],
+          ["Stations",[-5.72,-5.04,-5.66],[0,.89,1.19]]
+        ] : [
+        ["Rail",[6.31,2.58,.82],[4,1.33,2.15]],
+        ["Seeker",[-4.525,1.61,.46],[-4,1.33,1.07]],
+        ["Stores",[-5.72,-5.04,-5.66],[0,.89,1.19]]
+        ])
+      ]) {{
+        const b = document.createElement("button");
+        b.className = "pill";
+        b.textContent = title;
+        b.onclick = () => {{
+          const [dx,dy,dz] = eye.map((v,i)=>v-target[i]);
+          state.camPreset = title;
+          document.querySelectorAll("#grp-camera button.pill").forEach(item=>item.classList.remove("active"));
+          state.target = [...target];
+          state.orbitDist = Math.hypot(dx,dy,dz);
+          state.orbitPitch = Math.asin(dy/state.orbitDist);
+          state.orbitYaw = Math.atan2(dx,dz);
+          state.dirty = true;
+        }};
+        stations.appendChild(b);
+      }}
+      host.appendChild(stations);
+    }}
+    for (const [key,title,bipolar] of [["Slats","LE flaps"],["Flaps","TE flaps"],["Roll","Ailerons",1],["Pitch","Stabilators",1],["Yaw","Rudder",1],["Brakes","Speedbrakes"],["Gear","Gear retraction"],["Nozzles","J85 closure"]]) {{
       if (!groups.has(key)) continue;
       const line = document.createElement("label");
       line.className = "flight-line";
@@ -1520,6 +1796,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       const input = line.querySelector("input");
       input.min = bipolar ? -100 : 0;
       input.value = 100*(state.flight[key] || 0);
+      line.lastChild.textContent = input.value + "%";
       input.dataset.flight = key;
       const update = () => {{
         state.flight[key] = Number(input.value)/100;
@@ -2008,25 +2285,100 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
 
   // ---------- Render Loop ----------
+  function visibleMesh(nd) {{
+    return nd.mesh >= 0 && (!state.flight.isolate || nd.modulePart) &&
+      !(state.flight.Stores && nd.motion?.group === "Stores");
+  }}
+
+  // A single light-space depth image is shared by every camera. A new
+  // pose, LOD, light or isolation setting invalidates it, orbiting does not.
+  let shadow;
+  function updateShadows(sc, light) {{
+    if (!shadow) shadow = createShadowMap();
+    const key = [sc.level, sc.pose, state.lightMode, !!state.flight.isolate, !!state.flight.Stores].join("/");
+    if (key === shadow.key && sc === shadow.scene) return;
+    const r = sc.radius * 1.04;
+    const len = Math.hypot(...light.sunDir);
+    const eye = sc.center.map((v,i) => v + light.sunDir[i]*2*r/len);
+    // Symmetric orthographic projection, near = r and far = 3r.
+    const ortho = new Float32Array([
+      1/r,0,0,0, 0,1/r,0,0, 0,0,-1/r,0, 0,0,-2,1
+    ]);
+    shadow.vp = mat4Mul(ortho,mat4LookAt(eye,sc.center,[0,1,0]));
+    shadow.texel = 2*r/SHADOW_SIZE;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.fbo);
+    gl.viewport(0,0,SHADOW_SIZE,SHADOW_SIZE);
+    gl.disable(gl.BLEND);
+    gl.disable(gl.CULL_FACE);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.depthFunc(gl.LESS);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1.32,2.0);
+    gl.useProgram(depthProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(depthProg,"u_light_vp"),false,shadow.vp);
+    const model = gl.getUniformLocation(depthProg,"u_model");
+    for (const nd of sc.nodes) {{
+      if (!visibleMesh(nd)) continue;
+      gl.uniformMatrix4fv(model,false,nd.worldMat);
+      for (const pr of sc.meshes[nd.mesh]) {{
+        if (pr.material.alphaBlend) continue;
+        gl.bindVertexArray(pr.vao);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,pr.ebo);
+        gl.drawElements(gl.TRIANGLES,pr.indexCount,gl.UNSIGNED_INT,0);
+      }}
+    }}
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.bindVertexArray(null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    shadow.key = key;
+    shadow.scene = sc;
+  }}
+
+  function bindCamera(program,view,proj,eye) {{
+    gl.useProgram(program);
+    const loc = name => gl.getUniformLocation(program,name);
+    gl.uniformMatrix4fv(loc("u_view"),false,view);
+    gl.uniformMatrix4fv(loc("u_proj"),false,proj);
+    gl.uniform3fv(loc("u_cam_pos"),eye);
+    gl.uniformMatrix4fv(loc("u_light_vp"),false,shadow.vp);
+    gl.uniform1f(loc("u_world_texel"),shadow.texel);
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D,shadow.texture);
+    gl.uniform1i(loc("u_shadow"),4);
+    gl.activeTexture(gl.TEXTURE0);
+  }}
+
+  function drawStudio(sc,view,proj,eye) {{
+    gl.disable(gl.DEPTH_TEST);
+    gl.disable(gl.BLEND);
+    gl.disable(gl.CULL_FACE);
+    gl.bindVertexArray(null);
+    bindCamera(studioProg,view,proj,eye);
+    const loc = name => gl.getUniformLocation(studioProg,name);
+    const floor = PAYLOAD.asset_class === "airframe" && eye[1] >= 0.02 &&
+                  (state.flight.Gear || 0) <= 0.15 && state.shadeMode === "pbr";
+    gl.uniform1i(loc("u_floor"),floor);
+    gl.uniform3f(loc("u_center_radius"),sc.center[0],sc.center[2],sc.radius);
+    gl.uniform3fv(loc("u_contacts[0]"),sc.contacts);
+    gl.uniform1i(loc("u_light_mode"),state.lightMode === "noon" ? 0 : state.lightMode === "overcast" ? 1 : 2);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }}
+
   function lightingParams() {{
-    if (tiger && state.lightMode === "noon") return {{
-      sunDir:[-.63,.78,-.39],sunCol:[2.76,2.7,2.65],skyCol:[.76,.83,.91],gndCol:[.39,.4,.42],glint:.25
+    if (state.lightMode === "overcast") return {{
+      sunDir: [-0.32,0.93,-0.17], sunCol: [0.72,0.77,0.85],
+      skyCol: [0.60,0.68,0.78], gndCol: [0.29,0.31,0.34], glint: 0.0
     }};
-    if (state.lightMode === "overcast") {{
-      return {{
-        sunDir: [0.25, 0.95, 0.18], sunCol: [0.75, 0.80, 0.86],
-        skyCol: [0.58, 0.64, 0.72], gndCol: [0.24, 0.27, 0.30], glint: 0.0,
-      }};
-    }}
-    if (state.lightMode === "glint") {{
-      return {{
-        sunDir: [0.88, 0.24, -0.42], sunCol: [1.65, 1.38, 1.05],
-        skyCol: [0.22, 0.32, 0.44], gndCol: [0.09, 0.11, 0.14], glint: 1.35,
-      }};
-    }}
+    if (state.lightMode === "glint") return {{
+      sunDir: [0.78,0.39,-0.48], sunCol: [3.8,2.83,1.92],
+      skyCol: [0.21,0.29,0.44], gndCol: [0.087,0.099,0.135], glint: 0.8
+    }};
     return {{
-      sunDir: [0.46, 0.84, 0.32], sunCol: [1.35, 1.30, 1.20],
-      skyCol: [0.36, 0.48, 0.64], gndCol: [0.14, 0.17, 0.20], glint: 0.15,
+      sunDir: PAYLOAD.asset_class === "airframe" ? [-0.51,0.83,-0.37] : [0.46,0.84,0.32],
+      sunCol: [2.57,2.48,2.34], skyCol: [0.33,0.43,0.565],
+      gndCol: [0.27,0.272,0.29], glint: 0.08
     }};
   }}
 
@@ -2038,11 +2390,22 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       document.getElementById("hud-metrics").textContent = "Use the Foley tab on the right to audition embedded 48 kHz dry one-shots.";
       return;
     }}
-    document.getElementById("hdr-stats").textContent = `${{sc.totalTris}} tris · ${{sc.primCount}} prims`;
+    let tris = sc.totalTris, prims = sc.primCount;
+    if (state.flight.isolate || state.flight.Stores) {{
+      tris = prims = 0;
+      for (const nd of sc.nodes) {{
+        if (!visibleMesh(nd)) continue;
+        for (const pr of sc.meshes[nd.mesh]) {{
+          tris += pr.triCount;
+          prims++;
+        }}
+      }}
+    }}
+    document.getElementById("hdr-stats").textContent = `${{tris}} tris · ${{prims}} prims`;
     document.getElementById("hud-mode").textContent =
       `${{state.shadeMode.toUpperCase()}} · ${{state.lightMode.toUpperCase()}} · ${{sc.label}}`;
     document.getElementById("hud-metrics").textContent =
-      `Triangles: ${{sc.totalTris}} | Primitives: ${{sc.primCount}} | Cam: ${{state.camPreset}} (${{state.orbitDist.toFixed(2)}} m)`;
+      `Triangles: ${{tris}} | Primitives: ${{prims}} | Cam: ${{state.camPreset}} (${{state.orbitDist.toFixed(2)}} m)`;
   }}
 
   function drawFrame() {{
@@ -2073,26 +2436,26 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     const zNear = (sc.radius && sc.radius < 2.5) ? 0.005 : 0.02;
     const proj = mat4Perspective((fovDeg * Math.PI) / 180, w / h, zNear, 200.0);
 
-    gl.viewport(0, 0, w, h);
-    if (tiger) gl.clearColor(.285,.34,.398,1);
-    else gl.clearColor(0.035, 0.055, 0.08, 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const light = lightingParams();
+    updateShadows(sc,light);
+    gl.viewport(0,0,w,h);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    drawStudio(sc,view,proj,eye);
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LESS);
 
-    // Subtle reference floor grid
-    gl.useProgram(gridProg);
-    gl.uniformMatrix4fv(gl.getUniformLocation(gridProg, "u_view"), false, view);
-    gl.uniformMatrix4fv(gl.getUniformLocation(gridProg, "u_proj"), false, proj);
-    gl.uniform4f(gl.getUniformLocation(gridProg, "u_col"), 0.14, 0.22, 0.28, 0.65);
-    gl.bindVertexArray(gridVao);
-    if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
+    if (PAYLOAD.asset_class !== "airframe") {{
+      gl.useProgram(gridProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(gridProg,"u_view"),false,view);
+      gl.uniformMatrix4fv(gl.getUniformLocation(gridProg,"u_proj"),false,proj);
+      gl.uniform4f(gl.getUniformLocation(gridProg,"u_col"),0.14,0.22,0.28,0.16);
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      gl.bindVertexArray(gridVao);
+      gl.drawArrays(gl.LINES,0,gridVerts.length/3);
+    }}
 
-    const light = lightingParams();
-    gl.useProgram(pbrProg);
-    gl.uniformMatrix4fv(gl.getUniformLocation(pbrProg, "u_view"), false, view);
-    gl.uniformMatrix4fv(gl.getUniformLocation(pbrProg, "u_proj"), false, proj);
-    gl.uniform3fv(gl.getUniformLocation(pbrProg, "u_cam_pos"), eye);
+    bindCamera(pbrProg,view,proj,eye);
     gl.uniform3fv(gl.getUniformLocation(pbrProg, "u_sun_dir"), light.sunDir);
     gl.uniform3fv(gl.getUniformLocation(pbrProg, "u_sun_col"), light.sunCol);
     gl.uniform3fv(gl.getUniformLocation(pbrProg, "u_sky_col"), light.skyCol);
@@ -2127,7 +2490,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         gl.depthMask(false);
       }}
       for (const nd of sc.nodes) {{
-        if (nd.mesh < 0 || (state.flight.Stores && nd.motion?.group === "Stores")) continue;
+        if (!visibleMesh(nd)) continue;
         const cid = nd.extras?.ocs_control_id;
         const isSel = cid && cid === state.selectedControlId ? 1.0 : 0.0;
         const isLamp = cid && nd.extras?.ocs_control_kind === "indicator_lamp";
@@ -2219,7 +2582,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
   if (tiger && location.hash.startsWith("#view=")) {{
     const params = new URLSearchParams(location.hash.slice(1));
-    for (const key of ["Pitch","Yaw"]) {{
+    for (const key of ["Pitch","Yaw","Roll","Slats","Flaps","Brakes","Gear","Nozzles","Stores"]) {{
       const amount = Number(params.get(key));
       if (Number.isFinite(amount)) state.flight[key] = Math.max(-1,Math.min(1,amount));
     }}
