@@ -20,7 +20,9 @@ NECK = [75,90]
 SPAN = tan(radians(50))
 
 
-def scene(raw):
+def scene(raw, dials=None):
+    if dials is None:
+        dials = {}
     end = 20+struct.unpack_from('<I',raw,12)[0]
     doc = json.loads(raw[20:end])
     def load(i):
@@ -64,6 +66,11 @@ def scene(raw):
         assert 'matrix' not in n and np.allclose(n.get('scale',[1]*3),1)
         world = world @ Matrix.Translation(Vector(n.get('translation',[0]*3))) @ Quaternion((w,x,y,z)).to_matrix().to_4x4()
         name = n['name']
+        for kind in ('Trim', 'Clock'):
+            if name in ('Needle_'+kind+'_0','Rear_Needle_'+kind+'_0'):
+                # World origin of the articulated spindle, in cabin axes.
+                u,v,t = world.translation
+                dials[(int(name.startswith('Rear_')), kind)] = Vector((u,-t,v))*1000
         if 'mesh' in n:
             for p in doc['meshes'][n['mesh']]['primitives']:
                 mat = doc['materials'][p['material']]
@@ -136,6 +143,50 @@ def lines(solid,owners):
     return result
 
 
+def instruments(solid,owners,dials):
+    """Can the hood block even a portion of the two upper dials?"""
+    assert len(dials)==4
+    result = {}
+    for (station,kind),pivot in dials.items():
+        # Inscribed face radii from the instrument geometry in mm. Stop
+        # 5 mm in front of the spindle to omit the dial's own cap and rim.
+        radius = 14.7 if kind=='Trim' else 25.36
+        lim = int(radius*2)
+        disk = [pivot+X*(x*.5)+Z*(z*.5) for x in range(-lim,lim+1) for z in range(-lim,lim+1)
+                if x*x+z*z<=(radius*2)**2]
+        for ipd in (0,*IPDS):
+            for side in ((0,) if ipd==0 else (-1,1)):
+                origin = DATUM[station]+X*(side*ipd/2)
+                cover = Counter()
+                for point in disk:
+                    d = point-origin
+                    _,_,i,_ = solid.ray_cast(origin,d,d.length*(1-5/d.y))
+                    if i is not None:
+                        cover[owners[i]]+=1
+                result[f'{station}/{kind}/{side*ipd/2:g}'] = dict(
+                    rays=len(disk),blocked=sum(cover.values()),obstacles=cover)
+    return result
+
+
+def visibility(solid):
+    """Binocular overlap at a level horizon. Glass transmits, opaque frames block."""
+    out = {}
+    for station,datum in enumerate(DATUM):
+        for ipd in IPDS:
+            both,one = [],[]
+            for az in range(-18000,18001):
+                a = radians(az*.005)
+                f = Vector((sin(a),cos(a),0))
+                clear = [solid.ray_cast(datum+X*(side*ipd/2),f)[2] is None for side in (-1,1)]
+                both.append(all(clear))
+                one.append(any(clear))
+            for az in (20,90):
+                zone = slice(18000-az*200,18001+az*200)
+                out[f'{station}/{ipd}/{az}'] = dict(step_deg=.005,samples=len(both[zone]),
+                    both=sum(both[zone]),either=sum(one[zone]))
+    return out
+
+
 def clipped(tree,triangles,owners,eye,right,up,forward,near,nearest,closest=False):
     # Intersect triangles with the complete 100 x 100 degree clipping pyramid.
     # A circumscribed sphere bounds candidates even at a frustum corner.
@@ -195,9 +246,11 @@ def cases():
 
 def measure(path, baseline=False):
     raw = path.read_bytes()
-    tree,solid,opaque,sight,tris,owners,quality = scene(raw)
+    dials = {}
+    tree,solid,opaque,sight,tris,owners,quality = scene(raw, dials)
     result = dict(sha256=sha256(raw).hexdigest(),sight=calibration(sight),quality=quality,
-                  aperture=lines(solid,opaque),turn={},crown_mm=[],pad_mm=[],sweep={})
+                  aperture=lines(solid,opaque),turn={},crown_mm=[],pad_mm=[],sweep={},
+                  upper_dials=instruments(solid,opaque,dials),horizon=visibility(solid))
     for seat,datum in enumerate(DATUM):
         result['crown_mm'].append(round(tree.ray_cast(datum,Z)[3],3))
         result['pad_mm'].append(round(tree.ray_cast(datum,-Y)[3],3))
@@ -254,6 +307,10 @@ def measure(path, baseline=False):
     print('Mesh',quality)
     print('Sight',result['sight'])
     print('Station 1 horizon',result['aperture']['1/0/0'])
+    print('Level binocular aperture',result['horizon'])
+    blocked = {k:v for k,v in result['upper_dials'].items() if v['blocked']}
+    print('Upper dial rays',sum(v['rays'] for v in result['upper_dials'].values()),'blocked',blocked)
+    assert not blocked,blocked
     print('Crown',result['crown_mm'],'pad',result['pad_mm'])
     for k,v in result['sweep'].items():
         print(k,*(v[f] for f in ('eyes','pad_penetrations','min_surface_mm','min_pad_gap_mm','clips_3','clips_40','crossed')),v['pose'])

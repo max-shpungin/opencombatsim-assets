@@ -21,6 +21,8 @@ HARNESS = HERE.parent / "ue5_harness"
 CAMERAS = ("pilot", "wso", "hero", "main", "aft_main")
 WARMUP = 5
 SAMPLES = 12
+ENGINE_WARMUP = 24
+ENGINE_FRAMES = 48
 
 
 def editor_measure():
@@ -38,10 +40,12 @@ def editor_measure():
     assert not json.loads((out / "editor.json").read_bytes())["errors"]
     # Keep the editor's own perspective view out of the measurement. A
     # sky-only capture below must have zero cockpit commands.
+    models = []
     for actor in scene.actors.get_all_level_actors():
         mesh = actor.get_component_by_class(ue.StaticMeshComponent)
         if mesh and mesh.static_mesh and mesh.static_mesh.get_name().startswith("SM_"):
             mesh.set_visible_in_scene_capture_only(True)
+            models.append(mesh)
     camera, lens, target = scene.setup_camera()
     world = scene.world
     script = getattr(ue, "EditorPythonScripting", None) or ue.EditorPythonScriptingLibrary
@@ -79,6 +83,35 @@ def editor_measure():
             for _ in range(3):
                 yield
         command("r.MeshDrawCommands.Stats 0")
+        # Separate captures isolate UE's end-of-pipe RHI counters. Each
+        # frame has one normal SceneCapture2D, without forced readback,
+        # texture export or the mesh draw command dump. Paired controls
+        # use the identical view, hiding only imported cockpit actors.
+        assert models, "Missing cockpit mesh actors in control sample"
+        command("csv.CompressionMode 0")
+        command("CsvCategory RHI enable")
+        command("CsvCategory DrawCall enable")
+        for seat in ("pilot", "wso"):
+            for variant, shift in (("sky", 0.), ("centre", 0.), ("left", -3.2), ("right", 3.2)):
+                scene.frame_view(camera, lens, seat)
+                if shift:
+                    camera.set_actor_location(camera.get_actor_location()+ue.Vector(0,shift,0), False, True)
+                lens.clear_hidden_components()
+                if variant=="sky":
+                    for mesh in models:
+                        lens.hide_component(mesh)
+                for _ in range(ENGINE_WARMUP):
+                    lens.capture_scene()
+                    yield
+                command(f"CsvProfile STARTFILE={token}_{seat}_{variant}")
+                command("CsvProfile START")
+                for _ in range(ENGINE_FRAMES):
+                    lens.capture_scene()
+                    yield
+                command("CsvProfile STOP")
+                for _ in range(10):
+                    lens.capture_scene()
+                    yield
         command("ListTextures")
         ue.RenderingLibrary.release_render_target2d(target)
         (out / "timings.json").write_text(json.dumps(samples, indent=2))
@@ -100,6 +133,60 @@ def editor_measure():
 
     script.set_keep_python_script_alive(True)
     handle = ue.register_slate_post_tick_callback(tick)
+
+
+def read_rhi(out):
+    """Aggregate the stable inner frames and retain original engine data."""
+    import shutil
+    results = {}
+    for seat in ("pilot", "wso"):
+        samples = results[seat] = {}
+        for variant in ("sky", "centre", "left", "right"):
+            prefix = f"{out.name}_{seat}_{variant}"
+            path, = (HARNESS/"Saved"/"Profiling").rglob(prefix + ".csv")
+            shutil.copy2(path, out/f"engine_{seat}_{variant}.csv")
+            with path.open(encoding="utf-8-sig", errors="replace") as stream:
+                rows = list(csv.reader(stream))
+            # The profiler writes metadata and a second, final list of
+            # columns after the samples. Categories can start mid-capture.
+            titles = [i for i,r in enumerate(rows) if "RHI/DrawCalls" in r]
+            head = rows[titles[-1]]
+            idx = head.index("RHI/DrawCalls")
+            data = rows[1:titles[-1]]
+            assert all(len(r)>idx and re.fullmatch(r"\d+(\.\d+)?",r[idx]) for r in data)
+            # Exclude only boundary frames. Keep all inner-frame variation,
+            # even if the editor does unrelated work during a sample.
+            assert len(data)==ENGINE_FRAMES, (prefix,len(data))
+            stable = data[8:-8]
+
+            def summary(name):
+                index = head.index(name)
+                v = [float(r[index]) for r in stable if index<len(r) and r[index]]
+                if v:
+                    return dict(n=len(v),median=round(statistics.median(v),4),
+                                min=min(v),max=max(v))
+
+            metrics = {}
+            for title in head:
+                if title not in ("RHI/DrawCalls","RHI/PrimitivesDrawn","GPUTime","FrameTime",
+                                 "GPUMem/LocalUsedMB","GPUMem/SystemUsedMB") and not title.startswith("DrawCall/"):
+                    continue
+                value = summary(title)
+                if value and (value["max"]>0 or title=="RHI/DrawCalls"):
+                    metrics[title] = value
+            assert metrics["RHI/DrawCalls"]["median"]>0, metrics
+            assert metrics["RHI/DrawCalls"]["n"]==len(stable)
+            samples[variant] = dict(frames=len(data), retained=len(stable), stats=metrics)
+            if variant=="sky":
+                assert all(metrics.get(k,{}).get("median",0)==0 for k in
+                           ("DrawCall/Basepass","DrawCall/Prepass","DrawCall/Translucency"))
+            else:
+                ctrl = samples["sky"]["stats"]
+                samples[variant]["estimated_added_draws"] = (
+                    metrics["RHI/DrawCalls"]["median"] - ctrl["RHI/DrawCalls"]["median"])
+                assert samples[variant]["estimated_added_draws"]>0, samples
+    (out/"rhi.json").write_text(json.dumps(results,indent=2)+"\n")
+    return {s:{k: v["stats"]["RHI/DrawCalls"]["median"] for k,v in samples.items()} for s,samples in results.items()}
 
 
 def report(out):
@@ -138,6 +225,9 @@ def report(out):
         if match:
             size, kb, fmt, name = match.groups()
             textures[name] = dict(size=size, kb=int(kb), format=fmt)
+    result["rhi_draws"] = read_rhi(out)
+    result["rhi_scope"] = ("Medians of UE whole-frame RHI draw counts. Each eye rendered separately. "
+                           "See rhi.json for paired sky controls and GPUTime in ms.")
     result["texture_count"] = len(textures)
     result["texture_mib"] = sum(t["kb"] for t in textures.values()) / 1024
     (out / "textures.json").write_text(json.dumps(textures, indent=2) + "\n")
@@ -171,6 +261,8 @@ def launch():
                         "-NoTextureStreaming", "-NoAnalytics"],
                        env=dict(os.environ, P11_PROFILE_OUTPUT=str(out)),
                        check=True, timeout=900, stdout=log, stderr=subprocess.STDOUT)
+    if not (out/"timings.json").is_file():
+        raise RuntimeError(f"UE did not finish the measurement, check {out / 'profile.log'}")
     report(out)
 
 

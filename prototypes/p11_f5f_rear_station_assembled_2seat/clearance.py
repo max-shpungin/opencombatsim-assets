@@ -202,6 +202,23 @@ def inspect(out, quick=False):
             grip = controls[prefix+'ejection_handgrip_'+side]
             sweep(grip,((a,rotation(grip.matrix_world.translation,a)) for a in range(0,64,7 if quick else 1)),
                   [grip.parent.name])
+            # The ordinary rudder sweep above keeps the brake neutral.
+            # Check its nested stroke against all other parts, including
+            # the sill fittings, at every integer rudder angle as well.
+            pedal = controls[prefix+'rudder_pedal_'+side]
+            brake = controls[prefix+'toe_brake_'+side]
+            assert brake.parent==pedal and brake['ocs_axis']==pedal['ocs_axis']=='x'
+            assert pedal['ocs_range_deg']==-32 and brake['ocs_range_deg']==-13
+            foot = pedal.matrix_world.translation
+            axle = brake.matrix_world.translation
+            assert abs((axle-foot).length-.078)<1e-6
+            tip = axle+Vector((0,.02,.148))
+            assert (rotation(foot,-16)@axle).y>axle.y+.020
+            assert (rotation(axle,-13)@tip).y>tip.y+.030
+            rudders = range(-16,17,16 if quick else 1)
+            brakes = (0,-6,-13) if quick else range(0,-14,-1)
+            sweep(brake,(((rudder,toe),rotation(foot,rudder)@rotation(axle,toe))
+                         for rudder in rudders for toe in brakes),[pedal.name])
     canopy = controls['tandem_canopy']
     q = Vector((0,.552,.18))
     assert (rotation(canopy.matrix_world.translation,38) @ q).z>q.z
@@ -217,7 +234,78 @@ def inspect(out, quick=False):
     result = dict(method='BVHTree mesh overlap before fixed batching. Rest seats, one-degree sweeps, simultaneous pitch and roll.',
                   exclusions='Mounted bearings, stick boot socket, throttle gates, hinge pins and closed canopy sealing faces.',
                   flap_fit=flap_fit,gear_fit=gear_fit,panel_fit=panel_fit,
+                  enclosure_contacts=enclosure_contacts(parts,trees,controls),
                   closed_canopy=contact,full_forward_pedestal_gap_min_mm=forward_gaps,
                   poses=counts,total=sum(counts.values()),unintended=errors)
     (out/'clearance.json').write_text(json.dumps(result,indent=2))
     return errors
+
+
+def enclosure_contacts(parts,trees,controls):
+    """Test the clearances inside the normally excluded mounted pairs.
+
+    All witness points use Blender coordinates in mm. Both toe and crank
+    rotate together about X, so their axial gap holds throughout rudder travel.
+    The heel-to-toe offset is tested separately over the brake stroke.
+    """
+    result = {}
+    def hit(name,origin,direction):
+        body = bpy.data.objects[name]
+        point = trees[body][1].ray_cast(Vector(origin)*.001,Vector(direction),.1)[0]
+        assert point is not None,(name,origin,direction)
+        return point*1000
+    lid = controls['tandem_canopy'].name
+    for sign,side in ((-1,'l'),(1,'r')):
+        axis = Vector((sign*435,-1833,-218))
+        r = axis.z-hit('HingePins',axis-Vector((0,0,24)),(0,0,1)).z
+        assert abs(r-7)<.01,(sign,r)
+        radii = []
+        for angle in range(39):
+            v = Matrix.Rotation(radians(-angle),3,'X')@Vector((0,0,-1))
+            radii.append((hit(lid,axis+24*v,-v)-axis).length)
+        assert 13.8<min(radii)<=max(radii)<14.01,(sign,radii)
+        result['hinge_'+side] = dict(pin_radius_mm=round(r,3),poses=len(radii),
+              min_journal_radius_mm=round(min(radii),3))
+        for seat,label in enumerate(('Front','Rear')):
+            tub = 'CockpitTub_'+label
+            dy,dz = -1430*seat,130*seat
+            # At the centre of the saddle, and on each side of the tongue.
+            pin = Vector((407*sign,248+dy,-247+dz))
+            p = pin+Vector((0,0,6.5))
+            gap = hit(lid,p,(0,0,1)).z-hit(tub,p,(0,0,-1)).z
+            assert .95<gap<1.3,(tub,side,gap)
+            sides = []
+            for d in (-1,1):
+                p = pin+Vector((0,d*13,11))
+                sides.append(d*(hit(tub,p,(0,d,0)).y-hit(lid,p,(0,-d,0)).y))
+            assert all(abs(x-5)<.01 for x in sides),(tub,side,sides)
+            # Across the dark back and the riveted flange of each open
+            # pressing. These samples must land short of the pressure skin.
+            windows = ((105,254,-376),(529,668,-312)) if sign<0 else (
+                      (80,233,-359),(529,668,-317))
+            depths = []
+            for a,b,h in windows:
+                def x(y,z):
+                    return sign*hit(tub,(sign*410,y+dy,z+dz),(sign,0,0)).x
+                wall,back,rib = x(a-3,h-57),x(a+20,h-57),x(b-36,h-35)
+                assert abs(wall-435)<.01 and abs(back-448.5)<.01 and abs(rib-437)<.01,(
+                       tub,side,a,wall,back,rib)
+                depths.append(round(back-wall,3))
+            pedal = controls[label.lower()+'_rudder_pedal_'+side]
+            brake = controls[label.lower()+'_toe_brake_'+side]
+            foot,axle = pedal.matrix_world.translation,brake.matrix_world.translation
+            land = min(abs(v.x-axle.x) for v in parts[pedal][0] if v.z>foot.z+.045)
+            end = max(abs(v.x-axle.x) for v in parts[brake][0])
+            gap_x = (land-end)*1000
+            assert .5<gap_x<.61,(tub,side,gap_x)
+            clearances = []
+            for toe in range(0,-14,-1):
+                turn = rotation(axle,toe)
+                clearances.append(1000*(min((turn@v).z for v in parts[brake][0])-foot.z)-16)
+            assert min(clearances)>40,(tub,side,clearances)
+            result[label+'_'+side] = dict(saddle_gap_mm=round(gap,3),
+                  tongue_gap_mm=[round(x,3) for x in sides],liner_depth_mm=depths,
+                  toe_axial_clearance_mm=round(gap_x,3),
+                  toe_to_heel_min_mm=round(min(clearances),3))
+    print('Enclosure',result,flush=True)
+    return result

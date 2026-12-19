@@ -14,6 +14,8 @@ Use Blender 5.3, Python with Pillow, Node.js, Chrome and the content-only UE 5.9
 $p = 'prototypes/p11_f5f_rear_station_assembled_2seat'
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/generate_f5f_2seat_cockpit.py"
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/verify_eyes.py"
+blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/verify_enclosure.py"
+blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/contact_review.py"
 cargo run --release -p ocs-runner -- check-asset --manifest "$p/asset_manifest.toml"
 python tools/proto/ue5_env.py
 python "$p/run_ue.py"
@@ -24,6 +26,7 @@ node "$p/capture.mjs" --cyan
 python "$p/build_packet.py"
 node "$p/capture.mjs" verify
 node "$p/capture.mjs" --profile
+node "$p/capture.mjs" --enclosure
 python tools/blender/render_ref_comparison.py --glb "$p/f5f_2seat.glb" --pack f5e_f2_full_cockpit_2seat --out "$p/_renders/ref_vs_model_sheet.png"
 python "$p/macro_sheet.py"
 ```
@@ -102,14 +105,46 @@ For the VR inspection, open these sheets in `_renders`. The first three pair the
 - `vr_rails.png` shows all three arch feet, the fixed bow shoe and the closed seal along the front, slope and rear runs.
 - `vr_corners.png` shows both ends of each dashboard, the rear radar underside and both check-six corners at each seat.
 - `vr_mirrors.png` shows the two design eyes and four mirror close-ups. UE 5.9 skips the main-view real-time SkyLight pass for SceneCapture2D. The offscreen scene explicitly refreshes a movable captured-scene SkyLight after loading the cockpit and atmosphere. The import report records the mean brightness of each mirror face at the design eyes.
-- `vr_cyan.png` collects 32 local WebGL2 inspection angles against a bright cyan background. These include the 20 close-ups and three additional head positions on each side of each seat. The diagnostic uses the same GLB in a separate `_renders/cyan.html` file.
+- `vr_cyan.png` collects 64 local WebGL2 inspection angles against a bright cyan background. These include 20 close-ups, 20 enclosure views and three additional head positions on each side of each seat. The last 12 views inspect each brow and both shoulders with parallel eyes 64 mm apart. The diagnostic uses the same GLB in a separate `_renders/cyan.html` file.
 
 The instructor mode strip follows the four windows in Fig 1-14. The existing `rear_fcs_lamp`, `rear_camera_lamp` and `rear_mode_lamp` bindings drive MSL, DF and GUNS respectively. MAN is a passive lens. No new simulator channel is assigned.
 
 For the main panel review, open `_renders/main_panels.png`. Its ten rows pair the same camera stations in WebGL2 and UE 5.9. Both full panels, the flap and gear fittings, the curved hood returns and the engine dials are included. The original PNGs remain local. Their hashes and camera coordinates are recorded in `panel_details` in the import report.
 
-The generator checks the full meshes before removing buried faces. It groups geometry by rigid parent so moving hardware cannot hide a fixed surface. It tests opposing mounting planes and samples both hemispheres at seven positions per triangle, retaining the polygon if any triangle is exposed. The 102 camera presets and a grazing view past the port headbox also protect visible faces using a 324 by 216 grid and direct rays to the remaining candidates. This is a sampled visibility test. Both full seats, the console wells, flap and gear mountings and inlet recesses are retained intact. After trimming, sight lines through the full aft diaphragm, its corner returns, the windblast closeout, four wall joins and four trim joins check that the opaque structure blocks daylight. A second sweep checks the sill seals across both rails at 1 mm intervals. See `closure_rays` in the report.
+The generator checks the full meshes before removing buried faces. It groups geometry by rigid parent so moving hardware cannot hide a fixed surface. It tests opposing mounting planes and samples both hemispheres at seven positions per triangle, retaining the polygon if any triangle is exposed. The 122 camera presets and a grazing view past the port headbox also protect visible faces using a 324 by 216 grid and direct rays to the remaining candidates. This is a sampled visibility test. Both full seats, the console wells, flap and gear mountings and inlet recesses are retained intact. After trimming, sight lines through the full aft diaphragm, its corner returns, the windblast closeout, four wall joins and four trim joins check that the opaque structure blocks daylight. A second sweep checks the sill seals across both rails at 1 mm intervals. See `closure_rays` in the report.
 
 The generator uses complete rotational sections on the controls. It checks the bezel seats once per degree, measures the flap bores and rotating envelopes, and verifies the 5.5 mm acrylic plates against the casting. It also checks hood clearance, the spacing of the engine instruments and the 43 positions of each gear handle. At canopy closure it tests for overlapping coplanar triangles on the lid, windscreen bow, seals, windblast screen, intercockpit structure, hinge pins and upper sill lands. Shared edges are allowed. `bow_split_mm` measures longitudinal separation at the left and right lower bow lands. The rear rack check also measures the vertical distance to the offset radar case. See `clearance` in `ue5_import_report.json` for the measurements and minimum forward stick separation.
 
 The clearance sweep samples pitch and roll together at one-degree intervals. It checks the seats installed, the handgrips in motion and the canopy through its full travel. Intended bearing and sealing contacts are listed in the report. The test covers cockpit fit and excludes seat deployment.
+
+## Pass 2 enclosure checks
+
+The original 102 presets retain their camera stations. Each seat has a level view, a whole enclosure view with an 84° vertical field of view, a pedal-bay view, a close-up of the heel and crank, a sidewall detail, two shoulder checks and a view across the padded brow. Four additional cameras show the canopy catch, aft hinge, windblast foot and rear canopy rib. See the matched WebGL2 and UE 5.9 sheets in `_renders/enclosure_1.png` through `_renders/enclosure_4.png`. The WebGL2 captures also show the canopy lifted, both levers operated, and the left toe brake fully depressed at either end of rudder travel for both stations.
+
+The pre-batch mesh tests cover 33 rudder positions × 14 toe angles at all four pedals in addition to the original sweeps. The `clearance.enclosure_contacts` measurements in `ue5_import_report.json` check the tongue and pin gaps, the pressure wall behind each liner return, the concentric hinge journals and the clearance between the cast brake pedal and the crank. The moving hinge arm and arch feet remain rigidly attached to the common lid. The aft service leads have both ends fixed to their respective parts, clear of the moving split.
+
+`verify_enclosure.py` reads the delivered GLB and tests both lever meshes against the full canopy mesh. It checks each one-degree lever position from 0° through 45° at every one-degree canopy opening from 0° through 38°. See `_renders/enclosure_motion.json` for the GLB hash and the 3,588 pair checks.
+
+For GLB `333ae8e46336`, all 4,795 pre-batch poses, 3,588 exported canopy and lever pairs and 215,407 closure rays passed. Both seats retain 127.285 mm minimum forward stick clearance to the pedestal. The outboard and inboard toe roller ends each clear the crank by 0.55 mm. All eight openings in the side liners have 13.5 mm of depth to the recessed return.
+
+The `--cyan` build also writes the 20 enclosure presets and 12 stereo cameras to `_renders/enclosure_views.json`. Run `capture.mjs --enclosure` against the final packet to compare the same 32 poses at 1,200 × 800 with every primitive drawn individually and again with instancing and culling. The test records both counts and pixel differences in `_renders/enclosure_profile.json` and fails if any pixel differs. The original 74-view suite runs separately under `--profile`.
+
+Across the same 8,376 nominal eyes, the nearest surface lies 6.0 mm from an eye and minimum forward depth in the near frustum is 5.0345 mm. There were zero surface crossings, zero clips at 3 mm and 378 at 40 mm. Both pad gaps remain 148.295 mm. The stress cases and physical limits described above still apply.
+
+Fittings and exposed returns are visual reconstructions. Their small internal dimensions, hidden attachment points and cable routing are inferred where the study views do not show both ends. The reviewer moves the canopy, controls and levers independently. Lock sequencing, seal inflation and a pressure-system simulation are outside this asset.
+
+## Additional sightline and surface checks
+
+The eye sweep also measures the visible level horizon at 0.005° intervals across ±20° and ±90°. Each horizontal direction is counted for either eye and for both together. Glass transmits and opaque frames block. The result is geometric coverage at the design datums without crew or helmet. It cannot certify usable peripheral vision in a headset. Clock and pitch trim use 0.5 mm grids over their clear faces from the center and all six eye offsets at each seat. The rays stop 5 mm ahead of the spindle to exclude the dial's own mechanism.
+
+`contact_review.py` flags potentially visible same-facing coplanar overlaps. Run it on the delivery or add `-- 36817a6` after the script path to read the archived Pass 1 GLB. See `_renders/contacts.json` or `_renders/contacts_<commit>.json`. It groups triangles by quantized plane, checks overlap on both triangles' separating axes and casts towards the intersection from the eyes and inspection views. The ray test checks the centroid using a conservative cone around each camera. It can include off-screen geometry and miss very small, partially occluded and moving overlaps. Use the report to guide close inspections and preserve the separate swept motion and canopy contact checks.
+
+The same report records control visibility under `occlusion`. Each key lists blocked eye offsets in cabin millimetres and the two most frequent occluders. Tests seek any unobscured triangle center on each binding or its gimbal child, ignoring alpha-blended surfaces as obstructions. The test includes the center eye, 58/64/72 mm eye pairs and six translated positions. It uses the GLB at rest and assumes you can turn to look directly at each point. Closed guards and the far surfaces of handgrips can legitimately hide hardware. Check the open or articulated poses in the packet and assess legend readability separately.
+
+## Hardware measurements
+
+To add an accelerated WebGL measurement, run `node "$p/capture.mjs" --device` separately. This uses Chrome's default graphics adapter and requires `_renders/archive/042b780/review_packet.html`. It alternates the original and current offline packets in three pairs, reversing the order for the second pair. See `_renders/device.json` for the renderer, 1200 × 800 viewport, draw and buffer counters and seven warm samples per camera per run. The timer query can be absent or disjoint. Keep the sample count with any median. Software fallback raises an error instead of producing a hardware result.
+
+The optional `profile_ue.py` also measures whole-frame RHI counters in UE 5.9 using CsvProfiler. See `rhi.json` beside the five `profile_*.png` captures. Each seat gets a sky control, center and two independent parallel views at ±32 mm. Only the control hides the imported mesh components. Each position receives 24 warmup ticks followed by 48 measured captures, one per editor tick with no forced readbacks for this series. The report keeps the middle 32 to avoid capture transitions and preserves the complete CSVs separately. It checks that the sky control has no base, depth or translucency draws.
+
+`RHI/DrawCalls` counts the entire offscreen editor frame, including its atmosphere and post-processing. Subtracting the control median estimates the added workload. `RHI/PrimitivesDrawn` spans all passes. `GPUTime` and `FrameTime` are whole-frame milliseconds. Frame time includes editor pacing. `GPUMem` includes the editor's other resources. Only `textures.json` isolates imported texture mip sizes. These measurements do not test simultaneous stereo, installed cockpit display feeds, flight simulation, headset cadence or end-to-end latency.

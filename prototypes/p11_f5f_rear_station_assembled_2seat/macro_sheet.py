@@ -11,7 +11,7 @@ ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(ROOT/'tools/blender'))
 from render_ref_comparison import fit_tile, REF_COMPARISON_MARKER_KEY
-from views import PANEL_DETAILS, POLISH, VR_DETAILS, VIEWS, lean_views
+from views import PANEL_DETAILS, POLISH, VR_DETAILS, ENCLOSURE, VIEWS, lean_views
 
 pack = 'f5e_f2_full_cockpit_2seat'
 views = ROOT/'reference_docs/visual_refs/packs'/pack/'views'
@@ -53,7 +53,16 @@ pairs = [('13_photo','spine','bow_curve','aft_corner'),
          ('owner_27','placard','lever','pedals'),
          ('owner_29','chute','aft_chute','fuel_open'),
          ('owner_26','floor','web','aft_web'),
-         ('owner_30','striker','placard','card')]
+         ('owner_30','striker','placard','card'),
+         ('owner_01','pilot_lip','hood','camera'),
+         ('owner_04','pilot_level','pilot_enclosure','bow_rail'),
+         ('02_manual','rear_level','rear_enclosure','rear_lip'),
+         ('owner_26','pilot_down','rear_down','pilot_footwell'),
+         ('owner_29','rear_footwell','rear_footwell_travel','rear_footwell_back'),
+         ('owner_30','pilot_wall','rear_wall','keeper'),
+         ('owner_32','keeper_travel','pilot_shoulder_l','pilot_shoulder_r'),
+         ('11_photo','rear_shoulder_l','rear_shoulder_r','aft_rib'),
+         ('owner_33','actuator','actuator_travel','windblast')]
 w,h = 560,400
 page = Image.new('RGB',(4*w,len(pairs)*h))
 for i,(ref,*shots) in enumerate(pairs):
@@ -94,7 +103,9 @@ def compare(name,keys):
     comparison.save(OUT/name)
 
 
-compare('main_panels.png',[k for k in PANEL_DETAILS if k not in POLISH+VR_DETAILS])
+compare('main_panels.png',[k for k in PANEL_DETAILS if k not in POLISH+VR_DETAILS+tuple(ENCLOSURE)])
+for i in range(4):
+    compare(f'enclosure_{i+1}.png',list(ENCLOSURE)[5*i:5*i+5])
 for i in range(3):
     compare(f'polish_{i+1}.png',POLISH[9*i:9*i+9])
 
@@ -103,7 +114,7 @@ compare('vr_corners.png',VR_DETAILS[7:16])
 compare('vr_mirrors.png',('pilot','wso')+VR_DETAILS[16:])
 
 w,h = 580,410
-sweep = Image.new('RGB',(4*w,8*h))
+sweep = Image.new('RGB',(4*w,((len(lean_views())+3)//4)*h))
 for i,(key,view) in enumerate(lean_views().items()):
     tile = fit_tile(OUT/f'cyan_{key}.png',view[0],w,h)
     sweep.paste(tile,(i%4*w,i//4*h))

@@ -276,13 +276,13 @@ def close_panel(s):
     b = Batch(s,'PressureReturn_'+s.suffix)
     # The casting now supports both plates. Keep the 18 mm carrier step.
     for sign in (-1,1):
-        b.plate(0,sign*76,sign*435,[(679,-400),(681,-396.8),(686,-395.5),
+        b.plate(0,sign*75.6,sign*434.4,[(679,-400),(681,-396.8),(686,-395.5),
                                     (703,-396.5),(705,-399),(705,-401),(681,-401)],BLACK)
         # Return the console apron into an enclosed well below the guard arc.
         b.plate(0,sign*282,sign*435,[(531,-650),(531,-520),(535,-520),
                 (539,-525),(546,-594),(550,-603),(555,-606),(683,-606),
                 (684,-646),(680,-650)],GRAY)
-        b.plate(0,sign*434,sign*441,[(531,-645),(531,-507),
+        b.plate(0,sign*434,sign*441,[(531.4,-645),(531.4,-507),
                 (689,-507),(689,-645)],GRAY)
         # Recessed inspection lid. The raised rim surrounds a dark reveal.
         def rim(w,h,z):
@@ -294,6 +294,8 @@ def close_panel(s):
         for x in (308,408):
             for v in (575,641):
                 b.flush_screw((sign*x,v,-604.05),2,1,3.6)
+    from .enclosure import rack_support
+    rack_support(b)
     b.emit()
 
 
@@ -344,7 +346,7 @@ def tandem(front):
         # swivel feet. Return each gasket down a different shoulder.
         core = [(y,w-8,H-8),(y+4,w-1,H-1),(y+16,w-1,H-1),(y+20,w-8,H-8),
                 (y+20,405,H-36),(y+18,399,H-41),(y+4,399,H-41),(y,405,H-36)]
-        tub.arch(lid,core,GRAY,buried=(0,4),sill=h)
+        tub.arch(lid,core,GRAY,buried=(0,4),sill=h,clamp=(6,'land'))
         for end,d in ((y,-1),(y+20,1)):
             edge = end+5*d
             rubber = [(end,w-8,H-8),(end+2*d,w+2,crown(end+2*d)-h+2),
@@ -372,9 +374,10 @@ def tandem(front):
     screen = Batch(front,'Intercockpit_Windblast_Screen')
     def hoop(w,height,y):
         return [(w*cos(i*pi/28),y,-101+height*sin(i*pi/28)) for i in range(29)]
-    bed.loft([[(w*cos(i*pi/28),y,-101+height*sin(i*pi/28)) for w,height,y in
-              ((377,285,-378),(388,297,-378),(390,299,-375),(390,299,-367),
-               (387,296,-365),(377,285,-365))] for i in range(29)],BLACK)
+    from .enclosure import (windblast, tail_frame, catch_tongue,
+                            rail_clamps, hinge_casting)
+    windblast(bed)
+    tail_frame(lid,bed)
     screen.face(screen.ring(hoop(377,285,-371)),'glass')
     screen.emit()
     for sign in (-1,1):
@@ -387,6 +390,9 @@ def tandem(front):
         # end face by 0.19 mm across the width, clear of the fixed bow.
         sill[-1] = [(x,y-.005*(abs(x)-413),z) for x,y,z in sill[-1]]
         lid.loft(sill,TRIM)
+        rail_clamps(lid,sign,stations)
+        for y,h in ((248,-218),(-1182,-88)):
+            catch_tongue(lid,sign,y,h)
         # Slightly crowned faces compress into both lands. The broad
         # shoulders stay full-height throughout the changes in sill slope.
         seal.loft(rail([(-1730.72,-88),*ribs[1:],(552.1,-218)],
@@ -403,13 +409,7 @@ def tandem(front):
                     (454,h-8),(424,h-8),(421,h-11))] for y,h in ribs[1:5]],
                  GRAY,cap=False,buried=(1,))
         bed.block((sign*436,-380,-165),(34,18,119),GRAY)
-        lid.plate(0,sign*427,sign*441,[(-1845,-218),(-1821,-218),(-1816,-83),
-                                           (-1716,-79),(-1716,-64),(-1845,-82)],GRAY)
-        bed.plate(0,sign*409,sign*425,[(-1850,-232),(-1780,-256),(-1780,-184),
-                                          (-1826,-201),(-1850,-208)],GRAY)
-        lid.turn((sign*435,-1833,-218),0,[(-9,14),(9,14)],TRIM,20)
-        bed.group = 'hinge'
-        pins.turn((sign*435,-1833,-218),0,[(-25,7),(25,7)],STEEL,16)
+        hinge_casting(lid,bed,pins,sign)
         bed.group = 'longeron'
         for y in range(-1620,519,129):
             h = next(a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])

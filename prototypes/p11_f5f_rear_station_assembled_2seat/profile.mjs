@@ -254,7 +254,28 @@ function install(){
   };
 }
 
-export async function inspect({original,evaluate,click,size,scratch,diagnose}){
+export async function inspect({original,evaluate,click,size,scratch,diagnose,enclosure}){
+  if(enclosure){
+    const {sha256,poses}=JSON.parse(readFileSync(scratch+'enclosure_views.json','utf8'));
+    const hash=createHash('sha256').update(readFileSync(new URL('f5f_2seat.glb',import.meta.url))).digest('hex');
+    if(hash!==sha256 || Object.keys(poses).length!==32)
+      throw Error('Rebuild the diagnostic camera list with build_packet.py --cyan');
+    await invoke(evaluate,install);
+    const gltf=([x,y,z])=>[x*.001,z*.001,-y*.001];
+    const report={sha256,views:{},changed:0,peak:0};
+    for(const [key,[,eye,target,fov]] of Object.entries(poses)){
+      const camera={eye:gltf(eye),target:gltf(target),fov,near:.003};
+      const {optimized,observed,delta}=await invoke(evaluate,o=>auditPair(o,false,false),camera);
+      report.views[key]={camera,optimized,observed,delta};
+      report.changed+=delta.changed;
+      report.peak=Math.max(report.peak,delta.peak);
+      if(delta.changed)console.log(key,delta);
+    }
+    writeFileSync(scratch+'enclosure_profile.json',JSON.stringify(report,null,2)+'\n');
+    console.log('Enclosure comparison',Object.keys(report.views).length,'frames, changed pixels',report.changed);
+    if(report.changed)throw Error('Enclosure pixel disagreement');
+    return;
+  }
   if(diagnose){
     await invoke(evaluate,install);
     for(const key of ['pilot','wso','mount','hero']){

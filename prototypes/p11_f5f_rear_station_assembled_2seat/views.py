@@ -106,6 +106,30 @@ VIEWS = {
     'rear_mirror_r': ('Instructor right mirror', (221,-1113,105), (346,-915,116), 52),
 }
 PAIRS = ('pilot','wso','hero','groove')
+# Keep the original views unchanged. These additional views include the
+# horizon at the fixed design eyes, the whole seated enclosure and both
+# shoulder checks with a torso shift. The detail views face into the wells.
+ENCLOSURE = {}
+for seat, label, dy, dz in (('pilot','Pilot',0,0),('rear','Instructor',-1430,130)):
+    for name, caption, eye, aim, fov in (
+        ('level','horizon',(0,0,0),(0,700,0),58),
+        ('enclosure','enclosure',(0,0,0),(0,700,-309),84),
+        ('down','pedal bay',(68,175,-136),(0,714,-683),58),
+        ('footwell','heel & link',(-131,445,-584),(-199,820,-733),55),
+        ('wall','inner liner',(46,47,-123),(431,253,-389),58),
+        ('shoulder_l','left shoulder',(-207,-18,15),(-363,-353,-134),58),
+        ('shoulder_r','right shoulder',(207,-18,15),(363,-353,-134),58),
+        ('lip','brow return',(-209,368,-36),(-90,649,-97),51)):
+        def world(p):
+            return (p[0],p[1]+dy,p[2]+dz)
+        ENCLOSURE[f'{seat}_{name}'] = (label+' '+caption,world(eye),world(aim),fov)
+ENCLOSURE.update({
+    'keeper': ('Canopy catch',(-294,127,-288),(-418,248,-238),54),
+    'actuator': ('Hinge ear',(620,-1989,-47),(429,-1799,-129),54),
+    'windblast': ('Divider foot',(-135,-71,12),(-318,-370,-94),53),
+    'aft_rib': ('Aft canopy return',(57,-1469,175),(264,-1730,17),58),
+})
+VIEWS.update(ENCLOSURE)
 # Additional matched proofs stay local to preserve the offline packet budget.
 POLISH = ('spine','bow_curve','rack_top','rack_foot','headbox','harness','hip',
           'oxygen','anti_g','inlet','aft_inlet','camera','trim','aft_trim','brow','fairing',
@@ -116,7 +140,7 @@ VR_DETAILS = ('bow_rail','mid_rail','tail_rail','seal_low','seal_slope','seal_re
               'pilot_six_l','pilot_six_r','rear_six_l','rear_six_r',
               'mirror','pilot_mirror_r','rear_mirror','rear_mirror_r')
 PANEL_DETAILS = ('main','aft_main','flaps','aft_chute','mount','aft_mount',
-                 'hood','aft_hood','engines','aft_engines') + POLISH + VR_DETAILS
+                 'hood','aft_hood','engines','aft_engines') + POLISH + VR_DETAILS + tuple(ENCLOSURE)
 
 
 def lean_views():
@@ -132,5 +156,26 @@ def lean_views():
                     return (sign*p[0],p[1]+dy,p[2]+dz)
                 key = f'lean_{seat}_{side}_{label}'
                 views[key] = (f'Seat {seat} {side} {label}',offset(eye),offset(aim),56)
+    assert len(views)==32
+    views.update(enclosure_views())
+    assert len(views)==64
+    return views
+
+
+def enclosure_views():
+    """Additional mechanical views and stereo pairs for both render paths."""
+    views = dict(ENCLOSURE)
+    # Parallel eyes 64 mm apart. Move along each camera's horizontal
+    # right vector, including the rotated over-shoulder views.
+    for seat in ('pilot','rear'):
+        for detail in ('lip','shoulder_l','shoulder_r'):
+            key = seat+'_'+detail
+            caption,eye,aim,fov = ENCLOSURE[key]
+            dx,dy = aim[0]-eye[0],aim[1]-eye[1]
+            for name,offset_mm in (('left',-32),('right',32)):
+                k = offset_mm/(dx*dx+dy*dy)**.5
+                def shift(p):
+                    return (p[0]+dy*k,p[1]-dx*k,p[2])
+                views[key+'_'+name] = (caption+' / '+name+' eye',shift(eye),shift(aim),fov)
     assert len(views)==32
     return views

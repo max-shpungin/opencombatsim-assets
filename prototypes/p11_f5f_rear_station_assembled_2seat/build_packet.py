@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageStat
 
 sys.dont_write_bytecode = True
-from views import VIEWS, PAIRS, PANEL_DETAILS, lean_views
+from views import VIEWS, PAIRS, PANEL_DETAILS, lean_views, enclosure_views
 HERE = Path(__file__).resolve().parent
 OUT = HERE/'_renders'
 ROOT = HERE.parents[1]
@@ -133,6 +133,8 @@ CHECK_TRAVEL = """
     checkStroke(seat+"stick_roll", [0,.265,0], 0, .05);
     for(const side of ["l","r"]) {
       checkStroke(seat+"throttle_"+side, [0,.09,0], 2, -.04);
+      checkStroke(seat+"rudder_pedal_"+side,[0,.078,0],2,-.020);
+      checkStroke(seat+"toe_brake_"+side,[0,.148,-.020],2,-.030);
       checkStroke(panel+"fuel_shutoff_"+side+"_guard", [0,.018,.04], 1, .06);
     }
     checkStroke(panel+"drag_chute_handle", [0,0,.04], 2, .011);
@@ -210,6 +212,10 @@ def build(pairs, cyan=False):
         # Preserve the production clear colour and CSP in the owner packet.
         # The local sweep uses the same mesh, shaders and camera transforms.
         cameras = lean_views()
+        # Reuse these exact brow and shoulder eye offsets in the separate
+        # full-versus-culled test against the standard packet clear colour.
+        (OUT/'enclosure_views.json').write_text(json.dumps(
+            dict(sha256=contract['sha256'], poses=enclosure_views()),indent=2))
         page = re.sub(r'gl\.clearColor\([^)]+\);','gl.clearColor(0,1,1,1);',page)
     buttons = ''.join(f'<button class="pill" data-cam="{key}">{row[0]}</button>' for key,row in cameras.items())
     span('          <span class="tool-label">Cam','        </div>',buttons+'\n')

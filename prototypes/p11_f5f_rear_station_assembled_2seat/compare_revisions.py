@@ -2,6 +2,7 @@
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 """
 import base64
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -26,11 +27,33 @@ def collect():
             for engine in ("ue", "web"):
                 data = (folder / f"{engine}_{key}.png").read_bytes()
                 assert hashlib.sha256(data).hexdigest() == pair[engine]["png_sha256"]
-        paths = {p.stem for p in folder.glob("*.png") if p.name.startswith(("web_", "ue_"))}
-        rows.append(dict(rev=folder.name, stage=info["pass"], title=info["title"],
+        paths = {"ue_" + key for key in report["captures"] | report["panel_details"]}
+        # Historical seat-fitting experiments are not registered capture poses.
+        paths.update(p.stem for p in folder.glob("web_*.png")
+                     if not p.stem.startswith("web_seat8_"))
+        # New inspection views are sometimes introduced during a pass.
+        # Verify that a supplementary replay used the exact incoming GLB.
+        extra = {}
+        more = STORE / f"p{info['pass']+1}_previous"
+        if (more / "review_packet.html").is_file():
+            replay = (more / "review_packet.html").read_text("utf-8")
+            data = json.loads(replay.split('id="ocs-review-payload" type="application/json">', 1)[1].split("</script>", 1)[0])
+            assert hashlib.sha256(gzip.decompress(base64.b64decode(data["lods"][0]["b64"]))).hexdigest() == report["sha256"]
+            new = json.JSONDecoder().raw_decode(replay.split("const views=", 1)[1].lstrip())[0]
+            for image in more.glob("web_*.png"):
+                key = image.stem[4:].removesuffix("_travel").removesuffix("_back")
+                if key not in new or key in cameras or image.stem in paths:
+                    continue
+                paths.add(image.stem)
+                extra[image.stem] = image.relative_to(STORE).as_posix()
+            cameras = new | cameras
+        rows.append(dict(rev=folder.name, stage=info["pass"], title=info["title"], extra=extra,
                          tris=payload["lods"][0]["triangles"], controls=len(payload["controls"]),
                          poses=report["clearance"]["total"], cameras=cameras, paths=sorted(paths)))
     assert len(rows) >= 2, "Archive two measurements before building a comparison."
+    for row in rows:
+        for k, v in row["cameras"].items():
+            assert rows[-1]["cameras"][k][1:] == v[1:], (row["rev"], k)
     return rows
 
 
@@ -92,7 +115,9 @@ function refresh(){
     f.querySelector("code").textContent=row.rev;
     const nav=pane.querySelector(".row");
     nav.replaceChildren(...rows.map((item,i)=>button(i?"P"+item.stage:"Original",idx===i,()=>{stages[k]=i;refresh()},"rev")));
-    const href="archive/"+row.rev+"/"+renderer+"_"+key+".png";
+    const source=row.extra[renderer+"_"+key];
+    const href=source||("archive/"+row.rev+"/"+renderer+"_"+key+".png");
+    if(source)f.querySelector("strong").textContent+=" · added camera";
     pane.querySelector("a").href=href;
     const img=pane.querySelector("img");img.src=href;img.alt=row.title+" / "+label(key);
     pane.querySelector("p").textContent=row.tris.toLocaleString("en-US")+" triangles   ·   "+row.controls+" controls   ·   "+row.poses.toLocaleString("en-US")+" clearance poses";

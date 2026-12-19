@@ -8,9 +8,14 @@ import {fileURLToPath} from 'node:url';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {meter, sample, inspect} from './profile.mjs';
 
+const device = process.argv.includes('--device');
 const cyan = process.argv.includes('--cyan');
+if(device && process.argv.length!==3)throw Error('Use --device alone for hardware measurements');
 const diagnose = process.argv.includes('--diagnose');
-const profile = process.argv.includes('--profile') || diagnose;
+const enclosure = process.argv.includes('--enclosure');
+if(enclosure && (process.argv.includes('--profile')||diagnose))
+  throw Error('Run --enclosure separately from --profile or --diagnose');
+const profile = process.argv.includes('--profile') || diagnose || enclosure;
 if(cyan && profile)throw Error('Run --profile against the review packet');
 const scratch = fileURLToPath(new URL('./_renders/', import.meta.url));
 mkdirSync(scratch, {recursive:true});
@@ -18,8 +23,8 @@ const chrome = process.env.CHROME_EXE || 'C:/Program Files (x86)/Google/Chrome/A
 const child = spawn(chrome, [
   '--headless=new', '--disable-background-networking', '--disable-extensions',
   '--no-first-run', '--no-default-browser-check', '--remote-debugging-pipe',
-  '--user-data-dir=' + scratch + 'studio', '--use-angle=swiftshader',
-  '--enable-unsafe-swiftshader', 'about:blank'
+  '--user-data-dir=' + scratch + (device?'deviceStudio':'studio'),
+  ...(device?['--enable-gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader']), 'about:blank'
 ], {windowsHide:true, stdio:['ignore','ignore','ignore','pipe','pipe']});
 
 child.on('error',err=>{throw err});
@@ -65,7 +70,7 @@ async function screenshot(name) {
 }
 
 const timeout = setTimeout(() => {child.kill(); throw Error('Timed out waiting for Chrome')},profile?900000:420000);
-try {
+session: try {
   const target = await send('Target.createTarget', {url:'about:blank'});
   ({sessionId} = await send('Target.attachToTarget', {...target,flatten:true}));
   for (const name of ['Page','Runtime','Network','Log']) await send(name + '.enable');
@@ -88,11 +93,35 @@ try {
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
   }
   const packet=new URL(cyan?'_renders/cyan.html':'review_packet.html',import.meta.url);
+  if(device){
+    // Use Chrome's default hardware path, without overriding driver policy.
+    // Leave the controlled SwiftShader captures and evidence unchanged.
+    const base=new URL('_renders/archive/042b780/review_packet.html',import.meta.url);
+    if(!existsSync(base))throw Error('Archive the original P-11 review packet first');
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+meter.toString()+')()'});
+    const deviceSamples={original:[],current:[]};
+    for(const order of [['original','current'],['current','original'],['original','current']]){
+      for(const name of order){
+        await send('Page.navigate',{url:'about:blank'});
+        await open(name==='original'?base:packet);
+        await studio();
+        const run=await sample(evaluate);
+        if(String(run.viewport)!=='1200,800'||errors.length)throw Error(errors.join(' / ')||'Device viewport');
+        console.log(name,run);
+        deviceSamples[name].push(run);
+        if(/swiftshader|warp|microsoft basic render|unknown|llvmpipe/i.test(run.renderer)){
+          throw Error('A hardware WebGL path was not available on this adapter');
+        }
+      }
+    }
+    writeFileSync(scratch+'device.json',JSON.stringify(deviceSamples,null,2)+'\n');
+    break session;
+  }
   let original=null;
   if(profile){
     await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+meter.toString()+')()'});
     const baseline=new URL('_renders/archive/042b780/review_packet.html',import.meta.url);
-    if(!diagnose&&existsSync(baseline)){
+    if(!diagnose&&!enclosure&&existsSync(baseline)){
       await open(baseline);
       await studio();
       original=await sample(evaluate);
@@ -115,14 +144,15 @@ try {
   const capture=async (key,axis=false)=>{
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
     const data=await evaluate('(()=>{const canvas='+frame+'; const g=canvas.getContext("webgl2");const p=g.getParameter(g.CURRENT_PROGRAM);const proj=g.getUniform(p,g.getUniformLocation(p,"u_proj"));return [g.getError(),360/Math.PI*Math.atan(1/proj[5]),proj[14]/(proj[10]-1),canvas.toDataURL().split(",")[1]]})()');
-    if(data[0] || (axis?Math.abs(data[1]-18)>.01:data[1]<49.99 || data[1]>58.01) || data[2]>.005)
+    const wide=key==='pilot_enclosure'||key==='rear_enclosure';
+    if(data[0] || (axis?Math.abs(data[1]-18)>.01:wide?Math.abs(data[1]-84)>.01:data[1]<49.99 || data[1]>58.01) || data[2]>.005)
       throw Error(data.slice(0,3));
     writeFileSync(scratch+(cyan?'cyan_':'web_')+key+'.png',Buffer.from(data[3],'base64'));
     console.log(key,data.slice(0,3));
   };
   const wanted = process.argv.slice(2).filter(k=>k!=='--cyan');
   if(profile){
-    await inspect({original,evaluate,click,size,scratch,diagnose});
+    await inspect({original,evaluate,click,size,scratch,diagnose,enclosure});
     await size(1200,800);
   }
   for(const key of keys){
@@ -148,13 +178,30 @@ try {
       await click('[data-cid="'+guard+'"] button:last-child');
       await capture(key+'_open');
     }
-    const slide={canopy:'tandem_canopy',hero:'tandem_canopy',power:'rear_throttle_r',grip:'rear_stick_pitch_roll'}[key];
+    const slide={canopy:'tandem_canopy',hero:'tandem_canopy',power:'rear_throttle_r',grip:'rear_stick_pitch_roll',
+      keeper:'tandem_canopy',actuator:'tandem_canopy'}[key];
     if(slide){
       await evaluate('(()=>{const el=document.querySelector(\'[data-cid="'+slide+'"] input\');el.value=100;el.dispatchEvent(new Event("input"));})()');
       await capture(key+'_travel');
       if(key==='power' && !await evaluate('document.querySelector("[data-cid=front_throttle_r] input").value==="100"')) throw Error('throttle link');
     }
     if(slide||guard) await click('#btn-reset-controls');
+    if(key==='pilot_footwell'||key==='rear_footwell'){
+      const seat=key.startsWith('rear')?'rear':'front';
+      for(const [value,label] of [[100,'travel'],[0,'back']]){
+        for(const [id,pct] of [['rudder_pedal_l',value],['toe_brake_l',100]]){
+          const selector='[data-cid="'+seat+'_'+id+'"] input';
+          await evaluate('(()=>{const el=document.querySelector('+JSON.stringify(selector)+');el.value='+pct+';el.dispatchEvent(new Event("input"));})()');
+        }
+        await capture(key+'_'+label);
+      }
+      await click('#btn-reset-controls');
+    }
+    if(key==='placard'||key==='lever'){
+      await click('[data-cid="'+(key==='lever'?'rear_':'')+'canopy_lever"] button:last-child');
+      await capture(key+'_open');
+      await click('#btn-reset-controls');
+    }
     if(key==='gear'){
       await click('[data-cid=rear_gear_handle] button:last-child');
       await capture('gear_up');

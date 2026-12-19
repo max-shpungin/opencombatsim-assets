@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-11` (base `main` @ `d35cea1`)
-- **Completed (UTC)**: `2026-12-19T07:43:17+00:00`
+- **Completed (UTC)**: `2026-12-19T09:05:33+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17201.7 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (17716.6 KB)
 
 ## Plain-English Summary
-Pass 1 of 6. Repaired the optical sight and gear warnings, improved binocular clearance and reduced the cockpit to 233,363 triangles. Verified 354 controls, 47 needles, 2,947 poses, direct UE 5.9 import and offline rendering. Physical VR and the 40 mm runtime layer remain open.
+Pass 2 rebuilt both coamings, sill recesses, canopy joints and seals, divider, aft service runs, pedal castings and heel pans. Verified all 354 bindings and 47 needles, 4795 mechanical poses plus 3588 paired canopy and lock positions, 215407 closure rays, 81 matched WebGL and UE 5.9 views and the offline packet. Kept 239597 triangles and 21 textures. Physical headset and live simulator checks remain outstanding.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
@@ -112,6 +112,7 @@ Pass 1 of 6. Repaired the optical sight and gear warnings, improved binocular cl
 - `prototypes/p11_f5f_rear_station_assembled_2seat/capture.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/clearance.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/compare_revisions.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/contact_review.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/import_scene.py`
@@ -128,6 +129,7 @@ Pass 1 of 6. Repaired the optical sight and gear warnings, improved binocular cl
 - `prototypes/p11_f5f_rear_station_assembled_2seat/seams.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/verify_enclosure.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_eyes.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/views.py`
 - `prototypes/ue5_harness/.gitignore`
@@ -653,6 +655,7 @@ Pass 1 of 6. Repaired the optical sight and gear warnings, improved binocular cl
 - `prototypes/ue5_harness/source_contract.py`
 - `tools/blender/f5e_cockpit/b8_stick.py`
 - `tools/blender/f5e_cockpit/ejection_seat.py`
+- `tools/blender/f5e_cockpit/enclosure.py`
 - `tools/blender/f5e_cockpit/front_consoles_pedestal.py`
 - `tools/blender/f5e_cockpit/front_main_panel.py`
 - `tools/blender/f5e_cockpit/rear_station_f5f.py`
