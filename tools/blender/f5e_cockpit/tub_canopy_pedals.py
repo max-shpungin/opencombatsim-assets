@@ -7,7 +7,7 @@ station with seat_id=1 and reuse the first station's materials. The two bulkhead
 limits are local Y in metres. The rear station omits the single-seat windscreen
 and canopy by default so the tandem installation can supply its own glazing.
 """
-from math import cos, sin, pi, radians, tau, sqrt
+from math import cos, sin, pi, radians, tau, sqrt, tan
 from pathlib import Path
 import struct
 import zlib
@@ -204,6 +204,9 @@ def paint_atlas(tandem=False):
                 base += (174-base)*fade[:,:,None]
                 rough -= .09*fade
                 depth -= .025*fade
+        elif tandem and key in ('placard','latch','service'):
+            from .f2_trim import print_trim
+            print_trim(key,x,z,ink,label)
         elif key == 'placard':
             ink(z<-18,(23,27,30))
             ink((abs(x)<4)&(z<-18),(193,193,179))
@@ -306,25 +309,26 @@ def write_atlas_png(path, pixels):
     return path
 
 
-def materials(scratch, tandem=False):
-    def finish(name, rgba, rough, metal):
-        m = bpy.data.materials.new(name)
-        m.use_nodes = True
-        p = m.node_tree.nodes['Principled BSDF'].inputs
-        p['Base Color'].default_value = rgba
-        p['Alpha'].default_value = rgba[-1]
-        p['Metallic'].default_value, p['Roughness'].default_value = metal,rough
-        if rgba[-1]<1:
-            m.surface_render_method = 'BLENDED'
-        return m
+def finish(name, rgba, rough, metal):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    p = m.node_tree.nodes['Principled BSDF'].inputs
+    p['Base Color'].default_value = rgba
+    p['Alpha'].default_value = rgba[-1]
+    p['Metallic'].default_value, p['Roughness'].default_value = metal,rough
+    if rgba[-1]<1:
+        m.surface_render_method = 'BLENDED'
+    return m
 
-    atlas = finish('F5E | Gull gray - castings and trim', (1,1,1,1),1,1)
+
+def map_triplet(label,scratch,stem,layers):
+    atlas = finish(label,(1,1,1,1),1,1)
     tree = atlas.node_tree
     p, connect = tree.nodes['Principled BSDF'].inputs, tree.links.new
     with TemporaryDirectory(dir=scratch) as tmp:
         maps = []
-        for name,data in zip(('Paint','ORM','Normal'),paint_atlas(tandem)):
-            file = write_atlas_png(Path(tmp)/('E3_shell_'+name+'.png'), data)
+        for name,data in zip(('Paint','ORM','Normal'),layers):
+            file = write_atlas_png(Path(tmp)/(stem+name+'.png'), data)
             node = tree.nodes.new('ShaderNodeTexImage')
             node.image = bpy.data.images.load(str(file))
             node.image.colorspace_settings.name = 'sRGB' if name=='Paint' else 'Non-Color'
@@ -345,8 +349,22 @@ def materials(scratch, tandem=False):
     nm = tree.nodes.new('ShaderNodeNormalMap')
     connect(maps[2],nm.inputs['Color'])
     connect(nm.outputs[0],p['Normal'])
-    return [atlas, finish('Blown acrylic',(.24,.45,.54,.135),.1,.04),
+    return atlas
+
+
+def materials(scratch, tandem=False):
+    atlas=map_triplet('F5E | Gull gray - castings and trim',scratch,'E3_shell_',paint_atlas(tandem))
+    result=[atlas,finish('Blown acrylic',(.24,.45,.54,.135),.1,.04),
             finish('Silvered mirror',(.75,.85,.91,1),.085,.96)]
+    if tandem:
+        from .hardware_finish import get
+        hardware=get(scratch)
+        result.append(hardware)
+        for name in ('Utility reflector','Utility diffuser'):
+            optic=hardware.copy()
+            optic.name=name
+            result.append(optic)
+    return result
 
 
 def rounded_outline(a,b,r,segments):
@@ -366,6 +384,7 @@ class Batch:
     """One rigid body. Group faces by function for the motion tests, not by draw call."""
     def __init__(self, station, name, pivot=(0,0,0), parent=None):
         self.flat_faces = set()
+        self.vertex_normals={}
         self.s = station
         self.name = name
         self.pivot = Vector(pivot)
@@ -477,12 +496,16 @@ class Batch:
     def emit(self, binding=None):
         mesh = bpy.data.meshes.new(self.name)
         mesh.from_pydata([(v-self.pivot)*MM for v in self.points],[],self.faces)
-        used = sorted({{'glass':1,'mirror':2}.get(k,0) for k,_,_ in self.props})
+        materials={'glass':1,'mirror':2,'reflector':4,'diffuser':5}
+        if self.s.tandem:
+            from . import hardware_finish
+            materials.update(dict.fromkeys(hardware_finish.TILES,3))
+        used = sorted({materials.get(k,0) for k,_,_ in self.props})
         for i in used:
             mesh.materials.append(self.s.mats[i])
         layer = mesh.uv_layers.new()
         for face,(key,uv,_) in zip(mesh.polygons,self.props):
-            idx = {'glass':1,'mirror':2}.get(key,0)
+            idx = materials.get(key,0)
             face.material_index = used.index(idx)
             if uv is None:
                 # Project along the dominant normal. Large dedicated panels use
@@ -499,10 +522,27 @@ class Batch:
                 if key in ('placard','latch'):
                     uv = [(1-u,v) for u,v in uv]
             for i,(u,v) in zip(face.loop_indices,uv):
-                layer.data[i].uv = tile_uv(0 if idx else key,u,v)
+                layer.data[i].uv = (hardware_finish.uv('optic',u,v) if idx in (4,5) else
+                                    hardware_finish.uv(key,u,v) if idx==3 else
+                                    tile_uv(0 if idx else key,u,v))
+        chosen={i:mesh.polygons[i].normal.copy() for i in getattr(self,'oriented',())}
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        for f in bm.faces:
+            if f.index in chosen and f.normal.dot(chosen[f.index])<0:
+                f.normal_flip()
+        # Open decals have no volume from which to infer a winding.
+        # Both right trim inserts face inboard, even when detached from
+        # the side rails in topology. Keep the exposed sides of the
+        # formed wire in accord with its radial corner normals as well.
+        if self.s.tandem:
+            for f in bm.faces:
+                if self.props[f.index][0]=='service' and f.normal.x>0:
+                    f.normal_flip()
+                elif self.vertex_normals and f.verts[0].index in self.vertex_normals:
+                    if f.normal.dot(self.vertex_normals[f.verts[0].index])<0:
+                        f.normal_flip()
         # Split the planar access-cover skins from their rolled perimeters
         # before triangulation, independent of the bevel angle at a fillet.
         for face in bm.faces:
@@ -513,6 +553,9 @@ class Batch:
         bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
         bm.to_mesh(mesh)
         bm.free()
+        if self.vertex_normals:
+            mesh.normals_split_custom_set([
+                self.vertex_normals.get(loop.vertex_index,(0,0,0)) for loop in mesh.loops])
         obj = bpy.data.objects.new(self.name,mesh)
         bpy.context.collection.objects.link(obj)
         obj.parent = self.parent.obj if self.parent else self.s.root
@@ -670,7 +713,7 @@ def build_tub(s):
         if s.tandem:
             # The two halves meet at X=0. Omit only the two opposing
             # vertical walls buried between the deck and its lower skin.
-            base,_ = shell.loft([[(sign*u,y,z) for u,z in rolled_return(shape)]
+            base,joint = shell.loft([[(sign*u,y,z) for u,z in rolled_return(shape)]
                                  for y in (aft,end)],GRAY,cap=not s.stations,buried=(0,))
             if s.stations:
                 # The nose continues through the taper. Close only the aft end.
@@ -691,7 +734,20 @@ def build_tub(s):
                 if s.tandem:
                     profile = rolled_return(profile)
                 return [(sign*u,y,z) for u,z in profile]
-            shell.loft([section(w,y) for w,y in wall],GRAY,buried=(0,) if s.tandem else ())
+            stations = [section(w,y) for w,y in wall]
+            if s.tandem:
+                # The straight and tapering troughs meet at BOW. An end
+                # cap here used to run down inside the wall behind the
+                # gear pull and show through as a broken line at grazing
+                # depth slopes. Close only the actual step at the sill.
+                rings = shell.loft(stations,GRAY,cap=False,buried=(0,))
+                first = rings[0]
+                assert all((shell.points[a]-shell.points[b]).length<.001
+                           for a,b in zip(joint[:8]+joint[10:],first[:8]+first[12:],strict=True))
+                shell.face([joint[9],*first[11:7:-1],joint[8]],GRAY)
+                shell.face(rings[-1],GRAY)
+            else:
+                shell.loft(stations,GRAY)
             shell.group = 'fixed'
         # The pressed shell itself is the fuselage-side skin. No second
         # set of access doors or stiffeners is visible behind it.
@@ -778,46 +834,50 @@ def build_tub(s):
                                 for t,inset in ((18,1),(18.7,0),(20.3,0),(21,1))],TRIM)
                     flush_head(shell,sign,432,y+side*33,-283,4)
         shell.group = 'fixed'
-        # Under-console stiffeners support the nominal 146.05 mm rail bays.
-        rail,_,_ = ms25212_panel_dimensions_mm(12)
-        top = CONSOLE_TOP_Z_M/MM - 76
-        # The lower pads bear against P-09 at its -591 mm seating plane.
-        shell.group = 'console seat'
-        # Concealed console core, a vertical return and its lower flange.
-        shell.block((x,162,top-73),(rail-28,741,146),GRAY)
-        shell.group = 'fixed'
-        inner = abs(x)-rail/2
-        web = inner+5.5
-        shell.plate(1,-211.5,532,[(sign*(inner+dx),z) for dx,z in
-                    ((5.5,-839),(5.5,top),(9,top),(14,top-5),(14,-839))],GRAY)
-        # The top return covers the rib ends and stays inside the sloping
-        # console well. Its underside is exactly the Z -591 bearing plane.
-        shell.group = 'console flange'
-        shell.plate(1,-211.5,532,[(sign*(inner+dx),top+dz) for dx,dz in
-                    ((0,0),(9,0),(6,4.5),(1,4.5),(0,3.5))],TRIM)
-        shell.group = 'fixed'
-        shell.block((x-sign*69,162,-848),(22,747,18),GRAY,3,2)
-        bays = (-78,155,392)
-        for y in bays:
-            cover(shell,sign,web,y,-714,175,170,17)
-            for dy in (-73,73):
-                for dz in (-70,70):
-                    flush_head(shell,sign,web-1.6,y+dy,-714+dz,3.6)
-        # Rib centrelines bisect the gaps, with one end post at each end.
-        # Turn the leading corners in just behind the inner rail edge.
-        posts = [-187]+[(a+b)/2 for a,b in zip(bays,bays[1:])]+[506]
-        for y in posts:
-            assert min(abs(y-c) for c in bays)>175/2+9
-            # The exposed edges turn into the web. Run the chamfer
-            # into each seat, with no hidden end caps or outboard back.
-            profile = [(5.5,-9),(2.5,-9),(1.2,-8.4),(.6,-7),
-                       (.6,7),(1.2,8.4),(2.5,9),(5.5,9)]
-            shell.group = 'rib'
-            shell.loft([[(sign*(inner+dx+bevel*(5.5-dx)/4.9),y+dy,z)
-                         for dx,dy in profile]
-                        for z,bevel in (((-839,0),(top,0)) if s.tandem else ((-839,1.5),(-837,0),(top-2,0),(top,1.5)))],
-                       GRAY,cap=False,closed=False)
+        if s.tandem:
+            from .f2_console import frames
+            frames(shell,sign)
+        else:
+            # Under-console stiffeners support the nominal 146.05 mm rail bays.
+            rail,_,_ = ms25212_panel_dimensions_mm(12)
+            top = CONSOLE_TOP_Z_M/MM - 76
+            # The lower pads bear against P-09 at its -591 mm seating plane.
+            shell.group = 'console seat'
+            # Concealed console core, a vertical return and its lower flange.
+            shell.block((x,162,top-73),(rail-28,741,146),GRAY)
             shell.group = 'fixed'
+            inner = abs(x)-rail/2
+            web = inner+5.5
+            shell.plate(1,-211.5,532,[(sign*(inner+dx),z) for dx,z in
+                        ((5.5,-839),(5.5,top),(9,top),(14,top-5),(14,-839))],GRAY)
+            # The top return covers the rib ends and stays inside the sloping
+            # console well. Its underside is exactly the Z -591 bearing plane.
+            shell.group = 'console flange'
+            shell.plate(1,-211.5,532,[(sign*(inner+dx),top+dz) for dx,dz in
+                        ((0,0),(9,0),(6,4.5),(1,4.5),(0,3.5))],TRIM)
+            shell.group = 'fixed'
+            shell.block((x-sign*69,162,-848),(22,747,18),GRAY,3,2)
+            bays = (-78,155,392)
+            for y in bays:
+                cover(shell,sign,web,y,-714,175,170,17)
+                for dy in (-73,73):
+                    for dz in (-70,70):
+                        flush_head(shell,sign,web-1.6,y+dy,-714+dz,3.6)
+            # Rib centrelines bisect the gaps, with one end post at each end.
+            # Turn the leading corners in just behind the inner rail edge.
+            posts = [-187]+[(a+b)/2 for a,b in zip(bays,bays[1:])]+[506]
+            for y in posts:
+                assert min(abs(y-c) for c in bays)>175/2+9
+                # The exposed edges turn into the web. Run the chamfer
+                # into each seat, with no hidden end caps or outboard back.
+                profile = [(5.5,-9),(2.5,-9),(1.2,-8.4),(.6,-7),
+                           (.6,7),(1.2,8.4),(2.5,9),(5.5,9)]
+                shell.group = 'rib'
+                shell.loft([[(sign*(inner+dx+bevel*(5.5-dx)/4.9),y+dy,z)
+                             for dx,dy in profile]
+                            for z,bevel in (((-839,0),(top,0)) if s.tandem else ((-839,1.5),(-837,0),(top-2,0),(top,1.5)))],
+                           GRAY,cap=False,closed=False)
+                shell.group = 'fixed'
         # Heel pans have raised side lips and longitudinal wear channels.
         x = sign*176
         shell.block((x,508,-854),(177,698,6),GRAY,10,2)
@@ -848,15 +908,31 @@ def build_tub(s):
                                 (-301,-300.7,435,34),(-318,-302,435,34),
                                 (-332,-308,435,34),(-348,-323,435,34),
                                 (-357,-340,435,34),(-362,-355,435,34),
+                                (-423,-354,435,34),(-475,-353,435,6),
+                                (-490,-352,435,3),(-625,-352,435,3),
                                 (-695,-352,435,34),(-769,-352,397,34)):
                 start = inner-r
                 arc = [(start+r*sin(i*pi/12),y+r*(1-cos(i*pi/12))) for i in range(7)]
-                contour = [(start-6,y-.45),*arc,(inner+2,y+r+2),
-                           (inner+4,y-3),(start-6,y-3)]
+                # Roll the foot back against the liner beside the extended
+                # three-phase board, preserving the original top radii.
+                lip=min(6,r*.28)
+                contour = [(start-lip,y-.45),*arc,(inner+2,y+r+2),
+                           (inner+4,y-3),(start-lip,y-3)]
                 rows.append([(sign*x,v,z) for x,v in contour])
             shell.loft(rows,GRAY)
             corners = corners[1:]
         for centre,k,stations in corners:
+            if s.tandem and centre==aft:
+                # Relief for the outer rail and breaker wing, not a
+                # shorter console or an intrusion through PHASE C.
+                shell.loft([[(sign*u,y,z) for u,z in (
+                    (391+d,-767),(431+d*.14,-653),(432+d*.14,-488),
+                    (430+d*.2,-466),(409+d*.39,-435),(391+d,-408),
+                    (391+d,-251),(393+d,-244),(400+d,-239),
+                    (420,-239),(423,-242),(423,-267),(427,-275),(436,-281),
+                    (438,-695),(396,-806),(376+d,-806))]
+                    for dy,d in stations for y in (centre+dy,)],TRIM)
+                continue
             shell.loft([[(sign*u*k,centre+dy,z) for u,z in (
                 (391+d,-767),(391+d,-251),(393+d,-244),(400+d,-239),
                 (420,-239),(423,-242),(423,-267),(427,-275),(436,-281),
@@ -889,6 +965,10 @@ def build_tub(s):
                            for u,v in rounded_outline(71*k,88,18,5)]),'sheet')
     bed = .2 if s.tandem else 0
     shell.block((0,(aft+fore)/2,-855-bed),(166,fore-aft-35,4+2*bed),GRAY)
+    if s.tandem:
+        from .f2_trim import holders
+        holders(shell)
+        return shell.emit()
     shell.block((434.8,433,-313),(.4,161,78),GRAY,2,0,'placard')
     shell.block((434.8,354,-445),(.4,52,51),SHADOW,2,0,'latch')
     # Centre the single correction card in the clear span of the port pads.
@@ -902,8 +982,8 @@ def build_tub(s):
     return shell.emit()
 
 
-def panel_arch():
-    """Cubic shoulder, tangent and curvature continuous with the flat crown.
+def panel_arch(*,tandem=False,rear=False):
+    """Roll off the top of the casting at the sill without losing a support.
 
     Sample by arc length. Put the last two spans on the roll from the
     windscreen sill to the vertical liner. All dimensions are eye-relative mm.
@@ -914,7 +994,25 @@ def panel_arch():
     length = np.r_[0.,np.cumsum(np.hypot(np.diff(304*t),np.diff((crown-foot)*t**3)))]
     stop = np.interp(sill_t,t,length)
     spans = np.r_[np.linspace(0,stop,27),np.linspace(stop,length[-1],3)[1:]]
-    return [(121+304*u,crown+(foot-crown)*u**3) for u in np.interp(spans,length,t)]
+    path = [(121+304*u,crown+(foot-crown)*u**3) for u in np.interp(spans,length,t)]
+    if not tandem:
+        return path
+    # Fig 1-13 and owner photos 01/02 give a very shallow arc from the
+    # sight to the hydraulic pair. The rear board has a straight crown
+    # (Figs 1-8 and 1-14), then rolls into its longer sloping shoulder.
+    # Carry each contour through the deck, pad and machined panel rim.
+    end = path[-3][0]-141
+    curve = (-96.5-SILL-.34*end)/(end*end)
+    def rise(x,z):
+        delta = x-121
+        if rear:
+            s = min(delta,40.)
+            q = s*s/80.+max(0.,delta-40.)
+            return -96.5-.34*q-curve*q*q
+        low = -89.5-.10*delta-.00022*delta**2
+        t = min(1,max(0,(x-282)/59))
+        return low+(z-low)*t*t*(3-2*t)
+    return [(x,rise(x,z)) for x,z in path[:-3]]+path[-3:]
 
 
 def build_glareshield(s):
@@ -922,13 +1020,14 @@ def build_glareshield(s):
         return rear_glareshield(s)
     cowl = Batch(s,'Glareshield_'+s.suffix)
     # One welded skin. Fit the cutout around the 234 mm ASG-31 cassette
-    # and ease the centre down under its projecting 32 mm camera barrel.
+    # and ease the centre down under the forward edge of the housing.
     start = s.stations.index(SIGHT_BACK)
     span,_ = footprint(s.stations[start],-12)
     # The flat rail flange takes over where the common arch crosses the sill.
-    shoulder = panel_arch()
+    shoulder = panel_arch(tandem=s.tandem)
     half = shoulder[:-2]+[(span,SILL)]
-    meridian = [(0,-100),(25,-99),(47,-95),(75,-89),(97,-85)]+half
+    meridian = [(0,-100),(25,-99),(47,-95)]
+    meridian += ([(75,-91),(97,-90)] if s.tandem else [(75,-89),(97,-85)])+half
     profile = [(-x,z) for x,z in meridian[:0:-1]]+meridian
     rows = []
     for t in s.stations[start:-1]:
@@ -1467,23 +1566,32 @@ def wet_card(s,bow,x,z):
         def edge(v):
             return (1 if v>=0 else -1)*sqrt(abs(v))
         return [(x+w*edge(cos(i*tau/48)),y,z+h*edge(sin(i*tau/48))) for i in range(48)]
+    # The flange has 7 mm quarter rounds and four straight edges. It
+    # does not need the 48 stations used on the 60 mm optical bezel.
+    # Hold profile error below 0.087 mm and keep the full card bore.
+    corner = 5 if s.tandem else 11
+    assert 7*(1-cos(pi/(4*corner)))<.087
     def flange(y):
-        return [(x+u,y,z+v) for u,v in rounded_outline(35.5,37.5,8,11)]
+        return [(x+u,y,z+v) for u,v in rounded_outline(32.,33.15,7,corner)]
     # Concentric fastener land. The float just clears the corners of this
     # bore throughout a complete turn, including the rear return.
     def bore(y):
-        return [(x+u,y,z+v) for u,v in rounded_outline(26.6,11,3,11)]
-    # The back step seats into the folded bracket by 0.2 mm. Placing both
-    # complete faces at y=570 would put overlapping metal on one plane.
+        return [(x+u,y,z+v) for u,v in rounded_outline(26.6,11,3,corner)]
+    # The liquid bowl itself seats on the y=570.2 land.
     bow.loft([bore(559),flange(559),flange(570.2),bore(570.2),bore(559)],BLACK,cap=False)
-    bezel = bow.turn((x,0,z),1,[(559,34),(553,34),(551.75,33.66),
-                    (550.84,32.75),(550.5,31.5)],GRIP,48,caps=(False,False))
+    bezel = bow.turn((x,0,z),1,[(559,30.1),(553,30.1),(551.75,29.76),
+                    (550.84,28.85),(550.5,27.6)],GRIP,48,caps=(False,False))
     opening = bow.ring(aperture(550.5,25,15.7))
     bow.bridge(bezel[-1],opening,GRIP)
     bow.loft([aperture(559,25,11),aperture(550.5,25,15.7),aperture(547.5,25,15.7),
               aperture(547.5,22.5,13.4),aperture(550,22.5,13.4)],BLACK,cap=False)
-    bow.face(bow.ring(aperture(547.35,23,14.1)),'glass')
-    bow.block((x,548.5,z),(.7,.5,28.7),ALLOY)
+    # Seat the glass in the rolled rebate. Bond the lubber to its far
+    # side and leave its back open to the glass at the contact line.
+    bow.face(bow.ring(aperture(547.83,22.5,13.4)),'glass')
+    edges = bow.loft([[(x+u,t,z+v) for u,v in ((-.35,-13.3),(.35,-13.3),
+                                               (.35,13.3),(-.35,13.3))]
+                      for t in (547.83,547.94)],ALLOY,cap=False)
+    bow.face(edges[1],ALLOY)
     # The card rotates about the vertical bearing. VIEWED against the fixed
     # lubber, a clockwise heading change moves the numbers to the right.
     y = 575.5
@@ -1510,59 +1618,136 @@ def wet_card(s,bow,x,z):
     # A dark float top, underside and axle remain behind the window.
     rotor.face(edges[0][::-1],SHADOW)
     rotor.face(edges[1],SHADOW)
-    bow.turn((x,y,z),2,[(-32.2,1),(-4.8,1)],STEEL,caps=(False,False))
+    # Saddle the post on the two bottom facets inside the bowl.
+    def foot(i):
+        u,v = cos(tau*i/12),sin(tau*i/12)
+        return x+u,y+v,z-28.5+abs(u)*tan(pi/32)
+    bow.loft([[foot(i) for i in range(12)],
+              [(x+cos(tau*i/12),y+sin(tau*i/12),z-4.8) for i in range(12)]],
+             STEEL,cap=False)
     made = rotor.emit()
     key,limits = measurement
     made['ocs_instrument'] = json.dumps(dict(group='compass',axis='y',
         inputs={key:limits},angle=[[key,[[0,0],[360,360]]]]),separators=(',',':'))
 
 
-def build_compass(s, bow):
-    # One folded sheet. Five consecutive bow chords define its outboard
-    # return, including the exact bearing line on the black arch at Y 580.
-    x,z = 253,-42
-    bow.group = 'compass flange'
-    flange = []
-    for i,h in zip(range(9,4,-1),(-3,-16,-36,-58,-83)):
-        a = pi*i/40
-        u,v = 392*cos(a),SILL+349*sin(a)
-        flange.append([(p,y,q) for p,y,q in (
-            (x+32.5,571,h),(x+33.5,570,h),(u-1,570,v),(u,571,v),
-            (u,580,v),(u-3,580,v),(u-3,575,v),(u-4,574,v),
-            (x+33.5,574,h),(x+32.5,573,h))])
-    bow.loft(flange,GRAY,buried=(4,))
-    for u,h in ((302,-12),(338,-76)):
-        bow.screw((u,570,h),r=3.6)
-    bow.group = 'compass placard'
-    u,y,h = COMPASS_LIGHT
-    bow.block((u,y+1.1,h),(27,2.2,52),GRAY,1.8,1,'light')
+# T.O. 1F-5E-1, Figs 1-7 and 1-58. The F has the little LIGHT
+# tab high on the outer shoulder. Bracket dimensions are estimates.
+F2_CARD = (124.,65.)
+F2_CARD_LIGHT = (168.35,552.8,74.2)
 
-    # A single rear can with an alloy band. Keep the case behind the
-    # dial narrow enough for an uninterrupted lightplate on its right.
-    bow.group = 'compass housing'
-    bow.turn((x,0,z),1,[(570.2 if s.tandem else 570,32),(584,32),(610,32),(630,32),(638,29),(642,24)],
-             SHADOW,32,caps=(False,True),bands={1:ALLOY})
+
+def compass_hanger(bow):
+    """Form a single inverted U from the two upper instrument fixings
+    to the actual chords on the underside of the windshield extrusion.
+    Keep the two corners of the crescent clear of the rolled bezel.
+    """
+    x,z = F2_CARD
+    def pin(i):
+        a = pi*i/40
+        return 392*cos(a),SILL+349*sin(a)
+    def chord(u):
+        for j in range(13,18):
+            l,v = pin(j+1)
+            r,w = pin(j)
+            if l<=u<=r:
+                return v+(w-v)*(u-l)/(r-l)
+        raise ValueError(u)
+    cuts = {x+sign*k for k in (0,8,15,21,25.7,28.1,31.6,33.2) for sign in (-1,1)}
+    cuts.update(pin(i)[0] for i in (15,16,17))
+    profiles = []
+    for u in sorted(cuts):
+        height = chord(u)
+        foot = z+max(12.8,sqrt(max(0,31.05**2-(u-x)**2)))
+        if abs(u-x)>32:
+            foot += 1.63
+        profiles.append([(u,y,h) for y,h in (
+            (555.67,foot),(555,foot+.67),(555,height-5.2),
+            (559.65,height-.55),(566.1,height),(580.3,height),
+            (580.3,height-2.12),(566.1,height-2.12),(560.7,height-2.67),
+            (558,height-5.4),(558,foot+.6),(557.4,foot))])
+    bow.loft(profiles,GRAY,buried=(5,))
+    for u in (x-25.2,x+25.2):
+        # The small isolating washers stand the plate off the face.
+        bow.turn((u,0,z+26),1,[(558,4.42),(559,4.42)],SHADOW,10,caps=(False,False))
+        bow.flush_screw((u,555,z+26),1,-1,3.74)
+    # A short folded tab behind the independently operated light switch.
+    # The lightplate closes the pilot-facing side.
+    groups = bow.loft([[(u,y,h) for y,h in ((555,lo),(555,hi),(558,hi),(558,lo))]
+              for u,lo,hi in ((157.2,79.8,91.25),(159.3,58.95,91.25),
+                              (173.9,58.95,91.25),(176.75,61.8,88.4))],
+             GRAY,cap=False,buried=(1,))
+    bow.face(groups[-1],GRAY)
+
+
+def build_compass(s, bow):
+    bow.group = 'compass flange'
     if s.tandem:
-        wet_card(s,bow,x,z)
+        x,z = F2_CARD
+        compass_light = F2_CARD_LIGHT
+        compass_hanger(bow)
     else:
+        compass_light = COMPASS_LIGHT
+        x,z = 253,-42
+        flange = []
+        for i,h in zip(range(9,4,-1),(-3,-16,-36,-58,-83)):
+            a = pi*i/40
+            u,v = 392*cos(a),SILL+349*sin(a)
+            flange.append([(p,y,q) for p,y,q in (
+                (x+32.5,571,h),(x+33.5,570,h),(u-1,570,v),(u,571,v),
+                (u,580,v),(u-3,580,v),(u-3,575,v),(u-4,574,v),
+                (x+33.5,574,h),(x+32.5,573,h))])
+        bow.loft(flange,GRAY,buried=(4,))
+        for u,h in ((302,-12),(338,-76)):
+            bow.screw((u,570,h),r=3.6)
+    bow.group = 'compass placard'
+    u,y,h = compass_light
+    if s.tandem:
+        front = bow.loft([[(u+dx,t,h+dh) for dx,dh in rounded_outline(11.1,17.3,1.8,3)]
+                          for t in (y,y+2.2)],GRAY,cap=False)
+        bow.face(front[0][::-1],'light')
+        bow.face(front[1],GRAY)
+    else:
+        bow.block((u,y+1.1,h),(27,2.2,52),GRAY,1.8,1,'light')
+
+    bow.group = 'compass housing'
+    if s.tandem:
+        bow.turn((x,0,z),1,[(570.2,28.5),(584,28.5),(610,28.5),
+                            (630,28.5),(638,26),(642,21)],
+                 SHADOW,32,caps=(False,True),bands={1:ALLOY})
+        wet_card(s,bow,x,z)
+        for u in (-25.2,25.2):
+            bow.flush_screw((x+u,559,z-26),1,-1,3.74)
+    else:
+        bow.turn((x,0,z),1,[(570,32),(584,32),(610,32),(630,32),(638,29),(642,24)],
+                 SHADOW,32,caps=(False,True),bands={1:ALLOY})
         bow.block((x,564.6,z),(71,11.2,75),BLACK,8,corner_segs=7)
-    for du in (-28,28):
-        for dh in (-30,30):
-            bow.turn((x+du,559,z+dh),1,[(0,4.2),(-2,4.2)],SHADOW,caps=(False,True))
-            bow.screw((x+du,557,z+dh),r=3)
+        for du in (-28,28):
+            for dh in (-30,30):
+                bow.turn((x+du,559,z+dh),1,[(0,4.2),(-2,4.2)],SHADOW,caps=(False,True))
+                bow.screw((x+du,557,z+dh),r=3)
     if not s.tandem:
         bow.turn((x,0,z),1,[(559,34),(553,34),(551.75,33.66),(550.84,32.75),
                             (550.5,31.5)],GRIP,48,caps=(False,True))
         bow.block((x,549.15,z),(53,3.3,36),BLACK,6,1,'card')
         bow.face(bow.ring([(x+u,547.35,z+v) for u,v in rounded_outline(26,17,5.5,5)]),'glass')
     for sign in (-1,1):
-        bow.block((x,546.65,z+sign*21),(48,8.3,5),BLACK,2)
-        for dx in (-19,19):
-            bow.screw((x+dx,542.5,z+sign*21),r=2.2)
+        if s.tandem:
+            lip = z+sign*19.8
+            edges = bow.loft([[(x+du,t,lip+dh) for du,dh in
+                                rounded_outline(17.4,2.4,2,4)]
+                              for t in (542.5,550.5)],BLACK,cap=False)
+            bow.face(edges[0][::-1],BLACK)
+            for dx in (-14.9,14.9):
+                bow.flush_screw((x+dx,542.5,lip),1,-1,2.2)
+        else:
+            bow.block((x,546.65,z+sign*21),(48,8.3,5),BLACK,2)
+            for dx in (-19,19):
+                bow.screw((x+dx,542.5,z+sign*21),r=2.2)
     # Reuse the exact MS24523 assembly. Bake its face-down orientation into
     # each rigid body so +X remains the local glTF hinge after batching.
     base,bat = build_ms24523_toggle('CompassLight',s.id('compass_light_sw'),
-                                    seat_id=s.seat,location_m=tuple(v*MM for v in COMPASS_LIGHT),
+                                    seat_id=s.seat,location_m=tuple(v*MM for v in compass_light),
                                     rot_deg=(90,0,0))
     bpy.context.view_layer.update()
     moving = Batch(s,'CompassLight_'+s.suffix,bat.matrix_world.translation/MM)
@@ -1579,6 +1764,9 @@ def build_compass(s, bow):
 
 
 def build_canopy_lever(s, mount):
+    if s.tandem:
+        from .f2_trim import lever
+        return lever(s,mount)
     y,z = (496,-398) if s.seat else (433,-444)
     mount.group = 'lever bearing'
     # One stepped pedestal, with a bright journal terminating at the hub.
@@ -1659,13 +1847,110 @@ def build_canopy_lever(s, mount):
     return handle.emit(('canopy_lever','toggle_2pos',45.,'canopy_latch_heavy','0.0,1.0'))
 
 
+def pedal_keeper(body,center,sign,seat=None):
+    """Domed spindle retainer flush at its full 12 mm seat. Keep the
+    raised centre and press the actual head artwork into the cap. Each
+    sector spans the entire height of the dish instead of stacking a
+    separate fastener on a duplicate flat closing disk.
+    """
+    center=Vector(center)
+    if seat is None:
+        first=body.ring(center+Vector((0.,6*cos(tau*i/16),6*sin(tau*i/16))) for i in range(16))
+    else:
+        first=body.ring(body.points[i] for i in seat)
+    top,=body.ring([center+Vector((sign*1.38,0,0))])
+    uv=[]
+    for i in first:
+        d=body.points[i]-center
+        assert abs(d.x)<.001 and abs(d.length-6.)<.001
+        uv.append((.5+d.y/12.,.5+d.z/12.))
+        body.vertex_normals[i]=Vector((sign,d.y*.083,d.z*.083)).normalized()
+    body.vertex_normals[top]=Vector((sign,0.,0.))
+    for i in range(len(first)):
+        body.face([first[i-1],first[i],top],'screw',[uv[i-1],uv[i],(.5,.5)])
+
+
+def bored_shoe(mount,u,sign,lug):
+    """Two full-length female journals on the floor.
+
+    Use a common perimeter for the casting, outside washer and the
+    running surface. The bore reaches the underside of the visible
+    bolt. The inner land opens to the lower trunnion on the pedal.
+    """
+    n=16
+    def ring(t,r,bore=False):
+        def angle(i):
+            # Keep the step between the 210-degree cast crown and its
+            # washer convex at both roots. The pin itself runs in an
+            # evenly divided inner bearing.
+            if bore:return tau*(i-2)/n
+            return radians(-30+20*i if i<=12 else 210+30*(i-12))
+        return [(u+sign*t,PEDAL+r*cos(angle(i)),-819+r*sin(angle(i))) for i in range(n)]
+    # The lower opening is backed by the six-millimetre mounting foot.
+    inner,_,outer=mount.loft([lug(-5,15.5),lug(3.5,15.5),lug(5,14)],
+                             TRIM,cap=False,buried=(14,15))
+    first,last=mount.loft([ring(-5,8.46,True),ring(5,8.46,True)],STEEL,cap=False)
+    mount.flat_faces.update(range(len(mount.faces),len(mount.faces)+n))
+    mount.bridge(inner,first,TRIM)
+    mount.face(last,STEEL)
+    mount.flat_faces.add(len(mount.faces)-1)
+    # At the far end the bright rolled ring and the axle retainer
+    # share a single shoulder. This leaves no double skin at the cap.
+    for t,r,key in ((5,12,TRIM),(7.5,11,ALLOY),(7.5,6,STEEL)):
+        circle=mount.ring(ring(t,r))
+        if key!=ALLOY:
+            mount.flat_faces.update(range(len(mount.faces),len(mount.faces)+n))
+        mount.bridge(outer,circle,key)
+        outer=circle
+    pedal_keeper(mount,(u+sign*7.5,PEDAL,-819),sign,outer)
+
+
+def pedal_yoke(crank,u,sign,arc):
+    """Single cast web from the lower journal to the toe clevis.
+
+    Spreading each cheek out by 1 mm at the top gives the full original
+    bearing width. The rounded end is continuous with the web. There is
+    no cylindrical plug passing through a separate rectangular upright.
+    """
+    bottom=[(-10.52,-767),(-12.,-805.)]+[(x-PEDAL,y) for x,y in arc]
+    bottom.extend(((12.,-805.),(10.52,-767.)))
+    top=[(10.39,-755.),(10.64,-748.)]
+    top.extend((12*cos(tau*i/16),-741+12*sin(tau*i/16)) for i in range(-1,10))
+    top.extend(((-10.64,-748.),(-10.39,-755.)))
+    def slab(width,profile):
+        return [crank.ring((u+x,PEDAL+y,z) for y,z in profile) for x in (-width,width)]
+    foot=slab(6.,bottom)
+    cap=slab(7.,top)
+    for a,b in zip(foot,cap,strict=True):
+        for poly in (a,[a[-1],b[0],b[-1],a[0]],b):
+            crank.flat_faces.add(len(crank.faces))
+            crank.face(poly,TRIM)
+    crank.bridge(foot[0]+cap[0],foot[1]+cap[1],TRIM)
+    x=u+sign*7
+    pedal_keeper(crank,(x,PEDAL,-741),sign)
+
+
+def pedal_roller(toe,hinge,axial):
+    """Join each end annulus directly to the bore and rolled face.
+
+    The pin fixed to the crank runs through the entire roller. Preserve
+    the exposed diameter and axial end play of the earlier installation.
+    """
+    ends=toe.turn(hinge,0,[(-axial,11),(axial,11)],ALLOY,20,caps=(False,False))
+    bore=toe.turn(hinge,0,[(-axial,7.49),(axial,7.49)],STEEL,20,caps=(False,False))
+    for end,wall in zip(ends,bore):
+        toe.flat_faces.update(range(len(toe.faces),len(toe.faces)+20))
+        toe.bridge(end,wall,ALLOY)
+
+
 def build_rudder_pedals(s, mount):
     for side,suffix in ((-1,'l'),(1,'r')):
         x = side*176
         foot = (x,PEDAL,-819)
         hinge = (x,PEDAL,-741)
         mount.group = 'pedal bearing'
-        mount.turn(foot,0,[(-93,8),(93,8)],STEEL,16 if s.tandem else 24,caps=(False,False))
+        if not s.tandem:
+            mount.turn(foot,0,[(-93,8),(93,8)],STEEL,24,caps=(False,False))
         for sign in (-1,1):
             # Concentric bearing cheeks with a 210 degree tangent crown.
             # The 16 mm foot bolts down on the floor outside the pan lips.
@@ -1683,6 +1968,9 @@ def build_rudder_pedals(s, mount):
                 feet = [-base,0,base] if s.tandem else [-base,-12,0,12,base]
                 pts.extend((p,-32) for p in feet)
                 return [(u+sign*t,PEDAL+v,-819+h) for v,h in pts]
+            if s.tandem:
+                bored_shoe(mount,u,sign,lug)
+                continue
             inner,_,_,outer = mount.loft([lug(-5,14),lug(-3.5,15.5),lug(3.5,15.5),
                                           lug(5,14)],TRIM,cap=False,buried=range(steps+4,n))
             mount.face(inner,TRIM)
@@ -1714,10 +2002,15 @@ def build_rudder_pedals(s, mount):
             # Carry the upright around the pivot as a single casting.
             # The lower arc spans 144 to 396 degrees, with no square cut.
             arc = [(PEDAL+16*cos(i*pi/10),-819+16*sin(i*pi/10)) for i in range(8,23)]
-            crank.plate(0,u-6,u+6,[(PEDAL-10,-741),(PEDAL-12,-805)]+arc+
-                        [(PEDAL+12,-805),(PEDAL+10,-741)],TRIM)
-            crank.turn((u,PEDAL,-741),0,[(-7,12),(7,12)],TRIM,n)
-            crank.screw((u+sign*7,PEDAL,-741),0,sign,6)
+            if s.tandem:
+                pedal_yoke(crank,u,sign,arc)
+                crank.turn(foot,0,[(sign*87.15,8),(sign*102.7,8)],
+                           STEEL,16,caps=(False,True))
+            else:
+                crank.plate(0,u-6,u+6,[(PEDAL-10,-741),(PEDAL-12,-805)]+arc+
+                            [(PEDAL+12,-805),(PEDAL+10,-741)],TRIM)
+                crank.turn((u,PEDAL,-741),0,[(-7,12),(7,12)],TRIM,n)
+                crank.screw((u+sign*7,PEDAL,-741),0,sign,6)
         crank.group = 'toe bearing'
         if s.tandem:
             from .enclosure import crank_arm
@@ -1728,7 +2021,10 @@ def build_rudder_pedals(s, mount):
         # The roller projects slightly through both cheeks, short of the
         # inner crank bearings. No coincident end faces at the rolled lip.
         axial = 74.45 if s.tandem else 74
-        toe.turn(hinge,0,[(-axial,11),(axial,11)],ALLOY,20)
+        if s.tandem:
+            pedal_roller(toe,hinge,axial)
+        else:
+            toe.turn(hinge,0,[(-axial,11),(axial,11)],ALLOY,20)
         # Curved web, radiused toe lip, splayed cheeks. Continuous UVs
         # carry the casting across the changing rake without face seams.
         rows = [(0,-9,70),(8,-13,70),(17,-10,69),(35,0,68),(64,12,67),
@@ -1777,6 +2073,9 @@ def build_tub_canopy_pedals(parent=None, *, seat_id=0, aft_m=-.37, forward_m=Non
     if enclosure:
         bow = build_windscreen(s)
         build_compass(s,bow)
+        if tandem:
+            from .f2_trim import vacant_mount
+            vacant_mount(bow,574,SILL,392,349)
         bow.emit()
         if not tandem:
             build_canopy(s,support)

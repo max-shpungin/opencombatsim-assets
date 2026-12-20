@@ -27,6 +27,7 @@ def evaluate(raw, scenarios=((0, 0), (45, 0), (75, 0), (90, 0), (90, 15))):
     for height, lean in scenarios:
         for seat, datum in enumerate(DATUM):
             counts, surfaces, crossed, split, detail = Counter(), Counter(), [], Counter(), {}
+            boundary = []
             minimum, nearest = 1000., None
             for radius in NECK:
                 for ipd in IPDS:
@@ -64,12 +65,19 @@ def evaluate(raw, scenarios=((0, 0), (45, 0), (75, 0), (90, 0), (90, 15))):
                                 nearest = dict(pose=pose, object=owners[i], eye_mm=list(eye))
                             state = 41
                             for near in (3, 40):
-                                v = clipped(tree, tri, owners, eye, right, up, forward, near, distance)
+                                # Traversal order can change after packing. Use the
+                                # closest clipped depth across every overlapping face.
+                                v = clipped(tree, tri, owners, eye, right, up, forward, near, distance,closest=True)
                                 if v is not None:
                                     state = min(state, near)
                                     counts[f'clip_{near}'] += 1
                                     surfaces[f'{near}/'+v[1]] += 1
                                     detail.setdefault(f'clip_{near}', dict(pose=pose, first=v[1]))
+                                    # Preserve the exact eye and first clipped
+                                    # surface so isolated outliers remain
+                                    # reproducible at either near setting.
+                                    boundary.append(dict(near_mm=near,pose=pose,eye_mm=list(eye),
+                                                         object=v[1],first_sample_mm=v[0]))
                             pair.append(state)
                         for near in (0, 3, 40):
                             if (pair[0] <= near) != (pair[1] <= near):
@@ -77,7 +85,9 @@ def evaluate(raw, scenarios=((0, 0), (45, 0), (75, 0), (90, 0), (90, 15))):
             row = dict(height_mm=height, tilt_extra_forward_mm=lean, seat=seat,
                        counts={k:counts[k] for k in ('eyes','crossed','clip_3','clip_40')},
                        asymmetric=dict(split), min_clear_eye_mm=minimum, nearest=nearest,
-                       first_clip=detail, by_surface=surfaces, crossings=crossed)
+                       first_clip=detail, by_surface=surfaces, crossings=crossed,
+                       near_clips=boundary)
+            assert len(boundary)==counts['clip_3']+counts['clip_40']
             report['cases'][f'{seat}/{height}/{lean}'] = row
             print(seat, height, lean, row['counts'], dict(split), round(minimum, 4), flush=True)
             assert counts['eyes']==4188
@@ -102,8 +112,8 @@ def main():
     out.write_text(json.dumps(data, indent=2)+'\n', encoding='utf8')
     if not revision:
         for row in data['cases'].values():
-            if row['height_mm'] in (0,45) or row['tilt_extra_forward_mm']:
-                assert row['counts']['crossed'] == row['counts']['clip_3'] == 0, row['nearest']
+            # Include both vertical-offset extremes, with zero added lean.
+            assert row['counts']['crossed'] == row['counts']['clip_3'] == 0, row['nearest']
 
 
 if __name__ == '__main__':

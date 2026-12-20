@@ -125,6 +125,47 @@ def measure(revision=None):
             for key, value in extras.items():
                 if key.startswith("ocs_") and not isinstance(value,(bool,list)):
                     assert report["bindings"][name][key] == value, (name,key)
+    if "portable_controls" in report:
+        mapped = report["portable_controls"]
+        press = {name:extras["ocs_travel_m"] for name,extras in ids.items() if "ocs_travel_m" in extras}
+        assert len(press)>=4
+        for name,vector in press.items():
+            assert mapped[name]["ocs_travel_m"]==vector
+        assert mapped["stick_trigger_Rear"]["ocs_inoperative"] is True
+    if not revision or "followers" in report:
+        # Count the ten non-canopy mechanisms and all three additional
+        # rigid links driven by the opening hoods. Each driven component
+        # must retain its full metadata and point to an existing control.
+        drivers = ("ocs_slide_driver","ocs_grip_driver","ocs_canopy_driver")
+        followers = {name:{k:v for k,v in n["extras"].items() if k.startswith("ocs_")}
+                     for name,n in nodes.items()
+                     if name not in ids and any(k in n.get("extras",{}) for k in drivers)}
+        # The two cams are themselves controls. A pull first slides each
+        # cam before its own twist can act, so both imported records matter.
+        cams = {name:{k:v for k,v in e.items() if k.startswith("ocs_")}
+                for name,e in ids.items() if "ocs_slide_driver" in e}
+        assert set(cams)=={"DragChute_Cam","Rear_DragChute_Cam"}
+        assert len(followers)==13 and not followers.keys() & cams.keys()
+        assert report["followers"]==followers|cams
+        for name,cam in cams.items():
+            prefix = "rear_" if name.startswith("Rear_") else ""
+            assert cam==report["bindings"][name] and cam["ocs_chute_stage"]==2
+            assert cam["ocs_control_id"]==prefix+"drag_chute_twist"
+            assert cam["ocs_slide_driver"]==prefix+"drag_chute_handle"
+            assert cam["ocs_slide_driver"] in controls
+        assert sum("ocs_slide_driver" in f for f in followers.values())==8
+        assert sum("ocs_grip_driver" in f for f in followers.values())==2
+        assert sum("ocs_canopy_law" in f for f in followers.values())==3
+        for name,detail in followers.items():
+            driver, = [detail[k] for k in drivers if k in detail]
+            assert driver in controls, (name,driver)
+        canopy = [f for f in (*followers.values(),*controls.values()) if "ocs_canopy_law" in f]
+        assert len(canopy)==6
+        for detail in canopy:
+            assert detail["ocs_canopy_driver"] in controls
+            assert len(json.loads(detail["ocs_canopy_law"])) in (6,10)
+        assert len(report["normal_maps"])==8 and len(model["images"])==24
+        assert all(n["flip_green"] and not n["srgb"] for n in report["normal_maps"].values())
     for shell, ref in (("Shell_Front", (0, 0, 0)), ("Shell_Rear", (-143, 0, 13))):
         assert all(abs(a - b) < .001 for a, b in zip(report["design_eye_uu"][shell], ref, strict=True))
     assert report["combiner_materials"].get("0") == "OCS_HUD"
@@ -149,6 +190,10 @@ def measure(revision=None):
                 break
             w, h = max(w // 2, 1), max(h // 2, 1)
     assert triangles <= 250000 and len(model["textures"]) <= 24 and length <= 14*1024**2
+    if revision is None:
+        assert len(model["textures"])==len(model["images"])==24
+        assert sum(name.startswith("F2_hardware_") for name in
+                   (entry["name"] for entry in model["images"]))==3
     clear = report["clearance"]
     assert not clear["unintended"] and not clear["closed_canopy"]["overlaps"]
     assert sum(clear["poses"].values()) == clear["total"] >= 2947
@@ -196,9 +241,36 @@ def verify_delivery(stats, controls, report):
             assert digest(path.read_bytes()) == info[engine]["png_sha256"], path
             if key in embedded:
                 png = base64.b64decode(embedded[key][i].split(",", 1)[1], validate=True)
-                assert digest(png) == info[engine]["png_sha256"], (key, engine)
+                expected = info[engine]["embedded_sha256"]
+                assert digest(png) == expected, (key, engine)
+                source = path.read_bytes()
+                assert len(source) == info[engine]["png_bytes"]
+                assert len(png) == info[engine]["embedded_bytes"] <= len(source)
+                before, after = Image.open(io.BytesIO(source)), Image.open(io.BytesIO(png))
+                assert before.size == after.size == (1200, 800) and before.mode == after.mode
+                assert before.info == after.info
+                assert before.tobytes() == after.tobytes() and (
+                    before.convert("RGBA").tobytes() == after.convert("RGBA").tobytes()
+                ), (key, engine, "embedded pixels")
             count += 1
-    return dict(packet_bytes=len(raw), checked_pngs=count, embedded_pngs=len(embedded)*2,
+    from views import HATCH_POSES
+    study = report["hatch_study"]
+    assert study["max_origin_uu"]<=.001 and study["max_up_vector_error"]<=.00001
+    expected = {f"{key}_{suffix}":(key,fore,aft) for suffix,fore,aft,keys in HATCH_POSES
+                for key in keys.split()}
+    assert len(expected)>=29 and study["captures"].keys()==expected.keys()
+    pin = study["crank"]
+    assert pin["triangles"]==stats["triangles"] and pin["outside_mm"]>30
+    assert len(pin["path"])>=39 and max(p["joint_error_mm"] for p in pin["path"])<.004
+    assert len(pin["changes"])==12
+    assert all(x["pixels"]>=220 and x["contrast"]>5 for x in pin["changes"].values())
+    for name,sample in study["captures"].items():
+        assert (sample["camera"],sample["front_deg"],sample["rear_deg"])==expected[name]
+        for engine in ("web","ue"):
+            frame = HERE / "_renders" / f"{engine}_{name}.png"
+            assert digest(frame.read_bytes())==sample[engine+"_sha256"], frame
+    return dict(packet_bytes=len(raw), checked_pngs=count, hatch_pngs=2*len(expected),
+                embedded_pngs=len(embedded)*2,
                 views=len(views)), views
 
 

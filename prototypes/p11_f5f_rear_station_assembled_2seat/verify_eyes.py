@@ -31,15 +31,37 @@ def scene(raw, dials=None):
         dtype = {5121:'u1',5123:'<u2',5125:'<u4',5126:'<f4'}[a['componentType']]
         assert 'byteStride' not in view
         start = end+8+view.get('byteOffset',0)+a.get('byteOffset',0)
-        return np.frombuffer(raw,dtype=dtype,offset=start,count=view['byteLength']//np.dtype(dtype).itemsize).reshape(a['count'],-1)
+        result = np.frombuffer(raw,dtype=dtype,offset=start,count=view['byteLength']//np.dtype(dtype).itemsize).reshape(a['count'],-1)
+        if a.get('normalized'):
+            assert a['componentType']==5123 and a['type']=='VEC2'
+            return result.astype('f4')/65535
+        return result
     vertices,faces,owners,opacities = [],[],[],[]
     sight = {}
     quality = dict(triangles=0,collapsed=0,collapsed_uv_on_live=0,coincident_tub_walls=0,
+                   uv_float32=0,uv_normalized_u16=0,uv_half_invalid=0,opposed_normals=0,
                    min_normal_length=1.,min_tangent_length=1.,min_bitangent_length=1.)
     def audit(name,p,idx):
         a = p['attributes']
         xyz = load(a['POSITION']).astype('d')[idx]
+        chart = doc['accessors'][a['TEXCOORD_0']]
         uv = load(a['TEXCOORD_0']).astype('d')[idx]
+        # Model half-float storage at the UE static mesh build boundary
+        # for the entire asset, including all painted hardware islands.
+        half = uv.astype('f2').astype('d')
+        full_area = np.linalg.det(uv[:,1:] - uv[:,:1])
+        half_area = np.linalg.det(half[:,1:] - half[:,:1])
+        matching=full_area*half_area>0
+        quality['uv_half_invalid']+=int((~matching).sum())
+        if chart.get('normalized'):
+            mat = doc['materials'][p['material']]
+            assert mat['name'] != 'OCS_HUD' and 'TANGENT' not in a
+            assert not any(k.endswith('Texture') for obj in (mat,mat['pbrMetallicRoughness']) for k in obj)
+            assert np.all(matching),name
+            quality['uv_normalized_u16']+=len(idx)
+        else:
+            assert chart['componentType']==5126
+            quality['uv_float32']+=len(idx)
         ab,ac = xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0]
         live = np.linalg.norm(np.cross(ab,ac),axis=1)>1e-14
         u,v = uv[:,1]-uv[:,0],uv[:,2]-uv[:,0]
@@ -55,6 +77,8 @@ def scene(raw, dials=None):
             quality[key]=min(quality[key],float(np.linalg.norm(vec,axis=1).min()))
         n = load(a['NORMAL'])
         length('min_normal_length',n)
+        coherent=np.sum(np.cross(ab,ac)*n[idx].mean(1),axis=1)>0
+        quality['opposed_normals']+=int((~coherent&live).sum())
         if 'TANGENT' in a:
             t = load(a['TANGENT'])
             assert (abs(t[:,3])==1).all()
@@ -244,13 +268,56 @@ def cases():
             yield 'aft_stress',s*75,0,0,(0,shift,0)
 
 
-def measure(path, baseline=False):
+def indexer_rays(solid,opaque,tris,owners):
+    """Sample the entire projected chevrons and ring from both seats.
+
+    Glass and filter domes are transmissive. Test against the actual
+    opaque mesh, including each edge of the shade and both dividers.
+    Use inset corner and centroid rays on every triangle of every glyph.
+    """
+    result = {}
+    names = np.asarray(owners)
+    for station,datum in enumerate(DATUM):
+        poses = [datum+Vector((x+side*ipd/2,y,z))
+                 for x in (-60,0,60) for y in (0,110) for z in (-52,0,52)
+                 for ipd in IPDS for side in (-1,1)]
+        # Repeat the single-axis limits of instrument_clearance.sightlines
+        # at the cyclopean position and both pupils for all three IPDs.
+        limits = [datum+Vector((x+dx,y,z)) for x,y,z in
+                  ((110,0,0),(-110,0,0),(0,0,-145),(0,0,115),(0,180,0))
+                  for dx in (0, *(side*ipd/2 for ipd in IPDS for side in (-1,1)))]
+        assert len(limits)==35
+        for lamp in ('Slow','Onspeed','Fast'):
+            name = ('Rear_' if station else '')+'AOA_'+lamp
+            mesh = tris[names==name]
+            assert len(mesh)>=16,name
+            centers = mesh.mean(1)
+            points = [Vector(v) for v in np.concatenate((centers,
+                      (.998*mesh+.002*centers[:,None]).reshape(-1,3)))]
+            def check(views):
+                blocked = Counter()
+                for start in views:
+                    for p in points:
+                        axis = p-start
+                        _,_,idx,_ = solid.ray_cast(start,axis,axis.length-.005)
+                        if idx is not None and opaque[idx]!=name:
+                            blocked[opaque[idx]]+=1
+                return dict(rays=len(points)*len(views),blockers=blocked)
+            central = check([datum+X*(ipd*.5*s) for ipd in IPDS for s in (-1,1)])
+            result[name] = dict(design=central,translated=check(poses),
+                                limits=check(limits))
+    return result
+
+
+def measure(path, baseline=False, output=None):
     raw = path.read_bytes()
     dials = {}
     tree,solid,opaque,sight,tris,owners,quality = scene(raw, dials)
     result = dict(sha256=sha256(raw).hexdigest(),sight=calibration(sight),quality=quality,
                   aperture=lines(solid,opaque),turn={},crown_mm=[],pad_mm=[],sweep={},
                   upper_dials=instruments(solid,opaque,dials),horizon=visibility(solid))
+    if not baseline:
+        result['indexers'] = indexer_rays(solid,opaque,tris,owners)
     for seat,datum in enumerate(DATUM):
         result['crown_mm'].append(round(tree.ray_cast(datum,Z)[3],3))
         result['pad_mm'].append(round(tree.ray_cast(datum,-Y)[3],3))
@@ -302,7 +369,7 @@ def measure(path, baseline=False):
     for row in result['sweep'].values():
         if row['min_pad_gap_mm']==999:
             row['min_pad_gap_mm']=None
-    target = HERE/'_renders'/('eyes_original.json' if baseline else 'eyes.json')
+    target = output or HERE/'_renders'/('eyes_original.json' if baseline else 'eyes.json')
     target.write_text(json.dumps(result,indent=2)+'\n','utf8')
     print('Mesh',quality)
     print('Sight',result['sight'])
@@ -315,7 +382,13 @@ def measure(path, baseline=False):
     for k,v in result['sweep'].items():
         print(k,*(v[f] for f in ('eyes','pad_penetrations','min_surface_mm','min_pad_gap_mm','clips_3','clips_40','crossed')),v['pose'])
     if not baseline:
+        indexers = result['indexers']
+        records = [cell for lamp in indexers.values() for cell in lamp.values()]
+        print('Indexer rays',sum(cell['rays'] for cell in records))
+        assert len(indexers)==6 and len(records)==18 and not any(cell['blockers'] for cell in records),indexers
         assert quality['collapsed']==quality['collapsed_uv_on_live']==quality['coincident_tub_walls']==0,quality
+        assert quality['uv_half_invalid']==quality['opposed_normals']==0,quality
+        assert quality['uv_float32']+quality['uv_normalized_u16']==quality['triangles'],quality
         assert min(v for k,v in quality.items() if k.startswith('min_'))>.999,quality
         assert result['sight']['max_uv_error']<2e-6 and result['sight']['front_facing']
         for seat in (0,1):

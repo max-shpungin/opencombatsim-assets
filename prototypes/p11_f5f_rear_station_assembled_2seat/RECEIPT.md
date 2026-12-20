@@ -1,14 +1,14 @@
 # Prototype Completion Receipt — P-11: Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-11` (base `main` @ `d35cea1`)
-- **Completed (UTC)**: `2026-12-19T12:58:57+00:00`
+- **Branch**: `proto/p-11` (base `main` @ `5af8b3f`)
+- **Completed (UTC)**: `2026-12-20T13:44:19+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18825.0 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18906.7 KB)
 
 ## Plain-English Summary
-Pass 3 rebuilt the pilot and instructor instruments, radar and warning panels, F-2 transfers and radios. The offline review packet exercises 148 inputs and 175 driven mechanisms. Verified 411 control bindings, 59 independent needles, 5007 primary poses, 34941 instrument poses, 215407 closure rays and 135 matched WebGL and UE 5.9 views. The GLB has 248945 triangles and 21 textures. Hardware, finish, headset and live simulation work remain.
+Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and instrument panels. Verified 456 bindings, 59 needles, 5,220 clearance poses, the offline viewer and UE import. Full aft-left stick fit and J85 case sizes remain open.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
@@ -108,15 +108,23 @@ Pass 3 rebuilt the pilot and instructor instruments, radar and warning panels, F
 - `prototypes/p11_f5f_rear_station_assembled_2seat/README.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.json`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.md`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/air_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/asset_manifest.toml`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/breaker_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/build_packet.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/capture.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/clearance.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/compare_revisions.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/compare_sightlines.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/console_profile.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/contact_review.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/deck_checks.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/exact_png.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/hardware_clearance.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/hood_audit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/hotas_checks.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/import_scene.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_checks.mjs`
@@ -124,24 +132,44 @@ Pass 3 rebuilt the pilot and instructor instruments, radar and warning panels, F
 - `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_shader.glsl`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/instruments.js`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/interiors.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/leg_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/macro_sheet.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/mesh_contract.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/mirror_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/motion_audit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/navigation_check.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/pack_maps.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/panel_survey.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/profile.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/profile_ue.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/renderer.js`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/retained_views.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/review_areas.json`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/review_navigation.js`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/review_styles.css`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/review_targets.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/revision_check.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/rotary_checks.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/run_ue.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/sample_guards.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/seams.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/seat_checks.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/selector_plates.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/shared_ranges.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/sight_camera_check.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/solid_interior.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/stick_fit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/switch_checks.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/trim_checks.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_enclosure.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_eyes.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_neck.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/verify_visibility.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/views.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/visibility_trim.py`
 - `prototypes/ue5_harness/.gitignore`
 - `prototypes/ue5_harness/Config/DefaultEngine.ini`
 - `prototypes/ue5_harness/Config/DefaultInput.ini`
@@ -666,12 +694,36 @@ Pass 3 rebuilt the pilot and instructor instruments, radar and warning panels, F
 - `tools/blender/f5e_cockpit/annunciators.py`
 - `tools/blender/f5e_cockpit/avionics.py`
 - `tools/blender/f5e_cockpit/b8_stick.py`
+- `tools/blender/f5e_cockpit/breaker_bank.py`
 - `tools/blender/f5e_cockpit/ejection_seat.py`
 - `tools/blender/f5e_cockpit/enclosure.py`
+- `tools/blender/f5e_cockpit/f2_air.py`
+- `tools/blender/f5e_cockpit/f2_camera.py`
+- `tools/blender/f5e_cockpit/f2_canopy.py`
+- `tools/blender/f5e_cockpit/f2_combiner.py`
+- `tools/blender/f5e_cockpit/f2_console.py`
+- `tools/blender/f5e_cockpit/f2_emergency.py`
+- `tools/blender/f5e_cockpit/f2_gear.py`
+- `tools/blender/f5e_cockpit/f2_grip.py`
+- `tools/blender/f5e_cockpit/f2_harness.py`
+- `tools/blender/f5e_cockpit/f2_headbox.py`
+- `tools/blender/f5e_cockpit/f2_kinematics.py`
+- `tools/blender/f5e_cockpit/f2_mirrors.py`
+- `tools/blender/f5e_cockpit/f2_palm.py`
+- `tools/blender/f5e_cockpit/f2_power.py`
+- `tools/blender/f5e_cockpit/f2_regulator.py`
+- `tools/blender/f5e_cockpit/f2_seat_controls.py`
+- `tools/blender/f5e_cockpit/f2_services.py`
+- `tools/blender/f5e_cockpit/f2_trim.py`
+- `tools/blender/f5e_cockpit/f2_vertical.py`
+- `tools/blender/f5e_cockpit/fasteners.py`
 - `tools/blender/f5e_cockpit/front_consoles_pedestal.py`
 - `tools/blender/f5e_cockpit/front_main_panel.py`
+- `tools/blender/f5e_cockpit/hardware_finish.py`
 - `tools/blender/f5e_cockpit/instrument_art.py`
 - `tools/blender/f5e_cockpit/instrument_mounts.py`
 - `tools/blender/f5e_cockpit/instruments.py`
 - `tools/blender/f5e_cockpit/rear_station_f5f.py`
+- `tools/blender/f5e_cockpit/rotary_hardware.py`
+- `tools/blender/f5e_cockpit/switch_hardware.py`
 - `tools/blender/f5e_cockpit/tub_canopy_pedals.py`

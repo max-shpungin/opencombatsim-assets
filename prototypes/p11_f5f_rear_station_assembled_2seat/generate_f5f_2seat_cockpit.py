@@ -43,7 +43,7 @@ def batch():
             'CockpitTub_Front','CockpitTub_Rear','WindscreenBow_Front',
             'EjectionSeat_Front','EjectionSeat_Rear','Intercockpit_Bulkhead','Intercockpit_Windblast_Screen'}
     def protected(o):
-        return o and ('ocs_control_id' in o or 'ocs_instrument' in o or
+        return o and ('ocs_control_id' in o or 'ocs_instrument' in o or 'ocs_canopy_law' in o or
                       o.name in keep or 'Needle_' in o.name or protected(o.parent))
     scene = bpy.context.scene
     for o in list(scene.objects):
@@ -56,6 +56,10 @@ def batch():
         name = ('Instructor' if rear else 'Pilot') + ('_Panels' if mapped else '_Fittings')
         anchor = bpy.data.objects.new(name,bpy.data.meshes.new(name))
         scene.collection.objects.link(anchor)
+        if rear:
+            # Author fixed rear batches about the rear datum. Identical
+            # local coordinates can then share exact byte ranges.
+            anchor.location = f2.EYE
         for o in group:
             for c in list(o.children):
                 if c in group:
@@ -85,11 +89,24 @@ def batch():
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    f2.deck.build_front_consoles_pedestal(OUT,tandem=f2.instructor_decks)
+    from hardware_clearance import inspect_power, inspect_stick
+    power = {}
+    def check_power(g,root):
+        power.update(inspect_power(g,root))
+    f2.deck.build_front_consoles_pedestal(OUT,tandem=f2.instructor_decks,power_check=check_power)
+    assert len(power)==22
     inventory()
     f2.main.build_front_main_panel(batch=False,repeater=f2.rear_panel)
     inventory()
-    f2.airframe(OUT)
+    sticks = {}
+    def check_stick(rig):
+        sticks[rig.suffix] = inspect_stick(rig)
+    from seat_checks import seat_detail
+    seats = {}
+    def check_seat(rig):
+        seats[rig.suffix] = seat_detail(rig)
+    f2.airframe(OUT,check_stick,check_seat)
+    assert set(sticks)==set(seats)=={'Front','Rear'}
     inventory()
     bpy.context.view_layer.update()
     for obj in bpy.context.scene.objects:
@@ -103,11 +120,16 @@ def build():
     assert not errors,errors
     from interiors import trim
     from seams import check_closures
+    before = check_closures()
     removed = trim()
     proof = OUT/'clearance.json'
     checks = json.loads(proof.read_bytes())
+    checks['installed_sticks'] = sticks
+    checks['installed_seats'] = seats
+    checks['power_controls'] = power
     checks['buried_triangles_removed'] = removed
     checks['closure_rays'] = check_closures()
+    assert checks['closure_rays']==before
     proof.write_text(json.dumps(checks,indent=2))
     batch()
     inventory()
@@ -122,9 +144,10 @@ def build():
     pack_static_materials(path)
     from mesh_contract import prepare
     geometry = prepare(path)
+    (OUT/'prepack_geometry.json').write_text(json.dumps(geometry,indent=1)+'\n','utf8')
     import subprocess
     subprocess.run(['python',HERE/'pack_maps.py'],check=True)
-    pack(path, display)
+    pack(path, display, geometry)
     import struct
     blob = path.read_bytes()
     doc = json.loads(blob[20:20+struct.unpack_from('<I',blob,12)[0]])

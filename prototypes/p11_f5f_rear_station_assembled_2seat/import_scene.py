@@ -15,7 +15,7 @@ OUT = HERE/'_renders'
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE),str(HERE.parent/'ue5_harness')]
 from capture import export_png
-from views import VIEWS, PAIRS, PANEL_DETAILS
+from views import VIEWS, PAIRS, PANEL_DETAILS, HATCH_POSES
 
 actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
 world = ue.get_editor_subsystem(ue.UnrealEditorSubsystem).get_editor_world()
@@ -82,7 +82,51 @@ def frame_view(camera, lens, key):
     camera.set_actor_location_and_rotation(cm(eye),rot,False,True)
 
 
-def render():
+def hatch_study(components,camera,lens,target):
+    """Drive the imported chains on their actual parents. All Blender and
+    glTF distances are converted to the same Unreal editor centimetres.
+    """
+    sys.path.insert(0,str(HERE.parents[1]/'tools'/'blender'/'f5e_cockpit'))
+    from f2_kinematics import CHAINS,PIVOTS,motion,turn
+    errors = []
+    def raise_hoods(front,rear):
+        # Model X is UE local X before the import root's +90 yaw. An
+        # outward-opening positive sweep is positive local UE roll.
+        when = front,rear
+        for chain,angle,seat in zip(CHAINS,when,('Front','Rear')):
+            for name in chain:
+                value = math.degrees(turn(name,angle))
+                components[name].set_relative_rotation(ue.Rotator(roll=value),False,True)
+            handle = components['CanopyHandle_'+seat]
+            handle.set_relative_rotation(ue.Rotator(roll=45. if angle else 0.),False,True)
+        for name,(theta,y,z) in motion(when).items():
+            c,s = math.cos(theta),math.sin(theta)
+            x,u,v = PIVOTS[name]
+            expected = [(c*u-s*v+y)/10,x/10,(s*u+c*v+z)/10]
+            obj = components[name]
+            gap = math.dist(position(obj.get_world_location()),expected)
+            delta = math.dist(position(obj.get_up_vector()),[-s,0,c])
+            if gap>.001 or delta>.00001:
+                raise ValueError((when,name,gap,delta,position(obj.get_up_vector())))
+            errors.append((gap,delta))
+    captures = {}
+    for suffix,front,rear,cameras in HATCH_POSES:
+        raise_hoods(front,rear)
+        for key in cameras.split():
+            frame_view(camera,lens,key)
+            lens.capture_scene()
+            ue.AutomationLibrary.finish_loading_before_screenshot()
+            lens.capture_scene()
+            label = key+'_'+suffix
+            ue.RenderingLibrary.read_render_target_pixel(world,target,0,0)
+            export_png(world,target,OUT/f'ue_{label}.png')
+            captures[label] = dict(camera=key,front_deg=front,rear_deg=rear)
+    raise_hoods(0,0)
+    return dict(nodes=len(errors),max_origin_uu=max(v[0] for v in errors),
+                max_up_vector_error=max(v[1] for v in errors),captures=captures)
+
+
+def render(components):
     camera, lens, target = setup_camera()
     for key in PAIRS+PANEL_DETAILS:
         frame_view(camera, lens, key)
@@ -91,7 +135,9 @@ def render():
         ue.AutomationLibrary.finish_loading_before_screenshot()
         lens.capture_scene()
         export_png(world,target,OUT/f'ue_{key}.png')
+    study = hatch_study(components,camera,lens,target)
     ue.RenderingLibrary.release_render_target2d(target)
+    return study
 
 
 def lod0_stack(params):
@@ -148,6 +194,7 @@ def audit(render_images=True):
     instruments = {}
     instrument_seats = {}
     interaction_fields = 0
+    portable, followers = {}, {}
     imported_nanite = 0
     for n in nodes:
         key = n['name']
@@ -165,9 +212,23 @@ def audit(render_images=True):
         if key in ('Shell_Front','Shell_Rear'):
             eyes[key] = position(c.get_world_location())
         expected = n.get('extras',{})
-        if 'ocs_control_id' in expected or 'ocs_instrument' in expected:
+        follower = ('ocs_slide_driver' in expected or 'ocs_grip_driver' in expected or
+                    ('ocs_canopy_law' in expected and 'ocs_control_id' not in expected))
+        if 'ocs_control_id' in expected or 'ocs_instrument' in expected or follower:
             user = c.get_asset_user_data_of_class(ue.InterchangeUserData)
             fields = {str(k):str(v) for k,v in user.get_editor_property('metadata').items()} if user else {}
+        if follower:
+            actual = followers[key] = {}
+            for tag,ref in expected.items():
+                if not tag.startswith('ocs_'):continue
+                value=fields.get(tag)
+                if isinstance(ref,(int,float)) and value is not None:
+                    value=float(value)
+                    if math.isclose(value,ref,rel_tol=0,abs_tol=1.e-6):
+                        value=ref
+                actual[tag]=value
+                if value!=ref:
+                    errors.append([key,tag,value,ref])
         if 'ocs_instrument' in expected:
             source_text = fields.get('ocs_instrument','')
             try:
@@ -186,7 +247,8 @@ def audit(render_images=True):
             actual = {}
             # UE represents glTF scalar metadata as strings. Keep full text on
             # all new selectors and dual-function pushlights, including JSON
-            # labels. Vector travel in the source remains a runtime contract.
+            # labels. Imported portable fields below are also checked
+            # against their source vector or Boolean, independently.
             assert all(tag in expected for tag in
                        ('ocs_control_id','ocs_control_kind','ocs_seat_id','ocs_sound_profile'))
             for tag,ref in expected.items():
@@ -201,6 +263,16 @@ def audit(render_images=True):
                 interaction_fields += 1
                 if value!=ref:
                     errors.append([key,tag,value,ref])
+            if 'ocs_press_x_m' in expected:
+                vector = [actual['ocs_press_'+k+'_m'] for k in 'xyz']
+                if vector!=expected.get('ocs_travel_m'):
+                    errors.append([key,'press vector',vector])
+                portable[key] = dict(ocs_travel_m=vector)
+            if 'ocs_trigger_status' in expected:
+                locked = actual['ocs_trigger_status']=='INOPERATIVE'
+                if locked is not expected.get('ocs_inoperative'):
+                    errors.append([key,'rear trigger status',locked])
+                portable[key] = dict(ocs_inoperative=locked)
             bindings[key] = actual
         if not isinstance(c,ue.StaticMeshComponent):
             if 'mesh' in n:
@@ -233,13 +305,15 @@ def audit(render_images=True):
                   method='InterchangeManager.import_scene',actors=len(components),source_nodes=len(nodes),
                   errors=errors,bindings=bindings,normal_maps=normals,combiner_materials=slots,
                   instrument_sha256=instruments,instrument_seats=instrument_seats,
-                  interaction_fields=interaction_fields,
+                  interaction_fields=interaction_fields,portable_controls=portable,
+                  followers=followers,
                   design_eye_uu=eyes,max_translation_error_uu=max(distances),uu_per_m=100,
                   frame='Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y).')
     (OUT/'editor.json').write_text(json.dumps(report,indent=2))
     ue.log('F2 audit '+str(len(errors))+' errors '+str(errors[:4]))
     if render_images:
-        render()
+        report['hatch_study'] = render(components)
+        (OUT/'editor.json').write_text(json.dumps(report,indent=2))
 
 
 if __name__ == "__main__":

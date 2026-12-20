@@ -27,6 +27,66 @@ def project(points, faces):
     return (uv/np.ptp(uv,axis=0).max()).astype('<f4')
 
 
+def compact_basis(uv, faces):
+    """Preserve UV winding for untextured, isotropic surfaces.
+
+    The input is the projected placeholder UV stream. Rescale only connected
+    islands uniformly, retaining handedness and the assembled vertex count.
+    The check covers normalized U16 and half storage after GPU decoding.
+    Never call this for a texture, dynamic viewport or authored UV set.
+    """
+    def area(x, f):
+        a,b,c = x[f].transpose(1,0,2)
+        u,v = b-a,c-a
+        return u[:,0]*v[:,1]-u[:,1]*v[:,0]
+
+    parent = list(range(len(uv)))
+
+    def link(i):
+        while i != parent[i]:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for a,b,c in faces.tolist():
+        i = link(a)
+        parent[link(b)] = i
+        parent[link(c)] = i
+    roots = np.array([link(i) for i in range(len(uv))])
+    minima = np.full((len(uv),2), np.inf)
+    peaks = -minima
+    np.minimum.at(minima,roots,uv)
+    np.maximum.at(peaks,roots,uv)
+    span = np.maximum(1.e-18,(peaks-minima).max(1)[roots])
+    coords = [(uv-minima[roots])/span[:,None], (peaks[roots]-uv)/span[:,None]]
+    orientation = area(uv.astype('d'), faces)
+    assert (orientation != 0).all()
+    best, best_error = None, np.inf
+    # Translation and an optional half turn put the thin returns close to
+    # the origin where float16 has finer spacing. Use deterministic offsets.
+    for step in range(256):
+        pad = .18*((step*53)%251)/251
+        offset = pad*np.array(((step*139%233)/233, (step*47%211)/211))
+        projected = coords[step%2]
+        packed = np.rint(((1-pad)*projected+offset)*65535).astype('<u2')
+        exact = packed.astype('f4')/65535
+        half = exact.astype('f2').astype('f4')
+        after = area(exact,faces)
+        gpu = area(half,faces)
+        if (after*orientation<=0).any() or (gpu*orientation<=0).any():
+            continue
+        scale = (span[faces[:,0]]/(1-pad))**2
+        error = (np.max(abs(np.log(after/orientation*scale))) +
+                 .03*np.max(abs(np.log(gpu/orientation*scale))))
+        if error < best_error:
+            best, best_error = packed, error
+        if best_error<.18:
+            break
+    if best is None:
+        raise ValueError("No orientation-safe basis for this set of solid faces")
+    return best
+
+
 def preserve_corners(uv, faces):
     """Keep the tub's small fillets oriented after UE packs the UVs into half floats."""
     def area(v):
@@ -86,7 +146,7 @@ def capture_sight(path):
     return vertices, uv
 
 
-def pack(path, display):
+def pack(path, display, geometry):
     raw = path.read_bytes()
     end = 20+struct.unpack_from('<I',raw,12)[0]
     doc = json.loads(raw[20:end])
@@ -120,14 +180,25 @@ def pack(path, display):
         if any(doc['materials'][p['material']]['name']=='OCS_HUD' for p in prims):
             assert len(prims)==1 and np.array_equal(points,display[0])
             uv = display[1]
+            chart = dict(componentType=5126)
         else:
-            uv = project(points,faces)
+            # The shader never fetches these UVs. Interchange needs a
+            # non-degenerate tangent basis even for a flat material.
+            assert all('TANGENT' not in p['attributes'] for p in prims)
+            uv = compact_basis(project(points,faces),faces)
+            chart = dict(componentType=5123, normalized=True)
         for pr in prims:
             pr['attributes']['TEXCOORD_0'] = len(doc['accessors'])
-        doc['accessors'].append(dict(bufferView=len(doc['bufferViews']),componentType=5126,
-                                     type='VEC2',count=len(points)))
+        doc['accessors'].append(dict(bufferView=len(doc['bufferViews']),type='VEC2',
+                                     count=len(points),**chart))
         doc['bufferViews'].append(dict(buffer=0,byteOffset=len(blob),byteLength=uv.nbytes,target=34962))
         blob.extend(uv.tobytes())
+    from visibility_trim import refine
+    blob = refine(doc,blob,geometry,path.parent/'_renders')
+    prepack = len(blob)
+    from shared_ranges import reuse, reuse_ends, reuse_contained
+    blob = reuse_contained(doc,reuse_ends(doc,reuse(doc,blob)))
+    geometry['shared_bytes'] = prepack-len(blob)
     doc['buffers'][0]['byteLength'] = len(blob)
     header = json.dumps(doc,separators=(',',':')).encode()
     header += b' '*(-len(header)%4)

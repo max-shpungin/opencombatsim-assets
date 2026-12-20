@@ -201,6 +201,55 @@ def flagged_rim(panel, p, x, z, profile, name, source, az, d, width, height, col
     driven(flag,shift=(source,-(height+2.9),az-90))
 
 
+def rolled_retainer(p,x,z,n,section,bevel):
+    """Continuous outside roll with a crisp inside edge (owner 02, Binder).
+
+    Preserve the full bearing diameter, glass seating cone, height and
+    angular phase of the inscribed dial. The small radius on the crown
+    uses one sloped strip in place of a separate flat and bevel.
+    """
+    (r,floor),_,_,(edge,top),(opening,face) = section
+    radial = [(cos(tau*i/n),sin(tau*i/n)) for i in range(n)]
+    rings = [p.points((x+radius*u,z+radius*v,d) for u,v in radial) for radius,d in
+             ((r,floor),(r-.04,top-.55*bevel),(edge,top),(opening,face))]
+    def normal(a,b):
+        length = sqrt(a*a+b*b)
+        return [(u*a/length,-b/length,v*a/length) for u,v in radial]
+    root = normal(1,.03)
+    shoulder = normal(.8,.60)
+    crown = normal(.01,1.)
+    seat = normal(face-top,edge-opening)
+    for k,(lower,upper) in enumerate(((root,shoulder),(shoulder,crown),(seat,seat))):
+        start = len(p.faces)
+        p.bridge(rings[k],rings[k+1],'knob',True)
+        for i in range(n):
+            p.corner_normals[start+i] = (lower[i-1],lower[i],upper[i],upper[i-1])
+
+
+def ferrule(part, x, z, r, d, pull):
+    """Keep the turned outer wall, a flat seat and a full depth bore."""
+    crown = d+1.45
+    rim = part.wheel(x,z,[(r,d-.1),(r-.42,crown)],'rim',16,False)
+    # Pulling the cage wheel exposes its inner sleeve. The fixed wheels
+    # shroud the bore, where twelve flats give the same minimum clearance.
+    n = 16 if pull else 12
+    radius = .868*r*cos(pi/16)/cos(pi/n)
+    phase = 0 if pull else .5
+    angles = [tau*(i+phase)/n for i in range(n)]
+    bore,foot = (part.points((x+radius*cos(a),z+radius*sin(a),depth)
+                            for a in angles) for depth in (crown,d-.04))
+    if pull:
+        part.bridge(rim,bore,'rim')
+    else:
+        # Join four outside spans to three inside spans per quadrant.
+        for k in range(4):
+            a,b,c,e,f = (rim[(4*k+j)%16] for j in range(5))
+            u,v,w,t = (bore[3*k+j] for j in (-1,0,1,2))
+            for face in ((a,v,u),(a,b,v),(b,w,v),(b,c,w),(c,e,w),(e,t,w),(e,f,t)):
+                part.face(list(face),'rim')
+    part.bridge(bore,foot,'rim',True)
+
+
 class Instrument:
     def __init__(self, panel, kind, x, z, side, primary, size, od):
         self.panel, self.kind, self.x, self.z = panel, kind, x, z
@@ -270,7 +319,7 @@ class Instrument:
             flagged_rim(panel,p,x,z,profile,kind+'Power',sig,303 if standby else 240,
                         face+3.31,7.8 if standby else 10,3.3 if standby else 4.2,RED)
         else:
-            p.wheel(x,z,profile,'knob',n,False)
+            rolled_retainer(p,x,z,n,profile,bevel)
         chart = shared(panel.tiles, ('dial',kind),dial,kind,primary)
         if kind in ('Attitude','Standby'):
             # A printed annulus. The ball is seated inside the open barrel.
@@ -489,14 +538,12 @@ class Instrument:
         delta = 33.1 if primary else 24.25
         x,z = self.x+sign*delta,self.z-delta
         r,d = (5.95 if primary else 4.83),self.lip
-        # A tapered ferrule seats each spindle in the flange. The knob turns
-        # beyond it, keeping the flutes clear of the instrument retaining ring.
-        self.body.wheel(x,z,[(r,d-.1),(r-.42,d+1.45),(.858*r,d+1.45)],'rim',16,False)
+        ferrule(self.body,x,z,r,d,cid=='stby_adi_cage_knob')
         if cid=='stby_adi_cage_knob':
             label,rows = 'PULL|TO CAGE',2
             self.body.wheel(x,z,[(.58*r,d+1.1),(.58*r,d+4.26)],'steel',12,caps='front')
         p = self.panel.knob(cid,x,z,d+1.55,r,12,color,
-                            mark=False,stops=stops)
+                            mark=False,stops=stops,sleeve=True)
         p.extras['ocs_light_group'] = self.group
         # Operating-wheel travel is calibrated to the numeric indication in
         # the packet. A data-driven reading can be supplied independently.
@@ -512,14 +559,15 @@ class Instrument:
             p.extras.update(ocs_input=value,ocs_rest=rest,ocs_shape_rest=rest)
         if label:
             def badge():
-                t = Scale(10,10,8,(23,23,25))
+                t = Scale(12,12,8,(23,23,25))
                 for i,word in enumerate(label.split('|')):
                     t.lettering(word,0,(rows/2-i-.5)*2.41,
                                 min(2.28,8.9/len(word)) if rows>1 else 2.52,.79)
                 t.ink()
                 return t
             t = shared(self.panel.tiles,('badge',label),badge)
-            p.graphic(t,x,z,r*1.68,r*1.68,d+13.61,16)
+            from .rotary_hardware import lettering
+            lettering(p,t,r)
         return p
 
 
@@ -595,7 +643,22 @@ class Instrument:
 
     def hsi(self):
         panel,x,z,f,top,p = self.panel,self.x,self.z,self.face,self.top,self.body
-        p.block(x,z,77,77,f-.1,f+1,'rim',7.44,.32,mounted=True)
+        # Retain the upper corners supporting the two counter apertures.
+        # Mill a separate 3-flat relief around each projecting lower
+        # adjuster sleeve, clear of HDG/CRS even beneath the housing lip.
+        def flange(c,depth):
+            w=38.5-c
+            a=w-7.44+c*.6
+            b,d=26.46-c,30.41-.42*c
+            outline=((-b,-w),(b,-w),(b,-d),(d,-b),(w,-b),(w,a),
+                     (a,w),(-a,w),(-w,a),(-w,-b),(-d,-b),(-b,-d))
+            return p.points((x+u,z+v,depth) for u,v in outline)
+        lower=flange(0,f-.1)
+        edge=flange(0,f+.68)
+        lid=flange(.32,f+1.)
+        p.bridge(lower,edge,'rim')
+        p.bridge(edge,lid,'rim')
+        p.face(lid,'rim')
         z -= 2
         d = f+1.27
         profile = [(31.4,f+.95),(31.4,top-.7),(30.8,top),(29.6,top),(29.1,d-.03)]
@@ -683,8 +746,10 @@ class Instrument:
         p,f = self.body,self.face
         for side in (-1,1):
             u = cx+side*8.395
+            # Let each guide enter the underside of the fixed hood by
+            # 0.12 mm. Its front used to lie on the back of the hood.
             planar(p,u,cz,f+1.47,[(-.25,-2.47),(.25,-2.47),(.25,4.38),(-.25,4.38)],
-                   'rim',thickness=.86)
+                   'rim',thickness=.98)
         p.block(cx,cz+5.48,17.35,2.8,f+2.33,f+2.85,'flat',.27,.17)
         tile = shared(self.panel.tiles,'range warning',flag_sheet,
                       ('#',),((RED,INK),),15.58,1.55)

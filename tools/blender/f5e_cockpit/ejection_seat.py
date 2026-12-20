@@ -34,6 +34,7 @@ TILES = {
     'screw': (1408,1808,160,160), 'stud': (1568,1808,160,160),
     'bronze': (1728,1808,320,240), 'welt': (1408,1968,320,80),
 }
+INSTALLED = {'data':(1408,1536,432,272),'phenolic':(1840,1536,208,272)}
 # sRGB, roughness, metal fraction
 COAT = {
     'nomex': ((111,109,76),.86,0), 'black': ((38,41,44),.62,.09),
@@ -45,7 +46,7 @@ COAT = {
 }
 
 
-def paint(key, w, h):
+def paint(key, w, h,installed=False):
     """All artwork is analytic. Repeat a short thread draft and a longer
     mottled finish to keep the lossless maps inexpensive in both stations."""
     y,x = np.indices((h,w),dtype='f')
@@ -65,7 +66,13 @@ def paint(key, w, h):
             return grid[(j+d)%n,i%n]*(1-(a-i))+grid[(j+d)%n,(i+1)%n]*(a-i)
         return tap(0)*(1-(b-j))+tap(1)*(b-j)
 
-    if key in ('nomex','web','hide','welt'):
+    if key=='phenolic':
+        # Polished black lever ball, visibly distinct from the pad hide.
+        color[:]=(26,30,36)
+        rough=.285
+        field=np.rint(noise(8,4)*1.62)
+        relief=.004*field
+    elif key in ('nomex','web','hide','welt'):
         if key=='nomex':
             # The thread draft is continuous. Tension and compression are in the loft.
             warp,fill = np.cos(tau*x/4),np.cos(tau*y/4)
@@ -173,16 +180,44 @@ def paint(key, w, h):
             text('IMPROVED SEAT',.53,33)
             mask[(abs(y-163)<2)&(edge>18)] = 1
             text('F-5  /  PILOT ESCAPE SYSTEM',.816,17)
+        elif key=='data':
+            # A small metal identification tag with an unfilled shop
+            # record, not a fictitious serial or an aircraft tail number.
+            color[:]=(162,159,145)
+            mask[(edge>=6)&(edge<9)]=1
+            text('NORTHROP',.167,38)
+            text('EJECTION SEAT',.347,21)
+            mask[(np.abs(y-h*.462)<1.43)&(edge>=17)]=1
+            mask[(np.abs(y-h*.692)<1.43)&(edge>=17)]=1
+            mask[(np.abs(x-w*.5)<1.47)&(y>h*.462)&(edge>=17)]=1
+            for label,cx,cy in [('PART NO.',.246,.54),('SERIAL NO.',.745,.54),
+                                ('DATE',.246,.772),('REWORK',.745,.772)]:
+                draw_ms33558_text(mask,x-w/2,h/2-y,label,w*(cx-.5),h*(.5-cy),15.,1,w,h,1.04)
+            color+=mask[:,:,None]*(np.array([38,38,37])-color)
+            field=np.rint(noise(6,5)*2.3)
+            rough,metal=.47,.46
+            relief=-mask*.093
+            mask.fill(0)
         else:
             mask[(edge>5)&(edge<9)] = 1
+            forward,aft=('DOWN','UP') if installed else ('UP','DOWN')
             for label,pos,cap in ([('LOCK',.159,36),('SHOULDER',.408,30),
                                   ('HARNESS',.582,30),('AUTO',.846,36)] if key=='lock'
-                                  else [('UP',.167,53),('SEAT',.5,53),('DOWN',.833,53)]):
+                                  else [(forward,.167,53),('SEAT',.5,53),(aft,.833,53)]):
                 text(label,pos,cap)
-            mask[(np.abs(y-h*.296)<1.6)&(edge>w*.12)] = 1
-            mask[(np.abs(y-h*.704)<1.6)&(edge>w*.12)] = 1
+            if installed and key=='lock':
+                # Two short arrows by the LOCK and AUTO rows, pointing
+                # in the physical direction of the handle's two throws.
+                dx=np.abs(x-w*.161)
+                for dy in (y-.094*h,.91*h-y):
+                    mask[((dx<2.08)&(dy>0)&(dy<.144*h))|
+                         ((dy>=0)&(dy<.053*h)&(dx<dy*.585))]=1
+            else:
+                mask[(np.abs(y-h*.296)<1.6)&(edge>w*.12)] = 1
+                mask[(np.abs(y-h*.704)<1.6)&(edge>w*.12)] = 1
         color += mask[:,:,None]*(np.array([239,236,220])-color)
-        relief = -.06*mask if key in ('adjust','lock') else field
+        if key!='data':
+            relief = -.06*mask if key in ('adjust','lock') else field
     color += field[:,:,None]
     normal = heightfield_to_opengl_normal_rgb8(relief,1.0)
     if key=='nomex':
@@ -190,14 +225,18 @@ def paint(key, w, h):
     return np.clip(color,0,255).astype('u1'),pack_orm_rgb8(ao,y*0+rough,y*0+metal),normal
 
 
-def atlas():
+def atlas(installed=False):
     name = 'Northrop | Improved seat'
     if name in bpy.data.materials:
         return bpy.data.materials[name]
     verify_normal_concavity()
     maps = [np.zeros((2048,2048,3),'u1') for _ in range(3)]
-    for (key,(x,y,w,h)) in TILES.items():
-        for dst,src in zip(maps,paint(key,w-2*PAD,h-2*PAD)):
+    layout=TILES.copy()
+    if installed:
+        del layout['plate']
+        layout.update(INSTALLED)
+    for (key,(x,y,w,h)) in layout.items():
+        for dst,src in zip(maps,paint(key,w-2*PAD,h-2*PAD,installed)):
             dst[y:y+h,x:x+w] = np.pad(src,((PAD,PAD),(PAD,PAD),(0,0)),mode='edge')
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
@@ -228,7 +267,7 @@ def atlas():
     return mat
 
 def uv(key,u,v):
-    x,y,w,h = TILES[key]
+    x,y,w,h = INSTALLED[key] if key in INSTALLED else TILES[key]
     assert -.0001<=u<=1.0001 and -.0001<=v<=1.0001,(key,u,v)
     return ((x+PAD+.5+u*(w-2*PAD-1))/2048,1-(y+h-PAD-.5-v*(h-2*PAD-1))/2048)
 
@@ -264,6 +303,11 @@ class Batch:
         self.points,self.faces,self.info = [],[],[]
         self.tag = name
         self.sewn_returns = 0
+        self.selvedges = {}
+        self.rollers = []
+        self.koch = []
+        self.radial = {}
+        self.flush = []
         self.res = rig.res
         rig.bodies[name] = self
 
@@ -272,7 +316,12 @@ class Batch:
         self.info.append((self.tag,smooth,[uv(key,*c) for c in coords]))
 
     def paint(self,row,key):
-        """Project adjoining caps and cheeks in one seat-fixed metric frame."""
+        """Project the two cheeks and caps using the same metric chart.
+
+        On the tandem seat, fit the chart to this bracket rather than the
+        entire seat. A 0.4 mm rolled edge has real space in the alloy die
+        even after the texture coordinates pass through half storage.
+        """
         from mathutils.geometry import normal
         pts = [self.points[i] for i in row]
         direction = normal(pts)
@@ -281,6 +330,12 @@ class Batch:
         _,_,w,h = TILES[key]
         scale = .32 if key=='steel' else .60
         origin = (0,0,-355)
+        if self.rig.installed and getattr(self,'chart',None) is not None:
+            origin,span = self.chart
+            scale = min(7.25 if key=='steel' else 5.75,
+                        (w-2*PAD-4)/max(.01,span[a]),
+                        (h-2*PAD-4)/max(.01,span[b]))
+            assert scale >= (.32 if key=='steel' else .60)
         return [(.5+scale*(p[a]-origin[a])/(w-2*PAD-1),
                  .5+scale*(p[b]-origin[b])/(h-2*PAD-1)) for p in pts]
 
@@ -311,6 +366,9 @@ class Batch:
             self.points.extend(map(Vector,row))
         n = len(rows[0])
         arc = lengths(rows[len(rows)//2])
+        if self.rig.installed:
+            verts=np.asarray(self.points[rings[0][0]:])
+            self.chart = ((verts.max(0)+verts.min(0))*.5,np.ptp(verts,axis=0))
         for j,(a,b) in enumerate(zip(rings,rings[1:]+(rings[:1] if loop else []))):
             tile = sides[j] if sides else key
             for i in range(n):
@@ -328,6 +386,7 @@ class Batch:
             self.cap(rings[0][::-1],bottom or key,soft)
             if not open_top:
                 self.cap(rings[-1],top or key,soft)
+        self.chart = None
         return rings
 
     def lathe(self,p,axis,rz,key='steel',n=None,top=None,sides=None):
@@ -348,17 +407,71 @@ class Batch:
     def peg(self,p,axis,r,d,key='steel',n=None):
         self.lathe(p,axis,[(r,0),(r,d)],key,n)
 
+    def verify_heads(self):
+        """Check contact with the actual flat plate at every rim knot."""
+        from mathutils.bvhtree import BVHTree
+        if not self.flush:
+            return 0
+        verts = np.array(self.points)
+        ordinary = np.ones(len(verts),bool)
+        for start,n,*_ in self.flush:
+            ordinary[start:start+n+1] = False
+        polys = [f for f in self.faces if ordinary[f[0]]]
+        support = BVHTree.FromPolygons(verts,polys)
+        for start,n,p,axis,r in self.flush:
+            for i in range(start+1,start+n+1):
+                v = self.points[i]
+                assert abs((v-p).dot(axis)+.036)<.00015
+                rim = (v-p+axis*.036)/1.08
+                assert abs(rim.length-r)<.0001
+                hit = support.ray_cast(p+rim+axis*.1,-axis,.2)[0]
+                assert hit is not None and (hit-p-rim).length<.001,(self.tag,start,v,hit)
+        return len(self.flush)
+
+    def countersunk(self,p,axis,r,n):
+        """Finish the head against a planar mounting plate.
+
+        The contact circle stays at r on the mounting plane. Continue
+        the crown into a flat back 0.036 mm inside the plate. Retain
+        a watertight part until the independent solid-coverage check.
+        """
+        p,normal = Vector(p),axis.normalized()
+        turn = Z.rotation_difference(normal)
+        depth,lift = .036,.45
+        span = (lift+depth)/lift
+        centre = len(self.points)
+        self.flush.append((centre,n,p,normal,r))
+        self.points.append(p+normal*lift)
+        tex = [(.5,.5)]
+        for i in range(n):
+            a = tau*i/n
+            x,y = cos(a),sin(a)
+            self.points.append(p+turn@Vector((r*x*span,r*y*span,-depth)))
+            tex.append((.5+.5*x,.5+.5*y))
+        # Keep the 0.84-radius groove on the visible side of the
+        # intersection and the entire head inside its padded UV tile.
+        assert .84*span<.91
+        for i in range(n):
+            ids = [0,i+1,(i+1)%n+1]
+            self.face([centre+k for k in ids],'screw',[tex[k] for k in ids])
+        self.face(list(range(centre+n,centre,-1)),'screw',tex[:0:-1],False)
+
     def stud(self,p,axis,r=4,key='stud'):
         if key=='screw':
             # The painted annulus and recessed drive are in the normal map.
             # Taper the buried shank to one point inside the mating face.
             q = Z.rotation_difference(axis)
             first = len(self.points)
-            self.points.append(Vector(p)-axis*.62)
             if self.tag in ('catapult','catapult channels','bucket'):
                 n = 8
             else:
                 n = self.res(10,8) if r<=3.7 else self.res(12,10)
+            if (self.rig.installed and not self.rig.hero and self.tag in (
+                    'bucket','catapult','warning','breaker screws','service casting',
+                    'rear yoke','drogue actuator','suit clamp','oxygen','Adel clamp',
+                    'manual latch pin','Legbrace spindle','EjectionSeat_braces')):
+                return self.countersunk(p,axis,r,n)
+            self.points.append(Vector(p)-axis*.62)
             for i in range(n):
                 a = i*tau/n
                 self.points.append(Vector(p)+q@Vector((r*cos(a),r*sin(a),.24)))
@@ -426,12 +539,36 @@ class Batch:
         for e in bm.edges:
             tag = self.parts[e.link_faces[0][part]]
             crease = 35 if tag in hard else (70 if tag.endswith('webbing') else 57)
+            if tag=='breaker blades' and self.rig.installed:
+                # Avoid discontinuities between successive sections of
+                # the grind. Keep the boundary to the dark cheek sharp.
+                a,d=(all(v.index in self.ground_edges for v in f.verts) for f in e.link_faces)
+                if a!=d:e.smooth=False
             if e.calc_face_angle()>radians(crease):
                 e.smooth = False
         bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4])
         bm.to_mesh(mesh)
         bm.free()
         mesh.update()
+        if self.selvedges or self.radial:
+            # A narrow flat weave has broad faces and 2.4 mm woven
+            # edges. Bend the shading through the rounded selvedge,
+            # keeping the sewn junction and the cut end flat.
+            normals=[Vector() for _ in mesh.loops]
+            for loop in mesh.loops:
+                if loop.vertex_index in self.radial:
+                    normal=self.radial[loop.vertex_index]
+                    if mesh.corner_normals[loop.index].vector.dot(normal)>.68:
+                        normals[loop.index]=normal
+                edge=self.selvedges.get(loop.vertex_index)
+                if edge is None:continue
+                face=mesh.corner_normals[loop.index].vector
+                across,out=edge
+                if face.dot(out)>.83:
+                    normals[loop.index]=(face+.23*across).normalized()
+                elif face.dot(across)>.85:
+                    normals[loop.index]=(face+.55*out).normalized()
+            mesh.normals_split_custom_set(normals)
         self.obj = obj = bpy.data.objects.new(name,mesh)
         bpy.context.collection.objects.link(obj)
         obj.parent = self.rig.parent if root else self.parent.obj
@@ -439,17 +576,27 @@ class Batch:
         if self.control:
             kind,deg,profile,stops = self.control
             stamp_ocs_control_extras(obj,self.rig.suffix.lower()+'_'+self.name,
-                                     kind,self.rig.seat,'x',deg,stops,profile)
+                                     kind,self.rig.seat,getattr(self,'axis','x'),deg,stops,profile)
+            for attr,field in (('legend','ocs_legend'),('peer','ocs_linked_control'),
+                               ('catch','ocs_release_catch'),('rest','ocs_shape_rest'),
+                               ('travel','ocs_travel_mm'),('home','ocs_rest'),
+                               ('requires','ocs_grip_required'),('spring','ocs_spring_rest')):
+                if hasattr(self,attr):
+                    obj[field]=getattr(self,attr)
+        if hasattr(self,'driver'):
+            obj['ocs_grip_driver']=self.driver
+            obj['ocs_unlock_deg']=self.unlock
+            obj['ocs_rise_deg']=self.rise
 
 
 class Seat:
-    def __init__(self,parent,seat_id,detail):
+    def __init__(self,parent,seat_id,detail,installed=False):
         if seat_id not in (0,1) or detail not in ('hero','assembly'):
             raise ValueError('Expected seat 0 or 1, hero or assembly detail')
         self.parent,self.seat,self.hero = parent,seat_id,detail=='hero'
         self.suffix = ('Front','Rear')[seat_id]
         self.offset = Vector((DESIGN_EYE_FRONT_M,DESIGN_EYE_REAR_M)[seat_id])-Vector(DESIGN_EYE_FRONT_M)
-        self.material = atlas()
+        self.material = atlas(installed)
         self.bodies = {}
 
     def res(self,hi,lo):
@@ -521,9 +668,25 @@ def nomex_crown(b):
         phase = u-85+.63*(y-186)
         tuck = 1.45*sin((x+.37*y)/10)*exp(-((y+27)/26)**2)
         pleat = 1.75*sin(phase/5)*exp(-((u-99)/36)**2-((y-168)/36)**2)
-        return bowl+thigh+tuck+pleat
+        if not b.rig.installed:
+            return bowl+thigh+tuck+pleat
+        # The belt turns under at the bar. Seating pressure continues
+        # out toward the thigh bolsters and tightens the inner seam.
+        side=1 if b.rig.seat else -1
+        track=exp(-((u-108)/41)**2-((y-119)/31)**2)
+        block=exp(-((x+3)/53)**2-((y-98)/31)**2)
+        ribs=exp(-((u-137)/40)**2-((y-222)/44)**2)
+        folds=1.62*sin((x+.38*y)/8.1+side)*ribs
+        groove=1.14*cos((u-.49*y+side*11)/5.48)*ribs
+        return bowl+thigh+tuck+pleat+folds+groove-.93*track-1.12*block
 
     def point(x,y,h,weight=1):
+        if b.rig.installed:
+            # Eased gusset at the waist, small wavy seam allowance
+            # drawn towards the front corners. Keep the foam section.
+            rim=exp(-((abs(x)-175)/42)**2)+.83*exp(-((y-251)/42)**2)
+            x+=rim*weight*(1.26*sin((y+23)*.04)+.54*cos(x*.094))
+            y+=rim*weight*.94*cos((x-y*.38)*.11)
         return (x,y,SRP.z+.039*y+h+weight*contour(x,y))
 
     def chart(x,y):
@@ -563,6 +726,13 @@ def nomex_crown(b):
                 if min((p-Vector((s*x,y))).length for p in grid)>5:
                     grid.append(Vector((s*x,y)))
     boundary = [(i,(i+1)%n) for i in range(n)]
+    if b.rig.installed:
+        for s in (-1,1):
+            for y in (204,221,237):
+                for x in (120,137,152,166):
+                    p=Vector((s*x,y))
+                    if min((p-v).length for v in grid)>5:
+                        grid.append(p)
     _,_,tris,indices,_,_ = delaunay_2d_cdt(grid,boundary,[],1,.001)
     lookup = list(rings[-1])
     for x,y in grid[n:]:
@@ -596,7 +766,14 @@ def upholstery(b):
             spans = 4 if abs(q[0]-a[0])>96 else 1
             for i in range(spans):
                 x,z = Vector(a).lerp(Vector(q),i/spans)
-                row.append((x,y-.12*z+19*(x/180)**2,-687+z-16*(x/180)**2))
+                py=y-.12*z+19*(x/180)**2
+                h=-687+z-16*(x/180)**2
+                if b.rig.installed:
+                    shoulder=exp(-((abs(x)-86)/48)**2-((z-46)/39)**2)
+                    bias=sin((x+12*b.rig.seat)*.038)
+                    py-=3.81*shoulder+1.52*bias
+                    h+=1.9*bias+.89*sin((x-.65*z)/16)
+                row.append((x,py,h))
         rows.append(row)
     stitched(b,rows,'hide',welt=4)
 
@@ -696,9 +873,29 @@ def frame(b):
         for y,w,h,lift in [(-117,27,7,10),(-114,45,16,6),(-107,52,22,3),
                            (-89,54,24,3),(-12,54,25,3),(52,54,24,3),
                            (87,53,23,3),(95,50,20,3),(100,42,14,6),(103,25,7,9)]:
-            rows.append([(220*s+x,y,height(y)+lift+h*.5+z)
-                         for x,z in rounded(w,h,.45*h,b.res(3,2))])
+            row=[]
+            for x,z in rounded(w,h,.45*h,b.res(3,2)):
+                upper=height(y)+lift+h*.5+z
+                if b.rig.installed:
+                    # Crease across the sewn fore end and a softer
+                    # depression under the point of the elbow.
+                    weight=(z/h+.5)
+                    upper-=weight*(2.4*exp(-((y+25.)/43)**2)+
+                             .9*cos((y+4*s)/9)*exp(-((y-80)/29)**2))
+                    x+=.77*sin(y*.045)*weight
+                row.append((220*s+x,y,upper))
+            rows.append(row)
         stitched(b,rows,'hide')
+
+
+def support_recess(z):
+    """Recess the actual pad support in the cast shell. The cushion
+    sits on its original land at unchanged girth and sagittal depth."""
+    # The bell seats behind the lower edge of the side return (o33,
+    # o35). Carry the moulding and its landing back together. Fade the
+    # recess to zero at the pad crown, leaving both breaker lands fixed.
+    t = min(1.,max(0.,(z-39)/52))
+    return 6.6+2.5*exp(-((z-21)/88)**2)+2.4*(1-t*t)
 
 
 def head(b):
@@ -716,6 +913,7 @@ def head(b):
         # Keep the rear plate, rail, blade seats and eye datums fixed.
         if installed:
             y1 = -163 - min(max(z+148,0)*.145,17)
+            y1-=support_recess(z)
             if z>86:
                 y1 -= (z-86)*.45
             rad = min(rad,(y1-y0)*.35)
@@ -735,15 +933,23 @@ def head(b):
     b.loft(cover,'gull',sides=['black','gull','gull','gull'])
     face = -flank-proud
     b.tag = 'warning'
-    label_width = 49 if installed else 72
-    b.pad((face-.45,station,-99),-Y,Z,label_width,label_width*62/72,3,.45,'black',.1,'danger')
+    label_width = 43.4 if installed else 72
+    b.pad((face-.45,station,-99),-Y,Z,label_width,label_width*62/72,3,.45,'black',
+          .235 if installed else .1,'danger')
     for y in (station-span/2+13,station+span/2-13):
         for z in (-131,-67):
             b.stud((face,y,z),-X,3.7,'screw')
-    b.pad((0,-266.62,1),X,Z,142,54,5,.8,'black',.2,'plate')
+    if installed:
+        b.panel((-42,-266.61,-32),X,Z,
+                [(-29,-18),(28,-18),(33,-14),(33,14),(29,18),(-29,18),(-33,14),(-33,-14)],
+                .86,'steel',.25,top='data')
+    else:
+        b.pad((0,-266.62,1),X,Z,142,54,5,.8,'black',.2,'plate')
     for s in (-1,1):
         for z in (-115,-38):
             b.stud((s*83,-266,z),-Y,4,'screw')
+        if installed:
+            continue
         # Keep the flanges within the flat crown, clear of its rolled lip.
         b.tag = 'breaker feet'
         foot = Vector((s*50,-221 if installed else -204,105.5))
@@ -765,6 +971,9 @@ def head(b):
             for y in (-29,29):
                 b.stud(foot+x*X+length*y*Y,Z,3.5,'screw')
         b.tag = 'warning'
+    if installed:
+        from .f2_headbox import headbox
+        headbox(b)
     b.tag = 'head pad'
     # A Catmull-Clark cage gives the pad its bell-shaped, cupped front.
     rows = []
@@ -779,6 +988,11 @@ def head(b):
             (-14,205,-127,76,18),(60,173,-140,79,12),
             (89,155,-150,67,7),(104,110,-162,46,4),(105,70,-166,29,3)]:
         row = []
+        if installed:
+            y-=support_recess(z)
+            # Ease the lower corners back. Keep the cupped support
+            # at the cranium and the full width of the lower bell.
+            bow-=2.1*exp(-((z+138)/42)**2)
         for x,a in rounded(w,depth,depth*.42,2):
             row.append(Vector((x,y+a+bow*(2*x/w)**2,z-6*(2*x/w)**2))*.001)
         rows.append(row)
@@ -862,6 +1076,21 @@ def head(b):
     b.stud((161,-210,-127),X,3.7,'screw')
     b.tag = 'harness guides'
     for s in (-1,1):
+        if installed:
+            # The belt exits a recessed throat. Number 1-70 shows the
+            # two entries below the headrest, framed by a common return.
+            # Give the rolled lip its own clearance on both yarn edges.
+            guides=[]
+            for y,z,w,h,r in [(-201,-173,74,32,8),(-135,-173,74,32,8),
+                              (-132,-173,68,26,5),(-131,-172,48,12,4),
+                              (-133,-172,43,10,3),(-201,-172,43,10,3)]:
+                guides.append([Vector((58*s+x,y,z+d)) for x,d in rounded(w,h,r,1)])
+            b.loft(guides,'black',sides=['black','black','black','gull','black','black'],loop=True)
+            b.tag='reel'
+            b.panel((58*s,-134.53,-171),-X,Z,
+                    [(-24,-8),(24,-8),(24,8),(-24,8)],4.5,'black')
+            b.tag='harness guides'
+            continue
         b.pad((58*s,-132,-173),-X,Z,74,32,8,69,'black',3)
         b.pad((58*s,-131,-172),-X,Z,53,13,5,3,'gull',1)
 
@@ -928,7 +1157,12 @@ def clamp(b,p,t):
     outline = [(-5,-1),(11,-1),(11,2),(-1,2),(-2,4),
                (-2,reach+5),(-5,reach+5)]
     b.panel((x,foot.y,bolt.z+6),X,Y,outline,12,'gull',.7)
-    b.peg(bolt-8*side,side,3.2,12,'steel',b.res(10,8))
+    # The steel shank nests inside the nut head. Terminating at the
+    # outermost nut face would leave two visible, coplanar caps.
+    if b.rig.installed:
+        b.peg(bolt-6.75*side,side,3.2,10.75,'steel',b.res(10,8))
+    else:
+        b.peg(bolt-8*side,side,3.2,12,'steel',b.res(10,8))
     b.peg(bolt-8*side,side,4.9,3.3,'black',6)
     b.peg(bolt+1.8*side,side,5.2,3.3,'steel',6)
     b.stud(bolt+5.1*side,side,4,'screw')
@@ -970,6 +1204,16 @@ def flange(b,s,z,half):
 
 
 def services(b):
+    if b.rig.installed:
+        from .f2_services import suit,breathing
+        suit(b)
+        breathing(b)
+    else:
+        stowed(b)
+        oxygen(b)
+
+
+def stowed(b):
     b.tag = 'anti G'
     base = flange(b,-1,-300,49)
     ports = []
@@ -981,6 +1225,8 @@ def services(b):
     hose(b,[a,a+36*FWD,(-173,-24,-257),(-173,0,-294),(-173,-20,-333),
             d+36*FWD,d],3,[],12,FWD)
 
+
+def oxygen(b):
     b.tag = 'oxygen'
     p = flange(b,1,-252,0)
     b.lathe(p,FWD,[(22,-.5),(22,5),(19,16)],'gull',b.res(18,12))
@@ -1015,19 +1261,25 @@ def services(b):
 def wrap(b,bar,run,face,drift=Vector((0,0,0))):
     """Trace from the straight run around the roller and back onto the
     tape. Run points into the fold, face points to the loaded layer."""
+    b.rollers.append((bar,run,face))
     n = b.res(14,8)
     def point(distance,radius):
         return bar-run*distance+face*radius+drift*max(0,distance-6)**2/484
-    main = [point(d,4.65) for d in (28,15,7)]
-    arc = [bar+4.65*(run*sin(pi*i/n)+face*cos(pi*i/n)) for i in range(n+1)]
+    # Form the fold around the 7.04 mm bar. Allow for the thickness
+    # of the material and the chord across the bend.
+    pitch=4.93 if b.rig.installed else 4.65
+    main = [point(d,pitch) for d in (28,15,7)]
+    arc = [bar+pitch*(run*sin(pi*i/n)+face*cos(pi*i/n)) for i in range(n+1)]
     # Match both planes of the 13 mm sewn lap, including the bias at the tang.
-    tail = [point(3,-4.23),point(7,-1.53),point(11,1.35),point(15,2.25),point(28,2.25)]
+    tail = [point(3,.42-pitch),point(7,-1.53),point(11,1.35),point(15,pitch-2.4),point(28,pitch-2.4)]
     return main+arc+tail
 
 
-def tape(b,curve,across,width,*,start=None,end):
+def tape(b,curve,across,width,*,start=None,end,twist=0.):
     """A six-point selvedge section with a welded box tack at each return.
-    Two shared edges replace the coincident faces of the sewn layers."""
+    Two shared edges replace the coincident faces of the sewn layers.
+    The installed version uses a folded rectangular weave with continuous
+    sewn edges, locally rounded normals and a restrained bias on the run."""
     points = (start[:0:-1] if start else [])+curve+(end[1:] if end else [])
     dirs = tangents(points)
     joins = []
@@ -1042,10 +1294,21 @@ def tape(b,curve,across,width,*,start=None,end):
                 joins.append((i,m))
     h = width*.5
     section = [(-h+.85,-1.2),(h-.85,-1.2),(h,0),(h-.85,1.2),(-h+.85,1.2),(-h,0)]
+    if b.rig.installed:
+        section=[(-h,-1.2),(h,-1.2),(h,1.2),(-h,1.2)]
     rows = []
-    for p,t in zip(points,dirs):
+    basis=[]
+    for i,(p,t) in enumerate(zip(points,dirs)):
         normal = across.cross(t).normalized()
-        rows.append([p+across*x+normal*z for x,z in section])
+        u=across
+        j=i-(len(start)-1 if start else 0)
+        if 0<j<len(curve)-1 and twist:
+            f=j/(len(curve)-1)
+            roll=radians(twist)*sin(pi*f)**2*cos(1.2*pi*f-.6)
+            u=cos(roll)*across+sin(roll)*normal
+            normal=u.cross(t).normalized()
+        basis.append((u,normal))
+        rows.append([p+u*x+normal*z for x,z in section])
     alias = {}
     sewn = set()
     for i,m in joins:
@@ -1065,6 +1328,10 @@ def tape(b,curve,across,width,*,start=None,end):
                 ring.append(rings[j][a])
             else:
                 ring.append(len(b.points))
+                if b.rig.installed and (i,k) not in sewn:
+                    x,z=section[k]
+                    u,t=basis[i]
+                    b.selvedges[len(b.points)]=(u if x>0 else -u,t if z>0 else -t)
                 b.points.append(p)
         rings.append(ring)
     span = lengths(points)
@@ -1076,6 +1343,8 @@ def tape(b,curve,across,width,*,start=None,end):
         tuck = (start and j==0) or (end and j==len(rings)-2)
         strips = (
             (0,1),(1,.97),(.97,.94),(1,0),(0,.03),(.03,.06))
+        if b.rig.installed:
+            strips=((0,1),(1,.94),(1,0),(0,.06))
         for k,(l,r) in enumerate(strips):
             if k in (0,len(section)//2) and (j,k) in sewn and (j+1,k) in sewn:
                 continue
@@ -1084,6 +1353,8 @@ def tape(b,curve,across,width,*,start=None,end):
             b.face([a[k],a[d],c[d],c[k]],'web',[(l,lo),(r,lo),(r,hi),(l,hi)])
     for edge in (rings[0][::-1],rings[-1]):
         chart = [(.03,.3),(.97,.3),(.99,.307),(.97,.314),(.03,.314),(.01,.307)]
+        if b.rig.installed:
+            chart=[(.03,.3),(.97,.3),(.97,.314),(.03,.314)]
         b.face(edge,'web',chart,False)
 
 
@@ -1111,6 +1382,7 @@ def koch_release(b,p,v):
     Local +v runs down the harness, n faces the instrument panel."""
     b.tag = 'Koch releases'
     n = X.cross(v)
+    b.koch.append((p,v,n))
     upper,lower = p-39*v,p+39*v
     for bar in (upper,lower):
         roller(b,bar,X,51)
@@ -1119,16 +1391,19 @@ def koch_release(b,p,v):
         for direction in (-1,1):
             shape = [(-23,15),(-18,15),(-18,40),(-20,44),(-23,44),(-25,41)]
             shape = [(x*s,y*direction) for x,y in shape[::s*direction]]
-            b.panel(p+5*n,X,v,shape,10,'steel',.9)
+            b.panel(p+5*n,X,v,shape,9.58 if b.rig.installed else 10,'steel',.9)
         # Pins and raised receiver fences protect both edges of the slide.
         b.panel(p+X*(s*20+3),v,n,[(-12,-5),(18,-5),(21,3),(18,11),
                 (12,15),(-4,15),(-12,9)],6,'steel',1)
         b.stud(p+X*(s*23)+n*6+v*6,X*s,3.1)
     b.pad(p-2*n,X,v,45,27,5,5,'gull',1)
+    if b.rig.installed:b.tag='Koch tongue'
     b.panel(p+3*n,X,v,[(-24,-22),(24,-22),(24,-15),(13,-11),
-            (13,6),(-13,6),(-13,-11),(-24,-15)],6,'steel',1)
+            (13,6),(-13,6),(-13,-11),(-24,-15)],5.65 if b.rig.installed else 6,'steel',1)
+    if b.rig.installed:b.tag='Koch receiver'
     b.panel(p+7*n,X,v,[(-21,2),(21,2),(21,18),(17,22),
             (-17,22),(-21,18)],10,'steel',1)
+    b.tag='Koch releases'
     b.pad(p+7.6*n+v*4,X,v,33,21,3,4,'black')
     traction(b,p+7.6*n+v*4,X,v,30,17)
     for s in (-1,1):
@@ -1136,10 +1411,10 @@ def koch_release(b,p,v):
     return upper,lower
 
 
-def link_tang(b,s):
+def link_tang(b,s,offset=Vector((0,0,0))):
     """Forged eye with a wide insertion lobe and a narrow latch throat."""
     b.tag = 'shoulder tangs'
-    bar = Vector((s*24,47,-735))
+    bar = Vector((s*24,47,-735))+offset
     roller(b,bar,X,43)
     # The angled outside arm keeps its section through the bend.
     # The roller has a little lateral play for both selvedges.
@@ -1148,8 +1423,8 @@ def link_tang(b,s):
     inner_arm = [(2.5,44),(5.5,44),(6.25,45),(6.25,54),
                  (8.5,65),(4,68),(1.75,55),(1.75,45)]
     for arm in (inner_arm,outer_arm):
-        b.panel((0,0,-731),X,Y,[(s*x,y) for x,y in arm[::s]],7,'steel',.75)
-    c = Vector((s*15,75,-735))
+        b.panel(offset-Z*731,X,Y,[(s*x,y) for x,y in arm[::s]],7,'steel',.75)
+    c = Vector((s*15,75,-735))+offset
     outer = [(0,-15),(7,-14),(11,-10),(12,-4),(11,2),(9,10),
              (6,14),(0,15)]
     inner = [(0,-10),(4,-9),(6.5,-6),(6.8,-3),(4.5,1),(4.5,7),
@@ -1179,7 +1454,7 @@ def lap_release(b):
     b.panel(p-3*Z,X,Y,[(-28,-35),(27,-35),(30,-28),(26,14),(20,21),
             (-24,21),(-30,13),(-30,-27)],5,'gull',1.2)
     b.panel(p+2*Z,X,Y,[(5,-13),(23,-13),(29,-18),(36,-18),(36,18),
-            (29,18),(23,13),(5,13)],6,'steel',1)
+            (29,18),(23,13),(5,13)],5.57 if b.rig.installed else 6,'steel',1)
     b.pad(p-3*X+5*Z,X,Y,48,40,7,10,'black',1.5)
     for s in (-1,1):
         b.lathe(p+s*15*X-31*Y,Z,[(3.8,-5),(3.8,.5),(6.3,.5),(6.3,2.5),
@@ -1254,7 +1529,7 @@ def cradle(b,pivot,s):
     x = pivot.x
     b.tag = 'grip cradle'
     # Cast trough with a sunken centre pocket and raised side guides.
-    b.pad((x,176,-669),X,Y,47,131,8,6,'black',1.5)
+    b.pad((x,176,-669),X,Y,47,131,8,5.51 if b.rig.installed else 6,'black',1.5)
     for k in (-1,1):
         cheek = x+k*22
         b.panel((cheek+3,0,0),Y,Z,[(107,-675),(244,-675),(244,-653),
@@ -1348,15 +1623,21 @@ def controls(b):
 def build_improved_ejection_seat(parent=None, *, seat_id=0, detail='hero', installed=False):
     """Create one station relative to parent, sharing the atlas between seats.
     Return a rig with .root, .material and the rigid .bodies for inspection."""
-    rig = Seat(parent,seat_id,detail)
+    rig = Seat(parent,seat_id,detail,installed)
     rig.installed = installed
     body = Batch(rig,'EjectionSeat',SRP)
     frame(body)
     upholstery(body)
     head(body)
     services(body)
-    restraints(body)
-    controls(body)
+    if installed:
+        from .f2_seat_controls import controls as installed_controls
+        from .f2_harness import restraints as installed_restraints
+        installed_restraints(body)
+        installed_controls(body)
+    else:
+        restraints(body)
+        controls(body)
     for part in rig.bodies.values():
         part.finish()
     rig.root = body.obj

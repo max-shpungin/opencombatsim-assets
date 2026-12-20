@@ -39,9 +39,51 @@ function positionInstrument(node,t,q) {
   }
   return q;
 }
+function hoodAngle(law,t) {
+  if(law[0]!=='4bar') {
+    const [a,b,c,d,e,f]=law;
+    return t*(a+(b+t*(c+d*t))/(1+t*(e+f*t)));
+  }
+  if(t===0)return 0;
+  // Two fixed bearings C,D and two lifting pins A,B. Intersect
+  // the circles after rotating AB by the selected hood angle.
+  const [,k,ay,az,by,bz,cy,cz,dy,dz]=law;
+  const st=Math.sin(t),ct=Math.cos(t);
+  const u=(by-ay)*ct-(bz-az)*st, v=(by-ay)*st+(bz-az)*ct;
+  const x=dy-cy-u,h=dz-cz-v,d=Math.hypot(x,h);
+  const r=(ay-cy)**2+(az-cz)**2, s=(by-dy)**2+(bz-dz)**2;
+  const a=(r-s+d*d)/(2*d),b=Math.sqrt(r-a*a);
+  const m=(x*a-h*b)/d,n=(h*a+x*b)/d;
+  const delta=(y,z,p,q)=>Math.atan2(y*q-z*p,y*p+z*q);
+  if(k===1)return delta(by-dy,bz-dz,cy+m+u-dy,cz+n+v-dz);
+  const crank=delta(ay-cy,az-cz,m,n);
+  return k?t-crank:crank;
+}
+const pairedCover='tandem_canopy', pilotCover='front_canopy_clamshell', instructorCover='rear_canopy_clamshell';
+const hatchKeys=[pilotCover,instructorCover],latchKeys=['canopy_lever','rear_canopy_lever'];
+function showHatch(panel,id,v) {
+  // Frame stroke and lock handle are separate inputs (Fig 1-68).
+  // For a one-slider preview, release a locked handle and put only
+  // that auto-released handle back when returning to the sill.
+  const c=state.controlValues;
+  for(const [i,k] of hatchKeys.entries()) {
+    if(id!==pairedCover&&id!==k)continue;
+    const latch=latchKeys[i];
+    if(v>0&&c[latch]===0) {
+      c[latch]=1;
+      panel.autoRelease[i]=true;
+    } else if(v===0&&panel.autoRelease[i]) {
+      c[latch]=0;
+      panel.autoRelease[i]=false;
+    }
+    c[k]=v;
+  }
+  c[pairedCover]=c[instructorCover];
+}
 function prepareInstruments(sc) {
   const station=()=>({values:{},ranges:{},dim:false});
   const panel=sc.panel={desks:[station(),station()],nodes:new Map(),levels:{},indicators:new Set()};
+  panel.autoRelease=[false,false];
   for(const node of sc.nodes) {
     const e=node.extras;
     for(const i of node.children)sc.nodes[i].parent=node;
@@ -50,6 +92,10 @@ function prepareInstruments(sc) {
   }
   for(const node of sc.nodes) {
     const e=node.extras;
+    if(e.ocs_canopy_driver) {
+      node.hinge=JSON.parse(e.ocs_canopy_law);
+      node.limitDeg=panel.nodes.get(e.ocs_canopy_driver).extras.ocs_hood_deg;
+    }
     let owner=node;
     for(let parent=node;parent;parent=parent.parent) {
       if(parent.extras.ocs_light_group)node.lighting=parent.extras.ocs_light_group;
@@ -104,7 +150,9 @@ function resetPanel(sc) {
   for(const desk of sc.panel.desks) {
     for(const [key,values] of Object.entries(desk.ranges))desk.values[key]=values[2];
     desk.dim=false;
+    desk.cage=null;
   }
+  sc.panel.autoRelease.fill(false);
   sc.panel.sightLamp=false;
   sc.panel.levels={};
 }
@@ -135,9 +183,66 @@ function resolveControl(panel,id,val,legacy=false) {
   return {id,value:val,index:n.stops.indexOf(val)};
 }
 function actuator(sc,requested,value,legacy=false) {
-  const panel=sc.panel,{id,value:val}=resolveControl(panel,requested,value,legacy);
+  const panel=sc.panel,resolved=resolveControl(panel,requested,value,legacy),id=resolved.id;
+  let val=resolved.value;
   const n=panel.nodes.get(id),e=n.extras,stops=n.stops;
   const old=state.controlValues[id];
+  if(e.ocs_canopy_driver)showHatch(panel,id,val);
+  const latch=latchKeys.indexOf(id);
+  if(latch>=0) {
+    if(!val&&state.controlValues[hatchKeys[latch]]>0)return old;
+    panel.autoRelease[latch]=false;
+  }
+  const desk=panel.desks[n.station];
+  const key=id.replace(/^rear_/,'');
+  // The seat stays latched after either handgrip reaches its full
+  // stroke. Only a reviewer reset re-stows the linked mechanism.
+  if(id.includes('_ejection_handgrip_')&&old===1)return 1;
+  if(e.ocs_grip_required&&state.controlValues[e.ocs_grip_required]!==1)return old;
+  if(e.ocs_release_catch&&val>old&&state.controlValues[e.ocs_release_catch]!==1)return old;
+  if(key==='oxygen_diluter_lever'&&state.controlValues[
+      id.replace('diluter','supply')]===0)val=1;
+  // Later pressure-demand regulator, Fig. 1-67. Only the local
+  // diluter handle trips, never a pressure, flow or gauge source.
+  if(key==='oxygen_supply_lever'&&val===0)
+    state.controlValues[id.replace('supply','diluter')]=1;
+  if(key==='stby_adi_pull_btn') {
+    // Fig. 1-57. A straight pull springs back. While pulled, rotation
+    // engages the latch without translating the miniature aircraft.
+    // Turning back to the entry angle releases it in this local study.
+    if(val===1) {
+      if(!desk.cage)desk.cage={origin:state.controlValues[e.ocs_coaxial],locked:false};
+      desk.cage.held=true;
+    } else if(desk.cage) {
+      desk.cage.held=false;
+      if(desk.cage.locked)val=1;
+      else desk.cage=null;
+    }
+  }
+  if(key==='stby_adi_cage_knob'&&state.controlValues[e.ocs_coaxial]>0) {
+    const latch=desk.cage;
+    if(!latch?.held)return old;
+    latch.locked=Math.abs(val-latch.origin)>1.e-6;
+    state.controlValues[id]=val;
+    return val;
+  }
+  if(e.ocs_unlock_mm!=null) {
+    const axis=panel.nodes.get(e.ocs_coaxial);
+    if(state.controlValues[e.ocs_coaxial]*axis.extras.ocs_travel_mm<e.ocs_unlock_mm)
+      return old;
+  }
+  if(e.ocs_chute_stage) {
+    const pre=n.station?'rear_':'',c=state.controlValues;
+    const first=c[pre+'drag_chute_handle'],cam=c[pre+'drag_chute_twist'];
+    const release=c[pre+'drag_chute_release'];
+    if(e.ocs_chute_stage===1&&cam!==0 ||
+       e.ocs_chute_stage===2&&(first!==1||release!==0) ||
+       e.ocs_chute_stage===3&&(first!==1||cam!==1))return old;
+  }
+  // A lift is on the pilot's lever only. Either end of the mechanical
+  // linkage meets the same IDLE stop when retarding toward OFF.
+  if(e.ocs_lift_id&&old>=e.ocs_idle_stop&&val<e.ocs_idle_stop&&
+      state.controlValues[e.ocs_lift_id]<1)val=e.ocs_idle_stop;
   state.controlValues[id]=val;
   if(e.ocs_alias_id)state.controlValues[e.ocs_alias_id]=aliasInput(panel.nodes.get(e.ocs_alias_id),val);
   if(e.ocs_linked_control)state.controlValues[e.ocs_linked_control]=val;
@@ -146,15 +251,11 @@ function actuator(sc,requested,value,legacy=false) {
     const parent=panel.nodes.get(e.ocs_branch_of);
     state.controlValues[e.ocs_branch_of]=parent.stops[parent.branch.indexOf(val)];
   }
-  const desk=panel.desks[n.station];
-  const key=id.replace(/^rear_/,'');
   if(key==='lighting_interior_sw'&&val!==.5)desk.dim=val<.5;
   if(id==='sight_panel_light_btn'&&val===1&&!old)panel.sightLamp=!panel.sightLamp;
   if(key==='altimeter_mode_sw'&&val!==.5)desk.values.pneumatic=+(val===0);
   if(key==='accelerometer_reset'&&val===1)desk.values.g_max=desk.values.g_min=desk.values.g_load;
   if(e.ocs_input) {
-    if(key==='stby_adi_cage_knob'&&state.controlValues[e.ocs_coaxial]>0)
-      return state.controlValues[requested]; // pull-and-turn is cage, not trim
     const [low,high]=desk.ranges[e.ocs_input];
     const v=n.valuesByStop?n.valuesByStop[stops.indexOf(val)]:low+(high-low)*val;
     assignReadings(sc,n.station,{[e.ocs_input]:v});
@@ -181,6 +282,7 @@ function indexerSample(sc,seat,key) {
 function returnToRest(sc,id) {
   const n=sc.panel.nodes.get(id),e=n.extras,v=state.controlValues[id];
   if(e.ocs_alias_of&&!n.aliasValues)return returnToRest(sc,e.ocs_alias_of);
+  if(e.ocs_chute_stage===1&&v===1)return v;
   if(e.ocs_control_kind==='momentary')return actuateUI(sc,id,0);
   if(e.ocs_spring_rest!=null&&(e.ocs_spring_from==null||e.ocs_spring_from===v))
     return actuateUI(sc,id,e.ocs_spring_rest);
@@ -197,12 +299,24 @@ function lampLevel(sc,id) {
   const local=test(p),remote=test(other);
   if(local&&remote&&/_?aoa_(slow|onspeed|fast)_lamp$/.test(id))return 0;
   let level=local||fire&&remote?1:value;
+  if(id.endsWith("caution_lamp_canopy")&&latchKeys.some(k=>c[k]===1))level=1;
+  if(node.extras.ocs_press_id&&c[node.extras.ocs_press_id]===1)level=1;
   if(!local&&id.startsWith('rwr_'))level=Math.min(1,level*2*c.rwr_dim_knob);
   const idFlood=p+'lighting_flood_knob', f=panel.nodes.get(idFlood).extras;
   const floodAngle=f.ocs_pointer_deg + (c[idFlood]-f.ocs_shape_rest)*f.ocs_range_deg;
   if(!fire&&panel.desks[seat].dim&&c[p+'lighting_flt_instr_knob']>0&&floodAngle<f.ocs_dim_inhibit_deg)
     return level*.2;
   return level;
+}
+function utilitySample(seat) {
+  // Fig 1-65 and p 1-118. This is an optical sample on the lens itself,
+  // independent of the warning-lamp test. It casts no cockpit light.
+  const p=(seat?'rear_':'')+'utility_light_',c=state.controlValues;
+  const pos=Math.round(c[p+'lens']*3);
+  const white=pos>=2,flood=(pos&1)===1;
+  const power=Math.max(c[p+'btn'],c[p+'intensity']);
+  const color=white?[1,.885,.69]:[1,.018,.004];
+  return {power,white,flood,core:color.map(x=>x*power*(flood?1.51:3.8))};
 }
 function lightingLevels(sc) {
   const c=state.controlValues;
@@ -250,9 +364,35 @@ function actuateUI(sc,id,val,legacy=false) {
   synchronisePanel(sc);
   return v;
 }
+function resetSeat(sc,seat) {
+  if(![0,1].includes(seat))throw Error('Invalid seat');
+  const pre=seat?'rear_':'front_';
+  for(const part of ['firing_trigger_','ejection_handgrip_'])
+    for(const side of ['l','r'])state.controlValues[pre+part+side]=0;
+  updateWidgets(pre+'ejection_handgrip_l');
+  synchronisePanel(sc);
+}
 function updateWidgets(id) {
   const sc=activeScene(),e=sc.panel.nodes.get(id).extras;
-  for(const name of [id,e.ocs_alias_id,e.ocs_alias_of,e.ocs_linked_control,e.ocs_branch_of,e.ocs_branch_id]) {
+  if(e.ocs_canopy_driver)for(const k of [pairedCover,...hatchKeys,...latchKeys])
+    document.querySelector('[data-cid="'+k+'"]')?.refresh?.();
+  if(id.includes('_ejection_handgrip_')){
+    for(const side of ['l','r']){
+      const trigger=(e.ocs_seat_id?'rear_':'front_')+'firing_trigger_'+side;
+      document.querySelector('[data-cid="'+trigger+'"]')?.refresh?.();
+    }
+  }
+  if(id.endsWith('oxygen_supply_lever')){
+    const other=id.replace('supply','diluter');
+    document.querySelector('[data-cid="'+other+'"]')?.refresh?.();
+  }
+  if(e.ocs_chute_stage) {
+    const pre=e.ocs_seat_id?'rear_':'';
+    for(const action of ['handle','twist','release'])
+      document.querySelector('[data-cid="'+pre+'drag_chute_'+action+'"]')?.refresh?.();
+  }
+  for(const name of [id,e.ocs_alias_id,e.ocs_alias_of,e.ocs_linked_control,e.ocs_branch_of,
+                     e.ocs_branch_id,e.ocs_coaxial]) {
     if(!name)continue;
     const row=document.querySelector('[data-cid="'+name+'"]');
     row?.refresh?.();
@@ -283,52 +423,178 @@ function controlWidget(ctrl,row,select) {
     return element;
   };
   if(node.extras.ocs_alias_of)part('ctrl-meta','Shared control · '+node.extras.ocs_alias_of);
+  if(e.ocs_inoperative)part('ctrl-meta','Inoperative · mechanical travel only');
   if(node.labels?.length===1)part('ctrl-meta',node.labels[0]);
   const show=[];
   row.refresh=()=>show.forEach(fn=>fn(state.controlValues[id]));
   const range=kind==='axis_lever'||kind==='rotary';
-  if(range) {
+  if(e.ocs_chute_stage===1||e.ocs_chute_stage===2) {
+    const cam=e.ocs_chute_stage===2,keys=part('ctrl-pills');
+    const buttons=(cam?['Return','Turn 90° CW']:['Push to stow','Pull to lock'])
+      .map((label,v)=>button(keys,label,()=>select(v)));
+    const readout=part('ctrl-meta');
+    show.push(v=>{
+      const c=state.controlValues,pre=n.station?'rear_':'';
+      const locked=cam?(c[pre+'drag_chute_handle']!==1||c[pre+'drag_chute_release']!==0):
+        c[pre+'drag_chute_twist']!==0;
+      for(const [i,b] of buttons.entries()){
+        b.disabled=locked;b.classList.toggle('active',v===i);
+      }
+      readout.textContent=cam?(locked?'Lock at first stop and release final pull':'Turn back before stowing'):
+        (locked?'Return cam before stowing':'First stop · 3¼ in');
+    });
+  } else if(range) {
     const slider=document.createElement('input');
     slider.type='range';slider.min='0';slider.max=String(stops.length?stops.length-1:100);
     slider.step='1';slider.className='ctrl-slider';
     row.appendChild(slider);
     const readout=part('ctrl-meta');
     slider.oninput=()=>select(stops.length?stops[+slider.value]:+slider.value/100);
-    if(e.ocs_spring_from!=null)slider.onchange=()=>{
-      if(state.controlValues[id]===e.ocs_spring_from)select(e.ocs_spring_rest);
-    };
+    if(e.ocs_spring_rest!=null)slider.onchange=()=>returnToRest(sc,id);
+    if(e.ocs_release_catch) {
+      const catchId=e.ocs_release_catch;
+      const release=()=>returnToRest(sc,catchId);
+      // The manual paddle squeezes as the same hand lifts the flap.
+      // Permit the two operations with one pointer and retain both IDs.
+      slider.oninput=()=>{
+        const v=+slider.value/100;
+        if(v>state.controlValues[id])actuateUI(sc,catchId,1);
+        select(v);
+      };
+      slider.onchange=slider.onblur=slider.onpointercancel=release;
+      slider.title='Squeeze and lift · manual latch mechanism only';
+    }
     show.push(v=>{
       const index=stops.length?stops.indexOf(nearest(stops,v)):-1;
       slider.value=String(stops.length?index:Math.round(v*100));
       const hint=stops.length?'Stop '+(index+1)+' of '+stops.length:'Travel '+slider.value+'%';
       readout.textContent=hint+(labels[index]?' · '+labels[index]:'');
+      if(e.ocs_hood_deg){
+        const door=v===0?'Closed':v===1?'Fully open':'Partly open';
+        readout.textContent=door+' · '+Number((v*e.ocs_hood_deg).toFixed(1))+'°';
+      }
+      if(e.ocs_release_catch)readout.textContent='Squeeze and lift · '+hint;
+      if(id.includes('_ejection_handgrip_')) {
+        slider.disabled=v===1;
+        const phase=v===1?'Locked up':v*63<=12?'First 12° · unlocking':'Raising both legbraces';
+        readout.textContent=hint+' · '+phase;
+      }
+      if(id.endsWith('stby_adi_cage_knob')) {
+        const latch=sc.panel.desks[n.station].cage;
+        slider.disabled=Boolean(latch?.locked&&!latch.held);
+        if(latch)readout.textContent=(latch.locked?'Caged':'Pulled')+' · trim held';
+      }
+      if(e.ocs_lift_id) {
+        const mark=v===0?'OFF':v===e.ocs_idle_stop?'IDLE':v===.78?'MIL':v===1?'MAX':'';
+        if(mark)readout.textContent+=' · '+mark;
+      }
     });
+    if(id.includes('_ejection_handgrip_')) {
+      const reset=button(part('ctrl-pills'),'Reset seat preview',()=>resetSeat(sc,n.station));
+      reset.title='Reset the reviewer only. The raised mechanism locks.';
+      show.push(v=>reset.disabled=v===0);
+    }
+    if(e.ocs_lift_id) {
+      const choices=part('ctrl-pills');
+      for(const [name,v] of [['IDLE',e.ocs_idle_stop],['MIL',.78],['MAX',1]])
+        button(choices,name,()=>select(v));
+      if(!n.station) {
+        const lift=button(choices,'Lift to OFF',()=>{
+          actuateUI(sc,e.ocs_lift_id,1);
+          select(0);
+          // Also make the lift accessible to a single mouse pointer.
+          setTimeout(()=>returnToRest(sc,e.ocs_lift_id),360);
+        });
+        lift.title='Raise the pilot lift and move this lever past IDLE';
+      } else part('ctrl-meta','Use the pilot lift to pass IDLE');
+    }
   } else {
     const pills=part('ctrl-pills');
     const pulse=(b,value,rest)=>{
       let timer;
       const press=()=>{clearTimeout(timer);select(value)};
-      const release=()=>{clearTimeout(timer);select(rest)};
+      const release=()=>{
+        clearTimeout(timer);
+        if(state.controlValues[id]===value)select(rest);
+      };
       b.onpointerdown=event=>{b.setPointerCapture(event.pointerId);press()};
       b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
+      b.onkeydown=event=>{
+        if(event.key!==' '&&event.key!=='Enter')return;
+        event.preventDefault();
+        if(!event.repeat)press();
+      };
+      b.onkeyup=event=>{
+        if(event.key!==' '&&event.key!=='Enter')return;
+        event.preventDefault();release();
+      };
+      b.onblur=release;
       b.onclick=event=>{if(event.detail===0){press();timer=setTimeout(release,320)}};
       b.title='Hold to actuate · release to return';
     };
     if(kind==='momentary') {
-      const b=button(pills,/pull|chute|gear_handle|pedal_adjust/.test(id)?'Pull':'Press');
-      pulse(b,1,0);
-      show.push(v=>b.classList.toggle('active',v===1));
+      const action=id==='sight_camera_load_lock'?'Hold for LOAD':
+        id==='sight_camera_test'?'Hold for test':
+        e.ocs_grip_required||id.endsWith('_hbu_squeeze')?'Squeeze':
+        e.ocs_chute_stage===3?'Hold final pull · 3¼ in':
+        /pull|chute|gear_handle|pedal_adjust|breaker_pin/.test(id)?'Pull':'Press';
+      const steps=stops.length>2?stops.slice(1):[1];
+      for(const [j,v] of steps.entries()) {
+        const b=button(pills,steps.length>1?labels[j+1]:action);
+        pulse(b,v,0);
+        if(e.ocs_grip_required)show.push(()=>{
+          b.disabled=state.controlValues[e.ocs_grip_required]!==1;
+          b.title=b.disabled?'Raise both legbraces using either handgrip':'Mechanical travel only';
+        });
+        if(e.ocs_chute_stage===3)show.push(()=>{
+          b.disabled=state.controlValues[(n.station?'rear_':'')+'drag_chute_twist']!==1;
+        });
+        show.push(x=>b.classList.toggle('active',x===v));
+      }
+      if(id.endsWith('stby_adi_pull_btn')) {
+        // The operating gesture is documented. This demonstration's
+        // angular increment and return gesture are inferred.
+        const desk=sc.panel.desks[n.station];
+        const lock=button(pills,'Pull and turn',()=>{
+          select(1);
+          const {locked,origin}=desk.cage;
+          const angle=locked ? origin : origin+(origin<.5 ? .12 : -.12);
+          actuateUI(sc,e.ocs_coaxial,angle);
+          select(0);
+        });
+        show.push(()=>{
+          const on=Boolean(desk.cage?.locked);
+          lock.textContent=on?'Pull and turn back':'Pull and turn';
+          lock.classList.toggle('active',on);
+          lock.title=on?'Inferred reverse gesture releases the cage':'Leave the knob locked out';
+        });
+      }
     } else {
       const positions=stops.length?stops:[0,1];
       const names=labels.length===positions.length?labels:
+        /^(rear_)?gear_handle$/.test(id)?['Down','Up']:
+        /^(rear_)?flap_lever$/.test(id)?['Full','Thumb','Emer up']:
         kind==='guard'?['Closed','Open']:
         kind==='indicator_lamp'?(/oxygen_flow_indicator$/.test(id)?['Black','White']:['Off','Lit']):
-        positions.length===3?['0','Center','1']:['Off / 0','On / 1'];
+        positions.length===3?['0','Center','1']:['Off','On'];
       for(const [j,value] of positions.entries()) {
         const b=button(pills,names[j]);
         if(e.ocs_spring_rest!=null&&value!==e.ocs_spring_rest&&
            (e.ocs_spring_from==null||e.ocs_spring_from===value))pulse(b,value,e.ocs_spring_rest);
-        else b.onclick=()=>select(value);
+        else if(e.ocs_unlock_mm!=null) {
+          // A single pointer can lift and move the same locking toggle.
+          b.title='Pull, move to '+names[j]+', then release the cap';
+          b.onclick=()=>{
+            const pull=e.ocs_coaxial,lift=state.controlValues[pull]===0;
+            if(lift)actuateUI(sc,pull,1);
+            select(value);
+            if(lift)setTimeout(()=>returnToRest(sc,pull),360);
+          };
+        } else b.onclick=()=>select(value);
+        if(id.endsWith('oxygen_diluter_lever')&&value===0)show.push(()=>{
+          b.disabled=!state.controlValues[id.replace('diluter','supply')];
+          b.title=b.disabled?'Supply OFF holds this lever at 100% oxygen':'Normal dilution';
+        });
         show.push(v=>b.classList.toggle('active',v===value));
       }
     }
@@ -353,6 +619,8 @@ function demoPanel(sc,key) {
   const lamps=(...ids)=>ids.forEach(id=>commandLamp(sc,id,1));
   for(const [seat,p] of [[0,''],[1,'rear_']]) {
     if(key==='turn'||key==='dim') {
+      set(p+'oxygen_supply_lever',1);
+      set(p+'oxygen_diluter_lever',0);
       const patch={airspeed_kt:435,mach:.82,set_speed_kt:342,max_speed_kt:656,
         pitch_deg:12,standby_pitch_deg:12,bank_deg:38,standby_bank_deg:38,
         altitude_ft:25480,baro_inhg:30.16,vertical_fpm:2650,heading_deg:62,course_deg:48,
@@ -366,6 +634,7 @@ function demoPanel(sc,key) {
         radar_video:.96,radar_cursor:.27,radar_tilt:38,radar_pitch:.28,radar_x:.25,radar_y:.54};
       if(!seat)Object.assign(patch,{magnetic_deg:62,cabin_ft:8450,rwr_bearing_deg:333,
         rwr_video:1,rwr_radius:.65,rwr_symbol:2,reticle_mils:83,no_film:0,
+        camera_film_ft:37,camera_motor_deg:132,
         chaff_count:17,flare_count:12});
       assignReadings(sc,seat,patch);
       for(const [i,n] of (seat?[0,8,5,4,1]:[1,2,2,8,3]).entries())
@@ -418,7 +687,7 @@ function cameraChooser() {
   bar.id='camera-filter';
   const input=document.createElement('input');
   input.type='search';
-  input.placeholder='Find a camera';
+  input.placeholder='Search views or camera IDs';
   input.setAttribute('aria-label',input.placeholder);
   bar.appendChild(input);
   const count=document.createElement('span');
@@ -485,6 +754,7 @@ function prepareDemos() {
   document.getElementById('btn-reset-controls').addEventListener('click',()=>markSample('trim'));
   window.ocsInstruments=Object.freeze({
     demo,
+    resetSeat:seat=>resetSeat(sc,seat),
     ranges:seat=>structuredClone(panel.desks[seat].ranges),
     read:seat=>({...panel.desks[seat].values}),
     set:(seat,data)=>{assignReadings(sc,seat,data);markSample();synchronisePanel(sc)},
@@ -495,7 +765,9 @@ function prepareDemos() {
     indexer:(seat,key)=>indexerSample(sc,seat,key),
     lamp:(id,v)=>{commandLamp(sc,id,v);updateWidgets(id);state.dirty=true},
     level:id=>lampLevel(sc,id),
+    utility:seat=>utilitySample(seat),
     controls:()=>Object.fromEntries([...panel.nodes].map(([id,n])=>[id,structuredClone(n.extras)])),
     pose:id=>[...panel.nodes.get(panel.nodes.get(id).extras.ocs_alias_of||id).worldMat],
+    canopy:()=>Object.fromEntries(sc.nodes.filter(n=>n.hinge).map(n=>[n.name,[...n.worldMat]])),
   });
 }

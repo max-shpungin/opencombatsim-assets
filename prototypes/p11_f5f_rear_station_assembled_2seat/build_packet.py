@@ -11,14 +11,69 @@ import subprocess
 import sys
 from PIL import Image, ImageStat
 
+from exact_png import compact_png
+
 sys.dont_write_bytecode = True
 from views import VIEWS, PAIRS, PANEL_DETAILS, INSTRUMENTS, ENCLOSURE, POLISH, VR_DETAILS
-from views import lean_views, enclosure_views
+from views import lean_views, enclosure_views, TANDEM, HATCH_POSES
 HERE = Path(__file__).resolve().parent
 OUT = HERE/'_renders'
 ROOT = HERE.parents[1]
 TARGET = HERE/'review_packet.html'
 BUILDER = ROOT/'tools/asset_review/build_review_packet.py'
+
+
+def hatch_evidence(report):
+    """Check occupied frames and prove the empty crank macro independently."""
+    from PIL import ImageChops
+    from hood_audit import crank_projection
+    from instrument_audit import Export
+
+    study = report['hatch_study']
+    frames = study['captures']
+    assert frames.keys()=={k+'_'+label for label,_,_,keys in HATCH_POSES for k in keys.split()}
+    assert len(frames)>=29
+    model = Export((HERE/'f5f_2seat.glb').read_bytes(),read_art=False)
+    checked = json.loads((OUT/'instruments.json').read_bytes())
+    proof = study['crank'] = crank_projection(model,checked)
+    assert proof['triangles']==len(model.tri)
+    path = {p['deg']:p for p in proof['path']}
+    proof['changes'] = {}
+    for engine in ('web','ue'):
+        def gray(name):
+            with Image.open(OUT/f'{engine}_{name}.png') as im:
+                assert im.size==(1200,800)
+                return im.convert('L')
+
+        for name,shot in frames.items():
+            file = OUT/f'{engine}_{name}.png'
+            pic = gray(name)
+            shot[engine+'_sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()
+            if name=='crank_head_open' and engine=='web':
+                # Negative control. The mechanism has left this fixed lens
+                # completely. Every pixel must equal the studio background.
+                # Require contrast of the actual motion in this very lens.
+                with Image.open(file) as raw:
+                    assert raw.convert('RGB').getextrema()==((9,9),(14,14),(20,20))
+                pic = ImageChops.difference(pic,gray('crank_head_fore_open'))
+            assert ImageStat.Stat(pic).stddev[0]>5,(engine,name)
+
+        # Test the recorded joint in both projections, including the wider
+        # image after lift and the stationary pin with only the front open.
+        for a,b,angle,view in (
+            ('crank_head','crank_head_open',0,'macro'),
+            ('crank_head_fore_open','crank_head_open',0,'macro'),
+            ('aft_rocker','aft_rocker_open',0,'arm'),
+            ('aft_rocker_part','aft_rocker',19,'arm'),
+            ('aft_rocker_aft_open','aft_rocker',38,'arm'),
+            ('aft_rocker_open','aft_rocker',38,'arm')
+        ):
+            x,y = map(round,path[angle][view])
+            delta = ImageChops.difference(gray(a),gray(b))
+            spread = ImageStat.Stat(delta).stddev[0]
+            count = sum(delta.crop((x-10,y-10,x+11,y+11)).histogram()[6:])
+            assert spread>5 and count>=220,(engine,a,b,spread,count)
+            proof['changes'][engine+'_'+a] = dict(pixels=count,contrast=spread)
 
 
 def evidence():
@@ -31,7 +86,26 @@ def evidence():
     assert len(report['bindings'])==len({v['ocs_control_id'] for v in report['bindings'].values()})
     assert report['engine'].startswith('5.9') and not report['errors'], report['errors'][:4]
     assert 'OCS_HUD' in report['combiner_materials'].values()
-    assert len(report['normal_maps'])==7
+    assert len(report['normal_maps'])==8
+    # Each chute cam is both a slider follower and a bound twist axis.
+    # Count and verify both roles without duplicating a physical part.
+    follower = report['followers']
+    driven = follower.keys() & report['bindings'].keys()
+    assert driven == {'DragChute_Cam','Rear_DragChute_Cam'}
+    assert len(follower.keys()-driven)==13 and len(follower)==15
+    for name in driven:
+        link = follower[name]
+        prefix = 'rear_' if name.startswith('Rear_') else ''
+        assert link==report['bindings'][name]
+        assert link['ocs_chute_stage']==2
+        assert link['ocs_control_id']==prefix+'drag_chute_twist'
+        assert link['ocs_slide_driver']==prefix+'drag_chute_handle'
+    assert sum('ocs_slide_driver' in follower[k] for k in follower.keys()-driven)==8
+    assert sum('ocs_grip_driver' in follower[k] for k in follower.keys()-driven)==2
+    assert sum('ocs_canopy_law' in e for e in report['followers'].values())==3
+    assert sum('ocs_canopy_law' in e for e in report['bindings'].values())==3
+    optics = json.loads((OUT/'mirror_geometry.json').read_bytes())
+    assert optics['sha256']==report['sha256']
     assert all(m['flip_green'] and not m['srgb'] for m in report['normal_maps'].values())
     for key,eye in [('Shell_Front',[0,0,0]),('Shell_Rear',[-143,0,13])]:
         assert all(abs(a-b)<.001 for a,b in zip(report['design_eye_uu'][key],eye))
@@ -46,15 +120,26 @@ def evidence():
             im = Image.open(path).convert('RGB')
             assert im.size==(1200,800) and ImageStat.Stat(im.convert('L')).stddev[0]>5
             png = path.read_bytes()
-            if key in PAIRS:
-                pairs.setdefault(key,[]).append('data:image/png;base64,'+base64.b64encode(png).decode())
             row[engine] = dict(png_sha256=hashlib.sha256(png).hexdigest())
+            if key in PAIRS:
+                packed = compact_png(png)
+                row[engine].update(embedded_sha256=hashlib.sha256(packed).hexdigest(),
+                                   png_bytes=len(png), embedded_bytes=len(packed))
+                pairs.setdefault(key,[]).append('data:image/png;base64,'+base64.b64encode(packed).decode())
             if engine=='ue' and key in ('pilot','wso'):
-                # Both design eyes frame the mirror glass near the upper
-                # corners. Sample inside the reflective faces, away from rims.
+                # Use first-hit GLB pixels, with a two-pixel inset on all
+                # edges. Keep the same design eyes and luminance threshold.
                 gray = im.convert('L')
-                mirrors = [round(ImageStat.Stat(gray.crop((x,45,x+32,105))).mean[0],2)
-                           for x in (14,1154)]
+                mirrors = []
+                rows = optics['projected'][key]
+                assert len(rows)==2
+                for mask in rows:
+                    total,count = 0,0
+                    for y,x0,x1 in mask['runs']:
+                        total += sum(gray.crop((x0,y,x1,y+1)).tobytes())
+                        count += x1-x0
+                    assert count==mask['samples'] and count>=32*60
+                    mirrors.append(round(total/count,2))
                 row[engine]['mirror_luminance'] = mirrors
                 assert min(mirrors)>65,(key,mirrors)
             if key=='groove':
@@ -63,10 +148,14 @@ def evidence():
                             for y in (410,425)]
                 row[engine].update(upper=high,lower=low)
                 assert low-high>10,(engine,high,low)
-    report['mirror_sampling'] = dict(left_x=14,right_x=1154,y=45,width=32,height=60)
+    report['mirror_sampling'] = {
+        key:[dict(visible=s['visible'],samples=s['samples']) for s in rows]
+        for key,rows in optics['projected'].items()}
+    report['mirror_geometry'] = optics['mirrors']
+    hatch_evidence(report)
     report['groove_sampling'] = dict(x=586,width=28,height=6,upper_y=410,lower_y=425)
     report['key_light_direction_gltf'] = [0.46,0.84,0.32]
-    report['capture_format'] = 'Original 1200 x 800 PNG pairs embedded in the offline packet'
+    report['capture_format'] = 'Losslessly repacked original 1200 x 800 PNG pairs with source and embedded hashes'
     report['concavity'] = 'Both lower inner edges brighter than upper edges under the same key. See groove luminance.'
     report['control_count'] = len(report['bindings'])
     report['verified_fields'] = report['interaction_fields']
@@ -76,7 +165,43 @@ def evidence():
     assert set(report['instrument_seats'].values())=={0,1}
     panel = json.loads((OUT/'instrument_clearance.json').read_bytes())
     checked = json.loads((OUT/'instruments.json').read_bytes())
+    motion = json.loads((OUT/'motion_audit.json').read_bytes())
     assert panel['sha256']==checked['sha256']==report['sha256']
+    assert motion['sha256']==report['sha256'] and not motion['hits']
+    sight = json.loads((OUT/'sight_camera.json').read_bytes())
+    assert sight['sha256']==report['sha256']
+    assert len(sight['ledges'])==8 and set(sight['bow'])=={'L','R'}
+    assert not any(q['holes'] or q['overlap'] for q in sight['ledges'].values())
+    assert not any(q['internal_faces'] or q['missing_skin'] for q in sight['bow'].values())
+    assert motion['camera_motion']['sight_camera_load_lock']['poses']>=65
+    assert motion['camera_motion']['sight_camera_f_stop']['poses']>=129
+    assert motion['camera_motion']['sight_camera_test']['poses']>=31
+    assert motion['camera_motion']['sight_camera_overrun']['poses']>=271
+    assert motion['camera_motion']['sight_camera_fps']['poses']>=33
+    assert len(sight['raised'])==8
+    assert not any(q['holes'] or q['overlap'] for q in sight['raised'].values())
+    assert len(checked['camera']['drive'])==25 and len(checked['camera']['feet'])==13
+    assert len(checked['camera']['shutter'])==5
+    report['camera_indications'] = checked['camera']
+    report['sight_and_wall_sections'] = sight
+    drivers = motion['per_control']
+    assert set(drivers).isdisjoint(motion['indicators'])
+    assert set(drivers)|set(motion['indicators'])==set(checked['shafts'])
+    assert set(motion['aliases'])==set(checked['aliases'])
+    assert len(drivers)==motion['drivers']>=341
+    assert len(motion['hotas'])==56 and len(motion['air'])==8
+    assert motion['hood_fit'].keys()==motion['hood_poses'].keys()=={
+        'front_canopy_clamshell','rear_canopy_clamshell','tandem_canopy'}
+    assert len(motion['switches'])>=81 and len(motion['chute_guides'])==6
+    for k,r in drivers.items():
+        assert r['measured']==len(checked['shafts'][k]['frames'])>=2,k
+        assert r['installed'] and r['pairs'] and not r['hits'],k
+    for name in ('pairs','combinations','bvh'):
+        assert sum(r[name] for r in drivers.values())==2*motion[name]
+    report['physical_controls'] = {k:motion[k] for k in ('per_control','aliases','indicators',
+        'drivers','actual','samples','pairs','combinations','bvh','hits','hotas','air','seats',
+        'trim','switches','rotaries','chute_guides','stems','close_bearings','deck','hood_poses','hood_fit',
+        'camera_motion')}
     assert checked['controls']==report['control_count']
     assert checked['mechanisms']==mechanism_count>=175
     assert not panel['errors'] and sum(panel['poses'].values())==panel['total']>=34941
@@ -88,6 +213,15 @@ def evidence():
     assert len(checked['oxygen'])==32
     assert checked['selection'].keys()==checked['nestedSurfaces'].keys()
     assert len(checked['selection'])>=23 and min(q['pixels'] for q in checked['selection'].values())>0
+    shared=checked['linkedSelection']
+    assert { (q['id'],q['part']) for q in shared }=={
+        ('fuel_auto_balance_pull_btn','fuel_auto_balance_sw'),
+        ('select_jett_pull_btn','select_jett_sw'),
+        ('tandem_canopy','front_canopy_clamshell'),
+        ('tandem_canopy','rear_canopy_clamshell'),
+        *((p+'drag_chute_'+stage,p+'drag_chute_release')
+            for p in ('','rear_') for stage in ('handle','twist'))}
+    assert len(shared)==8 and all(0<q['matched']<=q['pixels'] for q in shared)
     assert len(panel['sightlines'])==10
     assert all(r['rays']>0 and not r['hidden'] for r in panel['sightlines'].values())
     report['instrument_audit'] = dict(
@@ -99,6 +233,7 @@ def evidence():
         gain_controls=checked['gains'],pitch_trim=checked['pitch'],rails=panel['standby'],
         range_flags=panel['range_flags'],course_windows=checked['nav'],
         oxygen_marks=checked['oxygen'],sightlines=panel['sightlines'],selection=checked['selection'],
+        linked_selection=shared,
         actuations=checked['commands'],legacy_stops=checked['legacy'],indexers=checked['indexers'])
     report['clearance'] = json.loads((OUT/'clearance.json').read_bytes())
     assert not report['clearance']['unintended'] and report['clearance']['total']>=2947
@@ -120,10 +255,11 @@ def evidence():
 
 MOTION = """
           const id = cid.replace(/^(front|rear)_/, "");
-          const local = /^(stick_|trim_|radar_search|weapon_release|pitch_damper_cutoff|nosewheel_steering)/.test(id);
+          const local = nd.extras.ocs_axis_frame==="glTF" ||
+            /^(stick_|trim_|radar_search|weapon_release|pitch_damper_cutoff|nosewheel_steering)/.test(id);
           const ai = (local ? "xyz" : "xzy").indexOf(axis);
           const sign = !local && axis==="y" ? -1 : 1;
-          if (nd.extras.ocs_alias_of) {
+          if (nd.extras.ocs_alias_of || nd.hinge) {
             // Only the concentric child applies the common shaft's motion.
           } else if (nd.gate) {
             const i=nd.stops.indexOf(nearest(nd.stops,val));
@@ -138,8 +274,9 @@ MOTION = """
           } else if (nd.extras.ocs_travel_m) {
             t = t.map((v,i)=>v+val*nd.extras.ocs_travel_m[i]);
           } else if (id==="flap_thumb_switch") {
-            t[2] -= (val-1)*.0042;
-            t[1] -= (val-1)*.00122;
+            const y=(val-.5)*nd.extras.ocs_travel_mm*.001;
+            t[2]-=y;
+            t[1]+=Math.tan(radian*nd.extras.ocs_rail_deg)*y;
           } else if (kind==="momentary" && nd.extras.ocs_travel_mm) {
             const frame = mat4FromTRS([0,0,0],q,[1,1,1]);
             for(let j=0;j<3;++j) t[j] += frame[ai*4+j]*sign*val*nd.extras.ocs_travel_mm*.001;
@@ -153,6 +290,20 @@ MOTION = """
                     || (kind==="toggle_2pos" && axis==="x")) f*=-1;
             q=quatMul(q,quatFromAxisAngle("xyz"[ai],sign*f*rangeDeg*Math.PI/180));
           }
+        }
+        if(nd.hinge) {
+          const s=nd.extras.ocs_canopy_driver;
+          const theta=state.controlValues[s]*nd.limitDeg*radian;
+          const angle=hoodAngle(nd.hinge,theta);
+          q=quatMul(q,quatFromAxisAngle("x",angle));
+        }
+        if(nd.extras?.ocs_slide_driver)
+          t[2]+=state.controlValues[nd.extras.ocs_slide_driver]*nd.extras.ocs_draw_mm*.001;
+        if(nd.extras?.ocs_grip_driver) {
+          const e=nd.extras,lock=e.ocs_unlock_deg;
+          const degrees=63*state.controlValues[e.ocs_grip_driver];
+          const angle=Math.max(0,(degrees-lock)/(63-lock))*e.ocs_rise_deg*radian;
+          q=quatMul(q,quatFromAxisAngle("x",angle));
         }
         if(nd.instrument)q=positionInstrument(nd,t,q);
 
@@ -176,6 +327,8 @@ CHECK_TRAVEL = """
     const panel = seat === "front_" ? "" : seat;
     checkStroke(seat+"stick_pitch_roll", [0,.265,0], 2, -.045, 0);
     checkStroke(seat+"stick_roll", [0,.265,0], 0, .05);
+    checkStroke(panel+"speed_brake_switch", [.023,0,0], 2, -.0023);
+    checkStroke(panel+"flap_thumb_switch", [0,0,0], 2, -.00419);
     for(const side of ["l","r"]) {
       checkStroke(seat+"throttle_"+side, [0,.09,0], 2, -.04);
       checkStroke(seat+"rudder_pedal_"+side,[0,.078,0],2,-.020);
@@ -198,59 +351,7 @@ LOOK = """
     state.orbitPitch = Math.asin(d[1]/state.orbitDist);
     state.orbitYaw = Math.atan2(d[0],d[2]);
 """
-STYLE = """
-  .app {grid-template-columns:minmax(0,1fr)}
-  .app * {scrollbar-color:#3d5367 #0d141c;scrollbar-width:thin}
-  .toolbar {max-height:46%;overflow:auto;flex-shrink:0}
-  .tool-group {min-width:0;max-width:100%}
-  .viewport-hud {max-width:calc(42% - 18px);overflow-wrap:anywhere}
-  .viewport-help {max-width:calc(58% - 18px);white-space:normal}
-  #grp-camera,#camera-filter {flex-basis:100%;display:flex;gap:4px;flex-wrap:wrap;border:0;
-    align-content:start;align-items:center;justify-content:flex-start}
-  #grp-camera {max-height:clamp(78px,13vh,133px);overflow:auto;overscroll-behavior:contain}
-  #grp-camera .pill,#camera-filter .pill {padding:4px 8px;font-size:11px}
-  #grp-camera .pill[hidden] {display:none}
-  #camera-filter input {width:170px;min-width:0;border-radius:5px;padding:4px 8px;
-    color:inherit;background:#0c131b;border:1px solid #29394c;font:inherit;font-size:11px}
-  #camera-filter span {font-size:11px;color:#95a9b9;margin-left:5px}
-  .samples {margin-bottom:9px}
-  .samples .ctrl-meta {margin-bottom:6px}
-  #grp-lod,[data-tab=audio] {display:none}
-  .tab-bar {grid-template-columns:1fr 1fr 1fr}
-  .ctrl-id {font-size:12px;overflow-wrap:anywhere}
-  .ctrl-row {padding:10px}
-  .ctrl-head,.toolbar,.tool-group,.large-actions {flex-wrap:wrap}
-  .ctrl-slider {accent-color:var(--emerald-bright)}
-  .ctrl-meta {font-size:11px}
-  .ctrl-id {max-width:100%;min-width:0;white-space:normal}
-  .ctrl-meta {overflow-wrap:anywhere;white-space:normal}
-  .ctrl-slider {width:100%;min-width:0}
-  .ctrl-row, .ctrl-head, .ctrl-pills {min-width:0;max-width:100%}
-  #pair img {object-fit:contain}
-  @media(max-width:1080px) {
-    .header-meta,.viewport-help,.tool-label,#hud-metrics,#ftr-build {display:none}
-    #grp-camera {max-height:82px;overflow:auto}
-    .toolbar {gap:5px;padding:5px}
-    .tool-group {border:0;padding:0}
-    .workspace {grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr)}
-  }
-  @media(max-width:960px) {
-    .workspace {grid-template-columns:minmax(0,1fr);grid-template-rows:62% 38%}
-    .viewport-hud {display:none}
-    #grp-camera {max-height:56px}
-    #camera-filter span {display:none}
-  }
-  @media(max-width:550px) {
-    header {padding:0 8px}
-    #hdr-class {display:none}
-    .brand {gap:6px}
-    .toolbar .pill,#grp-camera .pill,#camera-filter .pill {padding:4px 6px}
-    #camera-filter input {width:100%}
-    .app {grid-template-rows:40px minmax(0,1fr) 25px}
-    .tab-body {padding:8px}
-    #pair.split {grid-template-columns:1fr;grid-template-rows:1fr 1fr}
-  }
-"""
+STYLE = (HERE/'review_styles.css').read_text('utf8')
 
 
 def build(pairs, cyan=False):
@@ -266,7 +367,7 @@ def build(pairs, cyan=False):
         i = page.index(start)
         change(page[i:page.index(end,i)],text)
 
-    # Keep all eight source PNGs intact. Compress only the GLB in transit.
+    # Capture files stay intact. Store their lossless equivalents and a gzipped GLB.
     mesh = (HERE/'f5f_2seat.glb').read_bytes()
     contract = json.loads((OUT/'geometry.json').read_bytes())
     assert contract['sha256']==hashlib.sha256(mesh).hexdigest()
@@ -287,10 +388,13 @@ def build(pairs, cyan=False):
         (OUT/'enclosure_views.json').write_text(json.dumps(
             dict(sha256=contract['sha256'], poses=enclosure_views()),indent=2))
         page = re.sub(r'gl\.clearColor\([^)]+\);','gl.clearColor(0,1,1,1);',page)
+    camera_path = OUT/('cyan_cameras.json' if cyan else 'cameras.json')
+    camera_path.write_text(json.dumps(dict(sha256=contract['sha256'],
+        fov={k:row[3] for k,row in cameras.items()},openings=HATCH_POSES),indent=1),'utf8')
     def category(key):
         if key in INSTRUMENTS:
             return 'Instruments'
-        if key in ENCLOSURE or key.startswith('lean_'):
+        if key in ENCLOSURE or key in TANDEM or key.startswith('lean_'):
             return 'Enclosure'
         if key in VR_DETAILS:
             return 'VR'
@@ -322,7 +426,7 @@ def build(pairs, cyan=False):
     span('  function makeDisplayTexture(', '  function createSolidTexture(',
          (HERE/'instruments.js').read_text('utf8')+'\n'+(HERE/'renderer.js').read_text('utf8')+'\n')
     span('    const meshes = (doc.meshes', '    const nodes = (doc.nodes',
-         '    const streams = buildStreams(doc,bin,materials,'+json.dumps(contract['closed'])+');\n'
+         '    const streams = buildStreams(doc,bin,materials,'+json.dumps(contract['closed'] + contract.get('sealed', []))+');\n'
          '    const meshes = streams.meshes;\n')
     change('    return scene;','    scene.batches=makeBatches(scene,streams);\n    return scene;')
     change('  uniform mat4 u_model;', '''  layout(location=4) in mat4 u_model;
@@ -341,6 +445,15 @@ def build(pairs, cyan=False):
   uniform vec2 u_span;\n'''+(HERE/'instrument_shader.glsl').read_text('utf8'))
     change('    vec3 emis = u_emissive;', '''    vec3 emis = u_emissive;
     if (v_instrument.z > .5) emis+=phosphor(v_instrument.xy,v_instrument.z,baseTexLin.g);
+    else if (v_instrument.z < -1.5) {
+      // Utility lamp, expressed in radii on the installed lens. Vary the
+      // spot width without changing cockpit illumination or signaling.
+      float rr=dot(v_instrument.xy,v_instrument.xy);
+      bool flood=v_instrument.z < -2.5;
+      float beam=flood ? 1.+.48*exp(-6.*rr)-.73*rr :
+                         .027+1.64*exp(-15.*rr)+.08*exp(-2.4*rr);
+      emis*=beam*(.71+1.03*baseTexLin.g);
+    }
     else if (v_instrument.z < -.5) {
       // Printed lenses transmit more at the engraved legends. The dark
       // lands still pick up a small amount of diffuse internal scatter.
@@ -350,7 +463,10 @@ def build(pairs, cyan=False):
     }''')
     change('max(u_base_color.rgb, vec3(0.0)) * baseTexLin',
            '(v_response.x < 0. ? -v_response.xyz : max(u_base_color.rgb, vec3(0.0))) * baseTexLin')
-    change('    if (u_shade_mode == 3) {','''    if (u_shade_mode >= 4) {
+    change('    if (u_shade_mode == 3) {','''    // A clipped, subpixel facet can interpolate an undefined depth on
+    // some multisample rasterizers. It cannot win a finite depth test.
+    if (isnan(gl_FragCoord.z)) discard;
+    if (u_shade_mode >= 4) {
       out_color = vec4(vec3(u_shade_mode == 4 ? 1.0 : 0.),1.);
       return;
     }
@@ -423,6 +539,8 @@ def build(pairs, cyan=False):
       select:id=>{state.selectedControlId=id},
       surfaces:()=>Object.fromEntries([...b.selection].map(([id,ids])=>[id,[...ids]])),
       control:id=>state.controlValues[id],
+      physical:id=>[...sc.panel.nodes.get(id).worldMat],
+      component:name=>[...sc.nodes.find(n=>n.name===name).worldMat],
       upload:(pixels,width,height)=>sc.screen.upload(pixels,width,height),
       indicators:()=>b.indicators.map(item=>({id:item.control,seat:item.node.station,
         box:[...worldBounds(item)],material:item.p.material.name,on:item.on,off:item.off})),
@@ -433,31 +551,21 @@ def build(pairs, cyan=False):
   function defaultControlValue(ctrl)''')
     change('Triangles: ${sc.totalTris} | Primitives: ${sc.primCount}',
            '${sc.stats?.triangles??sc.totalTris} triangles · ${sc.stats?.calls??sc.primCount} draws')
-    change('    const fk = state.controlFilterKind;', '''    if (state.station!=null && ctrl.seat_id!==state.station) return false;
-    const fk = state.controlFilterKind;''')
-    change('    bar.appendChild(search);','''    bar.appendChild(search);
-    const seats=document.createElement("div");
-    seats.className="ctrl-pills";
-    for(const [number,title] of [[null,"Both seats"],[0,"Pilot"],[1,"Instructor"]]){
-      const button=document.createElement("button");
-      button.className="pill"+((state.station??null)===number?" active":"");
-      button.dataset.station=String(number);
-      button.textContent=title;
-      button.onclick=()=>{
-        state.station=number;
-        for(const b of seats.children)b.classList.toggle("active",b===button);
-        renderControlsPanel();
-      };
-      seats.appendChild(button);
-    }
-    bar.appendChild(seats);''')
-    change('const axisTxt = ctrl.axis ?', 'const axisTxt = ctrl.axis && ctrl.range_deg ?')
-    change('? ["OFF", "LIT"]', '? (/oxygen_flow_indicator$/.test(ctrl.control_id) ? ["BLACK","WHITE"] : ["OFF","LIT"])')
-    change('    if (q && !String(ctrl.control_id', '    if (q && !String(ctrl.control_id).replaceAll("_"," ").includes(q) && !String(ctrl.control_id')
-    change('Seat 1 · WSO / RIO','Seat 1 · Instructor')
-    span('        if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") {\n          const sl =',
-         '        host.appendChild(row);',
-         '        controlWidget(ctrl,row,selectControl);\n')
+    # UI and framing checks are tied to this export. Keep all camera
+    # transforms, live controls and comparison pairs in the offline file.
+    guide_data = (HERE/'review_areas.json').read_bytes()
+    guide = json.loads(guide_data)
+    survey = json.loads((OUT/'review_routes.json').read_bytes())
+    assert survey['sha256']==contract['sha256']
+    assert survey['poses']==hashlib.sha256(json.dumps(VIEWS).encode()).hexdigest()
+    assert survey['guide']==hashlib.sha256(guide_data).hexdigest()
+    guide.update(routes=survey['routes'],sha=survey['sha256'])
+    nav = '  const reviewGuide='+json.dumps(guide,separators=(',',':'))+';\n'
+    nav += (HERE/'review_navigation.js').read_text('utf8')+'\n'
+    span('  function controlFilterMatches(', '  document.getElementById("btn-reset-controls")', nav)
+    change('addEventListener("click", () => applyCameraPreset("hero"));',
+           'addEventListener("click", () => applyCameraPreset(state.camPreset));')
+    change('    if (dialog && dialog.open) return;', '    if (document.querySelector("dialog[open]")) return;')
     change('    state.flight = {};\n    updateSceneWorldMatrices(activeScene());',
            '    state.flight = {};\n    resetPanel(activeScene());\n    updateSceneWorldMatrices(activeScene());')
     change('  applyCameraPreset("hero");\n  renderControlsFilter',

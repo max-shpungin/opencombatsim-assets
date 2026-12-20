@@ -17,17 +17,20 @@ from verify_eyes import DATUM, IPDS, X, scene
 from views import VIEWS
 
 
-def parallel(tri):
-    """Find same-facing coplanar patches, including separate parts of one node.
+def parallel(tri, reverse=False):
+    """Find overlaps, including an optional second pass for opposing normals.
 
     Millimetres. Quantised plane buckets are only a broad-phase heuristic.
-    This complements the exact canopy contact tests. Opposing backing faces
-    and shared edge contact aren't visible fighting surfaces.
+    This complements the exact canopy contact tests. Opposing faces can both render on
+    double-sided parts. A boundary shared only along an edge is allowed.
     """
     n = np.cross(tri[:,1]-tri[:,0], tri[:,2]-tri[:,0])
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1.e-12)
     centre = tri.mean(1)
     key = np.rint(np.column_stack([n*2000, (centre*n).sum(1)*30])).astype("i4")
+    if reverse:
+        major = np.argmax(abs(n),axis=1)
+        key *= np.where(n[np.arange(len(n)),major] < 0,-1,1)[:,None]
     order = np.lexsort(key.T)
     k = key[order]
     starts = np.r_[0, np.flatnonzero((k[:-1]!=k[1:]).any(1))+1, len(order)]
@@ -66,10 +69,19 @@ def parallel(tri):
         if not len(i):
             continue
         ok = near(i,j) & near(j,i)
+        if reverse:
+            ok &= (n[i]*n[j]).sum(1)<0
         i, j = i[ok], j[ok]
         depth = np.minimum(intervals(i,j),intervals(j,i))
         for k in np.flatnonzero(depth>.003):
             yield int(i[k]), int(j[k]), float(depth[k]), n[i[k]]
+
+
+def both_orders(tri):
+    for i,j,w,n in parallel(tri):
+        yield i,j,w,n,False
+    for i,j,w,n in parallel(tri,reverse=True):
+        yield i,j,w,n,True
 
 
 def sample(x, y, normal):
@@ -153,9 +165,10 @@ def inspect(path):
     result = dict(sha256=hashlib.sha256(raw).hexdigest(), observers=len(views),
                   triangles=len(tri), candidates=0, exposed=[],
                   occlusion=sightlines(raw,tri,owners,solid,opaque))
-    for i,j,width,normal in parallel(tri):
-        result["candidates"] += 1
-        point = sample(tri[i],tri[j],normal)
+    result["opposed_candidates"] = 0
+    for i,j,width,normal,reverse in both_orders(tri):
+        result["opposed_candidates" if reverse else "candidates"] += 1
+        point = sample(tri[i],tri[j,::-1] if reverse else tri[j],normal)
         visible = []
         for name,origin,axis,limit in views:
             ray = point-origin
@@ -164,7 +177,7 @@ def inspect(path):
             if ray.length>.01 and solid.ray_cast(origin,ray,ray.length-.01)[2] is None:
                 visible.append(name)
         if visible:
-            result["exposed"].append(dict(triangles=[i,j], owners=[owners[i],owners[j]],
+            result["exposed"].append(dict(triangles=[i,j], opposing=reverse, owners=[owners[i],owners[j]],
                 point_mm=[round(c,4) for c in point], width_mm=round(width,4), seen_by=visible))
     result["exposed"].sort(key=lambda r: -r["width_mm"])
     return result
@@ -182,4 +195,7 @@ if __name__=="__main__":
     print("Controls",len(data["occlusion"]),"hidden at both 64 mm design eyes",
           [k for k,blocked in data["occlusion"].items() if {"-32,0,0","32,0,0"} <= blocked.keys()])
     print("Coplanar candidates",data["candidates"],"potentially visible",len(data["exposed"]))
+    print("Opposing candidates",data["opposed_candidates"])
     print(Counter(" / ".join(row["owners"]) for row in data["exposed"]))
+    if folder==HERE:
+        assert not data["exposed"],data["exposed"][:4]

@@ -12,7 +12,8 @@ from mathutils.bvhtree import BVHTree
 def body(obj):
     while obj:
         if (('ocs_control_id' in obj and obj.get('ocs_control_kind')!='indicator_lamp')
-                or 'ocs_instrument' in obj or 'Needle_' in obj.name):
+                or 'ocs_canopy_law' in obj or 'ocs_instrument' in obj or 'ocs_slide_driver' in obj
+                or 'ocs_grip_driver' in obj or 'Needle_' in obj.name):
             return obj
         obj = obj.parent
 
@@ -21,8 +22,52 @@ def protected(obj):
     # Keep the entire upholstery and frame, narrow panel recesses and
     # inspection wells. Sight lines into these can be nearly tangential.
     return obj.name.removeprefix('Rear_').startswith((
-        'EjectionSeat_', 'Console_', 'PressureReturn_', 'landing_gear_subpanel',
+        'EjectionSeat_', 'SuitLead_', 'Console_', 'PressureReturn_', 'landing_gear_subpanel',
         'flap_thumb_switch', 'flap_position_window_bezel', 'Generators and oxygen', 'oxygen'))
+
+
+def flap_bearing(a,b,c):
+    """Preserve both ends of both shutter journals inside the fixed casting.
+
+    The bore is a working face, even behind the lever and its black seals.
+    These triangles have already joined the local stationary batch.
+    """
+    if abs(a.x+404.5)>4.03:
+        return False
+    for y,z in ((322.,-469.),(-1108.,-339.)):
+        if (abs(a.y-y)<6.90 and abs(a.z-z)<6.90 and
+            all(2.80<abs(p.x+404.5)<4.03 and
+                5.79**2<(p.y-y)**2+(p.z-z)**2<6.90**2 for p in (a,b,c))):
+            return True
+    return False
+
+
+def elevation_shaft(a,b,c):
+    """Keep the whole fixed pin inside the radar hand controller."""
+    if abs(a.x+395.)>5.23:
+        return False
+    for y,z in ((219.7595,-473.878),(-1210.2405,-343.878)):
+        if all(abs(p.x+395.)<5.23 and 1.90**2<
+               (p.y-y)**2+(p.z-z)**2<1.92**2 for p in (a,b,c)):
+            return True
+    return False
+
+
+def switch_ridge(a,b,c):
+    """Keep the two long bevels that touch the left switch-pocket liner.
+
+    The metal shoes have a narrow crown. The shell can hide both facets
+    from all normal head positions, leaving only a point at one end.
+    """
+    if not -448.51<=a.x<=-448.25:
+        return False
+    pts=(a,b,c)
+    if not all(-448.51<=p.x<=-448.25 for p in pts):
+        return False
+    for y,z in ((356.,-461.08),(477.,-461.08),(-1004.,-331.08)):
+        if all(abs(p.y-y)<42.5 and abs(p.z-z)<4.1 for p in pts):
+            return True
+    return False
 
 
 def buried(group):
@@ -48,6 +93,9 @@ def buried(group):
         if key[0] in intact or key in keep:
             continue
         p,q,r = xyz[a],xyz[b],xyz[c]
+        if flap_bearing(p,q,r) or elevation_shaft(p,q,r) or switch_ridge(p,q,r):
+            keep.add(key)
+            continue
         n = (q-p).cross(r-p).normalized()
         center = (p+q+r)/3
         shift = n*.003

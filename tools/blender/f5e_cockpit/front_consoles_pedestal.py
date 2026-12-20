@@ -60,7 +60,7 @@ def press(obj, key, sound="pushbutton_momentary", travel=-1.8):
     return bind(obj, key, "momentary", "z", 0, "0.0,1.0", sound)
 
 
-def configure_p02(scratch, preset):
+def configure_p02(scratch, preset, tandem=False):
     """Use a private instance so presets never mutate P-02 or shared builders."""
     spec = spec_from_file_location("front_console_p02", P02)
     g = module_from_spec(spec)
@@ -74,6 +74,13 @@ def configure_p02(scratch, preset):
             super().bake(ink, grain * .31)
     g.Tile = Enamel
     (g.GEAR, g.FLAP, g.FACES, g.GRIP, g.GATE, g.SCALE, g.HEAD, g.BEZEL) = g.bake_plates()
+    if tandem:
+        from .hardware_finish import get
+        g.HARDWARE=get(g.SCRATCH)
+        from .f2_power import legends
+        from .f2_gear import finish
+        legends(g)
+        finish(g)
     g.INK = g.plain("Quadrant and gear legends", (1, 1, 1), 1, 1)
     map_atlas(g, "Quadrant")
     for attr, code in dict(TUB="FS_36231_DARK_GULL_GRAY", SATIN="FS_37038_INSIGNIA_FLAT_BLACK",
@@ -135,7 +142,8 @@ def assembly_tessellation(g):
         if name not in mounted:
             return original_turn(parent,name,center,profile,mat,basis,min(n,sides),bore,tooth,tile)
         if name in ("Dzus","Recessed screw"):
-            profile = [profile[0],profile[-1]]
+            from .fasteners import crown
+            return crown(g,parent,name,center,profile[0][0],profile[-1][1],basis)
         if name=="Round collar":
             profile = [profile[0],profile[-3],profile[-2],profile[-1]]
         count = min(n,sides)
@@ -307,53 +315,14 @@ def installed_gear_wheel(g,gear):
     for obj in list(arm.children)+list(lamp.children):
         if obj.type=='MESH' and obj.data.materials[0] in (g.AMBER,g.HONEY,g.NICKEL,g.RUBY):
             bpy.data.objects.remove(obj,do_unlink=True)
-    # Preserve the full pitch of the engraved PRESS TO TEST arc. Develop
-    # the unmarked lower half into the remaining margin, without the old
-    # clamp that collapsed both end sectors to lines in UV space.
-    for ring in gear.children_recursive:
-        if not ring.name.startswith("Press ring"):
-            continue
-        mesh = ring.data
-        layer = mesh.uv_layers.active
-        for loop in mesh.loops:
-            v = mesh.vertices[loop.vertex_index].co/MM
-            span = g.atan2(v.x,v.z)*9.55
-            if abs(span)>10:
-                span = (1 if span>0 else -1)*(10+(abs(span)-10)*.22)
-            layer.data[loop.index].uv = g.BEZEL.uv(9.55-g.hypot(v.x,v.z),span)
-    dims = g.STD['lamps_knobs_grips']['ms25165_landing_gear_wheel_knob']
-    radius = dims['wheel_outer_diameter_mm']/2
-    half = dims['wheel_thickness_mm']/2
-    hub = dims['hub_recess_diameter_mm']/2
-    count = 2*dims['tread_rib_count']
-    # Different arc sections for the tread crests, valleys, rolled shoulders
-    # and rim. No blended surface crosses a second rib on the way to the lamp.
-    section = [(-half,hub,0),(-half,13.75,0),(-5.25,17.35,.33),
-               (-3.8,radius,.60),(3.8,radius,.60),(5.25,17.35,.33),
-               (half,13.75,0),(half,hub,0)]
-    verts = [(x,(r-d*(i%2))*cos(i*g.tau/count),(r-d*(i%2))*sin(i*g.tau/count))
-             for x,r,d in section for i in range(count)]
-    wheel = g.mesh_part(arm,'Tread and cheeks',center,verts,g.strip_faces(count,len(section),True),
-                        g.AMBER,smooth=True)
-    for f in wheel.data.polygons:
-        f.use_smooth = 1<=f.index//count<=5
-    acrylic = g.shader(g.AMBER).inputs
-    acrylic['Base Color'].default_value = (.151,.129,.089,1)
-    acrylic['Roughness'].default_value = .245
-    acrylic['Alpha'].default_value = .31
-    g.AMBER.use_backface_culling = True
-    # Full axle out to the countersunk screw lands. The small radial relief
-    # between the bore and axle allows for the different section counts.
-    g.turn(arm,'Knob axle',center,[(6.9,-7.5),(7.8,-7.1),(7.8,-6.9),(hub-.05,-6.9),
-           (hub-.05,6.9),(7.8,6.9),(7.8,7.1),(6.9,7.5)],g.NICKEL,g.SIDE,16)
-    ruby = g.shader(g.RUBY).inputs
-    ruby['Base Color'].default_value = (.051,.007,.004,1)
-    ruby['Emission Strength'].default_value = 0
-    g.turn(lamp,'Ruby diffuser',g.ZERO,[(15,-3),(15,3),(12,4.15),(hub,4.15),
-           (hub,-4.15),(12,-4.15)],g.RUBY,g.SIDE,20,True)
+    # The knurl and engraved PRESS TO TEST annulus share one seat
+    # profile in f2_gear. Keep full pitch and split the unmarked seam.
+    from .f2_gear import indicators, wheel
+    indicators(g,gear)
+    wheel(g,arm,lamp,center)
 
 
-def build_quadrant(g):
+def build_quadrant(g,power_check=None):
     gear, window, power = [g.pivot(name, None, Vector(pos)/MM) for name, pos in ORIGINS.items()]
     g.gear_assembly(gear)
     if g.tandem:
@@ -363,7 +332,10 @@ def build_quadrant(g):
         face.location.y = MAIN_PANEL_Y_M-gear.location.y-thickness
         carrier = next(o for o in face.children if o.name=="Gull gray carrier")
         bpy.data.objects.remove(carrier,do_unlink=True)
-        open_mounting_face(next(o for o in face.children if o.name=="Notched acrylic"))
+        acrylic=next(o for o in face.children if o.name=="Notched acrylic")
+        open_mounting_face(acrylic)
+        from .f2_gear import mortise
+        mortise(g,face,acrylic)
         installed_window(g,window)
         from . import DESIGN_EYE_REAR_M
         from .front_main_panel import F2_FLAP_CENTER
@@ -373,8 +345,15 @@ def build_quadrant(g):
         aft.location += Vector(DESIGN_EYE_REAR_M)
     else:
         g.flap_window(window)
-    g.quadrant(power)
-    g.grips(power)
+    if g.tandem:
+        from . import f2_power
+        f2_power.quadrant(g,power)
+        f2_power.grips(g,power)
+        if power_check:
+            power_check(g,power)
+    else:
+        g.quadrant(power)
+        g.grips(power)
     grip_buttons = {
         "ThrottleLeft_MissileUncageSw": ("missile_uncage_switch", "x", 1.8),
         "ThrottleRight_ChaffFlareBtn": ("chaff_flare_release_button", "x", -1.8),
@@ -463,6 +442,11 @@ class Atlas:
                                wheels=[3836,3200,4096,4096,8.0],
                                button=[0,3560,336,4096,9.0],
                                small=[336,3560,738,4096,8.0])
+        if g.tandem and self.name=='Console':
+            # The installed AJ5s have their own full-resolution hardware
+            # map. Spend this strip on the lower FUEL SHUTOFF extension.
+            self.slot=None
+            return
         self.slot = self.tile("lower", 12, 12, (86, 89, 93), .38, .68)
         s = self.slot
         s.relief_cut(np.maximum(abs(s.x)-3.7, abs(s.z)-.7), .95, .56)
@@ -493,7 +477,9 @@ class Atlas:
             bs = self.g.shader(lens)
             bs.inputs["Emission Color"].default_value = (*light, 1)
             bs.inputs["Emission Strength"].default_value = .002
-            obj.data.materials[1] = lens
+            slot = 0 if len(obj.data.materials)==1 else 1
+            assert obj.data.materials[slot]==self.g.INK
+            obj.data.materials[slot] = lens
             if self.g.tandem:
                 obj["ocs_lens_material"] = lens.name
 
@@ -516,8 +502,23 @@ class Panel:
             studs = [(i*(w/2-6), j*(h/2-6)) for i in (-1, 1) for j in (-1, 1)]
         else:
             w, h, studs = ms25212_panel_dimensions_mm(units)
+            if g.tandem:
+                from .fasteners import occupied
+                studs=occupied(g,units,studs)
         self.w, self.h = w, h
-        self.t = t = atlas.tile(strip, w, h, (110, 118, 121) if light else g.BLACK)
+        self.wells={}
+        self.section_name=name
+        self.section=None
+        if g.tandem:
+            from .f2_vertical import BORDERS, STUDS
+            self.section=BORDERS.get(name)
+            if self.section:
+                fasteners=STUDS[name]
+        if g.tandem:
+            from . import f2_console as console
+        case=g.tandem and name in ('Map case','Rear_Map case')
+        stock=console.stock(self,units) if case else h
+        self.t = t = atlas.tile(strip,w,stock,(110,118,121) if light else g.BLACK)
         self.face = face = build_mil_dtl_7788_lightplate(name+" plate", w, h, (0, 0, -.0055),
                                              face_material=g.TUB if light else g.SATIN,
                                              backplate_material=g.TUB, parent=self.root)
@@ -528,20 +529,32 @@ class Panel:
         for poly in face.data.polygons:
             if poly.normal.z > .999 and poly.center.z > .005:
                 poly.material_index = 3
-        g.project(face, lambda f, v: t.uv(v.x, v.y) if f.material_index == 3 else None)
+        if case:
+            console.press_chart(self)
+        else:
+            g.project(face, lambda f, v: t.uv(v.x, v.y) if f.material_index == 3 else None)
+        if g.tandem and name in ('Throttle apron','Rear throttle apron'):
+            console.mitre(face,1)
         for x, y in studs if fasteners is None else fasteners:
             a = 19*x+7*y
             g.turn(self.root, "Dzus", (x, y, -.14), [(4.75, 0), (4.7, .7), (4.1, 1.29)],
                    g.INK, twist(a), 8, tile=atlas.slot)
-            self.seat(x, y, 4.7)
+            if g.tandem:
+                from .fasteners import grommet
+                grommet(self,x,y)
+            else:
+                self.seat(x, y, 4.7)
         # A broken bright edge where paint has rubbed off on the exposed bevel.
-        d = np.minimum(w/2-abs(t.x), h/2-abs(t.z))
+        d = np.minimum(w/2-abs(t.x), stock/2-abs(t.z))
         wear = (d > 1.95) & (d < 2.3) & (np.sin(t.x*.46+t.z*.15) > .71)
         t.color[wear & (g.RNG.random(d.shape) < .42)] = (133, 131, 119)
         self.metal = wear & (t.color[:, :, 0] == 133)
 
     def finish(self):
         t = self.t
+        if self.wells or self.section:
+            from .switch_hardware import fitted_plate
+            fitted_plate(self)
         t.mask[:] = np.round(t.mask*8)/8
         t.ao[:] = np.round(t.ao*16)/16
         t.bake(ink=(22, 24, 28) if self.light else self.g.WHITE, grain=0)
@@ -598,18 +611,23 @@ class Panel:
         g = self.g
         self.seat(x, y, 7.8)
         sw = g.STD["switches_mil_s_3950"]["ms24523_bat_toggle"]
-        h = 4.2
-        r = sw["hex_nut_across_flats_mm"] / 3**.5
-        nut = g.turn(self.root, "Hex nut", (x, y, 0), [(r, 0), (r, 1.56), (r-.56, 2.0)],
-                     g.GRAPHITE, n=6)
-        for face in nut.data.polygons:
-            face.use_smooth = False
-        g.turn(self.root, "Round collar", (x, y, 2), [(5.95, 0), (5.95, .75), (5.62, .92),
-               (5.95, 1.1), (5.95, 1.85), (5.56, 2.2), (3.1, 2.2)], g.STEEL, n=16)
-        self.ring(x, y, 8.36, .43)
-        rest = 0 if key else angle
-        bat = g.turn(self.root, "Bat", (x, y, h), [(1.8, -.6), (2.78, 14.3), (3.05, 16), (1.89, 17.26)],
-                     tip or g.STEEL, Matrix.Rotation(radians(rest), 3, "X"), 10)
+        if g.tandem:
+            from . import switch_hardware as hardware
+            hardware.collar(self,x,y,key)
+            bat=hardware.bat(self,x,y,key,tip)
+        else:
+            r = sw["hex_nut_across_flats_mm"] / 3**.5
+            nut = g.turn(self.root, "Hex nut", (x, y, 0), [(r, 0), (r, 1.56), (r-.56, 2.0)],
+                         g.GRAPHITE, n=6)
+            for face in nut.data.polygons:
+                face.use_smooth = False
+            g.turn(self.root, "Round collar", (x, y, 2), [(5.95, 0), (5.95, .75), (5.62, .92),
+                   (5.95, 1.1), (5.95, 1.85), (5.56, 2.2), (3.1, 2.2)], g.STEEL, n=16)
+            rest = 0 if key else angle
+            bat = g.turn(self.root, "Bat", (x, y, 4.2), [(1.8, -.6), (2.78, 14.3), (3.05, 16), (1.89, 17.26)],
+                         tip or g.STEEL, Matrix.Rotation(radians(rest), 3, "X"), 10)
+        if not g.tandem:
+            self.ring(x, y, 8.36, .43)
         if key:
             if key in SPEC:
                 row = SPEC[key]
@@ -626,16 +644,19 @@ class Panel:
         """Seat a 2 mm steel pin flush in two rounded hinge ears."""
         g = self.g
         height = hinge[2]
+        if g.tandem:
+            from .switch_hardware import seated_hinge
+            return seated_hinge(g,self.root,hinge,w)
         radius, half_pin, n = 1.0, w/2 + 2.4, 9
         # Use the exposed shaft between the moving cheeks. The concealed
         # portions terminate in steel end faces sharing the ear's rim.
-        span = w/2+.22 if g.tandem else w/2-wall
+        span = w/2-wall
         g.turn(self.root, "Hinge shaft", hinge, [(radius, -span), (radius, span)], g.STEEL, g.SIDE, n)
         arc = [(2.65*cos(a), 2.65*sin(a)) for a in np.linspace(0, radians(180), n-2)]
         outline = [(2.65, -height), *arc, (-2.65, -height)]
         ring = [(radius*cos(a), radius*sin(a)) for a in (radians(360*i/n) for i in range(-2, n-2))]
         for side in (-1, 1):
-            seat = w/2+.18 if g.tandem else w/2
+            seat = w/2
             verts = [(side*x, y, z) for x, points in
                      ((seat, outline), (half_pin, outline), (half_pin, ring)) for y, z in points]
             ear = g.mesh_part(self.root, "Hinge ear", hinge, verts, g.strip_faces(n, 3), g.DARK)
@@ -652,10 +673,17 @@ class Panel:
         w, length, high, wall, pin = (spec[k] for k in
             ("channel_width_mm", "channel_length_mm", "channel_height_closed_mm",
              "wall_thickness_mm", "hinge_pin_offset_z_mm"))
+        if g.tandem:
+            self.wells[x,y]=key
         switch = self.toggle(x, y, key=switch, three=three)
         hinge = (x, y+length/2-3, pin)
         part = bind(g.pivot(key, self.root, hinge), key, "guard", "x", -spec["open_angle_deg"],
                     "0.0,1.0", "guard_cover_flip")
+        if g.tandem:
+            from . import switch_hardware as hardware
+            hardware.channel(g,part,w,wall,length,high,pin,arrow,hazard)
+            self.guard_hinge(hinge,w,wall)
+            return switch
         # The 14.29 mm nut is wider across corners than the inside of
         # the channel. Leave clearance over the 2 mm mounting flange.
         low, top, end = 2.2-pin, high-pin, 3-length
@@ -710,6 +738,9 @@ class Panel:
             bind(parent, key, "rotary", "z", span, stops or "0.0,1.0",
                  "rotary_detent" if stops else "rotary_smooth")
             x = y = 0
+        if g.tandem:
+            from .rotary_hardware import moulded
+            return moulded(self,parent,(x,y,0),twist(angle),r,True,mat==g.CAP,key)
         if mat is None:
             if not hasattr(self, "bar_paint"):
                 self.bar_paint = g.plain("Satin gray casting", (.204, .212, .222), .345, .26)
@@ -791,6 +822,10 @@ class Panel:
                                     z + blend*(z-22)*(crown-1)))*MM)
             rings.append(ring)
         enamel = g.plain("Palm casting enamel", (.012, .0135, .016), .44, .17)
+        if g.tandem:
+            from . import f2_palm
+            return f2_palm.install(g,ctrl,bind,rings,stations,bevel_start,len(well),
+                                   enamel,face_center,bevel,wheel,wheel_radius)
         palm = loft_station_profiles("Palm housing", rings, subd_levels=0 if g.tandem else 1, material=enamel, parent=ctrl)
         g.project(palm)
 
@@ -905,6 +940,9 @@ class Panel:
                 bind(parent, key, "rotary", "z", span, stops or "0.0,1.0",
                      "rotary_detent" if stops else "rotary_smooth")
             x = y = 0
+        if g.tandem:
+            from .rotary_hardware import moulded
+            return moulded(self,parent,(x,y,0),twist(angle),r,False,mat==g.CAP,key)
         paint = mat or g.TUB
         size = r/11.43
         g.turn(parent, "Skirt", (x, y, 0), [(r, 0), (r, 5*size), (.8*r, 7*size), (.73*r, 11*size)],
@@ -1070,6 +1108,9 @@ def oxygen_rocker(p, center, paint, width, arm, reach):
 
 def oxygen_regulator(p, console):
     g = p.g
+    if g.tandem:
+        from .f2_regulator import panel
+        return panel(p,console)
     p.label("OXYGEN REGULATOR", -18, 34, 3.9)
     p.label("PRESSURE DEMAND", -18, 27, 2.75)
     p.gauge(26, 15, 18, "PSI")
@@ -1141,21 +1182,29 @@ def breakers(p, title, rows, cols):
 
 def consoles(atlas):
     g = atlas.g
+    if g.tandem:
+        from . import breaker_bank as bank, f2_console as console
     pitch = g.STD["panels_dzus_ms25212"]["ms25212_type_i"]["dzus_vertical_pitch_mm"]
     deck = THROTTLE_QUADRANT_ORIGIN_M[2]/MM-75.4
     rail_top = CONSOLE_TOP_Z_M/MM
     front = THROTTLE_QUADRANT_ORIGIN_M[1]/MM + (11+4)*pitch
-    length = 78*pitch
+    length = (92 if g.tandem else 78)*pitch
     width = CONSOLE_RAIL_WIDTH_M/MM
     for side, x in (("left", CONSOLE_LEFT_X_M), ("right", CONSOLE_RIGHT_X_M)):
-        base = g.pivot("Console_"+side, None, (x/MM, front-length/2, rail_top))
-        section = [(-width/2, -2.5), (-width/2, -55), (-width/2+12, -76),
-                   (width/2-12, -76), (width/2, -57), (width/2, -2.5)]
-        well = g.plate(base, "Console well", (0, 0, 0), section, length, g.TUB, 2, g.FRONT)
-        for sign in (-1, 1):
-            g.block(base, "Rolled rail", (sign*(width/2-2), 0, -5), (6, length, 10), g.DARK, 1)
-            g.block(base, "Return", (sign*width/2, 0, -27), (1.6, length-14, 15), g.TUB, .45)
-        y = front
+        extra = console.ADDED*pitch if g.tandem and side=='right' else 0.
+        y = front+extra
+        if g.tandem and side=='left':
+            base = g.pivot('Console_left',None,(x/MM,0,0))
+            console.port_carrier(g,base)
+        else:
+            span = length+extra
+            base = g.pivot("Console_"+side, None, (x/MM, y-span/2, rail_top))
+            section = [(-width/2, -2.5), (-width/2, -55), (-width/2+12, -76),
+                       (width/2-12, -76), (width/2, -57), (width/2, -2.5)]
+            well = g.plate(base, "Console well", (0, 0, 0), section, span, g.TUB, 2, g.FRONT)
+            for sign in (-1, 1):
+                g.block(base, "Rolled rail", (sign*(width/2-2), 0, -5), (6, span, 10), g.DARK, 1)
+                g.block(base, "Return", (sign*width/2, 0, -27), (1.6, span-14, 15), g.TUB, .45)
 
         def next_panel(name, units, light=False):
             nonlocal y
@@ -1163,12 +1212,16 @@ def consoles(atlas):
             return Panel(atlas, side, name, (x/MM, y+units*pitch/2, deck), units, light=light)
 
         if side == "left":
-            p = next_panel("Forward stowage", 4, True)
-            p.box(0, 0, 1, 109, 30, 2, g.DARK, .95)
-            p.box(0, 0, 2.4, 105, 27, 2, g.TUB, .85)
-            p.box(0, -5, 4, 23, 7, 3, g.NICKEL, 1)
-            p.finish()
-            y -= 23*pitch  # mounting tray, original P-02 half-pitch offset
+            if g.tandem:
+                console.stowage(g,atlas,x/MM)
+                y -= (4+console.POWER)*pitch
+            else:
+                p = next_panel("Forward stowage", 4, True)
+                p.box(0, 0, 1, 109, 30, 2, g.DARK, .95)
+                p.box(0, 0, 2.4, 105, 27, 2, g.TUB, .85)
+                p.box(0, -5, 4, 23, 7, 3, g.NICKEL, 1)
+                p.finish()
+                y -= 23*pitch  # mounting tray, original P-02 half-pitch offset
             if g.tandem:
                 next_panel("Throttle apron",3,True).finish()
                 f2.maneuver(atlas)
@@ -1239,7 +1292,10 @@ def consoles(atlas):
             p.button(0, 3, 9, g.BONE, key="anti_g_test_btn")
             p.label("ANTI-G TEST", 0, -17)
             p.finish()
-            breakers(next_panel("Left breakers", 10), "28 VOLT DC", 3, 5)
+            if g.tandem:
+                y=bank.console(g,'port_dc',x/MM,y)
+            else:
+                breakers(next_panel("Left breakers", 10), "28 VOLT DC", 3, 5)
         else:
             oxygen_regulator(next_panel("Oxygen regulator", 9), well)
             if g.tandem:
@@ -1320,18 +1376,21 @@ def consoles(atlas):
                     p.label(label, u, v-20, 3.1)
                 p.line(21, -74, 21, 63)
                 p.finish()
-            p = next_panel("Map case", 13, True)
-            for u in (-52, 52):
-                p.box(u, 0, 2, 6, 108, 5, g.TUB, 1.7)
-            p.box(0, 22, 1.1, 70, 54, 2.2, g.DARK, .8)
-            p.box(0, 22, 2.3, 64, 48, 2, g.TUB, .8)
-            p.box(0, 3, 5, 28, 5, 6, g.GRAPHITE, .95)
-            p.label("MAP CASE", 0, -26, 7)
-            p.label("NO STEP", 0, -46, 5)
-            p.finish()
-            if not g.tandem:
+            if g.tandem:
+                bank.map_case(next_panel("Map case",16+console.ADDED,True))
+                y=bank.console(g,'star_ac',x/MM,y)
+            else:
+                p = next_panel("Map case", 13, True)
+                for u in (-52, 52):
+                    p.box(u, 0, 2, 6, 108, 5, g.TUB, 1.7)
+                p.box(0, 22, 1.1, 70, 54, 2.2, g.DARK, .8)
+                p.box(0, 22, 2.3, 64, 48, 2, g.TUB, .8)
+                p.box(0, 3, 5, 28, 5, 6, g.GRAPHITE, .95)
+                p.label("MAP CASE", 0, -26, 7)
+                p.label("NO STEP", 0, -46, 5)
+                p.finish()
                 next_panel("Service cover", 3, True).finish()
-            breakers(next_panel("Right breakers", 8), "115 / 200 V AC", 2, 4)
+                breakers(next_panel("Right breakers", 8), "115 / 200 V AC", 2, 4)
         assert abs(front-y-length) < .001
 
 
@@ -1348,6 +1407,9 @@ def inlet(p,x,y):
 
 def canopy_pull(p,atlas,x,y,key,scale=1):
     g = p.g
+    if g.tandem:
+        from .f2_emergency import canopy
+        return canopy(p,atlas,x,y,key)
     p.seat(x,y,12.5)
     g.turn(p.root, "Canopy pull bezel", (x,y,0),
            [(12.5,0),(12.5,3.7),(11.8,4.8),(9.8,4.8),(8.8,3.5),(8.8,1.6)],
@@ -1372,6 +1434,30 @@ def canopy_pull(p,atlas,x,y,key,scale=1):
     bar.rotation_euler.z = radians(-13)
 
 
+def vertical_stock(g, shell, side, *, pilot=False):
+    """The instructor uses the same blank, without the pilot LG bore."""
+    contour = [(74, -1), (435, -1), (435, -202), (364, -225),
+               (278, -208), (278, -137), (255, -112), (74, -112)]
+    if g.tandem:
+        contour[0]=(75.15,-1)
+        contour[-1]=(75.15,-112)
+        # Rounded outboard corner of each leg aperture, Figs 1-7,
+        # 1-8 and 1-19. Both tangents meet the original straight runs.
+        contour[-2:-2] = [(255+23*cos(radians(a)),-137+25*sin(radians(a)))
+                          for a in range(15,90,15)]
+    if g.tandem and side<0:
+        # Back the longer FUEL SHUTOFF plate even at its two
+        # outboard corners. Overlap the apron return in depth.
+        contour[2:5]=[(435,-218.2),(424,-223),(356,-225),
+                      (285,-223),(278,-217.6)]
+    casting=g.plate(shell, "Gull gray casting", (0, 0, 0), [(side*x, v) for x, v in contour],
+            22, g.TUB, 2.2, g.FRONT)
+    if g.tandem and pilot and side<0:
+        from .f2_emergency import gear_seat
+        gear_seat(casting)
+    g.screw(shell, (side*352, 7, -213), g.FRONT)
+
+
 def vertical_panels(atlas):
     g = atlas.g
     # Seat vertical panels 18 mm aft of MAIN_PANEL_Y_M so lower fuel-shutoff guards
@@ -1380,12 +1466,8 @@ def vertical_panels(atlas):
     z = MAIN_PANEL_BOTTOM_Z_M/MM
     # Stepped carrier cheeks leave open foot wells either side of the pedestal.
     for side in (-1, 1):
-        contour = [(74, -1), (435, -1), (435, -202), (364, -225),
-                   (278, -208), (278, -137), (255, -112), (74, -112)]
         shell = g.pivot("Vertical carrier "+("L" if side < 0 else "R"), None, (0, y+16, z))
-        g.plate(shell, "Gull gray casting", (0, 0, 0), [(side*x, v) for x, v in contour],
-                22, g.TUB, 2.2, g.FRONT)
-        g.screw(shell, (side*352, 7, -213), g.FRONT)
+        vertical_stock(g,shell,side,pilot=True)
     p = Panel(atlas, "upper", "Left vertical", (-239, y, z-55), 0, size=(326, 106), tilt=90)
     if g.tandem:
         f2.armament(p)
@@ -1441,7 +1523,9 @@ def vertical_panels(atlas):
             p.label("OFF", u, -40, 2.05)
         p.label("ARMT POSITION SELECT", -9, -47, 2.65)
         p.finish()
-    p = Panel(atlas, "lower", "Engine start", (-349, y, z-158.5), 0, size=(140, 99), tilt=90)
+    extra=5 if g.tandem else 0
+    p = Panel(atlas, "lower", "Engine start", (-349, y, z-158.5-extra), 0,
+              size=(140, 99+2*extra), tilt=90)
     if g.tandem:
         f2.engine_start(p)
     else:
@@ -1501,6 +1585,8 @@ def vertical_panels(atlas):
         p.finish()
     p = Panel(atlas, "lower", "Generators and oxygen", (349, y, z-158.5), 0, size=(140, 99), tilt=90)
     if g.tandem:
+        from .f2_air import oxygen_base
+        oxygen_base(p,False)
         f2.generator_switches(p)
     else:
         p.toggle(-38, 18, key="batt_master_sw")
@@ -1512,15 +1598,25 @@ def vertical_panels(atlas):
     radius = dial["panel_cutout_diameter_mm"]/2
     assert np.hypot(43-19,29+19)-radius-18 >= 5
     p.gauge(19,-19,radius,"LOX")
-    inlet(p,43,29)
+    if not g.tandem:
+        inlet(p,43,29)
     p.finish()
+
+
+# F-2 installation. This visual fit preserves the P-09 part origin,
+# pitch and rail size. With both vertical carriers at Y=682, the top of
+# ARC-164 reaches Y=682.63 and the two cheek faces meet the upper inside
+# corners of the openings in the pilot and instructor views (Figs 1-7/8).
+F2_RACK_ADVANCE_MM = 100.
 
 
 def pedestal_frame(g, *, rear=False):
     origin = Vector(PEDESTAL_ORIGIN_M)/MM
     local = Matrix.Rotation(radians(76), 3, "X")
     # The sloping radio rack bears on a folded plinth between the heel pans.
-    frame = g.pivot("Rear_Pedestal frame" if rear else "Pedestal frame", None, (0, 0, 0))
+    travel=F2_RACK_ADVANCE_MM if g.tandem else 0.
+    reach=707 if g.tandem else 708
+    frame = g.pivot("Rear_Pedestal frame" if rear else "Pedestal frame", None, (0, travel, 0))
     # Follow the face normal in rack coordinates, with the first land
     # 9 mm behind the rail. The lower return carries load to the heel pan.
     def skirt_edge(z):
@@ -1528,10 +1624,29 @@ def pedestal_frame(g, *, rear=False):
     for sign in (-1,1):
         g.plate(frame,"Rack skirt",(sign*69,0,0),
                 [(504,-852),(504,-758),(skirt_edge(-740),-740),
-                 (skirt_edge(-403),-403),(708,-403),(708,-852)],4,g.TUB,1,g.SIDE)
-        g.block(frame,"Foot flange",(sign*76,606,-849),(14,211,9),g.DARK,1)
-    g.block(frame,"Floor boot",(0,558,-801),(132,105,106),g.TUB,3)
-    if rear:
+                 (skirt_edge(-403),-403),(reach,-403),(reach,-852)],4,g.TUB,1,g.SIDE)
+        if g.tandem:
+            g.block(frame,"Foot flange",(sign*76,602.5,-848.75),(14,204,8.5),g.DARK,1)
+        else:
+            g.block(frame,"Foot flange",(sign*76,606,-849),(14,211,9),g.DARK,1)
+    base=105 if g.tandem else 106
+    g.block(frame,"Floor boot",(0,558,-748-base/2),(132,105,base),g.TUB,3)
+    if g.tandem:
+        # A short folded angle directly below the main panel. The long
+        # overhanging saddle in the single-seat mockup would pass through
+        # both the beam and the carrier here. Follow the 76 degree case.
+        profile = [(582.74,-404.26),(582.24,-403.3),(582.24,-399.1),(583.5,-398),
+                   (615.4,-398),(618,-399.2),(618,-412.94),(596,-407.45)]
+        g.plate(frame,"Rack cap" if rear else "Upper saddle",(0,0,0),
+                profile,149.1,g.SATIN,.28,g.SIDE)
+        if not rear:
+            # Return under the flat of the scope, stopping before the
+            # lower main panel. No hard contact with the adjustment knobs.
+            g.plate(frame,"Scope collar",(0,0,0),
+                    [(565.3,-397.2),(566.7,-395),(570,-395),(592,-396.4),
+                     (597,-397.4),(597,-398),(582,-398),(567,-398.1)],
+                    134,g.CAP,.16,g.SIDE)
+    elif rear:
         # The offset repeater has no centreline eyebrow. Close the rack
         # immediately behind the rail, below the vertical carrier lip.
         g.plate(frame,"Rack cap",(0,0,0),
@@ -1554,14 +1669,20 @@ def pedestal_frame(g, *, rear=False):
 def pedestal(atlas):
     g = atlas.g
     origin = Vector(PEDESTAL_ORIGIN_M)/MM
+    if g.tandem:
+        origin.y += F2_RACK_ADVANCE_MM
     angle = 76
     local = Matrix.Rotation(radians(angle), 3, "X")
     top = (MAIN_PANEL_BOTTOM_Z_M/MM-origin.z-1)/local.col[1].z
+    if g.tandem:
+        # Seat the rack 5.25 mm below the upper lip. The full 105 degree chart
+        # clears the video knob even at its maximum turning radius.
+        top -= 5.25/local.col[1].z
     pitch = g.STD["panels_dzus_ms25212"]["ms25212_type_i"]["dzus_vertical_pitch_mm"]
     support = g.pivot("Center pedestal", None, origin)
     support.rotation_euler.x = radians(angle)
     height = 37*pitch
-    g.block(support, "Pedestal body", (0, top-height/2, -55), (146, height, 95.8), g.TUB, 3)
+    backing=g.block(support, "Pedestal body", (0, top-height/2, -55), (146, height, 95.8), g.TUB, 3)
     for u in (-73.4, 73.4):
         g.block(support, "Pedestal rail", (u, top-height/2, -7), (2.3, height, 13), g.DARK, .84)
     pedestal_frame(g)
@@ -1657,11 +1778,15 @@ def pedestal(atlas):
         p.finish()
     p = row("Rudder adjustment", 5, True)
     p.label("RUDDER PEDAL ADJ", 0, 15, 3.6)
-    p.box(0, -2, 1.1, 78, 22, 2.2, g.DARK, 1)
-    p.box(0, -2, 2.3, 73, 18, .4, g.VOID, .18)
     pull = press(g.pivot("Rudder pull", p.root, (0, -2, 0)),
                  "rudder_pedal_adjust", "axis_mechanical", 10)
-    g.turn(pull, "Stem", (0, 0, 0), [(4.6, -9), (4.6, 12), (7, 15)], g.STEEL, n=12)
+    if g.tandem:
+        from .f2_emergency import pedal_adjuster
+        pedal_adjuster(p,pull,backing,y+5*pitch/2-2-(top-height/2))
+    else:
+        p.box(0, -2, 1.1, 78, 22, 2.2, g.DARK, 1)
+        p.box(0, -2, 2.3, 73, 18, .4, g.VOID, .18)
+        g.turn(pull, "Stem", (0, 0, 0), [(4.6, -9), (4.6, 12), (7, 15)], g.STEEL, n=12)
     # Radiused end caps and a shallow finger scallop on either side of the boss.
     rings = [[Vector((x, r*cos(a), 17+offset+.77*r*sin(a)))*MM
               for a in np.arange(12)*np.pi/6] for x,r,offset in
@@ -1670,11 +1795,14 @@ def pedestal(atlas):
     loft_station_profiles("Cast T pull", rings, parent=pull, material=g.CAP, subd_levels=0 if g.tandem else 1)
     p.finish()
     p = row("Pedestal breakers",10)
-    breakers(p,"28 VOLT DC",4,3)
     if g.tandem:
+        from .breaker_bank import fitted_pedestal
+        fitted_pedestal(p)
         p = Panel(atlas,'correction','Rear_Card_sleeves',p.root.location/MM,10,tilt=angle)
         f2.correction_cards(p)
         f2.aft(p)
+    else:
+        breakers(p,"28 VOLT DC",4,3)
     assert abs(y-top+height) < .001
 
 
@@ -1748,16 +1876,16 @@ def batch_fixed(g, required):
     print(f"Preserved {len(controls)} complete pivot transforms and {len(required)} mating surfaces.")
 
 
-def build_front_consoles_pedestal(scratch, parent=None, preset="assembly", tandem=None):
+def build_front_consoles_pedestal(scratch, parent=None, preset="assembly", tandem=None, power_check=None):
     """Add this module to an existing cockpit, preserving the caller's scene."""
     window = bpy.context.window
     destination = window.scene
     workspace = bpy.data.scenes.new("P09 build")
     window.scene = workspace
     try:
-        g = configure_p02(scratch, preset)
+        g = configure_p02(scratch, preset, bool(tandem))
         g.tandem = bool(tandem)
-        count = build_quadrant(g)
+        count = build_quadrant(g,power_check)
         if preset == "assembly" and not tandem:
             assert 20000 <= count <= 25000, count
         g.QUADRANT_INK = g.INK

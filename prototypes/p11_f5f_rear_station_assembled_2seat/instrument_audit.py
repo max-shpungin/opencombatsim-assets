@@ -33,12 +33,13 @@ class Part:
     faces: np.ndarray
     opaque: bool
     drive: str
+    normals: np.ndarray | None = None
 
 
 class Export:
     """Extract the actual position, index and texture streams from the GLB."""
 
-    def __init__(self, data, read_art=True):
+    def __init__(self, data, read_art=True, *, extra_art=()):
         self.hash = sha256(data).hexdigest()
         size = struct.unpack_from('<I', data, 12)[0]
         doc = json.loads(data[20:20+size])
@@ -91,17 +92,23 @@ class Export:
                         source = doc['images'][doc['textures'][tex['index']]['source']]
                         atlas = source['name']
                         if read_art and atlas not in self.atlases and atlas.startswith(
-                                ('E3_Legends', 'Console_Color', 'Instructor_Color')):
+                                ('E3_Legends', 'Console_Color', 'Instructor_Color', *extra_art)):
                             from PIL import Image
                             file = io.BytesIO(view(source['bufferView']))
                             self.atlases[atlas] = np.array(Image.open(file).convert('RGB'))
                     xyz = 1000*(read(p['attributes']['POSITION']) @ world[:3, :3].T + world[:3, 3])
-                    uv = read(p['attributes']['TEXCOORD_0']).astype('d')
+                    chart = p['attributes']['TEXCOORD_0']
+                    uv = read(chart).astype('d')
+                    if doc['accessors'][chart].get('normalized'):
+                        assert not tex and doc['accessors'][chart]['componentType'] == 5123
+                        uv /= 65535
                     if atlas in self.atlases:
                         uv *= self.atlases[atlas].shape[1::-1]
                     self.parts.append(Part(name, mat['name'], atlas, uv, xyz,
                                            read(p['indices']).reshape(-1, 3),
-                                           mat.get('alphaMode') != 'BLEND', drive))
+                                           mat.get('alphaMode') != 'BLEND', drive,
+                                           read(p['attributes']['NORMAL']) @ world[:3, :3].T
+                                           if mat['name']=='Silvered mirror' else None))
             for child in node.get('children', []):
                 visit(child, world, drive)
 
@@ -194,16 +201,30 @@ def flag_sweeps(model):
 
 def motion(model):
     """Enclose each visible rotor, including its rigid inserts, over all angles."""
-    lo, hi = model.tri.min(1), model.tri.max(1)
+    world_bounds=(model.tri.min(1),model.tri.max(1))
     result, envelopes, problems = {}, {}, []
-    for name, (origin, rotation, cfg) in model.pivots.items():
+    pressure = None
+    for name, (world, rotation, cfg) in model.pivots.items():
         direction = rotation[:, 'xyz'.index(cfg.get('axis', 'z'))]
+        frame = np.eye(3)
+        triangles = model.tri
+        lo,hi = world_bounds
+        angled = name.endswith('Needle_oxygen_psi') and abs(direction[2])>.001
+        if angled:
+            from deck_checks import rake
+            frame = rake(8.5)
+            if pressure is None:
+                t = model.tri@frame
+                pressure = (t,t.min(1),t.max(1))
+            triangles,lo,hi = pressure
+            direction = direction@frame
+        origin = world@frame
         principal = int(np.argmax(abs(direction)))
-        assert np.allclose(abs(direction), np.eye(3)[:, principal], atol=1.e-5), name
-        axis = [(principal+1)%3, (principal+2)%3, principal]
+        assert np.allclose(abs(direction),np.eye(3)[:,principal],atol=1.e-5),name
+        axis = [(principal+1)%3,(principal+2)%3,principal]
         group = [k for k,p in enumerate(model.parts) if p.drive == name]
-        xyz = (np.concatenate([model.parts[k].xyz for k in group])-origin)[:, axis]
-        inner = min(radial_extent((tri-origin)[:, axis])[0] for k in group
+        xyz = ((np.concatenate([model.parts[k].xyz for k in group])-world)@frame)[:,axis]
+        inner = min(radial_extent(((tri-world)@frame)[:,axis])[0] for k in group
                     for tri in model.parts[k].xyz[model.parts[k].faces])
         outer = np.linalg.norm(xyz[:, :2], axis=1).max()
         if cfg.get('slide'):
@@ -217,7 +238,7 @@ def motion(model):
             inner = 0.
         a, b = xyz[:, 2].min(), xyz[:, 2].max()
         axial = origin[axis[2]]
-        envelopes[name] = (axis, origin, inner, outer, axial+a, axial+b)
+        envelopes[name] = (axis,origin,inner,outer,axial+a,axial+b,angled,world)
         low, high, radius = a-MARGIN, b+MARGIN, outer+MARGIN
         candidates = (((lo-origin)[:, axis] < (radius, radius, high)).all(1) &
                       ((hi-origin)[:, axis] > (-radius, -radius, low)).all(1))
@@ -227,7 +248,7 @@ def motion(model):
             p = model.parts[model.owner[i]]
             if p.drive == name:
                 continue
-            poly = clip((model.tri[i]-origin)[:, axis], low, 1)
+            poly = clip((triangles[i]-origin)[:, axis], low, 1)
             poly = clip(poly, high, -1)
             if len(poly) == 0:
                 continue
@@ -249,12 +270,13 @@ def motion(model):
             problems.append(name)
     pairs = 0
     for a, b in combinations(envelopes, 2):
-        ax, x, r, R, start, end = envelopes[a]
-        ay, y, s, S, lower, upper = envelopes[b]
-        if ax != ay:
-            # Check separation with bounding spheres for perpendicular spindles.
-            if np.linalg.norm(x-y) <= (np.hypot(R,max(abs(start-x[ax[-1]]), abs(end-x[ax[-1]]))) +
-                                       np.hypot(S,max(abs(lower-y[ay[-1]]), abs(upper-y[ay[-1]]))) + MARGIN):
+        ax, x, r, R, start, end, first, wx = envelopes[a]
+        ay, y, s, S, lower, upper, second, wy = envelopes[b]
+        if ax!=ay or first!=second:
+            # Non-parallel spindles use their actual world-space
+            # centres and the enclosing radii in their own frames.
+            if np.linalg.norm(wx-wy) <= (np.hypot(R,max(abs(start-x[ax[-1]]),abs(end-x[ax[-1]]))) +
+                                         np.hypot(S,max(abs(lower-y[ay[-1]]),abs(upper-y[ay[-1]]))) + MARGIN):
                 problems.append([a,b])
             continue
         d = np.linalg.norm((x-y)[ax[:2]])
@@ -426,7 +448,8 @@ def oxygen_plates(model):
         volume = name.endswith('_liters')
         rear = int(node['extras']['ocs_instrument_seat'])
         origin = model.transforms[name][:3,3]*1000
-        normal = np.array([0.,0.,1.]) if volume else np.array([0.,1.,0.])
+        normal = np.array([0.,0.,1.]) if volume else model.transforms[name][:3,1]
+        assert abs(normal[0])<1.e-6 and np.isclose(normal@normal,1.)
         axes = np.array(([1.,0.,0.],np.cross(normal,[1.,0.,0.])))
         count = 0
         for j,p in enumerate(model.parts):
@@ -674,12 +697,20 @@ def engraved_plate(model,key):
 
 def close_legends(model):
     """Check the arresting hook and instructor trim from the same installed views."""
-    targets = {0: (-285.,-311.64,-694.92), 1: (-285.,-252.64,735.08), 2: (50.,-66.,744.9)}
+    targets = {}
     # The original and first two passes had the instructor hook one row
     # higher and TRIM above the knob on a combined five-label plate.
     legacy = not any(n.get('extras',{}).get('ocs_instrument') for n in model.nodes)
     if legacy:
         targets = {0: (-285.,-308.,-694.92), 1: (-285.,-178.,735.08), 2: (69.,-50.,735.56)}
+    else:
+        # Follow the installed control datums through the instrument
+        # regrouping. Use the face offsets from the hook
+        # and video-trim shafts, including the earlier instrumented GLBs.
+        for index,name,delta in ((0,'ArrestingHook_Plunger',(0,-26.03,-1.36)),
+                                (1,'Rear_ArrestingHook_Plunger',(0,-26.03,1.51)),
+                                (2,'Rear_video_trim',(0,-17.36,.10))):
+            targets[index] = model.transforms[name][:3,3]*1000+delta
     labels = ('pilot_hook','rear_hook','video')
     plates = {}
     for j, p in enumerate(model.parts):
@@ -721,10 +752,12 @@ def operated(model, path):
     original = model.tri
     model.tri = original.copy()
 
-    def set_pose(key,slot):
+    def set_pose(key,slot,parent=None):
         node = next(n for n in model.nodes if n.get('extras',{}).get('ocs_control_id')==key)
         name = node['name']
         world = np.asarray(data[key]['frames'][slot]).reshape(4,4).T
+        if parent is not None:
+            world = parent @ world
         motion = world @ np.linalg.inv(model.transforms[name])
         family = {name}
         def children(n):
@@ -735,17 +768,133 @@ def operated(model, path):
         indices = np.array([p.node in family for p in model.parts])[model.owner]
         assert indices.any(), key
         model.tri[indices] = original[indices] @ motion[:3,:3].T + 1000*motion[:3,3]
+        return motion
     result = {}
     for p in ('','rear_'):
         set_pose(p+'uhf_preset_chart_guard',-1)
     for i in range(3):
-        set_pose('rear_ejection_sequence',i)
+        turn = set_pose('rear_ejection_sequence',i)
         tests = [targets[-1]] if i else targets
         for t,obs in zip(tests,trace(model,tests,False),strict=True):
             vis = obs!=-1
             result[t[3]+'/'+str(i)] = dict(samples=len(vis),blocked=vis.sum(0).tolist(),
                                           both72=int(vis[:,[0,6]].all(1).sum()))
+        # Check the pointer in front of its index in both axial states.
+        # Compose the real measured child pull with each parent detent.
+        set_pose('rear_ejection_sequence_pull_btn',-1,turn)
+        obs, = trace(model,[targets[-1]],False)
+        vis = obs!=-1
+        result[targets[-1][3]+'/pull/'+str(i)] = dict(
+            samples=len(vis),blocked=vis.sum(0).tolist(),
+            both72=int(vis[:,[0,6]].all(1).sum()))
     model.tri = original
+    return result
+
+
+def hardware_marks(model):
+    """Locate the two pedestal sets, the armament plate and both regulators.
+
+    Start from the installed geometry, without projected rectangles in an
+    inspection screenshot. Windows below are plate-local millimetres. Test
+    all bright texel centres in each legend using the actual GLB image.
+    """
+    for j,p in enumerate(model.parts):
+        if p.node not in ('Pilot_Panels','Instructor_Panels'):
+            continue
+        if not p.atlas.startswith(('Console_Color','Instructor_Color')):
+            continue
+        seat = int(p.node=='Instructor_Panels')
+        from deck_checks import rake
+        turn=rake(8.5)
+        regulator=EYES[seat]+[0.,-515.,0.]+turn@[355.,4.6,-642.4125]
+        for ids in islands(p.faces):
+            pos = p.xyz[ids]
+            centre = (pos.min(0)+pos.max(0))/2
+            size = np.ptp(pos,axis=0)
+            oxy = np.linalg.norm(centre-regulator)<2.
+            vertical = abs(centre[0])<2. and max(size)>140 and centre[1]<-300
+            if oxy:
+                boxes = dict(title=(-65,26,7,41),flow=(-32,1,-16,7),
+                             emergency=(-49,-38,-13,-5),
+                             diluter=(-7,-38,21.48,-5),supply=(21.48,-38,48,-5))
+            elif vertical and 106<size[1]<109:
+                boxes = dict(uhf_vol=(-5,-23,9,-18))
+            elif vertical and 59<size[1]<62:
+                boxes = dict(tacan_vol=(36,16,49,23),tacan_band=(-4.4,4,13,10.6))
+            elif (not seat and abs(centre[2]+682.)<.02 and 99.<size[1]<103.
+                  and pos[:,0].max()<-76 and -404.<pos[:,0].min()<-130
+                  and -455.<centre[1]<-451):
+                # Both parts use one engraving datum. A clipped inner
+                # edge moves the bounds of the mesh, never the legend.
+                centre = np.array([-239.,-453.,-682.])
+                boxes = dict(select_position=(122,-16,154,-8.1),off=(143,-21,155,-16),
+                             push=(124,-32.5,130,-19),pylons=(116,-51,139,-40),
+                             missile=(-151,-11,-121,-1))
+            else:
+                continue
+            uv,xyz,(r,g,b) = pixels(p,ids,model.atlases[p.atlas])
+            ink = (r>155)&(g>128)&(b>92)
+            x,y,z = (xyz-(regulator if oxy else centre)).T
+            if oxy:
+                y = -(xyz-regulator)@turn[:,2]
+            if vertical:
+                y = y/np.cos(np.radians(14.))
+            for label,(a,b,c,d) in boxes.items():
+                mask = ink & (x>=a) & (x<c) & (y>=b) & (y<d)
+                if mask.sum()>=24:
+                    yield j,seat,'hardware',label,uv[mask],xyz[mask]
+
+
+def operated_marks(model,path):
+    """Eleven radio settings, both band positions, all nine legal oxygen
+    combinations and all six raised/lowered switch positions. The captured
+    toggle child includes its parent's lift. The TACAN unit knob starts
+    with the band selector in. Use each measured differential directly.
+    """
+    state = json.loads(path.read_bytes())
+    assert model.hash==state['sha256']
+    shafts = state['shafts']
+    names = {n['extras']['ocs_control_id']:n['name'] for n in model.nodes
+             if 'ocs_control_id' in n.get('extras',{})}
+    marks = list(hardware_marks(model))
+    assert len(set(item[1:4] for item in marks))==len(marks)==21
+    original = model.tri
+    model.tri = original.copy()
+    bodies = {}
+    def move(key,slot,delta=0.):
+        name = names[key]
+        if name not in bodies:
+            bodies[name] = np.array([p.node==name for p in model.parts])[model.owner]
+            assert bodies[name].any(),name
+        ix = bodies[name]
+        world = np.asarray(shafts[key]['frames'][slot]).reshape(4,4).T
+        m = world @ np.linalg.inv(model.transforms[name])
+        model.tri[ix] = original[ix] @ m[:3,:3].T + 1000*m[:3,3] + delta
+    def stroke(key):
+        q = np.asarray(shafts[key]['frames'])[:,12:15]
+        return 1000*(q[-1]-q[0])
+    result = {}
+    try:
+        for f in range(11):
+            for prefix in ('','rear_'):
+                for key in ('tacan_volume_knob','uhf_volume_knob'):
+                    move(prefix+key,f)
+                move(prefix+'tacan_channel_units',f%10,(f%2)*stroke(prefix+'tacan_band_sw'))
+                supply,dilute = [(0,1),(1,0),(1,1)][f//3%3]
+                move(prefix+'oxygen_supply_lever',supply)
+                move(prefix+'oxygen_diluter_lever',dilute)
+                move(prefix+'oxygen_emergency_lever',f%3)
+            high = (f//3)%2
+            move('select_jett_pull_btn',-1 if high else 0)
+            move('select_jett_sw',f%3,(high-1)*stroke('select_jett_pull_btn'))
+            move('select_jett_btn',f)
+            for item,obs in zip(marks,trace(model,marks,False),strict=True):
+                cover = obs!=-1
+                key = str(item[1])+'/'+item[3]+'/'+str(f)
+                result[key] = dict(samples=len(cover),blocked=cover.sum(0).tolist(),
+                                   both72=int(cover[:,[0,6]].all(1).sum()))
+    finally:
+        model.tri = original
     return result
 
 
@@ -768,6 +917,8 @@ def main():
     coverage['legends'] = close_legends(model)
     if args.actuated:
         coverage['actuated'] = operated(model, out/'instruments.json')
+        if not args.revision:
+            coverage['hardware'] = operated_marks(model,out/'instruments.json')
     report = dict(sha256=model.hash, eye_offsets_mm=OFFSETS, sweep=checks, coverage=coverage)
     (out / 'instrument_audit.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf8')
     print(model.hash, len(checks['rotors']), 'rotating assemblies,',
@@ -797,12 +948,33 @@ def main():
         assert len(coverage['oxygen']) == 4 and len(coverage['indexers']) == 6
         for key, record in {**coverage['legends'],**coverage['indexers']}.items():
             assert not any(record['blocked'][:len(OFFSETS)]), (key,record)
+        # Full text on the two HOOK bridges and the instructor VIDEO/TRIM
+        # escutcheon must clear the guard/shank in close inspection too.
+        assert set(coverage['legends'])=={'pilot_hook','rear_hook','video'}
+        for key, record in coverage['legends'].items():
+            assert record['samples']>=1641 and len(record['blocked'])>=16,(key,record)
+            assert not any(record['blocked']),(key,record)
         hidden = {k:v for category in ('arcs','oxygen')
                   for k,v in coverage[category].items() if any(v['blocked'])}
         assert not hidden, hidden
         if args.actuated:
+            assert len(coverage['actuated'])==8
             for key, record in coverage['actuated'].items():
                 assert not any(record['blocked'][:len(OFFSETS)]), (key,record)
+            assert len(coverage['hardware'])==231
+            for key, record in coverage['hardware'].items():
+                word = key.split('/')[1]
+                assert not record['both72'], (key,record)
+                # The forward face of the UHF housing is visible in
+                # front of two stencil edges from the right. Keep all
+                # nominal left, centre, and -110 mm rays open throughout.
+                if word in ('off','pylons'):
+                    assert not any(record['blocked'][:4]+record['blocked'][7:8]), (key,record)
+                    assert max(record['blocked'][:7]) <= (24 if word=='off' else 8)
+                elif word in ('tacan_band','tacan_vol','uhf_vol','missile','push','title','supply'):
+                    assert not any(record['blocked']), (key,record)
+                else:
+                    assert not any(record['blocked'][:len(OFFSETS)]), (key,record)
 
 
 if __name__ == '__main__':

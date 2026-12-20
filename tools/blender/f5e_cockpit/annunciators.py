@@ -61,18 +61,27 @@ def slot_tile():
     return t
 
 
-def indexer(panel,x,z):
-    """F-2 indexers. The same cast body and separate rectangular optical
-    filters appear in Figs. 1-13, 1-14 and 1-56. Original lamp material
-    names survive as integration IDs. Actual lens colours follow Fig. 1-56.
+def indexer(panel,x,z,*,pilot=False):
+    """F-2 indexers, Figs 1-13, 1-14 and 1-56. Keep the integration IDs.
+    The pilot assembly has a deeper case and a single shared visor.
     """
     p = panel.part('AOA_Indexer',(x,z,0))
-    p.block(x,z,19.6,66,8,38,'grip',1.55,.53)
+    if pilot:
+        from .f2_combiner import pilot_box
+        pilot_box(p,x,z)
+    else:
+        p.block(x,z,19.6,66,8,38,'grip',1.55,.53)
     slot = shared(panel.tiles,'indexer slot',slot_tile)
+    dx = 43.07 if pilot else 0.
     for side in (-1,1):
-        y = z+side*28.62
-        p.wheel(x,y,[(3.66,37.94),(3.62,38.7),(3.13,39.15)],'oxide',12,False)
-        p.graphic(slot,x,y,6.26,6.26,39.15,12,-side*60)
+        if pilot:
+            y = z+side*28.84
+            p.wheel(x,y,[(3.14,81.1),(3.11,81.88),(2.72,82.23)],'oxide',12,False)
+            p.graphic(slot,x,y,5.44,5.44,82.23,12,-side*60)
+        else:
+            y = z+side*28.62
+            p.wheel(x,y,[(3.66,37.94),(3.62,38.7),(3.13,39.15)],'oxide',12,False)
+            p.graphic(slot,x,y,6.26,6.26,39.15,12,-side*60)
     for sense,state,legacy,color,glass in (
             (1,'slow','green','red',(.6,.025,.008)),
             (0,'onspeed','amber','green',(.025,.30,.067)),
@@ -83,21 +92,22 @@ def indexer(panel,x,z):
             for i,(sx,sz) in enumerate(((1,-1),(1,1),(-1,1),(-1,-1))):
                 for j in range(4):
                     a = (i-1+j/3)*tau/4
-                    row.append((x+sx*(w-r)+r*cos(a),h+sz*(b-r)+r*sin(a),d))
+                    row.append((x+sx*(w-r)+r*cos(a),h+sz*(b-r)+r*sin(a),d+dx))
             return p.points(row)
-        # Rolled edge, retaining lip and the inner return to the flat mask.
-        last = ring(9.55,7.74,1.96,37.94)
-        for profile,finish in (((9.97,8.04,2.3,40.75),'knob'),
-                               ((9.48,7.78,2.14,41.35),'rim'),
-                               ((8.57,7.04,1.94,41.35),'knob'),
-                               ((8.12,6.68,1.81,40.28),'oxide'),
-                               ((7.47,6.16,1.52,39.22),'shadow')):
-            edge = ring(*profile)
-            p.bridge(last,edge,finish)
-            last = edge
-        p.face(last,'shadow')
+        if not pilot:
+            # Rolled edge, retaining lip and the inner return to the flat mask.
+            last = ring(9.55,7.74,1.96,37.94)
+            for profile,finish in (((9.97,8.04,2.3,40.75),'knob'),
+                                   ((9.48,7.78,2.14,41.35),'rim'),
+                                   ((8.57,7.04,1.94,41.35),'knob'),
+                                   ((8.12,6.68,1.81,40.28),'oxide'),
+                                   ((7.47,6.16,1.52,39.22),'shadow')):
+                edge = ring(*profile)
+                p.bridge(last,edge,finish)
+                last = edge
+            p.face(last,'shadow')
         cid = 'aoa_'+state+'_lamp'
-        lamp = panel.lamp(cid,(x,h,39.28),legacy,'AOA_'+state.title())
+        lamp = panel.lamp(cid,(x,h,39.28+dx),legacy,'AOA_'+state.title())
         lens(panel,lamp,color,printed=False)
         bs = panel.m[cid].node_tree.nodes['Principled BSDF'].inputs
         bs['Base Color'].default_value = (*glass,1.)
@@ -113,21 +123,21 @@ def indexer(panel,x,z):
                 for i,(u,v) in enumerate((a,b)):
                     for j in range(5):
                         t = az+(2*i+1+j/2)*tau/4
-                        cap.append((x+u+1.01*cos(t),h+v+1.01*sin(t),39.29))
+                        cap.append((x+u+1.01*cos(t),h+v+1.01*sin(t),39.29+dx))
                 lamp.face(lamp.points(cap),cid)
             else:
                 bands = []
                 for r in (5.42,3.42):
                     r0 = (r*r-.47**2)**.5
                     a = atan2(.47,r0)
-                    bands.append(lamp.points((x+sign*r*cos(t),h+sign*r*sin(t),39.29)
+                    bands.append(lamp.points((x+sign*r*cos(t),h+sign*r*sin(t),39.29+dx)
                                  for t in np.linspace(a,tau/2-a,17)))
                 for i in range(16):
                     lamp.face([bands[0][i],bands[0][i+1],bands[1][i+1],bands[1][i]],cid)
         key = 'Filter_'+('amber' if color=='yellow' else color)
         if key not in panel.m:
             panel.m[key] = enamel('AOA dome '+key[7:],glass,.115,.06,.27)
-        band = ring(8.12,6.68,1.81,40.28)
+        band = ring(8.12,6.68,1.81,39.21 if pilot else 40.28)
         rim = ring(8.02,6.59,1.73,41.1)
         cap = ring(6.18,4.83,1.37,41.73)
         p.bridge(band,rim,key,True)
@@ -274,16 +284,37 @@ def arrows():
     return t
 
 
+def radar_layout(side,top,rear):
+    """Place the six APQ controls and their legends on the service face."""
+    if rear:
+        # Figure 1-14. Keep the paired controls apart at the chamfers.
+        # Leave room for legends below the wheels when viewed from above.
+        dx,dz,u,v = 66.9,66.5,39.,38.7
+        places = [('pitch',-dx,v,-dx,18.75),('scale',-u,dz,-42.,47.15),
+                  ('cursor',-dx,-v,-49.55,-56.65),('bright',dx,-v,53.0,-53.75),
+                  ('video',-u,-dz,-19.25,-70.75),('pers',u,-dz,23.7,-70.75)]
+    else:
+        dx,dz,u,v = side-14.5,top-12.3,.55*side,.596*top
+        places = [('pitch',-dx,v,10.6-side,v-19.65),('scale',-u,dz,-u+18.53,dz+1.36),
+                  ('cursor',-dx,-v,10.24-side,-v+12.38),('bright',dx,-v,side-10.24,-v+12.38),
+                  ('video',-u,-dz,-u+16.5,-dz-6.32),('pers',u,-dz,u-16.5,-dz-6.32)]
+    knob = 8.1 if rear else 7.25
+    gap = ((dx-u)**2+(dz-v)**2)**.5-2*knob
+    assert gap > (22.60 if rear else 12.17)
+    assert dx+knob < side-2.3 and dz+knob < top-2.3
+    return dx,dz,u,v,knob,places
+
+
 def radar(panel,x,z,face,rear=False):
     p = panel.part('RadarScope_APQ159',(x,z,0))
-    w,h = (195,176) if rear else (152,150)
+    w,h = (156,154) if rear else (152,150)
     # A square carrier and separate chamfered service face. The flanged rim
     # sits above the face. Only the pilot installation has a deep rubber cup.
     p.block(x,z,w-4,h-4,0,face-9,'flat',7,1.3,mounted=True)
     p.block(x,z,w,h,face-9,face-3,'rim',6,1.3,mounted=True)
     corner = w*(.176 if rear else .21)
     p.block(x,z,w-2,h-2,face-3,face,'grip',corner,1.3,mounted=True)
-    r = 65 if rear else 51
+    r = 51
     tube(panel,'APQ159',x,z,r,face+.17)
     p.wheel(x,z,[(r+4.6,face-.1),(r+4.6,face+3.3),(r+4,face+4.3),
                  (r+1,face+4.3),(r,face+.17)],'oxide',48,False)
@@ -302,14 +333,8 @@ def radar(panel,x,z,face,rear=False):
     top = h/2
     side = w/2
     panel.label(p,'RADAR',x,z+top-7,26,6.4,face+.08,4.1)
-    dx,dz = side-12.8 if rear else side-14.5,top-12.3
-    u,v = (.55*side,.596*top)
-    placements = [('pitch',-dx,v,10.6-side,v-19.65),('scale',-u,dz,-u+18.53,dz+1.36),
-                  ('cursor',-dx,-v,10.24-side,-v+12.38),('bright',dx,-v,side-10.24,-v+12.38),
-                  ('video',-u,-dz,-u+(19.16 if rear else 16.5),-dz-6.32),
-                  ('pers',u,-dz,u-16.5,-dz-6.32)]
+    dx,dz,u,v,knob,placements = radar_layout(side,top,rear)
     for key,a,b,tx,tz in placements:
-        knob = 8.1 if rear else 7.25
         # Supporting land on the bevelled face at the worst case rotation.
         flat = (w+h)/2-2-corner-1.3*1.4
         assert (flat-abs(a)-abs(b))/2**.5 > .77*knob+.2
@@ -323,14 +348,15 @@ def radar(panel,x,z,face,rear=False):
             panel.screw(x+i*(side-7),z+j*(top-7),face-3,3.28)
             panel.screw(x+i*(dx-12.6),z+j*v,face,2.45)
     for i,value in enumerate(('40','20','10','5')):
-        status(panel,'radar_scale_'+value,value,x-side+7.65,z+(1.5-i)*10.29,
+        offset = (1.5-i)*10.29-(4 if rear else 0)
+        status(panel,'radar_scale_'+value,value,x-side+7.65,z+offset,
                face+.09,10.4,7,3.87)
-    status(panel,'radar_in_range','IN RANGE',x+u,z+dz-7,face+.09,26,6,3)
+    status(panel,'radar_in_range','IN RANGE',x+.55*side,z+dz-7,face+.09,26,6,3)
     for short,word,dz,hh in [('fail','FAIL',20,6),('lock_on','L|K|O|N',0,22),
                              ('ex_g','EX G',-20,6)]:
         status(panel,'radar_'+short,word,x+side-9.38,z+dz,face+.09,13.15,hh,3.04)
     if rear:
-        fx,fz,fd = x+side+13,z-33,4.1
+        fx,fz,fd = x+side+13,z-21,4.1
         panel.fixed.block(fx,fz+5,19,23,0,4,'flat',1.4,mounted=True)
         panel.label(p,'FCR',fx,fz+11,16,7,fd,4.)
     else:
@@ -362,20 +388,21 @@ def ship(panel,cap,x,z,d):
 def video(panel,x,z):
     """Raised housing and removable engraved strip above the repeater."""
     p = panel.part('VideoTrimPlate')
-    p.block(x,z,195,58,0,11,'flat',5,1.3,mounted=True)
-    p.block(x,z-5,187,41,10.95,14,'rim',3,.72,mounted=True)
-    p.block(x,z-5,184,38,13.89,14.8,'knob',2,.34,mounted=True)
+    p.block(x,z,156,58,0,11,'flat',5,1.3,mounted=True)
+    p.block(x,z-5,150,41,10.95,14,'rim',3,.72,mounted=True)
+    p.block(x,z-5,147,38,13.89,14.8,'knob',2,.34,mounted=True)
     for side in (-1,1):
-        panel.screw(x+85*side,z+21,11,3.38)
-        panel.screw(x+85*side,z-5,14.8,2.9)
-    panel.label(p,'VIDEO TRIM',x-54,z-18,34,6,14.9,3.37)
-    panel.knob('video_trim',x-54,z-2,14.8,10,16,'ivory')
+        panel.screw(x+68*side,z+21,11,3.38)
+        panel.screw(x+68*side,z-5,14.8,2.9)
+    panel.label(p,'VIDEO TRIM',x-46,z-19.36,34,6,14.9,3.37)
+    # The adjuster occupies about 45 percent of the inner strip height.
+    panel.knob('video_trim',x-46,z-2,14.8,8.52,12.35,'ivory')
     for i,(word,code) in enumerate((('MSL','fcs'),('DF','camera'),
                                     ('GUNS','mode'),('MAN','manual'))):
-        cx = x-20+29*i
-        p.block(cx,z-4,26.5,13,14.7,16,'shadow',2,mounted=True)
+        cx = x-20+24*i
+        p.block(cx,z-4,22.9,13,14.7,16,'shadow',2,mounted=True)
         key = code+'_lamp'
         light = panel.lamp(key,(cx,z-4,16),'amber','F2_'+code)
         light.extras['ocs_legend'] = word
-        panel.label(light,word,cx,z-4,24,10,16.08,4.51,(38,37,35),(185,182,158))
+        panel.label(light,word,cx,z-4,21,10,16.08,4.3,(38,37,35),(185,182,158))
         lens(panel,light,'white')

@@ -45,8 +45,9 @@ def inspect(out, quick=False):
             names.extend([o.name]*len(f))
         return pts,faces,names
 
-    def sweep(root,poses,exclude=()):
-        group = [root,*root.children_recursive]
+    def sweep(root,poses,exclude=(),group=None):
+        if group is None:
+            group = [root,*root.children_recursive]
         key = root.get('ocs_control_id',root.name)
         pts,faces,tags = mesh(group)
         obstacles = [(o.name,*trees[o]) for o in parts if o not in group and o.name not in exclude]
@@ -59,7 +60,11 @@ def inspect(out, quick=False):
                 if any(x[0]>y[1] or x[1]<y[0] for x,y in zip(box,extent)):
                     continue
                 # At closure only the coincident sealing surfaces may meet.
-                if key=='tandem_canopy' and label==0 and name in ('Weatherstrip','WindscreenBow_Front'):
+                if 'ocs_canopy_law' in root and label==0 and name in ('Weatherstrip','WindscreenBow_Front'):
+                    from hood_audit import touch_only
+                    points,idx = parts[bpy.data.objects[name]]
+                    touch_only(np.asarray(xyz)[faces]*1000,np.asarray(points)[idx]*1000,
+                               tree.overlap(fixed))
                     continue
                 for a,b in tree.overlap(fixed):
                     k = tags[a]+' / '+name
@@ -183,8 +188,8 @@ def inspect(out, quick=False):
                      for j in range(-12,13,12 if quick else 1)),['CanvasBoot_'+s])
         for side in 'lr':
             lever = controls[prefix+'throttle_'+side]
-            sweep(lever,((a,rotation(lever.matrix_world.translation,a)) for a in range(-29,30,29 if quick else 1)),
-                  [lever.parent.name])
+            sweep(lever,((a,rotation(lever.matrix_world.translation,a))
+                         for a in range(-29,30,29 if quick else 1)))
         for o in list(controls.values()):
             if o.get('ocs_seat_id')!=int(s=='Rear'):
                 continue
@@ -195,12 +200,12 @@ def inspect(out, quick=False):
                 end = 16 if start else -42 if 'gear_handle' in key else span
                 samples = 3 if quick else abs(end-start)
                 ignore = [o.parent.name] if o.parent and o.parent.type=='MESH' else []
-                if key.endswith('uhf_preset_chart_guard'):
-                    # The covered SET switch, tray, rolled lip, bearing and
-                    # pin have finite clearances even at the pivot itself.
+                if key.endswith(('uhf_preset_chart_guard','gear_handle')):
+                    # Both the chart hinge and the reamed LG gate run
+                    # clear of their own mounting plates and hardware.
                     ignore = []
-                if 'canopy_lever' in key or 'rudder' in key:
-                    ignore.append('SillFittings_'+s)
+                # The floor bearings are bored. Keep the complete fixed
+                # pedal bracket in the test at every crank position.
                 sweep(o,((j,rotation(o.matrix_world.translation,start+(end-start)*j/samples))
                          for j in range(samples+1)),ignore)
         for side in 'lr':
@@ -227,7 +232,7 @@ def inspect(out, quick=False):
     canopy = controls['tandem_canopy']
     q = Vector((0,.552,.18))
     assert (rotation(canopy.matrix_world.translation,38) @ q).z>q.z
-    sweep(canopy,((a,rotation(canopy.matrix_world.translation,a)) for a in range(0,39,2 if quick else 1)),["HingePins"])
+    hatches = canopy_checks(sweep,controls,trees)
     closed = {}
     for name in SEAM_PARTS:
         vertices, faces = parts[bpy.data.objects[name]]
@@ -237,13 +242,103 @@ def inspect(out, quick=False):
         errors['closed_canopy_coplanar'] = contact['overlaps']
     print('Intersections',errors,flush=True)
     result = dict(method='BVHTree mesh overlap before fixed batching. Rest seats, one-degree sweeps, simultaneous pitch and roll.',
-                  exclusions='Mounted bearings, stick boot socket, throttle gates, hinge pins and closed canopy sealing faces.',
+                  hatch_joints=hatches,
+                  exclusions='Mounted bearings, stick boot socket, throttle gates and closed canopy sealing faces.',
                   flap_fit=flap_fit,gear_fit=gear_fit,panel_fit=panel_fit,
                   enclosure_contacts=enclosure_contacts(parts,trees,controls),
                   closed_canopy=contact,full_forward_pedestal_gap_min_mm=forward_gaps,
                   poses=counts,total=sum(counts.values()),unintended=errors)
     (out/'clearance.json').write_text(json.dumps(result,indent=2))
     return errors
+
+
+def canopy_checks(sweep,controls,trees):
+    """Sweep each rigid piece against the cockpit in its own world pose.
+
+    At the closed stop the seals and the fixed windscreen make contact.
+    Internal, opposite-lid and handle combinations are also tested on
+    the exported hierarchy by verify_enclosure.py.
+    """
+    from f5e_cockpit.f2_kinematics import (
+        PIVOTS,CHAINS,ROCKER,LINK,AFT,DRIVE,PILOT,STRUT,SECOND,BOTH,FORE,REAR,LIMIT,motion)
+    objects = bpy.data.objects
+    measured = {}
+    for key,name in ((BOTH,ROCKER),(FORE,DRIVE),(REAR,AFT)):
+        assert controls[key].name==name
+    obstacle_group = {}
+    for name,pivot in PIVOTS.items():
+        obj = objects[name]
+        assert (obj.matrix_world.translation*1000-Vector(pivot)).length<.001
+        obstacle_group[name] = [obj,*[c for c in obj.children_recursive if c.name not in PIVOTS
+            and next(a.name for a in ancestors(c) if a.name in PIVOTS)==name]]
+    def poses(name):
+        for a in [0,.02,.1,.5,*range(1,LIMIT+1)]:
+            theta,y,z = motion((a,a))[name]
+            mat = Matrix.Translation((0,y*.001,z*.001)) @ Matrix.Rotation(theta,4,'X')
+            yield a,mat
+    for name,group in obstacle_group.items():
+        separate = [c.name for k,g in obstacle_group.items() if k!=name for c in g]
+        sweep(objects[name],poses(name),separate,group)
+    # Report lower rail displacement at both ends. An elevated but
+    # still nearly fixed heel would prevent entry behind the headbox.
+    for name,lower in ((PILOT,((-786,-70),(530,-197))),
+                       (AFT,((-2114,-76),(-865,-70)))):
+        rise = []
+        for a,m in poses(name):
+            dz = [1000*(m @ (Vector((.433,y*.001,z*.001)))).z-z for y,z in lower]
+            if rise:
+                assert all(p>q for p,q in zip(dz,rise[-1])),(name,a,dz)
+            rise.append(dz)
+        assert rise[-1][0]>350 and rise[-1][1]>1050
+        measured[name+'_travel_mm'] = [[round(z,3) for z in pair] for pair in rise]
+    # Test the continuous radial allowance on both sides. All shafts,
+    # strap eyes and bores are cylindrical about X. Use the circumscribed
+    # shaft diameter even at nonaligned clock angles.
+    for joint,eye,pin,x,r,s in (
+          (ROCKER,ROCKER,'HingePins',435,7,7.5),
+          (LINK,LINK,ROCKER,391.5,4.75,5.45), (AFT,LINK,AFT,391.5,4.75,5.45),
+          (DRIVE,DRIVE,'Intercockpit_Bulkhead',391.5,4.75,5.45),
+          (PILOT,DRIVE,PILOT,391.5,4.75,5.45),
+          (STRUT,STRUT,'Intercockpit_Bulkhead',402.1,4.75,5.45),
+          ('StayToe',STRUT,PILOT,402.1,4.75,5.45)):
+        minimum = 1000.
+        for side in (-1,1):
+            datum = PIVOTS.get(joint,SECOND)
+            p = Vector((side*x,*datum[1:]))*.001
+            for k in range(96):
+                a = radians((k+.17)*360/96)
+                d = Vector((0,cos(a),sin(a)))
+                def radius(name):
+                    result = trees[objects[name]][1].ray_cast(p,d,.020)[3]
+                    assert result is not None,(joint,name,side,k)
+                    return 1000*result
+                shaft,bore = radius(pin),radius(eye)
+                assert .95*r<shaft<r+.001 and .965*s<bore<s+.001,(joint,shaft,bore)
+                minimum = min(minimum,bore-r)
+        assert minimum>.3999,(joint,minimum)
+        measured[joint+'_radial_mm'] = round(minimum,4)
+    # The balance well sits behind the original upper crosspiece.
+    # Ignore intervening seats, trims and moving links so none can
+    # conceal a hole in the stationary case.
+    for side in (-1,1):
+        origins = [(side*x,y,z) for x in (-190,0,110,150,190,240,277,342)
+                   for y in (-1280,-1430,-1550) for z in (-30,25,130,198,256,310)]
+        points = [(side*x,y,-96) for x in range(365,401,2) for y in range(-1926,-1798,2)]
+        rays = trees[objects['Intercockpit_Bulkhead']][1]
+        count = 0
+        for target in map(Vector,points):
+            for origin in origins:
+                d = (target-Vector(origin)).normalized()
+                assert rays.ray_cast(.001*target+.000003*d,d,.7)[0] is not None,(origin,target)
+                count += 1
+        measured['well_'+str(side)] = count
+    return measured
+
+
+def ancestors(obj):
+    while obj.parent:
+        obj = obj.parent
+        yield obj
 
 
 def enclosure_contacts(parts,trees,controls):
@@ -259,7 +354,7 @@ def enclosure_contacts(parts,trees,controls):
         point = trees[body][1].ray_cast(Vector(origin)*.001,Vector(direction),.1)[0]
         assert point is not None,(name,origin,direction)
         return point*1000
-    lid = controls['tandem_canopy'].name
+    rocker = controls['tandem_canopy'].name
     for sign,side in ((-1,'l'),(1,'r')):
         axis = Vector((sign*435,-1833,-218))
         r = axis.z-hit('HingePins',axis-Vector((0,0,24)),(0,0,1)).z
@@ -267,11 +362,12 @@ def enclosure_contacts(parts,trees,controls):
         radii = []
         for angle in range(39):
             v = Matrix.Rotation(radians(-angle),3,'X')@Vector((0,0,-1))
-            radii.append((hit(lid,axis+24*v,-v)-axis).length)
+            radii.append((hit(rocker,axis+24*v,-v)-axis).length)
         assert 13.8<min(radii)<=max(radii)<14.01,(sign,radii)
         result['hinge_'+side] = dict(pin_radius_mm=round(r,3),poses=len(radii),
               min_journal_radius_mm=round(min(radii),3))
         for seat,label in enumerate(('Front','Rear')):
+            lid = ('PilotCanopy_Frame','InstructorCanopy_Frame')[seat]
             tub = 'CockpitTub_'+label
             dy,dz = -1430*seat,130*seat
             # At the centre of the saddle, and on each side of the tongue.
@@ -284,17 +380,41 @@ def enclosure_contacts(parts,trees,controls):
                 p = pin+Vector((0,d*13,11))
                 sides.append(d*(hit(tub,p,(0,d,0)).y-hit(lid,p,(0,-d,0)).y))
             assert all(abs(x-5)<.01 for x in sides),(tub,side,sides)
-            # Across the dark back and the riveted flange of each open
-            # pressing. These samples must land short of the pressure skin.
-            windows = ((105,254,-376),(529,668,-312)) if sign<0 else (
-                      (80,233,-359),(529,668,-317))
-            depths = []
-            for a,b,h in windows:
-                def x(y,z):
-                    return sign*hit(tub,(sign*410,y+dy,z+dz),(sign,0,0)).x
-                wall,back,rib = x(a-3,h-57),x(a+20,h-57),x(b-36,h-35)
-                assert abs(wall-435)<.01 and abs(back-448.5)<.01 and abs(rib-437)<.01,(
-                       tub,side,a,wall,back,rib)
+            # Original witnesses remain covered after moving the two pairs
+            # of windows. The broad 437 mm offset rib was a photographic
+            # shadow. Probe the two new sheet returns to the same 0.01 mm.
+            old = ((105,254,-376),(529,668,-312)) if sign<0 else (
+                       (80,233,-359),(529,668,-317))
+            def x(y,z):
+                return sign*hit(tub,(sign*410,y+dy,z+dz),(sign,0,0)).x
+            for a,b,h in old:
+                for u,v in ((a-3,h-57),(a+20,h-57),(b-36,h-35)):
+                    assert 410<=x(u,v)<448.51,(tub,side,u,v)
+            # Keep these stations independent of the generator's profiles.
+            windows = {
+                (0,-1): ((105,256,-492,-365,187),(298,544,-475,-312,452)),
+                (1,-1): ((100,245,-494,-368,183),(340,546,-476,-310,448)),
+                (0, 1): ((136,300,-493,-367,216),(528,677,-470,-315,618)),
+                (1, 1): ((145,304,-492,-376,214),(541,675,-462,-321,612))}
+            depths,fixtures = [],[]
+            for a,b,sill,h,lamp in windows[seat,sign]:
+                wall=x(a-3,sill+14)
+                back=x(a+20,sill+14)
+                assert abs(wall-435)<.01 and abs(back-448.5)<.01,(tub,side,a,wall,back)
+                for offset,expected in ((.855,435.75),(1.82875,437.),(1.8525,437.1),(3.135,442.5)):
+                    for u in (a+offset,b-offset):
+                        rib=x(u,sill+14)
+                        assert abs(rib-expected)<.01,(tub,side,a,u,rib,expected)
+                for u in (a+18,(a+b)*.5,b-18):
+                    assert abs(x(u,sill-2)-435)<.01,(tub,side,u,sill)
+                for u in (a+20,(a+b)*.5,b-20):
+                    lip=hit(tub,(sign*441,u+dy,sill+dz+5),(0,0,-1)).z-dz
+                    assert abs(lip-sill)<.01,(tub,side,u,sill,lip)
+                # A shaded emitter set into the crown projects past the
+                # wall. Its clear face slopes down toward the console.
+                pt=x(lamp,h-18)
+                assert abs(pt-441.993)<.01,(tub,side,a,pt)
+                fixtures.append([lamp,h,round(pt,3)])
                 depths.append(round(back-wall,3))
             pedal = controls[label.lower()+'_rudder_pedal_'+side]
             brake = controls[label.lower()+'_toe_brake_'+side]
@@ -309,7 +429,7 @@ def enclosure_contacts(parts,trees,controls):
                 clearances.append(1000*(min((turn@v).z for v in parts[brake][0])-foot.z)-16)
             assert min(clearances)>40,(tub,side,clearances)
             result[label+'_'+side] = dict(saddle_gap_mm=round(gap,3),
-                  tongue_gap_mm=[round(x,3) for x in sides],liner_depth_mm=depths,
+                  tongue_gap_mm=[round(x,3) for x in sides],liner_depth_mm=depths,console_lights=fixtures,
                   toe_axial_clearance_mm=round(gap_x,3),
                   toe_to_heel_min_mm=round(min(clearances),3))
     print('Enclosure',result,flush=True)

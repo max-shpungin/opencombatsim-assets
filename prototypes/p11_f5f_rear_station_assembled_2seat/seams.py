@@ -5,6 +5,8 @@ from collections import Counter
 import numpy as np
 
 SEAM_PARTS = ('TandemCanopy_Clamshell','WindscreenBow_Front','Intercockpit_Bulkhead',
+              'PilotCanopy_Frame','InstructorCanopy_Frame',
+              'PilotCanopy_Balance','PilotCanopy_Stay','InstructorCanopy_Balance',
               'Intercockpit_Windblast_Screen','Weatherstrip','HingePins',
               'CockpitTub_Front','CockpitTub_Rear')
 
@@ -23,7 +25,11 @@ def check_closures():
         for t in obj.data.loop_triangles:
             if 'acrylic' not in obj.material_slots[t.material_index].name.lower():
                 faces.append(tuple(offset+i for i in t.vertices))
-    tree = BVHTree.FromPolygons(xyz,faces,all_triangles=True)
+    return trace_closures(BVHTree.FromPolygons(xyz,faces,all_triangles=True))
+
+
+def trace_closures(tree):
+    """Use the same local ray lattice before cleanup, after it and on disk."""
     checks = {}
     def grid(name,y,depth,xs,zs):
         misses = []
@@ -47,13 +53,39 @@ def check_closures():
                 assert hit is not None,('sill',sign,y,h+dz)
                 count += 1
         checks[f'sill_{sign}'] = count
+        grid('return_'+str(sign),-2184,18,sign*np.arange(414,425.01,.25),np.arange(-92,-85.99,.25))
+        count = 0
+        for y in np.arange(-2174.75,-1729.75,.5):
+            for dz in range(-9,6):
+                hit = tree.ray_cast((sign*409,y,-88+dz),(sign,0,0),51)[0]
+                assert hit is not None,('rear rail',sign,y,-88+dz)
+                count += 1
+        checks[f'rear_rail_{sign}'] = count
+        # Sample on and beside the oblique land. Use half-step heights
+        # as well as both long straight portions of the inboard lip.
+        count = 0
+        for z in np.arange(-90,-59,.125):
+            centre = -815-.177*(z+59)
+            for plane in (centre,centre+18+.068*(105-z)):
+                for dy in np.arange(-1,1.01,.025):
+                    hit = tree.ray_cast((sign*405,plane+dy,z),(sign,0,0),53)[0]
+                    assert hit is not None,('upper lip',sign,plane,dy,z)
+                    count += 1
+        checks[f'pair_{sign}'] = count
         for seat in (0,1):
             grid(f'trim_{seat}_{sign}',638-seat*1430,89,
                  sign*np.arange(407,425,.5),np.arange(-270,-236,.5)+seat*130)
             grid(f'wall_{seat}_{sign}',651-seat*1430,90,
                  sign*np.arange(400,435,.5),np.arange(-596.5,-270,1)+seat*130)
+            # The 2.2 mm corner break reaches under the end of the
+            # pressure flange. Require backing across its entire lip
+            # up to the liner, not just one sample at 434.5 mm.
+            grid(f'carrier_{seat}_{sign}',651-seat*1430,65,
+                 sign*np.linspace(433.87,434.99,15),
+                 np.linspace(-401.04,-398.01,32)+seat*130)
     grid('diaphragm',-1736,8,np.arange(-414,414.1,1),np.arange(-94,-87.99,.25))
     grid('intercockpit',-693,344,np.arange(-376,377,2),np.arange(-102,-72,.5))
+    grid('stern',-2184,19,np.arange(-414,414.1,1),np.arange(-94,-87.99,.25))
     return checks
 
 
@@ -66,7 +98,7 @@ def check_seams(triangles):
         def land(name):
             p = triangles[name].reshape(-1,3)
             return p[(side*p[:,0]>.375) & (p[:,2]<-.115),1]
-        front = land('TandemCanopy_Clamshell').max()
+        front = land('PilotCanopy_Frame').max()
         fixed = land('WindscreenBow_Front').min()
         gap = 1000*(fixed-front)
         assert abs(gap)<.001,('bow split',side,gap)

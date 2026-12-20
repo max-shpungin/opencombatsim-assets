@@ -6,6 +6,8 @@ import struct
 from collections import defaultdict
 import numpy as np
 
+from solid_interior import enclosed, reduce_inside
+
 
 def stream(doc,binary,index):
     a = doc['accessors'][index]
@@ -49,9 +51,43 @@ def closed_outward(points,triangles):
     return min(volumes.values())>1e-15
 
 
+def fixed_panel_masks(doc,binary,mesh):
+    """Share opaque enclosure proofs across the material slots of a rigid batch.
+
+    Only the four fixed batches are eligible. Omit glass, displays and
+    any alpha material. Never remove a draw or join material data. Keep
+    these masks local to the mesh using those exact shielding triangles.
+    """
+    if mesh['name'] not in ('SM_Pilot_Panels','SM_Instructor_Panels',
+                            'SM_Pilot_Fittings','SM_Instructor_Fittings'):
+        return None
+    groups = {}
+    xyz = []
+    for i,p in enumerate(mesh['primitives']):
+        mat = doc['materials'][p['material']]
+        if mat.get('alphaMode','OPAQUE')!='OPAQUE' or mat['name']=='OCS_HUD':
+            continue
+        v = stream(doc,binary,p['attributes']['POSITION'])
+        faces = stream(doc,binary,p['indices']).reshape(-1,3)
+        groups[i] = len(faces)
+        xyz.append(v[faces])
+    all_faces = np.concatenate(xyz).reshape(-1,3)
+    protect,drop = enclosed(all_faces,np.arange(len(all_faces)).reshape(-1,3))
+    removed = np.array(drop,dtype=int)
+    result = {}
+    start = 0
+    for i,n in groups.items():
+        mask = (removed>=start) & (removed<start+n)
+        local = (removed[mask]-start).tolist()
+        result[i] = (protect,local if len(local)<n else [])
+        start += n
+    return result
+
+
 def prepare(path):
     """After P-09 removal of unused UVs, remove exact duplicate solid corners.
-    Indexed UV materials, normal splits, node transforms and triangle order are preserved.
+    Prove enclosed interior removal within opaque geometry. Preserve every
+    surviving attribute byte and node transform, plus relative triangle order.
     """
     raw = path.read_bytes()
     start = 20+struct.unpack_from('<I',raw,12)[0]
@@ -74,6 +110,10 @@ def prepare(path):
         assert not source.get('byteOffset',0)
         a = {k:v for k,v in source.items() if k!='bufferView'}
         a['count']=len(values)
+        if source['count']!=len(values):
+            for k,op in (('min',np.min), ('max',np.max)):
+                if k in a:
+                    a[k] = op(values,axis=0).tolist()
         payload = values.tobytes()
         key = (json.dumps(a,sort_keys=True),view.get('target'),payload)
         if key not in indices:
@@ -83,11 +123,15 @@ def prepare(path):
         return indices[key]
     eligible,by_material = [],defaultdict(list)
     welded = 0
+    covered,shielded = [],[]
     for mesh_id,mesh in enumerate(doc['meshes']):
+        masks = fixed_panel_masks(original,binary,mesh)
         for prim_id,pr in enumerate(mesh['primitives']):
             attrs = pr['attributes']
             mat = doc['materials'][pr['material']]
-            key = (tuple(sorted(attrs.items())),pr['indices'])
+            opaque = mat.get('alphaMode','OPAQUE')=='OPAQUE' and mat['name']!='OCS_HUD'
+            batch = mesh_id if masks is not None else None
+            key = (tuple(sorted(attrs.items())),pr['indices'],opaque,batch)
             if key not in geometry:
                 values = {k:stream(original,binary,v) for k,v in attrs.items()}
                 idx = stream(original,binary,pr['indices'])
@@ -106,13 +150,29 @@ def prepare(path):
                         welded += len(corners)-len(first)
                         idx = short
                 closed = closed_outward(values['POSITION'],idx.reshape(-1,3))
-                geometry[key] = ({k:store(attrs[k],v) for k,v in values.items()},store(pr['indices'],idx),closed)
-            attrs,pr['indices'],closed = geometry[key]
+                summary = {}
+                if opaque:
+                    proof = masks[prim_id] if masks is not None else None
+                    summary,values,idx = reduce_inside(values,idx,proof)
+                    if summary:
+                        summary['closed_before'] = bool(closed)
+                        summary['scope'] = 'batch' if masks is not None else 'primitive'
+                        closed = closed_outward(values['POSITION'],idx.reshape(-1,3))
+                geometry[key] = ({k:store(attrs[k],v) for k,v in values.items()},
+                                 store(pr['indices'],idx),closed,summary)
+            attrs,pr['indices'],closed,summary = geometry[key]
+            if summary:
+                covered.append(dict(mesh=mesh['name'], primitive=prim_id, **summary))
             pr['attributes'] = attrs.copy()
             cull = closed and (mat.get('alphaMode')!='BLEND' or mat['name']=='Amber acrylic')
             by_material[pr['material']].append(cull)
             if cull:
                 eligible.append([mesh_id,prim_id])
+            elif summary.get('closed_before'):
+                # Every deleted surface of a closed, opaque component lies strictly
+                # inside a retained closed shell. Exterior rays hit the same front
+                # faces. Keep this proof separate from actual closed topology.
+                shielded.append([mesh_id,prim_id])
             if mat['name']=='Amber acrylic':
                 assert closed, 'Landing gear wheel must be a closed solid'
     for index,flags in by_material.items():
@@ -129,4 +189,7 @@ def prepare(path):
                      header+struct.pack('<I4s',len(data),b'BIN\0')+data)
     print('Welded solid corners',welded,'closed primitives',len(eligible))
     proof = dict(welded=welded,closed=eligible,closed_materials=sum(all(f) for f in by_material.values()))
+    proof['inside'] = covered
+    proof['sealed'] = shielded
+    print('Protected by closed components',sum(r['saved'] for r in covered))
     return proof

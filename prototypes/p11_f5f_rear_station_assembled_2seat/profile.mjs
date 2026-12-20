@@ -14,7 +14,7 @@ export function meter(){
     const fn=proto[name];
     proto[name]=function(...a){
       if(name==='clear'){
-        current={calls:0,instances:0,triangles:0,lines:0,u16:0,u32:0,ms:performance.now()};
+        current={calls:0,instances:0,triangles:0,lines:0,u8:0,u16:0,u32:0,ms:performance.now()};
         if(audit.collect&&audit.timer){
           audit.query=this.createQuery();
           this.beginQuery(audit.timer.TIME_ELAPSED_EXT,audit.query);
@@ -26,6 +26,7 @@ export function meter(){
         const n=a[4]??1;
         current.calls++;current.instances+=n;
         if(a[2]===this.UNSIGNED_INT)current.u32++;
+        if(a[2]===this.UNSIGNED_BYTE)current.u8++;
         if(a[2]===this.UNSIGNED_SHORT)current.u16++;
         if(a[0]===this.TRIANGLES)current.triangles+=n*a[1]/3;
         else current.lines+=n*a[1]/2;
@@ -178,16 +179,43 @@ function install(){
     probe.frame(options);
     const lit=pixels(),w=c.width,h=c.height;
     let sum=0,mx=0,my=0,total=0;
+    const sectors=Array.from({length:12},()=>({sum:0,angle:0}));
+    let dotWeight=0,dotPeak=0,dotArea=0,stray=0;
+    const px=.5*h/Math.tan(options.fov*Math.PI/360);
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
       const i=(y*w+x)*4,weight=lit[i+1]-bare[i+1];
       if(weight<15)continue;
       total++;
-      if(Math.hypot(x+.5-expected,y+.5-h/2)<25){
+      const dx=x+.5-expected,dy=y+.5-h/2,r=Math.hypot(dx,dy);
+      if(options.sight===1) {
+        const mrad=1000*Math.atan(r/px);
+        if(mrad<4){
+          dotArea++;
+          dotWeight+=weight;
+          dotPeak=Math.max(dotPeak,weight);
+        }else if(mrad>21&&mrad<29) {
+          const j=Math.floor((Math.atan2(dy,dx)/Math.PI+1)*6)%12;
+          sectors[j].sum+=weight;
+          sectors[j].angle+=mrad*weight;
+        }else stray++;
+      }
+      if(r<25){
         sum+=weight;mx+=(x+.5)*weight;my+=(y+.5)*weight;
       }
     }
     if(!sum||total<150)throw Error('Missing sight '+JSON.stringify({options,expected,total}));
-    return {targetX:expected,crossX:mx/sum,crossY:my/sum,total,png:image()};
+    const measured={};
+    if(options.sight===1) {
+      const axes=sectors.map(q=>2*q.angle/q.sum);
+      const dot=2000*Math.atan(Math.sqrt(dotWeight/(dotPeak*Math.PI))/px);
+      const coverage=2000*Math.atan(Math.sqrt(dotArea/Math.PI)/px);
+      // Diameters in milliradians on the rendered image. Coverage also
+      // includes edge antialiasing. A plus or tick must fail this check.
+      Object.assign(measured,{axes,dot,coverage,stray});
+      if(axes.some(d=>!(Math.abs(d-50)<.8))||!(dot>1.45&&dot<2.80)||
+         !(coverage<3.3)||stray)throw Error('Optical pattern '+JSON.stringify(measured));
+    }
+    return {targetX:expected,crossX:mx/sum,crossY:my/sum,total,...measured,png:image()};
   };
   window.auditControls=()=>{
     const render=key=>{probe.camera(key);probe.frame();return pixels();};
@@ -272,7 +300,23 @@ export async function inspect({original,evaluate,click,size,scratch,diagnose,enc
       report.peak=Math.max(report.peak,delta.peak);
       if(delta.changed)console.log(key,delta);
     }
+    // Very small triangles crossing the top clip boundary once showed
+    // through the rear footwell. Compare the complete frame at each
+    // position, including subpixel movement and a 64 mm eye pair.
+    const datum=report.views.rear_footwell.camera;
+    report.depth=[];
+    for(const near of [.003,.04])for(const dx of [0,-.032,.032,-.000125,.000125]){
+      const right=[datum.eye[2]-datum.target[2],0,datum.target[0]-datum.eye[0]];
+      const move=p=>p.map((x,i)=>x+right[i]*dx/Math.hypot(...right));
+      const camera={eye:move(datum.eye),target:move(datum.target),fov:datum.fov,near};
+      const {optimized,observed,delta}=await invoke(evaluate,o=>auditPair(o,false,false),camera);
+      report.depth.push({dx,camera,optimized,observed,delta});
+      report.changed+=delta.changed;
+      report.peak=Math.max(report.peak,delta.peak);
+      if(delta.changed)console.log('Rear footwell',dx,near,delta);
+    }
     writeFileSync(scratch+'enclosure_profile.json',JSON.stringify(report,null,2)+'\n');
+    console.log('Extra footwell comparisons',report.depth.length);
     console.log('Enclosure comparison',Object.keys(report.views).length,'frames, changed pixels',report.changed);
     if(report.changed)throw Error('Enclosure pixel disagreement');
     return;

@@ -27,7 +27,9 @@ OTHER = ('front_', 'tandem_', 'canopy_lever','gear_handle','flap_lever',
          'firing_trigger_','ejection_handgrip_', 'toe_brake_', 'rudder_pedal_l',
          'rudder_pedal_r','stick_', 'weapon_release','trim_pitch','trim_roll',
          'pitch_damper_cutoff','seat_adjust','nosewheel_steering','radar_search',
-         'shoulder_harness_lock')
+         'shoulder_harness_lock','hbu_release','hbu_squeeze','anti_g_dust_cap',
+         'canopy_breaker_pin','utility_light_', 'cabin_air_', 'canopy_air_vane',
+         'canopy_clamshell')
 
 
 def numbers(node,key):
@@ -55,7 +57,10 @@ def frames(raw):
             key = props['ocs_control_id']
             named[key] = props
             transforms[key] = world @ origin.transposed()
-            leaf = key
+            if props.get('ocs_press_id'):
+                assert props['ocs_press_id']==leaf
+            else:
+                leaf = key
             if not owner:
                 owner = key
         ownership[node['name']] = owner or node['name']
@@ -175,8 +180,6 @@ def bearing(key,fixed,prop,lo,hi):
     def front(r,y=0,end=0):
         return inside((-r,y,-r),(r,end,r))
     if fixed==prefix+'_Panels':
-        if prop['ocs_control_kind']=='guard' and 'preset' not in base:
-            return inside((-8.7,-1,-1),(8.7,1,1))
         if base.startswith('iff_digit_wheel_'):
             return inside((-2.38,-1.03,-1.03),(2.38,1.03,1.03))
         if base in ('intercom_sw','iff_code_pull_btn','iff_master_pull_btn','ejection_sequence_pull_btn'):
@@ -191,17 +194,9 @@ def bearing(key,fixed,prop,lo,hi):
             return deck(2.14,.26,.26)
         if base in ('gear_downlock_override','gear_flap_warning_silence'):
             return front(6)
-        if base in ('canopy_jettison','canopy_jettison_handle'):
-            return deck(5.35,-11.9,-4.8)
-        if base=='alternate_gear_handle':
-            return deck(3.6,-10,0)
-        if base=='rudder_pedal_adjust':
-            return deck(4.6,-7.1,2.5)
         if prop['ocs_control_kind']=='rotary' and prop['ocs_axis']=='z':
             return deck(12.25)
     if fixed==prefix+'_Fittings':
-        if base=='drag_chute_handle':
-            return front(5,0,3)
         if base.startswith(('rwr_','sight_','video_trim')) and prop['ocs_control_kind']=='rotary':
             return front(8.81)
     if fixed==('Rear_' if key.startswith('rear_') else '')+'RadarScope_APQ159':
@@ -377,10 +372,55 @@ def sightlines(tree,opaque,xyz,owners):
                 angles = np.radians(np.arange(-90,90.25,.25))
                 r = 18-3.2+.265
                 # The separate scale seats 0.26 mm above the console face.
-                points = np.array([381+r*np.sin(angles),dy+505.0125+r*np.cos(angles),
-                                   np.full_like(angles,dz-510.4+.26)]).T
+                a = np.radians(8.5)
+                # Independently reconstruct the scale in the installed
+                # rail frame, including the 16 additional pitches.
+                along = 490.0125+16*9.525+18.65+r*np.cos(angles)
+                out = 4.6+.26
+                points = np.array([384.25+r*np.sin(angles),
+                                   dy+along*np.cos(a)+out*np.sin(a),
+                                   dz-515-along*np.sin(a)+out*np.cos(a)]).T
             measure(name,points,eyes,name)
     return result
+
+
+def chute_sequence(name,controls,transforms,names):
+    """Every tenth of a millimetre on each draw, each degree on the cam.
+
+    Reconstruct the travel from the manual's distances, independently of
+    the viewer. Keep every original 0.1 mm ferrule sample as well. Only
+    the cam and downstream pieces turn at the first stop.
+    """
+    pre = 'Rear_' if name.startswith('rear_') else ''
+    turn = name.replace('handle','twist')
+    final = name.replace('handle','release')
+    assert [controls[k]['ocs_chute_stage'] for k in (name,turn,final)]==[1,2,3]
+    assert all(np.allclose(transforms[name],transforms[k],atol=1e-5) for k in (turn,final))
+    table = ['DragChute_T_Handle','Chute_Guide_1_1','Chute_Guide_1_2',
+             'DragChute_Cam','Chute_Guide_2_1','Chute_Guide_2_2','DragChute_Release']
+    indices = np.array([table.index(k.removeprefix(pre).removesuffix('_Insert')) for k in names])
+    assert set(indices)==set(range(7))
+    groups = [np.flatnonzero(indices==i) for i in range(7)]
+    stroke = 3.25*25.4
+    stops = np.linspace(0,1,1+ceil(10*stroke))
+    requests = ((name,np.union1d(stops,np.linspace(0,1,121))),
+                (turn,np.linspace(0,1,91)),(final,stops))
+    def poses():
+        for action,steps in requests:
+            for value in steps:
+                first = value if action==name else 1.
+                second = value if action==final else 0.
+                angle = 90*(value if action==turn else float(action==final))
+                travel = [first*(12+i*(stroke-12)/3) for i in range(4)]
+                travel += [first*stroke+second*i*stroke/3 for i in range(1,4)]
+                matrices = []
+                for i,depth in enumerate(travel):
+                    q = Matrix.Translation((0,-depth,0))
+                    if i>=3:
+                        q @= Matrix.Rotation(radians(angle),4,'Y')
+                    matrices.append(q)
+                yield [action,round(float(value),6)],matrices[0],matrices
+    return groups,list(poses()),{k:len(steps) for k,steps in requests}
 
 
 def verify():
@@ -400,6 +440,7 @@ def verify():
     errors = {}
     linked = {}
     independent = set()
+    staged = {}
     for name,prop in sorted(controls.items()):
         base = name.removeprefix('rear_')
         if prop['ocs_control_kind']=='indicator_lamp' or base.startswith(OTHER):
@@ -411,11 +452,21 @@ def verify():
         center = np.array(world.translation)
         part = bodies[name][0]
         local = (part-center) @ np.array(world.to_3x3())
-        poses = list(path(name,controls,transforms))
-        radius = np.linalg.norm(local,axis=2).max()+max(q.translation.length for _,q,_ in poses)+.005
+        chute = prop.get('ocs_chute_stage')==1
+        if chute:
+            regions,poses,counts = chute_sequence(name,controls,transforms,
+                [owners[i] for i in groups[name]])
+            staged[name] = counts
+            last = max(row[-1].translation.length for _,_,row in poses)
+        else:
+            poses = list(path(name,controls,transforms))
+            last = max(q.translation.length for _,q,_ in poses)
+        radius = np.linalg.norm(local,axis=2).max()+last+.005
         leaf = {nearest[owners[i]] for i in groups[name]}-{name}
         child = np.array([nearest[owners[i]]!=name for i in groups[name]])
-        if leaf:
+        if chute:
+            assert leaf==set(counts)-{name}, (name,leaf)
+        elif leaf:
             assert len(leaf)==1 and ('ocs_coaxial' in prop or 'ocs_gate_deg' in prop), (name,leaf)
             linked[name] = leaf.pop()
         if 'ocs_coaxial' in prop or 'ocs_gate_deg' in prop:
@@ -434,7 +485,12 @@ def verify():
         hits = {}
         for label,pose,turn in poses:
             moved = local @ np.array(pose.to_3x3()).T+np.array(pose.translation)
-            if turn is not None:
+            if chute:
+                for j in range(1,7):
+                    M = turn[j]
+                    size = regions[j]
+                    moved[size] = local[size] @ np.array(M.to_3x3()).T+np.array(M.translation)
+            elif turn is not None:
                 moved[child] = local[child] @ np.array(turn.to_3x3()).T+np.array(turn.translation)
             box_min,box_max = moved.min((0,1)),moved.max((0,1))
             tree = mesh(moved)
@@ -466,18 +522,37 @@ def verify():
                 for k in ('lo','hi'):
                     hit[k] = hit[k].round(4).tolist()
             contacts[name] = hits
-    assert independent==set(linked.values()), (independent,linked)
+    extra = {k for owner,row in staged.items() for k in row if k!=owner}
+    assert independent==set(linked.values())|extra, (independent,linked,staged)
     pairs = hinge_test(controls,transforms,bodies)
     standby = standby_test(raw,bodies)
     warnings = range_test(raw,bodies)
+    from trim_checks import verify_trim
+    from instrument_audit import Export
+    from deck_checks import installed
+    model=Export(raw,read_art=False)
+    trim=verify_trim(model)
+    deck=installed(model)
+    from switch_checks import verify_switches
+    switches=verify_switches(model)
+    from rotary_checks import verify_rotary
+    rotaries=verify_rotary(model)
+    from seat_checks import verify_seats
+    seats=verify_seats(model)
+    from hotas_checks import verify_hotas
+    hotas=verify_hotas(model)
+    import air_audit as aa
+    air=aa.verify_air(model)
     result = dict(sha256=sha256(raw).hexdigest(),poses=checks,raw_contacts=contacts,
                   standby=standby,range_flags=warnings,sightlines=visibility,
-                  linked=linked,door_press=pairs,total=sum(checks.values()),errors=errors)
+                  linked=linked,door_press=pairs,staged=staged,total=sum(checks.values()),errors=errors,
+                  trim=trim,deck=deck,switches=switches,rotaries=rotaries,seats=seats,hotas=hotas,air=air)
     (HERE/'_renders'/'instrument_clearance.json').write_text(json.dumps(result,indent=2)+'\n','utf8')
     print('Panel hardware',len(checks),len(linked),'nested axes',result['total'],'poses',
           len(contacts),'contact groups',sum(pairs.values()),'door/set pairs',
           sum(v['poses'] for v in standby.values()),'standby trim offsets',flush=True)
     print('AoA and oxygen',sum(r['rays'] for r in visibility.values()),'rays',flush=True)
+    print('Flight controls',len(hotas),sum(r['positions'] for r in hotas.values()),'axis samples',flush=True)
     assert not any(r['hidden'] for r in visibility.values()),visibility
     assert len(checks)>=221 and len(linked)>=13
     assert not errors, errors

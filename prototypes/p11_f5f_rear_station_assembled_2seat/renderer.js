@@ -10,7 +10,7 @@ function uniform(name) {
   return fields.get(name);
 }
 
-function sightCanvas(marked) {
+function sightCanvas(marked,focus) {
   // Transparent, straight-alpha RGBA8. Texture top is V=0 in the exported GLB.
   const c=document.createElement("canvas");
   c.width=584; c.height=440;
@@ -22,9 +22,9 @@ function sightCanvas(marked) {
   function line(x,y,a,b) {
     ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(a,b); ctx.stroke();
   }
-  ctx.beginPath();ctx.arc(0,0,marked?35:58,0,2*Math.PI);ctx.stroke();
-  line(-12,0,12,0);line(0,-12,0,12);
   if(marked) {
+    ctx.beginPath();ctx.arc(0,0,35,0,2*Math.PI);ctx.stroke();
+    line(-12,0,12,0);line(0,-12,0,12);
     ctx.font="bold 57px monospace"; ctx.textAlign="center";ctx.textBaseline="middle";
     ctx.fillText("L",-161,0); ctx.fillText("R",161,0);
     ctx.fillText("7",0,140);
@@ -32,10 +32,29 @@ function sightCanvas(marked) {
     line(-217,-125,-217,-77);line(-217,-125,-170,-125);
     ctx.beginPath();ctx.arc(209,113,14,0,Math.PI*2);ctx.fill();
   } else {
-    for(let i=0;i<8;i++) {
-      ctx.rotate(Math.PI/4);
-      line(58,0,i%2?81:68,0);
+    // Static visual sample, T.O. 1F-5E-34-1-1 Fig 1-19. The two
+    // angular diameters are independent of the canvas resolution.
+    // Construct the two circles perpendicular to the line of sight and
+    // intersect each ray with the tilted combiner at the design eye.
+    const plane=focus[2]-GLASS.k*focus[1];
+    const range=Math.hypot(...focus);
+    const up=focus[1]/range,forward=-focus[2]/range;
+    function arc(mils) {
+      const slope=Math.tan(.0005*mils);
+      ctx.beginPath();
+      for(let j=0;j<192;j++){
+        const phi=j*Math.PI/96,h=slope*Math.sin(phi);
+        const x=slope*Math.cos(phi),y=up+forward*h,z=-forward+up*h;
+        const d=plane/(z-GLASS.k*y);
+        const u=(d*x-focus[0])*c.width/GLASS.w;
+        const v=(focus[1]-d*y)*c.height/GLASS.h;
+        if(j)ctx.lineTo(u,v);else ctx.moveTo(u,v);
+      }
+      ctx.closePath();
     }
+    ctx.lineWidth=3.2; // fitted stroke only
+    arc(50);ctx.stroke();
+    arc(2);ctx.fill();
   }
   return c;
 }
@@ -57,8 +76,8 @@ function makeDisplayTexture(gl,name) {
     } else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,source);
     gl.generateMipmap(gl.TEXTURE_2D);
   }
-  return {texture,upload,update(marked) {
-    if(current!==marked) {upload(sightCanvas(marked));current=marked;}
+  return {texture,upload,update(marked,focus) {
+    if(current!==marked) {upload(sightCanvas(marked,focus));current=marked;}
   }};
 }
 
@@ -154,6 +173,9 @@ function makeBatches(sc,streams) {
     const lens=e.ocs_lens_material?parts.filter(p=>p.material.name===e.ocs_lens_material):
       lamp?parts.filter(p=>p.lensRGB||parts.length===1||p.material.emissive.some(x=>x>0)):[];
     if(lens.length>1)throw Error("Ambiguous indicator "+node.name);
+    if(e.ocs_reflector)for(const key of [e.ocs_reflector,e.ocs_diffuser]) {
+      if(parts.filter(p=>p.material.name===key).length!==1)throw Error('Utility lens '+node.name);
+    }
     for(const p of parts) {
       const m=p.material,control=e.ocs_control_id;
       const moving=!!control||!!node.instrument||node.name.includes("Needle_");
@@ -181,6 +203,8 @@ function makeBatches(sc,streams) {
       const group=node.lighting||p.lightGroup||(etched?"console":null);
       const entry={node,control,p,moving,on,off,isLens,role,group,selectable:!lamp||isLens,
                    bounds:new Float64Array(6)};
+      if(e.ocs_reflector&&e.ocs_reflector===m.name)entry.beam='core';
+      if(e.ocs_diffuser&&e.ocs_diffuser===m.name)entry.beam='rim';
       if(isLens)indicators.push(entry);
       groups.get(key).entries.push(entry);
       count++;
@@ -205,6 +229,18 @@ function makeBatches(sc,streams) {
   if(found.size!==indicators.length)throw Error("Duplicate emitting lens");
   for(const id of sc.panel.indicators)if(!found.has(id))throw Error("Missing emitting lens "+id);
   for(const id of sc.panel.nodes.keys())if(!selection.has(id))throw Error("No control surface "+id);
+  // A draw, twist or unlock may otherwise tint only the concealed rod.
+  // Keep each original selection and also identify the part it operates.
+  // Selecting a single lid or returning a handle never selects its parent.
+  for(const [id,{extras:e}] of sc.panel.nodes) {
+    if(e.ocs_unlock_mm)selection.get(e.ocs_coaxial).add(id);
+    if(e.ocs_chute_stage>1) {
+      const stem=(e.ocs_seat_id?'rear_':'')+'drag_chute_';
+      selection.get(stem+'handle').add(id);
+      if(e.ocs_chute_stage===3)selection.get(stem+'twist').add(id);
+    }
+  }
+  for(const lid of hatchKeys)selection.get(pairedCover).add(lid);
   const rows=new Float32Array(count*20), instances=gl.createBuffer();
   memory.instanceBytes=rows.byteLength;
   gl.bindBuffer(gl.ARRAY_BUFFER,instances);
@@ -235,7 +271,7 @@ function makeBatches(sc,streams) {
   gl.bindVertexArray(null);
   const ordered=Array.from(groups.values()).sort((a,b)=>a.p.state-b.p.state);
   blockers.sort((a,b)=>b.area-a.area);
-  return {ordered,rows,instances,blockers,indicators,selection,memory,shapes:streams.shapes,buffers:streams.buffers,
+  return {read:array,ordered,rows,instances,blockers,indicators,selection,memory,shapes:streams.shapes,buffers:streams.buffers,
           materials:streams.materials,states:streams.states};
 }
 
@@ -298,7 +334,7 @@ function hidden(volumes,b) {
 
 function drawCockpit(sc,view,proj,eye,options={}) {
   const b=sc.batches, stats={source:sc.primCount,frustum:0,occluded:0,visible:0,closed:0,
-      calls:0,instances:0,triangles:0,changes:0,blended:0,wire:0,index16:0};
+      calls:0,instances:0,triangles:0,changes:0,blended:0,wire:0,index8:0,index16:0};
   const wire=state.shadeMode==="wire",full=options.reference;
   const planes=frustum(view,proj);
   const volumes=full||wire||options.occlusion===false?[]:shadowVolumes(b.blockers,eye,planes[5]);
@@ -327,7 +363,12 @@ function drawCockpit(sc,view,proj,eye,options={}) {
       b.rows[start+7]=item.role;
       b.rows[start+11]=item.role>0?1000/item.node.instrument.radius:
         item.isLens||!item.group?0:(lighting[item.group]||0)+.12*lighting.flood;
-      if(item.isLens) {
+      if(item.beam) {
+        const sample=utilitySample(item.node.station);
+        b.rows[start+7]=sample.flood?-3:-2;
+        b.rows[start+11]=1000/13.79;
+        b.rows.set(sample.core,start+16);
+      } else if(item.isLens) {
         const signal=lampLevel(sc,item.control);
         for(let j=0;j<3;j++)b.rows[start+16+j]=item.on[j]*signal;
       } else b.rows.set(item.off,start+16);
@@ -343,7 +384,7 @@ function drawCockpit(sc,view,proj,eye,options={}) {
   blend.sort((a,b)=>b.depth-a.depth);
   const mode=options.sight??state.sight??1;
   gl.activeTexture(gl.TEXTURE3);
-  sc.screen.update(mode===2||mode===3);
+  sc.screen.update(mode===2||mode===3,sc.focus);
   gl.uniform1i(uniform("u_sight_mode"),mode);
   scopeSignals(sc);
   gl.uniform4f(uniform("u_glass"),...sc.focus,GLASS.k);
@@ -405,6 +446,7 @@ function drawCockpit(sc,view,proj,eye,options={}) {
     }
     draw(gl.TRIANGLES,idx.indices.length);
     if(g.count>1&&!full)stats.instances+=g.count;
+    if(idx.type===gl.UNSIGNED_BYTE)stats.index8+=g.count;
     if(idx.type===gl.UNSIGNED_SHORT)stats.index16+=g.count;
     if(p.alpha)stats.blended+=g.count*p.triCount;
     stats.triangles+=g.count*p.triCount;
@@ -427,6 +469,61 @@ function drawCockpit(sc,view,proj,eye,options={}) {
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   if(!options.coverage)for(const g of blend)submit(g);
   gl.depthMask(true);gl.disable(gl.CULL_FACE);
+  b.currentView={view,proj,eye};
   sc.stats=stats;
   return stats;
+}
+
+// On pointer release only. Reuse the existing accessor storage and each
+// instance's world bounds. Opaque furniture stops a pick before a concealed
+// switch. The HUD and unbound glass transmit the ray.
+function pickCockpitPart(sc,x,y) {
+  const b=sc.batches;
+  if(!b.currentView)return null;
+  const {view,proj,eye}=b.currentView;
+  const rect=canvas.getBoundingClientRect();
+  const u=(2*(x-rect.left)/rect.width-1)/proj[0];
+  const v=(1-2*(y-rect.top)/rect.height)/proj[5];
+  const ray=[0,4,8].map(i=>u*view[i]+v*view[i+1]-view[i+2]);
+  const near=proj[14]/(proj[10]-1);
+  let closest=200.,winner=null;
+  function boxHit(box){
+    let l=near,r=closest;
+    for(let i=0;i<3;i++){
+      const d=box[i]-eye[i],h=box[3+i]+1e-6;
+      if(Math.abs(ray[i])<1.e-12){if(Math.abs(d)>h)return false;continue}
+      const a=(d-h)/ray[i],c=(d+h)/ray[i];
+      l=Math.max(l,Math.min(a,c));r=Math.min(r,Math.max(a,c));
+      if(l>r)return false;
+    }
+    return true;
+  }
+  for(const group of b.ordered)for(const item of group.entries){
+    const {node,p,control}=item;
+    if((p.alpha&&!control)||!boxHit(worldBounds(item)))continue;
+    // Scale is baked into every part. Convert the world ray by the
+    // transpose of the current rigid transform, including moved children.
+    const m=node.worldMat;
+    const local=q=>[0,4,8].map(i=>m[i]*q[0]+m[i+1]*q[1]+m[i+2]*q[2]);
+    const [ox,oy,oz]=local([eye[0]-m[12],eye[1]-m[13],eye[2]-m[14]]);
+    const [dx,dy,dz]=local(ray);
+    const a=b.read(p.positions),idx=p.indices.indices;
+    for(let j=0;j<idx.length;j+=3){
+      const i=idx[j]*3,s=idx[j+1]*3,t=idx[j+2]*3;
+      const ex=a[s]-a[i],ey=a[s+1]-a[i+1],ez=a[s+2]-a[i+2];
+      const fx=a[t]-a[i],fy=a[t+1]-a[i+1],fz=a[t+2]-a[i+2];
+      const px=dy*fz-dz*fy,py=dz*fx-dx*fz,pz=dx*fy-dy*fx;
+      const det=ex*px+ey*py+ez*pz;
+      if(Math.abs(det)<1e-15)continue;
+      const sx=ox-a[i],sy=oy-a[i+1],sz=oz-a[i+2];
+      const alpha=(sx*px+sy*py+sz*pz)/det;
+      if(alpha<0||alpha>1)continue;
+      const qx=sy*ez-sz*ey,qy=sz*ex-sx*ez,qz=sx*ey-sy*ex;
+      const beta=(dx*qx+dy*qy+dz*qz)/det;
+      if(beta<0||alpha+beta>1)continue;
+      const depth=(fx*qx+fy*qy+fz*qz)/det;
+      if(depth>near&&depth<closest){closest=depth;winner=control||null}
+    }
+  }
+  return winner;
 }

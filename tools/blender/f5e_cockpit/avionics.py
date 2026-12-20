@@ -225,24 +225,137 @@ def regulator_charts(atlas,scene):
 
 
 def emergency(p,x,y,r):
-    """Printed cap, with a seated sleeve and full independent push stroke."""
+    """Radiused and slightly crowned yellow cap, neither a decal nor a separate insert."""
+    from .switch_hardware import turned
+    from .rotary_hardware import capped
     g = p.g
-    cap = p.button(x,y,r,g.GOLD,9,key='emer_all_jett_btn')
+    p.seat(x,y,r+1.52)
+    vertices,shell,_=turned(((24,r+1.85,0),(28,r+1.21,4.12),
+                              (28,r+.54,4.12),(28,r+.54,.1)))
+    part=g.mesh_part(p.root,'Rolled emergency bezel',(x,y,0),vertices,shell,g.CAP)
+    if part.data.polygons[0].normal.x<0:part.data.flip_normals()
+    for f in part.data.polygons:f.use_smooth=abs(f.normal.z)<.5
     t = p.atlas.tile('button',2*r,2*r,(246,187,25),.42)
     for j,line in enumerate(('EMER','ALL','JETT')):
-        t.legend(line,0,(1-j)*r*.42,r*.274,.87)
+        t.legend(line,0,(1-j)*r*.419,r*(.336 if j==1 else .28),.87)
     t.bake(ink=(28,25,19),grain=0)
-    # Only the crown gets a new UV patch. Its chamfer and barrel stay gold.
-    mesh = cap.data
+    points,faces,bands=turned(((28,r,0),(32,r,7.33),(32,r-.49,8.47),(24,r-1.6,8.92)))
+    capped(points,faces,24,9.)
+    angle=radians(28)
+    def print_crown(face,pt):
+        if face.index>=bands[-1]:
+            return t.uv(pt.x*cos(angle)+pt.y*sin(angle),pt.y*cos(angle)-pt.x*sin(angle))
+    cap=g.mesh_part(p.root,'Moulded jettison',(x,y,2.8),points,faces,g.GOLD,uv=print_crown)
+    mesh=cap.data
+    if mesh.polygons[0].normal.x<0:mesh.flip_normals()
     mesh.materials.append(g.INK)
-    uv = mesh.uv_layers.active.data
+    normals=[]
     for face in mesh.polygons:
-        if face.normal.z>.999:
-            face.material_index = 1
-            for index in face.loop_indices:
-                pt = mesh.vertices[mesh.loops[index].vertex_index].co*1000
-                uv[index].uv = t.uv(pt.x,pt.y)
+        face.use_smooth=True
+        face.material_index=int(face.index>=bands[-1])
+        for j in face.vertices:
+            u,v,z=points[j]
+            offset=max(Vector((u,v)).length-r+1.76,.02)
+            normals.append(Vector((u*offset/r,v*offset/r,max(0.,z-7.23))).normalized())
+    mesh.normals_split_custom_set(normals)
+    deck.press(cap,'emer_all_jett_btn')
     cap['ocs_legend'] = 'EMER ALL JETT'
+
+
+def selective(p,x,y):
+    """Small spring plunger surrounded by a dark rolled metal cup."""
+    from .switch_hardware import turned
+    from .rotary_hardware import capped
+    g=p.g
+    p.seat(x,y,11.7)
+    dark=g.plain('Anodized protection cup',(.153,.009,.014),.267,.46)
+    rings=((20,11.92,0),(24,11.24,1.75),(24,11.22,10.31),(24,10.94,10.61),
+           (24,10.28,10.42),(24,10.26,3.73),(16,4.17,3.47),(16,4.17,.3))
+    points,faces,bands=turned(rings)
+    mount=g.mesh_part(p.root,'Jettison cup',(x,y,0),points,faces,dark)
+    cup=mount.data
+    if cup.polygons[0].normal.x<0:cup.flip_normals()
+    cup.materials.append(g.DARK)
+    cup.materials.append(g.SATIN)
+    for face in cup.polygons:
+        face.material_index=int(face.index<bands[0])+2*int(face.index>=bands[4])
+        face.use_smooth=bands[0]<=face.index<bands[4]
+    points,faces,bands=turned(((16,3.74,0),(18,3.74,5.91),(18,3.46,6.25)))
+    capped(points,faces,18,6.36)
+    button=g.mesh_part(p.root,'Selective press',(x,y,2.8),points,faces,g.RED)
+    mesh=button.data
+    if mesh.polygons[0].normal.x<0:mesh.flip_normals()
+    normals=[]
+    for f in mesh.polygons:
+        f.use_smooth=True
+        for i in f.vertices:
+            u,v,z=points[i]
+            n=Vector((u,v,.3)) if z<6. else Vector((u*.21,v*.21,1.))
+            normals.append(n.normalized())
+    mesh.normals_split_custom_set(normals)
+    deck.press(button,'select_jett_btn')
+    arc(p,x,y,122,418,13.16,.75)
+    legend_stack(p,'PUSH',x+13.93,y+4.46,2.14)
+
+
+def lamp_mask(p,origin,size,pitch,cols,rows):
+    """Moulded stationary dividers, separate from all the luminous windows.
+
+    Figure 1-20 has two strips and a short lower window. Figure 1-64
+    and o21 have a rectangular grid. Each sloping lip starts precisely
+    on its clear opening. The narrow trough between neighbours is solid
+    and closes the gap down to the underlying plate.
+    """
+    w,h=size
+    dx,dy=pitch
+    half_x,half_y=w*.5-.47,h*.5-.47
+    assert .42<(dx-w)*.5+.47<1.21 and .42<(dy-h)*.5+.47<1.21
+    # A single returned pressing down to the mounting plate. Chamfer
+    # the outside shoulder and retain an inset groove at each inner joint.
+    x0,y0=-cols*dx/2,-rows*dy/2
+    profile=[(i*dx+x0,j*dy+y0,1.42) for j in range(rows+1) for i in range(cols+1)]
+    points=profile.copy()
+    faces=[]
+    def at(x,y):
+        return x+y*(cols+1)
+    for row in range(rows):
+        for col in range(cols):
+            corners=[at(col+i,row+j)for i,j in ((0,0),(1,0),(1,1),(0,1))]
+            head=len(points)
+            cx,cy=x0+(col+.5)*dx,y0+(row+.5)*dy
+            points.extend((cx+u,cy+v,1.84) for u,v in p.g.rect(2*half_x,2*half_y))
+            for a,b in ((0,1),(1,2),(2,3),(3,0)):
+                faces.append([corners[a],corners[b],head+b,head+a])
+    # The long base and bevel of the moulding stay planar between
+    # bends. Keep every corner of the aperture grid on the top edge.
+    # Split the bevel into short fans to avoid T joints and preserve
+    # the straight side normals. No changes to the 21 luminous inserts.
+    sides=([at(i,0) for i in range(cols+1)],
+           [at(cols,j) for j in range(rows+1)],
+           [at(i,rows) for i in range(cols,-1,-1)],
+           [at(0,j) for j in range(rows,-1,-1)])
+    rim={}
+    def join(i):
+        if i not in rim:
+            x,y,_=points[i]
+            rim[i]=len(points)
+            points.extend((x*(1-.24/x0),y*(1-.24/y0),z) for z in (1.10,0))
+        return rim[i]
+    for side in sides:
+        for j in range(0,len(side)-1,3):
+            group=side[j:j+4]
+            a,b=join(group[0]),join(group[-1])
+            m=len(group)//2
+            for k,(u,v) in enumerate(zip(group,group[1:])):
+                faces.append([u,a if k<m else b,v])
+            faces.append([a,b,group[m]])
+            faces.append([a,a+1,b+1,b])
+    obj=p.g.mesh_part(p.root,'Window matrix',(*origin,0),points,faces,p.g.CAP)
+    if obj.data.polygons[0].normal.z<0:
+        obj.data.flip_normals()
+        obj.data.update()
+    assert all(f.normal.z>.85 for f in obj.data.polygons[:4*rows*cols])
+    return obj
 
 
 def legend_lens(p,x,y,w,h,key,words,color,*,height=2.36,signal=None):
@@ -255,7 +368,16 @@ def legend_lens(p,x,y,w,h,key,words,color,*,height=2.36,signal=None):
     for j,line in enumerate(lines):
         p.label(line,x,y+((len(lines)-1)/2-j)*height*1.31,height)
     t.mask[d<0] *= .61
-    lens = g.plate(p.root,key,(x,y,.92),g.rect(w,h),1.84,g.CAP,.47,tile=t,offset=(x,y))
+    # The clear aperture is unchanged. Each independently switched
+    # window has the same centre, +Z face, corners and UV coordinates.
+    # Only non-illuminated material belongs to the stationary mask.
+    face=[(u,v,.92) for u,v in g.rect(w-.94,h-.94)]
+    lens=g.mesh_part(p.root,key,(x,y,.92),face,[(0,1,2,3)],g.INK,
+                     uv=lambda f,v:t.uv(v.x+x,v.y+y))
+    if lens.data.polygons[0].normal.z<0:
+        lens.data.flip_normals()
+        lens.data.update()
+    assert lens.data.polygons[0].normal.z>.9999
     deck.bind(lens,key,'indicator_lamp','z',0,TWO,'silent_lamp')
     lens['ocs_legend'] = words.replace('|',' ')
     lens['ocs_legend_lens'] = 1
@@ -352,12 +474,7 @@ def tuner(p,x,y,r,cmd,values,default,*,span=324,original=10):
     """
     g = p.g
     p.seat(x,y,r+.45)
-    g.turn(p.root,'Skirt',(x,y,0),[(r+1.2,0),(r+.95,2.02),(r-.4,2.43)],g.GRAPHITE,n=16)
-    if cmd!='tacan_channel_units':
-        g.turn(p.root,'Journal',(x,y,0),[(2.14,2.27),(2.14,2.88)],g.STEEL,n=10)
     dark = cmd.startswith('tacan_')
-    knob = g.turn(p.root,cmd,(x,y,2.39),[(r-.38,.26),(r,.82),(r,9.52),(r-.79,10.28)],
-                  g.CAP if dark else g.BONE,n=22,tooth=.41)
     # The slot turns with its shaft. Its axis is a grip feature, not an
     # absolute scale reading. Reuse the two ink patches at all five sizes.
     if not hasattr(p.atlas,'flutes'):
@@ -371,14 +488,8 @@ def tuner(p,x,y,r,cmd,values,default,*,span=324,original=10):
         t.ao *= np.clip(1.12-rim**4*.000046,.4,1)
         t.bake(grain=0)
         p.atlas.flutes[dark] = t
-    mesh = knob.data
-    mesh.materials.append(g.INK)
-    for face in mesh.polygons:
-        if face.normal.z>.999:
-            face.material_index = 1
-            for loop in face.loop_indices:
-                pt = mesh.vertices[mesh.loops[loop].vertex_index].co*1000
-                mesh.uv_layers.active.data[loop].uv = p.atlas.flutes[dark].uv(pt.x*10/r,pt.y*10/r)
+    from .rotary_hardware import channel_wheel
+    knob=channel_wheel(p,x,y,r,cmd,p.atlas.flutes[dark],dark)
     deck.bind(knob,cmd,'rotary','z',span,linear(original),'rotary_detent')
     knob['ocs_direction'] = -1
     knob['ocs_shape_rest'] = float(linear(len(values)).split(',')[values.index(default)])
@@ -410,11 +521,13 @@ def push_pull(p,x,y,key,child,travel=3.5,*,momentary=False):
     node['ocs_coaxial'] = child['ocs_control_id']
     child['ocs_coaxial'] = key
     if child['ocs_control_kind'].startswith('toggle_'):
-        # The rod travels with the lever. It remains 0.72 mm inside the
-        # threaded collar when pulled, without piercing the tilted bat.
-        g.turn(node,'Plunger',(0,0,0),[(1.11,-3.22),(1.11,.34)],g.STEEL,n=10)
+        # The rod travels with the lever. Leave at least .80 mm
+        # inside the lock's guide at full pull under the tilted bat.
+        shaft=([(1.11,-4.17),(1.11,-.65),(1.61,-.31),(1.61,.26),(1.39,.83)]
+               if g.tandem else [(1.11,-3.22),(1.11,.34)])
+        g.turn(node,'Plunger',(0,0,0),shaft,g.STEEL,n=10)
     else:
-        height = travel+(3.18 if key=='tacan_band_sw' else .98)
+        height = travel+(3.82 if key=='tacan_band_sw' else .98)
         g.turn(p.root,'Slide stem',(x,y,0),[(2.64,-.1),(2.64,height)],g.STEEL,n=12)
     return node
 
@@ -422,7 +535,8 @@ def push_pull(p,x,y,key,child,travel=3.5,*,momentary=False):
 def radio_wings(atlas):
     """Single ARC-164 fit. See Fig 1-60 sheet 2, items 13 and 14."""
     for side,name,strip in ((-1,'Intercom','port'),(1,'Communication antenna','stbd')):
-        p = deck.Panel(atlas,strip,name,(106*side,559,-523),0,size=(61,58),
+        position=(106*side,559+deck.F2_RACK_ADVANCE_MM,-523)
+        p = deck.Panel(atlas,strip,name,position,0,size=(61,58),
                        tilt=76,fasteners=[(-24*side,-22),(11*side,22)])
         clipped_cheek(p,side)
         if side<0:
@@ -530,7 +644,7 @@ def arc164(p):
     p.button(-19,-40,4.38,key='uhf_tone_btn')
     p.label('TONE',-19,-51,2.65)
     rheostat(p,-5,-30,'uhf_volume_knob',6.97,rest=.4,scale=False)
-    p.label('VOL',-5,-19.5,2.7)
+    p.label('VOL',3.08,-20.52,2.7)
     switch = p.toggle(11,-37,key='uhf_squelch_sw',axis='y')
     stops(switch,['OFF','ON'],default=1)
     p.label('OFF',2,-46,2.4)
@@ -562,7 +676,7 @@ def tacan(p):
             band['ocs_input'] = 'tacan_band'
             band['ocs_input_values'] = '0,1'
             band['ocs_legend'] = 'X,Y'
-            p.label('X / Y',u+3.24,7.28,2.64)
+            p.label('X / Y',u+5.51,7.72,2.64)
             sleeve(p,x+1.5*pitch,y,'tacan_band',[0,1,0],pitch=pitch,letter=True)
         for i,d in enumerate((1,) if j else (10,1)):
             sleeve(p,x+(2*j+i-1.5)*pitch,y,key,limits,pitch=pitch,div=d,suffix='_'+str(i))
@@ -593,10 +707,17 @@ def clipped_cheek(p,side):
             for loop in face.loop_indices:
                 v = mesh.vertices[mesh.loops[loop].vertex_index].co*1000
                 mesh.uv_layers.active.data[loop].uv = p.t.uv(v.x,v.y)
-    shape = [(-30,-28.7),(-5.65,-28.7),(28.99,28.7),(-30,28.7)]
-    g.plate(p.root,'Pedestal cheek',(0,0,-21.83),[(side*u,v) for u,v in shape],
-            30,g.TUB,1.27)
-    p.box(-side*31.14,0,-25,5.5,43,15,g.DARK,.66)
+    # Formed backing. The top of the old 30 mm block crossed the switch
+    # plates and the rolled edge above the knee opening when fitted.
+    # Two flanges follow the taper, the inner lug engages the rack rail.
+    shape = [(-30.3,-29.35),(-4.5,-29.35),(30.8,28.8),(-30.3,28.8)]
+    g.plate(p.root,'Pedestal cheek',(0,0,-10.54),[(side*u,v) for u,v in shape],
+            7.44,g.TUB,.67)
+    fold = [(27.1,28.4),(34.5,28.4),(36.55,27.1),(2.42,-29.3),
+            (-3.83,-29.3),(-3.83,-25.3)]
+    g.plate(p.root,'Rolled diagonal',(0,0,-8.35),[(side*u,v) for u,v in fold],
+            4.1,g.DARK,.74)
+    p.box(-side*31.14,0,-10.35,6.1,44,7.0,g.DARK,.58)
 
 
 def sequence(p):
@@ -609,9 +730,10 @@ def sequence(p):
     arc(p,x,y,-145,-45,13.4)
     for a in (-40,0,40):
         p.line(*point(x,y,a,15.71),*point(x,y,a,17.34 if not a else 18.1),.94)
-    legend_stack(p,'SOLO',-24.94,21.2,2.81)
-    p.label('NORMAL',x,22.9,3.1)
-    p.label('DUAL',10.6,16.1,3.08)
+    for j,letter in enumerate('SOLO'):
+        p.label(letter,-26.46,24.51-3.57*j,2.81)
+    p.label('NORMAL',x,23.37,3.1)
+    p.label('DUAL',11.53,16.91,3.08)
     head = deck.bind(g.pivot('Sequence paddle',p.root,(x,y,0)),'ejection_sequence',
                      'rotary','z',80.,THREE,'rotary_detent')
     stops(head,['SOLO','NORMAL','DUAL'],[-40,0,40],default=1)
@@ -639,7 +761,9 @@ def correction_cards(p):
         g.plate(p.root,'Compass correction sleeve',(0,0,2.84),pts,.76,g.CAP,.23)
         for sign in (-1,1):
             p.box(cx+sign*(w/2+.24),0,3.65,2.78,h+1,2.43,g.DARK,.52)
-        p.box(cx,-h/2-.28,3.65,w-2.3,2.78,2.43,g.DARK,.52)
+        # The three folded edges seat separately on the backing. Allow
+        # 0.22 mm at each end of the bottom fold for the two side bends.
+        p.box(cx,-h/2-.28,3.65,w-2.74,2.78,2.43,g.DARK,.52)
     p.finish()
 
 
@@ -686,6 +810,7 @@ def caution_matrix(p):
         ('l_oil','L FUEL PRESS'), ('yaw','INS'), ('r_oil','R FUEL PRESS'),
         ('flaps','AOA / FLAPS'), ('pitch','AIR DATA|COMPUTER'), ('dir_gyro','DIR GYRO'),
         ('l_inlet','SPARE'), ('dc_bus','DC OVERLOAD'), ('r_inlet','SPARE'))
+    lamp_mask(p,(0,0),(36.81,9.15),(37.76,9.88),3,7)
     for j,(address,words) in enumerate(matrix):
         x,y = (j%3-1)*37.76, (3-j//3)*9.88
         spare = words=='SPARE'
@@ -762,7 +887,7 @@ def compass_block(p):
     p.finish()
 
 
-def sidewall(atlas,name,width,length,center,angle):
+def sidewall(atlas,name,width,length,center,angle,*,wall=435.):
     """A machined switch box with a cantilever return let into the lining.
 
     Figs 1-22 and 1-25 specify the stations relative to the grip and transfer
@@ -775,17 +900,31 @@ def sidewall(atlas,name,width,length,center,angle):
                    fasteners=[(direction*3.8,half),(-direction*3.8,-half)])
     p.root.rotation_euler.y = radians(angle)
     p.box(0,0,-11.5,width-1.18,length-1.2,12.48,g.DARK,1.2)
-    # Continuous flange bridges the ribs to the underlying tub wall.
-    p.box(direction*(width*.5+2.6),0,-12.4,9.8,length-5.2,9.7,g.TUB,1.5)
+    # The switch feet meet the vertical face tangent to each station.
+    # The port switches are inside the arched cutout while the gauge
+    # test shoe is on the solid inboard face of the opposite liner.
+    span=length/2-2.6
+    ends=[(-span,wall-.6),(-span+1.5,wall),(span-1.5,wall),(span,wall-.6)]
+    def section(y,edge):
+        def radius(z):
+            return (edge-abs(center[0])-direction*sin(radians(angle))*z)/cos(radians(angle))
+        a=width/2-2.26
+        # A crowned flange makes line contact at z=-12.4. The two
+        # short bevels still seat behind the toggle body at each end.
+        flange = ((a,-17.11),(radius(-17.11)-1.38,-17.11),
+                    (radius(-16.13)-.22,-16.13),(radius(-12.4),-12.4),
+                    (radius(-8.62)-.23,-8.62),(radius(-7.62)-1.19,-7.62),(a,-7.62))
+        assert min(r for r,z in flange[1:-1])>a
+        for r,z in flange:
+            yield direction*r,y,z
+    g.mesh_part(p.root,name+' shoe',(0,0,0),[v for row in ends for v in section(*row)],
+                g.strip_faces(7,len(ends)),g.TUB)
     return p
 
 
 def oxygen_test(atlas):
-    p = sidewall(atlas,'Gauge test',37.9,73,(407.5,211.5,-461),-16.)
-    # The forward end lands on the flat frame. The centre lug meets the
-    # recessed pressure skin's raised rib at x=437. The aft leg follows
-    # the L profile beside the transfer switch, as on the F-2 drawing.
-    p.box(27.21,-8.1,-12.1,3.53,12.9,6.65,p.g.TUB,.61)
+    p = sidewall(atlas,'Gauge test',37.9,73,(407.5,360.2,-487),-16.)
+    # The aft leg follows the L profile beside the transfer switch.
     p.box(18,-45.2,-10.36,13.7,31.6,12.84,p.g.DARK,1.4)
     p.disc(17.4,-54,3.55,1.08,p.g.GRAPHITE,z=-4.2,n=10)
     bat = p.toggle(0,-2.6,key='fuel_oxygen_test_sw',three=True)
@@ -812,15 +951,20 @@ def transfer(p):
 
 
 def maneuver(atlas,rear=False):
+    # The port switch boxes sit back inside the two rolled returns
+    # (photo 10 and owner 06). Leave their inner edges over the floor
+    # of the cutout, clear of the flap housing and the sloped deck.
+    port = -432.5
     if not rear:
-        p = sidewall(atlas,'Nose strut',23.8,93,(-414.9,477,-360),12.)
+        p = sidewall(atlas,'Nose strut',23.8,93,(port,477,-451.8),12.,wall=448.5)
         stops(p.toggle(0,1,key='nose_strut_sw'),['RETRACT','EXTEND'])
         p.label('NOSE',0,28,2.89)
         p.label('STRUT',0,22.68,2.86)
         p.label('EXTEND',0,15.7,2.57)
         p.label('RETRACT',0,-14.8,2.47)
         p.finish()
-    p = sidewall(atlas,'Manoeuvre',23.8,90,(-414.9,426 if rear else 356,-360),12.)
+    p = sidewall(atlas,'Manoeuvre',23.8,90,(port,426 if rear else 356,-451.8),
+                 12.,wall=448.5)
     sw = p.toggle(0,2.5,key='aoa_manuv_sw',three=not rear)
     spring(sw,['OFF','CENTER','ON'])
     p.label('AOA',0,28.68,2.97)
@@ -980,6 +1124,9 @@ def locked_bat(p,x,y,key,labels,*,lateral=False):
     sleeve = push_pull(p,x,y,key[:-3]+'_pull_btn',sw,2.5,momentary=True)
     sleeve['ocs_legend'] = 'PULL TO UNLOCK'
     sleeve['ocs_sound_profile'] = 'locking_toggle_pull'
+    if p.g.tandem:
+        stock=p.g.STD['switches_mil_s_3950']['ms24659_pull_to_unlock_toggle']
+        sw['ocs_unlock_mm']=stock['pull_unlock_travel_mm']
     return sw
 
 
@@ -1007,16 +1154,16 @@ def cabin_switch(p,x,y):
 
 def generator_switches(p):
     # Battery above the generator pair. RESET returns to the OFF detent.
-    stops(p.toggle(-43,20,key='batt_master_sw'),['OFF','BATT'],default=1)
-    p.label('BATT',-43,35,3.22)
-    p.label('OFF',-29,11,2.59)
-    for x,side in ((-52,'l'),(-22,'r')):
+    stops(p.toggle(-58.9,26.9,key='batt_master_sw'),['OFF','BATT'],default=1)
+    p.label('BATT',-58.89,40.42,3.22)
+    p.label('OFF',-63.29,12.43,2.59)
+    for x,side in ((-50.12,'l'),(-21.59,'r')):
         text = side.upper()+' GEN'
-        spring(p.toggle(x,-18,key='generator_'+side+'_sw',three=True),
+        spring(p.toggle(x,-22.52,key='generator_'+side+'_sw',three=True),
                ['RESET','OFF',text],default=1.,throw=0.)
-        p.label(text,x,-3,3.04)
-    p.label('OFF',-37,-18,2.66)
-    p.label('RESET',-37,-34,2.8)
+        p.label(text,x,-8.52,3.04)
+    p.label('OFF',-62.83,-22.52,2.66)
+    p.label('RESET',-27.21,-42.07,2.8)
 
 
 
@@ -1071,7 +1218,7 @@ def right_vertical(p):
     for x,text,key in ((-5,'CL','ext_fuel_center'),(33,'PYLONS','ext_fuel_pylons')):
         stops(p.toggle(x,28,key=key+'_sw'),['OFF',text])
         p.label(text,x,42,2.74)
-        p.label('OFF',x+7,13.5,2.56)
+        p.label('OFF',x-5.21,13.5,2.56)
     p.line(4,29,24,29)
     p.line(4,27,24,27)
     p.line(42,29,65,29)
@@ -1079,8 +1226,8 @@ def right_vertical(p):
     p.line(65,29,65,27)
     # F-2 has no operating TIP switch. Its wiring line ends at this blank.
     p.disc(71,28,6.17,2.45,p.g.CAP)
-    p.label('AUTO',114,35.8,2.82)
-    p.label('BALANCE',114,30.7,2.91)
+    p.label('AUTO',114,35.1,2.82)
+    p.label('BALANCE',114,30.15,2.91)
     locked_bat(p,114,16,'fuel_auto_balance_sw',['LEFT LOW','CENTER','RIGHT LOW'],lateral=True)
     for x,word in ((96,'LEFT'),(134,'RIGHT')):
         p.label(word,x,17.85,2.56)
@@ -1096,8 +1243,8 @@ def right_vertical(p):
     p.label('CROSSFEED',35,-8.5,2.67)
     stops(p.toggle(35,-23,key='crossfeed_sw'),['OFF','CROSSFEED'])
     p.label('OFF',28,-39.4,2.52)
-    p.label('CANOPY JETTISON',126,-4.3,2.8)
-    deck.canopy_pull(p,p.atlas,126,-26,'canopy_jettison_handle')
+    from .f2_air import release
+    release(p,0)
     p.finish()
 
 
@@ -1155,19 +1302,45 @@ def station_strip(p):
         p.label(line,-35.5+j*30,-48.24,2.66)
 
 
+def shutoff(p,left,right,y,status_x):
+    """The positions refer to handle movement only. Fuel logic stays external."""
+    for x,side in ((left,'l'),(right,'r')):
+        sw=p.cover(x,y,'fuel_shutoff_'+side+'_guard','fuel_shutoff_'+side+'_sw')
+        stops(sw,['CLOSED','OPEN'],default=1)
+        sw['ocs_direction']=-1
+        # The three amber studs project across the inboard half of
+        # LEFT from above. Tuck the name into the clear outboard land.
+        shift=-6.23 if side=='l' and p.atlas.name=='Console' else 0
+        p.label('LEFT' if side=='l' else 'RIGHT',x+shift,y+28.76,2.63)
+    p.label('CLOSED',(left+right)*.5,y-27.34,2.65)
+    legend_stack(p,'FUEL SHUTOFF',status_x,y+17.19,2.58)
+    p.line(status_x+3.55,y+21.5,status_x+3.55,y-28.49)
+
+
 def engine_start(p):
     g = p.g
-    # Fig. 1-19 shows the distinctive landing-light bat with three tips.
-    p.label('LDG & TAXI',-41,43,2.94)
-    p.label('LIGHT',-41,38.2,2.86)
-    p.label('ON',-41,33.8,2.56)
-    bat = p.toggle(-39,20,key='landing_taxi_light_sw',three=True)
+    # Fig. 1-19, owner 16. A short pressed three-stud bar under the
+    # stacked legend. Regular BAT length here carries its end across
+    # LEFT on the adjacent shutoff cover. Keep the standard base.
+    p.label('LDG',-38.21,49.04,2.93)
+    p.label('& TAXI',-38.21,44.92,2.87)
+    p.label('LIGHT',-38.21,40.93,2.79)
+    p.label('ON',-38.21,37.04,2.56)
+    bat = p.toggle(-38.21,27.18,key='landing_taxi_light_sw',three=True)
     stops(bat,['OFF','ON'])
     bat['ocs_direction'] = -1
-    # Use the existing button axis as the keeper for the rigid paddle.
-    paddle = g.block(bat,'Lamp paddle',(0,0,17),(13.6,5.6,4.67),g.GRAPHITE,.62)
-    for u in (-4.42,0,4.42):
-        g.turn(bat,'Amber stud',(u,0,19.2),[(1.49,-.16),(1.47,.63),(1.1,1.18)],g.GOLD,n=8)
+    # The swaged end of the shank enters the rounded crossbar by
+    # 1.18 mm. Its entire width stays between the open covers.
+    points = []
+    for radius,depth in ((2.28,7.2),(2.71,7.72),(2.71,11.22),(2.23,11.76)):
+        for side in (1,-1):
+            for a in (-90,-54,-18,18,54,90):
+                points.append((side*(4.08+radius*cos(radians(a))),
+                               side*radius*sin(radians(a)),depth))
+    g.mesh_part(bat,'Lamp paddle',(0,0,0),points,g.strip_faces(12,4),g.GRAPHITE,
+                smooth=True)
+    for u in (-4.18,0,4.18):
+        g.turn(bat,'Amber stud',(u,0,11.64),[(1.49,-.16),(1.47,.63),(1.1,1.18)],g.GOLD,n=8)
     # Merge these fixed constituents into the bat, never the lightplate.
     bpy.context.view_layer.update()
     bpy.ops.object.select_all(action='DESELECT')
@@ -1176,25 +1349,24 @@ def engine_start(p):
     bpy.context.view_layer.objects.active = bat
     bpy.ops.object.join()
     bat.select_set(False)
-    p.label('OFF',-24.82,19.35,2.51)
-    p.line(-15,44,-15,5)
-    p.label('ENGINE START',21,43,2.89)
+    p.label('OFF',-30.39,16.54,2.51)
+    p.line(-15,49,-15,31.1)
+    p.line(-15,18.9,-15,11)
+    p.label('ENGINE START',21,48,2.89)
     for x,side in ((3,'l'),(39,'r')):
-        p.button(x,20,8.15,key='engine_start_'+side+'_btn')
-        p.label('LEFT' if side=='l' else 'RIGHT',x,34.08,2.73)
-        p.label('PUSH',x+4,.45,2.58)
-    p.line(-14.9,-3.5,61,-3.5)
+        p.button(x,25,8.15,key='engine_start_'+side+'_btn')
+        p.label('LEFT' if side=='l' else 'RIGHT',x,39.08,2.73)
+        p.label('PUSH',x+4,6.75,2.58)
+    p.line(-65,13.18,-13.5,13.18)
+    p.line(-13.5,13.18,-8.5,1.5)
+    p.line(-8.5,1.5,54.19,1.5)
     # The paddle clears both hollow covers as either sweeps upward.
-    for x,side in ((-56,'l'),(-22,'r')):
-        p.cover(x,-25,'fuel_shutoff_'+side+'_guard','fuel_shutoff_'+side+'_sw')
-        p.label('LEFT' if side=='l' else 'RIGHT',x-3.56 if side=='l' else x,13.57,2.59)
-    legend_stack(p,'FUEL SHUTOFF',-2.22,-7,2.21)
-    p.line(2.44,-4,2.44,-43)
-    rheostat(p,30,-26,'armt_light_knob',8.64)
-    p.label('ARMT LIGHT',30,-7.58,2.85)
-    p.label('CONTROL',30,-12.2,2.51)
-    p.label('OFF',9,-38.1,2.61)
-    p.label('BRT',47,-38.1,2.61)
+    shutoff(p,-56,-22,-20,-4.53)
+    rheostat(p,30,-21,'armt_light_knob',8.64)
+    p.label('ARMT LIGHT',30,-1.31,2.85)
+    p.label('CONTROL',30,-5.41,2.51)
+    p.label('OFF',9,-33.1,2.61)
+    p.label('BRT',47,-33.1,2.61)
     p.finish()
 
 
@@ -1202,26 +1374,15 @@ def engine_start(p):
 def armament(p):
     """Pilot fitted controls, Fig 1-19. Legends follow their actual shafts."""
     g = p.g
-    p.line(-114,45,-114,-42)
-    p.label('LG DOWN',-136,42,2.75)
-    p.disc(-136,21,9.5,10,g.GRAPHITE)
-    release = deck.press(g.pivot('Alternate gear pull',p.root,(-136,21,10)),
-                         'alternate_gear_handle','gear_handle_clunk',10)
-    # Leave positive engagement inside the housing at the full 10-mm pull.
-    g.turn(release,'Stem',(0,0,0),[(3.6,-11.8),(3.6,5)],g.STEEL,n=12)
-    tile = p.atlas.tile('button',12,27.6,(238,174,26),.43)
-    for i,c in enumerate('LG DOWN'):
-        if c!=' ':
-            tile.legend(c,0,10.73-3.58*i,2.95)
-    tile.bake(ink=(30,29,20),grain=0)
-    g.plate(release,'Handle',(0,0,5),g.rect(12,30),9,g.GOLD,2.,deck.twist(-14),tile=tile)
+    from .f2_emergency import alternate
+    alternate(p)
     p.label('MISSILE',-136,-3.89,2.68)
     p.label('VOLUME',-136,-8.47,2.67)
     p.label('INC',-136,-13.46,2.25)
     direction(p,-136,-29,14.11,21,83)
     arc(p,-136,-29,-80,-21,14.11)
-    msl = g.turn(p.root,'missile_volume_knob',(-136,-29,0),
-                 [(10.2,0),(10.2,3.2),(8.2,4.),(8.2,13.5),(7.5,14.2)],g.TUB,n=24,tooth=.47)
+    from .rotary_hardware import missile
+    msl=missile(p)
     deck.bind(msl,'missile_volume_knob','rotary','z',250.,TWO,'rotary_smooth')
     msl['ocs_direction'] = -1
     p.label('INTERVAL',-95,40,2.81)
@@ -1253,21 +1414,21 @@ def armament(p):
              position=[(34.22,9.1),(39,28.9),(59,35.6),(83.5,27)],typesize=2.56)
     direction(p,59,13,24.44,-58,-91)
 
-    p.line(98,46,98,-42)
     p.label('EMER ALL JETT',130,44,2.75)
     p.t.stripe(130,18,43,41,12,g.YELLOW)
     p.t.color[(abs(p.t.x-130)<7.13)&(abs(p.t.z-36.5)<2.58)] = g.BLACK
     emergency(p,130,18,14)
     p.label('PUSH',130,36.35,2.61)
-    g.collar(p.root,(113,-26,0),11.2,9.2,9.5,g.RED,n=20)
-    p.button(113,-26,5.86,g.RED,6.,key='select_jett_btn')
+    selective(p,113,-26)
     locked_bat(p,140.1,-26,'select_jett_sw',['ALL PYLONS','OFF','SELECT POSITION'])
     p.label('SELECT JETTISON',128,-5.97,2.44)
     p.label('SELECT',138,-10.8,2.17)
     p.label('POSITION',138,-14.02,2.14)
-    p.label('OFF',130.19,-19.15,2.18)
-    p.label('ALL',128.17,-42.4,2.27)
-    p.label('PYLONS',128.17,-45.86,2.28)
-    p.label('PUSH',113,-12.25,2.3)
+    # Keep OFF clear of the pedestal as seen from the left eye. Set the
+    # lower two lines above the grey return on the advanced F-2 rack
+    # and just to port of the lock's sweep through the full pull.
+    p.label('OFF',146.74,-17.81,2.18)
+    p.label('ALL',125.897,-42.008,2.27)
+    p.label('PYLONS',122.607,-45.828,2.28)
     station_strip(p)
     p.finish()

@@ -132,7 +132,7 @@ def socket(body, center, axis, sign, outer, inner, length, key=TRIM, n=12):
               caps=(False,True),bands={2:SHADOW})
 
 
-def conduit(body, path, radius, key, count=8):
+def conduit(body, path, radius, key, count=8,*,round_wire=False):
     """Clamped leads with tangent-matched bends and square end cuts."""
     pts = [Vector(v) for v in path]
     rows = []
@@ -141,7 +141,11 @@ def conduit(body, path, radius, key, count=8):
         u = d.orthogonal().normalized() if not i else (u-d*u.dot(d)).normalized()
         v = d.cross(u)
         rows.append([p+radius*(u*cos(j*tau/count)+v*sin(j*tau/count)) for j in range(count)])
-    body.loft(rows,key,cap=False)
+    rings=body.loft(rows,key,cap=False)
+    if round_wire:
+        for center,section in zip(pts,rings):
+            for i in section:
+                body.vertex_normals[i]=(body.points[i]-center).normalized()
 
 
 def brow_edge(body, contour, top, *, front):
@@ -158,6 +162,12 @@ def brow_edge(body, contour, top, *, front):
         t = min(1,max(0,(421-span)/52))
         flare = t*t*(3-2*t)
         y = 607+44*(span/421)**2
+        # The middle span is set back from the arch. Carry the deck's
+        # measured shoulder into the roll on the same horizontal stations.
+        if front:
+            y += float(np.interp(span,(121,156,290,377,400),(0,14,16,4,0)))
+        else:
+            y += float(np.interp(span,(18,76,220,355,400),(0,19,22,6,0)))
         # The forward-facing skin runs under the mounting foot of the
         # indexer. The padded section flattens into a hard return below.
         bulk = (1 if front else min(1,max(0,(span-18)/45)))
@@ -199,7 +209,7 @@ def front_brow(cowl, side, half, edge):
     # The rolled ends alongside the ASG-31 cassette drop below the camera
     # foot, turn inboard under it, then butt into the sight control head.
     # Maintain a visible groove between the trim and the metal cassette.
-    coords = ((122,-79,0,608),(120,-81,0,610),(118.4,-85,0,614),
+    coords = ((122,-82,0,608),(120,-83,0,610),(118.4,-85,0,614),
               (118.4,-91,0,619),(118.4,-98,0,635),
               (118.1,-101,12,648),(117.4,-103.5,30,657),
               (116,-105.3,55,661),(113,-106,76,662),
@@ -224,11 +234,54 @@ def front_brow(cowl, side, half, edge):
     brow_shoe(cowl,side)
 
 
+def pressed_return(body,rows):
+    """Form the aft coaming down to its straight, folded lower edge.
+
+    Carry every station on the padded lip and the curved shoulders.
+    A constant-height return need not inherit all the shoulder stations.
+    Join the courses explicitly to avoid any T junction at the bends.
+    """
+    last=len(rows)-1
+    ids=[]
+    for j in range(10):
+        knots=[]
+        for i,row in enumerate(rows):
+            x,y,z=row[j]
+            if i not in (0,last) and j:
+                # The underside has no curvature across the entire
+                # installation. Keep intermediate support every 6 spans.
+                if j in (7,8):
+                    assert (y,z) in ((1044,-267),(718,-268))
+                    if i%6:
+                        continue
+                elif abs(x)<76 and x not in (-31,0,31):
+                    assert rows[i-1][j][1:]==row[j][1:]==rows[i+1][j][1:]
+                    continue
+            knots.append(i)
+        ids.append(dict(zip(knots,body.ring(rows[i][j] for i in knots))))
+    for j,(left,right) in enumerate(zip(ids,ids[1:])):
+        a=b=0
+        for k in sorted(left.keys()|right.keys())[1:]:
+            # Same UV strip and winding as the longitudinal loft. One
+            # triangle where only one side needs another station.
+            path=[(j,a),(j+1,b)]
+            if k in right:
+                b=k
+                path.append((j+1,b))
+            if k in left:
+                a=k
+                path.append((j,a))
+            body.face([ids[h][i] for h,i in path],BLACK,[(h/9,i/last) for h,i in path])
+    body.face([s[0] for s in ids[::-1]],BLACK)
+    body.face([s[last] for s in ids],BLACK)
+    return list(ids[0].values())
+
+
 def aft_brow(s):
     body = Batch(s,'Glareshield_'+s.suffix)
-    half = panel_arch()[:-2]+[(421,-220)]
+    half = panel_arch(tandem=True,rear=True)[:-2]+[(421,-220)]
     path = [(-x,z) for x,z in reversed(half)]
-    path += [(x,-84) for x in (-76,-62,-56,-31,-18,0,18,31,56,62,76)]
+    path += [(x,-96.5) for x in (-76,-62,-56,-31,-18,0,18,31,56,62,76)]
     path += half
     rows = []
     for x,z in path:
@@ -238,11 +291,11 @@ def aft_brow(s):
         rows.append([(x,y,t) for y,t in ((704,z-1),(726,z-1.8),
             (825,.76*z+.24*h),(999,h+4),(1031,h),(1038,h-3),
             (1044,h-10),(1044,-267),(718,-268),(718,z-10))])
-    deck = body.loft(rows,BLACK,closed=False,cap=True)
-    brow_edge(body,path,[r[0] for r in deck],front=False)
+    lip = pressed_return(body,rows)
+    brow_edge(body,path,lip,front=False)
     # One inset channel for the centrally mounted angle-of-attack indexer.
-    body.plate(1,659,694.4,[(-21,-84.5),(-19,-81),(-15,-80.5),
-        (15,-80.5),(19,-81),(21,-84.5),(21,-87),(-21,-87)],SHADOW)
+    body.plate(1,659,694.4,[(-21,-97),(-19,-93.5),(-15,-93),
+        (15,-93),(19,-93.5),(21,-97),(21,-99.5),(-21,-99.5)],SHADOW)
     # Left and right service-panel seams follow the actual ruled skin.
     # The run just ahead of the repeater pivots out to clear its housing.
     def deck_z(x,y):
@@ -256,10 +309,14 @@ def aft_brow(s):
         strip(body,[[(x,y,deck_z(x,y)+.42) for x in (sign*(mid-4),sign*(mid+4))]
                      for y in (726,825,999)],'tack',return_to=(0,0,-.76))
         def shoe(y,x):
+            # Keep the fillet inside the flat at the bed, even at the
+            # taper where the upright and the end of the flat converge.
+            # A constant 5 mm lap twisted the underside across itself.
+            flash=min(5.,.82+.52*(424.-x))
             return [(sign*u,y,h) for u,h in (
                 (x,-224),(x+1,-220.5),(min(x+3,426.5),-218.5),(427,-218.5),
                 (432,-220),(435,-224),(435,-235.8),(425,-236),
-                (x+5,-233.8),(x+1,-229))]
+                (x+flash,-233.8),(x+1,-229))]
         body.loft([shoe(y,x) for y,x in ((601,424),(614,421),(630,414),
                    (646,407),(671,404),(690,405),(703,410),(733,416),
                    (966,420),(1039,422))],BLACK)
@@ -269,57 +326,138 @@ def aft_brow(s):
     return body.emit()
 
 
-def formed_liner(shell,sign,stop):
-    """Two real open-bottom recesses and the folded console reveal.
+def liner_openings(rear,sign):
+    """Local millimetres aft to forward. Liner thickness and radii are fits.
 
-    The outer tub remains uninterrupted. Return the rim of each opening
-    to a recessed, shadowed back, separate from the exposed console rail.
+    Item 1 in Fig 1-65 shows two banks per wall. Photos 10 and owner 26,
+    Binder's right quarter and the left quarter show the lower rim above
+    the console. The thin arch over the switches is separate from the
+    pressed relief under the yellow alternate gear handle.
     """
+    # aft, forward, sill, crown, start and end of short top land,
+    # height of leading and trailing quadrant, position of light
+    if sign<0:
+        if rear:
+            return [(100,245,-494,-368,170,185,53,70,183),
+                    (340,546,-476,-310,440,457,72,108,448)]
+        return [(105,256,-492,-365,177,195,51,72,187),
+                (298,544,-475,-312,431,452,83,125,452)]
+    if rear:
+        return [(145,304,-492,-376,202,227,65,55,214),
+                (541,675,-462,-321,604,622,52,63,612)]
+    return [(136,300,-493,-367,204,228,71,62,216),
+            (528,677,-470,-315,611,626,56,79,618)]
+
+
+def console_flood(shell,sign,y,h):
+    """Shaded console flood head on the outboard skin. White when lit.
+
+    Fig 1-65 and pp 1-116 to 1-118 establish the locations. The small
+    housing and recessed, inclined lens are visual estimates. Use the
+    optical tile on the fixed hardware atlas, independent of the torch.
+    """
+    # The aperture faces down and in. Its surface is behind the eyebrow.
+    shell.group = 'console flood'
+    def ring(x,z,u,v,w):
+        return shell.ring((sign*(x-i*u),y+j*w,h+z+i*v)
+                          for i,j in ((-1,-1),(-1,1),(1,1),(1,-1)))
+    rim=ring(440.6,-18.,7.9,5.8,14.)
+    top=ring(440.6,-8.73,7.9,0.,14.)
+    shell.face(top,BLACK)
+    for j in (0,2,3):
+        shell.face([top[j-1],top[j],rim[j],rim[j-1]],BLACK)
+    inner=ring(440.6,-18.,5.91,4.34,11.4)
+    lens=ring(441.08,-17.33,5.63,4.13,11.)
+    shell.bridge(rim,inner,SHADOW)
+    shell.bridge(inner,lens,BLACK)
+    shell.face(lens,'optic',[(.19,.33),(.81,.33),(.81,.67),(.19,.67)])
+    shell.group = 'liner'
+
+
+def recess(shell,sign,window):
+    a,b,sill,crown,lo,hi,front,aft,lamp = window
+    # Two independent tangent quadrants. A small draw gives a real
+    # sheet edge and a narrow return, even at grazing incidence.
+    curve=[(b,sill)]
+    for j in range(7):
+        t=j*pi/12
+        curve.append((hi+(b-hi)*cos(t),crown-front*(1-sin(t))))
+    for j in range(7):
+        t=j*pi/12
+        curve.append((lo-(lo-a)*sin(t),crown-aft*(1-cos(t))))
+    curve.append((a,sill))
+    def section(x,draw):
+        return [(sign*x, y+draw*(1-2*(y-a)/(b-a)),
+                 z-draw*(z-sill)/(crown-sill)) for y,z in curve]
+    rows = [section(435,0.),section(436.5,1.71),section(448.5,4.56)]
+    yz=np.asarray(rows)[:,:,1:]
+    for outer,inner in zip(yz,yz[1:]):
+        quads=np.stack((outer[:-1],outer[1:],inner[1:],inner[:-1]))
+        edges=np.roll(quads,-1,axis=0)-quads
+        after=np.roll(edges,-1,axis=0)
+        turn=edges[:,:,0]*after[:,:,1]-edges[:,:,1]*after[:,:,0]
+        assert turn.min()>8.,(sign,a,b,turn.min())
+    rings=shell.loft(rows,GRAY,cap=False,closed=False)
+    first,last=rings[0],rings[-1]
+    back=last+shell.ring([(sign*448.5,a+4.56,-511),(sign*448.5,b-4.56,-511)])
+    # The backing continues below the opening behind its straight sill.
+    # Keep the backing independent from the Z=-511 console joint.
+    flat(shell,back,'pocket',[((shell.points[i].y-a)/(b-a),
+             (shell.points[i].z+511)/(crown+511)) for i in back])
+    floor=[r[0] for r in rings]+[r[-1] for r in reversed(rings)]
+    flat(shell,floor,'pocket_edge')
+    flat(shell,[first[-1],first[0],*shell.ring([(sign*435,b,-511),
+                                               (sign*435,a,-511)])],GRAY)
+    console_flood(shell,sign,lamp,crown)
+    return [(b,-511),*curve,(a,-511)]
+
+
+def gear_relief(shell):
+    """Broad, painted pressing under LG DOWN. No open cut edge here."""
+    sill,top=-477.,-307.
+    outer=[(683,sill),(684,-411),(685,-336),(680,-318),
+           (669,-310),(658,top),(621,top),(600,-312),
+           (588,-323),(577,-351),(567,-396),(565,-449),
+           (566,-468),(569,sill)]
+    def draw(x,dx,dz):
+        return [(-x,y+dx*(1-2*(y-565)/120),z-dz*(z-sill)/(top-sill))
+                for y,z in outer]
+    # The shallow ramp catches light continuously along its aft side.
+    rows=[draw(435,0,0),draw(437.5,5.1,4.1),draw(448.5,15.35,15.9)]
+    rings=shell.loft(rows,GRAY,cap=False,closed=False)
+    back=rings[-1]+shell.ring([(-448.5,rows[-1][-1][1],-511),
+                                (-448.5,rows[-1][0][1],-511)])
+    flat(shell,back,GRAY)
+    flat(shell,[r[0] for r in rings]+[r[-1] for r in reversed(rings)],GRAY)
+    flat(shell,[rings[0][-1],rings[0][0],*shell.ring([(-435,683,-511),
+                                                      (-435,569,-511)])],GRAY)
+    return [(683,-511),*outer,(569,-511)]
+
+
+def formed_liner(shell,sign,stop):
+    """Thin, folded sill with two backed console lamp bays on each wall."""
     s = shell.s
     shell.group = 'liner'
     start = s.aft+12
-    # Curved inner edge, top first. The port rebate clears the quadrant
-    # and its guide. The starboard pressing clears the regulator knobs.
-    windows = [(80 if sign>0 else 105,254 if sign<0 else 233,
-                -376 if sign<0 else -359), (529,668,-312 if sign<0 else -317)]
+    windows=liner_openings(s.seat,sign)
     outline = [(start,-234),(stop,-234),(stop,-505),(stop-6,-511)]
-    for a,b,h in windows[::-1]:
-        corners = [(b,-511),(b-2,-476),(b-6,h-48),(b-9,h-31),
-                   (b-15,h-17),(b-24,h-7),(b-37,h-1),
-                   (a+40,h),(a+24,h-4),(a+13,h-13),
-                   (a+6,h-28),(a+2,h-55),(a,-511)]
-        outline += corners
-        # The service pocket goes behind the liner. A shaped return
-        # follows the scallop and runs back into a solid lower shelf.
-        stamped(shell,0,sign*449.1,sign*448.5,
-                [(a-2,-513),(b+2,-513),(b+2,h+3),(a-2,h+3)],SHADOW)
-        edge = []
-        for y,z in corners:
-            side = -1 if y>(a+b)/2 else 1
-            rise = min(1,max(0,(z-h+48)/42))
-            edge.append([(sign*x,y+side*d*(1-rise),z-d*rise) for x,d in
-                         ((435.1,-2.2),(429.5,-1.3),(428.2,.3),
-                          (429.5,2),(448.6,3.1))])
-        shell.loft(edge,GRAY,cap=False,closed=False)
-        # Folded rear flange and an exposed, fastened stiffener inside.
-        # Anchor the closing shelf to the outer wall, behind the deck.
-        shell.block((sign*439,(a+b)/2,-510.9),(20,b-a,3.8),TRIM)
-        ridge = [(b-29,-509.5),(b-33,h-33),(b-41,h-2)]
-        shell.loft([[(sign*x,y+d,z) for x,d in
-                     ((448.7,-12),(437,-9),(437,9),(448.7,12))]
-                    for y,z in ridge],TRIM,closed=False,buried=(1,))
-        strip(shell,[[(sign*437,y+d,z) for d in (-9,9)] for y,z in ridge],'land')
-        # A joggled diagonal tie ends under the channel. The two visible
-        # rivets seat on the flared lower and upper pads.
-        stamped(shell,0,sign*448.7,sign*442.3,
-                [(a+17,-509.7),(a+18,-487),(b-55,h-55),(b-47,h-38),
-                 (b-37,h-38),(b-37,h-66),(a+36,-493),(a+36,-509.7)],TRIM)
-        for y,z in ((a+27,-498),(b-46,h-55)):
-            shell.flush_screw((sign*442.3,y,z),0,-sign,3.6)
+    profiles=[]
+    if sign<0 and not s.seat:
+        profiles.append(gear_relief(shell))
+    for window in reversed(windows):
+        profiles.append(recess(shell,sign,window))
+    for curve in profiles:
+        outline+=curve
     outline.append((start,-511))
-    stamped(shell,0,sign*439,sign*435,outline,GRAY)
+    # There is one top sheet at the console joint. None of the cutout
+    # ends has a separate, coplanar transverse cap.
+    _,rim=shell.loft([[(sign*x,y,z) for y,z in outline] for x in (439,435)],
+                     GRAY,cap=False,buried=range(4,len(outline)))
+    flat(shell,rim,GRAY)
+    shell.loft([[(sign*x,y,z) for x,z in ((448.5,-511),(429.48,-511),
+                 (429.11,-511.6),(429.1,-514.1),(434,-516.3))]
+                for y in (start,stop-6)],TRIM,cap=False,closed=False)
     # The pad around the bearing runs into the overlapping sill cover.
-    # Different extents keep the two operating arms and placards clear.
     if sign>0:
         y,z = (496,-398) if s.seat else (433,-444)
         stamped(shell,0,435,433.1,[(y+d,z+h) for d,h in
@@ -328,19 +466,19 @@ def formed_liner(shell,sign,stop):
         for d,h in ((-23,-22),(19,-22),(18,19)):
             shell.flush_screw((433.1,y+d,z+h),0,-1,3.2)
     else:
-        # Raised sheet behind the alternate release area, clear of
-        # the outboard end of the throttle housing.
-        stamped(shell,0,-435,-431.3,[(302,-283),(506,-281),(514,-295),
-                (503,-336),(486,-346),(402,-343),(388,-348),
-                (374,-372),(348,-384),(312,-384),(301,-378)],GRAY)
-        for y,z in ((315,-296),(491,-297),(318,-367)):
-            shell.flush_screw((-431.3,y,z),0,1,3.9)
-    # Fold in the console joint, and leave visible ends under each arch.
-    for y0,y1 in ((-214,windows[0][0]-2),(windows[0][1]+2,527)):
-        shell.plate(1,y0,y1,[(sign*x,z) for x,z in
-             ((435.6,-515.5),(430,-515.5),(430,-509),
-              (431,-506),(433,-504),(435.6,-499))],TRIM)
-    for y in (-203,windows[0][0]-24,windows[0][1]+29,507,681):
+        # Overlapping sheet above the switch cutout with a shallow
+        # return under its two fastening points (10, owner 26).
+        stamped(shell,0,-435,-432.8,[(422,-277),(610,-276),(611,-290),
+                (581,-303),(570,-318),(559,-326),(548,-328),
+                (437,-309),(422,-300)],GRAY)
+        for y,z in ((435,-291),(553,-305)):
+            shell.flush_screw((-432.8,y,z),0,1,3.9)
+    # Continuous upper fold at the panel seam. The attachment heads
+    # are on solid sheet, clear of the scallops and the lever seat.
+    shell.loft([[(sign*x,y,z) for x,z in ((435,-509.6),(432.3,-509.6),
+                  (432.8,-506.6),(435,-504.7))] for y in (-214,stop-12)],
+               TRIM,closed=False,cap=False)
+    for y in (-203,windows[0][0]-21,windows[0][1]+17,windows[1][0]-15,688):
         shell.flush_screw((sign*435,y,-484),0,-sign,3.5)
     # The cap on the cockpit sill is a folded sheet, with a step down
     # beside the shoulder and a second flange above the forward bay.
@@ -358,25 +496,10 @@ def formed_liner(shell,sign,stop):
         flat(shell,shell.ring([(sign*seat,y,z+1.5) for y,z in edge]),TRIM)
         for y in (a+43,b-34):
             shell.flush_screw((sign*seat,y,h+11),0,-sign,3.4)
-    # Service socket and lead on the inboard face beside the map case.
-    # Both boots enter the same fixed bracket. The in-flight accessory
-    # itself is outside this shell and is deliberately absent.
+    # The shoulder swivel and its fixed wire anchors are part of this land.
     if sign>0:
-        y = -109
-        pad = [(y+d,z) for d,z in ((-40,-320),(-40,-382),(-33,-391),
-                 (34,-391),(39,-385),(39,-321))]
-        stamped(shell,0,435,430,pad,TRIM)
-        for d,z in ((-32,-330),(31,-331),(-32,-382),(31,-382)):
-            shell.flush_screw((430,y+d,z),0,-1,3)
-        socket(shell,(430,y,-347),0,-1,18,10,24,SHADOW,16)
-        shell.turn((430,y,-347),0,[(-17,18.3),(-22,18.3)],STEEL,16,
-                   caps=(False,False))
-        shell.turn((430,y,-373),0,[(0,8),(-10,8),(-12,6)],RUBBER,10,caps=(False,True))
-        conduit(shell,[(419,y,-373),(412,y,-373),(404,y,-374),(398,y,-381),
-               (395,y,-391),(395,y,-407),(396,y,-416),(403,y,-422),
-               (413,y,-423),(423,y,-423),(431,y,-423)],4.3,RUBBER)
-        shell.turn((435,y,-423),0,[(0,10),(-7,9)],SHADOW,12,caps=(False,True))
-        shell.turn((420,y,-423),0,[(-1,5.7),(6,5.7)],TRIM,10,caps=(False,False))
+        from .f2_trim import stow
+        stow(shell)
 
 
 def catch_base(shell, sign):
@@ -417,9 +540,13 @@ def brow_shoe(body,sign):
     """Flare the cast foot upward into the end of the leather roll."""
     body.group = 'shoe'
     sections = []
-    for y,x,h in ((603,416,-218),(622,408,-215),(637,403,-207),
-                  (650,398,-196),(662,397,-191),(694,398,-192),
-                  (701,400,-196)):
+    # Both land on the standard rail. Follow the instructor's lower,
+    # straighter shoulder without a tab protruding above the padded rim.
+    levels = ((-218,-216,-213,-210,-207,-208,-211) if body.s.seat else
+              (-218,-215,-207,-196,-191,-192,-196))
+    studs = ((603,416),(622,408),(637,403),(650,398),
+             (662,397),(694,398),(701,400))
+    for (y,x),h in zip(studs,levels,strict=True):
         sections.append([(sign*u,y,z) for u,z in (
             (x,h),(x+2,h+.6),(x+4,h-1),(max(411,x+4.7),-220),
             (426,-225),(426,-236.2),(423,-236.2),
@@ -520,24 +647,25 @@ def crank_arm(crank,sign):
 def rack_support(body):
     """Fastened plinth, shear webs, lower kick plate and backed radio wells."""
     body.group = 'rack foot'
-    # Pressure skirt seats on the boot face at Y 505.5. Its recessed
+    from .front_consoles_pedestal import F2_RACK_ADVANCE_MM as run
+    # Pressure skirt seats on the boot face at Y 505.5 + run. Its recessed
     # centre is removable without releasing the folded floor angles.
     outline = [(u,-799+v) for u,v in rounded_outline(58,41,8,2)]
-    stamped(body,1,505.8,504.6,outline,SHADOW)
+    stamped(body,1,run+505.8,run+504.6,outline,SHADOW)
     plate = [(u,-799+v) for u,v in rounded_outline(55.5,38.5,6.5,2)]
-    stamped(body,1,504.65,503.1,plate,GRAY,'sheet')
+    stamped(body,1,run+504.65,run+503.1,plate,GRAY,'sheet')
     for sign in (-1,1):
         for z in (-827,-771):
-            body.flush_screw((sign*46,503.1,z),1,-1,3.25)
+            body.flush_screw((sign*46,run+503.1,z),1,-1,3.25)
         body.plate(0,sign*62.5,sign*71.5,
-                [(508,-752),(535,-752),(537,-850),(496,-850),
-                 (496,-840),(501,-833),(501,-767)],TRIM)
+                [(run+y,z) for y,z in ((508,-752),(535,-752),(537,-850),(496,-850),
+                 (496,-840),(501,-833),(501,-767))],TRIM)
         # Returned rail cheeks and a continuous lap joint on the skirt.
-        stamped(body,0,sign*71,sign*74,[(525,-827),(538,-674),
+        stamped(body,0,sign*71,sign*74,[(run+y,z) for y,z in ((525,-827),(538,-674),
                 (551,-661),(679,-661),(690,-671),(690,-828),
-                (681,-837),(537,-837)],TRIM,'sheet')
+                (681,-837),(537,-837))],TRIM,'sheet')
         for y,z in ((542,-821),(556,-677),(674,-821),(674,-677)):
-            body.flush_screw((sign*74,y,z),0,-sign,3.6)
+            body.flush_screw((sign*74,run+y,z),0,-sign,3.6)
         body.group = 'well'
         # Rolled flange under the carrier with an arc instead of a
         # rectangular corner. It joins the rack and sidewall at both ends.
@@ -547,34 +675,31 @@ def rack_support(body):
         body.plate(1,684,702,[(sign*x,z) for x,z in shape],GRAY)
         for x,z in ((88,-508),(246,-508),(280,-566)):
             body.flush_screw((sign*x,684,z),1,-1,2.7)
-        # Carry the console step into a recessed wall-mounted end cleat.
-        body.plate(1,552,683,[(sign*x,z) for x,z in
-            ((424,-606),(424,-596),(428,-588),(431,-569),
-             (434,-550),(437,-550),(437,-610),(425,-610))],TRIM)
+        # The lower edge returns into the continuous console rail.
         body.group = 'rack foot'
     body.group = 'fixed'
 
 
-def rail_clamps(lid,sign,stations):
-    """Seal retainer, inner rubber lips and the six flared bow shoes.
-
-    The bead follows each change of sill rake, just inboard of the main
-    pressurisation seal. It lifts with the canopy as one continuous part.
-    """
-    lid.group = 'seal retainer'
-    data = [(-1734.6,-88),*stations[1:-1],(551.5,-218)]
+def rail_clamps(aft,fore,sign,stations,split,delta,rake,land):
+    """Separate pressure beads and end shoes on the two moving frames."""
+    aft.group = fore.group = 'seal retainer'
+    data = [*stations[1:-1],(551.5,-218)]
     for key,profile in (
             (RUBBER,((413.6,4.1),(411.7,4.3),(410.8,5.5),
                      (411,7.3),(412,8.4),(413.6,8.4))),
             (BLACK,((413.5,18.2),(410.4,18.5),(409.7,19.5),
                     (409.7,21.3),(411.2,23.1),(414,24.8),(417,26.7)))):
-        lid.loft([[(sign*x,y,h+z) for x,z in profile] for y,h in data],
-                 key,closed=False)
+        aft.loft([[(sign*x,-1734.6-delta-rake(-88+z),-88+z) for x,z in profile],
+                  [(sign*x,split(-88+z)-.21,-88+z) for x,z in profile]],key,closed=False)
+        fore.loft([[(sign*x,split(-88+z)+land(-88+z)+.21,-88+z) for x,z in profile]]+
+                  [[(sign*x,y,h+z) for x,z in profile] for y,h in data],key,closed=False)
     # The inboard angle irons sit across the inner lip. A thickened
     # haunch takes the force from the angled hoop to each rail, with one
     # through bolt at the bend and two screws in the horizontal leg.
-    lid.group = 'bow shoe'
     for y,h,direction in ((-1720,-88,1),(-865,-88,-1),(540,-218,-1)):
+        lid = fore if y>0 else aft
+        start = len(lid.points)
+        lid.group = 'bow shoe'
         stamped(lid,0,sign*413.4,sign*406.8,[(y+direction*u,h+dz) for u,dz in
                 ((-6,8),(-2,6),(47,6),(53,8),(56,12),(54,15),
                  (51,17),(32,18),(22,21),(14,27),(5,32),(-6,30))],TRIM)
@@ -590,35 +715,43 @@ def rail_clamps(lid,sign,stations):
         lid.loft(rows,BLACK)
         lid.turn((sign*405,y,h+28),0,[(0,7),(-sign*5,7),(-sign*6.2,6)],
                  TRIM,14,'screw',caps=(False,True))
-    lid.group = 'frame'
+        if y==-1720:
+            for v in lid.points[start:]:
+                v.y -= delta+rake(v.z)
+    aft.group = fore.group = 'frame'
 
 
 def hinge_casting(lid,bed,pins,sign):
-    """Pierced moving arm, bolted return and fixed aft journal.
-
-    The arm turns with the canopy. Its heel is inboard of the stationary
-    pin head, with the small thrust clearance taken by a collar on
-    the same shaft. Leave a real through slot in the web.
-    """
+    """Slotted return on the original outboard shaft, inboard upper arm."""
     lid.group = bed.group = 'hinge'
     pivot = (sign*435,-1833,-218)
-    outside = ((-1844,-218),(-1822,-218),(-1815,-183),(-1803,-141),
-               (-1800.5,-109),(-1803,-85),(-1813,-68),(-1830,-69),
-               (-1845,-81),(-1848,-135))
-    inside = ((-1834,-182),(-1829,-180),(-1824,-162),(-1814,-128),
-              (-1813,-109),(-1816,-100),(-1822,-96),(-1830,-98),
-              (-1836,-105),(-1837,-149))
-    rims = []
-    for x,shape in ((427,outside),(442,outside),(442,inside),(427,inside)):
-        rims.append(lid.ring((sign*x,y,z) for y,z in shape))
-    for i,key in enumerate((GRAY,GRAY,TRIM,SHADOW)):
-        lid.bridge(rims[i-1],rims[i],key)
-    lid.plate(0,sign*428,sign*443.5,
-              [(-1837,-79),(-1834,-91),(-1776,-87),(-1735,-84),
-               (-1716,-79),(-1716,-65),(-1757,-61),(-1811,-59),(-1827,-64)],GRAY)
-    lid.turn(pivot,0,[(-9,14),(9,14)],TRIM,20)
-    for y,z in ((-1822,-78),(-1785,-74),(-1745,-74)):
-        lid.flush_screw((sign*443.5,y,z),0,sign,4.5)
+    # Leave room below the aft sill and turn inboard through the access
+    # cavity before rising past the aft side of the service shelf.
+    outside = ((-1843,-210),(-1823,-210),(-1815,-170),(-1816,-151),
+               (-1821,-146),(-1839,-147),(-1845,-157),(-1847,-185))
+    inside = ((-1835,-193),(-1829,-193),(-1825,-170),(-1827,-163),
+              (-1829,-161),(-1834,-162),(-1836,-168),(-1838,-185))
+    def web(a,b,out,hole):
+        rims = []
+        for x,shape in ((a,out),(b,out),(b,hole),(a,hole)):
+            rims.append(lid.ring((sign*x,y,z) for y,z in shape))
+        for i,key in enumerate((GRAY,GRAY,TRIM,SHADOW)):
+            lid.bridge(rims[i-1],rims[i],key)
+    web(427,442,outside,inside)
+    journal = lid.turn(pivot,0,[(-9,7.5),(-9,14),(9,14),(9,7.5)],TRIM,20,caps=(False,False))
+    lid.bridge(journal[-1],journal[0],SHADOW)
+    # Short transverse torque link, a real cast shoulder at each end.
+    lid.plate(0,sign*373,sign*439,[(-1841,-152),(-1838,-158),
+              (-1826,-158),(-1820,-153),(-1820,-143),(-1826,-139),
+              (-1836,-139),(-1841,-142)],GRAY)
+    lid.flush_screw((sign*442,-1830,-153),0,sign,4.1)
+    upper = ((-1839,-149),(-1818,-148),(-1805,-107),(-1793,-68),
+             (-1736,6),(-1730,27),(-1737,36),(-1750,35),
+             (-1762,21),(-1813,-54),(-1822,-72),(-1836,-121))
+    opening = ((-1808,-65),(-1804,-64),(-1799,-59),(-1790,-47),
+               (-1757,-4),(-1754,5),(-1757,8),(-1761,7),
+               (-1768,-1),(-1803,-51),(-1808,-58),(-1809,-62))
+    web(374,387.4,upper,opening)
     bed.plate(0,sign*409,sign*425,
               [(-1850,-232),(-1780,-256),(-1780,-184),
                (-1826,-201),(-1846,-205),(-1850,-211)],GRAY)
@@ -648,7 +781,11 @@ def toe_casting(toe,x,rows):
         assert outer-inner>3
         cheek = [(w-1,0),(inner,2-rim),(w+1,-rim),(outer,3-rim),(w+4,6)]
         section = [(1-w,0)]+cheek+[(-u,d) for u,d in reversed(cheek[1:])]
-        profiles.append([(x+u,PEDAL+dy+d,-741+h) for u,d in section])
+        # The heel return rolls into the *outside* of the 22 mm
+        # sleeve, short of its through-bore even under the cheeks.
+        def wall(d):
+            return dy+d if h else -9.95+min(0,d)+max(0,d)*.228
+        profiles.append([(x+u,PEDAL+wall(d),-741+h) for u,d in section])
     first = len(toe.faces)
     toe.loft(profiles,TRIM)
     for i,((h0,_,_),(h1,_,_)) in enumerate(zip(rows,rows[1:])):
@@ -661,24 +798,8 @@ def toe_casting(toe,x,rows):
 
 
 def windblast(bed):
-    """Fixed windblast pane channel and the webs either side of the headbox."""
+    """Folded transverse sill under the headbox. Retain its flanking shelf webs."""
     bed.group = 'divider'
-    # Match all 29 original glazing stations and the inside of the hoop.
-    # The front land rolls into a narrower glass gasket. Carry the recessed
-    # flush fasteners over the crown and down both sides of the frame.
-    section = ((377,285,-378),(388,297,-378),(390,299,-375),(390,299,-367),
-               (387,296,-365),(380.3,288.2,-365),(379.1,287,-364.5),
-               (377,285,-364.6))
-    first = len(bed.props)
-    bed.loft([[(w*cos(i*pi/28),y,-101+height*sin(i*pi/28))
-              for w,height,y in section] for i in range(29)],BLACK)
-    for i in range(28):
-        base = first+i*len(section)
-        lo,hi = (i%14)/14,(i%14+1)/14
-        bed.props[base+5] = ('tack',[(0,lo),(1,lo),(1,hi),(0,hi)],bed.group)
-        for j in (0,6,7):
-            bed.props[base+j] = (RUBBER,bed.props[base+j][1],bed.group)
-    # Clamp both lower glass corners into a folded transverse sill.
     bed.plate(0,-386,386,[(-370,-97.3),(-365,-95),(-361,-95),
               (-359,-97.5),(-359,-101),(-362,-103.5),(-362,-116),
               (-365,-119),(-368.6,-119)],BLACK)

@@ -28,6 +28,12 @@ def collect():
                 data = (folder / f"{engine}_{key}.png").read_bytes()
                 assert hashlib.sha256(data).hexdigest() == pair[engine]["png_sha256"]
         paths = {"ue_" + key for key in report["captures"] | report["panel_details"]}
+        for name, shot in report.get("hatch_study", {}).get("captures", {}).items():
+            for engine in ("ue", "web"):
+                stem = f"{engine}_{name}"
+                data = (folder / f"{stem}.png").read_bytes()
+                assert hashlib.sha256(data).hexdigest() == shot[engine + "_sha256"]
+                paths.add(stem)
         # Historical seat-fitting experiments are not registered capture poses.
         paths.update(p.stem for p in folder.glob("web_*.png")
                      if not p.stem.startswith("web_seat8_"))
@@ -46,6 +52,20 @@ def collect():
                     continue
                 paths.add(image.stem)
                 extra[image.stem] = image.relative_to(STORE).as_posix()
+            # New UE views come from a separate Interchange run on the archived
+            # model. Check its original import, projection and PNG before use.
+            if (more / "ue_replay.json").is_file():
+                imported = json.loads((more / "editor.json").read_bytes())
+                index = json.loads((more / "ue_replay.json").read_bytes())
+                assert imported["sha256"] == index["sha256"] == report["sha256"]
+                assert not imported["errors"] and imported["bindings"] == report["bindings"]
+                for key, shot in index["captures"].items():
+                    assert key in new and shot["view"][1:] == new[key][1:], key
+                    image = more / f"ue_{key}.png"
+                    assert image.stem not in paths
+                    assert hashlib.sha256(image.read_bytes()).hexdigest() == shot["png_sha256"]
+                    paths.add(image.stem)
+                    extra[image.stem] = image.relative_to(STORE).as_posix()
             cameras = new | cameras
         rows.append(dict(rev=folder.name, stage=info["pass"], title=info["title"], extra=extra,
                          tris=payload["lods"][0]["triangles"], controls=len(payload["controls"]),
