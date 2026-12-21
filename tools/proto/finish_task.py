@@ -26,6 +26,8 @@ for _p in (str(THIS_DIR), str(BLENDER_TOOLS_DIR)):
         sys.path.insert(0, _p)
 
 from ocs_mil_std.controls import VALID_OCS_SOUND_PROFILES
+from production import branch_for, check_review
+from start_next_task import main_ref
 from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
 
 try:
@@ -58,13 +60,14 @@ def _is_informative_dhash(dhash_hex: str, luma_std: float) -> bool:
     return MIN_DHASH_BIT_COUNT <= bc <= MAX_DHASH_BIT_COUNT
 
 SHARED_WRITABLE_PREFIXES = (
-    "prototypes/browser_harness/",
+
     "prototypes/ue5_harness/",
     "tools/blender/",
     "assets/prototypes/",
 )
 
 READ_ONLY_PREFIXES = (
+    "prototypes/browser_harness/",
     "tools/asset_review/",
     "tools/proto/",
     "crates/",
@@ -330,8 +333,14 @@ def audit_zero_reference_photo_leak(
                     _register_dhash(sid, dh, std)
 
     # Unconditionally hash all local .gitignore'd owner_study images on disk (fail closed across all tasks).
-    owner_study_root = repo / "reference_docs" / "visual_refs" / "owner_study"
-    if owner_study_root.is_dir():
+    study_roots = [repo / "reference_docs" / "visual_refs" / "owner_study"]
+    if task and task.get("owner_study"):
+        study_roots.append(repo / task["owner_study"])
+        if len(list(study_roots[-1].glob("*.png"))) < 6 or not (study_roots[-1] / "11-00751 Diagram.pdf").is_file():
+            return ["Missing required OTTO owner study"]
+    for owner_study_root in study_roots:
+        if not owner_study_root.is_dir():
+            continue
         owner_imgs = sorted(
             fp for fp in owner_study_root.rglob("*")
             if fp.is_file() and fp.suffix.lower() in IMAGE_EXTS
@@ -573,8 +582,6 @@ def main() -> int:
     parser.add_argument("--summary", required=True, help="Concise plain-English completion summary")
     parser.add_argument("--notes", default="", help="Optional plain-English owner review notes or findings")
     parser.add_argument("--repo", type=Path, default=None, help="Repository/worktree root (defaults to git toplevel)")
-    parser.add_argument("--skip-validator", action="store_true", help="Skip running `ocs-runner check-asset`")
-    parser.add_argument("--allow-partial-spec", action="store_true", help="Skip strict SPEC_SHEET.toml control/node completeness check")
     parser.add_argument("--push", action="store_true", help="Push the proto/<id> branch to origin after committing")
     parser.add_argument("--dry-run", action="store_true", help="Validate without writing receipt or committing")
     args = parser.parse_args()
@@ -587,23 +594,16 @@ def main() -> int:
     repo = Path(top.stdout.strip())
 
     tid = args.task_id.strip().upper()
-    expected_branch = f"proto/{tid.lower()}"
     current_branch = run_git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
     if current_branch == "main":
         print("ERROR: Refusing to commit prototype work directly on `main`.", file=sys.stderr)
         return 2
-    if current_branch != expected_branch:
-        print(
-            f"ERROR: Current branch is `{current_branch}`, expected `{expected_branch}` for task {tid}.",
-            file=sys.stderr,
-        )
+    try:
+        base_ref = main_ref(repo)
+    except RuntimeError as exc:
+        print(exc, file=sys.stderr)
         return 2
-
-    base_ref = "origin/main" if git_ref_exists(repo, "refs/remotes/origin/main") else "main"
-    if not git_ref_exists(repo, base_ref):
-        base_ref = "HEAD"
-    base_sha = run_git(repo, ["rev-parse", "--short", base_ref]).stdout.strip()
-
+    base_sha = run_git(repo, ["merge-base", base_ref, "HEAD"]).stdout.strip()
     queue_path = repo / "queue.toml"
     if not queue_path.is_file():
         queue_path = repo / "prototypes" / "queue.toml"
@@ -616,6 +616,14 @@ def main() -> int:
         print(f"ERROR: Task `{tid}` not found in {queue_path.name}", file=sys.stderr)
         return 2
 
+    tid = task["id"]
+    expected_branch = branch_for(task)
+    if current_branch != expected_branch or task.get("status") == "done":
+        print(f"ERROR: Expected an active task on {expected_branch}, current branch {current_branch}", file=sys.stderr)
+        return 2
+    if not args.summary.strip():
+        print("ERROR: A production receipt requires full validation and a summary.", file=sys.stderr)
+        return 2
     task_prefix = task["dir"].rstrip("/") + "/"
     active_writable = (task_prefix, *SHARED_WRITABLE_PREFIXES)
     prereq_dirs = tuple(sorted(resolve_transitive_prereq_dirs(queue, tid)))
@@ -651,14 +659,14 @@ def main() -> int:
         print(f"ERROR: Expected task directory does not exist: {task['dir']}", file=sys.stderr)
         return 3
 
-    # 2. Validate asset_manifest.toml when required or present
-    manifest_path = task_dir / "asset_manifest.toml"
-    manifest_validated = False
-    validator_output = None
-    if task.get("requires_asset_manifest") and not manifest_path.is_file():
-        print(f"ERROR: Missing required asset manifest: {task['dir']}/asset_manifest.toml", file=sys.stderr)
-        return 3
-    if manifest_path.is_file() and not args.skip_validator:
+    # 2. Check the reviewed candidate and validate every member through the sibling SDK.
+    try:
+        review, manifests = check_review(task_dir, task)
+    except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
+        print(f"ERROR: Incomplete production review for {tid}: {exc}", file=sys.stderr)
+        return 4
+    validator_output = {}
+    for manifest_path in manifests:
         import os as _os
         core_repo = Path(_os.environ.get("OCS_CORE_REPO", str(repo.parent / "ocs-local"))).resolve()
         prebuilt_exe = core_repo / "target" / "release" / ("ocs-runner.exe" if sys.platform == "win32" else "ocs-runner")
@@ -678,11 +686,16 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 4
-        manifest_validated = True
+        member = manifest_path.relative_to(task_dir).as_posix()
         try:
-            validator_output = json.loads(proc.stdout)
+            validator_output[member] = json.loads(proc.stdout)
         except json.JSONDecodeError:
-            validator_output = {"raw": proc.stdout.strip()}
+            validator_output[member] = {"raw": proc.stdout.strip()}
+        spec_errors = audit_spec_sheet_completeness(repo, task, manifest_path.parent, allow_partial=False)
+        if spec_errors:
+            print(f"ERROR: {member} failed specification checks:\n" + "\n".join(spec_errors), file=sys.stderr)
+            return 4
+    manifest_validated = bool(manifests)
 
     # 3. Verify review_packet.html when required
     review_path = task_dir / "review_packet.html"
@@ -699,18 +712,15 @@ def main() -> int:
             )
             return 3
         html_text = review_path.read_text(encoding="utf-8", errors="ignore")
+        ue_image = base64.b64encode((task_dir / "evidence/ue5.png").read_bytes()).decode("ascii")
+        if "data:image/png;base64," + ue_image not in html_text:
+            print("ERROR: Rebuild the locked packet with this candidate's UE capture.", file=sys.stderr)
+            return 3
         if "<select" in html_text.lower():
             print(f"ERROR: {review_path} must not use native <select> elements", file=sys.stderr)
             return 3
 
-    # 4. Enforce SPEC_SHEET.toml control/sub-part completeness & Zero Reference Photo Pixel Leak Firewall
-    spec_errors = audit_spec_sheet_completeness(repo, task, task_dir, allow_partial=args.allow_partial_spec)
-    if spec_errors:
-        print("ERROR: SPEC_SHEET.toml control/geometry completeness check failed:", file=sys.stderr)
-        for se in spec_errors:
-            print(f"  - {se}", file=sys.stderr)
-        return 4
-
+    # 4. Enforce the reference firewall across all deliverables.
     leak_errors = audit_zero_reference_photo_leak(
         repo, task_dir, task=task, touched_rel_paths=touched_for_checks
     )
@@ -723,7 +733,8 @@ def main() -> int:
     completed_utc = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     all_touched = sorted(set(committed) | set(working) | {f"{task['dir']}/RECEIPT.json", f"{task['dir']}/RECEIPT.md"})
     receipt = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "production_review": review,
         "task_id": tid,
         "title": task["title"],
         "asset_class": task.get("asset_class"),
@@ -773,7 +784,6 @@ def main() -> int:
     staged = run_git(repo, ["diff", "--cached", "--name-only", "--no-renames"]).stdout.splitlines()
     staged_violations = [p for p in staged if not is_path_permitted(p, active_writable)]
     if staged_violations:
-        run_git(repo, ["reset"], check=False)
         print("ERROR: Staged Read-Only Firewall violation detected and aborted:", file=sys.stderr)
         for v in staged_violations:
             print(f"  - {v}", file=sys.stderr)

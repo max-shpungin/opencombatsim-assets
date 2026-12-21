@@ -512,7 +512,8 @@ def verify_pack_on_disk(repo_root: Path, pack_id: str) -> tuple[bool, list[str],
     for doc_name, staged_p in (("SPEC_SHEET.toml", spec_p), ("CONTROL_INVENTORY.md", inv_p)):
         tracked_p = tracked_spec_dir / doc_name
         if tracked_p.is_file() and staged_p.is_file():
-            if sha256_file(staged_p) != sha256_file(tracked_p):
+            # Only normalize CRLF in these two text documents. Image locks stay byte exact.
+            if staged_p.read_bytes().replace(b"\r\n", b"\n") != tracked_p.read_bytes().replace(b"\r\n", b"\n"):
                 errors.append(
                     f"Stale pre-staged `{staged_p}` differs from tracked `{tracked_p}` "
                     f"(re-run `python tools/proto/sync_visual_refs.py --pack {pack_id}`)"

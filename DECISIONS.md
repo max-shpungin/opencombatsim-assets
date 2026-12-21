@@ -1,0 +1,19 @@
+# Track B decisions and handoffs
+
+Max owns creative direction and consequential tradeoffs. Gemini owns the runtime contract and production priorities. Astra owns art production and supplies measured findings. The queue is authoritative for Track B scheduling. Neither agent needs to generate routine prompts for the other.
+
+## Shared decisions
+
+| ID | State | Owner | Question and recommended next action |
+|---|---|---|---|
+| B01 | OPEN | Gemini with Astra evidence | P-11 has 456 controls, 425 with direct meshes including 96 lamps. Even 329 non-lamp nodes exceed 320 primitives at one per node. P-UE1 should measure total and visible cost separately. Decide whether to support seat-specific batching, splitting or revised accounting. Preserve all bindings and retain the existing gate until agreed. |
+| B02 | OPEN | Gemini with Astra evidence | Prove the BC7/BC5 KTX2 path, texture sharing and file accounting in UE. One raw 4K BC7 full mip chain is about 21.33 MiB before any geometry, beyond the current 20 MiB GLB ceiling. Separately check the self-contained packet limit. Settle external map handling and portability evidence before a conflict blocks delivery. |
+| B03 | OPEN | Gemini | Confirm the exact operator/year and variant roster, including the old nine rotorcraft packs versus eight named families, approximately 18 landmarks and hazards, and the infantry 1200/400/120 targets within the four-level crew tier. Preserve all named variants. Source expansion is required before production of families without packs. |
+| B04 | OPEN | Gemini | Confirm Track A consumers and timing for the early UE prototypes, the P-20 exterior and P-50 cockpit. Update Track A pointers to the expanded queue. P-15 uses disclosed representatives. P-17 repeats the benchmark with production assets. |
+
+## How agents exchange information
+
+- At session start read this file and `../ocs-local/docs/TRACK_B_REPLIES.md` if present. Use `python tools/proto/start_next_task.py --handoffs` to read task questions across branches without checking them out. This is a local file exchange, not live messaging.
+- On a task branch write an architectural question in `<task dir>/TRACK_A.md`. Use a stable ID such as `P-14-01`, state, affected slice, observed evidence, impact, recommendation and specific decision needed. Keep routine progress in the receipt. Commit the note with the task or a checkpoint so it remains visible when the branch changes. The current working copy is also visible locally.
+- Gemini records answers under matching IDs in its own repository, including owner, state, reason, interface version and evidence. Use OPEN, ACCEPTED, REJECTED or IMPLEMENTED. A recommendation does not change an enforced limit. Reconcile approved changes to this ledger and the queue on main in a governance session. On a production branch never edit either repository's governance.
+- Read decisions affecting the current task before selecting an approach. Proceed with unaffected work. If current interfaces cannot satisfy a requirement, document the precise conflict, retain a checkpoint and surface the choice. Max needs to decide only if scope, creative priorities, budget or compatibility must change. Never infer approval from silence.

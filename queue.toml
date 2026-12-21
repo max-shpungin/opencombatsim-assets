@@ -1,9 +1,10 @@
 # OpenCombatSim Assets — 5-Phase Contract-Driven Astra Queue (`queue.toml`)
 #
-# Outcome + Engine-Interface Briefs only (<= 10 lines each).
+# A brief describes the experience, required members and distinguishing features.
+# Read ART_DIRECTION.md and ASSET_CONTRACTS.md for inherited acceptance criteria.
 # Read AGENTS.md before starting any task. `tools/asset_review/` is READ_ONLY.
 
-schema_version = 2
+schema_version = 3
 repo = "https://github.com/max-shpungin/opencombatsim-assets.git"
 asset_license = "CC BY-SA 4.0"
 script_license = "LGPL-3.0-only"
@@ -145,155 +146,165 @@ dir = "prototypes/p12b_f5e_hero_wings_gear_stores"
 asset_class = "airframe"
 quality_tier = "hero_airframe"
 
-# --- Phase 1: F-5E/F Hero Closure & 3 Early UE 5.9 Prototypes ---
+# --- Phase 1 — UE inspection, F-5 closure and early UE experiments ---
+
+[[tasks]]
+id = "P-UE1"
+phase = 1
+title = "UE 5.9 inspection and F-5 calibration"
+dir = "prototypes/pue1_ue5_inspection"
+profile = "experiment"
+asset_class = "prop"
+quality_tier = "ue5_inspection"
+report = "baseline.json"
+max_passes = 3
+depends_on_proto = ["P-11", "P-12a", "P-12b"]
+requires_asset_manifest = false
+requires_review_packet = false
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Establish a reusable offscreen Unreal inspection run before changing any F-5 art. Use the existing P-11 cockpit and P-12a/b exterior kits as read-only fixtures."
+signature = "Recreate pilot and instructor views, close hardware and exterior angles in neutral and operational light. Separate import defects from lighting and geometry."
+deliverables = ["Reusable UE inspection command under prototypes/ue5_harness, reproducible camera and lighting settings, captures and baseline.json.", "Report whole-file and per-seat geometry, movable bindings, material counts and measured draws separately. Test a clean-room BC7/BC5 KTX2 sample through import and account for the 20 MiB limits."]
+acceptance_criteria = ["Repeat a capture from a clean import with the same source hash and camera. Report scale, shading, controls and any unsupported texture path.", "Explain whether the existing control representation can meet P-11b. Record a recommendation for Track A. A measured incompatibility is a valid result. No runtime or headset claim."]
+ref_packs = ["f5e_f2_full_cockpit_2seat", "f5e_f2_exterior_stores"]
 
 [[tasks]]
 id = "P-11b"
 phase = 1
 title = "F-5F 2-Seat Cockpit VR Coalesce, Canopy Airflow UVs, KTX2 & OTTO B-8 Grip"
 dir = "prototypes/p11b_f5f_cockpit_vr_coalesce"
+profile = "signature"
 asset_class = "cockpit"
 quality_tier = "hero_cockpit"
 max_passes = 4
-depends_on_proto = ["P-11"]
+depends_on_proto = ["P-11", "P-UE1"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
 summary = "Coalesce Pass-6 f5f_2seat.glb to <=320 prims & <=24 mats (1 shared emissive lamp atlas), author OCS_CANOPY_GLASS fore-to-aft airflow UVs, pack KTX2 (BC7/BC5), and remodel the earmarked OTTO B-8 stick grip per P11_REFINEMENT.md."
-deliverables = [
-  "f5f_2seat.glb (<=250k tris, <=320 prims, <=24 mats, 1 shared lamp atlas, OCS_CANOPY_GLASS airflow UVs, KTX2)",
-  "Remodeled OTTO B-8 stick grip matching owner study proportions in prototypes/p11_f5f_rear_station_assembled_2seat/_renders/owner_refs/abaec65/otto-b8/",
-  "Headless UE 5.9 Interchange parity captures (Pilot & WSO eyes) + review_packet.html",
-]
-acceptance_criteria = [
-  "ocs-runner check-asset passes with quality_tier = hero_cockpit and 0 opaque doubleSided violations",
-  "Preserves OCS_HUD, Seat 0/1 controls, and all required ocs_control_id bindings",
-  "Stop once VR scorecard is green, UE 5.9 matches WebGL2, and OTTO B-8 silhouette reads cleanly at close macro.",
-]
+signature = "Both seated views, readable powered instruments, OTTO B-8 form and button spacing. Preserve the owner-approved base, boot, shaft, pivot and installation. Follow the explicit owner override in P11_REFINEMENT.md."
+inventory = ["F-5F tandem cockpit"]
+deliverables = ["f5f_2seat.glb (<=250k tris, <=320 prims, <=24 mats, 1 shared lamp atlas, OCS_CANOPY_GLASS airflow UVs, KTX2)", "Remodeled OTTO B-8 stick grip matching owner study proportions in prototypes/p11_f5f_rear_station_assembled_2seat/_renders/owner_refs/abaec65/otto-b8/", "Headless UE 5.9 Interchange captures (Pilot and instructor eyes) and locked review_packet.html"]
+acceptance_criteria = ["ocs-runner check-asset passes with quality_tier = hero_cockpit and 0 opaque doubleSided violations", "Preserves OCS_HUD, Seat 0/1 controls, and all required ocs_control_id bindings", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE.", "Compare both grips with all six local owner photos and exploded drawing. Check control travel and preserve every existing binding. Inspect both eyes against P-11 limitations."]
+ref_packs = ["f5e_f2_full_cockpit_2seat"]
+owner_study = "prototypes/p11_f5f_rear_station_assembled_2seat/_renders/owner_refs/abaec65/otto-b8"
+decisions = ["B01", "B02"]
 
 [[tasks]]
 id = "P-12c"
 phase = 1
 title = "F-5E Tiger II Single-Seat Hero Exterior (LOD0..3)"
 dir = "prototypes/p12c_f5e_hero_exterior"
+profile = "signature"
 asset_class = "airframe"
 quality_tier = "hero_airframe"
 max_passes = 3
-depends_on_proto = ["P-12a", "P-12b"]
+depends_on_proto = ["P-12a", "P-12b", "P-UE1"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
 summary = "Assemble and optimize the single-seat F-5E Tiger II Hero exterior (LOD0..3) from P-12a/P-12b kits with 4K KTX2 skin, 2K decal cards, PilotSocket_0, ocs_part gear/doors/surfaces, and ISM store sockets."
-deliverables = [
-  "f5e_exterior_lod{0..3}.glb (<=150k/45k/15k/4k tris, <=55..8 prims, <=10 mats, KTX2)",
-  "Headless UE 5.9 Interchange renders + 50m/300m/2km LOD review_packet.html",
-]
-acceptance_criteria = [
-  "ocs-runner check-asset passes hero_airframe budgets with strictly decreasing LOD tris and lod_screen_sizes",
-  "Zero seam gaps across canopy, wing root, and gear doors; clean F2 5m spectator orbit and UE 5.9 parity.",
-]
+signature = "Single-seat canopy and nose profile, intake depth, wing roots, gear wells, control gaps, seven stations and pilot socket. Confirm installed store clearance."
+inventory = ["F-5E"]
+deliverables = ["f5e_exterior_lod{0..3}.glb (<=150k/45k/15k/4k tris, <=55..8 prims, <=10 mats, KTX2)", "Headless UE 5.9 Interchange renders + 50m/300m/2km LOD review_packet.html"]
+acceptance_criteria = ["ocs-runner check-asset passes hero_airframe budgets with strictly decreasing LOD triangles and screen sizes", "Zero seam gaps across canopy, wing root, and gear doors; clean F2 5m spectator orbit and UE 5.9 inspection.", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE."]
+ref_packs = ["f5e_f2_exterior_stores"]
+branch = "proto/p-12c-production"
+decisions = ["B02"]
 
 [[tasks]]
 id = "P-13"
 phase = 1
 title = "F-5F Tiger II Twin-Seat Shark-Nose Hero Exterior (LOD0..3)"
 dir = "prototypes/p13_f5f_hero_exterior"
+profile = "signature"
 asset_class = "airframe"
 quality_tier = "hero_airframe"
 max_passes = 3
-depends_on_proto = ["P-12c"]
+depends_on_proto = ["P-12c", "P-11"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Loft the lengthened twin-canopy shark-nose F-5F forward fuselage with PilotSocket_0/1 reusing P-12c wings, tail, gear, and KTX2 skin kit, verified in Family Lineup next to P-12c."
-deliverables = [
-  "f5f_exterior_lod{0..3}.glb (<=150k/45k/15k/4k tris, <=55..8 prims, <=10 mats, KTX2)",
-  "Family Lineup review_packet.html alongside P-12c F-5E + headless UE 5.9 parity captures",
-]
-acceptance_criteria = [
-  "ocs-runner check-asset passes hero_airframe budgets with twin-seat canopy silhouette matching exact length delta",
-  "Stop once P-12c/P-13 scale lineup, gear articulation, and UE 5.9 renders pass cleanly.",
-]
+summary = "Loft the lengthened twin-canopy shark-nose F-5F forward fuselage with PilotSocket_0/1 reusing P-12c wings, tail, gear, and KTX2 skin kit, verified in UE family lineup next to P-12c."
+signature = "Confirm length delta and two-seat datums from F-5F sources. Distinguish the nose, canopy bows, gear and shared surfaces beside the F-5E."
+inventory = ["F-5F"]
+deliverables = ["f5f_exterior_lod{0..3}.glb (<=150k/45k/15k/4k tris, <=55..8 prims, <=10 mats, KTX2)", "UE family lineup and review_packet.html alongside P-12c F-5E + headless UE 5.9 parity captures"]
+acceptance_criteria = ["ocs-runner check-asset passes hero_airframe budgets with twin-seat canopy silhouette matching exact length delta", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE.", "Check both PilotSockets, scale lineup, gear motion and canopy fit in UE."]
+ref_packs = ["f5e_f2_exterior_stores"]
+reference_plan = "Use the F-5E pack for shared kit only. Use F-5F manual plates, P-11 station datums and the NASA F-5F study for the changed geometry."
 
 [[tasks]]
 id = "P-14"
 phase = 1
 title = "UE 5.9 Prototype 1: 20x20 km Low-Level Fulda Valley 3-Layer Scenery Slice"
 dir = "prototypes/p14_ue5_fulda_valley_scenery"
+profile = "experiment"
 asset_class = "prop"
 quality_tier = "ue5_scenery_slice"
+report = "scenery_report.json"
 max_passes = 3
 depends_on_proto = ["P-12c"]
 requires_asset_manifest = false
-requires_review_packet = true
+requires_review_packet = false
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
 summary = "Build a 20x20 km 150 ft / 480 kt low-level Fulda Valley slice proving 3-layer German scenery: Layer A footprint-exact BuildingPrism roofs/skirts/interior mapping, Layer B VFR masts/steeples/pylons, and Layer C hedgerows/crops/traffic."
-deliverables = [
-  "Headless UE 5.9 fly-through frames at 150 ft AGL over town, ridge, and river bridge",
-  "3-layer scenery report JSON + review_packet.html with embedded UE 5.9 captures",
-]
-acceptance_criteria = [
-  "Zero floating building corners on Hessian slopes; 1:1 BuildingPrism footprint alignment with ocs-world",
-  "Stop once 3-layer low-level visual read and draw-call profile are captured cleanly.",
-]
+signature = "Test town, ridge and bridge from the same flight path. Label temporary scenery and borrowed fixtures."
+deliverables = ["Headless UE frames, repeatable route and three-layer report with slope, footprint and draw-call measurements."]
+acceptance_criteria = ["Check 1:1 ocs-world footprints and no floating corners on slopes. Quantify residuals. State which layers need production replacements."]
 
 [[tasks]]
 id = "P-15"
 phase = 1
 title = "UE 5.9 Prototype 2: 16 GB VR Lean-Deferred+DLAA vs Forward+MSAA Shootout"
 dir = "prototypes/p15_ue5_vr_shootout"
+profile = "experiment"
 asset_class = "prop"
 quality_tier = "ue5_vr_shootout"
+report = "vr_stress_receipt.json"
 max_passes = 3
 depends_on_proto = ["P-11b", "P-12c", "P-14"]
 requires_asset_manifest = false
-requires_review_packet = true
+requires_review_packet = false
 requires_ue5 = true
 ue5_scope = "cpp_ocs_ffi"
 summary = "Construct the permanent OcsBench_WorstCaseVrBubble stress scene (1 hero cockpit + 3 close + 24 mid/far + 80 ground/SAM + 15k HISM buildings + clouds) and benchmark Lean-Deferred+DLAA vs Forward+MSAA on 16 GB VRAM."
-deliverables = [
-  "OcsBench_WorstCaseVrBubble harness + vr_stress_receipt.json (p95 ms, RHI draw calls, tris/eye, VRAM GB)",
-  "Side-by-side AA/aliasing captures in review_packet.html",
-]
-acceptance_criteria = [
-  "Tier-2 90 Hz stereo ceiling measured cleanly (<=9.5 ms p95, <=2500 RHI draw calls, <=3.5M tris/eye, <=13.5 GB VRAM)",
-  "Stop once clear winner recommendation and reproducible benchmark receipt are recorded.",
-]
+signature = "Match stereo workload, hardware, warmup, camera path, resolution, clouds and lighting. Declare proxies, visible counts and variability."
+deliverables = ["OcsBench_WorstCaseVrBubble, matched aliasing captures and vr_stress_receipt.json with raw timing summary and run settings."]
+acceptance_criteria = ["Compare each renderer against 90 Hz, p95 <=9.5 ms, <=2500 RHI draws, <=3.5M triangles/eye and <=13.5 GB VRAM. Report both, one or neither meeting targets.", "Record tradeoffs and recommendation. Missing measurements are inconclusive. Repeat with production assets in P-17."]
 
 [[tasks]]
 id = "P-16"
 phase = 1
 title = "UE 5.9 Prototype 3: Packaged TargetType.Game fastgltf OcsVisualTestbed.exe"
 dir = "prototypes/p16_ue5_fastgltf_testbed"
+profile = "experiment"
 asset_class = "prop"
 quality_tier = "ue5_runtime_gltf"
+report = "runtime_report.json"
 max_passes = 3
 depends_on_proto = ["P-11b", "P-12c", "P-15"]
 requires_asset_manifest = false
-requires_review_packet = true
+requires_review_packet = false
 requires_ue5 = true
 ue5_scope = "cpp_ocs_ffi"
 summary = "Package a stock UE 5.9 TargetType.Game executable ingesting zero-cooked .glb + KTX2 via fastgltf at runtime, linking ocs_ffi.dll (MIT OR Apache-2.0) with live (prev, curr, alpha) LWC poses, OCS_HUD, and OCS_CANOPY_GLASS shader."
-deliverables = [
-  "Packaged OcsVisualTestbed.exe build receipt + live runtime capture showing cockpit, exterior, HUD & rain glint",
-  "review_packet.html documenting zero-cooked fastgltf load time and VRAM footprint",
-]
-acceptance_criteria = [
-  "Zero .uasset cooking for aircraft .glb files; dynamic ocs_ffi.dll linkage passes cleanly",
-  "Stop once packaged Game exe launches, loads .glb + KTX2 at runtime, and steps live FFI poses.",
-]
+signature = "Distinguish stock Interchange from packaged fastgltf. Verify both FFI poses, interpolated camera motion, HUD, canopy rain and normal orientation."
+deliverables = ["OcsVisualTestbed.exe build receipt, runtime capture, uncooked load timing, texture residency and VRAM report."]
+acceptance_criteria = ["Zero .uasset cooking for aircraft .glb files; dynamic ocs_ffi.dll linkage passes cleanly", "Stop once packaged Game exe launches, loads .glb + KTX2 at runtime, and steps live FFI poses."]
 
-# --- Phase 2: v0.3 Hero F-16C Blk 50 Exterior, Shared Ordnance, Tankers/AWACS & Fighter/Strike Families ---
+# --- Phase 2 — F-16C exterior, seated aircrew, stores and aircraft families ---
 
 [[tasks]]
 id = "P-20"
 phase = 2
 title = "F-16C Block 50 Hero Exterior (LOD0..3)"
 dir = "prototypes/p20_f16c_blk50_hero_exterior"
+profile = "signature"
 asset_class = "airframe"
 quality_tier = "hero_airframe"
 max_passes = 3
@@ -303,14 +314,39 @@ requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
 summary = "Author the 2010 F-16C Block 50 Hero exterior (LOD0..3) with F110-GE-129 MCID intake, PilotSocket_0, ocs_part gear/LEF/flaperons/speedbrakes, ISM pylon sockets, and 4K KTX2 skin."
+signature = "2010 configuration, MCID lip and duct, F110 nozzle, heavyweight gear, LEFs, flaperons, split brakes and all eleven stations."
+inventory = ["F-16C Block 50"]
 deliverables = ["f16c_blk50_lod{0..3}.glb + headless UE 5.9 captures + review_packet.html"]
-acceptance_criteria = ["Passes hero_airframe check-asset budgets and clean F2 5m spectator orbit + UE 5.9 parity."]
+acceptance_criteria = ["Passes hero_airframe check-asset budgets and clean F2 5m spectator orbit + UE 5.9 inspection.", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE."]
+ref_packs = ["f16c_blk50_exterior_lods"]
+
+[[tasks]]
+id = "P-43a"
+phase = 2
+title = "NATO and Pact seated aircrew"
+dir = "prototypes/p43a_nato_and_pact_seated_aircrew"
+profile = "signature"
+asset_class = "prop"
+quality_tier = "crew_infantry"
+max_passes = 2
+depends_on_proto = ["P-13"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Prepare the shared PilotSocket aircrew ahead of fleet production. Fit both F-5 stations and verify operator and period equipment."
+signature = "HGU-55 and ZSh-7 where applicable, visor and oxygen gear, harness contacts, limb clearance through glazing. No skeletal skinning."
+inventory = ["NATO 1986", "Pact 1986", "NATO 2010", "Pact 2010"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
 id = "P-21"
 phase = 2
-title = "NATO Shared Ordnance, Pylons, Tanks & Pods Pack (1 Shared Atlas)"
+title = "NATO shared atlas and air-to-air missiles"
 dir = "prototypes/p21_nato_ordnance_pack"
+profile = "focused"
 asset_class = "prop"
 quality_tier = "ordnance_prop"
 max_passes = 2
@@ -319,15 +355,61 @@ requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Build shared NATO missiles, bombs, pods, pylons, and drop tanks (AIM-9/7/120, AGM-65/88, Mk-82/84, GBU-12/31, BLU-107, ALQ-131/184, AAQ-14/28, 300/370/600 gal tanks) on 1 shared 4K KTX2 munition atlas."
-deliverables = ["Per-weapon LOD0..2 .glb pack + Family Lineup scale-grid review_packet.html"]
-acceptance_criteria = ["Passes ordnance_prop budgets (<=8k/1.2k/250 tris, <=4/1 prims, <=2 mats) sharing 1 atlas."]
+summary = "Establish the one shared NATO 4K atlas, reserve space for the entire P-21 family and fit the air-to-air rails."
+signature = "Seeker, fin geometry, marking bands, rail fit and relative lengths."
+inventory = ["AIM-9", "AIM-7", "AIM-120"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-21a"
+phase = 2
+title = "NATO strike missiles and bombs"
+dir = "prototypes/p21a_nato_strike_missiles_and_bombs"
+profile = "batch"
+asset_class = "prop"
+quality_tier = "ordnance_prop"
+max_passes = 2
+depends_on_proto = ["P-21"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Fit NATO strike stores to the P-21 atlas and ISM interfaces."
+signature = "Guidance units, bomb tail kits, fins, lugs and distinct silhouettes."
+inventory = ["AGM-65", "AGM-88", "Mk-82", "Mk-84", "GBU-12", "GBU-31", "BLU-107"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-21b"
+phase = 2
+title = "NATO pods, tanks and pylons"
+dir = "prototypes/p21b_nato_pods_tanks_and_pylons"
+profile = "focused"
+asset_class = "prop"
+quality_tier = "ordnance_prop"
+max_passes = 2
+depends_on_proto = ["P-21"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Use the P-21 atlas, confirm required pylons and rails against the aircraft station catalog."
+signature = "Optical apertures, fairings, pylon interfaces and tank clearance in the installed state."
+inventory = ["ALQ-131", "ALQ-184", "AAQ-14", "AAQ-28", "300 gal", "370 gal", "600 gal", "NATO pylon kit"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
 id = "P-22"
 phase = 2
-title = "Warsaw Pact Shared Ordnance, Pylons, Tanks & Pods Pack (1 Shared Atlas)"
+title = "Pact shared atlas and air-to-air missiles"
 dir = "prototypes/p22_pact_ordnance_pack"
+profile = "focused"
 asset_class = "prop"
 quality_tier = "ordnance_prop"
 max_passes = 2
@@ -336,68 +418,399 @@ requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Build shared Warsaw Pact missiles, bombs, rocket pods, and tanks (R-60M, R-73, R-23/24, R-27R/ER/T, R-77, Kh-25/29/58, FAB-250/500, UB-32/B-8M1) on 1 shared 4K KTX2 munition atlas."
-deliverables = ["Per-weapon LOD0..2 .glb pack + Family Lineup scale-grid review_packet.html"]
-acceptance_criteria = ["Passes ordnance_prop budgets sharing 1 Pact atlas with clean F6 1.5-3 m close orbit."]
+summary = "Establish the one Pact 4K atlas with space for P-22a and the shared mount convention."
+signature = "Seeker differences, wings, lattice fins where applicable and relative scale."
+inventory = ["R-60M", "R-73", "R-23", "R-24", "R-27R", "R-27ER", "R-27T", "R-77"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
-id = "P-23"
+id = "P-22a"
 phase = 2
-title = "Tanker, AWACS & Airlift Heavy Fleet Pack"
-dir = "prototypes/p23_heavy_support_fleet"
-asset_class = "airframe"
-quality_tier = "fleet_airframe"
+title = "Pact strike stores and tanks"
+dir = "prototypes/p22a_pact_strike_stores_and_tanks"
+profile = "batch"
+asset_class = "prop"
+quality_tier = "ordnance_prop"
 max_passes = 2
-depends_on_proto = ["P-20"]
-requires_asset_manifest = true
-requires_review_packet = true
-requires_ue5 = true
-ue5_scope = "interchange_python_only"
-summary = "Author KC-135R, KC-10A (articulated ocs_part boom + drogue), E-3A/C AWACS, Il-78 3-point tanker, and C-160 Transall LOD0..3 airframes with tinted clear flight-deck glazing."
-deliverables = ["5 heavy fleet LOD0..3 .glb families + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes fleet_airframe budgets (<=75k/18k/5k/900 tris, <=30/3 prims, <=6 mats) and 8m boom view."]
-
-[[tasks]]
-id = "P-24"
-phase = 2
-title = "NATO Frontline Fighter & Strike Families"
-dir = "prototypes/p24_nato_fleet_airframes"
-asset_class = "airframe"
-quality_tier = "fleet_airframe"
-max_passes = 3
-depends_on_proto = ["P-21"]
-requires_asset_manifest = true
-requires_review_packet = true
-requires_ue5 = true
-ue5_scope = "interchange_python_only"
-summary = "Author F-4E/F/G/RF-4E Phantom family, F-15C/E, A-10A/C, and variable-sweep Tornado IDS/ECR (ocs_part wing sweep) with tinted clear canopies and seated pilot+seat silhouettes."
-deliverables = ["NATO fleet LOD0..3 .glb packs + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes fleet_airframe budgets (<=65k fighter target, <=75k hard ceiling) and F2 3-8 m orbit."]
-
-[[tasks]]
-id = "P-25"
-phase = 2
-title = "Warsaw Pact 16th Air Army & NVA Fighter/Strike Families"
-dir = "prototypes/p25_pact_fleet_airframes"
-asset_class = "airframe"
-quality_tier = "fleet_airframe"
-max_passes = 3
 depends_on_proto = ["P-22"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author MiG-29A/S, MiG-21bis, Su-27SM, Su-25/K/SM, and variable-sweep MiG-23ML/MLD, MiG-27D/K, Su-17M4/22M4, and Su-24M/M2/MR with tinted clear canopies and seated pilot silhouettes."
-deliverables = ["Pact fleet LOD0..3 .glb packs + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes fleet_airframe budgets with distinct wing-sweep articulation and UE 5.9 parity."]
+summary = "Use the Pact atlas. Confirm tank and adapter inventory against supported stations."
+signature = "Rocket pod faces, fins, guidance sections and mount alignment."
+inventory = ["Kh-25", "Kh-29", "Kh-58", "FAB-250", "FAB-500", "UB-32", "B-8M1", "Pact tank kit"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
-# --- Phase 3: Airbase/Target Structures, German VFR Landmarks, Foliage & 3 4K Trim Atlases ---
+[[tasks]]
+id = "P-23"
+phase = 2
+title = "KC-135R tanker"
+dir = "prototypes/p23_heavy_support_fleet"
+profile = "signature"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 2
+depends_on_proto = ["P-43a", "P-20"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Establish large-aircraft scale and crew visibility in formation."
+signature = "Nacelles, bogies and articulated refueling boom from 8 m."
+inventory = ["KC-135R"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-23a"
+phase = 2
+title = "KC-10A tanker"
+dir = "prototypes/p23a_kc_10a_tanker"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 2
+depends_on_proto = ["P-23"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Verify receiver approach and distinct boom and drogue interfaces."
+signature = "Tail intake, landing gear and deployed boom and drogue."
+inventory = ["KC-10A"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-23b"
+phase = 2
+title = "E-3 airborne warning family"
+dir = "prototypes/p23b_e_3_airborne_warning_family"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 2
+depends_on_proto = ["P-23"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Compare the correct E-3 variants beside the tankers."
+signature = "Rotodome supports, antenna fit, glazing and engines."
+inventory = ["E-3A", "E-3C"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-23c"
+phase = 2
+title = "Il-78 tanker"
+dir = "prototypes/p23c_il_78_tanker"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 2
+depends_on_proto = ["P-43a", "P-23"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Verify refueling from all three points."
+signature = "Pod positions, hose deployment, high wing and rear fuselage."
+inventory = ["Il-78"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-23d"
+phase = 2
+title = "C-160 Transall"
+dir = "prototypes/p23d_c_160_transall"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 2
+depends_on_proto = ["P-43a", "P-23"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Present a credible tactical transport at parking and approach."
+signature = "High wing, propellers, ramp and gear stance."
+inventory = ["C-160"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-24"
+phase = 2
+title = "Phantom family"
+dir = "prototypes/p24_nato_fleet_airframes"
+profile = "signature"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-21a", "P-21b"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver F-4E, F-4F, F-4G, RF-4E for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Intake ramps, outboard dihedral, anhedral tail, tandem canopy, reconnaissance nose and sensor fit."
+inventory = ["F-4E", "F-4F", "F-4G", "RF-4E"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-24a"
+phase = 2
+title = "Eagle family"
+dir = "prototypes/p24a_eagle_family"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-21a", "P-21b"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver F-15C, F-15E for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Seat count, variable inlet geometry, exhausts, conformal tanks where fitted and gear loads."
+inventory = ["F-15C", "F-15E"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-24b"
+phase = 2
+title = "Thunderbolt family"
+dir = "prototypes/p24b_thunderbolt_family"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-21a", "P-21b"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver A-10A, A-10C for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Gun alignment, engine pods, nacelle supports, split air brakes and period sensors."
+inventory = ["A-10A", "A-10C"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-24c"
+phase = 2
+title = "Tornado family"
+dir = "prototypes/p24c_tornado_family"
+profile = "signature"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-21a", "P-21b"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver Tornado IDS, Tornado ECR for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Wing sweep, pylon alignment, intake shoulders, sensor differences and reversing buckets."
+inventory = ["Tornado IDS", "Tornado ECR"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25"
+phase = 2
+title = "Fulcrum family"
+dir = "prototypes/p25_pact_fleet_airframes"
+profile = "signature"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-22a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver MiG-29A, MiG-29S for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Spine, intake doors, engine spacing and wing-root transitions."
+inventory = ["MiG-29A", "MiG-29S"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25a"
+phase = 2
+title = "Fishbed"
+dir = "prototypes/p25a_fishbed"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-22a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver MiG-21bis for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Inlet cone, delta wing, spine and gear stance."
+inventory = ["MiG-21bis"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25b"
+phase = 2
+title = "Flanker"
+dir = "prototypes/p25b_flanker"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-22a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver Su-27SM for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Blended forebody, separated nacelles, gear wells and tail sting."
+inventory = ["Su-27SM"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25c"
+phase = 2
+title = "Frogfoot family"
+dir = "prototypes/p25c_frogfoot_family"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-22a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver Su-25, Su-25K, Su-25SM for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Nacelle shoulders, cockpit armor, wingtip pods and variant aerials."
+inventory = ["Su-25", "Su-25K", "Su-25SM"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25d"
+phase = 2
+title = "Flogger fighters"
+dir = "prototypes/p25d_flogger_fighters"
+profile = "signature"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-22a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver MiG-23ML, MiG-23MLD for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Intake ramps, ventral fin, gloves, sweep and variant strakes."
+inventory = ["MiG-23ML", "MiG-23MLD"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25e"
+phase = 2
+title = "Flogger strike aircraft"
+dir = "prototypes/p25e_flogger_strike_aircraft"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-25d"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver MiG-27D, MiG-27K for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Compare the strike nose, optical ports and gear to the fighter. Verify wing sweep."
+inventory = ["MiG-27D", "MiG-27K"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25f"
+phase = 2
+title = "Fitter family"
+dir = "prototypes/p25f_fitter_family"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-22a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver Su-17M4, Su-22M4 for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Fixed and moving wing boundary, intake and variant-specific fuselage."
+inventory = ["Su-17M4", "Su-22M4"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-25g"
+phase = 2
+title = "Fencer family"
+dir = "prototypes/p25g_fencer_family"
+profile = "signature"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-43a", "P-22a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Deliver Su-24M, Su-24M2, Su-24MR for close formation and spectator inspection. Check the appropriate stores, crew and moving surfaces in a scale lineup."
+signature = "Side-by-side crew, sweep, terrain radar and reconnaissance sensor differences."
+inventory = ["Su-24M", "Su-24M2", "Su-24MR"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+# --- Phase 3 — Military targets, German scenery and vegetation ---
 
 [[tasks]]
 id = "P-30"
 phase = 3
-title = "NATO & Pact Airbase Hardened Shelters & Ops Structures (Intact + Destroyed)"
+title = "Military shelter kit"
 dir = "prototypes/p30_airbase_military_structures"
+profile = "signature"
 asset_class = "ground"
 quality_tier = "structure_military"
 max_passes = 2
@@ -406,15 +819,19 @@ requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author TAB-VEE/PAS, AU-11/13/16 (animated blast doors), QRA barns, ATC towers, PAR/PRMG/RSBN trailers, POL farms, and ammo bunkers as paired Intact + Destroyed meshes on 1 shared 4K KTX2 atlas."
-deliverables = ["Paired Intact/Destroyed LOD0..3 .glb pack + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes structure_military budgets (<=35k/5k/1.2k/300 tris, <=12/2 prims, <=4 mats)."]
+summary = "Establish the shared military concrete and steel 4K atlas and paired Intact and Destroyed states."
+signature = "Wall thickness, animated blast doors, clear openings, interior and debris silhouette."
+inventory = ["TAB-VEE", "PAS", "AU-11", "AU-13", "AU-16", "QRA barn"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
-id = "P-31"
+id = "P-30a"
 phase = 3
-title = "Strategic Bridges, AVLB Pontoon & C2 Bunker Pack"
-dir = "prototypes/p31_bridges_and_c2_bunkers"
+title = "Airfield operations kit"
+dir = "prototypes/p30a_airfield_operations_kit"
+profile = "batch"
 asset_class = "ground"
 quality_tier = "structure_military"
 max_passes = 2
@@ -423,15 +840,82 @@ requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author Rhine/Main/Fulda/Werra/Elbe road & rail bridge spans (Intact + dropped Destroyed states), AVLB pontoon span, CRC/GCI bunkers, rail yards, and supply depots."
-deliverables = ["Bridge/bunker LOD0..3 .glb pack + review_packet.html"]
-acceptance_criteria = ["Passes structure_military budgets with crisp F12 5m target-camera read and clean deck heights."]
+summary = "Support airfield recognition on approach with paired states and shared atlas."
+signature = "Tower glazing, trailer supports, masts, antenna profiles and damage."
+inventory = ["ATC tower", "PAR trailer", "PRMG trailer", "RSBN trailer"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-30b"
+phase = 3
+title = "Airfield supply targets"
+dir = "prototypes/p30b_airfield_supply_targets"
+profile = "batch"
+asset_class = "ground"
+quality_tier = "structure_military"
+max_passes = 2
+depends_on_proto = ["P-30"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Show recognizable logistics targets on low level passes using the military atlas."
+signature = "Containment berms, piping, roofs, entrances and distinct failure states."
+inventory = ["POL farm", "ammunition bunker"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-31"
+phase = 3
+title = "Road and rail bridge spans"
+dir = "prototypes/p31_bridges_and_c2_bunkers"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "structure_military"
+max_passes = 2
+depends_on_proto = ["P-30"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Fit intact and dropped states to Rhine, Main, Fulda, Werra and Elbe crossings. Confirm regional span inventory with Track A."
+signature = "Deck continuity, abutment height, supports, floating sections and credible failure."
+inventory = ["road span", "rail span", "AVLB span", "pontoon span"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-31a"
+phase = 3
+title = "Command and logistics structures"
+dir = "prototypes/p31a_command_and_logistics_structures"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "structure_military"
+max_passes = 2
+depends_on_proto = ["P-30"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Define independently placed modules on the shared military kit."
+signature = "Access portals, tracks, loading areas and paired damaged geometry."
+inventory = ["CRC bunker", "GCI bunker", "rail yard", "supply depot"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
 id = "P-32"
 phase = 3
-title = "3 4K Central German Trim Atlases & 18 VFR Landmarks / Vertical Hazards"
+title = "Central German streets and trim"
 dir = "prototypes/p32_german_trim_and_landmarks"
+profile = "signature"
 asset_class = "prop"
 quality_tier = "structure_civilian_kit"
 max_passes = 2
@@ -440,15 +924,83 @@ requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author 3 shared 4K Central German roof/facade trim atlases (Hessian village, urban/Plattenbau, industrial) plus ~18 VFR landmarks & hazards (steeples, HV pylons, guyed masts, cooling towers, viaducts, 2010 wind turbines, road/rail/barge traffic)."
-deliverables = ["3 4K KTX2 German trim atlases + landmark LOD0..3 .glb kit + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes structure_civilian_kit budgets (<=20k/5k/1.5k/150 tris, <=8/2 prims, <=3 mats)."]
+summary = "Build three shared 4K roof and facade trim atlases and representative modules."
+signature = "Regional pitch, doors and windows, slope skirts and neighborhood variation."
+inventory = ["Hessian village", "urban Plattenbau", "industrial"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-32a"
+phase = 3
+title = "German VFR landmarks"
+dir = "prototypes/p32a_german_vfr_landmarks"
+profile = "focused"
+asset_class = "prop"
+quality_tier = "structure_civilian_kit"
+max_passes = 2
+depends_on_proto = ["P-32"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Use the P-32 kit for VFR recognition. Confirm the original approximately 18 landmarks and hazards across P-32a/b/c with Track A before modeling."
+signature = "Distinct skyline, open arches, regional scale and recognizability at speed."
+inventory = ["steeples", "cooling towers", "viaducts"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+decisions = ["B03"]
+
+[[tasks]]
+id = "P-32b"
+phase = 3
+title = "Low level hazards"
+dir = "prototypes/p32b_low_level_hazards"
+profile = "batch"
+asset_class = "prop"
+quality_tier = "structure_civilian_kit"
+max_passes = 2
+depends_on_proto = ["P-32"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Use the P-32 kit and theater placement heights for low-level navigation."
+signature = "Lattice silhouette, cables, blades, ground contacts and date filtering."
+inventory = ["HV pylons", "guyed masts", "2010 wind turbines"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-32c"
+phase = 3
+title = "Civilian traffic"
+dir = "prototypes/p32c_civilian_traffic"
+profile = "focused"
+asset_class = "prop"
+quality_tier = "structure_civilian_kit"
+max_passes = 2
+depends_on_proto = ["P-32"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Resolve period traffic types against the theater inventory and use shared trim."
+signature = "Road, track and waterline contact, readable profiles and scale."
+inventory = ["road traffic", "rail traffic", "barge traffic"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
 id = "P-33"
 phase = 3
-title = "Central European Foliage & Octahedral Impostor Atlas"
+title = "Seasonal forest and hedges"
 dir = "prototypes/p33_european_foliage_pack"
+profile = "focused"
 asset_class = "prop"
 quality_tier = "foliage_prop"
 max_passes = 2
@@ -457,87 +1009,528 @@ requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author seasonal conifer, broadleaf, and field-boundary hedgerow LOD0..2 meshes plus >1.2 km octahedral impostors on 1 shared KTX2 atlas matching ForestCanopy lethal obstacle heights."
-deliverables = ["Foliage LOD0..2 .glb pack + octahedral impostor atlas + review_packet.html"]
-acceptance_criteria = ["Passes foliage_prop budgets (<=1.2k/400/16 tris, <=3/1 prims, <=2 mats)."]
+summary = "Use one seasonal atlas, match ForestCanopy heights and supply octahedral impostors beyond 1.2 km."
+signature = "Check branch layers, alpha overdraw, shadows, seasonal identity and moving transitions."
+inventory = ["conifer", "broadleaf", "hedgerow"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
-# --- Phase 4: AI Rotorcraft, SAM/IADS, Armor/Artillery, Infantry & Aircrew ---
+# --- Phase 4 — Rotorcraft, ground systems, infantry and production benchmark ---
 
 [[tasks]]
 id = "P-40"
 phase = 4
-title = "NATO & Pact AI Campaign Rotorcraft Pack (RotorBlurDisc)"
+title = "Apache rotorcraft"
 dir = "prototypes/p40_ai_rotorcraft_fleet"
+profile = "signature"
 asset_class = "airframe"
 quality_tier = "fleet_rotorcraft"
 max_passes = 3
-depends_on_proto = ["P-24", "P-25"]
+depends_on_proto = ["P-24", "P-25", "P-43a"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author AH-64A/D, AH-1F, PAH-1, UH-60A/L, UH-1D, CH-53G, Mi-24D/V/P, and Mi-8MT with ocs_part main/tail rotor hubs, >250 RPM RotorBlurDiscs, clear canopies, and cargo doors."
-deliverables = ["9 rotorcraft LOD0..3 .glb packs + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes fleet_rotorcraft budgets (<=75k/18k/5k/900 tris, <=30/3 prims, <=6 mats)."]
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Tandem cockpit, sight, variant sensor fit and stub wings."
+inventory = ["AH-64A", "AH-64D"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+decisions = ["B03"]
 
 [[tasks]]
-id = "P-41"
+id = "P-40a"
 phase = 4
-title = "NATO & Pact SAM / SHORAD / EWR IADS Pack"
-dir = "prototypes/p41_sam_iads_pack"
-asset_class = "ground"
-quality_tier = "sam_iads"
+title = "Cobra rotorcraft"
+dir = "prototypes/p40a_cobra_rotorcraft"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
 max_passes = 3
+depends_on_proto = ["P-40"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Narrow fuselage, skids and turret."
+inventory = ["AH-1F"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-40b"
+phase = 4
+title = "PAH-1 rotorcraft"
+dir = "prototypes/p40b_pah_1_rotorcraft"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
+max_passes = 3
+depends_on_proto = ["P-40"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Roof sight, launch rails and skids."
+inventory = ["PAH-1"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-40c"
+phase = 4
+title = "Black Hawk rotorcraft"
+dir = "prototypes/p40c_black_hawk_rotorcraft"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
+max_passes = 3
+depends_on_proto = ["P-40"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Sliding cargo doors, gear, stabilator and variant details."
+inventory = ["UH-60A", "UH-60L"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-40d"
+phase = 4
+title = "Huey rotorcraft"
+dir = "prototypes/p40d_huey_rotorcraft"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
+max_passes = 3
+depends_on_proto = ["P-40"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Mast, skids, cabin opening and glazing."
+inventory = ["UH-1D"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-40e"
+phase = 4
+title = "Sea Stallion rotorcraft"
+dir = "prototypes/p40e_sea_stallion_rotorcraft"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
+max_passes = 3
+depends_on_proto = ["P-40"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Sponsons, rear ramp and rotor scale."
+inventory = ["CH-53G"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-40f"
+phase = 4
+title = "Hind rotorcraft"
+dir = "prototypes/p40f_hind_rotorcraft"
+profile = "signature"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
+max_passes = 3
+depends_on_proto = ["P-40"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Stepped glazing, cabin doors, stub wings and variant gun fit."
+inventory = ["Mi-24D", "Mi-24V", "Mi-24P"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-40g"
+phase = 4
+title = "Hip rotorcraft"
+dir = "prototypes/p40g_hip_rotorcraft"
+profile = "focused"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
+max_passes = 3
+depends_on_proto = ["P-40"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Check ocs_part main and tail hubs, RotorBlurDisc above 250 RPM, seated crew, clear glazing and functional doors where fitted."
+signature = "Rounded glazing, intake pair, cabin and clamshell doors."
+inventory = ["Mi-8MT"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42a"
+phase = 4
+title = "Shared ground kits and logistics"
+dir = "prototypes/p42a_shared_ground_kits_and_logistics"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
 depends_on_proto = ["P-30"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author SA-2/3/5/6/8/10/11/13/15/19, ZSU-23-4, P-18/19/37, Patriot, HAWK, Roland, and Gepard TELs/radars with turret_az_el_rad pivots and Intact/Destroyed states."
-deliverables = ["SAM/EWR LOD0..3 .glb packs + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes sam_iads budgets (<=35k/6k/1.8k/350 tris, <=16/2 prims, <=4 mats) and F7 3-8 m orbit."]
+summary = "Establish NATO and Pact hull, suspension and wheel reuse ahead of SAM and armor variants."
+signature = "Axle spacing, stowage, ground contact and scorch and thermal states."
+inventory = ["HEMTT", "Ural-4320"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
-id = "P-42"
+id = "P-41"
 phase = 4
-title = "NATO & Pact Armor, IFV/APC, Artillery & Logistics Pack"
-dir = "prototypes/p42_ground_armor_artillery"
+title = "Fixed and strategic SAM systems"
+dir = "prototypes/p41_sam_iads_pack"
+profile = "signature"
 asset_class = "ground"
-quality_tier = "fleet_ground"
-max_passes = 2
+quality_tier = "sam_iads"
+max_passes = 3
+depends_on_proto = ["P-42a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Map launchers and radars per site to the Track A inventory, with individual manifests and intact and destroyed states."
+signature = "Deployed launch angle, dish profiles, support frames and turret_az_el_rad pivots."
+inventory = ["SA-2", "SA-3", "SA-5", "SA-10"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-41a"
+phase = 4
+title = "Mobile Pact SAMs"
+dir = "prototypes/p41a_mobile_pact_sams"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "sam_iads"
+max_passes = 3
 depends_on_proto = ["P-41"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author M1A1/A2, Leopard 2A4/A6, Bradley, Marder, M113, M109, M270, HEMTT vs T-80BV/U, T-72M1/B, T-64B, BMP-1/2, BTR-70/80, 2S1/2S3/2S19, BM-21/27, and Ural-4320 sharing NATO/Pact hull & wheel kits."
-deliverables = ["Ground fleet LOD0..3 .glb packs + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes fleet_ground budgets (<=25k/6k/1.8k/350 tris, <=16/2 prims, <=4 mats) with scorch/thermal UV slots."]
+summary = "Reuse radar and chassis kits. Enumerate TELs and radars per system, including damaged states."
+signature = "Canister silhouettes, folding dishes, elevation and ground contact."
+inventory = ["SA-6", "SA-8", "SA-11", "SA-13"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
-id = "P-43"
+id = "P-41b"
 phase = 4
-title = "Seated PilotSocket_* Aircrew & Posed HISM 5-Role Squad Infantry"
-dir = "prototypes/p43_aircrew_and_infantry"
-asset_class = "prop"
-quality_tier = "crew_infantry"
-max_passes = 2
-depends_on_proto = ["P-24", "P-25"]
+title = "Pact point defenses"
+dir = "prototypes/p41b_pact_point_defenses"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "sam_iads"
+max_passes = 3
+depends_on_proto = ["P-41"]
 requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
-summary = "Author seated NATO/Pact aircrew (1986 & 2010 HGU-55/ZSh-7) for PilotSocket_* plus static posed HISM 5-role squad infantry (Rifle, ATGM, MANPADS, Mortar, JTAC — zero per-soldier skeletal skinning)."
-deliverables = ["Aircrew + 5-role infantry LOD0..3 .glb pack + Family Lineup review_packet.html"]
-acceptance_criteria = ["Passes crew_infantry budgets (<=6k/1.5k pilot, <=1.2k/400/120 infantry, <=4/1 prims, <=2 mats)."]
-
-# --- Phase 5: W5-6 Hero F-16C Block 50 Clickable Cockpit ---
+summary = "Show mobile protection in transit and operation and after damage."
+signature = "Turret motion, sensors, launcher doors and gun clusters."
+inventory = ["SA-15", "SA-19", "ZSU-23-4"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
 
 [[tasks]]
-id = "P-50"
+id = "P-41c"
+phase = 4
+title = "Early warning radars"
+dir = "prototypes/p41c_early_warning_radars"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "sam_iads"
+max_passes = 3
+depends_on_proto = ["P-41"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Represent deployed radar and support modules including damaged geometry."
+signature = "Antenna separation, lattice structure, dish motion and anchoring."
+inventory = ["P-18", "P-19", "P-37"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-41d"
+phase = 4
+title = "NATO missile batteries"
+dir = "prototypes/p41d_nato_missile_batteries"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "sam_iads"
+max_passes = 3
+depends_on_proto = ["P-41"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Map TELs and radar modules against Track A. Include intact and destroyed states."
+signature = "Launcher and antenna profiles, articulation and deployment."
+inventory = ["Patriot", "HAWK", "Roland"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-41e"
+phase = 4
+title = "Gepard"
+dir = "prototypes/p41e_gepard"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "sam_iads"
+max_passes = 3
+depends_on_proto = ["P-41"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Render vehicle and damaged state through the ground spectator camera."
+signature = "Search and tracking radar separation, gun elevation and twin mounts."
+inventory = ["Gepard"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42"
+phase = 4
+title = "NATO tanks"
+dir = "prototypes/p42_ground_armor_artillery"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-42a", "P-41"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Use the NATO running gear kit and thermal and scorch slots."
+signature = "Turret profiles, optics, barrel length, track contact and rear decks."
+inventory = ["M1A1", "M1A2", "Leopard 2A4", "Leopard 2A6"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42b"
+phase = 4
+title = "Pact tanks"
+dir = "prototypes/p42b_pact_tanks"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-42a", "P-41"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Use the Pact running gear kit and thermal and scorch slots."
+signature = "Armor blocks, road wheels, turret castings and sight differences."
+inventory = ["T-80BV", "T-80U", "T-72M1", "T-72B", "T-64B"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42c"
+phase = 4
+title = "NATO infantry carriers"
+dir = "prototypes/p42c_nato_infantry_carriers"
+profile = "batch"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-42"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Verify the chosen operator and year before making shared variants."
+signature = "Track spacing, ramp, turret and weapon fits."
+inventory = ["Bradley", "Marder", "M113"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42d"
+phase = 4
+title = "Pact infantry carriers"
+dir = "prototypes/p42d_pact_infantry_carriers"
+profile = "batch"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-42b"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Fit tracked and wheeled carrier variants."
+signature = "Turret type, access, wheel stations and hull rake."
+inventory = ["BMP-1", "BMP-2", "BTR-70", "BTR-80"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42e"
+phase = 4
+title = "NATO artillery"
+dir = "prototypes/p42e_nato_artillery"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-42"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Show transport and firing configurations."
+signature = "Tube travel, launcher pack elevation and chassis fit."
+inventory = ["M109", "M270"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42f"
+phase = 4
+title = "Pact tube artillery"
+dir = "prototypes/p42f_pact_tube_artillery"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-42b"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Compare gun silhouettes and tracked chassis."
+signature = "Tube length, turret and firing position."
+inventory = ["2S1", "2S3", "2S19"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-42g"
+phase = 4
+title = "Pact rocket artillery"
+dir = "prototypes/p42g_pact_rocket_artillery"
+profile = "focused"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-42a", "P-41"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Use the Pact truck family with moving launch assemblies."
+signature = "Tube layout, elevation, cab and outrigger geometry."
+inventory = ["BM-21", "BM-27"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-43"
+phase = 4
+title = "Static HISM infantry roles"
+dir = "prototypes/p43_aircrew_and_infantry"
+profile = "focused"
+asset_class = "prop"
+quality_tier = "crew_infantry"
+max_passes = 2
+depends_on_proto = ["P-43a", "P-24", "P-25"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Use static poses and period equipment for both factions. Preserve the stricter 1200/400/120 infantry design targets while confirming LOD mapping with Track A."
+signature = "Readable posture, equipment contacts and weapon silhouette. Zero skeletal skinning."
+inventory = ["Rifle", "ATGM", "MANPADS", "Mortar", "JTAC"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+decisions = ["B03"]
+reference_plan = "Track A inventory and variant-specific study sources per ART_DIRECTION.md"
+
+[[tasks]]
+id = "P-17"
+phase = 4
+title = "Production VR benchmark replay"
+dir = "prototypes/p17_production_vr_benchmark_replay"
+profile = "experiment"
+asset_class = "prop"
+quality_tier = "ue5_vr_shootout"
+report = "vr_stress_receipt.json"
+max_passes = 3
+depends_on_proto = ["P-15", "P-16", "P-23", "P-24", "P-25", "P-30", "P-32", "P-33", "P-40", "P-41", "P-42", "P-43"]
+requires_asset_manifest = false
+requires_review_packet = false
+requires_ue5 = true
+ue5_scope = "cpp_ocs_ffi"
+summary = "Repeat the frozen P-15 stereo protocol with production representatives and the packaged path, retaining the original baseline."
+signature = "Compare residency, draws, stereo p95 and distant transitions under equivalent cameras."
+deliverables = ["Updated vr_stress_receipt.json, matched UE captures and recommendation with remaining proxy list."]
+acceptance_criteria = ["Use the P-15 thresholds and disclose workload differences. Report failures as measurements."]
+
+# --- Phase 5 — F-16C Block 50 cockpit assemblies and integration ---
+
+[[tasks]]
+id = "P-50a"
 phase = 5
-title = "F-16C Block 50 (2010 CCIP) Hero Clickable 3D Cockpit"
-dir = "prototypes/p50_f16c_blk50_hero_cockpit"
+title = "F-16C Block 50 Station geometry"
+dir = "prototypes/p50a_f_16c_block_50_station_geometry"
+profile = "signature"
 asset_class = "cockpit"
 quality_tier = "hero_cockpit"
 max_passes = 4
@@ -546,6 +1539,141 @@ requires_asset_manifest = true
 requires_review_packet = true
 requires_ue5 = true
 ue5_scope = "interchange_python_only"
+summary = "Develop the 2010 CCIP cockpit in its installed coordinates. Preserve the P-20 interfaces and prior assemblies. Check the full assigned inventory beyond the automated minimum."
+signature = "ACES II recline, eye point, canopy form and sight lines."
+inventory = ["F-16C Station geometry"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+ref_packs = ["f16c_blk50_full_cockpit"]
+spec_control_ids = ["aces_ii_30deg_ejection_seat_and_bubble_canopy"]
+
+[[tasks]]
+id = "P-50b"
+phase = 5
+title = "F-16C Block 50 Main panel and displays"
+dir = "prototypes/p50b_f_16c_block_50_main_panel_and_displays"
+profile = "signature"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-50a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Develop the 2010 CCIP cockpit in its installed coordinates. Preserve the P-20 interfaces and prior assemblies. Check the full assigned inventory beyond the automated minimum."
+signature = "HUD combiner, ICP, CMFDs and all OSBs, DED, RWR, standby instruments and legends."
+inventory = ["F-16C Main panel and displays"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+ref_packs = ["f16c_blk50_full_cockpit"]
+spec_control_ids = ["icp_aa_mode_btn", "icp_ag_mode_btn", "icp_dcs_dobber", "mfd_left_osb_01", "mfd_right_osb_01", "rwr_handoff_btn"]
+
+[[tasks]]
+id = "P-50c"
+phase = 5
+title = "F-16C Block 50 Left console"
+dir = "prototypes/p50c_f_16c_block_50_left_console"
+profile = "signature"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-50a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Develop the 2010 CCIP cockpit in its installed coordinates. Preserve the P-20 interfaces and prior assemblies. Check the full assigned inventory beyond the automated minimum."
+signature = "F110 throttle travel, landing gear, CMDS, start controls and console layout."
+inventory = ["F-16C Left console"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+ref_packs = ["f16c_blk50_full_cockpit"]
+spec_control_ids = ["throttle_handle", "gear_handle", "cmds_mode_knob", "jfs_start_sw"]
+
+[[tasks]]
+id = "P-50d"
+phase = 5
+title = "F-16C Block 50 Right console"
+dir = "prototypes/p50d_f_16c_block_50_right_console"
+profile = "signature"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-50a"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Develop the 2010 CCIP cockpit in its installed coordinates. Preserve the P-20 interfaces and prior assemblies. Check the full assigned inventory beyond the automated minimum."
+signature = "FSSC sidestick, armrest, SNSR PWR, both hardpoints, FCR, RDR ALT and console fit."
+inventory = ["F-16C Right console"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+ref_packs = ["f16c_blk50_full_cockpit"]
+spec_control_ids = ["sidestick_controller", "snsr_pwr_left_hdpt_sw", "snsr_pwr_fcr_sw"]
+
+[[tasks]]
+id = "P-50e"
+phase = 5
+title = "F-16C Block 50 Pedestals and assembly"
+dir = "prototypes/p50e_f_16c_block_50_pedestals_and_assembly"
+profile = "signature"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-50b", "P-50c", "P-50d"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Develop the 2010 CCIP cockpit in its installed coordinates. Preserve the P-20 interfaces and prior assemblies. Check the full assigned inventory beyond the automated minimum."
+signature = "Armament, pedestals, remaining control inventory, full panel layout, reach and clearance at the design eye."
+inventory = ["F-16C Pedestals and assembly"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+ref_packs = ["f16c_blk50_full_cockpit"]
+spec_control_ids = ["master_arm_sw"]
+
+[[tasks]]
+id = "P-50f"
+phase = 5
+title = "F-16C Block 50 Finishes and lighting"
+dir = "prototypes/p50f_f_16c_block_50_finishes_and_lighting"
+profile = "signature"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-50e"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Develop the 2010 CCIP cockpit in its installed coordinates. Preserve the P-20 interfaces and prior assemblies. Check the full assigned inventory beyond the automated minimum."
+signature = "All displays, one shared lamp atlas, legend readability, wear, night response, airflow UVs and canopy optics."
+inventory = ["F-16C Finishes and lighting"]
+deliverables = ["Per-member manifests, GLBs and generators, UE lineup and locked packet."]
+acceptance_criteria = ["Verify the listed features, variants and states in the category views defined in ART_DIRECTION.md."]
+ref_packs = ["f16c_blk50_full_cockpit"]
+
+[[tasks]]
+id = "P-50"
+phase = 5
+title = "F-16C Block 50 (2010 CCIP) Hero Clickable 3D Cockpit"
+dir = "prototypes/p50_f16c_blk50_hero_cockpit"
+profile = "signature"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-11b", "P-20", "P-50f"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
 summary = "Author the 2010 F-16C Block 50 clickable cockpit (<=250k tris, <=320 prims, <=24 mats, 1 shared emissive lamp atlas, OCS_HUD + MFD_LEFT/RIGHT + DED + RWR + OCS_CANOPY_GLASS bubble canopy, FSSC sidestick & F110 throttle)."
+signature = "Consolidate the production cockpit, verify every binding, display and lighting state against the inventory, and inspect installed in the P-20 bay."
+inventory = ["F-16C complete cockpit"]
 deliverables = ["f16c_blk50_cockpit.glb + headless UE 5.9 parity captures + review_packet.html"]
-acceptance_criteria = ["Passes hero_cockpit check-asset budgets, 1 shared lamp atlas, seamless bubble-canopy airflow UVs, and UE 5.9 parity."]
+acceptance_criteria = ["Passes hero_cockpit check-asset budgets, 1 shared lamp atlas, seamless bubble-canopy airflow UVs, and UE 5.9 inspection.", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE."]
+ref_packs = ["f16c_blk50_full_cockpit"]
+decisions = ["B01", "B02"]

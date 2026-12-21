@@ -27,3 +27,8 @@ jobs:
 
       - name: Verify clean-room firewall, GLB copyright, dual-frustum & Python pipelines
         run: python3 tools/proto/verify_assets_repo.py
+
+      - name: Test Track B selection, review gates and handoffs in a disposable repository
+        run: |
+          python3 -m pip install Pillow
+          python3 tools/proto/test_production.py -v

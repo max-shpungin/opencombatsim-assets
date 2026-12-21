@@ -1,0 +1,188 @@
+"""Track B work selection and evidence checks. Humans and reviewers judge the art.
+
+SPDX-License-Identifier: LGPL-3.0-only
+Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import tomllib
+from pathlib import Path
+
+PROFILES = {
+    "routine": ("Dedicated Astra", "Medium", "Repeat a proven process with an immediate test."),
+    "focused": ("Dedicated Astra", "High", "Resolve one bounded design or integration problem."),
+    "signature": ("Dedicated Astra", "Extra High", "Resolve defining shapes or high-impact interfaces."),
+    "batch": ("Persistent", "High", "Apply an approved kit to a fixed list. Check the master first."),
+    "experiment": ("Dedicated Astra", "Extra High", "Establish a reliable test and interpret the results."),
+}
+LODS = {
+    "hero_cockpit": 1, "hero_airframe": 4, "fleet_airframe": 4, "fleet_rotorcraft": 4,
+    "fleet_ground": 4, "sam_iads": 4, "structure_military": 4, "structure_civilian_kit": 4,
+    "ordnance_prop": 3, "crew_infantry": 4, "foliage_prop": 3, "silhouette_proxy": 2,
+}
+FIDELITY = ("dimensions", "silhouette", "construction", "completeness", "motion", "materials",
+            "texture", "authenticity", "transitions", "presentation")
+
+
+def branch_for(task: dict) -> str:
+    return task.get("branch", "proto/" + task["id"].lower())
+
+
+def queue_errors(queue: dict) -> list[str]:
+    """Require dependencies to precede their consumers. This also rules out cycles."""
+    errors = []
+    seen, branches, dirs = set(), set(), set()
+    for task in queue["tasks"]:
+        tid = task["id"]
+        branch = branch_for(task)
+        if branch in branches or not re.fullmatch(r"proto/[a-z0-9-]+", branch):
+            errors.append(f"{tid}: duplicate or unsafe branch {branch}")
+        if task["dir"] in dirs or not re.fullmatch(r"prototypes/[a-z0-9_]+", task["dir"]):
+            errors.append(f"{tid}: duplicate or unsafe task directory")
+        for dep in task.get("depends_on_proto", []):
+            if dep not in seen:
+                errors.append(f"{tid}: missing or out-of-order dependency {dep}")
+        seen.add(tid)
+        branches.add(branch)
+        dirs.add(task["dir"])
+        if task.get("status") == "done" and task["phase"] == 0:
+            continue
+        if task.get("status") == "done":
+            errors.append(f"{tid}: production completion requires a receipt")
+        if task.get("profile") not in PROFILES:
+            errors.append(f"{tid}: unknown session profile")
+        for key in ("summary", "signature", "deliverables", "acceptance_criteria", "requires_ue5", "ue5_scope"):
+            if not task.get(key):
+                errors.append(f"{tid}: missing {key}")
+        tier = task["quality_tier"]
+        is_asset = tier in LODS
+        if not is_asset and not task.get("report"):
+            errors.append(f"{tid}: missing experiment report path")
+        if task.get("requires_asset_manifest") is not is_asset or task.get("requires_review_packet") is not is_asset:
+            errors.append(f"{tid}: mismatched asset or experiment requirements")
+        limit = 4 if tier == "hero_cockpit" else 3
+        if not 1 <= task.get("max_passes", 0) <= limit:
+            errors.append(f"{tid}: invalid pass limit")
+        if is_asset:
+            members = task.get("inventory", [])
+            if not members or len(set(members)) != len(members):
+                errors.append(f"{tid}: missing or duplicate inventory")
+            if not task.get("ref_packs") and not task.get("reference_plan"):
+                errors.append(f"{tid}: missing reference plan")
+    return errors
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def text_field(record, key):
+    value = record.get(key)
+    require(isinstance(value, str) and value.strip(), f"Missing text for {key}")
+    return value
+
+
+def local_file(root: Path, rel: str) -> Path:
+    require(isinstance(rel, str) and rel and "\\" not in rel, f"Invalid path {rel}")
+    path = (root / rel).resolve()
+    require(path.is_relative_to(root.resolve()) and path.is_file() and path.stat().st_size
+            and "_renders" not in path.parts, f"Missing or unsafe evidence file {rel}")
+    return path
+
+
+def reviewed_file(root, rel, hashes):
+    path = local_file(root, rel)
+    require(hashes.get(rel) == hashlib.sha256(path.read_bytes()).hexdigest(),
+            f"Missing or stale review digest for {rel}")
+    return path
+
+
+def check_manifest(root, rel, task, hashes):
+    path = local_file(root, rel)
+    require(path.name == "asset_manifest.toml", f"Wrong manifest filename {rel}")
+    doc = tomllib.loads(path.read_text(encoding="utf-8"))
+    tier = task["quality_tier"]
+    require(doc.get("quality_tier") == tier and doc.get("asset_class") == task["asset_class"],
+            f"{rel}: expected {tier} and {task['asset_class']}")
+    count = LODS[tier]
+    files = {0: doc["primary_file"]}
+    levels = set()
+    for lod in doc.get("lods", []):
+        level = lod["level"]
+        require(level not in levels and (level != 0 or lod["file"] == files[0]), f"Invalid LOD {level}")
+        levels.add(level)
+        files[level] = lod["file"]
+    require(set(files) == set(range(count)), f"{rel}: expected LOD0 through LOD{count-1}")
+    if count > 1:
+        require(len(doc.get("lod_screen_sizes", [])) == count, f"{rel}: missing screen sizes")
+    for filename in files.values():
+        glb = local_file(path.parent, filename)
+        require(glb.suffix.lower() == ".glb", f"Expected GLB for {filename}")
+        reviewed_file(root, glb.relative_to(root.resolve()).as_posix(), hashes)
+    return path
+
+
+def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
+    """Reject incomplete sign-offs and stale candidates before issuing a success receipt."""
+    from PIL import Image
+
+    review = json.loads(local_file(root, "production_review.json").read_text(encoding="utf-8"))
+    require(isinstance(review, dict) and review.get("task_id") == task["id"], "Review task mismatch")
+    require(review.get("decision") == "accepted", "Candidate has not been accepted")
+    passes = review.get("passes")
+    require(type(passes) is int and 1 <= passes <= task["max_passes"], "Invalid review pass count")
+    for key in ("independent_review", "limitations", "ue_method"):
+        text_field(review, key)
+    if task["quality_tier"].startswith("hero_"):
+        text_field(review, "integration_review")
+    findings = review["findings"]
+    require(isinstance(findings, list), "List findings explicitly")
+    for finding in findings:
+        text_field(finding, "observation")
+        if finding.get("status") == "deferred":
+            require(finding.get("required") is False, "Cannot defer a required finding")
+            for key in ("impact", "owner", "next_action"):
+                text_field(finding, key)
+        else:
+            require(finding.get("status") == "accepted", "Open finding remains")
+            text_field(finding, "evidence")
+    hashes = review["sha256"]
+    require(isinstance(hashes, dict), "Expected evidence hashes")
+    shots = review["ue_captures"]
+    require(isinstance(shots, list) and "evidence/ue5.png" in shots, "Missing primary UE capture")
+    for rel in shots:
+        with Image.open(reviewed_file(root, rel, hashes)) as png:
+            require(png.format == "PNG" and png.convert("L").getcolors(1) is None,
+                    f"Expected a nonblank Unreal PNG for {rel}")
+    for texture in root.rglob("*.ktx2"):
+        if "_renders" not in texture.parts:
+            reviewed_file(root, texture.relative_to(root).as_posix(), hashes)
+    if not task["requires_asset_manifest"]:
+        text_field(review, "result")
+        report = json.loads(local_file(root, task["report"]).read_text(encoding="utf-8"))
+        for key in ("inputs", "settings", "measurements"):
+            require(isinstance(report, dict) and isinstance(report.get(key), dict) and report[key],
+                    f"Missing experiment {key}")
+        return review, []
+    local_file(root, "SOURCES.md")
+    for key in FIDELITY:
+        text_field(review["checks"], key)
+    members = review["members"]
+    require(isinstance(members, dict) and set(members) == set(task["inventory"]), "Inventory mismatch")
+    manifests = []
+    for name, member in members.items():
+        text_field(member, "observation")
+        paths = member["manifests"]
+        require(isinstance(paths, list) and paths, f"No manifest for {name}")
+        for rel in paths:
+            manifests.append(check_manifest(root, rel, task, hashes))
+    require(len(manifests) == len(set(manifests)), "Each variant needs its own manifest")
+    require((root / "asset_manifest.toml").resolve() in manifests, "Missing primary manifest")
+    require(set(manifests) == {p.resolve() for p in root.rglob("asset_manifest.toml") if "_renders" not in p.parts},
+            "Unreviewed variant manifest")
+    return review, manifests

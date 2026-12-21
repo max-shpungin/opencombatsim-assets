@@ -15,6 +15,8 @@ import tomllib
 from pathlib import Path
 from urllib.parse import urlparse
 
+from production import queue_errors
+
 GATE_1D_TOKENS = (
     "Max Shpungin & OpenCombatSim Contributors",
     "CC BY-SA 4.0",
@@ -52,7 +54,7 @@ VALID_TIERS = {
     "hero_cockpit", "hero_airframe", "fleet_airframe", "fleet_rotorcraft", "fleet_ground",
     "sam_iads", "structure_military", "structure_civilian_kit", "ordnance_prop",
     "crew_infantry", "foliage_prop", "silhouette_proxy", "ue5_scenery_slice",
-    "ue5_vr_shootout", "ue5_runtime_gltf",
+    "ue5_vr_shootout", "ue5_runtime_gltf", "ue5_inspection",
 }
 
 FORBIDDEN_TRACKED_RE = re.compile(r"^(reference_docs/|reference_repos/|.*\.(?:uasset|umap|blend1)$|.*/_renders/)")
@@ -302,6 +304,7 @@ def main() -> int:
         if REF_LEAK_RE.search(raw_q):
             errors.append("[Queue] queue.toml leaks local reference_docs/ path")
         qdoc = tomllib.loads(raw_q)
+        errors.extend(queue_errors(qdoc))
         tasks = qdoc.get("tasks") or []
         task_count = len(tasks)
         seen_ids: set[str] = set()

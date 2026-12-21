@@ -5,18 +5,16 @@
 
 ---
 
-## 1. Contract-Driven Astra Autonomy
+## 1. Track B operating agreement
 
-1. **Outcome + Engine-Interface Briefs**: Every `queue.toml` entry specifies *what* the player or spectator experiences and the exact engine interface contract (`quality_tier`, `LOD0..3` budgets, `OCS_*` materials, `ocs_control_id` / `ocs_part` / `PilotSocket_*` / `ISM` sockets) — never micromanaging internal Blender lofting or helper-script decomposition.
-2. **Locked Shared Review Harness (`tools/asset_review/` is `READ_ONLY`)**:
-   - *"Only the `.glb`/`.ktx2`/`.wav` ships."*
-   - Asset tasks MUST **never** modify `tools/asset_review/build_review_packet.py` or ship bespoke per-task viewer HTML/JS workarounds. If an asset renders wrong in WebGL2 or headless UE 5.9, fix the `.glb` geometry, winding, UVs, `+Y` tangent-space normals, ORM packing, or control pivots.
-3. **Read-Only Firewall on `proto/<id>` Branches**:
-   - **Writable**: `prototypes/<id>_<slug>/**`, `prototypes/browser_harness/**`, `prototypes/ue5_harness/**`, `tools/blender/**`, `assets/prototypes/**`.
-   - **STRICTLY READ-ONLY**: `tools/asset_review/**`, `tools/proto/**`, `AGENTS.md`, `queue.toml`, `LICENSE`, `LICENSE-CODE`, `README.md`, `.gitignore`, `reference_docs/**`, `reference_repos/**`.
-   - `tools/proto/finish_task.py` enforces this firewall automatically on every `proto/<id>` commit.
+Max directs the product and the look. Gemini leads Track A architecture, campaign priorities, IDs, budgets and integration. Astra leads Track B art, references, geometry, surfacing, visual QA and UE inspection. Choose the best reproducible modeling method, including an original hand-authored cage or a replacement sculpt. Escalate consequential choices with a recommendation in ordinary language. Routine artistic decisions belong to Astra.
 
----
+**Start the next Track B slice** means execute one ready queue entry in this repository. **Resume P-…** means continue the existing branch and checkpoint. **Status** means inspect only. Never claim a slice during discussion, status or governance work. No further prompt from Gemini is needed.
+
+- Read [ART_DIRECTION.md](ART_DIRECTION.md), [ASSET_CONTRACTS.md](ASSET_CONTRACTS.md), [DECISIONS.md](DECISIONS.md) and the selected [queue.toml](queue.toml) entry. Also read relevant Track A replies and prerequisite receipts. Phase numbers organize the roadmap. Dependencies and file order govern selection.
+- **What should I run next?** Follow [SESSION_GUIDE.md](SESSION_GUIDE.md). Use `python tools/proto/start_next_task.py --dry-run --no-fetch --advice` for a read-only recommendation. Give one line with the task, mode, effort and reason. Include the next recommendation in each handoff. Never escalate effort just because a job takes time.
+- **UE 5.9 is the visual authority.** Use Blender to iterate and Unreal to judge the player experience. Spend zero asset-production time developing browser features. The locked WebGL packet is a secondary portability check. Compare scale, geometry, orientation, material assignments, UVs and controls. Differences in exposure, reflections or lighting alone never justify changing a shipping asset. Reproduce a suspected export fault in the source or UE before correcting it. Log browser-only issues once and move on. No custom viewers, HTML workarounds, browser tuning or repeated unrelated capture sweeps.
+- **Production firewall on `proto/*`**. Write only the selected task directory, `prototypes/ue5_harness/**`, `tools/blender/**` and `assets/prototypes/**`. Shared changes must serve the claim. Everything else is read-only, including `tools/asset_review/**`, `prototypes/browser_harness/**`, `tools/proto/**`, governance, queue, licenses, README, references and the sibling repo. Never alter a gate to pass a task. Handle governance on main separately. Never push, merge into main or change Track A pins without authorization.
 
 ## 2. Clean-Room & Licensing Firewall (Non-Negotiable)
 
@@ -54,22 +52,18 @@ All non-hero exteriors omit *clickable `40 cm` cockpit interiors*, **never** clo
 
 | Tier | Max Passes | Pass Structure |
 | :--- | :-: | :--- |
-| `hero_cockpit` | **`4`** | (1) Shell & ergonomics -> (2) Primary controls & instruments -> (3) Markings, wear & 1 shared lamp atlas -> (4) Draw-call coalesce, `KTX2` & UE 5.9 parity. |
-| `hero_airframe` | **`3`** | (1) Station loft, canopy & cockpit bay -> (2) `ocs_part` gear/doors/surfaces, panels & weathering -> (3) `LOD0..3`, `ISM` store sockets & UE 5.9 parity. |
-| Family / Scenery / Early UE5 Packs | **`2–3`** | Shared sub-kit / atlas first -> variant assembly + `LOD0..3` -> Family Lineup scale-grid & UE 5.9 parity. |
+| `hero_cockpit` | **`4`** | Shell and ergonomics → controls and instruments → markings, wear and lamp atlas → optimization and UE acceptance. |
+| `hero_airframe` | **`3`** | Shape, canopy and cockpit bay → moving parts, panels and finishes → LODs, store sockets and UE acceptance. |
+| Family / Scenery / Early UE5 Packs | **`2–3`** | Shared kit and atlas → variants and applicable LODs → scale lineup and UE acceptance. |
 
-- **Hard Stopping Rule**: Stop immediately once: (a) `ocs-runner check-asset` passes cleanly against `quality_tier`, (b) headless UE 5.9 capture matches WebGL2 concavity/materials/scale, and (c) close `1.5–8 m` spectator cameras + `50 m / 300 m / 2 km` LOD distance presets read crisply. Never spend extra passes on sub-millimeter unseen fasteners or detail below `< 50 mm` hardware shadow-culling thresholds.
+- A pass is a coherent review milestone. Local modeling iterations and focused corrections fit inside it. Use the queue limit. For refinements preserve accepted work, concentrate on the requested changes, and reserve a final check. For experiments use setup, measurement and independent interpretation.
+- Stop when the scope, fidelity, engine contract and required evidence pass. Do not chase invisible detail or incidental preview changes. At the limit, record any unmet requirement and checkpoint it. Never turn a failed or missing check into a completed receipt.
 
----
+## 5. One-slice session loop
 
-## 5. Mandatory Session Loop
-
-1. `python tools/proto/start_next_task.py` (reads root `queue.toml`, checks `ref_packs` & UE 5.9 via `tools/proto/ue5_env.py`, checks out `proto/<id>`).
-2. Read `SPEC_SHEET.toml` + `CONTROL_INVENTORY.md` and inspect all `views/*` images before modeling.
-3. Build reproducibly via `blender -b --factory-startup --python-exit-code 1 -P <script>.py` using `tools/blender/ocs_mil_std/` and `tools/blender/ocs_loft/`.
-4. Validate against sibling `opencombatsim`:
-   `..\ocs-local\target\release\ocs-runner.exe check-asset --manifest prototypes/<id>_<slug>/asset_manifest.toml`
-5. Generate locked strict-CSP review packet (embedding headless UE 5.9 shots when `requires_ue5 = true`):
-   `python tools/asset_review/build_review_packet.py --manifest prototypes/<id>_<slug>/asset_manifest.toml --out prototypes/<id>_<slug>/review_packet.html`
-6. Record receipt & commit:
-   `python tools/proto/finish_task.py --id <P-XX> --summary "<concise plain-English summary>"`
+1. Inspect `git status -sb` and `python tools/proto/start_next_task.py --dry-run --json`. Check for work in progress before claiming. Resume the matching branch in place, including uncommitted work. Never discard or reset a branch. For new work start from clean current main and run `python tools/proto/start_next_task.py` (optional `--id P-…`). If the previous slice has a completed receipt, return to main first. Do not silently switch away from unfinished work.
+2. Read the brief, previous limitations and reference plan. Inspect the assigned SPEC_SHEET.toml, CONTROL_INVENTORY.md and every staged view. Where no pack exists, establish the source record required in ART_DIRECTION before modeling. Identify signature features and protect approved datums. Resolve local issues directly. Route interface conflicts using DECISIONS.
+3. Build assets reproducibly with `blender -b --factory-startup --python-exit-code 1 -P <script>.py`, using the shared ocs_mil_std and ocs_loft libraries as applicable. Inspect the largest visual risk early. Use focused checks until integrated, then check the exported candidate in UE. For UE experiments run the specified measurements instead.
+4. **Independent review is required for production slices.** Assign a fresh read-only reviewer a bounded set of references and frozen candidate views without your conclusions. For hero assemblies assign a separate integration reviewer. Split oversized review sets by signature feature. Experiments need an independent methods/result check. If a reviewer is unavailable, retain an unverified checkpoint. See ART_DIRECTION for the scope, retest and stop rules.
+5. Follow ASSET_CONTRACTS for validation, locked packet where required, and `production_review.json`. Run `python tools/proto/finish_task.py --id <ID> --summary "<plain English>" --dry-run`, then repeat without `--dry-run` to commit locally. For a partial slice leave `CHECKPOINT.md` in the task directory with branch, candidate, completed pass, unresolved items, next action and any Track A decision. Never issue a success receipt for an incomplete asset.
+6. Give Max a short visual review. Lead with the UE views or measurement, what changed, remaining limitations, and any decision he actually needs to make. Distinguish editor, packaged and physical headset results. Stop after this slice.
