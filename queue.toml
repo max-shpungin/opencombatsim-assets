@@ -163,7 +163,7 @@ ue5_scope = "interchange_python_only"
 summary = "Coalesce Pass-6 f5f_2seat.glb to <=320 prims & <=24 mats (1 shared emissive lamp atlas), author OCS_CANOPY_GLASS fore-to-aft airflow UVs, pack KTX2 (BC7/BC5), and remodel the earmarked OTTO B-8 stick grip per P11_REFINEMENT.md."
 deliverables = [
   "f5f_2seat.glb (<=250k tris, <=320 prims, <=24 mats, 1 shared lamp atlas, OCS_CANOPY_GLASS airflow UVs, KTX2)",
-  "Remodeled OTTO B-8 stick grip matching owner study proportions in _renders/owner_refs/abaec65/otto-b8/",
+  "Remodeled OTTO B-8 stick grip matching owner study proportions in prototypes/p11_f5f_rear_station_assembled_2seat/_renders/owner_refs/abaec65/otto-b8/",
   "Headless UE 5.9 Interchange parity captures (Pilot & WSO eyes) + review_packet.html",
 ]
 acceptance_criteria = [
