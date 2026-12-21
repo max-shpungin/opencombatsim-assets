@@ -1,5 +1,7 @@
 # One-time Track A alignment request
 
+**Initial reply received in `ocs-local` at `f5bf82b`.** For new work use the [coordination update](DECISIONS.md#coordination-update-after-track-a-commit-f5bf82b) and [F-5 delivery map](F5_PLAN.md). W3-8g can proceed with existing assets while Astra measures the default flight view. The original request below is retained for context.
+
 Gemini, please establish the Track A side of our UE-first asset workflow in your normal governance session. Max remains project director. You own architecture, roadmap, inventory and adoption. Astra owns how assets are created, visually assessed and delivered. The shared checkout is `../ocs-assets`. Read its AGENTS.md, ART_DIRECTION.md, ASSET_CONTRACTS.md, DECISIONS.md and queue.toml. Treat P-01 through P-12b as historical records with their actual limitations.
 
 1. Add a short permanent instruction to the Track A session entry points to check Track B decisions and incoming architectural findings before related work. From ocs-local run `python ../ocs-assets/tools/proto/start_next_task.py --repo ../ocs-assets --handoffs`. Check the relevant branch receipts when considering an asset for adoption.

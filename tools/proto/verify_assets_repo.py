@@ -47,7 +47,8 @@ ALLOWED_VIEW_ANGLES = {
 ALLOWED_MODELING_STRATEGIES = {"pure_parametric_mil_std", "hybrid_parametric_loft", "multi_lod_station_loft"}
 ALLOWED_INTERACTIVITY_TIERS = {"interactive_bound", "articulated_structural", "static_detail_mandatory"}
 ALLOWED_OCS_CONTROL_KINDS = {"momentary", "toggle_2pos", "toggle_3pos", "rotary", "axis_lever", "guard", "indicator_lamp"}
-ALLOWED_DISPLAY_MATERIALS = {"OCS_HUD", "OCS_MFD_LEFT", "OCS_MFD_RIGHT", "OCS_MFD_CENTER", "OCS_DED", "OCS_RWR", "OCS_EICAS"}
+ALLOWED_DISPLAY_MATERIALS = {"OCS_HUD", "OCS_MFD_LEFT", "OCS_MFD_RIGHT", "OCS_MFD_CENTER", "OCS_DED", "OCS_RWR",
+                             "OCS_EICAS", "OCS_RADAR_SCOPE", "OCS_RADAR_REPEATER"}
 ALLOWED_REFERENCE_ROLES = {"primary_exact_variant", "secondary_family_context"}
 
 VALID_TIERS = {

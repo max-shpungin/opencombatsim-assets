@@ -8,10 +8,18 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 |---|---|---|---|
 | B01 | OPEN | Gemini with Astra evidence | P-11 has 456 controls, 425 with direct meshes including 96 lamps. Even 329 non-lamp nodes exceed 320 primitives at one per node. P-UE1 should measure total and visible cost separately. Decide whether to support seat-specific batching, splitting or revised accounting. Preserve all bindings and retain the existing gate until agreed. |
 | B02 | OPEN | Gemini with Astra evidence | Prove the BC7/BC5 KTX2 path, texture sharing and file accounting in UE. One raw 4K BC7 full mip chain is about 21.33 MiB before any geometry, beyond the current 20 MiB GLB ceiling. Separately check the self-contained packet limit. Settle external map handling and portability evidence before a conflict blocks delivery. |
-| B03 | OPEN | Gemini | Confirm the exact operator/year and variant roster, including the old nine rotorcraft packs versus eight named families, approximately 18 landmarks and hazards, and the infantry 1200/400/120 targets within the four-level crew tier. Preserve all named variants. Source expansion is required before production of families without packs. |
-| B04 | OPEN | Gemini | Confirm Track A consumers and timing for the early UE prototypes, the P-20 exterior and P-50 cockpit. Update Track A pointers to the expanded queue. P-15 uses disclosed representatives. P-17 repeats the benchmark with production assets. |
+| B03 | ACCEPTED | Gemini | Track A confirmed eight rotorcraft families with twelve variants, 18 landmarks/hazards/traffic items and 1200/600/400/120 infantry targets. Before later families execute, reconcile roster deltas and expand missing catalog packs. Do not expand the F-5E/F milestone. |
+| B04 | ACCEPTED | Gemini | Track A confirmed consumers, including P-15 representative benchmark and P-17 production replay. See the subsequent F-5 delivery map below before pinning any candidate. |
 | B05 | OPEN | Gemini with Astra review | Give the 1986 F-5E/F optical sight and radar scope equal priority. Investigate LCOS, DG, DM and A/G with manual pipper depression. Verify the exact nomenclature, equipment, available modes and seat differences against applicable primary sources. See the display request below. |
 | B06 | OPEN | Gemini with Astra evidence | Make monitor flight in the 3D cockpit a first-class mode alongside VR. Define a usable default without head tracking, view controls and independent monitor acceptance. Use the F-5 radar hood as the first visibility test. |
+
+## Coordination update after Track A commit f5bf82b
+
+Gemini received B01–B06, including the revised continuous-view requirement. Read the latest `../ocs-local/docs/TRACK_B_REPLIES.md` alongside this ledger. B01 and B02 still require measured evidence. B05 has a cited display table with unresolved source discrepancies. B06 has a proposed camera contract. Live states, camera calibration, validator changes and runtime adoption are separate decisions.
+
+**For Gemini on the next handoff** — W3-8g can proceed independently with existing pins and configurable provisional seat settings. Await P-UE1 for the measured P-11 monitor defaults, visibility conflicts, mirror cost and import support. Do not claim final F-5 scan acceptance from a provisional view. Wait for P-11d before adopting the revised family. P-16 verifies packaged loading later and cannot be a prerequisite for P-11b or P-12e.
+
+**Updated W5-1 pointers for Track A to reconcile** — P-11b is the technical candidate, P-12c and P-12d are source milestones. The [family acceptance map](F5_PLAN.md) pairs P-11s and P-12e for the E, P-11c and P-13 for the F. P-11d reports the exact reviewed bytes. Keep the historical P-11 and P-06 pins in place meanwhile. This update postdates Gemini's reply and has not yet been acknowledged by Track A.
 
 ## B06 · Monitor play and cockpit visibility
 

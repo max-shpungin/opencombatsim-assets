@@ -26,7 +26,7 @@ for _p in (str(THIS_DIR), str(BLENDER_TOOLS_DIR)):
         sys.path.insert(0, _p)
 
 from ocs_mil_std.controls import VALID_OCS_SOUND_PROFILES
-from production import branch_for, check_review
+from production import branch_for, check_family_candidates, check_review
 from start_next_task import main_ref
 from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
 
@@ -628,6 +628,11 @@ def main() -> int:
     active_writable = (task_prefix, *SHARED_WRITABLE_PREFIXES)
     prereq_dirs = tuple(sorted(resolve_transitive_prereq_dirs(queue, tid)))
     branch_writable = (*active_writable, *prereq_dirs)
+    # Prerequisite merges can bring shared code. Review-only work must leave it untouched.
+    if task.get("stage") in {"audit", "acceptance"}:
+        active_writable = (task_prefix,)
+    elif task.get("stage") == "baseline":
+        active_writable = (task_prefix, "prototypes/ue5_harness/")
 
     # 1. Enforce positive writable allowlist + Read-Only Firewall (no renames bypass)
     committed, working = collect_touched_paths(repo, base_ref)
@@ -637,8 +642,7 @@ def main() -> int:
     )
     if violations:
         print(
-            "ERROR: Read-Only Firewall violation! Codex prototype branches may ONLY write inside "
-            f"`{task_prefix}` and shared prototype/tooling paths ({', '.join(SHARED_WRITABLE_PREFIXES)}):",
+            f"ERROR: Read-Only Firewall violation! Writable paths for {tid}: {', '.join(active_writable)}",
             file=sys.stderr,
         )
         for v in violations:
@@ -662,6 +666,8 @@ def main() -> int:
     # 2. Check the reviewed candidate and validate every member through the sibling SDK.
     try:
         review, manifests = check_review(task_dir, task)
+        if task.get("stage") == "acceptance":
+            check_family_candidates(repo, queue, task)
     except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
         print(f"ERROR: Incomplete production review for {tid}: {exc}", file=sys.stderr)
         return 4
@@ -735,6 +741,7 @@ def main() -> int:
     receipt = {
         "schema_version": 2,
         "production_review": review,
+        "delivery_stage": task.get("stage", "asset" if manifests else "experiment"),
         "task_id": tid,
         "title": task["title"],
         "asset_class": task.get("asset_class"),
@@ -755,6 +762,7 @@ def main() -> int:
         f"# Prototype Completion Receipt — {tid}: {task['title']}",
         "",
         "- **Status**: `completed`",
+        f"- **Delivery stage**: `{receipt['delivery_stage']}`",
         f"- **Branch**: `{current_branch}` (base `main` @ `{base_sha}`)",
         f"- **Completed (UTC)**: `{completed_utc}`",
         f"- **Asset Class**: `{task.get('asset_class')}`",

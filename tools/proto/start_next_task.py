@@ -60,6 +60,7 @@ def completed_receipt(repo: Path, ref: str, task: dict) -> bool:
         return False
     return (isinstance(data, dict) and data.get("status") == "completed"
             and str(data.get("task_id")).casefold() == task["id"].casefold()
+            and ("stage" not in task or data.get("delivery_stage") == task["stage"])
             and isinstance(data.get("production_review"), dict)
             and data["production_review"].get("decision") == "accepted")
 
@@ -399,7 +400,8 @@ def main() -> int:
         "status": "RESUME" if resume else ("DRY_RUN" if args.dry_run else "CLAIMED"),
         "advice": advice,
         "contract": task,
-        "guides": ["ART_DIRECTION.md", "ASSET_CONTRACTS.md", "SESSION_GUIDE.md", "DECISIONS.md"],
+        "guides": ["ART_DIRECTION.md", "ASSET_CONTRACTS.md", "SESSION_GUIDE.md", "DECISIONS.md"]
+                  + (["F5_PLAN.md"] if task.get("stage") else []),
         "id": task["id"],
         "title": task["title"],
         "branch": branch,
@@ -436,7 +438,10 @@ def main() -> int:
         print(advice)
         print(f"Contract:   {task['quality_tier']}, up to {task['max_passes']} passes")
         print(f"Signature:  {task['signature']}")
-        for key in ("inventory", "reference_plan", "owner_study", "decisions"):
+        if task.get("stage"):
+            print(f"Read F5_PLAN.md for the {task['stage']} handoff and limits.")
+        for key in ("inventory", "reference_plan", "owner_study", "decisions", "report", "measurements",
+                    "seat_count", "required_display_materials"):
             if key in task:
                 print(f"{key}: {task[key]}")
         print(f"Class:      {brief['asset_class']}")

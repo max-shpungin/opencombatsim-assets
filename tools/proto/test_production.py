@@ -20,7 +20,7 @@ from PIL import Image
 
 import finish_task
 import start_next_task as start
-from production import FIDELITY, branch_for, check_review, queue_errors
+from production import FIDELITY, branch_for, check_family_candidates, check_review, queue_errors
 
 
 def digest(data):
@@ -49,8 +49,84 @@ class TestProduction(unittest.TestCase):
         tasks = {task["id"]: task for task in queue["tasks"]}
         self.assertEqual(branch_for(tasks["P-12c"]), "proto/p-12c-production")
         self.assertIn("P-UE1", tasks["P-11b"]["depends_on_proto"])
+        for audit in ("P-11a", "P-12-audit"):
+            self.assertEqual(tasks[audit]["depends_on_proto"], ["P-UE1"])
+            for followup in ("P-11b", "P-12c"):
+                self.assertIn(audit, tasks[followup]["depends_on_proto"])
+        self.assertNotIn("P-11b", tasks["P-12c"]["depends_on_proto"])
+        candidates = {"P-11s", "P-11c", "P-12e", "P-13"}
+        self.assertEqual(set(tasks["P-11d"]["depends_on_proto"]), candidates)
+        self.assertEqual({tid for tid, t in tasks.items() if t.get("stage") == "candidate"}, candidates)
+        for followup in ("P-14", "P-20", "P-43a"):
+            self.assertIn("P-11d", tasks[followup]["depends_on_proto"])
         tasks["P-11b"]["depends_on_proto"].append("P-11b")
         self.assertTrue(queue_errors(queue))
+
+    def test_measurement_and_acceptance_are_distinct(self):
+        root = self.root
+        task = dict(id="P-Test", max_passes=2, requires_asset_manifest=False, stage="baseline",
+                    quality_tier="ue5_inspection", report="run.json", measurements=["monitor"])
+        review = sample_record(root)
+        review["result"] = "Hood obstructs the scope"
+        report = dict(inputs={"fixture": True}, settings={"test": True}, measurements={"other": 1})
+
+        def inspect():
+            (root / "production_review.json").write_text(json.dumps(review), encoding="utf-8")
+            (root / "run.json").write_text(json.dumps(report), encoding="utf-8")
+            return check_review(root, task)
+
+        with self.assertRaisesRegex(ValueError, "monitor"):
+            inspect()
+        report["measurements"]["monitor"] = {"verdict": "fail"}
+        with self.assertRaisesRegex(ValueError, "TRACK_A"):
+            inspect()
+        (root / "TRACK_A.md").write_text(review["result"], encoding="utf-8")
+        self.assertEqual(inspect()[1], [])
+        task.update(stage="source")
+        (root / "preview.glb").write_bytes(b"draft")
+        with self.assertRaisesRegex(ValueError, "intermediate"):
+            inspect()
+        (root / "_renders").mkdir()
+        (root / "preview.glb").rename(root / "_renders/preview.glb")
+        self.assertEqual(inspect()[1], [])
+        task.update(stage="acceptance", measurements=["F-5E", "F-5F", "monitor"])
+        report["measurements"].update({"F-5E": {"verdict": "pass"}, "F-5F": {"verdict": "fail"}})
+        with self.assertRaisesRegex(ValueError, "integration_review"):
+            inspect()
+        review["integration_review"] = "Test"
+        with self.assertRaisesRegex(ValueError, "F-5F"):
+            inspect()
+        report["measurements"]["F-5F"]["verdict"] = "pass"
+        with self.assertRaisesRegex(ValueError, "monitor"):
+            inspect()
+        report["measurements"]["monitor"]["verdict"] = "pass"
+        self.assertEqual(inspect()[1], [])
+
+    def test_station_specific_cockpit_contract(self):
+        root = self.root
+        task = dict(id="P-Test", max_passes=2, requires_asset_manifest=True, quality_tier="hero_cockpit",
+                    asset_class="cockpit", inventory=["tandem"], seat_count=2,
+                    required_display_materials=["OCS_HUD", "OCS_RADAR_SCOPE", "OCS_RADAR_REPEATER"])
+        review = sample_record(root)
+        (root / "SOURCES.md").write_text("Fixture", encoding="utf-8")
+        (root / "test.glb").write_bytes(b"test")
+        review["sha256"]["test.glb"] = digest(b"test")
+        review.update(checks={k: "Fixture" for k in FIDELITY}, integration_review="Fixture",
+                      members={"tandem": dict(observation="Fixture", manifests=["asset_manifest.toml"])})
+        (root / "production_review.json").write_text(json.dumps(review), encoding="utf-8")
+
+        def inspect(seats, displays):
+            (root / "asset_manifest.toml").write_text(
+                'asset_class="cockpit"\nquality_tier="hero_cockpit"\nprimary_file="test.glb"\n'
+                f'seat_count={seats}\nrequired_display_materials={json.dumps(displays)}\n', encoding="utf-8")
+            return check_review(root, task)
+
+        displays = task["required_display_materials"]
+        with self.assertRaisesRegex(ValueError, "seat count"):
+            inspect(1, displays)
+        with self.assertRaisesRegex(ValueError, "display materials"):
+            inspect(2, displays[:-1])
+        self.assertTrue(inspect(2, displays)[1])
 
     def test_review_requires_frozen_member_evidence(self):
         root = self.root
@@ -83,9 +159,15 @@ class TestProduction(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Inventory"):
             inspect()
         task["inventory"].pop()
+        task.update(stage="candidate", dir=".")
+        receipt = dict(task_id=task["id"], status="completed", delivery_stage="candidate",
+                       production_review=review, manifest_validated=True)
+        (root / "RECEIPT.json").write_text(json.dumps(receipt), encoding="utf-8")
+        family = {"depends_on_proto": [task["id"]]}
+        check_family_candidates(root, {"tasks": [task]}, family)
         (root / "model.glb").write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "stale"):
-            inspect()
+            check_family_candidates(root, {"tasks": [task]}, family)
 
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True, stderr=subprocess.STDOUT).strip()
@@ -113,6 +195,8 @@ dir="prototypes/ptest"
 profile="experiment"
 asset_class="prop"
 quality_tier="ue5_inspection"
+stage="baseline"
+measurements=["monitor"]
 requires_asset_manifest=false
 requires_review_packet=false
 requires_ue5=true
@@ -146,11 +230,14 @@ acceptance_criteria=["Test"]
         (root / "production_review.json").write_text(json.dumps(review), encoding="utf-8")
         (root / "test.json").write_text('{"fixture":true}', encoding="utf-8")
         self.assertIn("Missing experiment inputs", self.call(finish_task, *args, code=4))
-        report = dict(inputs={"fixture": True}, settings={"test": True}, measurements={"test_count": 1})
+        report = dict(inputs={"fixture": True}, settings={"test": True}, measurements={"monitor": {"test_count": 1}})
         (root / "test.json").write_text(json.dumps(report), encoding="utf-8")
         self.assertIn("accepted", self.call(finish_task, *args, "--dry-run"))
         self.assertFalse((root / "RECEIPT.json").exists())
         self.assertIn("COMPLETED", self.call(finish_task, *args))
+        task = tomllib.loads((self.root / "queue.toml").read_text(encoding="utf-8"))["tasks"][0]
+        self.assertTrue(start.completed_receipt(self.root, "HEAD", task))
+        self.assertFalse(start.completed_receipt(self.root, "HEAD", dict(task, stage="candidate")))
         self.git("switch", "main")
         self.assertIn("QUEUE_IDLE", self.call(start, "--advice"))
 

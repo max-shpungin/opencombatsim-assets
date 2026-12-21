@@ -60,6 +60,13 @@ def queue_errors(queue: dict) -> list[str]:
                 errors.append(f"{tid}: missing {key}")
         tier = task["quality_tier"]
         is_asset = tier in LODS
+        stage = task.get("stage")
+        if stage is not None:
+            allowed = {"technical", "candidate"} if is_asset else {"baseline", "audit", "source", "acceptance"}
+            if stage not in allowed:
+                errors.append(f"{tid}: invalid delivery stage for {tier}")
+            if not is_asset and not task.get("measurements"):
+                errors.append(f"{tid}: missing required measurements")
         if not is_asset and not task.get("report"):
             errors.append(f"{tid}: missing experiment report path")
         if task.get("requires_asset_manifest") is not is_asset or task.get("requires_review_packet") is not is_asset:
@@ -109,6 +116,11 @@ def check_manifest(root, rel, task, hashes):
     tier = task["quality_tier"]
     require(doc.get("quality_tier") == tier and doc.get("asset_class") == task["asset_class"],
             f"{rel}: expected {tier} and {task['asset_class']}")
+    if "seat_count" in task:
+        require(doc.get("seat_count") == task["seat_count"], f"{rel}: incorrect seat count")
+        displays = doc.get("required_display_materials", [])
+        require(isinstance(displays, list) and sorted(displays) == sorted(task["required_display_materials"]),
+                f"{rel}: incorrect display materials for {task['id']}")
     count = LODS[tier]
     files = {0: doc["primary_file"]}
     levels = set()
@@ -138,7 +150,8 @@ def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
     require(type(passes) is int and 1 <= passes <= task["max_passes"], "Invalid review pass count")
     for key in ("independent_review", "limitations", "ue_method"):
         text_field(review, key)
-    if task["quality_tier"].startswith("hero_"):
+    stage = task.get("stage")
+    if task["quality_tier"].startswith("hero_") or stage == "acceptance":
         text_field(review, "integration_review")
     findings = review["findings"]
     require(isinstance(findings, list), "List findings explicitly")
@@ -168,6 +181,18 @@ def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
         for key in ("inputs", "settings", "measurements"):
             require(isinstance(report, dict) and isinstance(report.get(key), dict) and report[key],
                     f"Missing experiment {key}")
+        for topic in task.get("measurements", []):
+            value = report["measurements"].get(topic)
+            require(isinstance(value, dict) and value, f"Missing measurement record for {topic}")
+            if stage == "acceptance":
+                require(value.get("verdict") == "pass", f"{topic} has not passed family acceptance")
+        if stage in {"baseline", "acceptance"}:
+            local_file(root, "TRACK_A.md")
+        if stage == "source":
+            for path in root.rglob("*"):
+                if "_renders" not in path.parts and path.is_file():
+                    require(path.suffix.lower() != ".glb" and path.name not in {"asset_manifest.toml", "review_packet.html"},
+                            f"Keep intermediate exports in _renders until candidate delivery: {path.name}")
         return review, []
     local_file(root, "SOURCES.md")
     for key in FIDELITY:
@@ -186,3 +211,17 @@ def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
     require(set(manifests) == {p.resolve() for p in root.rglob("asset_manifest.toml") if "_renders" not in p.parts},
             "Unreviewed variant manifest")
     return review, manifests
+
+
+def check_family_candidates(repo: Path, queue: dict, task: dict) -> None:
+    """Recheck each merged asset against the review in its own completed receipt."""
+    tasks = {item["id"]: item for item in queue["tasks"]}
+    for tid in task["depends_on_proto"]:
+        candidate = tasks[tid]
+        root = repo / candidate["dir"]
+        receipt = json.loads(local_file(root, "RECEIPT.json").read_text(encoding="utf-8"))
+        require(candidate.get("stage") == receipt.get("delivery_stage") == "candidate"
+                and receipt.get("task_id") == tid and receipt.get("status") == "completed"
+                and receipt.get("manifest_validated") is True, f"{tid}: expected a validated candidate")
+        review, manifests = check_review(root, candidate)
+        require(manifests and review == receipt.get("production_review"), f"{tid}: candidate review changed")

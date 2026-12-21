@@ -14,6 +14,10 @@ Read this with [AGENTS](AGENTS.md), [art direction](ART_DIRECTION.md), the selec
 
 ## Candidate and evidence
 
+For F-5 rows the queue's `stage` and [F5_PLAN.md](F5_PLAN.md) define exactly what a receipt accepts. Baseline, audit, source and acceptance rows use the UE report format. Supply each named `measurements` entry and retain the cited UE frames. Only candidate rows enter the family selection. The technical cockpit still requires the full manifest checks. No stage changes the Rust ceilings.
+
+Use a nonempty JSON object per named measurement. Include `TRACK_A.md` for the baseline and family review. A baseline may report a measured failure. Family acceptance requires an `integration_review` and a `"verdict": "pass"` in every required measurement, including both aircraft and the monitor test. The finisher rechecks the four candidate reviews and file digests against their receipts. Cockpit manifests must match the queue's `seat_count` and `required_display_materials`.
+
 All paths below are relative to the selected task directory. Keep only a small reproducible set of original UE images in `evidence/`. Store private reference studies and larger intermediate sweeps under ignored `_renders/`. Document camera presets or a rerun command. Confirm a clean import of this export and freeze the file digests before review. Changed inputs require affected checks to run again.
 
 1. **Production assets** require `SOURCES.md`, root `asset_manifest.toml`, any further `<member>/asset_manifest.toml`, candidate GLBs, maps and source. Cite source IDs and the exact geometry, control or configuration each supports. Run `..\ocs-local\target\release\ocs-runner.exe check-asset --manifest <path>` on **each** manifest. The finisher repeats these checks.

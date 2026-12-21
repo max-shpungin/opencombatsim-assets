@@ -4,6 +4,8 @@ Clean-room procedural 3D glTF 2.0 (`.glb`), `KTX2` PBR (`BC7`/`BC5`), and `48 kH
 
 ## Starting an art session
 
+Our [first milestone](F5_PLAN.md) is the 1986 F-5E and F-5F. The first session measures the aircraft we already have in Unreal. Gemini can work on controls, camera and audio in parallel.
+
 Open this project in Astra and ask **“What should I run next?”** for the recommended task, session mode and reasoning effort. To begin, say **“Start the next Track B slice.”** To continue existing work, say **“Resume P-…”** with its ID. You can give feedback in ordinary language or with a screenshot.
 
 [Session and effort guide](SESSION_GUIDE.md) · [Art direction](ART_DIRECTION.md) · [Engine and review contracts](ASSET_CONTRACTS.md) · [Decisions](DECISIONS.md) · [One-time Gemini handoff](GEMINI_HANDOFF.md)
