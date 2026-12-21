@@ -64,7 +64,11 @@ def legends(g):
     t.seat(12.5,4,5.6)
     rail = np.hypot(np.maximum(abs(t.x+5)-10,0),t.z+3+tan(radians(16))*(t.x+5))
     t.ao *= 1-.31*np.exp(-np.maximum(rail-4,0)/1.22)
-    t.color[(abs(rail-4.46)<.19)&(abs(t.x+5)<12)&(np.sin(t.x*3+t.z*.5)>.38)] = (164,163,152)
+    glide=np.clip(1.-np.abs(rail-4.36)/.64,0,1)
+    polish=glide*np.clip(1.-((t.x+5)/10.4)**2,0,1)
+    t.color+=np.rint(19*polish)[...,None]
+    t.roughness-=.021*np.round(4*polish)
+    t.metal+=.053*np.round(4*polish)
     brake = np.maximum(abs(t.x+4)-13.1,abs(t.z-17.3)-6.3)
     t.ao *= 1-.42*np.exp(-np.maximum(brake,0)/1.04)
     # The two fine lines point at different controls. Keep them separate
@@ -72,6 +76,33 @@ def legends(g):
     t.mask[(t.x>5.48)&(t.x<7.31)&(abs(t.z-6.35)<.22)] = 1
     t.mask[(t.x>18.1)&(t.x<20.56)&(abs(t.z+4.06-.61*(t.x-18.1))<.244)] = 1
     t.bake(ink=(241,239,224),grain=.8)
+    # Use the empty strip *beside* the gear lamp knurl. The cast
+    # saddle sees the pad of the hooked index finger at the pull.
+    t=g.SADDLE=g.Tile(1984,592,64,112,2.92,g.LIGHT,.46,.07)
+    palm=np.maximum(0.,1-((t.x-.7)/5.7)**2-(t.z/12.)**2)
+    t.roughness=.46-.148*palm
+    t.color-=np.rint(9*palm)[...,None]
+    t.relief-=.018*palm
+    t.bake(grain=0.)
+    # Two further unused lanes between the old gate and scale carry
+    # the outside flange and the four darker slot shoulders. Longitudinal
+    # pitch is 2.5/mm. Unfold the narrow edges at higher transverse pitch.
+    t=g.RETURN=g.Tile(1600,1152,64,896,2.5,(37,40,43),.51,.055)
+    shell=t.x<0
+    crest=np.where(shell,-6.,6.)
+    d=t.x-crest
+    arc=np.clip(1-((t.z+9)/138)**2,0.,1.)
+    # Fine burnish on the groove shoulders, narrow rim on the painted
+    # outer cheek. Only two short handling marks reach the primer.
+    shine=np.clip(1.-abs(d)/np.where(shell,1.56,3.4),0.,1.)*(.48+.47*arc)
+    strike=np.clip(1.-((d+.72)/.68)**2-((t.z+38.)/5.5)**2,0.,1.)
+    strike+=np.clip(1.-((d+.48)/.84)**2-((t.z-28.)/8.4)**2,0.,1.)
+    primer=(.42*strike*shell)[...,None]
+    t.color+=np.rint(shine*np.where(shell,91.,46.))[...,None]
+    t.color+=(np.array((165,151,88))-t.color)*primer
+    t.roughness=.51-.208*shine
+    t.metal=.079+.475*shine
+    t.bake(grain=0.)
 
 
 def axial(g,parent,name,profile,a,b,mat,basis=None,smooth=False):
@@ -224,6 +255,24 @@ def quadrant(g,root):
                 v = shell.data.vertices[shell.data.loops[j].vertex_index].co / MM
                 row = source[shell.data.loops[j].vertex_index]//n
                 shell.data.uv_layers.active.data[j].uv = g.SCALE.uv(v.x-57.5,distance[row])
+        elif f.index<len(columns):
+            # Keep the return, the horizontal paint and the vertical
+            # slot walls in separate regions. Don't stretch a wear patch
+            # over the exposed side or around the whole circumference.
+            i=columns[f.index]
+            flank=(i in (0,n-2))
+            raised=(abs(profile[i][1]-profile[i+1][1]-1.41)<.001 or
+                    abs(profile[i][1]-profile[i+1][1]+1.41)<.001)
+            if not (flank or raised):
+                continue
+            f.material_index=bands.index(d)
+            for j in f.loop_indices:
+                k=source[shell.data.loops[j].vertex_index]
+                row=k//n
+                assert abs(distance[row])<172
+                u=(-6. if flank else 6.)+(-3.6 if k%n==i else 3.6)
+                v=distance[row] if i%2 else -distance[row]
+                shell.data.uv_layers.active.data[j].uv=g.RETURN.uv(u,v)
     shell.data.update()
     if shell.data.polygons[0].normal.y>0:
         shell.data.flip_normals()
@@ -330,8 +379,17 @@ def stem(g,power,side,rear):
     width = 14.5 if side=='l' else 12
     section = [(15,-1),(16.6,2.25),(19.7,2.8),(24.2,1.81),(28.2,1.3),(31,2.8),
                (32.5,1.35),(32.68,-1.2),(30.4,-2.65),(21,-3.5),(16,-3.1)]
-    stations(g,lift,'Finger saddle',[[(s*width,23+(y-23)*k,z*k-.6*s*s)
+    saddle=stations(g,lift,'Finger saddle',[[(s*width,23+(y-23)*k,z*k-.6*s*s)
               for y,z in section] for s,k in ((-1,.6),(-.93,.94),(-.82,1),(.81,1),(.93,.95),(1,.59))],g.CAST)
+    mesh=saddle.data
+    mesh.materials.append(g.INK)
+    for f in mesh.polygons:
+        if abs(f.normal.z)>.72 and f.center.z>MM:
+            f.material_index=1
+            for j in f.loop_indices:
+                v=mesh.vertices[mesh.loops[j].vertex_index].co/MM
+                mesh.uv_layers.active.data[j].uv=g.SADDLE.uv(v.y-24.1,v.x)
+    assert sum(f.material_index for f in mesh.polygons)>4
     return lever
 
 
@@ -476,8 +534,13 @@ def milled_contact(g,parent,name,profile,frame,mat):
         faces.append(list(range(offset,len(points))))
     part=g.mesh_part(parent,name,g.ZERO,points,faces,mat)
     mesh=part.data
+    mesh.materials.append(g.GRAPHITE if cuts==9 else g.DARK)
     for f in mesh.polygons:
         f.use_smooth=f.index>=n and len(f.vertices)<=4
+        # Only the tiny flats at the top of each flute polish through.
+        # Keep a continuous black-oxide fillet and the cutter's runout.
+        if 2<=f.index<n-2 and (f.index-2)%6==2:
+            f.material_index=1
     mesh.set_sharp_from_angle(angle=.89)
     tris=[t.vertices[:] for t in mesh.loop_triangles]
     surface=BVHTree.FromPolygons(points,tris,all_triangles=True)
@@ -554,7 +617,7 @@ def slider(g,lever,rear):
     # flutes, leaving the complete UP and FXD legend at both end stops.
     rings = [[TRACK@Vector((3+(x-3)*k*depth,y*k,z)) for x,y in profile]
              for z,k,depth in ((-4.11,.818,.42),(-3.29,1,.56),(2.95,1,.91),(3.98,.76,.91))]
-    milled_contact(g,node,'Fluted thumb contact',rings,TRACK.col[2],g.GRAPHITE)
+    milled_contact(g,node,'Fluted thumb contact',rings,TRACK.col[2],g.DARK)
 
 
 def mic_cage(g,lever,rear):

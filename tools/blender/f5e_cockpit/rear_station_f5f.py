@@ -8,6 +8,7 @@ from . import DESIGN_EYE_REAR_M, MAIN_PANEL_Y_M
 from . import front_consoles_pedestal as deck
 from . import avionics as f2
 from . import front_main_panel as main
+from . import f2_gauges
 from . import tub_canopy_pedals as tub
 from .tub_canopy_pedals import Batch, BLACK
 from .b8_stick import build_b8_stick
@@ -55,7 +56,8 @@ def rear_panel(front, emit=False):
     for i,(kind,a) in enumerate([('AOA',(127,)),('Standby',()),('VSI',(-87,)),('Accel',(-46,-101))]):
         p.gauge(kind,-192+66*i,-363,*a)
     p.gauge('Clock',7,-204,54,-61)
-    p.gauge('Trim',-89,-132,-79,od=37.5)
+    kind,_,x,z,_,od = f2_gauges.cases(1)[0]
+    p.gauge(kind,x,z,od=od)
     from . import annunciators as lamps
     # Seat the 66 mm case directly on the -93 mm land of the raised
     # shoe in enclosure.aft_brow. A taller riser blocks the sightline
@@ -66,14 +68,8 @@ def rear_panel(front, emit=False):
     for x in (-143,134):
         lamps.fire(p,x,-134,True)
     lamps.master(p,-36,-134,True)
-    for i,side in enumerate(('_L','_R')):
-        for j,(kind,a) in enumerate((('RPM',3),('EGT',89),('Nozzle',10))):
-            p.gauge(kind,261+66*i,-238-j*63,a+i*2,side=side,od=60.3)
-    for x in (228,294,360):
-        for z in (-206.5,-269.5,-332.5,-395):
-            p.screw(x,z,0,2.65)
-    # The five-sided door plate follows the angled shoulder. Preserve
-    # space between the indicator, top stud at 228 and upper RPM pair.
+    f2_gauges.install(p, 1)
+    # The door plate follows the angled shoulder above the RPM pair.
     aux = p.part('AuxIntakeDoors')
     aux.solid([(215,-202),(310,-202),(310,-188),(234,-156),
                (219,-151),(215,-154)],0,5.5,'flat')
@@ -82,15 +78,6 @@ def rear_panel(front, emit=False):
     p.label(aux,'AUX|INTAKE|DOORS',275,-190,36,19,5.6,3.97)
     for x,z in [(224,-164),(301,-194)]:
         p.screw(x,z,5.5,2.45)
-    # Fig 1-20. Lower vertical carrier starts 18 mm aft of the upper face.
-    start = len(p.parts)
-    for i,(kind,a) in enumerate((('FuelFlow',(33,60)),('FuelQty',(72,58)),('Oil',(169,191)))):
-        p.gauge(kind,191+62*i,-434,*a,od=57.53)
-    for sign in (-1,1):
-        p.gauge('Hydraulic',130+sign*20,-468,117,side=str(sign),od=37.5)
-    for part in p.parts[start:]:
-        x,z,d = part.pivot
-        part.pivot = (x,z,d+13)
 
 
 class InstructorAtlas(deck.Atlas):

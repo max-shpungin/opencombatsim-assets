@@ -4,20 +4,20 @@
   "title": "Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)",
   "asset_class": "cockpit",
   "branch": "proto/p-11",
-  "base_main_sha": "5af8b3f",
-  "completed_utc": "2026-12-20T13:44:19+00:00",
+  "base_main_sha": "6df7a32",
+  "completed_utc": "2026-12-21T09:34:28+00:00",
   "status": "completed",
   "manifest_validated": true,
   "review_packet_path": "prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html",
-  "review_packet_bytes": 19360503,
-  "summary": "Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and instrument panels. Verified 456 bindings, 59 needles, 5,220 clearance poses, the offline viewer and UE import. Full aft-left stick fit and J85 case sizes remain open.",
+  "review_packet_bytes": 19136671,
+  "summary": "Pass 5 refits the engine instruments within the fixed panels and updates native materials, lighting response, optics and covered geometry. Both stations passed the asset and UE 5.9 import checks. The exact GLB is in the offline review. See the register for remaining clearance, lighting, geometry budget and headset work ahead of independent acceptance.",
   "owner_notes": "",
   "validator_summary": {
     "asset_id": "f5f_2seat",
     "asset_class": "cockpit",
     "display_name": "F-5F Tiger II - F-2 tandem cockpit",
     "primary_file": "f5f_2seat.glb",
-    "file_bytes": 14478352,
+    "file_bytes": 14415148,
     "copyright_ok": true,
     "gltf": {
       "displays": {
@@ -4999,7 +4999,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "cabin_press_guard",
           "seat_id": 0,
           "primitive_index": 0,
@@ -6079,7 +6079,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "rear_comm_nav_override_guard",
           "seat_id": 1,
           "primitive_index": 0,
@@ -6979,7 +6979,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "front_anti_g_dust_cap",
           "seat_id": 0,
           "primitive_index": 0,
@@ -7039,7 +7039,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "front_ejection_handgrip_l",
           "seat_id": 0,
           "primitive_index": 0,
@@ -7099,7 +7099,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "front_ejection_handgrip_r",
           "seat_id": 0,
           "primitive_index": 0,
@@ -7189,7 +7189,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "front_hbu_release",
           "seat_id": 0,
           "primitive_index": 0,
@@ -7249,7 +7249,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "front_shoulder_harness_lock",
           "seat_id": 0,
           "primitive_index": 0,
@@ -7283,7 +7283,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 17361
+          "triangle_count": 16838
         },
         {
           "name": "anti_g_dust_cap_Rear",
@@ -7309,7 +7309,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "rear_anti_g_dust_cap",
           "seat_id": 1,
           "primitive_index": 0,
@@ -7369,7 +7369,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "rear_ejection_handgrip_l",
           "seat_id": 1,
           "primitive_index": 0,
@@ -7429,7 +7429,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "rear_ejection_handgrip_r",
           "seat_id": 1,
           "primitive_index": 0,
@@ -7519,7 +7519,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "rear_hbu_release",
           "seat_id": 1,
           "primitive_index": 0,
@@ -7579,7 +7579,7 @@
             1.0,
             1.0
           ],
-          "material_name": "Northrop | Improved seat",
+          "material_name": "Northrop | Improved seat | Sheet",
           "control_id": "rear_shoulder_harness_lock",
           "seat_id": 1,
           "primitive_index": 0,
@@ -7613,7 +7613,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 16802
+          "triangle_count": 16279
         },
         {
           "name": "emer_all_jett_btn",
@@ -8059,7 +8059,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rear_accelerometer_reset",
           "seat_id": 1,
           "primitive_index": 0,
@@ -8209,7 +8209,7 @@
             0.084,
             1.0
           ],
-          "material_name": "Parkerized steel",
+          "material_name": "Parkerized steel | Shell",
           "control_id": "rear_altimeter_mode_sw",
           "seat_id": 1,
           "primitive_index": 0,
@@ -8234,9 +8234,9 @@
             1.0
           ],
           "color_rgba": [
-            0.68,
-            0.44,
-            0.012,
+            0.0668,
+            0.0464,
+            0.01002,
             1.0
           ],
           "material_name": "AOA_Fast_Lens_red.001",
@@ -8264,9 +8264,9 @@
             1.0
           ],
           "color_rgba": [
-            0.025,
-            0.3,
-            0.067,
+            0.011125,
+            0.0345,
+            0.014695,
             1.0
           ],
           "material_name": "AOA_Onspeed_Lens_amber.001",
@@ -8294,9 +8294,9 @@
             1.0
           ],
           "color_rgba": [
-            0.6,
-            0.025,
-            0.008,
+            0.06,
+            0.011125,
+            0.00968,
             1.0
           ],
           "material_name": "AOA_Slow_Lens_green.001",
@@ -8449,7 +8449,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -8509,7 +8509,7 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
+          "material_name": "FS_31136_INSIGNIA_RED | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -8749,7 +8749,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -8783,7 +8783,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2
+          "triangle_count": 5
         },
         {
           "name": "Rear_Dial_AuxDoors",
@@ -9049,7 +9049,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -9109,7 +9109,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -9263,7 +9263,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2
+          "triangle_count": 5
         },
         {
           "name": "Rear_Dial_HSI_range_flag",
@@ -9469,11 +9469,11 @@
             0.015,
             1.0
           ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
+          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 68
+          "triangle_count": 80
         },
         {
           "name": "Rear_Dial_Standby_Aircraft",
@@ -9499,7 +9499,7 @@
             0.059,
             1.0
           ],
-          "material_name": "Blue black anodized edges",
+          "material_name": "Blue black anodized edges | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
@@ -9529,11 +9529,11 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "F-2 flight miniature | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 12
+          "triangle_count": 18
         },
         {
           "name": "Rear_Dial_Standby_Ball",
@@ -9589,7 +9589,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -9623,7 +9623,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2
+          "triangle_count": 5
         },
         {
           "name": "Rear_Chute_Guide_1_1",
@@ -9919,7 +9919,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "rear_drag_chute_release",
           "seat_id": 1,
           "primitive_index": 0,
@@ -10609,7 +10609,7 @@
             0.022,
             1.0
           ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
+          "material_name": "CAST_GRIP_WRINKLE_BLACK | Shell",
           "control_id": "rear_master_caution_btn",
           "seat_id": 1,
           "primitive_index": 0,
@@ -10639,7 +10639,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10669,7 +10669,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10699,11 +10699,41 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
           "triangle_count": 32
+        },
+        {
+          "name": "Rear_Needle_Airspeed_0",
+          "translation": [
+            -0.158,
+            -0.197,
+            0.0057799816
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 26
         },
         {
           "name": "Rear_Needle_Airspeed_0",
@@ -10729,11 +10759,41 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 48
+          "primitive_index": 1,
+          "triangle_count": 58
+        },
+        {
+          "name": "Rear_Needle_Airspeed_0",
+          "translation": [
+            -0.158,
+            -0.197,
+            0.0057799816
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK | Shell",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 8
         },
         {
           "name": "Rear_Needle_Altimeter_0",
@@ -10759,7 +10819,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10789,7 +10849,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10819,7 +10879,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10849,7 +10909,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10879,7 +10939,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10888,7 +10948,7 @@
         {
           "name": "Rear_Needle_EGT_L_0",
           "translation": [
-            0.261,
+            0.266,
             -0.301,
             0.005379975
           ],
@@ -10909,7 +10969,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10918,7 +10978,7 @@
         {
           "name": "Rear_Needle_EGT_R_0",
           "translation": [
-            0.327,
+            0.322,
             -0.301,
             0.005379975
           ],
@@ -10939,7 +10999,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -10978,7 +11038,7 @@
         {
           "name": "Rear_Needle_FuelFlow_0",
           "translation": [
-            0.191,
+            0.196,
             -0.434,
             0.018379986
           ],
@@ -10999,7 +11059,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11038,7 +11098,7 @@
         {
           "name": "Rear_Needle_FuelFlow_1",
           "translation": [
-            0.191,
+            0.196,
             -0.434,
             0.018949986
           ],
@@ -11059,7 +11119,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11119,7 +11179,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11179,7 +11239,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11188,7 +11248,7 @@
         {
           "name": "Rear_Needle_Hydraulic1_0",
           "translation": [
-            0.15,
+            0.151,
             -0.468,
             0.018379986
           ],
@@ -11209,7 +11269,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11218,7 +11278,7 @@
         {
           "name": "Rear_Needle_Hydraulic_1_0",
           "translation": [
-            0.11,
+            0.109,
             -0.468,
             0.018379986
           ],
@@ -11239,7 +11299,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11248,8 +11308,8 @@
         {
           "name": "Rear_Needle_Nozzle_L_0",
           "translation": [
-            0.261,
-            -0.364,
+            0.266,
+            -0.358,
             0.005379975
           ],
           "rotation": [
@@ -11269,7 +11329,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11278,8 +11338,8 @@
         {
           "name": "Rear_Needle_Nozzle_R_0",
           "translation": [
-            0.327,
-            -0.364,
+            0.322,
+            -0.358,
             0.005379975
           ],
           "rotation": [
@@ -11299,7 +11359,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11338,7 +11398,7 @@
         {
           "name": "Rear_Needle_Oil_0",
           "translation": [
-            0.315,
+            0.31,
             -0.434,
             0.018379986
           ],
@@ -11359,7 +11419,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11398,7 +11458,7 @@
         {
           "name": "Rear_Needle_Oil_1",
           "translation": [
-            0.315,
+            0.31,
             -0.434,
             0.018949986
           ],
@@ -11419,7 +11479,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11428,8 +11488,8 @@
         {
           "name": "Rear_Needle_RPM_L_0",
           "translation": [
-            0.261,
-            -0.238,
+            0.266,
+            -0.244,
             0.005980015
           ],
           "rotation": [
@@ -11449,7 +11509,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11458,8 +11518,8 @@
         {
           "name": "Rear_Needle_RPM_L_units",
           "translation": [
-            0.2522826,
-            -0.22756,
+            0.25841153,
+            -0.234912,
             0.0052700043
           ],
           "rotation": [
@@ -11479,7 +11539,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11488,8 +11548,8 @@
         {
           "name": "Rear_Needle_RPM_R_0",
           "translation": [
-            0.327,
-            -0.238,
+            0.322,
+            -0.244,
             0.005980015
           ],
           "rotation": [
@@ -11509,7 +11569,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11518,8 +11578,8 @@
         {
           "name": "Rear_Needle_RPM_R_units",
           "translation": [
-            0.3182826,
-            -0.22756,
+            0.31441152,
+            -0.234912,
             0.0052700043
           ],
           "rotation": [
@@ -11539,7 +11599,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -11569,11 +11629,11 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 25
         },
         {
           "name": "Rear_Needle_VSI_0",
@@ -11599,7 +11659,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -12349,7 +12409,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "accelerometer_reset",
           "seat_id": 0,
           "primitive_index": 0,
@@ -12379,7 +12439,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "adi_fast_erect_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -12529,7 +12589,7 @@
             0.084,
             1.0
           ],
-          "material_name": "Parkerized steel",
+          "material_name": "Parkerized steel | Shell",
           "control_id": "altimeter_mode_sw",
           "seat_id": 0,
           "primitive_index": 0,
@@ -12554,9 +12614,9 @@
             1.0
           ],
           "color_rgba": [
-            0.68,
-            0.44,
-            0.012,
+            0.0668,
+            0.0464,
+            0.01002,
             1.0
           ],
           "material_name": "AOA_Fast_Lens_red",
@@ -12584,9 +12644,9 @@
             1.0
           ],
           "color_rgba": [
-            0.025,
-            0.3,
-            0.067,
+            0.011125,
+            0.0345,
+            0.014695,
             1.0
           ],
           "material_name": "AOA_Onspeed_Lens_amber",
@@ -12614,9 +12674,9 @@
             1.0
           ],
           "color_rgba": [
-            0.6,
-            0.025,
-            0.008,
+            0.06,
+            0.011125,
+            0.00968,
             1.0
           ],
           "material_name": "AOA_Slow_Lens_green",
@@ -12769,7 +12829,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -12829,7 +12889,7 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
+          "material_name": "FS_31136_INSIGNIA_RED | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -13099,7 +13159,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -13133,7 +13193,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2
+          "triangle_count": 5
         },
         {
           "name": "Dial_AuxDoors",
@@ -13309,7 +13369,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E engraved instrument artwork",
+          "material_name": "F-2 mechanical inscriptions",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -13519,7 +13579,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E engraved instrument artwork",
+          "material_name": "F-2 mechanical inscriptions",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -13549,7 +13609,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E engraved instrument artwork",
+          "material_name": "F-2 mechanical inscriptions",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -13579,7 +13639,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -13639,7 +13699,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -13793,7 +13853,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2
+          "triangle_count": 5
         },
         {
           "name": "Dial_HSI_range_flag",
@@ -14089,11 +14149,11 @@
             0.015,
             1.0
           ],
-          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK",
+          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 68
+          "triangle_count": 80
         },
         {
           "name": "Dial_Standby_Aircraft",
@@ -14119,7 +14179,7 @@
             0.059,
             1.0
           ],
-          "material_name": "Blue black anodized edges",
+          "material_name": "Blue black anodized edges | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
@@ -14149,11 +14209,11 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "F-2 flight miniature | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 12
+          "triangle_count": 18
         },
         {
           "name": "Dial_Standby_Ball",
@@ -14209,7 +14269,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -14243,7 +14303,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 2
+          "triangle_count": 5
         },
         {
           "name": "Chute_Guide_1_1",
@@ -14539,7 +14599,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "drag_chute_release",
           "seat_id": 0,
           "primitive_index": 0,
@@ -15169,7 +15229,7 @@
             0.022,
             1.0
           ],
-          "material_name": "CAST_GRIP_WRINKLE_BLACK",
+          "material_name": "CAST_GRIP_WRINKLE_BLACK | Shell",
           "control_id": "master_caution_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -15199,7 +15259,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15229,7 +15289,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15259,11 +15319,41 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
           "triangle_count": 32
+        },
+        {
+          "name": "Needle_Airspeed_0",
+          "translation": [
+            -0.217,
+            -0.197,
+            0.0057799816
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 26
         },
         {
           "name": "Needle_Airspeed_0",
@@ -15289,11 +15379,41 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 0,
-          "triangle_count": 48
+          "primitive_index": 1,
+          "triangle_count": 58
+        },
+        {
+          "name": "Needle_Airspeed_0",
+          "translation": [
+            -0.217,
+            -0.197,
+            0.0057799816
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.012,
+            0.013,
+            0.015,
+            1.0
+          ],
+          "material_name": "FS_37038_INSIGNIA_FLAT_BLACK | Shell",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 8
         },
         {
           "name": "Needle_Altimeter_0",
@@ -15319,7 +15439,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15349,7 +15469,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15358,8 +15478,8 @@
         {
           "name": "Needle_Cabin_0",
           "translation": [
-            0.357,
-            -0.366,
+            0.352,
+            -0.363,
             0.005379975
           ],
           "rotation": [
@@ -15379,7 +15499,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15409,7 +15529,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15439,7 +15559,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15469,7 +15589,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15478,8 +15598,8 @@
         {
           "name": "Needle_EGT_L_0",
           "translation": [
-            0.237,
-            -0.25,
+            0.242,
+            -0.251,
             0.005379975
           ],
           "rotation": [
@@ -15499,7 +15619,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15509,7 +15629,7 @@
           "name": "Needle_EGT_R_0",
           "translation": [
             0.297,
-            -0.25,
+            -0.251,
             0.005379975
           ],
           "rotation": [
@@ -15529,7 +15649,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15568,8 +15688,8 @@
         {
           "name": "Needle_FuelFlow_0",
           "translation": [
-            0.237,
-            -0.366,
+            0.242,
+            -0.363,
             0.005379975
           ],
           "rotation": [
@@ -15589,7 +15709,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15628,8 +15748,8 @@
         {
           "name": "Needle_FuelFlow_1",
           "translation": [
-            0.237,
-            -0.366,
+            0.242,
+            -0.363,
             0.005949974
           ],
           "rotation": [
@@ -15649,7 +15769,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15689,7 +15809,7 @@
           "name": "Needle_FuelQty_0",
           "translation": [
             0.297,
-            -0.366,
+            -0.363,
             0.005379975
           ],
           "rotation": [
@@ -15709,7 +15829,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15749,7 +15869,7 @@
           "name": "Needle_FuelQty_1",
           "translation": [
             0.297,
-            -0.366,
+            -0.363,
             0.005949974
           ],
           "rotation": [
@@ -15769,7 +15889,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15778,7 +15898,7 @@
         {
           "name": "Needle_Hydraulic_L_0",
           "translation": [
-            0.237,
+            0.246,
             -0.1425,
             0.005379975
           ],
@@ -15799,7 +15919,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15808,7 +15928,7 @@
         {
           "name": "Needle_Hydraulic_R_0",
           "translation": [
-            0.297,
+            0.288,
             -0.1425,
             0.005379975
           ],
@@ -15829,7 +15949,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15838,8 +15958,8 @@
         {
           "name": "Needle_Nozzle_L_0",
           "translation": [
-            0.237,
-            -0.308,
+            0.242,
+            -0.307,
             0.005379975
           ],
           "rotation": [
@@ -15859,7 +15979,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15869,7 +15989,7 @@
           "name": "Needle_Nozzle_R_0",
           "translation": [
             0.297,
-            -0.308,
+            -0.307,
             0.005379975
           ],
           "rotation": [
@@ -15889,7 +16009,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15928,8 +16048,8 @@
         {
           "name": "Needle_Oil_0",
           "translation": [
-            0.357,
-            -0.308,
+            0.352,
+            -0.307,
             0.005379975
           ],
           "rotation": [
@@ -15949,7 +16069,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -15988,8 +16108,8 @@
         {
           "name": "Needle_Oil_1",
           "translation": [
-            0.357,
-            -0.308,
+            0.352,
+            -0.307,
             0.005949974
           ],
           "rotation": [
@@ -16009,7 +16129,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -16018,8 +16138,8 @@
         {
           "name": "Needle_RPM_L_0",
           "translation": [
-            0.237,
-            -0.192,
+            0.242,
+            -0.195,
             0.005980015
           ],
           "rotation": [
@@ -16039,7 +16159,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -16048,8 +16168,8 @@
         {
           "name": "Needle_RPM_L_units",
           "translation": [
-            0.2288337,
-            -0.18222,
+            0.23441152,
+            -0.185912,
             0.0052700043
           ],
           "rotation": [
@@ -16069,7 +16189,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -16079,7 +16199,7 @@
           "name": "Needle_RPM_R_0",
           "translation": [
             0.297,
-            -0.192,
+            -0.195,
             0.005980015
           ],
           "rotation": [
@@ -16099,7 +16219,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -16108,8 +16228,8 @@
         {
           "name": "Needle_RPM_R_units",
           "translation": [
-            0.2888337,
-            -0.18222,
+            0.28941151,
+            -0.185912,
             0.0052700043
           ],
           "rotation": [
@@ -16129,7 +16249,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -16159,11 +16279,11 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 32
+          "triangle_count": 25
         },
         {
           "name": "Needle_VSI_0",
@@ -16189,7 +16309,7 @@
             0.776,
             1.0
           ],
-          "material_name": "FS_37875_INSIGNIA_WHITE",
+          "material_name": "FS_37875_INSIGNIA_WHITE | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -16279,7 +16399,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "panel_bit_test_sw",
           "seat_id": 0,
           "primitive_index": 0,
@@ -16309,7 +16429,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "sight_panel_light_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17029,7 +17149,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_handoff_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17119,7 +17239,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_launch_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17179,7 +17299,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_low_alt_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17239,7 +17359,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_mode_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17299,7 +17419,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_pwr_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17359,7 +17479,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_search_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17419,7 +17539,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_sep_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17479,7 +17599,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_sys_test_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17539,7 +17659,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_t_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17599,7 +17719,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rwr_unknown_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17629,7 +17749,7 @@
             0.084,
             1.0
           ],
-          "material_name": "Parkerized steel",
+          "material_name": "Parkerized steel | Shell",
           "control_id": "sight_camera_f_stop",
           "seat_id": 0,
           "primitive_index": 0,
@@ -17839,7 +17959,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E engraved instrument artwork",
+          "material_name": "F-2 mechanical inscriptions",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -18199,7 +18319,7 @@
             0.002,
             1.0
           ],
-          "material_name": "Deep slots",
+          "material_name": "Deep slots | Shell",
           "control_id": "flap_lever",
           "seat_id": 0,
           "primitive_index": 0,
@@ -18259,7 +18379,7 @@
             0.462,
             1.0
           ],
-          "material_name": "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
+          "material_name": "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM | Shell",
           "control_id": "flap_lever",
           "seat_id": 0,
           "primitive_index": 2,
@@ -18349,7 +18469,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "flap_position_indicator",
           "seat_id": 0,
           "primitive_index": 2,
@@ -18379,7 +18499,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "flare_jettison_guard",
           "seat_id": 0,
           "primitive_index": 0,
@@ -18529,7 +18649,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "fuel_auto_balance_pull_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -18649,7 +18769,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "fuel_shutoff_l_guard",
           "seat_id": 0,
           "primitive_index": 0,
@@ -18679,7 +18799,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "rear_fuel_shutoff_l_guard",
           "seat_id": 1,
           "primitive_index": 0,
@@ -18769,7 +18889,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "fuel_shutoff_r_guard",
           "seat_id": 0,
           "primitive_index": 0,
@@ -18799,7 +18919,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "rear_fuel_shutoff_r_guard",
           "seat_id": 1,
           "primitive_index": 0,
@@ -19099,7 +19219,7 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
+          "material_name": "FS_31136_INSIGNIA_RED | Shell",
           "control_id": "gear_downlock_override",
           "seat_id": 0,
           "primitive_index": 0,
@@ -19129,7 +19249,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "gear_flap_warning_silence",
           "seat_id": 0,
           "primitive_index": 0,
@@ -19279,7 +19399,7 @@
             0.041,
             1.0
           ],
-          "material_name": "Black oxide steel",
+          "material_name": "Black oxide steel | Shell",
           "control_id": "gear_handle",
           "seat_id": 0,
           "primitive_index": 3,
@@ -19759,7 +19879,7 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "iff_digit_wheel_1",
           "seat_id": 0,
           "primitive_index": 0,
@@ -19789,7 +19909,7 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "iff_digit_wheel_2",
           "seat_id": 0,
           "primitive_index": 0,
@@ -19819,7 +19939,7 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "iff_digit_wheel_3",
           "seat_id": 0,
           "primitive_index": 0,
@@ -19849,7 +19969,7 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "iff_digit_wheel_4",
           "seat_id": 0,
           "primitive_index": 0,
@@ -19879,7 +19999,7 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "iff_digit_wheel_5",
           "seat_id": 0,
           "primitive_index": 0,
@@ -19909,7 +20029,7 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "iff_digit_wheel_6",
           "seat_id": 0,
           "primitive_index": 0,
@@ -20273,7 +20393,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 413
+          "triangle_count": 324
         },
         {
           "name": "Instructor_Fittings",
@@ -20333,7 +20453,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 310
+          "triangle_count": 384
         },
         {
           "name": "Instructor_Fittings",
@@ -20423,7 +20543,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 4776
+          "triangle_count": 4640
         },
         {
           "name": "Instructor_Fittings",
@@ -20453,7 +20573,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 6,
-          "triangle_count": 2060
+          "triangle_count": 1806
         },
         {
           "name": "Instructor_Fittings",
@@ -20539,11 +20659,11 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "F-2 flight miniature",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 9,
-          "triangle_count": 12
+          "triangle_count": 18
         },
         {
           "name": "Instructor_Fittings",
@@ -20594,9 +20714,9 @@
             1.0
           ],
           "color_rgba": [
-            0.6,
-            0.025,
-            0.008,
+            0.209,
+            0.03075,
+            0.02548,
             0.27
           ],
           "material_name": "AOA dome red",
@@ -20624,9 +20744,9 @@
             1.0
           ],
           "color_rgba": [
-            0.025,
-            0.3,
-            0.067,
+            0.03075,
+            0.116,
+            0.04377,
             0.27
           ],
           "material_name": "AOA dome green",
@@ -20654,9 +20774,9 @@
             1.0
           ],
           "color_rgba": [
-            0.68,
-            0.44,
-            0.012,
+            0.2338,
+            0.1594,
+            0.02672,
             0.27
           ],
           "material_name": "AOA dome amber",
@@ -20664,6 +20784,36 @@
           "seat_id": null,
           "primitive_index": 13,
           "triangle_count": 78
+        },
+        {
+          "name": "Instructor_Fittings",
+          "translation": [
+            0.0,
+            0.13,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "FS_36231 panel enamel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 14,
+          "triangle_count": 89
         },
         {
           "name": "Instructor_Panels",
@@ -20693,7 +20843,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1385
+          "triangle_count": 1386
         },
         {
           "name": "Instructor_Panels",
@@ -20723,7 +20873,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 437
+          "triangle_count": 797
         },
         {
           "name": "Instructor_Panels",
@@ -20753,7 +20903,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 6132
+          "triangle_count": 5802
         },
         {
           "name": "Instructor_Panels",
@@ -20783,7 +20933,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 3,
-          "triangle_count": 4612
+          "triangle_count": 4372
         },
         {
           "name": "Instructor_Panels",
@@ -20843,7 +20993,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 5,
-          "triangle_count": 1637
+          "triangle_count": 1524
         },
         {
           "name": "Instructor_Panels",
@@ -20903,7 +21053,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 54
+          "triangle_count": 36
         },
         {
           "name": "Instructor_Panels",
@@ -20933,7 +21083,37 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 8,
-          "triangle_count": 2583
+          "triangle_count": 2527
+        },
+        {
+          "name": "Instructor_Panels",
+          "translation": [
+            0.0,
+            0.13,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F-2 Console stencils",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 9,
+          "triangle_count": 18
         },
         {
           "name": "Instructor_Panels",
@@ -20962,7 +21142,7 @@
           "material_name": "Turned nickel",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 9,
+          "primitive_index": 10,
           "triangle_count": 422
         },
         {
@@ -20992,7 +21172,7 @@
           "material_name": "Oxygen gauge crystal",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 10,
+          "primitive_index": 11,
           "triangle_count": 56
         },
         {
@@ -21022,7 +21202,7 @@
           "material_name": "Black rubber",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 11,
+          "primitive_index": 12,
           "triangle_count": 306
         },
         {
@@ -21052,7 +21232,7 @@
           "material_name": "Palm casting enamel",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 12,
+          "primitive_index": 13,
           "triangle_count": 522
         },
         {
@@ -21082,8 +21262,8 @@
           "material_name": "Deep slots",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 13,
-          "triangle_count": 235
+          "primitive_index": 14,
+          "triangle_count": 246
         },
         {
           "name": "Instructor_Panels",
@@ -21112,8 +21292,68 @@
           "material_name": "Console engraved faces.001",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 14,
-          "triangle_count": 156
+          "primitive_index": 15,
+          "triangle_count": 132
+        },
+        {
+          "name": "Instructor_Panels",
+          "translation": [
+            0.0,
+            0.13,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F-2 Instructor stencils",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 16,
+          "triangle_count": 24
+        },
+        {
+          "name": "Instructor_Panels",
+          "translation": [
+            0.0,
+            0.13,
+            1.43
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F-2 mechanical inscriptions",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 17,
+          "triangle_count": 816
         },
         {
           "name": "Instructor_Panels",
@@ -21142,8 +21382,8 @@
           "material_name": "F5E engraved instrument artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 15,
-          "triangle_count": 630
+          "primitive_index": 18,
+          "triangle_count": 38
         },
         {
           "name": "Instructor_Panels",
@@ -21172,7 +21412,7 @@
           "material_name": "F-2 flight backlit artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 16,
+          "primitive_index": 19,
           "triangle_count": 338
         },
         {
@@ -21202,7 +21442,7 @@
           "material_name": "F-2 engine backlit artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 17,
+          "primitive_index": 20,
           "triangle_count": 314
         },
         {
@@ -21232,8 +21472,8 @@
           "material_name": "F5E | Gull gray - castings and trim",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 18,
-          "triangle_count": 5016
+          "primitive_index": 21,
+          "triangle_count": 5035
         },
         {
           "name": "Instructor_Panels",
@@ -21262,7 +21502,7 @@
           "material_name": "MS25451 | Phenolic and cotton duck",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 19,
+          "primitive_index": 22,
           "triangle_count": 2273
         },
         {
@@ -21292,8 +21532,8 @@
           "material_name": "Northrop | Improved seat",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 20,
-          "triangle_count": 545
+          "primitive_index": 23,
+          "triangle_count": 551
         },
         {
           "name": "intercom_volume_knob",
@@ -21409,7 +21649,7 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "landing_taxi_light_sw",
           "seat_id": 0,
           "primitive_index": 1,
@@ -21739,7 +21979,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "master_arm_guard",
           "seat_id": 0,
           "primitive_index": 0,
@@ -21889,7 +22129,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "front_nosewheel_steering",
           "seat_id": 0,
           "primitive_index": 0,
@@ -21919,7 +22159,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "front_pitch_damper_cutoff",
           "seat_id": 0,
           "primitive_index": 0,
@@ -21979,7 +22219,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "front_stick_trigger",
           "seat_id": 0,
           "primitive_index": 0,
@@ -22009,7 +22249,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "front_trim_roll",
           "seat_id": 0,
           "primitive_index": 0,
@@ -22039,7 +22279,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "front_weapon_release",
           "seat_id": 0,
           "primitive_index": 0,
@@ -22099,7 +22339,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "rear_nosewheel_steering",
           "seat_id": 1,
           "primitive_index": 0,
@@ -22129,7 +22369,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "rear_pitch_damper_cutoff",
           "seat_id": 1,
           "primitive_index": 0,
@@ -22189,7 +22429,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "rear_stick_trigger",
           "seat_id": 1,
           "primitive_index": 0,
@@ -22219,7 +22459,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "rear_trim_roll",
           "seat_id": 1,
           "primitive_index": 0,
@@ -22249,7 +22489,7 @@
             1.0,
             1.0
           ],
-          "material_name": "MS25451 | Phenolic and cotton duck",
+          "material_name": "MS25451 | Phenolic and cotton duck | Shell",
           "control_id": "rear_weapon_release",
           "seat_id": 1,
           "primitive_index": 0,
@@ -22369,7 +22609,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -22399,7 +22639,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -22459,7 +22699,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": "oxygen_diluter_lever",
           "seat_id": 0,
           "primitive_index": 0,
@@ -22519,7 +22759,7 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
+          "material_name": "FS_31136_INSIGNIA_RED | Shell",
           "control_id": "oxygen_emergency_lever",
           "seat_id": 0,
           "primitive_index": 0,
@@ -22703,7 +22943,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 434
+          "triangle_count": 338
         },
         {
           "name": "Pilot_Fittings",
@@ -22763,7 +23003,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 2,
-          "triangle_count": 763
+          "triangle_count": 767
         },
         {
           "name": "Pilot_Fittings",
@@ -22913,7 +23153,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 5256
+          "triangle_count": 5112
         },
         {
           "name": "Pilot_Fittings",
@@ -22973,7 +23213,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 9,
-          "triangle_count": 2652
+          "triangle_count": 2388
         },
         {
           "name": "Pilot_Fittings",
@@ -22999,11 +23239,11 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "F-2 flight miniature",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 10,
-          "triangle_count": 241
+          "triangle_count": 18
         },
         {
           "name": "Pilot_Fittings",
@@ -23054,6 +23294,36 @@
             1.0
           ],
           "color_rgba": [
+            0.658,
+            0.604,
+            0.479,
+            1.0
+          ],
+          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 12,
+          "triangle_count": 229
+        },
+        {
+          "name": "Pilot_Fittings",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
             0.009,
             0.044,
             0.048,
@@ -23062,8 +23332,8 @@
           "material_name": "Smoked sapphire",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 12,
-          "triangle_count": 42
+          "primitive_index": 13,
+          "triangle_count": 6
         },
         {
           "name": "Pilot_Fittings",
@@ -23084,42 +23354,12 @@
             1.0
           ],
           "color_rgba": [
-            0.6,
-            0.025,
-            0.008,
+            0.209,
+            0.03075,
+            0.02548,
             0.27
           ],
           "material_name": "AOA dome red",
-          "control_id": null,
-          "seat_id": null,
-          "primitive_index": 13,
-          "triangle_count": 78
-        },
-        {
-          "name": "Pilot_Fittings",
-          "translation": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "rotation": [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ],
-          "scale": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "color_rgba": [
-            0.025,
-            0.3,
-            0.067,
-            0.27
-          ],
-          "material_name": "AOA dome green",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 14,
@@ -23144,16 +23384,76 @@
             1.0
           ],
           "color_rgba": [
-            0.68,
-            0.44,
-            0.012,
+            0.03075,
+            0.116,
+            0.04377,
+            0.27
+          ],
+          "material_name": "AOA dome green",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 15,
+          "triangle_count": 78
+        },
+        {
+          "name": "Pilot_Fittings",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.2338,
+            0.1594,
+            0.02672,
             0.27
           ],
           "material_name": "AOA dome amber",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 15,
+          "primitive_index": 16,
           "triangle_count": 78
+        },
+        {
+          "name": "Pilot_Fittings",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "FS_36231 panel enamel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 17,
+          "triangle_count": 99
         },
         {
           "name": "Pilot_Panels",
@@ -23183,7 +23483,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 1624
+          "triangle_count": 1628
         },
         {
           "name": "Pilot_Panels",
@@ -23213,7 +23513,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 1,
-          "triangle_count": 1618
+          "triangle_count": 1500
         },
         {
           "name": "Pilot_Panels",
@@ -23273,7 +23573,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 3,
-          "triangle_count": 8457
+          "triangle_count": 8095
         },
         {
           "name": "Pilot_Panels",
@@ -23303,7 +23603,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 4,
-          "triangle_count": 4931
+          "triangle_count": 4691
         },
         {
           "name": "Pilot_Panels",
@@ -23363,7 +23663,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 6,
-          "triangle_count": 443
+          "triangle_count": 803
         },
         {
           "name": "Pilot_Panels",
@@ -23393,7 +23693,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 7,
-          "triangle_count": 234
+          "triangle_count": 246
         },
         {
           "name": "Pilot_Panels",
@@ -23453,7 +23753,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 9,
-          "triangle_count": 2892
+          "triangle_count": 2836
         },
         {
           "name": "Pilot_Panels",
@@ -23483,7 +23783,37 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 10,
-          "triangle_count": 230
+          "triangle_count": 170
+        },
+        {
+          "name": "Pilot_Panels",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F-2 Console stencils",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 11,
+          "triangle_count": 60
         },
         {
           "name": "Pilot_Panels",
@@ -23512,7 +23842,7 @@
           "material_name": "Oxygen gauge crystal",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 11,
+          "primitive_index": 12,
           "triangle_count": 56
         },
         {
@@ -23542,7 +23872,7 @@
           "material_name": "Turned nickel",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 12,
+          "primitive_index": 13,
           "triangle_count": 426
         },
         {
@@ -23572,7 +23902,7 @@
           "material_name": "F-2 armament legend plate",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 13,
+          "primitive_index": 14,
           "triangle_count": 43
         },
         {
@@ -23602,7 +23932,7 @@
           "material_name": "FS_13538_ORANGE_YELLOW",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 14,
+          "primitive_index": 15,
           "triangle_count": 200
         },
         {
@@ -23632,7 +23962,7 @@
           "material_name": "Anodized protection cup",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 15,
+          "primitive_index": 16,
           "triangle_count": 192
         },
         {
@@ -23662,7 +23992,7 @@
           "material_name": "Palm casting enamel",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 16,
+          "primitive_index": 17,
           "triangle_count": 522
         },
         {
@@ -23692,8 +24022,38 @@
           "material_name": "Console engraved faces.001",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 17,
+          "primitive_index": 18,
           "triangle_count": 26
+        },
+        {
+          "name": "Pilot_Panels",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "F-2 mechanical inscriptions",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 19,
+          "triangle_count": 1124
         },
         {
           "name": "Pilot_Panels",
@@ -23722,8 +24082,8 @@
           "material_name": "F5E engraved instrument artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 18,
-          "triangle_count": 1044
+          "primitive_index": 20,
+          "triangle_count": 52
         },
         {
           "name": "Pilot_Panels",
@@ -23752,7 +24112,7 @@
           "material_name": "F-2 flight backlit artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 19,
+          "primitive_index": 21,
           "triangle_count": 338
         },
         {
@@ -23782,7 +24142,7 @@
           "material_name": "F-2 engine backlit artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 20,
+          "primitive_index": 22,
           "triangle_count": 344
         },
         {
@@ -23812,8 +24172,38 @@
           "material_name": "F-2 sight backlit artwork",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 21,
+          "primitive_index": 23,
           "triangle_count": 20
+        },
+        {
+          "name": "Pilot_Panels",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "KB-26A optical cell",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 24,
+          "triangle_count": 36
         },
         {
           "name": "Pilot_Panels",
@@ -23842,8 +24232,8 @@
           "material_name": "F5E | Gull gray - castings and trim",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 22,
-          "triangle_count": 7036
+          "primitive_index": 25,
+          "triangle_count": 7038
         },
         {
           "name": "Pilot_Panels",
@@ -23872,7 +24262,7 @@
           "material_name": "MS25451 | Phenolic and cotton duck",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 23,
+          "primitive_index": 26,
           "triangle_count": 2275
         },
         {
@@ -23902,8 +24292,8 @@
           "material_name": "Northrop | Improved seat",
           "control_id": null,
           "seat_id": null,
-          "primitive_index": 24,
-          "triangle_count": 545
+          "primitive_index": 27,
+          "triangle_count": 551
         },
         {
           "name": "pitch_damper_sw",
@@ -24019,7 +24409,7 @@
             0.197,
             1.0
           ],
-          "material_name": "Knurled gray aluminum",
+          "material_name": "Knurled gray aluminum | Shell",
           "control_id": "radar_elev_wheel",
           "seat_id": 0,
           "primitive_index": 0,
@@ -24169,7 +24559,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F-2 hardware",
+          "material_name": "F-2 hardware | Shell",
           "control_id": "rear_radar_recon_override_guard",
           "seat_id": 1,
           "primitive_index": 0,
@@ -25369,7 +25759,7 @@
             0.002,
             1.0
           ],
-          "material_name": "Deep slots",
+          "material_name": "Deep slots | Shell",
           "control_id": "rear_flap_lever",
           "seat_id": 1,
           "primitive_index": 0,
@@ -25429,7 +25819,7 @@
             0.462,
             1.0
           ],
-          "material_name": "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
+          "material_name": "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM | Shell",
           "control_id": "rear_flap_lever",
           "seat_id": 1,
           "primitive_index": 2,
@@ -25519,7 +25909,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "rear_flap_position_indicator",
           "seat_id": 1,
           "primitive_index": 2,
@@ -25549,7 +25939,7 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
+          "material_name": "FS_31136_INSIGNIA_RED | Shell",
           "control_id": "rear_gear_downlock_override",
           "seat_id": 1,
           "primitive_index": 0,
@@ -25579,7 +25969,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rear_gear_flap_warning_silence",
           "seat_id": 1,
           "primitive_index": 0,
@@ -25729,7 +26119,7 @@
             0.041,
             1.0
           ],
-          "material_name": "Black oxide steel",
+          "material_name": "Black oxide steel | Shell",
           "control_id": "rear_gear_handle",
           "seat_id": 1,
           "primitive_index": 3,
@@ -26569,7 +26959,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -26599,7 +26989,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -26629,7 +27019,7 @@
             0.479,
             1.0
           ],
-          "material_name": "MOLDED_PHENOLIC_IVORY",
+          "material_name": "MOLDED_PHENOLIC_IVORY | Shell",
           "control_id": "rear_oxygen_diluter_lever",
           "seat_id": 1,
           "primitive_index": 0,
@@ -26689,7 +27079,7 @@
             0.013,
             1.0
           ],
-          "material_name": "FS_31136_INSIGNIA_RED",
+          "material_name": "FS_31136_INSIGNIA_RED | Shell",
           "control_id": "rear_oxygen_emergency_lever",
           "seat_id": 1,
           "primitive_index": 0,
@@ -26899,7 +27289,7 @@
             0.197,
             1.0
           ],
-          "material_name": "Knurled gray aluminum",
+          "material_name": "Knurled gray aluminum | Shell",
           "control_id": "rear_radar_elev_wheel",
           "seat_id": 1,
           "primitive_index": 0,
@@ -27139,7 +27529,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rear_rudder_pedal_adjust",
           "seat_id": 1,
           "primitive_index": 1,
@@ -27529,7 +27919,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rear_missile_uncage_switch",
           "seat_id": 1,
           "primitive_index": 0,
@@ -27679,11 +28069,11 @@
             0.041,
             1.0
           ],
-          "material_name": "Black oxide steel",
+          "material_name": "Black oxide steel | Shell",
           "control_id": "rear_flap_thumb_switch",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 28
+          "triangle_count": 330
         },
         {
           "name": "Rear_flap_thumb_switch",
@@ -27709,11 +28099,11 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "rear_flap_thumb_switch",
           "seat_id": 1,
           "primitive_index": 1,
-          "triangle_count": 320
+          "triangle_count": 18
         },
         {
           "name": "Rear_microphone_button",
@@ -27739,7 +28129,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rear_microphone_button",
           "seat_id": 1,
           "primitive_index": 0,
@@ -27769,11 +28159,41 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rear_speed_brake_switch",
           "seat_id": 1,
           "primitive_index": 0,
-          "triangle_count": 256
+          "triangle_count": 242
+        },
+        {
+          "name": "Rear_speed_brake_switch",
+          "translation": [
+            0.004000008,
+            0.0853,
+            0.0039999485
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.033,
+            0.036,
+            0.041,
+            1.0
+          ],
+          "material_name": "Black oxide steel | Shell",
+          "control_id": "rear_speed_brake_switch",
+          "seat_id": 1,
+          "primitive_index": 1,
+          "triangle_count": 14
         },
         {
           "name": "Rear_ThrottleRight_ChaffFlareBtn",
@@ -27799,7 +28219,7 @@
             0.37,
             1.0
           ],
-          "material_name": "Turned nickel",
+          "material_name": "Turned nickel | Shell",
           "control_id": "rear_chaff_flare_release_button",
           "seat_id": 1,
           "primitive_index": 0,
@@ -27859,7 +28279,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rear_sight_cage_button",
           "seat_id": 1,
           "primitive_index": 0,
@@ -28969,7 +29389,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "rudder_pedal_adjust",
           "seat_id": 0,
           "primitive_index": 1,
@@ -29179,7 +29599,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "select_jett_pull_btn",
           "seat_id": 0,
           "primitive_index": 0,
@@ -29333,7 +29753,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 7106
+          "triangle_count": 6981
         },
         {
           "name": "CockpitTub_Front",
@@ -29389,7 +29809,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E | Gull gray - castings and trim",
+          "material_name": "F5E | Gull gray - castings and trim | Shell",
           "control_id": "compass_light_sw",
           "seat_id": 0,
           "primitive_index": 0,
@@ -29419,7 +29839,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E | Gull gray - castings and trim",
+          "material_name": "F5E | Gull gray - castings and trim | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -29749,7 +30169,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E | Gull gray - castings and trim",
+          "material_name": "F5E | Gull gray - castings and trim | Shell",
           "control_id": "front_canopy_clamshell",
           "seat_id": 0,
           "primitive_index": 0,
@@ -29779,7 +30199,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E | Gull gray - castings and trim",
+          "material_name": "F5E | Gull gray - castings and trim | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -30169,7 +30589,7 @@
             1.0,
             1.0
           ],
-          "material_name": "F5E | Gull gray - castings and trim",
+          "material_name": "F5E | Gull gray - castings and trim | Shell",
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
@@ -30533,7 +30953,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 4084
+          "triangle_count": 4100
         },
         {
           "name": "WindscreenBow_Front",
@@ -30713,7 +31133,7 @@
           "control_id": null,
           "seat_id": null,
           "primitive_index": 0,
-          "triangle_count": 6466
+          "triangle_count": 6327
         },
         {
           "name": "CockpitTub_Rear",
@@ -31613,7 +32033,37 @@
           "control_id": "front_finger_lift_l",
           "seat_id": 0,
           "primitive_index": 2,
-          "triangle_count": 128
+          "triangle_count": 96
+        },
+        {
+          "name": "ThrottleFingerLift_L",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Quadrant and gear legends",
+          "control_id": "front_finger_lift_l",
+          "seat_id": 0,
+          "primitive_index": 3,
+          "triangle_count": 32
         },
         {
           "name": "ThrottleLeft_MissileUncageSw",
@@ -31639,7 +32089,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "missile_uncage_switch",
           "seat_id": 0,
           "primitive_index": 0,
@@ -31759,7 +32209,7 @@
             0.434,
             1.0
           ],
-          "material_name": "CADMIUM_CHROMATE_STEEL",
+          "material_name": "CADMIUM_CHROMATE_STEEL | Shell",
           "control_id": "front_throttle_l",
           "seat_id": 0,
           "primitive_index": 3,
@@ -31819,11 +32269,11 @@
             0.041,
             1.0
           ],
-          "material_name": "Black oxide steel",
+          "material_name": "Black oxide steel | Shell",
           "control_id": "flap_thumb_switch",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 28
+          "triangle_count": 330
         },
         {
           "name": "flap_thumb_switch",
@@ -31849,11 +32299,11 @@
             0.095,
             1.0
           ],
-          "material_name": "Graphite",
+          "material_name": "Graphite | Shell",
           "control_id": "flap_thumb_switch",
           "seat_id": 0,
           "primitive_index": 1,
-          "triangle_count": 320
+          "triangle_count": 18
         },
         {
           "name": "microphone_button",
@@ -31879,7 +32329,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "microphone_button",
           "seat_id": 0,
           "primitive_index": 0,
@@ -31973,7 +32423,37 @@
           "control_id": "front_finger_lift_r",
           "seat_id": 0,
           "primitive_index": 2,
-          "triangle_count": 128
+          "triangle_count": 98
+        },
+        {
+          "name": "ThrottleFingerLift_R",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "material_name": "Quadrant and gear legends",
+          "control_id": "front_finger_lift_r",
+          "seat_id": 0,
+          "primitive_index": 3,
+          "triangle_count": 30
         },
         {
           "name": "speed_brake_switch",
@@ -31999,11 +32479,41 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "speed_brake_switch",
           "seat_id": 0,
           "primitive_index": 0,
-          "triangle_count": 256
+          "triangle_count": 242
+        },
+        {
+          "name": "speed_brake_switch",
+          "translation": [
+            0.004000008,
+            0.0853,
+            0.004000008
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.033,
+            0.036,
+            0.041,
+            1.0
+          ],
+          "material_name": "Black oxide steel | Shell",
+          "control_id": "speed_brake_switch",
+          "seat_id": 0,
+          "primitive_index": 1,
+          "triangle_count": 14
         },
         {
           "name": "ThrottleRight_ChaffFlareBtn",
@@ -32029,7 +32539,7 @@
             0.37,
             1.0
           ],
-          "material_name": "Turned nickel",
+          "material_name": "Turned nickel | Shell",
           "control_id": "chaff_flare_release_button",
           "seat_id": 0,
           "primitive_index": 0,
@@ -32089,7 +32599,7 @@
             0.017,
             1.0
           ],
-          "material_name": "SATIN_BLACK_PHENOLIC",
+          "material_name": "SATIN_BLACK_PHENOLIC | Shell",
           "control_id": "sight_cage_button",
           "seat_id": 0,
           "primitive_index": 0,
@@ -33267,7 +33777,7 @@
         }
       ],
       "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
-      "total_triangles": 249960,
+      "total_triangles": 247711,
       "texture_count": 24,
       "max_texture_dim": 2048,
       "node_names": [
@@ -34077,7 +34587,9 @@
     "prototypes/p11_f5f_rear_station_assembled_2seat/README.md",
     "prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.json",
     "prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.md",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/SURFACES.md",
     "prototypes/p11_f5f_rear_station_assembled_2seat/air_audit.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/aperture.glsl",
     "prototypes/p11_f5f_rear_station_assembled_2seat/asset_manifest.toml",
     "prototypes/p11_f5f_rear_station_assembled_2seat/breaker_audit.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/build_packet.py",
@@ -34085,15 +34597,23 @@
     "prototypes/p11_f5f_rear_station_assembled_2seat/clearance.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/compare_revisions.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/compare_sightlines.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/compare_wells.mjs",
     "prototypes/p11_f5f_rear_station_assembled_2seat/console_profile.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/contact.js",
     "prototypes/p11_f5f_rear_station_assembled_2seat/contact_review.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/deck_checks.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/exact_png.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/flood_mounts.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/gauge_fit.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/gpu_probe.mjs",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/guard_passes.mjs",
     "prototypes/p11_f5f_rear_station_assembled_2seat/hardware_clearance.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/hatch_photometry.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/hood_audit.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/hotas_checks.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/illumination.js",
     "prototypes/p11_f5f_rear_station_assembled_2seat/import_scene.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/instrument_audit.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/instrument_checks.mjs",
@@ -34105,8 +34625,12 @@
     "prototypes/p11_f5f_rear_station_assembled_2seat/macro_sheet.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/mesh_contract.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/mirror_audit.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/mirror_projection.mjs",
     "prototypes/p11_f5f_rear_station_assembled_2seat/motion_audit.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/native_finish.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/navigation_check.mjs",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/needle_wells.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/normal_palette.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/pack_maps.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/panel_survey.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/profile.mjs",
@@ -34130,15 +34654,35 @@
     "prototypes/p11_f5f_rear_station_assembled_2seat/solid_interior.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/stick_fit.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface.glsl",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_cache.mjs",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_checks.mjs",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_compare.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_compass.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_cost.mjs",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_depth.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_gallery.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_maps.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_optics.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_schedule.mjs",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/surface_signal.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/switch_checks.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/trim_checks.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/ue_evidence.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/ue_hatch.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/ue_illumination.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/ue_materials.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/ue_mirrors.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/ue_shading.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/ue_surfaces.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/verify_enclosure.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/verify_eyes.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/verify_neck.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/verify_visibility.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/views.py",
     "prototypes/p11_f5f_rear_station_assembled_2seat/visibility_trim.py",
+    "prototypes/p11_f5f_rear_station_assembled_2seat/wheel.glsl",
     "prototypes/ue5_harness/.gitignore",
     "prototypes/ue5_harness/Config/DefaultEngine.ini",
     "prototypes/ue5_harness/Config/DefaultInput.ini",
@@ -34672,6 +35216,7 @@
     "tools/blender/f5e_cockpit/f2_combiner.py",
     "tools/blender/f5e_cockpit/f2_console.py",
     "tools/blender/f5e_cockpit/f2_emergency.py",
+    "tools/blender/f5e_cockpit/f2_gauges.py",
     "tools/blender/f5e_cockpit/f2_gear.py",
     "tools/blender/f5e_cockpit/f2_grip.py",
     "tools/blender/f5e_cockpit/f2_harness.py",
@@ -34692,6 +35237,7 @@
     "tools/blender/f5e_cockpit/instrument_art.py",
     "tools/blender/f5e_cockpit/instrument_mounts.py",
     "tools/blender/f5e_cockpit/instruments.py",
+    "tools/blender/f5e_cockpit/panel_contacts.py",
     "tools/blender/f5e_cockpit/rear_station_f5f.py",
     "tools/blender/f5e_cockpit/rotary_hardware.py",
     "tools/blender/f5e_cockpit/switch_hardware.py",

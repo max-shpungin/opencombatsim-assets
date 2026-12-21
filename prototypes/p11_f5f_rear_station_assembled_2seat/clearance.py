@@ -15,6 +15,46 @@ def rotation(pivot,angle,axis='X'):
     return Matrix.Translation(pivot) @ Matrix.Rotation(radians(angle),4,axis) @ Matrix.Translation(-pivot)
 
 
+def clamp_fit(stem, parts, trees):
+    """Check the complete rolled cases against the seated heads and fittings."""
+    from f5e_cockpit.f2_gauges import cases, mounts
+    seat = int(bool(stem))
+    root = bpy.data.objects[stem+'E3_MainPanelCasting'].matrix_world.translation
+    fixed = bpy.data.objects[stem+'E3_Fasteners']
+    aux = bpy.data.objects[stem+'AuxIntakeDoors']
+    plate = bpy.data.objects[stem+'E3_AncillaryHardware_Hydraulic']
+    studs = np.array([(v-root)*1000 for v in parts[fixed][0]])*np.array([1,-1,1])
+    dials = []
+    heads = mounts(seat)
+    assert len(heads)==(25,23)[seat]
+    for x,z,d,r,h in heads:
+        # Verify both complete perimeters and their measured crown heights.
+        peak = np.linalg.norm(studs-[x,d+h,z], axis=1)
+        ring = np.hypot(studs[:,0]-x,studs[:,2]-z)
+        assert (peak<.001).sum()==1, (x,z)
+        n = (np.abs(studs[:,1]-d)<.001) & (np.abs(ring-r)<.001)
+        assert n.sum()==(10 if r>2.8 else 8), (x,z)
+    gaps = []
+    for kind,side,x,z,d,od in cases(seat):
+        dial = bpy.data.objects[stem+'Gauge_'+kind+side]
+        for other in dials+[aux,plate,fixed]:
+            assert not trees[dial][1].overlap(trees[other][1]),(dial.name,other.name)
+        bounds = trees[dial][0]
+        origin = dial.matrix_world.translation
+        assert ((origin-root)*1000-Vector((x,-d,z))).length<.001, dial.name
+        for axis in (0,2):
+            assert abs((bounds[axis][1]-bounds[axis][0])*1000-od)<.001, dial.name
+        assert abs(1000*(root.y-bounds[1][1])-d)<.001,dial.name
+        # Cylindrical, including the full screw head between its sectors.
+        # Retain the check on unrelated casting hardware at this depth.
+        exposed = studs[(studs[:,1]>=d-.1)&(studs[:,1]<=d+1.2)]
+        assert np.hypot(exposed[:,0]-x,exposed[:,2]-z).min()>od/2, dial.name
+        gaps.extend(((a-x)**2+(b-z)**2)**.5-r-od/2 for a,b,base,r,h in heads if base==d)
+        dials.append(dial)
+    assert len(dials)==(13,12)[seat] and min(gaps)>1
+    return dials,dict(heads=len(heads),minimum_radial_mm=round(min(gaps),4))
+
+
 def inspect(out, quick=False):
     bpy.context.view_layer.update()
     parts = {}
@@ -131,28 +171,10 @@ def inspect(out, quick=False):
         # fasteners on the main casting clear of the engine instruments.
         hood = bpy.data.objects['Glareshield_'+s]
         aux = bpy.data.objects[stem+'AuxIntakeDoors']
-        fixed = bpy.data.objects[stem+'E3_Fasteners']
-        studs = [v for v in parts[fixed][0] if v.y>centre.y-.0012]
-        names = [kind+side for kind in ('RPM','EGT','Nozzle') for side in ('_L','_R')]
-        if not stem:
-            names += ['Oil','Cabin','FuelQty','FuelFlow','Hydraulic_L','Hydraulic_R']
-        dials = [bpy.data.objects[stem+'Gauge_'+name] for name in names]
-        for i,dial in enumerate(dials):
-            for other in dials[:i]+[aux]:
-                assert not trees[dial][1].overlap(trees[other][1]),(dial.name,other.name)
-            box = trees[dial][0]
-            if not stem:
-                radius = (box[0][1]-box[0][0])/2
-                assert abs(radius*2000-(37.5 if 'Hydraulic' in dial.name else 57))<.001
-            for point in studs:
-                x,_,z = point-dial.matrix_world.translation
-                if stem:
-                    assert abs(x)>.030165 or abs(z)>.030165,dial.name
-                else:
-                    assert x*x+z*z>radius*radius,dial.name
+        dials, clamps = clamp_fit(stem,parts,trees)
         for item in [mount,gear,aux,*dials]:
             assert not trees[hood][1].overlap(trees[item][1]),(hood.name,item.name)
-        panel_fit[s] = dict(dials=len(dials),hood_checks=len(dials)+3,
+        panel_fit[s] = dict(dials=len(dials),hood_checks=len(dials)+3,clamps=clamps,
                             outboard_mm=round(max(trees[o][0][0][1] for o in dials)*1000,3))
         print('Main panel',s,panel_fit[s],flush=True)
         prefix = s.lower()+'_'

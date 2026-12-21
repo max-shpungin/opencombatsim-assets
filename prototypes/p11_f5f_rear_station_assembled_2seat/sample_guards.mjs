@@ -7,11 +7,12 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {buildViews} from './retained_views.mjs';
+import {apertures,secondarySource,inspectSecondary} from './guard_passes.mjs';
 
 // Reproduce the viewer's calculation order and precision. Parent
 // transforms are resolved in the exporter. Moving and optical parts
 // have been removed from both the blocker and the candidate sets.
-function create(chunks,ranges){
+function create(chunks,ranges,secondary){
   function mat4Perspective(fovYRad, aspect, near, far) {
     const f = 1.0 / Math.tan(fovYRad * 0.5);
     const nf = 1.0 / (near - far);
@@ -45,6 +46,7 @@ function create(chunks,ranges){
     ]);
   }
   const raw=atob(chunks.join('')), bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+  secondary(bytes,ranges,mat4Perspective,mat4LookAt);
   const canvas=document.createElement('canvas');
   canvas.width=1200;canvas.height=800;
   const g=canvas.getContext("webgl2",{antialias:true,preserveDrawingBuffer:true});
@@ -136,21 +138,32 @@ function create(chunks,ranges){
   return [g.getParameter(g.DEPTH_BITS),g.getParameter(g.SAMPLES)];
 }
 
-export async function protect({scratch,evaluate,errors}){
+export async function protect({scratch,evaluate,errors,trial=false}){
   const source=readFileSync(scratch+'edge_probes.json');
   const plan=JSON.parse(source);
   const payload=readFileSync(scratch+'edge_probes.bin');
   const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
   if(digest(payload)!==plan.payload)throw Error('Stale geometry');
+  const before=readFileSync(scratch+'before_visibility.glb');
+  if(digest(before)!==plan.input_sha256)throw Error('Stale previsibility model');
   const rows=buildViews(plan.cameras),seen=new Set();
   await evaluate('window.payload=[]');
   for(let j=0;j<payload.length;j+=300000){
     const chunk=payload.subarray(j,j+300000).toString('base64');
     await evaluate('payload.push("'+chunk+'")');
   }
-  const init='('+create.toString()+')(payload,'+JSON.stringify(plan.ranges)+')';
+  const init='('+create.toString()+')(payload,'+JSON.stringify(plan.ranges)+','+secondarySource(apertures(before))+')';
   const [depth,samples]=await evaluate(init);
   if(depth<24||samples!==4)throw Error('Expected 24-bit depth and four samples');
+  if(trial){
+    const previous=JSON.parse(readFileSync(scratch+'edge_protection.json'));
+    if(previous.plan!==digest(source))throw Error('Stale edge guard');
+    for(const k of previous.protect)seen.add(k);
+    const mounts=plan.mounts||JSON.parse(readFileSync(scratch+'p5bench/trial_mounts.json'));
+    const test=await inspectSecondary({rows,evaluate,errors,seen,count:plan.count,mounts});
+    writeFileSync(scratch+'p5bench/guard_trial.json',JSON.stringify({test,retained:[...seen]},null,2));
+    return;
+  }
   const passes=[];
   for(const bias of [false,true]){
     const tally={biased:bias,samples:0,frames:0};
@@ -169,7 +182,8 @@ export async function protect({scratch,evaluate,errors}){
     passes.push(tally);
     console.log('Edge veto',tally);
   }
-  const stats={depth,samples,passes,retained:seen.size};
+  const secondary=await inspectSecondary({rows,evaluate,errors,seen,count:plan.count,mounts:plan.mounts});
+  const stats={depth,samples,passes,secondary,retained:seen.size};
   const report={plan:digest(source),stats,protect:[...seen].sort((a,b)=>a-b)};
   writeFileSync(scratch+'edge_protection.json',JSON.stringify(report)+'\n');
 }

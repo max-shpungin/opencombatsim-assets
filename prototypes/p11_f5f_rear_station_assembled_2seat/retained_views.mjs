@@ -60,28 +60,37 @@ async function render(opts,controls,snap){
   if(stats.calls!==stats.source||stats.visible!==stats.source)throw Error('Missing part');
   const bytes=new Uint8Array(c.width*c.height*4);
   g.readPixels(0,0,c.width,c.height,g.RGBA,g.UNSIGNED_BYTE,bytes);
-  if(g.getError()||bytes.every(v=>v===0))throw Error('Readback');
+  if(g.getError()||g.isContextLost()||bytes.every(v=>v===0))throw Error('Readback');
   const png=snap?c.toDataURL().split(',')[1]:undefined;
   const digest=await crypto.subtle.digest('SHA-256',bytes);
   const sha=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+  const {samples,linearHDR,mirrors}=stats.auxiliary;
   return {sha,width:c.width,height:c.height,triangles:stats.triangles,calls:stats.calls,
-    png};
+    samples,linearHDR,mirrors:mirrors.map(m=>[m.slot,...m.rect]),png};
 }
 
-export async function retained({scratch,send,open,studio,size,evaluate,errors}){
+export async function retained({scratch,send,open,studio,size,evaluate,errors,retainedGPU=false,readAdapter}){
   const plan=JSON.parse(readFileSync(scratch+'retained.json'));
   if(plan.input_sha256!==hash('_renders/before_visibility.glb')||plan.sha256!==hash('f5f_2seat.glb'))
     throw Error('Re-run verify_visibility.py for current files');
   const rows=buildViews(plan.cameras);
   const report={input_sha256:plan.input_sha256,sha256:plan.sha256,
-    review:hash('review_packet.html'),pixels:0,count:0,mismatched:[],views:{}};
+    review:hash('review_packet.html'),uncut:hash('_renders/previsibility.html'),
+    plan:hash('_renders/retained.json'),mode:retainedGPU?'hardware':'swiftshader',
+    pixels:0,count:0,mismatched:[],views:{}};
   async function collect(before,snap=false){
     await send('Page.navigate',{url:'about:blank'});
     const target=path(before?'_renders/previsibility.html':'review_packet.html');
     target.hash='diagnostic';
     await open(target);
     await studio();
-    let square=false;
+    const device=await readAdapter();
+    console.log(before?'Full':'Kept',report.mode,device.renderer);
+    if(report.device&&JSON.stringify(device)!==JSON.stringify(report.device))
+      throw Error('Renderer changed between retained comparison runs');
+    report.device=device;
+    let square=false, completed=0;
+    const started=Date.now();
     for(const {key,opts,controls,square:sq=false} of rows){
       if(sq!==square){
         await size(...(sq?[672,672]:[1200,800]));
@@ -103,15 +112,26 @@ export async function retained({scratch,send,open,studio,size,evaluate,errors}){
       }else{
         const row=report.views[key];
         row.kept=actual;
+        if(row.full.samples!==actual.samples||row.full.linearHDR!==actual.linearHDR||
+            JSON.stringify(row.full.mirrors)!==JSON.stringify(actual.mirrors))
+          throw Error('Render targets changed in '+key);
         if(row.full.sha!==actual.sha)report.mismatched.push(key);
         report.pixels+=actual.width*actual.height;
         report.count++;
       }
+      // Full software readbacks can take several hours on a laptop.
+      if(++completed%25===0||completed===rows.length)
+        console.log(before?'Full':'Kept',completed+'/'+rows.length,key,
+          ((Date.now()-started)*.001/completed).toFixed(2),'seconds per frame');
     }
   }
   await collect(true);
   await collect(false);
-  writeFileSync(scratch+'retained_frames.json',JSON.stringify(report,null,2)+'\n');
+  if(report.count!==rows.length||report.pixels!==rows.reduce((sum,r)=>sum+(r.square?672*672:1200*800),0))
+    throw Error('Incomplete retained comparison');
+  const data=JSON.stringify(report,null,2)+'\n';
+  writeFileSync(scratch+'retained_frames_'+report.mode+'.json',data);
+  writeFileSync(scratch+'retained_frames.json',data);
   console.log(report.count,'frame pairs',report.pixels,'pixels, unequal frames',report.mismatched);
   if(report.mismatched.length){
     await collect(true,true);

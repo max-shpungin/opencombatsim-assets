@@ -232,6 +232,7 @@ def stowage(g,atlas,x):
     if mesh.polygons[-1].normal.z<0:
         mesh.flip_normals()
     mesh.materials.append(g.INK)
+    atlas.passive.append((obj,1))
     mesh.materials.append(g.DARK)
     mesh.polygons[-1].material_index=1
     for f in mesh.polygons[:16]:

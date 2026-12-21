@@ -12,6 +12,7 @@ from math import ceil, cos, pi, radians, sin, sqrt, tau
 import numpy as np
 
 from .front_main_panel import ATI, SIZE, BLACK, INK, Tile, Part, radial, rotate
+from .f2_gauges import PROFILES
 from .instrument_art import (Scale, SCALES, DIAL, RED, GOLD, NEEDLE, angle, dial,
                              ball_chart, mach_card, mach_mask)
 
@@ -155,7 +156,29 @@ def planar(p, x, z, d, vertices, mat='white', direction=0, thickness=0):
         p.face(p.points((u,v,d) for u,v in pts),mat)
 
 
-def hub(p, x, z, d, radius, height, n=10):
+def hub(p, x, z, d, radius, height, n=10, *, crowned=False):
+    if crowned:
+        # On a through-spindle the hands lie wholly below the shoulder.
+        # Keep its entire ten-sector bearing and form just the last .30 mm
+        # as a shallow spun cap. The central peak retains the stack height.
+        rise=.30
+        assert height > rise and n==10
+        start=len(p.faces)
+        rim=p.wheel(x,z,[(radius*.82,d),(radius,d+height-rise)],'rim',n,False)
+        peak,=p.points([(x,z,d+height)])
+        def radial(u,v):
+            length=sqrt(u*u+v*v)
+            return [(u*cos(tau*i/n)/length,-v/length,u*sin(tau*i/n)/length)
+                    for i in range(n)]
+        flank=radial(height-rise,-.18*radius)
+        top=radial(2*radius*rise,radius*radius-rise*rise)
+        for i in range(n):
+            a,b=flank[i-1],flank[i]
+            p.smooth[start+i]=True
+            p.corner_normals[start+i]=(a,b,b,a)
+            p.corner_normals[len(p.faces)]=(top[i-1],top[i],(0,-1,0))
+            p.face([rim[i-1],rim[i],peak],'rim',True)
+        return
     cap = p.wheel(x,z,[(radius*.82,d),(radius,height+d-.3),(radius*.78,d+height)],
                   'rim',n,False)
     p.face(cap,'knob')
@@ -197,7 +220,14 @@ def flagged_rim(panel, p, x, z, profile, name, source, az, d, width, height, col
     tile = shared(panel.tiles,('off',width,height,color),flag_sheet,
                   ('OFF',),((color,BLACK),),width,height)
     flag = panel.part('Dial_'+name,(x+u,z+v,d))
-    flag.graphic(tile,x+u,z+v,width,height,d,angle=az if cos(radians(az))>0 else az-180)
+    # Rolled ends of the thin diagonal shutter. The tapered corners keep
+    # the full legend and the outer bearing rides under the cover.
+    angle=az if cos(radians(az))>0 else az-180
+    shape=[(-.5,-.5),(.43,-.5),(.5,-.39),(.5,.02),
+           (.382,.5),(-.429,.5),(-.5,.32)]
+    pts=flag.points((x+u+du,z+v+dv,d) for s,t in shape
+                    for du,dv in [rotate(width*s,height*t,angle)])
+    flag.face(pts,'print',uv=(tile,[(.5+s,.5+t) for s,t in shape]))
     driven(flag,shift=(source,-(height+2.9),az-90))
 
 
@@ -226,10 +256,11 @@ def rolled_retainer(p,x,z,n,section,bevel):
             p.corner_normals[start+i] = (lower[i-1],lower[i],upper[i],upper[i-1])
 
 
-def ferrule(part, x, z, r, d, pull):
+def ferrule(part, x, z, r, d, pull, *, installed=False):
     """Keep the turned outer wall, a flat seat and a full depth bore."""
     crown = d+1.45
-    rim = part.wheel(x,z,[(r,d-.1),(r-.42,crown)],'rim',16,False)
+    if not installed or pull:
+        rim = part.wheel(x,z,[(r,d-.1),(r-.42,crown)],'rim',16,False)
     # Pulling the cage wheel exposes its inner sleeve. The fixed wheels
     # shroud the bore, where twelve flats give the same minimum clearance.
     n = 16 if pull else 12
@@ -238,7 +269,21 @@ def ferrule(part, x, z, r, d, pull):
     angles = [tau*(i+phase)/n for i in range(n)]
     bore,foot = (part.points((x+radius*cos(a),z+radius*sin(a),depth)
                             for a in angles) for depth in (crown,d-.04))
-    if pull:
+    if installed and not pull:
+        # Register the two outside courses to the unchanged 12-sided
+        # bearing. The bevel and the complete inner wall share a true
+        # edge, with separate normals at the shoulder.
+        assert r-.42-radius>.14
+        base,rim=(part.points((x+u*cos(a),z+u*sin(a),v) for a in angles)
+                  for u,v in ((r,d-.1),(r-.42,crown)))
+        start=len(part.faces)
+        part.bridge(base,rim,'rim',True)
+        scale=1/sqrt(1+(.42/1.55)**2)
+        normals=[(cos(a)*scale,-.42/1.55*scale,sin(a)*scale) for a in angles]
+        for i in range(n):
+            u,v=normals[i-1],normals[i]
+            part.corner_normals[start+i]=(u,v,v,u)
+    if pull or installed:
         part.bridge(rim,bore,'rim')
     else:
         # Join four outside spans to three inside spans per quadrant.
@@ -273,12 +318,11 @@ class Instrument:
         if od:
             r = od/2
             floor = 0
-            # Keep the calibrated 37.5 mm and 57 mm installations' inscribed faces.
-            opening = r-.65-3.4
-            if kind=='Trim':
-                # Diagonal head pair on the casting (F-2 plates 1-13, 1-14).
-                for sign in (-1,1):
-                    panel.screw(x+sign*21,z-sign*14,0,3.85)
+            # The clamp cases use individual rolled profiles. Keep the
+            # face and spindle depths on their original local planes.
+            opening, width, rise, _ = PROFILES[kind]
+            self.top = top = face+rise
+            assert opening < r-width
         else:
             r = size*spec['panel_cutout_diameter_mm']/2
             opening = r-3.4
@@ -310,8 +354,17 @@ class Instrument:
         # The chart forms the closed floor. Avoid a duplicate hidden cylinder and
         # unseated face. Its edge and the inner rolled section share a boundary.
         flared = self.group=='engine' or kind=='Accel'
-        edge = r-(1.18 if flared else 2.35)
+        # At the installed rake an upper tick can be hidden by the
+        # annular lip. Preserve the chart, external radius and recess.
+        # Taper the *inside* of each rolled retainer to expose all ink
+        # centres to both design pupils, including the 72 mm pair.
+        crown={'AOA':1.05,'Altimeter':1.29,'Airspeed':2.15,'VSI':1.91}
+        if od:
+            crown[kind] = width
+        edge = r-crown.get(kind,1.18 if flared else 2.35)
         bevel = .48 if flared else .82
+        if kind in crown:
+            bevel=min(bevel,.43*crown[kind])
         profile = [(r,floor),(r,top-bevel),(r-bevel,top),(edge,top),(opening,face)]
         if kind in ('Attitude','Standby'):
             standby = kind=='Standby'
@@ -334,7 +387,10 @@ class Instrument:
                 p.face([ids[j] for j in quad],'print',uv=(chart,[uv[j] for j in quad]))
         else:
             p.graphic(chart,x,z,opening*2,opening*2,face,n)
-        glazing(p,x,z,edge-(edge-opening)*.83/(top-face),top-.83,n)
+        # Seat each crystal on the inner cone. The shallow clamped
+        # instruments have less glass crown than the deep primary cases.
+        recess, sag = (.31, .17) if od else (.83, .6)
+        glazing(p,x,z,edge-(edge-opening)*recess/(top-face),top-recess,n,sag)
         if kind in ('Attitude','Standby'):
             self.attitude()
         else:
@@ -390,8 +446,12 @@ class Instrument:
             planar(p,x,z,d,[(r*u,length*v) for u,v in pts],color,a,thickness)
         if label:
             u,v = radial(a,length*ypos)
-            self.panel.label(p,label,x+u,z+v,width*2.1,length*.164,d+thickness+.032,
-                             min(2.55,width*1.72),DIAL,INK,a)
+            # The original front/rear engravings both occupy 20 x 22
+            # texels. Scale only the printed insert with its stamped hand.
+            art = 24.715 if self.panel.root.name.startswith('F2_RearMainPanel') else 24.45
+            tile = self.panel.label_tile(label,art*.064*2.1,art*.925*.164,2.55,DIAL,INK)
+            assert (tile.w,tile.h)==(20,22)
+            p.graphic(tile,x+u,z+v,width*2.1,length*.164,d+thickness+.032,angle=a)
         return p
 
 
@@ -416,9 +476,9 @@ class Instrument:
             ox,oz = x-.334*r,z+.40*r
             self.blade('units',linear(scaled('rpm_'+self.side+'_pct',chart,
                                               91.6 if self.side=='left' else 92.1),36),
-                       d-.11,r*.176,r*.034,origin=(ox,oz),thickness=.17)
+                       d-.11,r*.177,r*.034,origin=(ox,oz),thickness=.17)
             # The small register stays behind the swept main spindle.
-            hub(self.body,ox,oz,f+.02,.77,.57,8)
+            hub(self.body,ox,oz,f,.77,.59,8)
             cap = r*.14
         elif kind=='EGT':
             pointer(0,'egt_'+self.side+'_c',585 if self.side=='left' else 591)
@@ -483,11 +543,22 @@ class Instrument:
             self.altimeter_selector()
         elif kind=='Airspeed':
             self.airspeed()
-            height = 3.35
+            # The white counterweight closes over this bearing. Finish
+            # the fixed spindle exactly against the back of the hand
+            # instead of protruding through its cap.
+            height = .90
             cap = 2.6
         else:
             raise ValueError(kind)
-        hub(self.body,x,z,f+.02,cap,height)
+        if kind in PROFILES:
+            # Through-spindle seated on its printed floor. Leave the
+            # shoulder above the highest blade, including the RPM hand.
+            height = PROFILES[kind][3]+.02
+            highest = 1.19 if kind=='RPM' else 1.16 if kind in ('Oil','FuelFlow','FuelQty') else .59
+            assert height-.30 > highest and height+.15 < self.top-f-.31
+            hub(self.body,x,z,f,cap,height,crowned=True)
+        else:
+            hub(self.body,x,z,f+.02,cap,height,crowned=panel.installed and kind!='Airspeed')
 
     def altimeter_selector(self):
         x,z,d = self.x+35.2,self.z-31.75,self.lip
@@ -523,9 +594,28 @@ class Instrument:
         path += [radial(i,14.25) for i in (20,10,0,-10,-20)]
         points = [(x+u*r/50,z+v*r/50,f+.57) for j,k in path for u,v in (rotate(j,k,a),)]
         mask.face(mask.points(points),'print',False,(t,[(.5+j/61,.5+k/61) for j,k in path]))
-        hand = self.blade(0,(ias,knots),f+.92,r*.278,1.82,shape='needle')
-        planar(hand,x,z,f+.92,[(-1.8,r*.64),(1.8,r*.64),(1.8,r*.83),
-                               (0,r*.94),(-1.8,r*.83)],'white',a,.29)
+        # AVU-8. The narrow dark index over the Mach scale physically
+        # joins the two pointed blades. A bright crown rises above the
+        # cream hub, entirely clear of the adjacent disc and two bugs.
+        hand=panel.part(f'Needle_{self.suffix}_0',(x,z,f+.92))
+        assert abs(driven(hand,rotation=[(ias,knots)])-a)<1e-9
+        previous=None
+        for length,half,height,mat in (
+                (-.145,1.34,.29,'ivory'),(-.077,1.48,.29,'ivory'),
+                (-.052,1.55,.345,'white'),(.052,1.55,.345,'white'),
+                (.077,1.47,.29,'white'),(.218,1.41,.29,'ivory'),
+                (.315,.193,.29,'ivory'),(.616,.193,.29,'flat'),
+                (.693,1.39,.29,'white'),(.816,1.3,.29,'white'),
+                (.903,.39,.29,'white'),(.956,.32,.29,'white')):
+            loop=hand.points((x+u,z+v,f+.92+h) for w,h in
+                         ((-half,0),(half,0),(half,height),(-half,height))
+                         for u,v in [rotate(w,length*r,a)])
+            if previous is None:
+                hand.face(loop,mat)
+            else:
+                hand.bridge(loop,previous,mat)
+            previous=loop
+        hand.face(loop[::-1],'white')
         for name,key,value,lo,hi,color in [('Max','max_speed_kt',710,.601,.705,'red'),
                                            ('Bug','set_speed_kt',150,.856,.969,'ivory')]:
             p = self.piece(name,x,z,f+1.47)
@@ -538,7 +628,7 @@ class Instrument:
         delta = 33.1 if primary else 24.25
         x,z = self.x+sign*delta,self.z-delta
         r,d = (5.95 if primary else 4.83),self.lip
-        ferrule(self.body,x,z,r,d,cid=='stby_adi_cage_knob')
+        ferrule(self.body,x,z,r,d,cid=='stby_adi_cage_knob',installed=self.panel.installed)
         if cid=='stby_adi_cage_knob':
             label,rows = 'PULL|TO CAGE',2
             self.body.wheel(x,z,[(.58*r,d+1.1),(.58*r,d+4.26)],'steel',12,caps='front')
@@ -585,7 +675,7 @@ class Instrument:
         apex = f+2.11
         radius = (s*s+sag*sag)/(2*sag)
         assert apex-sag>.63
-        t = shared(panel.tiles,'pitch globe',ball_chart)
+        t = shared(panel.tiles,'standby globe' if standby else 'pitch globe',ball_chart,standby)
         ball = self.piece('Ball',x,z,f+.24)
         trim = None if standby else signal('horizon_trim_deg',-4,4,0)
         driven(ball,rotation=[linear(bank,-1)],scroll=(pitch,-t.pp/SIZE,0,0),trim=trim)
@@ -596,7 +686,8 @@ class Instrument:
                     for i in (range(n) if ring else range(1))]
             depth = apex-radius+sqrt(radius**2-(ring*s)**2)
             pos = ball.points((x+u*s,z+v*s,depth) for u,v in vecs)
-            uv = [(.5+u*(.5+.093*v*v),.5+(35.5*v*(1+.198*u*u)+pitch[1][2])/440)
+            phase=7. if standby else 0.
+            uv = [(.5+u*(.5+.093*v*v),.5+(35.5*v*(1+.198*u*u)+pitch[1][2]-phase)/t.height)
                   for u,v in vecs]
             if previous:
                 for i in range(n):
@@ -617,20 +708,39 @@ class Instrument:
             driven(aircraft,shift=(signal('standby_aircraft_mm',-1.9,1.9,0),1.,-90))
         # One continuous bent strip from rail to rail. The light insert and
         # dark border share a seam with no overlapping faces or free ends.
-        mid = [(0,0),(.10,-.093),(.2,0),(.48,0),(.69,0),(.82,-.156),(.85,-.156)]
-        mid = [(-u,v) for u,v in reversed(mid[1:])]+mid
+        bead=.033 if standby else .017
+        mid = [(.866*bead,0),(.10,-.061 if standby else -.093),
+               (.2,0),(.48 if standby else .417,0),(.69,0),(.82,-.156),(.85,-.156)]
+        mid = [(-u,v) for u,v in reversed(mid)]+mid
         rows = []
         for u,v in mid:
             def strip(off,d):
                 return x+u*r,z+(v+off)*r,f+d
+            centre=abs(u)<bead
+            edge=max(.0355,bead*1.38) if centre else .0355
+            slot=.5*bead if centre else .019
+            crest=3.036 if centre else 3.1
             rows.append(aircraft.points([strip(w,h) for w,h in
-                ((-.0355,2.73),(-.0355,3.03),(-.019,3.1),(.019,3.1),(.0355,3.03),(.0355,2.73))]))
+                ((-edge,2.73),(-edge,2.997),(-slot,crest),(slot,crest),(edge,2.997),(edge,2.73))]))
         aircraft.face(rows[0],'flat')
         for (a,b),((u,_),(v,_)) in zip(zip(rows,rows[1:]),zip(mid,mid[1:])):
             insert = max(abs(u),abs(v))<=.48
+            centre=u<0<v
+            if centre:
+                lo,hi,peak=aircraft.points([(x,z-bead*r,f+3.036),(x,z+bead*r,f+3.036),(x,z,f+3.1)])
+                ring=[a[2],lo,b[2],b[3],hi,a[3]]
+                for i,k in enumerate(ring):
+                    aircraft.face([ring[i-1],k,peak],'miniature',True)
             for j in range(6):
-                material = 'ivory' if j==3 and insert else 'flat' if insert else 'rim'
-                aircraft.face([a[j-1],b[j-1],b[j],a[j]],material)
+                if centre and j==3:
+                    continue
+                material = 'miniature' if j==3 and insert else 'flat' if insert else 'rim'
+                strip=[a[j-1],b[j-1],b[j],a[j]]
+                if centre and j==2:
+                    strip.insert(3,lo)
+                if centre and j==4:
+                    strip.insert(1,hi)
+                aircraft.face(strip,material)
         aircraft.face(rows[-1][::-1],'flat')
         for side in (-1,1):
             u,v = x+side*.831*r,z-.156*r

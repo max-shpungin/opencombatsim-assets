@@ -97,6 +97,8 @@ def build():
     assert len(power)==22
     inventory()
     f2.main.build_front_main_panel(batch=False,repeater=f2.rear_panel)
+    from f5e_cockpit import panel_contacts
+    panel_contacts.bake(OUT)
     inventory()
     sticks = {}
     def check_stick(rig):
@@ -132,6 +134,7 @@ def build():
     assert checks['closure_rays']==before
     proof.write_text(json.dumps(checks,indent=2))
     batch()
+    panel_contacts.assign()
     inventory()
     path = HERE/'f5f_2seat.glb'
     bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_yup=True,

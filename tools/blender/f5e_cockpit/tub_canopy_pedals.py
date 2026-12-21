@@ -122,6 +122,63 @@ def heel_finish(gull, tandem=False):
     return [np.concatenate((a[-high:],a[:high]),axis=1) for a in maps]
 
 
+def toe_relief(x,z,base,rough,metal,ao,depth):
+    """F-2 aluminium casting, seen at the installed rake in 04 and 27.
+
+    Dimensions and wear are fitted estimates. The sharp-edged dark
+    stencil on the earlier mesh read as printing. Form the actual draft
+    of the raised strokes in the height field at ~5.4 px/mm instead.
+    """
+    def fillet(mask,radius):
+        # Compact, separable taper in chart pixels.
+        a=mask.astype('f')
+        for axis in (0,1):
+            a=sum((radius+1-abs(i))*np.roll(a,i,axis)
+                  for i in range(-radius,radius+1))/(radius+1)**2
+        return a
+    t=np.clip((z+161)/431,0.,1.)
+    rear=63-232*t+68*np.sin(t*pi)
+    fin=(z>-161)&(z<270)&(x>rear)&(x<rear+112*(1-t)**.81)
+    plinth=(abs(x)<248)&(z>-192)&(z<-155-25*(x/248)**4)
+    cast=fillet(fin|plinth,5)
+    mark=np.zeros_like(x)
+    h,w=x.shape
+    draw_ms33558_text(mark,x,z,'NORTHROP',0,-242,52,1,w,h,1.19)
+    name=fillet(mark,2)
+    crest=cast+name
+    border=np.clip((abs(x)-316)/54,0,1)+np.clip((z-304)/91,0,1)
+    polish=np.clip(1-((x-8-.16*z)/202)**2-((z-75)/345)**2,0,1)
+    lip=np.clip(1-((x+15)/309)**2-((z+358)*.035)**2,0,1)
+    # Burnishing affects gloss first. Preserve the paint in the recessed
+    # areas and at the junctions of the cheek and web.
+    polished=np.round(12*polish+14*lip)/14
+    field=base-15.-np.rint(27*border)[...,None]
+    field+=np.rint(9*polished+33*lip)[...,None]
+    field+=(np.rint(-19*cast-47*name+11*polished*crest))[...,None]
+    base[:]=field
+    metal[:]=.58+.19*polished-.17*name
+    rough[:]=.52-.145*polished-.044*cast+.048*name
+    ao[:]=1.-.14*np.round(border*8)/8-.115*np.maximum(0,1-abs(crest-.26)*4)
+    depth[:]=.48*cast+.32*name-.31*border+.17*lip
+
+
+def drive_relief(x,z,base,rough,metal,ao,depth):
+    """Dark plated cross drive in the shallow crown. 222 px / 7 mm."""
+    r=np.hypot(x,z)
+    u=np.maximum(abs(x),abs(z))
+    v=np.minimum(abs(x),abs(z))
+    signed=np.maximum(v-(13.8-.074*u),u-65.)
+    slot=np.clip((3.-signed)/8,0,1)
+    groove=np.clip((4.6-abs(r-94))*.27,0,1)
+    lip=np.clip(1.-abs(signed-4.5)*.35,0,1)
+    body=1.-np.clip((r-82.)/29,0.,1.)
+    base[:]=np.array((91,95,98))+np.rint(9*body-38*slot-32*groove+13*lip)[...,None]
+    ao[:]=1.-.45*slot-.23*groove
+    metal[:]=.71-.24*slot-.31*groove
+    rough[:]=.395+.11*slot+.13*groove-.045*lip
+    depth[:]=.014*lip-.092*groove-slot*(.217-.0013*u)
+
+
 def paint_atlas(tandem=False):
     """Independent, edge-padded top-down tiles. Relief is signed millimetres."""
     verify_normal_concavity()
@@ -170,7 +227,9 @@ def paint_atlas(tandem=False):
             draw_ms33558_text(coverage, x,z,word,cx,cz,size,1,w,h)
             ink(coverage>.42, *style)
 
-        if key == 'fin':
+        if tandem and key=='fin':
+            toe_relief(x,z,base,rough,metal,ao,depth)
+        elif key == 'fin':
             # Swept cast emblem and raised foundry mark on the toe web.
             t = np.clip((z+174)/442,0,1)
             l = 45-216*t+65*np.sin(t*pi)
@@ -178,20 +237,8 @@ def paint_atlas(tandem=False):
             motif = (z>-174)&(z<268)&(x>l)&(x<edge)
             plinth = (abs(x)<258)&(z>-207)&(z<-174-15*(x/258)**4)
             ink(motif|plinth,(53,59,64),.42,.42,.29)
-            if tandem:
-                # A cast alloy return, flat behind the foundry mark and
-                # burnished at the rolled heel, with a dark inner radius.
-                raised = motif|plinth
-                tone = np.rint(6*np.exp(-((x-37)/158)**2))
-                border = (np.clip((abs(x)-293)/64,0,1)+
-                          np.clip((z-281)/89,0,1))
-                base[~raised] += (tone-14-35*border)[~raised,None]
-                base[raised] += 25
-                depth -= .6*border
-                rough += .062-.006*tone+.04*border
-            else:
-                ink(z>291,(44,48,51),.1,.76)
-                ink((z>298)&((x.astype(int)+720)%15<5),(65,67,68),.25)
+            ink(z>291,(44,48,51),.1,.76)
+            ink((z>298)&((x.astype(int)+720)%15<5),(65,67,68),.25)
             label('NORTHROP',0,-273,63,(38,43,47),.38,.4,.3)
             # Sparse, feathered abrasion. Preserve the contrast of the cast
             # fin and the lettering even on the high points of the web.
@@ -239,6 +286,8 @@ def paint_atlas(tandem=False):
         elif key == 'light':
             label('LIGHT',0,178,43)
             label('OFF',0,-172,44)
+        elif tandem and key=='screw':
+            drive_relief(x,z,base,rough,metal,ao,depth)
         elif key == 'screw':
             radius = np.hypot(x,z)
             depth += np.round(np.maximum(0,1-(radius/109)**2)*16)*.045
@@ -285,7 +334,8 @@ def paint_atlas(tandem=False):
                 blend(np.clip((9.3-distance)/1.6,0,1),(51,56,61),-.21,.57,.04)
                 blend(np.clip((6.6-distance)/1.6,0,1),(126,132,135),.46,.44,.44)
         packed = pack_orm_rgb8(ao,rough,metal)
-        relief = heightfield_to_opengl_normal_rgb8(depth, 2.0)
+        density={'fin':798/148,'screw':222/7}.get(key,2.) if tandem else 2.
+        relief = heightfield_to_opengl_normal_rgb8(depth,density)
         if key=='sheet':
             assert relief[47,w//2,1]<126 and relief[52,w//2,1]>130
         for dest,src in ((rgb,base),(orm,packed),(normal,relief)):
@@ -493,6 +543,32 @@ class Batch:
         self.turn(center,axis,[(0,r),(.42*sign,r*.94),(.29*sign,r*.77)],
                   STEEL,16,'screw',caps=(False,True),bands={1:SHADOW})
 
+    def cross_drive(self,face,uv):
+        """Turn only the threaded cross head, never its mounting circle.
+
+        A fanned cap shares one pole. Whole cap polygons receive circular
+        coordinates, independent of the extents of an odd angular sample.
+        """
+        pts=[self.points[i] for i in face.vertices]
+        chart=list(uv)
+        if (.5,.5) in chart:
+            centre=pts[chart.index((.5,.5))]
+            offsets=[(u-.5,v-.5) for u,v in chart]
+        else:
+            assert len(pts)>=8
+            centre=sum(pts,Vector((0.,0.,0.)))/len(pts)
+            axis=max(range(3),key=lambda k:abs(face.normal[k]))
+            x,y=((1,2),(0,2),(0,1))[axis]
+            radius=max((p-centre).length for p in pts)
+            offsets=[(p[x]/(2*radius),p[y]/(2*radius)) for p in (v-centre for v in pts)]
+        # Stable even when Blender changes the face order at triangulation.
+        seed=41+self.s.seat
+        for value in centre:
+            seed=(seed*167+round(value*100))%65521
+        angle=(.5*pi)*((seed*seed+3869*seed)%65521+.5)/65521
+        c,s=cos(angle),sin(angle)
+        return [(.5+c*u-s*v,.5+s*u+c*v) for u,v in offsets]
+
     def emit(self, binding=None):
         mesh = bpy.data.meshes.new(self.name)
         mesh.from_pydata([(v-self.pivot)*MM for v in self.points],[],self.faces)
@@ -521,6 +597,8 @@ class Batch:
                 uv = zip(coords(x),coords(y))
                 if key in ('placard','latch'):
                     uv = [(1-u,v) for u,v in uv]
+            if self.s.tandem and key=='screw':
+                uv=self.cross_drive(face,uv)
             for i,(u,v) in zip(face.loop_indices,uv):
                 layer.data[i].uv = (hardware_finish.uv('optic',u,v) if idx in (4,5) else
                                     hardware_finish.uv(key,u,v) if idx==3 else
@@ -642,8 +720,11 @@ def forebody(shell, s):
 
 def cover(shell, sign, seat, y, z, width, height, radius):
     """All inspection plates have flat skins and a separate rolled edge."""
+    # The low inspection covers sit behind the bucket cheeks. Keep their
+    # straight spans, both rolled returns and all four screw lands.
+    arcs = (2 if z<-600 else 3) if shell.s.tandem else 6
     def outline(inset):
-        for u,v in rounded_outline(width/2-inset,height/2-inset,radius-inset,3 if shell.s.tandem else 6):
+        for u,v in rounded_outline(width/2-inset,height/2-inset,radius-inset,arcs):
             yield sign*(seat-inset),y+u,z+v
     # Returned rim surrounding the recessed skin, with a dark witness groove.
     def step(inset, depth):
@@ -1618,13 +1699,14 @@ def wet_card(s,bow,x,z):
     # A dark float top, underside and axle remain behind the window.
     rotor.face(edges[0][::-1],SHADOW)
     rotor.face(edges[1],SHADOW)
-    # Saddle the post on the two bottom facets inside the bowl.
+    # Saddle the dark journal on both bottom facets of the inner
+    # sleeve. A reflective axle reads as a second lubber line.
     def foot(i):
         u,v = cos(tau*i/12),sin(tau*i/12)
-        return x+u,y+v,z-28.5+abs(u)*tan(pi/32)
+        return x+u,y+v,z-liner_radius(y+v)+abs(u)*tan(3*pi/16)
     bow.loft([[foot(i) for i in range(12)],
               [(x+cos(tau*i/12),y+sin(tau*i/12),z-4.8) for i in range(12)]],
-             STEEL,cap=False)
+             SHADOW,cap=False)
     made = rotor.emit()
     key,limits = measurement
     made['ocs_instrument'] = json.dumps(dict(group='compass',axis='y',
@@ -1635,6 +1717,29 @@ def wet_card(s,bow,x,z):
 # tab high on the outer shoulder. Bracket dimensions are estimates.
 F2_CARD = (124.,65.)
 F2_CARD_LIGHT = (168.35,552.8,74.2)
+
+
+def liner_radius(station):
+    # Far shoulder ends on a vertex of each corresponding taper facet.
+    rear=28.5-(28.5-26)*2/8
+    return 28.34+(rear-28.34)*(station-570.2)/(632.-570.2)
+
+
+def bowl_lining(bow,x,z):
+    # The front edge lands against the real mounting flange at 570.2.
+    # Concentrate planes at the shoulders of its 53.2 x 22 rounded bore.
+    # At the rear seat on eight of the 32 exterior vertices. For either
+    # facet, the distance to its plane exceeds the bore support at the
+    # front. The full swept card rectangle stays inside *both* ends.
+    for a,b in ((0,pi/8),(pi/8,pi/2)):
+        c,s=cos(.5*(a+b)),sin(.5*(a+b))
+        edge=cos(.5*(b-a))
+        assert liner_radius(570.2)*edge>23.6*c+8*s+3+.07
+        assert liner_radius(632.)*edge>24.35*c+5.05*s+1.
+    def ring(station):
+        r=liner_radius(station)
+        return [(x+r*cos(i*pi/8),station,z+r*sin(i*pi/8)) for i in (0,1,4,7,8,9,12,15)]
+    bow.loft([ring(570.2),ring(632.)],SHADOW,cap=False)
 
 
 def compass_hanger(bow):
@@ -1715,6 +1820,7 @@ def build_compass(s, bow):
         bow.turn((x,0,z),1,[(570.2,28.5),(584,28.5),(610,28.5),
                             (630,28.5),(638,26),(642,21)],
                  SHADOW,32,caps=(False,True),bands={1:ALLOY})
+        bowl_lining(bow,x,z)
         wet_card(s,bow,x,z)
         for u in (-25.2,25.2):
             bow.flush_screw((x+u,559,z-26),1,-1,3.74)

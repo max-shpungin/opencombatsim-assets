@@ -27,6 +27,7 @@ def hatch_evidence(report):
     """Check occupied frames and prove the empty crank macro independently."""
     from PIL import ImageChops
     from hood_audit import crank_projection
+    from hatch_photometry import sources,mechanical_test
     from instrument_audit import Export
 
     study = report['hatch_study']
@@ -37,8 +38,7 @@ def hatch_evidence(report):
     checked = json.loads((OUT/'instruments.json').read_bytes())
     proof = study['crank'] = crank_projection(model,checked)
     assert proof['triangles']==len(model.tri)
-    path = {p['deg']:p for p in proof['path']}
-    proof['changes'] = {}
+    study['diffuse']=sources(OUT,model.hash,checked)
     for engine in ('web','ue'):
         def gray(name):
             with Image.open(OUT/f'{engine}_{name}.png') as im:
@@ -53,27 +53,16 @@ def hatch_evidence(report):
                 # Negative control. The mechanism has left this fixed lens
                 # completely. Every pixel must equal the studio background.
                 # Require contrast of the actual motion in this very lens.
-                with Image.open(file) as raw:
-                    assert raw.convert('RGB').getextrema()==((9,9),(14,14),(20,20))
+                empty=OUT/'web_crank_head_sky.png'
+                with Image.open(file) as raw, Image.open(empty) as sky:
+                    assert raw.size==sky.size==(1200,800)
+                    assert raw.mode==sky.mode=='RGBA'
+                    assert raw.tobytes()==sky.tobytes()
+                proof['empty_sha256']=hashlib.sha256(empty.read_bytes()).hexdigest()
                 pic = ImageChops.difference(pic,gray('crank_head_fore_open'))
             assert ImageStat.Stat(pic).stddev[0]>5,(engine,name)
 
-        # Test the recorded joint in both projections, including the wider
-        # image after lift and the stationary pin with only the front open.
-        for a,b,angle,view in (
-            ('crank_head','crank_head_open',0,'macro'),
-            ('crank_head_fore_open','crank_head_open',0,'macro'),
-            ('aft_rocker','aft_rocker_open',0,'arm'),
-            ('aft_rocker_part','aft_rocker',19,'arm'),
-            ('aft_rocker_aft_open','aft_rocker',38,'arm'),
-            ('aft_rocker_open','aft_rocker',38,'arm')
-        ):
-            x,y = map(round,path[angle][view])
-            delta = ImageChops.difference(gray(a),gray(b))
-            spread = ImageStat.Stat(delta).stddev[0]
-            count = sum(delta.crop((x-10,y-10,x+11,y+11)).histogram()[6:])
-            assert spread>5 and count>=220,(engine,a,b,spread,count)
-            proof['changes'][engine+'_'+a] = dict(pixels=count,contrast=spread)
+    mechanical_test(OUT,proof)
 
 
 def evidence():
@@ -240,8 +229,22 @@ def evidence():
     eyes = json.loads((OUT/'eyes.json').read_bytes())
     geometry = json.loads((OUT/'geometry.json').read_bytes())
     assert eyes['sha256']==geometry['sha256']==report['sha256']
+    solid = json.loads((OUT/'instrument_solid.json').read_bytes())
+    wells = geometry['needle_wells']
+    assert solid['sha256']==wells['input_sha256']==hashlib.sha256((OUT/'before_needles.glb').read_bytes()).hexdigest()
+    for key in ('poses','standby','range_flags','linked','door_press','staged','total','errors','sightlines'):
+        assert panel[key]==solid[key],key
+    report['pointer_wells'] = dict(poses=solid['total'],solid_sha256=solid['sha256'],
+        wells=len(wells['checks']),hidden_faces=wells['triangles'])
     report['exported_geometry'] = dict(**eyes['quality'],solid_corners_saved=geometry['welded'],
         single_sided_materials=geometry['closed_materials'],closed_primitives=len(geometry['closed']))
+    report['exported_geometry']['sealed_primitives'] = len(geometry['sealed'])
+    report['exported_geometry']['single_sided_uses'] = len(geometry['closed'])+len(geometry['sealed'])
+    report['native_finish'] = json.loads((OUT/'native_finish.json').read_bytes())
+    stock = json.loads((OUT/'p5bench'/'ue'/'interchange'/'stock.json').read_bytes())
+    assert report['native_finish']['sha256']==stock['sha256']==report['sha256']
+    assert stock['driver']==report['surfaces']['driver'] and len(stock['views'])==30
+    report['surfaces']['stock_interchange'] = stock['views']
     report['binocular_samples'] = {name:eyes[name] for name in ('sight','crown_mm','pad_mm','turn','sweep')}
     report['binocular_samples']['horizon'] = {key:r['horizon'] for key,r in eyes['aperture'].items()}
     report['binocular_samples']['instructor_center'] = eyes['aperture']['1/0/0']['intervals_deg']
@@ -373,10 +376,15 @@ def build(pairs, cyan=False):
     assert contract['sha256']==hashlib.sha256(mesh).hexdigest()
     change(base64.b64encode(mesh).decode(),base64.b64encode(gzip.compress(mesh,mtime=0)).decode())
     change('(() => {\n  "use strict";','(async () => {\n  "use strict";')
-    change('function buildGlSceneFromLod(lodEntry)', 'async function buildGlSceneFromLod(lodEntry)')
+    change('  function buildGlSceneFromLod(lodEntry)', '  async function buildGlSceneFromLod(lodEntry)')
     change('const bytes = b64ToBytes(lodEntry.b64);', '''const compressed = new Blob([b64ToBytes(lodEntry.b64)]);
     const stream = compressed.stream().pipeThrough(new DecompressionStream("gzip"));
-    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());''')
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    // Digest the actual *decoded* bytes, including every embedded PNG.
+    if(globalThis.crypto?.subtle) {
+      const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+      canvas.dataset.modelHash=[...hash].map(x=>x.toString(16).padStart(2,"0")).join("");
+    }''')
     change('state.scenes.push(buildGlSceneFromLod(lod))','state.scenes.push(await buildGlSceneFromLod(lod))')
     cameras = VIEWS
     if cyan:
@@ -411,6 +419,11 @@ def build(pairs, cyan=False):
     span('    const fovDeg =','    const proj =',
          '    const fovDeg=options.fov??views[state.camPreset][3], zNear=options.near??.003;\n')
     span('          if (kind === "momentary") {','        if (nd.motion',MOTION)
+    change('        local = mat4FromTRS(t, q, nd.scale);','''        local = mat4FromTRS(t, q, nd.scale);
+        if(location.hash==="#diagnostic"){
+          nd.reviewPose=t.some((v,i)=>Math.abs(v-nd.translation[i])>1e-8)||
+            q.some((v,i)=>Math.abs(v-nd.rotation[i])>1e-8)?[...t,...q]:null;
+        }''')
     span('  function defaultControlValue(ctrl) {','  for (const c of PAYLOAD.controls) {\n    state.controlValues',
          '  function defaultControlValue(ctrl) {return restPosition(ctrl)}\n')
     change('state.controlValues[ctrl.control_id] = val;', '''actuator(activeScene(),ctrl.control_id,val);
@@ -419,91 +432,140 @@ def build(pairs, cyan=False):
     change('1.35, 1.30, 1.20','1.96, 1.89, 1.76')
     change('0.36, 0.48, 0.64','0.48, 0.58, 0.71')
     change('0.14, 0.17, 0.20','0.21, 0.23, 0.26')
-    # Use the shared shell, control hierarchy and PBR lighting unchanged.
-    # P-11 supplies the indexed geometry path and the optical viewport.
+    # The shared control hierarchy stays intact. P-11 samples all colour
+    # charts with an sRGB sampler, including hardware filtering and mips.
+    # Derive the upload mode from each material slot, never a filename.
+    change('function uploadImageTexture(imgInfo, doc, bin) {',
+           'function uploadImageTexture(imgInfo, doc, bin, srgb) {\n    const epoch=gpuEpoch;')
+    change('      im.onload = () => {','''      im.onload = () => {
+        if(epoch!==gpuEpoch||gl.isContextLost())return;''')
+    change('        canvas.dataset.loaded = String(Number(canvas.dataset.loaded || 0)+1);',
+           '''        canvas.dataset.loaded = String(Number(canvas.dataset.loaded || 0)+1);
+        if(canvas.dataset.loaded==="24")canvas.dataset.context="ready";''')
+    change('gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);',
+           '''gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+        const coverage=lampStencil(imgInfo.name,im);
+        if(coverage)gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,im.width,im.height,0,
+            gl.RGBA,gl.UNSIGNED_BYTE,coverage);
+        else gl.texImage2D(gl.TEXTURE_2D,0,srgb?gl.SRGB8_ALPHA8:gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,im);''')
+    change('        baseTex: typeof baseTexIdx', '''        stencil: baseTexIdx!=null&&STENCILS.has(doc.images[doc.textures[baseTexIdx].source].name),
+        baseTex: typeof baseTexIdx''')
+    change('const images = (doc.images || []).map((im) => uploadImageTexture(im, doc, bin));',
+           '''if(restoring)await restoring;
+    function resources() {
+    const formats=new Map();
+    function format(slot,srgb) {
+      if(!slot)return;
+      const source=doc.textures[slot.index].source;
+      if(formats.has(source)&&formats.get(source)!==srgb)throw Error("Ambiguous colour encoding");
+      formats.set(source,srgb);
+    }
+    for(const mat of doc.materials) {
+      const pbr=mat.pbrMetallicRoughness;
+      format(pbr.baseColorTexture,true);format(mat.emissiveTexture,true);
+      format(pbr.metallicRoughnessTexture,false);format(mat.normalTexture,false);format(mat.occlusionTexture,false);
+    }
+    if(formats.size!==doc.images.length)throw Error("Unreferenced image");
+    const images = doc.images.map((im,i)=>uploadImageTexture(im,doc,bin,formats.get(i)));''')
     span('  function readAccessor(', '  function buildWireIndices(', '')
     change('new Uint32Array(idx.length * 2)', 'new idx.constructor(idx.length * 2)')
+    scripts = ('instruments.js', 'renderer.js', 'contact.js', 'illumination.js', 'mirror_projection.mjs')
+    from flood_mounts import mounts
+    from instrument_audit import Export
+    lamps=mounts(Export(mesh,read_art=False))
     span('  function makeDisplayTexture(', '  function createSolidTexture(',
-         (HERE/'instruments.js').read_text('utf8')+'\n'+(HERE/'renderer.js').read_text('utf8')+'\n')
+         'const FLOOD_MOUNTS='+json.dumps(lamps)+';\n'+
+         '\n'.join((HERE/name).read_text('utf8') for name in scripts).replace(
+             'export function ', 'function ').replace('export const SUN_RAYS', 'const SUN_RAYS')+'\n')
     span('    const meshes = (doc.meshes', '    const nodes = (doc.nodes',
          '    const streams = buildStreams(doc,bin,materials,'+json.dumps(contract['closed'] + contract.get('sealed', []))+');\n'
-         '    const meshes = streams.meshes;\n')
-    change('    return scene;','    scene.batches=makeBatches(scene,streams);\n    return scene;')
+         '''    const charts=images.map((texture,i)=>({texture,name:doc.images[i].name,srgb:formats.get(i)}));
+    return {charts,streams,meshes:streams.meshes};
+    }
+    const {charts,streams,meshes}=resources();
+''')
+    change('    return scene;','''    scene.batches=makeBatches(scene,streams);
+    scene.charts=charts;
+    scene.rebuild=()=>{
+      const custom=scene.screen.backup(),fresh=resources();
+      scene.charts=fresh.charts;
+      scene.meshes=fresh.meshes;
+      scene.apertures=null;
+      Object.assign(scene.batches,makeBatches(scene,fresh.streams));
+      scene.screen.update(state.sight===2||state.sight===3,scene.focus);
+      if(custom)scene.screen.upload(...custom);
+    };
+    return scene;''')
     change('  uniform mat4 u_model;', '''  layout(location=4) in mat4 u_model;
   layout(location=8) in vec4 a_response;
   flat out vec4 v_response;
-  out vec4 v_instrument;''')
+  out vec4 v_instrument;
+  out vec3 v_local;''')
     change('    vec4 wp = u_model * vec4(a_pos, 1.0);','''    v_response=a_response;
+    v_local=a_pos;
     v_instrument=vec4(a_pos.xy*u_model[2].w,u_model[1].w,u_model[2].w);
     vec4 wp=vec4((u_model*vec4(a_pos,1.)).xyz,1.);''')
     change('v_uv = a_uv;','v_uv = a_uv+vec2(0.,u_model[0].w);')
-    change('  uniform vec3 u_emissive;\n  uniform float u_highlight;', '''  flat in vec4 v_response;
-  #define u_emissive max(vec3(0.),v_response.xyz)
-  #define u_highlight v_response.w
-  uniform int u_sight_mode;
-  uniform vec4 u_glass;
-  uniform vec2 u_span;\n'''+(HERE/'instrument_shader.glsl').read_text('utf8'))
-    change('    vec3 emis = u_emissive;', '''    vec3 emis = u_emissive;
-    if (v_instrument.z > .5) emis+=phosphor(v_instrument.xy,v_instrument.z,baseTexLin.g);
-    else if (v_instrument.z < -1.5) {
-      // Utility lamp, expressed in radii on the installed lens. Vary the
-      // spot width without changing cockpit illumination or signaling.
-      float rr=dot(v_instrument.xy,v_instrument.xy);
-      bool flood=v_instrument.z < -2.5;
-      float beam=flood ? 1.+.48*exp(-6.*rr)-.73*rr :
-                         .027+1.64*exp(-15.*rr)+.08*exp(-2.4*rr);
-      emis*=beam*(.71+1.03*baseTexLin.g);
-    }
-    else if (v_instrument.z < -.5) {
-      // Printed lenses transmit more at the engraved legends. The dark
-      // lands still pick up a small amount of diffuse internal scatter.
-      emis*=.026+1.58*max(baseTexLin.r,max(baseTexLin.g,baseTexLin.b));
-    } else if(v_instrument.w>0.) {
-      emis+=vec3(.52,.35,.18)*albedo*v_instrument.w;
-    }''')
-    change('max(u_base_color.rgb, vec3(0.0)) * baseTexLin',
-           '(v_response.x < 0. ? -v_response.xyz : max(u_base_color.rgb, vec3(0.0))) * baseTexLin')
-    change('    if (u_shade_mode == 3) {','''    // A clipped, subpixel facet can interpolate an undefined depth on
-    // some multisample rasterizers. It cannot win a finite depth test.
-    if (isnan(gl_FragCoord.z)) discard;
-    if (u_shade_mode >= 4) {
-      out_color = vec4(vec3(u_shade_mode == 4 ? 1.0 : 0.),1.);
-      return;
-    }
-    if (u_shade_mode == 3) {''')
-    span('    if (u_has_disp_tex > 0.5)', '    if (u_highlight > 0.01)', '''    if (u_has_disp_tex > 0.5 && u_sight_mode != 0) {
-      // Re-intersect the current eye ray with the combiner plane at the
-      // reference eye. Parallel rays from either eye sample the same texel.
-      vec3 ray = v_world_pos - u_cam_pos;
-      vec2 st = v_uv;
-      float denom = ray.z-u_glass.w*ray.y;
-      if (u_sight_mode != 2) {
-        float depth = (u_glass.z-u_glass.w*u_glass.y)/min(-0.0001,denom);
-        st = vec2(0.5)+(depth*ray.xy-u_glass.xy)*vec2(1.,-1.)/u_span;
-      }
-      vec4 glyph = texture(u_disp_tex,st);
-      if(denom < -0.001 && all(greaterThanEqual(st,vec2(0))) && all(lessThanEqual(st,vec2(1)))) {
-        float gain = u_sight_mode == 1 ? u_reticle_gain : 1.;
-        emis += glyph.rgb * glyph.a * (2.4*gain);
-        alpha = max(alpha,glyph.a*.97*min(1.,gain));
-      }
-    }
+    surface = (HERE/'surface.glsl').read_text('utf8')
+    aperture = (HERE/'aperture.glsl').read_text('utf8')
+    wheel = (HERE/'wheel.glsl').read_text('utf8')
+    instruments = (HERE/'instrument_shader.glsl').read_text('utf8')
+    span('  const PBR_FS =', '  function compileProgram(',
+         '  const PBR_FS="#version 300 es\\n"+COMMON_LIGHT+'+
+         json.dumps(instruments+aperture+wheel+surface)+';\n')
+    span('  const pbrProg = compileProgram(gl, PBR_VS, PBR_FS);','  const state =',
+         '''  let pbrProg,studio,WHITE_TEX,FLAT_NORM_TEX;
+  function createPrograms(){
+    fields.clear();
+    const linear=!!gl.getExtension("EXT_color_buffer_float");
+    pbrProg=compileProgram(gl,PBR_VS,rangeSource(PBR_FS,linear));
+    studio=createStudio('''+json.dumps(cyan)+''',linear);
+    gl.useProgram(pbrProg);
+    for (const [i,slot] of ["base","norm","orm","disp"].entries())
+      gl.uniform1i(uniform("u_"+slot+"_tex"),i);
+    WHITE_TEX=createSolidTexture(gl,[255,255,255,255]);
+    FLAT_NORM_TEX=createSolidTexture(gl,[128,128,255,255]);
+  }
+  createPrograms();
+  watchStudio();
 ''')
-    change('  function drawFrame() {', '  function drawFrame(options={}) {')
+    change('data-light="glint">Glint</button>', '''data-light="glint">Low sun</button>
+          <button class="pill" data-light="dusk">Dusk</button>
+          <button class="pill" data-light="night">Night</button>
+          <button class="pill" id="dc-only" aria-pressed="false" title="Preview lamp supply with AC unavailable and DC available">DC only</button>''')
+    # Source availability is independent of the atmosphere selector.
+    # Keep both the click handler and active-highlight loop on modes only.
+    assert page.count('#grp-light button.pill')==2
+    page=page.replace('#grp-light button.pill','#grp-light button.pill[data-light]')
+    change('  function lightingParams() {','''  const supply=document.getElementById("dc-only");
+  supply.onclick=()=>{
+    state.dcOnly=!state.dcOnly;
+    supply.classList.toggle('active',state.dcOnly);
+    supply.setAttribute("aria-pressed",String(state.dcOnly));
+    state.dirty=true;
+  };
+  function lightingParams() {
+    if(state.lightMode==="dusk")return {
+      sunDir:[-.82,.064,.41],sunCol:[.39,.157,.052],
+      skyCol:[.089,.117,.176],gndCol:[.043,.034,.026],glint:0
+    };
+    if(state.lightMode==="night")return {
+      sunDir:[.32,.95,-.16],sunCol:[.0018,.0025,.004],
+      skyCol:[.008,.012,.022],gndCol:[.0025,.0035,.006],glint:0
+    };''')
+    change('  function drawFrame() {','''  function drawFrame(options={}) {
+    if(studio.lost||gl.isContextLost()||canvas.dataset.context==="restoring")return;''')
+    change('    if (state.dirty) {\n      state.dirty = false;', '''    if (state.dirty && Number(canvas.dataset.loaded)===24) {
+      state.dirty = false;''')
     change('    const eye = [\n      state.target[0] + state.orbitDist',
            '    const eye = options.eye || [\n      state.target[0] + state.orbitDist')
     change('const view = mat4LookAt(eye, state.target, [0, 1, 0]);',
            'const view = mat4LookAt(eye, options.target || state.target, options.up || [0, 1, 0]);')
-    span('    // Subtle reference floor grid', '    const light = lightingParams();', '')
-    span('    const locModel = gl.getUniformLocation', '    gl.bindVertexArray(null);\n    updateHud();',
-         '    drawCockpit(sc,view,proj,eye,options);\n')
-    for name in ('view','proj','cam_pos','sun_dir','sun_col','sky_col','ground_col','glint_boost'):
-        change('gl.getUniformLocation(pbrProg, "u_'+name+'")','uniform("u_'+name+'")')
-    change('  const WHITE_TEX =', '''  gl.useProgram(pbrProg);
-  for (const [i,slot] of ["base","norm","orm","disp"].entries())
-    gl.uniform1i(uniform("u_"+slot+"_tex"),i);
-  const WHITE_TEX =''')
-    span('  // Build subtle reference floor grid','  const state =','')
+    span('    if (tiger) gl.clearColor(', '    gl.bindVertexArray(null);\n    updateHud();',
+         '''    window.ocsCounter?.begin?.(gl);
+    runStudio(sc,view,proj,eye,options);
+    window.ocsCounter?.end?.(gl);
+''')
     change('        <div class="tool-group" id="grp-lod">','''        <div class="tool-group" id="grp-sight">
           <span class="tool-label">Sight</span>
           <button class="pill active" data-sight="1">Infinity</button>
@@ -528,7 +590,27 @@ def build(pairs, cyan=False):
   if(location.hash==="#diagnostic") {
     const sc=activeScene(), b=sc.batches;
     window.ocsProbe={
-      frame:options=>{drawFrame(options);return sc.stats},
+      frame:options=>{state.dirty=false;drawFrame(options);return sc.stats},
+      expireLamps:()=>{studio.lampKey=null},
+      reviewPose:()=>({
+        controls:state.controlValues,light:state.lightMode,dc:!!state.dcOnly,sight:state.sight,
+        camera:[state.camPreset,state.target,state.orbitDist,state.orbitYaw,state.orbitPitch],
+        selection:state.selectedControlId
+      }),
+      beamProbe:(foot,axis,boxes)=>{
+        const sample={slot:6,...beamProjection(utilityCone(foot,axis,false),6,mat4LookAt,mat4Perspective)};
+        return {key:lampKey([sample],false),eye:sample.eye,tile:affectedTiles([sample],boxes).length,
+                view:[...sample.view],projection:[...sample.proj]};
+      },
+      beamLayout:()=>FLOOD_MOUNTS.fixed.flatMap((bank,seat)=>
+        [...bank,utilityCone([0,0,0],[0,0,-1],true)].map((source,i)=>{
+          const slot=7*seat+i;
+          const {basis,rect,view,proj,eye}=beamProjection(source,slot,mat4LookAt,mat4Perspective);
+          return {slot,source,basis,rect,view:[...view],proj:[...proj],eye};
+        })),
+      fields:()=>({sun:studio.sun,contact:studio.contact,ambient:studio.ambient,
+        lamps:studio.lampKey?studio.beams:null,mirrors:studio.reflections,resolve:studio.frame,linear:studio.linear}),
+      charts:()=>sc.charts,
       camera:key=>applyCameraPreset(key),
       set:values=>{for(const [id,v] of Object.entries(values))actuator(sc,id,v);updateSceneWorldMatrices(sc)},
       lamp:(id,v)=>commandLamp(sc,id,v),
@@ -536,11 +618,49 @@ def build(pairs, cyan=False):
         [n.name,{seat:n.station,pose:[...n.worldMat],scroll:n.scroll||0,mapping:n.instrument}])),
       lights:()=>lightingLevels(sc),
       scopeLevels,
+      sunBounds:()=>{
+        const result={};
+        for(const [key,dir] of Object.entries(SUN_RAYS)){
+          const {proj,view}=sunProjection(dir,mat4LookAt);
+          const m=mat4Mul(proj,view),low=[1,1,1],high=[-1,-1,-1];
+          let count=0;
+          for(const g of b.ordered)for(const item of g.entries){
+            const v=b.read(item.p.positions),u=mat4Mul(m,item.node.worldMat);
+            for(let j=0;j<v.length;j+=3){
+              for(let i=0;i<3;i++){
+                const q=u[i]*v[j]+u[i+4]*v[j+1]+u[i+8]*v[j+2]+u[i+12];
+                low[i]=Math.min(low[i],q);high[i]=Math.max(high[i],q);
+              }
+              count++;
+            }
+          }
+          result[key]={count,low,high};
+        }
+        return result;
+      },
+      coatings:()=>b.ordered.flatMap(g=>g.entries.map(e=>({
+        node:e.node.name,material:e.p.material.name,station:e.node.station,finish:e.p.material.finish,
+        control:e.control,group:e.group,role:e.role,beam:e.beam,lit:e.isLens,
+        on:e.on,off:e.off,radius:e.node.instrument?.radius
+      }))),
+      mounts:()=>FLOOD_MOUNTS,
+      fixture:()=>({
+        poses:Object.fromEntries(sc.nodes.filter(n=>n.reviewPose).map(n=>[n.name,n.reviewPose])),
+        scroll:Object.fromEntries(sc.nodes.filter(n=>n.scroll).map(n=>[n.name,n.scroll])),
+        lights:lightingLevels(sc),source:lightingParams(),utility:[utilitySample(0),utilitySample(1)],
+        duty:Object.fromEntries([...sc.panel.indicators].map(id=>[id,lampLevel(sc,id)])),
+        scope:scopeLevels(),fNumber:fNumber(),desks:sc.panel.desks.map(d=>d.values),focus:sc.focus
+      }),
       select:id=>{state.selectedControlId=id},
       surfaces:()=>Object.fromEntries([...b.selection].map(([id,ids])=>[id,[...ids]])),
       control:id=>state.controlValues[id],
       physical:id=>[...sc.panel.nodes.get(id).worldMat],
       component:name=>[...sc.nodes.find(n=>n.name===name).worldMat],
+      optics:()=>({
+        addresses:Object.fromEntries(b.ordered.flatMap(g=>g.entries.map(e=>
+          [e.id,[e.node.name,e.p.material.name]]))),
+        transforms:Object.fromEntries(sc.nodes.filter(n=>n.mesh>=0).map(n=>[n.name,[...n.worldMat]])),
+      }),
       upload:(pixels,width,height)=>sc.screen.upload(pixels,width,height),
       indicators:()=>b.indicators.map(item=>({id:item.control,seat:item.node.station,
         box:[...worldBounds(item)],material:item.p.material.name,on:item.on,off:item.off})),
@@ -550,7 +670,7 @@ def build(pairs, cyan=False):
   }
   function defaultControlValue(ctrl)''')
     change('Triangles: ${sc.totalTris} | Primitives: ${sc.primCount}',
-           '${sc.stats?.triangles??sc.totalTris} triangles · ${sc.stats?.calls??sc.primCount} draws')
+           'Main ${sc.stats?.triangles??sc.totalTris} tris · ${sc.stats?.calls??sc.primCount} draws')
     # UI and framing checks are tied to this export. Keep all camera
     # transforms, live controls and comparison pairs in the offline file.
     guide_data = (HERE/'review_areas.json').read_bytes()

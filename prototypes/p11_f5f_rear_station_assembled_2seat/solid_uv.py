@@ -194,6 +194,11 @@ def pack(path, display, geometry):
         doc['bufferViews'].append(dict(buffer=0,byteOffset=len(blob),byteLength=uv.nbytes,target=34962))
         blob.extend(uv.tobytes())
     from visibility_trim import refine
+    import needle_wells
+    # Keep the complete pointer export for a second sweep. Only flat
+    # undersides enclosed by continuous opaque rings qualify.
+    out=path.parent/'_renders'
+    blob=needle_wells.reclaim(doc,blob,geometry,out,goal=14)
     blob = refine(doc,blob,geometry,path.parent/'_renders')
     prepack = len(blob)
     from shared_ranges import reuse, reuse_ends, reuse_contained
@@ -211,3 +216,6 @@ def pack(path, display, geometry):
 
     final_vertices, final_uv = capture_sight(path)
     assert np.array_equal(final_vertices, display[0]) and np.array_equal(final_uv, display[1])
+    needle_wells.verify(path.read_bytes(),geometry,(out/'before_needles.glb').read_bytes())
+    from mesh_contract import verify_sides
+    geometry['sidedness']['packed']=verify_sides(doc,blob,geometry)

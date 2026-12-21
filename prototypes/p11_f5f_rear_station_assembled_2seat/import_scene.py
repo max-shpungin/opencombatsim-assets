@@ -34,7 +34,7 @@ def cm(p):
     return ue.Vector(y/10,x/10,z/10)
 
 
-def setup_camera():
+def reference_lighting():
     # Only the key scatters through the atmosphere. Keep the other two
     # lights as restrained studio fills in the cockpit.
     actors.spawn_actor_from_class(ue.SkyAtmosphere,ue.Vector(),transient=True)
@@ -64,11 +64,33 @@ def setup_camera():
     ue.AutomationLibrary.finish_loading_before_screenshot()
     sky.recapture_sky()
     ue.SystemLibrary.execute_console_command(world,'r.SkylightRecapture')
+
+
+EXPOSURE_BIAS = 1.
+FILM_TOE = .15
+
+
+def setup_camera():
     camera = actors.spawn_actor_from_class(ue.SceneCapture2D,ue.Vector(),transient=True)
     lens = camera.get_component_by_class(ue.SceneCaptureComponent2D)
     lens.capture_every_frame = lens.capture_on_movement = False
     lens.capture_source = ue.SceneCaptureSource.SCS_FINAL_COLOR_LDR
-    target = ue.RenderingLibrary.create_render_target2d(world,1200,800,ue.TextureRenderTargetFormat.RTF_RGBA8_SRGB)
+    # SceneCapture2D needs a view state for a manual EV to take effect.
+    # One meter setting and native film response for every environment.
+    lens.set_editor_property('always_persist_rendering_state',True)
+    post = lens.get_editor_property('post_process_settings')
+    for name,value in (
+        ('auto_exposure_method',ue.AutoExposureMethod.AEM_MANUAL),
+        ('auto_exposure_apply_physical_camera_exposure',False),
+        ('auto_exposure_bias',EXPOSURE_BIAS),('film_toe',FILM_TOE)):
+        post.set_editor_property('override_'+name,True)
+        post.set_editor_property(name,value)
+    lens.set_editor_property('post_process_settings',post)
+    lens.set_editor_property('post_process_blend_weight',1.)
+    # Final LDR already carries the display transfer. A second sRGB
+    # attachment conversion crushes the lowest tones into coarse steps.
+    target = ue.RenderingLibrary.create_render_target2d(world,1200,800,ue.TextureRenderTargetFormat.RTF_RGBA8)
+    target.set_editor_property('target_gamma',2.2)
     lens.texture_target = target
     ue.SystemLibrary.execute_console_command(world,'r.Tonemapper.Quality 2')
     ue.AutomationLibrary.finish_loading_before_screenshot()
@@ -82,7 +104,7 @@ def frame_view(camera, lens, key):
     camera.set_actor_location_and_rotation(cm(eye),rot,False,True)
 
 
-def hatch_study(components,camera,lens,target):
+def hatch_study(components,camera,lens,target,scene,rig):
     """Drive the imported chains on their actual parents. All Blender and
     glTF distances are converted to the same Unreal editor centimetres.
     """
@@ -114,12 +136,9 @@ def hatch_study(components,camera,lens,target):
         raise_hoods(front,rear)
         for key in cameras.split():
             frame_view(camera,lens,key)
-            lens.capture_scene()
-            ue.AutomationLibrary.finish_loading_before_screenshot()
-            lens.capture_scene()
             label = key+'_'+suffix
-            ue.RenderingLibrary.read_render_target_pixel(world,target,0,0)
-            export_png(world,target,OUT/f'ue_{label}.png')
+            from ue_evidence import capture
+            capture(scene,camera,lens,target,rig,label,OUT/f'ue_{label}.png')
             captures[label] = dict(camera=key,front_deg=front,rear_deg=rear)
     raise_hoods(0,0)
     return dict(nodes=len(errors),max_origin_uu=max(v[0] for v in errors),
@@ -127,17 +146,29 @@ def hatch_study(components,camera,lens,target):
 
 
 def render(components):
+    from types import SimpleNamespace
+    from ue_evidence import capture,channels,record,imported_finish
+    from ue_surfaces import Studio
+    # UE can execute this file in a separate Python globals dictionary.
+    scene=SimpleNamespace(HERE=HERE,actors=actors,world=world,position=position,
+                          raw=raw,doc=doc,export_png=export_png,cm=cm,frame_view=frame_view,VIEWS=VIEWS)
+    root=OUT/'p5bench'/'ue'
     camera, lens, target = setup_camera()
-    for key in PAIRS+PANEL_DETAILS:
+    stock=channels(scene,camera,lens,target,root,'stock')
+    def photograph_stock(incoming):
+        imported_finish(camera,lens,target,incoming,root)
+    rig=Studio(scene,components,before_materials=photograph_stock)
+    for key in dict.fromkeys((*PAIRS,*PANEL_DETAILS,*VIEWS)):
         frame_view(camera, lens, key)
-        lens.capture_scene()
-        ue.RenderingLibrary.read_render_target_pixel(world,target,0,0)
-        ue.AutomationLibrary.finish_loading_before_screenshot()
-        lens.capture_scene()
-        export_png(world,target,OUT/f'ue_{key}.png')
-    study = hatch_study(components,camera,lens,target)
+        capture(scene,camera,lens,target,rig,key,OUT/f'ue_{key}.png')
+    study = hatch_study(components,camera,lens,target,scene,rig)
+    optics=dict(rig.activity)
+    evidence=record(scene,camera,lens,target,rig,root,stock)
+    rig.release()
     ue.RenderingLibrary.release_render_target2d(target)
-    return study
+    (root/'optics.json').write_text(json.dumps(optics,indent=1)+'\n','utf8')
+    return study,dict(sha256=evidence['sha256'],driver=evidence['input_sha256'],
+                      pairs=len(evidence['views']),editor_views=len(optics),sources=len(rig.addresses))
 
 
 def lod0_stack(params):
@@ -161,6 +192,15 @@ def lod0_stack(params):
         for key in keys:
             dst.set_editor_property(key, src.get_editor_property(key))
     mesh = assets.get_editor_property('mesh_pipeline')
+    common = assets.get_editor_property('common_meshes_properties')
+    # Small lathe charts, flange returns and the fine relief of the
+    # console tiles rely on full-precision vertices. Keep the authored
+    # normals and let MikkTSpace cover every mixed chart/solid section.
+    # Disabling recomputation leaves zero tangents on the untextured
+    # sections of eighteen combined components on 5.9.
+    common.set_editor_property('use_full_precision_u_vs',True)
+    common.set_editor_property('use_high_precision_tangent_basis',True)
+    common.set_editor_property('recompute_tangents',True)
     mesh.set_editor_property('build_nanite', False)
     assert not mesh.get_editor_property('build_nanite')
     paths = [make_path(assets.get_path_name())]
@@ -168,6 +208,46 @@ def lod0_stack(params):
         paths.append(make_path(f'/Interchange/Pipelines/{name}.{name}'))
     params.set_editor_property('override_pipelines', paths)
     return assets
+
+
+def imported_sides(components):
+    """Read actual UE material inheritance before any preview assignments."""
+    def mode(material):
+        while isinstance(material,ue.MaterialInstance):
+            spec=material.get_editor_property('base_property_overrides')
+            if spec.get_editor_property('override_two_sided'):
+                return bool(spec.get_editor_property('two_sided')),material.get_name()
+            material=material.get_editor_property('parent')
+        assert isinstance(material,ue.Material)
+        return bool(material.get_editor_property('two_sided')),material.get_name()
+
+    materials={}
+    uses=single=opaque=0
+    mismatch=[]
+    for node in doc['nodes']:
+        if 'mesh' not in node:
+            continue
+        part=components[node['name']]
+        prims=doc['meshes'][node['mesh']]['primitives']
+        assert len(prims)==part.get_num_materials(),node['name']
+        for i,primitive in enumerate(prims):
+            source=doc['materials'][primitive['material']]
+            instance=part.get_material(i)
+            name=instance.get_name()
+            if name not in materials:
+                value,parent=mode(instance)
+                materials[name]=dict(double_sided=value,defined_by=parent,
+                                     source=source['name'],uses=0)
+            row=materials[name]
+            row['uses']+=1
+            uses+=1
+            if row['double_sided']!=bool(source.get('doubleSided',False)) or row['source']!=source['name']:
+                mismatch.append([node['name'],i,source['name'],name])
+            if not row['double_sided']:
+                single+=1
+                opaque+=source.get('alphaMode','OPAQUE')=='OPAQUE'
+    return dict(slots=uses,single_sided=single,opaque_single_sided=opaque,
+                materials=materials,mismatches=mismatch)
 
 
 def audit(render_images=True):
@@ -196,6 +276,7 @@ def audit(render_images=True):
     interaction_fields = 0
     portable, followers = {}, {}
     imported_nanite = 0
+    formats, textures = {}, {}
     for n in nodes:
         key = n['name']
         c = components.get(key)
@@ -279,6 +360,12 @@ def audit(render_images=True):
                 errors.append([key,'missing mesh'])
             continue
         mesh = c.static_mesh
+        build = editor.get_lod_build_settings(mesh,0)
+        mode = formats[key] = {k:bool(build.get_editor_property(k)) for k in (
+            'use_full_precision_u_vs','use_high_precision_tangent_basis','recompute_tangents','recompute_normals')}
+        if not (mode['use_full_precision_u_vs'] and mode['use_high_precision_tangent_basis'] and
+                mode['recompute_tangents'] and not mode['recompute_normals']):
+            errors.append([key,'LOD0 precision and basis',mode])
         options = editor.get_nanite_settings(mesh)
         if options.enabled:
             imported_nanite += 1
@@ -294,6 +381,16 @@ def audit(render_images=True):
             if isinstance(mat,ue.MaterialInstanceConstant):
                 for param in mat.get_editor_property('texture_parameter_values'):
                     tex = param.parameter_value
+                    if tex and tex.get_name() not in textures:
+                        textures[tex.get_name()] = dict(srgb=tex.get_editor_property('srgb'),
+                            compression=str(tex.get_editor_property('compression_settings')),
+                            filter=str(tex.get_editor_property('filter')),
+                            group=str(tex.get_editor_property('lod_group')),
+                            mip_policy=str(tex.get_editor_property('mip_gen_settings')),
+                            wrap=[str(tex.get_editor_property(k)) for k in ('address_x','address_y')],
+                            green=tex.get_editor_property('flip_green_channel'),
+                            lod=tex.get_editor_property('lod_bias'),
+                            width=tex.blueprint_get_size_x(),height=tex.blueprint_get_size_y())
                     if tex and tex.get_editor_property('compression_settings')==ue.TextureCompressionSettings.TC_NORMALMAP:
                         normals[tex.get_name()] = dict(flip_green=tex.get_editor_property('flip_green_channel'),
                                                        srgb=tex.get_editor_property('srgb'))
@@ -306,14 +403,17 @@ def audit(render_images=True):
                   errors=errors,bindings=bindings,normal_maps=normals,combiner_materials=slots,
                   instrument_sha256=instruments,instrument_seats=instrument_seats,
                   interaction_fields=interaction_fields,portable_controls=portable,
-                  followers=followers,
+                  followers=followers,lod0=formats,textures=textures,
                   design_eye_uu=eyes,max_translation_error_uu=max(distances),uu_per_m=100,
                   frame='Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y).')
+    if not errors:
+        report['interchange_sides']=imported_sides(components)
     (OUT/'editor.json').write_text(json.dumps(report,indent=2))
     ue.log('F2 audit '+str(len(errors))+' errors '+str(errors[:4]))
     if render_images:
-        report['hatch_study'] = render(components)
+        report['hatch_study'],report['surfaces'] = render(components)
         (OUT/'editor.json').write_text(json.dumps(report,indent=2))
+    return components
 
 
 if __name__ == "__main__":

@@ -326,8 +326,36 @@ def dial(kind, primary):
     return t
 
 
-def ball_chart():
-    """ARU and standby share engraved latitude lines. UV per degree is constant."""
+def ball_chart(standby=False):
+    """Uniform latitude spacing with separate ARU and standby engravings."""
+    if standby:
+        # 1F-5E-1 Fig 1-57, owner 08. Twelve short horizon dashes,
+        # a five degree rung, a split CLIMB/DIVE pair and *no* meridian.
+        # The short drum only sweeps -78..+92. Centre this print on +7
+        # and keep both full 35.5 degree half-fields at the native pitch.
+        t=Scale(72,244,3.9,(27,29,32))
+        t.rgb[(t.z+7)>=0]=(204,207,199)
+        t.rough=.57
+        t.ao=np.clip(1.-.34*(t.x/36)**2,.55,1.)
+        for y in range(-115,131,5):
+            v=y-7
+            fg=BLACK if y>0 else NEEDLE
+            if not y:
+                for x in range(-33,34,6):
+                    t.line((x-1.48,v),(x+1.48,v),1.34)
+            elif y%10:
+                t.line((-3.1,v),(3.1,v),.79)
+            elif abs(y)==10:
+                t.lettering('CLI' if y>0 else 'DI',-8.8,v,3.36,.83,.163)
+                t.lettering('MB' if y>0 else 'VE',8.24,v,3.36,.83,.163)
+                t.line((-3.,v),(3.,v),.74)
+            else:
+                t.line((-20.9,v),(20.9,v),.78)
+                if not y%30:
+                    for x in (-26.1,26.1):
+                        t.lettering(str(abs(y)),x,v,3.68,.81,.162)
+            t.ink(fg,.029)
+        return t
     # Equator at zero. Allow the pole to pass across the instrument window.
     t = Scale(72, 440, 3.9, (33, 32, 31))
     for a in range(-360, 361, 180):
@@ -364,7 +392,10 @@ def ball_chart():
 
 
 def mach_card():
-    t = Scale(61, 61, 3.9)
+    # A slate-grey drum inside the darker rotating aperture preserves
+    # the black index line between graduations (owner 07). Keep the
+    # background below the internal lighting cutoff.
+    t = Scale(61, 61, 3.9, (42,43,44))
     for n in range(50, 221, 2):
         a = n*1.8
         major = not n%10

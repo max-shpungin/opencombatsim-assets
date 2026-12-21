@@ -1,14 +1,14 @@
 # Prototype Completion Receipt — P-11: Production F-5F Rear Station (Seat 1) & Full Assembled 2-Seat Cockpit (f5f_2seat.glb)
 
 - **Status**: `completed`
-- **Branch**: `proto/p-11` (base `main` @ `5af8b3f`)
-- **Completed (UTC)**: `2026-12-20T13:44:19+00:00`
+- **Branch**: `proto/p-11` (base `main` @ `6df7a32`)
+- **Completed (UTC)**: `2026-12-21T09:34:28+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18906.7 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18688.2 KB)
 
 ## Plain-English Summary
-Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and instrument panels. Verified 456 bindings, 59 needles, 5,220 clearance poses, the offline viewer and UE import. Full aft-left stick fit and J85 case sizes remain open.
+Pass 5 refits the engine instruments within the fixed panels and updates native materials, lighting response, optics and covered geometry. Both stations passed the asset and UE 5.9 import checks. The exact GLB is in the offline review. See the register for remaining clearance, lighting, geometry budget and headset work ahead of independent acceptance.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
@@ -108,7 +108,9 @@ Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and i
 - `prototypes/p11_f5f_rear_station_assembled_2seat/README.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.json`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.md`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/SURFACES.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/air_audit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/aperture.glsl`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/asset_manifest.toml`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/breaker_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/build_packet.py`
@@ -116,15 +118,23 @@ Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and i
 - `prototypes/p11_f5f_rear_station_assembled_2seat/clearance.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/compare_revisions.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/compare_sightlines.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/compare_wells.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/console_profile.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/contact.js`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/contact_review.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/deck_checks.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/exact_png.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/flood_mounts.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/gauge_fit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/gpu_probe.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/guard_passes.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/hardware_clearance.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/hatch_photometry.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/hood_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/hotas_checks.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/illumination.js`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/import_scene.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_audit.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/instrument_checks.mjs`
@@ -136,8 +146,12 @@ Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and i
 - `prototypes/p11_f5f_rear_station_assembled_2seat/macro_sheet.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/mesh_contract.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/mirror_audit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/mirror_projection.mjs`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/motion_audit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/native_finish.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/navigation_check.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/needle_wells.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/normal_palette.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/pack_maps.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/panel_survey.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/profile.mjs`
@@ -161,15 +175,35 @@ Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and i
 - `prototypes/p11_f5f_rear_station_assembled_2seat/solid_interior.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/solid_uv.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/stick_fit.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface.glsl`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_cache.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_checks.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_compare.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_compass.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_cost.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_depth.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_gallery.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_maps.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_optics.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_schedule.mjs`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/surface_signal.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/switch_checks.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/trim_checks.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/ue5_import_report.json`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/ue_evidence.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/ue_hatch.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/ue_illumination.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/ue_materials.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/ue_mirrors.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/ue_shading.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/ue_surfaces.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_enclosure.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_eyes.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_neck.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/verify_visibility.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/views.py`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/visibility_trim.py`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/wheel.glsl`
 - `prototypes/ue5_harness/.gitignore`
 - `prototypes/ue5_harness/Config/DefaultEngine.ini`
 - `prototypes/ue5_harness/Config/DefaultInput.ini`
@@ -703,6 +737,7 @@ Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and i
 - `tools/blender/f5e_cockpit/f2_combiner.py`
 - `tools/blender/f5e_cockpit/f2_console.py`
 - `tools/blender/f5e_cockpit/f2_emergency.py`
+- `tools/blender/f5e_cockpit/f2_gauges.py`
 - `tools/blender/f5e_cockpit/f2_gear.py`
 - `tools/blender/f5e_cockpit/f2_grip.py`
 - `tools/blender/f5e_cockpit/f2_harness.py`
@@ -723,6 +758,7 @@ Pass 4 refined the F-5F flight controls, seats, hoods, sight, leg openings and i
 - `tools/blender/f5e_cockpit/instrument_art.py`
 - `tools/blender/f5e_cockpit/instrument_mounts.py`
 - `tools/blender/f5e_cockpit/instruments.py`
+- `tools/blender/f5e_cockpit/panel_contacts.py`
 - `tools/blender/f5e_cockpit/rear_station_f5f.py`
 - `tools/blender/f5e_cockpit/rotary_hardware.py`
 - `tools/blender/f5e_cockpit/switch_hardware.py`

@@ -58,7 +58,13 @@ def station(model, seat):
         'center': radar[:2].round(2).tolist(), 'size': size[:2].round(2).tolist()}}
     if not seat:
         gauges['ALR'] = case(origin('rwr_int_knob')+(30,-31,0), CAST, 41.25)
-        gauges['EGT'] = case(origin('Needle_EGT_L_0'), RIM, 28.5)
+        egt = origin('Needle_EGT_L_0')
+        # Earlier revisions have the 57 mm rim. Distinguish it by the
+        # indexed ring on the mounting plane before measuring the full case.
+        base = fixed[RIM][abs(fixed[RIM][:,2]-plane[2])<.001]
+        radii = np.linalg.norm(base[:,:2]-egt[:2],axis=1)
+        radius = 25.4 if (abs(radii-25.4)<.001).sum()>=24 else 28.5
+        gauges['EGT'] = case(egt, RIM, radius)
     # The lower cases use the narrower 2-ATI flange. Measure its
     # installed edges separately from the primary cluster. The standby
     # pull and turn control can never extend beyond its swept cylinder.
@@ -78,7 +84,7 @@ def station(model, seat):
                            vertical_gap_mm=round(float(alt[1]-42.07-centres[0][1]-30.165),3),
                            swept_standby_clearance_mm=round(float(lower_gap),3),
                            hook_x_mm=round(float(origin('ArrestingHook_Plunger')[0]),3))
-    metal = fixed[GRAY]
+    metal = fixed.get('FS_36231 panel enamel', fixed[GRAY])
     end = np.abs(metal[(metal[:,1] < -397.95) & (abs(metal[:,2]-plane[2]) < .05), 0])
     assert end.size and abs(end.min()-end.max()) < .05
     width = left['size'][0]
@@ -95,7 +101,8 @@ def station(model, seat):
 def survey(model, seat, bvh, owners, offset):
     gauges, batch, plane = station(model, seat)
     viewer = Vector(EYES[seat]+offset)
-    mask = np.array([p.node == batch and p.material == GRAY for p in model.parts])
+    mask = np.array([p.node == batch and p.material in (GRAY, 'FS_36231 panel enamel')
+                     for p in model.parts])
     centre = Vector(EYES[seat])
 
     def shoot(x, y):
@@ -232,7 +239,8 @@ def main():
         assert np.allclose(bottom['horizontal_gap_mm'], expected, atol=.015)
         assert bottom['swept_standby_clearance_mm'] > 3.2
         assert bottom['hook_x_mm'] == (-278. if name == 'front' else -244.)
-    assert report['current']['front']['gauges']['ALR_to_engine'] == 8.25
+    front = report['current']['front']['gauges']
+    assert front['EGT']['size']==[50.8,50.8] and front['ALR_to_engine']==16.35
 
 
 if __name__ == '__main__':

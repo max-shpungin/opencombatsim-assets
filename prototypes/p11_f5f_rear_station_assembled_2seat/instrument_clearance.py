@@ -424,7 +424,9 @@ def chute_sequence(name,controls,transforms,names):
 
 
 def verify():
-    raw = (HERE/'f5f_2seat.glb').read_bytes()
+    import sys
+    complete='--solid-pointers' in sys.argv
+    raw = (HERE/'_renders'/'before_needles.glb' if complete else HERE/'f5f_2seat.glb').read_bytes()
     _,solid,opaque,_,xyz,owners,_ = scene(raw)
     visibility = sightlines(solid,opaque,xyz,owners)
     controls,transforms,all_owners,nearest = frames(raw)
@@ -547,7 +549,8 @@ def verify():
                   standby=standby,range_flags=warnings,sightlines=visibility,
                   linked=linked,door_press=pairs,staged=staged,total=sum(checks.values()),errors=errors,
                   trim=trim,deck=deck,switches=switches,rotaries=rotaries,seats=seats,hotas=hotas,air=air)
-    (HERE/'_renders'/'instrument_clearance.json').write_text(json.dumps(result,indent=2)+'\n','utf8')
+    report='instrument_solid.json' if complete else 'instrument_clearance.json'
+    (HERE/'_renders'/report).write_text(json.dumps(result,indent=2)+'\n','utf8')
     print('Panel hardware',len(checks),len(linked),'nested axes',result['total'],'poses',
           len(contacts),'contact groups',sum(pairs.values()),'door/set pairs',
           sum(v['poses'] for v in standby.values()),'standby trim offsets',flush=True)

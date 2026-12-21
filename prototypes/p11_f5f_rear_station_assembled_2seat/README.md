@@ -1,5 +1,7 @@
 # F-5F tandem cockpit
 
+The production asset is [f5f_2seat.glb](f5f_2seat.glb). The [offline reviewer](review_packet.html) carries the same GLB, with standard gzip compression. The reflection, illumination and control samples in the viewer and editor are demonstrations. For static materials, check the first Interchange captures in [the pilot station](_renders/p5bench/ue/interchange/pilot.png) and [the instructor station](_renders/p5bench/ue/interchange/wso.png).
+
 Open `review_packet.html` in a WebGL2 browser with gzip `DecompressionStream` support. It runs offline. Choose **Pilot** or **Instructor**, then choose an area above the cockpit. **Home → Forward** goes to the design eye. **Home → Wide** shows more of the cockpit. Switch seats to keep a paired view. **Recenter** restores the selected view after you move around. **Reset controls** restores the hardware and instrument samples for both seats.
 
 To test related hardware, try **Panel → Gear & chute**, **Left → Console**, **Center → Pedestal** or **Right → Oxygen**. Use the section names above longer control lists to jump between groups without moving the camera. Use **More** when a narrow screen hides the rest of an area. Click an exposed switch or handle on the model to open its group. Use the controls beside the view to operate it. Click a name to see its original identifier. The camera stays in place during operation. Drag to orbit, right-drag to pan and scroll to zoom.
@@ -11,6 +13,8 @@ Press **/** to search both seats by a printed legend, name or control ID. **Ente
 The same search finds inspection views for parts without a switch. Try **breakers**, **rear left mirror**, **sidewalls**, **leg openings** or **magnetic compass**. Choose an **Inspect** button to look directly at the part. **Back** returns to the search. **Pipper** and **projector** lead to the two sight views and the reticle controls. Use **KB26A** for the film camera and its aperture, magazine and frame controls.
 
 Use **Views** for the full inspection camera library. **Scene** contains lighting, display modes, sight checks and instrument samples. Expand **View details and shortcuts** there to copy the camera position and selected control for a screenshot. **Compare** keeps the matched browser and UE5 images accessible at their captured resolution.
+
+Use **Low sun** to see the raking shadows across the rails, pedals and panels. At **Night**, compare **Datum** with **Dim**. For a dark sight, set the intensity control to its minimum. Each seat has separate instrument, console and flood knobs. **DC only** exercises a review supply condition independently of the environment. See [surfaces, controls and renderer checks](SURFACES.md) for the lighting groups, mirror response and validation limits.
 
 Search for **Pilot arrangement** or **Instructor arrangement** to compare stations. The F-2 canopy has two moving hoods and a separate fixed windblast screen. Search the control list for `front_canopy_clamshell` or `rear_canopy_clamshell` for individual opening, or `tandem_canopy` to move both together. In a split position the combined slider follows the rear hood. Opening a locked hood in the viewer releases its own handle. Closing it returns a handle released this way. Each handle can also be operated separately.
 
@@ -32,7 +36,7 @@ In **Scene → Pilot sight**, use **Left eye**, **Center** or **Right eye** for 
 
 Use Blender 5.3, Python with NumPy and Pillow, Node.js, Chrome and the content-only UE 5.9 harness. Set `CHROME_EXE` if Chrome is installed elsewhere. During the complete rebuild Blender checks clearances, exports the assembly and runs a local Node and headless Chrome check before finishing the GLB. This step uses the offline WebGL2 renderer with four-sample antialiasing. The full preview and final packet still run separately.
 
-The Python command that Blender launches for packing needs `zopfli==0.2.3.post1`. Install it in the Python environment used for generation. This is a build dependency. It changes only the lossless DEFLATE encoding of PNG scanlines, with byte comparisons on unpacking and again after image decode. The viewer and UE need no additional codec. For an isolated installation on this worktree, the following commands put the wheel in the ignored render directory and expose it to the current shell. Skip these commands if that Python already provides the module.
+The Python command that Blender launches for packing needs `zopfli==0.2.3.post1`. Install it in the Python environment used for generation. This is a build dependency. It changes only the lossless DEFLATE encoding of PNG scanlines, with byte comparisons on unpacking and again after image decode. The viewer and UE need no additional codec. For an isolated installation on this worktree, the following commands put the wheel in the ignored render directory and expose it to the current shell. The install is needed only once. In a fresh shell that uses the local wheel, set `PYTHONPATH` again before starting Blender. The first import in the rebuild block checks this before the geometry pass.
 
 ```powershell
 $p = 'prototypes/p11_f5f_rear_station_assembled_2seat'
@@ -42,7 +46,11 @@ $env:PYTHONPATH = (Resolve-Path "$p/_renders/codec_trial").Path + [IO.Path]::Pat
 
 ```powershell
 $p = 'prototypes/p11_f5f_rear_station_assembled_2seat'
+python -B -c "import zopfli.zlib, importlib.metadata as m; assert m.version('zopfli') == '0.2.3.post1'"
+if ($LASTEXITCODE -ne 0) { throw "Check the Python packing dependency and PYTHONPATH" }
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/generate_f5f_2seat_cockpit.py"
+python -B "$p/gauge_fit.py"
+python -B "$p/native_finish.py"
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/verify_eyes.py"
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/verify_enclosure.py"
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/verify_neck.py"
@@ -54,35 +62,66 @@ blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/contact_review.py"
 python -B "$p/sight_camera_check.py"
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/panel_survey.py" -- --previous 1581063
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/review_targets.py"
+blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/instrument_clearance.py" -- --solid-pointers
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/instrument_clearance.py"
+python -B "$p/surface_compass.py"
 cargo run --release -p ocs-runner -- check-asset --manifest "$p/asset_manifest.toml"
 python tools/proto/ue5_env.py
-python "$p/run_ue.py"
 python "$p/build_packet.py" --preview
-node "$p/capture.mjs"
-node "$p/capture.mjs" --instrument-check
-node "$p/capture.mjs" --instruments
+node "$p/capture.mjs" --surfaces --gpu-fixture
+node "$p/capture.mjs" --surfaces --gpu-fixture --hatch-diffuse
+node "$p/capture.mjs" --surfaces --gpu-fixture --fallback
+python -B "$p/surface_maps.py"
+python "$p/run_ue.py"
+python -B "$p/run_ue.py" --hatch-diffuse
+blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/surface_optics.py"
+python -B "$p/surface_signal.py" --ue
+python -B "$p/surface_compare.py"
+python -B "$p/surface_compass.py" --paired
+blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/surface_depth.py"
+python -B "$p/surface_gallery.py"
+node "$p/capture.mjs" --all-cameras --gpu-fixture
+node "$p/capture.mjs" --instruments --gpu-fixture
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/motion_audit.py"
 python "$p/build_packet.py" --cyan
-node "$p/capture.mjs" --cyan
+node "$p/capture.mjs" --cyan --gpu-fixture
 python "$p/build_packet.py"
 node "$p/capture.mjs" verify
+node "$p/capture.mjs" --surfaces --gpu-fixture --match-preview
+node "$p/capture.mjs" --surfaces --gpu-fixture --hatch-diffuse --match-preview
+node "$p/capture.mjs" --all-cameras --gpu-fixture --match-preview
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/verify_visibility.py"
-node "$p/capture.mjs" --retained
-node "$p/capture.mjs" --profile
+node "$p/capture.mjs" --needle-wells --gpu-fixture
+node "$p/capture.mjs" --needle-wells --gpu-fixture --check-layers
+node "$p/capture.mjs" --retained-gpu
 node "$p/capture.mjs" --device
-node "$p/capture.mjs" --enclosure
-node "$p/capture.mjs" --instruments
+node "$p/capture.mjs" --enclosure --gpu-fixture
+node "$p/capture.mjs" --instruments --gpu-fixture
 blender -b --factory-startup --python-exit-code 1 -t 1 -P "$p/motion_audit.py"
 python -B "$p/instrument_audit.py" --actuated
 python -B "$p/selector_plates.py"
 python -B "$p/breaker_audit.py"
 python -B "$p/compare_sightlines.py" --previous 1581063
-node "$p/capture.mjs" --layout
+node "$p/capture.mjs" --layout --gpu-fixture
 python tools/blender/render_ref_comparison.py --glb "$p/f5f_2seat.glb" --pack f5e_f2_full_cockpit_2seat --out "$p/_renders/ref_vs_model_sheet.png"
 python "$p/macro_sheet.py"
-python -B "$p/revision_check.py" --previous 1581063
+python -B "$p/surface_gallery.py" --history
+python -B "$p/revision_check.py" --previous c7d69e7
+python -B "$p/profile_ue.py" --revision c7d69e7
+python -B "$p/profile_ue.py"
 ```
+
+Run one renderer or profiler at a time. The first hardware sweep records the camera, light and motion inputs for Unreal. Keep the preview evidence until the final packet passes `--match-preview`. The second gallery call adds the comparison with Pass 4. Both galleries use `_renders/p5bench/gallery.html` and depend on the local image files. Leave optional browser timing experiments out of a release rebuild. The existing `--profile`, `--surfaces --gpu-fixture --phase` and `--surfaces --gpu-fixture --tile-cache` modes are available for diagnosing performance separately.
+
+The local refit uses the existing main-panel outline at both stations. `gauge_fit.py` reads the packed cases, their glass seat, the control clearance, mounting screw footprints and chart openings for seated and translated eyes. `native_finish.py` reads the embedded textures, contact strips and material factors. Run both before importing. The [instrument notes](INSTRUMENTS.md) separate specified dimensions from estimates. No change to either design eye, grip pivot, pedestal origin, bow, panel width or console length is needed.
+
+The standard camera sweep above records the comparison images on hardware. The final `--all-cameras --gpu-fixture --match-preview` call repeats the same 492 captures on the same adapter and compares each complete PNG with its preview. Check the two manifests `_renders/cameras_hardware.json` and `_renders/cameras_hardware_final.json` for the input and replay hashes. For an independent SwiftShader sweep use `node "$p/capture.mjs"` instead, after saving any images you still need. It replaces the ordinary PNGs. Hardware and software can produce different pixels. Give `--gpu-fixture` a specific test name. The harness checks the renderer string and rejects software fallback.
+
+Use the same adapter for both instrument sweeps. The hardware path records the browser, model, packet and ordered PNG hashes in `_renders/instruments_hardware_preview.json` and `_renders/instruments_hardware_final.json`. It checks every image, including the empty sky frame at the hatch crank. The hardware comparison of the uncut and retained models records both GLB and packet hashes, the camera plan and the actual adapter in `_renders/retained_frames_hardware.json`. Its pixel comparison is identical to the software version. Use `--retained` for that version. Omitting `--gpu-fixture` from both instrument sweeps, cyan, enclosure and layout keeps those checks on SwiftShader. Keep `--profile` as the software baseline and `--device` for the alternating hardware benchmark.
+
+Each `--instruments` sweep includes both `verifyInstruments` and `verifySelections` and records `_renders/instruments.json` before capturing the image series. For a standalone control check, `node "$p/capture.mjs" --instrument-check` stops there. The full sequence already records the controls on preview and delivery.
+
+The two `--hatch-diffuse` captures supplement the full noon sequence with one overcast setting for every camera, in both renderers. They use separate files under `_renders/p5bench/hatch` and `_renders/p5bench/hatch_ue`. The final browser replay checks the preview pixels and measured inputs again. Keep the noon controls, both independent empty-sky captures and the 29 opening images per engine. See [rear canopy measurements](SURFACES.md#rear-canopy-motion) for the three noon grayscale misses and the two contrast tests.
 
 The layout check measures the viewer at seven sizes from 320 to 1,920 pixels wide. It also exercises the camera list, category tabs, seat filters, control search and sample reset. See `_renders/layout.json` for dimensions and the accompanying `layout_*.png` files. The capture script compares control IDs on screen with the delivered GLB, first as a complete set, then by station and again after clearing the station filter. It also checks the compact home layout separately from the full list, the paired area buttons, multi-control operations, exact search, linked hardware, selection without actuation, and reset. `review_areas.json` supplies groups, captions and preferred cameras. `review_targets.py` checks rest-pose sightlines to samples of the actual control surfaces and ranks clear cameras by position, projected size and visibility. The saved `review_routes.json` must match the current asset, camera poses and group definitions. A clear sample cannot guarantee a whole unobstructed part or a legible label. See `review_sightlines.json` for the samples, including blocked locations.
 
@@ -96,7 +135,7 @@ Blender 5.3 treats braces in a temporary directory name as template syntax. If t
 
 ## Pass 1 measurements and limits
 
-The front glass uses the original Blender UV island. The generator captures it before the common solid-hardware packer, establishes exact position order, restores the island and compares the exported float values. Its 146 × 110 mm frontal aperture has center UV (0.5, 0.5). The review shader maps an eye ray to the inclined aperture at the design datum. A parallel ray from the other eye therefore samples the same point. The physical aperture still clips the graphic during a lean. The straight-alpha RGBA8 test texture uses the same upload path as the optional byte-buffer input. Only the review packet implements this projection. The simulator would supply per-eye matrices, a live display image and the appropriate optical alignment. The UE import test checks the display material binding.
+The front glass uses the original Blender UV island. The generator captures it before the common solid-hardware packer, establishes exact position order, restores the island and compares the exported float values. Its 146 × 110 mm frontal aperture has center UV (0.5, 0.5). The review shader maps an eye ray to the inclined aperture at the design datum. A parallel ray from the other eye therefore samples the same point. The physical aperture still clips the graphic during a lean. The straight-alpha RGBA8 test texture uses the same upload path as the optional byte-buffer input. The UE import test checks the display binding and draws a transient angular ring and dot for the review scene. The marked calibration grid and direct RGBA buffer input remain browser checks. A simulator would supply per-eye matrices, a live image and optical alignment.
 
 `verify_eyes.py` reads the **delivered GLB**. It records mesh and UV validity, a per-eye BVH sweep, first surface crossed from the design eye, pad clearance, canopy height and forward rays in `_renders/eyes.json`. Optional `-- --baseline` after the script path measures the incoming file if `_renders/archive/042b780/f5f_2seat.glb` is available. Test coordinates use Blender X right, Y forward and Z up in millimetres. The eyes stay at the specified datums for a straight-ahead centered pose. For each head orientation, the test rotates the eye midpoint about a neck point 75 or 90 mm aft, adds the prescribed translation, then offsets the two eyes by half the IPD along the rotated right vector. IPDs are 58, 64 and 72 mm.
 
@@ -121,7 +160,7 @@ At the instructor center, the lower opening originally spanned −1.15° through
 
 The optimized renderer reuses immutable GLB accessor buffers and native index types. Each instance carries a matrix, independent emission or shutter reflectance and selection. One proof per closed shell checks welded-position edge orientation and positive volume. Open skins and unresolved cases remain double sided. Nearby opaque bounds fall back to two sides. Blended layers draw in depth order, with the single closed outer wheel shell drawn once. The occlusion test accepts only an entire moving bound behind a fixed opaque triangle and inside all three of its projected edge planes for that eye. The moving canopy and mirror surfaces cannot block other draws in this test. Control transforms are updated even when hidden.
 
-The `#diagnostic` harness compares the optimized view to all primitives drawn separately with fixed vertex attributes and identical surface sidedness. A separate two-sided run measures shading changes and compares flat coverage masks. `--diagnose` highlights the latter shading differences in local `profile_*_delta.png` images. Wireframe line buffers are allocated on first use. A second draw checks for reuse. Texture estimates cover the 21 source images as uncompressed RGBA8 through the 1 × 1 mip, excluding render targets, dynamic sight, driver overhead and staging. Repacking the three instructor maps to 2048 × 1024 preserves their native texel pitch and reduces the estimate from 432 to 400 MiB. GPU texture compression would require separate runtime format and fidelity tests.
+The `#diagnostic` harness compares the optimized view to all primitives drawn separately with fixed vertex attributes and identical surface sidedness. A separate two-sided run measures shading changes and compares flat coverage masks. `--diagnose` highlights the latter shading differences in local `profile_*_delta.png` images. Wireframe line buffers are allocated on first use. A second draw checks for reuse. The original Pass 1 texture estimates cover the 21 source images as uncompressed RGBA8 through the 1 × 1 mip, excluding render targets, dynamic sight, driver overhead and staging. Repacking the three instructor maps to 2048 × 1024 preserves their native texel pitch and reduces the estimate from 432 to 400 MiB. GPU texture compression would require separate runtime format and fidelity tests.
 
 Use `_renders/web_mount.png` and `web_mount_lit.png` for the front wheel, with the `web_aft_mount` pair for the instructor. `_renders/hud_*.png` contains both eyes at all three IPDs. `profile_front_*` and `profile_aft_*` include native-size neck turns and shoulder checks. The flow indicator buttons show the mechanical black and white states. The lens tests drive one indicator at a time and include an independent handle stroke, selection and a hidden control returning into view.
 
@@ -145,7 +184,7 @@ The exported GLB has no collapsed geometry, zero-area UV triangles or opposing t
 
 After regenerating all paired views, run `python -B "$p/revision_check.py" --previous 042b780`. Substitute the actual previous commit when checking later revisions. The incoming 042b780 contract is always checked as well. This verifies the embedded GLB, camera poses, PNG and CSP digests, budget, identity of prior controls and needles, UE tags, mechanical coverage and closures.
 
-For a separate renderer measurement run `python -B "$p/profile_ue.py"` or add `--revision 042b780` to profile the original GLB. The harness uses a transient scene, the same camera transforms and lighting as the import checks, and one scene capture per editor tick. Each camera has five warmup frames and twelve timed samples. The synchronous pixel readback includes CPU and GPU work. It measures neither GPU-only time nor stereo frame rate. The sky-only control must have zero mesh rows. The per-pass CSV lists mesh draw commands before final driver submission. UE ListTextures reports the current loaded mip size of the cockpit textures separately from whole-device memory. Check the `profile.json`, `textures.json`, PNG and CSV files under the printed `_renders/profiles/` folder.
+For a separate renderer measurement run `python -B "$p/profile_ue.py"` or add `--revision 042b780` to profile the original GLB. The harness uses a transient scene and one measured eye capture per editor tick. The working model also updates the visible mirror feeds. A stationary control holds their previous views to isolate the cost of updating them. Archived models use the legacy lighting and import materials as a separate baseline. Each camera has five warmup frames and twelve timed samples. The synchronous pixel readback includes CPU and GPU work. It measures neither GPU-only time nor stereo frame rate. The sky-only control must have zero mesh rows. The per-pass CSV lists mesh draw commands before final driver submission. UE ListTextures reports the current loaded mip size of the cockpit textures separately from whole-device memory. Check the `profile.json`, `textures.json`, PNG and CSV files under the printed `_renders/profiles/` folder.
 
 The local comparison viewer at `_renders/compare.html` reads archived unaltered render pairs. To regenerate it from the captured history run `python -B "$p/compare_revisions.py"`. Each `_renders/archive/<short commit>/` contains `stage.json` with a numeric `pass` and short `title`, the GLB, import report, packet and local PNGs. The viewer needs this ignored archive. Only `review_packet.html` is a portable, single-file interactive delivery.
 
@@ -163,7 +202,7 @@ For the VR inspection, open these sheets in `_renders`. The first three pair the
 
 - `vr_rails.png` shows all three arch feet, the fixed bow shoe and the closed seal along the front, slope and rear runs.
 - `vr_corners.png` shows both ends of each dashboard, the rear radar underside and both check-six corners at each seat.
-- `vr_mirrors.png` shows the two design eyes and four mirror close-ups. UE 5.9 skips the main-view real-time SkyLight pass for SceneCapture2D. The offscreen scene explicitly refreshes a movable captured-scene SkyLight after loading the cockpit and atmosphere. The import report records the mean brightness of each mirror face at the design eyes.
+- `vr_mirrors.png` shows the two design eyes and four mirror close-ups. UE 5.9 skips the main-view real-time SkyLight pass for SceneCapture2D. The original offscreen scene used a refreshed movable SkyLight. The current transient materials read independent scene and depth captures from translated virtual pupils. The import report records the mean brightness of each mirror face at the design eyes.
 - `vr_cyan.png` collects 64 local WebGL2 inspection angles against a bright cyan background. These include 20 close-ups, 20 enclosure views and three additional head positions on each side of each seat. The last 12 views inspect each brow and both shoulders with parallel eyes 64 mm apart. The diagnostic uses the same GLB in a separate `_renders/cyan.html` file.
 
 The instructor mode strip follows the four windows in Fig 1-14. The existing `rear_fcs_lamp`, `rear_camera_lamp` and `rear_mode_lamp` bindings drive MSL, DF and GUNS respectively. `rear_manual_lamp` drives MAN separately. All four emit white light.
@@ -222,7 +261,7 @@ The colour test samples red, green and yellow atlas texel centres between 59% an
 
 In the local ink maps grey means visible from both 72 mm eyes. Blue means obstructed in one, amber in both, pink in every tested pose. Read the map together with the rendered controls. Outlines, mounting circles and stripes can pass behind equipment, and parts of the lettering can be hidden in a legitimate pose. These are targeted geometric diagnostics. They do not measure optical clarity, lighting, head comfort or headset readability.
 
-After recording control poses with `capture.mjs --instrument-check`, run the current audit with `--actuated`. The audit applies both raised chart-door transforms and each of the three rear ejection selector positions from that recording. It composes the measured selector pull with each turn and repeats with the handle seated. It traces the actual PRESET and SET legends within each tray, the selector lettering and its index marks from all seven design origins and four additional leans. It excludes the button outline and the decorative sweep arc under the paddle, and fails if any sampled legend point is blocked at a design origin.
+After recording control poses with either `capture.mjs --instruments` or the standalone `--instrument-check`, run the current audit with `--actuated`. The audit applies both raised chart-door transforms and each of the three rear ejection selector positions from that recording. It composes the measured selector pull with each turn and repeats with the handle seated. It traces the actual PRESET and SET legends within each tray, the selector lettering and its index marks from all seven design origins and four additional leans. It excludes the button outline and the decorative sweep arc under the paddle, and fails if any sampled legend point is blocked at a design origin.
 
 The indexer audit sends 45 interior points per triangle on the actual luminous faces to the same eleven origins. It reports any masked points in the translated views and rejects an obstruction at any of the seven design origins.
 
@@ -305,7 +344,7 @@ The generator keeps the Blender controls, visible vertex attributes and optical 
 
 `shared_ranges.py` places matching attribute records at the end of one glTF stream and the start of its partner. Each accessor has its own tightly packed buffer view. Every shared byte and every indexed corner is compared, including UV and tangent data. Draw ranges, moving hierarchies, material assignments and triangle order remain independent. Any new shared index stream must save more than its storage cost including headroom for the header. Where the glTF declares floating-point bounds, the stored decimals resolve to the original single-precision limits. The generator checks their bit patterns after a JSON round trip. After matching pairs, the packer looks for shared records at unused ends and complete buffers already present inside a longer stream. Every view retains four-byte alignment. These steps save storage. They have no effect on submitted draw counts.
 
-The only normalized U16 UVs are synthetic projections on solid-color surfaces with no texture sampler, viewport or tangent stream. They help the UE importer construct a tangent frame. Each connected island keeps its proportions and winding. The writer tests the projected and half-precision winding of every triangle. The delivered-asset check repeats the half test. All sampled charts, including the sight, retain their authored precision. The Unreal static mesh build may quantize UVs again. Test it separately.
+The only normalized U16 UVs are synthetic projections on solid-color surfaces with no texture sampler, viewport or tangent stream. They help the UE importer construct a tangent frame. Each connected island keeps its proportions and winding. The writer tests the projected and half-precision winding of every triangle. The delivered-asset check repeats the half test. All sampled charts, including the sight, retain their authored precision. The current Interchange pass requests full precision and checks each LOD 0 build setting. The surface density test separately quantifies how many transformed UVs would collapse or reverse under naive binary16 conversion.
 
 `visibility_trim.py` considers the stationary opaque structures. It protects moving parts, complete and sealed components, the seat assemblies, optical surfaces and working bearings. It tests both sides, checks again without any candidate acting as an occluder and checks the camera, mirror and head envelopes. No operating mechanism can move away and reveal a surface that only it concealed.
 
@@ -315,6 +354,27 @@ The uncut comparison file is `_renders/before_visibility.glb`. `verify_visibilit
 
 `mirror_audit.py` checks the normals of all four mirrors and their reflected rays in the exported mesh. It projects both mirror faces onto the nominal eye images, excludes occluded and border pixels, and supplies the masks for the UE luminance check. The percentage of rays that clear the cockpit measures the geometry alone. The scene in a working mirror also depends on the aircraft, occupants and outside world.
 
-The original procedural maps are full resolution. `pack_maps.py` considers indexed color first and measures each channel against the RGB artwork. Indexed conversion can change values. It requires RMS error below 1.25 levels out of 255 in every channel. The fitted hardware and seat paint candidates have separate, tighter RMS and peak limits.
+The original procedural maps are full resolution. `pack_maps.py` considers indexed color first and measures each channel against the RGB artwork. Indexed conversion can change values. It requires RMS error below 1.25 levels out of 255 in every channel. Each paint or packed-data reduction has tighter RMS and peak limits. The normal palettes also limit three-dimensional and reconstructed-Z error. The retained RGB normals stay lossless.
 
 `pack_maps.py` tries additional reversible PNG filters after the existing procedural atlas encoding. It keeps the palette, dimensions and every decoded sample. The four pairs in the review packet can use smaller lossless PNG encodings of the original captures. The external files remain unchanged. The import report supplies SHA-256 values for both the original and embedded files. `revision_check.py` checks both, plus channel mode, metadata, dimensions and every decoded byte including alpha.
+
+## Pass 5 materials, light and optics
+
+GLB `3157bfe5f0ff0a27acc41e9666841b16c99c132a47d0f4ec68c8f4c0b3c56492` has 247,711 triangles, 988 primitive uses, 666 meshes, 703 nodes, 185 materials, 24 textures up to 2,048 pixels, 456 controls and one combiner display. At 14,415,148 bytes, it leaves 264,916 bytes and 2,289 triangles free. The local refit added two panel material uses. The 20 definitions created to separate open and closed surfaces did not add geometry submissions.
+
+To see how much of the finish travels with the asset, inspect the **unmodified Interchange materials** at [pilot](_renders/p5bench/ue/interchange/pilot.png), [instructor](_renders/p5bench/ue/interchange/wso.png), [forward gauges](_renders/p5bench/ue/interchange/engines.png) and [aft gauges](_renders/p5bench/ue/interchange/aft_engines.png). The import harness records those views at rest before it sets up powered lenses, moving displays, the sight and mirror captures. The camera, light direction and exposure are shared with the inspection rig. See the [surface evidence](SURFACES.md).
+
+For other lighting, open [the local gallery](_renders/p5bench/gallery.html). **Flight deck** compares hardware WebGL2 with Unreal 5.9 at matched gazes. **Base colour** isolates material response. **Rear hood in overcast** shows the articulated chains in diffuse daylight. The local gallery and study images stay outside the portable packet.
+
+* [Unreal history](_renders/p5bench/gallery.html#unreal-history/wso) pairs the Pass 4 and Pass 5 engine images. The earlier harness used an extra display conversion and different exposure.
+* [Browser history](_renders/p5bench/gallery.html#browser-history/pilot) pairs the Pass 4 software images with the Pass 5 hardware images. A change in contrast between passes can come from the renderer or environment. Compare shape against the reference photographs independently.
+
+### Geometry and reconstruction
+
+Only the two pitch trim pointers omit their buried faces. `needle_wells.py` verifies the floor and continuous retainer around each full rotation. The least margins in the packed model are 0.29999 mm to the floor, 0.99001 mm to the top of the wall and 0.74417 mm radially. The motion tests also run on the complete solids. The check assumes the observer stays outside the instrument. A larger trial passed the geometric enclosure test but failed the raster comparison. The other 28 hands in that trial retain their original back faces.
+
+The full authored assembly had 261,370 triangles. Blender removed 6,709 concealed faces. The exporter removed 5,075 enclosed triangles and 14 buried pointer faces. Of 3,273 further proposed removals, the coverage tests kept 1,345. A second rasterizer detected three additional surfaces in the light, contact or reflection buffers. The export now keeps the corresponding families of slot liners and outer wall returns, protecting another 67 faces. Removing the remaining 1,861 triangles brings the total to 247,711. The survey used 44,904 head positions, 18,440,398 direct tests, 497 grids and 34,782,048 grid rays. All 24 boot screws follow their mounting surfaces. The 20 moving screws retain their positions, UVs, tangents and normals. The net reduction from the 249,996-triangle pause was 2,285 after fitting the new cases. This fell short of the requested 5,000 to 10,000. See 5.51 and 5.53 for the retention decisions.
+
+### Engine inputs
+
+UE 5.9.0-61469031 imported 704 actors with 666 LOD0 meshes, 456 control bindings, 4,591 interaction fields, eight normal maps and the OCS_HUD surface. Interchange preserved the single-sided flag on 203 of 988 material uses. Of these, 201 are opaque. The remainder includes open sheets and groups containing both inside and outside surfaces. A paired opaque depth test covered 7,696,514 samples in 39 views. None lost coverage or shifted by more than 0.01 mm. This measures geometry visibility. Refer to the [refinement register](P11_REFINEMENT.md) for rendering workload and the remaining runtime and headset tests.

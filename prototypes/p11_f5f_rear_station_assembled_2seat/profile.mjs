@@ -9,46 +9,64 @@ import {createHash} from 'node:crypto';
 export function meter(){
   const proto=WebGL2RenderingContext.prototype;
   const audit=window.ocsCounter={frames:0,buffers:0,bytes:0,collect:false};
-  let current;
-  for(const name of ['bufferData','clear','drawElements','drawElementsInstanced','bindVertexArray']){
+  let start,main,phases,total,phase,explicit=false;
+  function bucket(){return {calls:0,instances:0,triangles:0,lines:0,u8:0,u16:0,u32:0,arrays:0,copies:0,clears:0}}
+  function begin(gl){
+    start=performance.now();main=bucket();phases={main};phase=main;total=bucket();
+    if(audit.collect&&audit.timer){
+      audit.query=gl.createQuery();
+      gl.beginQuery(audit.timer.TIME_ELAPSED_EXT,audit.query);
+    }
+  }
+  function end(gl){
+    if(audit.query)gl.endQuery(audit.timer.TIME_ELAPSED_EXT);
+    const record={...main,ms:performance.now()-start,phases,total};
+    if(audit.collect){
+      gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+      record.readMs=performance.now()-start;
+    }
+    audit.last=record;main=phase=null;audit.frames++;
+  }
+  // These hooks contain no model counts. Each command is counted against
+  // the active phase and the whole frame in the WebGL prototype below.
+  audit.begin=gl=>{
+    if(main)throw Error('Unexpected nested cockpit frame');
+    explicit=true;begin(gl);
+  };
+  audit.phase=key=>{phase=phases[key]??=bucket()};
+  audit.end=gl=>{end(gl);explicit=false};
+  function count(target,name,args,gl){
+    if(name==='clear'){target.clears++;return}
+    if(name==='blitFramebuffer'){target.copies++;return}
+    const arrays=name.startsWith('drawArrays');
+    const n=(arrays?args[3]:args[4])??1;
+    target.calls++;target.instances+=n;
+    if(arrays)target.arrays++;
+    else if(args[2]===gl.UNSIGNED_INT)target.u32++;
+    else if(args[2]===gl.UNSIGNED_BYTE)target.u8++;
+    else if(args[2]===gl.UNSIGNED_SHORT)target.u16++;
+    const size=n*(arrays?args[2]:args[1]);
+    if(args[0]===gl.TRIANGLES)target.triangles+=size/3;
+    else target.lines+=size/2;
+  }
+  for(const name of ['bufferData','clear','drawElements','drawElementsInstanced','drawArrays',
+                      'drawArraysInstanced','blitFramebuffer','bindVertexArray']){
     const fn=proto[name];
-    proto[name]=function(...a){
-      if(name==='clear'){
-        current={calls:0,instances:0,triangles:0,lines:0,u8:0,u16:0,u32:0,ms:performance.now()};
-        if(audit.collect&&audit.timer){
-          audit.query=this.createQuery();
-          this.beginQuery(audit.timer.TIME_ELAPSED_EXT,audit.query);
-        }
-      } else if(name==='bufferData'){
+    proto[name]=function(...args){
+      if(name==='clear'&&!explicit)begin(this);
+      if(name==='bufferData'){
         audit.buffers++;
-        audit.bytes+=typeof a[1]==='number'?a[1]:a[1].byteLength;
-      } else if(current&&name.startsWith('drawElements')){
-        const n=a[4]??1;
-        current.calls++;current.instances+=n;
-        if(a[2]===this.UNSIGNED_INT)current.u32++;
-        if(a[2]===this.UNSIGNED_BYTE)current.u8++;
-        if(a[2]===this.UNSIGNED_SHORT)current.u16++;
-        if(a[0]===this.TRIANGLES)current.triangles+=n*a[1]/3;
-        else current.lines+=n*a[1]/2;
+        audit.bytes+=typeof args[1]==='number'?args[1]:args[1].byteLength;
+      }else if(phase&&(name.startsWith('draw')||name==='blitFramebuffer'||name==='clear')){
+        count(phase,name,args,this);
+        count(total,name,args,this);
       }
-      const result=fn.apply(this,a);
-      if(name==='bindVertexArray'&&a[0]===null&&current?.calls){
-        if(audit.query)this.endQuery(audit.timer.TIME_ELAPSED_EXT);
-        const start=current.ms;
-        current.ms=performance.now()-start;
-        if(audit.collect){
-          // Include the cost of a synchronous pixel read in a separate timing.
-          this.readPixels(0,0,1,1,this.RGBA,this.UNSIGNED_BYTE,new Uint8Array(4));
-          current.readMs=performance.now()-start;
-        }
-        audit.last=current;current=null;
-        audit.frames++;
-      }
+      const result=fn.apply(this,args);
+      if(!explicit&&name==='bindVertexArray'&&args[0]===null&&main?.calls)end(this);
       return result;
     };
   }
 }
-
 const invoke=(evaluate,fn,...args)=>evaluate('('+fn.toString()+')(...'+JSON.stringify(args)+')');
 export async function sample(evaluate){
   return invoke(evaluate,async()=>{

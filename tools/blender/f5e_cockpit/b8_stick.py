@@ -104,6 +104,11 @@ def paint(tile, w, h, installed=False):
             relief = np.where(mask,.29*level,grain*.0016+.038*seam)
             rough = np.where(mask,.42-.12*level,.335+.006*grain+.09*slot)
             ao = np.where(mask,.46+.53*level,1-.42*slot)
+            # Wear stays on the high facets. Leave the short exposed
+            # runs above and below the palm and the moulded grooves dull.
+            hand=np.clip(1.-((z-79.)/42.)**2,0.,1.)
+            rough+=np.where(mask,.056-.024*np.round(crest*6*hand),
+                             .077-.023*np.round(hand*4))
     elif tile == 'duck':
         # Paired twisted thread crossings. Offset the picks on alternate rows.
         warp = np.sin(tau*col/6)
@@ -164,6 +169,26 @@ def paint(tile, w, h, installed=False):
             ao -= .74*cut
             base *= (1-.68*cut)[...,None]
             density = 26
+        elif installed and tile=='slider':
+            # Pressed slider, bridge and pull. Retain the owner's dark
+            # brass tone, with clean exposed edges and rubbed shoulders.
+            rim=np.clip(1-abs(r-.86)*13,0.,1.)
+            edge=np.clip(1-abs(abs(y)-.54)*6,0.,1.)
+            burnish=np.maximum(.83*edge,rim)
+            relief+=.029*rim+.009*edge
+            rough+=.039-.142*burnish
+            base+=(np.rint(22*burnish)-4)[...,None]
+            ao-=.19*np.clip((r-.93)*4,0,1)
+        elif installed and tile=='lever':
+            # Turned shank between the gaiter and the semicircular
+            # rocker. v=1/3 is the fillet under the wider shoulder.
+            shoulder=np.clip(1-abs(y-.37)*7,0,1)
+            contact=np.clip((abs(y)-.84)*4,0,1)
+            grain=np.rint(1.21*np.sin(tau*row/7.2))
+            rough+=.043+.014*grain-.109*shoulder
+            ao-=.37*contact+.15*np.clip(1-abs(y-.74)*6,0.,1.)
+            base+=np.rint(5+grain+18*shoulder)[...,None]
+            relief+=.018*shoulder+.003*grain
         elif tile in ('grooves','ribs'):
             count = 20 if tile=='grooves' else 9 if installed else 7
             groove = np.clip(1.3-abs((row+.5)/h*count%1-.5)*5,0,1)
@@ -185,9 +210,10 @@ def paint(tile, w, h, installed=False):
     return np.clip(base,0,255).astype(np.uint8),orm,normal
 
 
-def atlas(installed=False):
+def atlas(installed=False, *, panel_charts=None):
     name = 'MS25451 | Phenolic and cotton duck'
     if name in bpy.data.materials:
+        assert panel_charts is None
         return bpy.data.materials[name]
     verify_normal_concavity()
     arrays = [np.zeros((2048,2048,3),np.uint8) for _ in range(3)]
@@ -202,6 +228,11 @@ def atlas(installed=False):
             maps = paint(tile,w-2*PAD,h-2*PAD,installed)
         for sheet,src in zip(arrays,maps):
             sheet[y:y+h,x:x+w] = np.pad(src,((PAD,PAD),(PAD,PAD),(0,0)),mode='edge')
+    if panel_charts is not None:
+        # The installed grip's checkering uses only part of the original
+        # unroll. Verify chart separation on the exported index buffers.
+        assert installed
+        panel_charts(arrays)
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     tree = mat.node_tree
@@ -1046,6 +1077,57 @@ def hem(index,count,z,offset):
     return (x if q<2 else -x,y if q in (1,2) else -y,z)
 
 
+def installed_pan(boot,x,y):
+    """Press a 9.7 mm screw into the dished washer on the fixed B-8 flange."""
+    from random import Random
+    from . import hardware_finish
+    # Keep the plated lip inboard of every chord. At the diameter
+    # break the height differs from the turned profile by 0.006 mm.
+    assert abs(2.04*(1.-3.65/4.85)-.51)<.006 and 4.85*cos(pi/12)>4.62
+    phase=Random(f'B-8 mount/{boot.rig.seat}/{x}/{y}').random()*pi/2
+    c,s=cos(phase),sin(phase)
+    def xyz(u,v):
+        return x+c*u-s*v,y+s*u+c*v,-127
+    def chart(u,v,drop=0.):
+        # Rotate the geometry, leaving four mirrored quarters in the
+        # screw frame. Extend only the dark outer edge down the return.
+        scale=(32./184.)*(1+drop/9.7)
+        return hardware_finish.uv('boot_drive',.07+scale*abs(u),.07+scale*abs(v))
+    rim=[(4.85*cos(tau*i/12),4.85*sin(tau*i/12)) for i in range(12)]
+    drop=[0.]*12
+    if abs(y)==90 and not boot.rig.hero:
+        # At each corner the flange has two chords per quarter turn.
+        # Its outer bevel goes from (79.6,80,-127) to (81,80,-128.4)
+        # at the tangent. Intersect each crossing edge with the flat
+        # before turning down the overhanging arc onto that exact plane.
+        base=rim
+        world=[xyz(*uv) for uv in base]
+        delta=[abs(a)-79.6+(abs(b)-80)*tan(pi/8) for a,b,_ in world]
+        assert min(map(abs,delta))>.15
+        rim,drop=[],[]
+        for i,uv in enumerate(base):
+            if delta[i-1]*delta[i]<0:
+                t=delta[i-1]/(delta[i-1]-delta[i])
+                rim.append(tuple(a+t*(b-a) for a,b in zip(base[i-1],uv)))
+                drop.append(0.)
+            rim.append(uv)
+            drop.append(max(0.,delta[i]))
+        assert len(rim)==14 and max(drop)<.8
+    seat=boot.ring(xyz(*uv) for uv in rim)
+    peak,=boot.ring([(x,y,-124.96)])
+    top=[chart(*uv) for uv in rim]
+    center=chart(0.,0.)
+    low={i:boot.ring([boot.points[seat[i]]-d*Z])[0] for i,d in enumerate(drop) if d}
+    for j in range(len(rim)):
+        i=(j-1)%len(rim)
+        boot.faces.append((seat[i],seat[j],peak))
+        boot.surface.append((boot.tag,True,[top[i],top[j],center]))
+        edge=[k for k in (i,j) if k in low]
+        if edge:
+            boot.faces.append((seat[j],seat[i],*(low[k] for k in edge)))
+            boot.surface.append((boot.tag,False,[top[j],top[i]]+[chart(*rim[k],drop[k]) for k in edge]))
+
+
 def flange(rig, boot):
     boot.tag = 'flange'
     # Omit collinear points on the long straight lands of the metal frame.
@@ -1062,23 +1144,7 @@ def flange(rig, boot):
     for side in (-1,1):
         for x,y in [(side*(71 if abs(j)>80 else 74),j) for j in (-90,-32,32,90)]+[(side*35,j) for j in (-102,102)]:
             if rig.installed:
-                from . import hardware_finish
-                # Press the convex pan directly into a flush dished
-                # washer. At the diameter break the new profile differs
-                # by 0.006 mm. Resolve the groove at 32 texels/mm across
-                # the 16-sided crown, four quarters with aligned seams.
-                assert abs(2.04*(1.-3.65/4.85)-.51)<.006
-                n=16
-                rim=[(4.85*cos(tau*i/n),4.85*sin(tau*i/n)) for i in range(n)]
-                seat=boot.ring((x+u,y+v,-127) for u,v in rim)
-                peak,=boot.ring([(x,y,-124.96)])
-                density=32./184.
-                face=[hardware_finish.uv('boot_drive',.07+density*abs(u),.07+density*abs(v))
-                      for u,v in rim]
-                center=hardware_finish.uv('boot_drive',.07,.07)
-                for j in range(n):
-                    boot.faces.append((seat[j-1],seat[j],peak))
-                    boot.surface.append((boot.tag,True,[face[j-1],face[j],center]))
+                installed_pan(boot,x,y)
                 continue
             pan = [(4.85,-.25),(4.85,.46),(3.63,.46),(3.58,1.44),(3.0,2.04)]
             if rig.hero:

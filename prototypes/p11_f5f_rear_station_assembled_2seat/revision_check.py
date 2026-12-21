@@ -264,12 +264,29 @@ def verify_delivery(stats, controls, report):
     assert len(pin["path"])>=39 and max(p["joint_error_mm"] for p in pin["path"])<.004
     assert len(pin["changes"])==12
     assert all(x["pixels"]>=220 and x["contrast"]>5 for x in pin["changes"].values())
+    assert len(pin["noon_changes"])==12
+    assert all(x["rgb_rms_pixels"]>=220 and x["contrast"]>5 for x in pin["noon_changes"].values())
+    from hatch_photometry import sources,mechanical_test
+    out=HERE/"_renders"
+    derived=sources(out,stats["hash"],json.loads((out/"instruments.json").read_bytes()))
+    assert derived==study["diffuse"]
+    measured=dict(path=pin["path"])
+    mechanical_test(out,measured)
+    assert all(value==pin[k] for k,value in measured.items())
+    assert digest((out/"web_crank_head_sky.png").read_bytes())==pin["empty_sha256"]
+    root=out/"p5bench"/"hatch"
+    replay=json.loads((root/"replay.json").read_bytes())
+    assert replay["packet"]==digest(raw) and replay["preview"]==derived["preview"]
+    assert replay["renderer"]==derived["renderer"] and replay["views"].keys()==derived["captures"].keys()
+    assert replay["empty_sha256"]==derived["web_empty_sha256"]
+    assert all(shot["sha256"]==derived["captures"][k]["web_sha256"] for k,shot in replay["views"].items())
     for name,sample in study["captures"].items():
         assert (sample["camera"],sample["front_deg"],sample["rear_deg"])==expected[name]
         for engine in ("web","ue"):
             frame = HERE / "_renders" / f"{engine}_{name}.png"
             assert digest(frame.read_bytes())==sample[engine+"_sha256"], frame
     return dict(packet_bytes=len(raw), checked_pngs=count, hatch_pngs=2*len(expected),
+                diffuse_pngs=2*len(derived["captures"])+2,
                 embedded_pngs=len(embedded)*2,
                 views=len(views)), views
 

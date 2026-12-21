@@ -3,7 +3,6 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 """
 from collections import Counter
 import base64
-import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,6 +15,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 OUT = HERE/'_renders'
 sys.path.insert(0,str(HERE))
+import gzip
+import needle_wells
 
 
 def fields(row,*keys):
@@ -57,7 +58,7 @@ class Snapshot:
         return a.reshape(-1,3)
 
 
-def compare(before,after,proof,edits):
+def compare(before,after,proof,edits,*,caps=False):
     """Compare actual bytes at *indexed* corners after both permutations."""
     skip = ('meshes','images','accessors','buffers','bufferViews')
     A,B = before.doc,after.doc
@@ -73,6 +74,10 @@ def compare(before,after,proof,edits):
     counts = Counter()
     by_node = Counter()
     protected = set(map(tuple,proof['sealed']+proof['closed']))
+    pointers = {r['mesh']:r['name'] for r in proof['needle_wells']['checks']}
+    if caps:
+        assert edits==proof['needle_wells']['edits']
+        assert len(pointers)==len(edits)
     for i,(left,right) in enumerate(zip(A['meshes'],B['meshes'],strict=True)):
         assert fields(left,'primitives')==fields(right,'primitives')
         users = [n for n in A['nodes'] if n.get('mesh')==i]
@@ -88,7 +93,12 @@ def compare(before,after,proof,edits):
             if drop:
                 user, = users
                 mat = A['materials'][a['material']]
-                assert user['name'] in fixed and (i,j) not in protected and mat.get('doubleSided')
+                if caps:
+                    assert pointers.pop(i)==user['name']
+                    assert j==0 and [i,j] in proof['sealed'] and [i,j] not in proof['closed']
+                else:
+                    assert user['name'] in fixed and (i,j) not in protected
+                assert mat.get('doubleSided') is (not caps)
                 assert mat.get('alphaMode','OPAQUE')=='OPAQUE'
                 assert drop==sorted(set(drop)) and 0<=drop[0]<=drop[-1]<len(ref)
                 by_node[user['name']] += len(drop)
@@ -101,8 +111,12 @@ def compare(before,after,proof,edits):
                 x,y = before.array(s),after.array(e)
                 assert x[ref].tobytes()==y[used].tobytes(),(i,j,key)
                 counts[key] += len(users)*used.size
-    assert not pending and by_node==proof['survey']['by_node']
-    assert counts['before']-counts['after']==proof['survey']['removed']==sum(by_node.values())
+    assert not pending and counts['before']-counts['after']==sum(by_node.values())
+    if caps:
+        assert not pointers and sum(by_node.values())==proof['needle_wells']['triangles']
+    else:
+        assert by_node==proof['survey']['by_node']
+        assert proof['survey']['removed']==sum(by_node.values())
     assert counts['POSITION']==counts['NORMAL']==counts['TEXCOORD_0']==3*counts['after']
     print('Replayed every retained indexed corner',dict(counts),flush=True)
     return dict(indexed=counts,removed=by_node,images=len(A['images']),
@@ -137,7 +151,7 @@ def stereo(before,after):
                 neck_eyes=sum(r['counts']['eyes'] for r in neck['cases'].values()))
 
 
-def comparison_copy(before,after):
+def comparison_copy(before,after,target='previsibility.html'):
     """Make a private copy of the same harness, changing the GLB and script digest only."""
     def payload(s):
         return base64.b64encode(gzip.compress(s.raw,mtime=0)).decode()
@@ -156,7 +170,7 @@ def comparison_copy(before,after):
     digest = base64.b64encode(sha256(block.encode()).digest()).decode()
     page,n = re.subn("script-src 'sha256-[^']+'","script-src 'sha256-"+digest+"'",page)
     assert n==1
-    (OUT/'previsibility.html').write_bytes(page.encode())
+    (OUT/target).write_bytes(page.encode())
     # Keep the camera grid identical to the packing survey, including
     # its additional view looking back across the port sill.
     from visibility_trim import viewpoints
@@ -164,6 +178,7 @@ def comparison_copy(before,after):
 
 
 def verify():
+    solid = Snapshot(OUT/'before_needles.glb')
     before = Snapshot(OUT/'before_visibility.glb')
     after = Snapshot(HERE/'f5f_2seat.glb')
     proof = json.loads((OUT/'geometry.json').read_bytes())
@@ -171,6 +186,13 @@ def verify():
     assert proof['survey']==plan['survey']
     assert proof['survey']['input_sha256']==before.digest and proof['sha256']==after.digest
     result = compare(before,after,proof,plan['edits'])
+    from mesh_contract import verify_sides
+    for artifact in (before,after):
+        needle_wells.verify(artifact.raw,proof,solid.raw)
+        assert verify_sides(artifact.doc,artifact.bin,proof)==proof['sidedness']['packed']
+    result['pointers'] = compare(solid,before,proof,proof['needle_wells']['edits'],caps=True)
+    result['pointers']['solid_sha256'] = solid.digest
+    comparison_copy(solid,after,'solid_needles.html')
     result.update(input_sha256=before.digest,sha256=after.digest,stereo=stereo(before,after),
                   cameras=comparison_copy(before,after))
     assert len(result['cameras']) == proof['survey']['grid_views']

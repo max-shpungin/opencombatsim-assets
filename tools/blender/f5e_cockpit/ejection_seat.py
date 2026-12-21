@@ -52,6 +52,11 @@ def paint(key, w, h,installed=False):
     y,x = np.indices((h,w),dtype='f')
     u,v = (x+.5)/w, (y+.5)/h
     rgb,rough,metal = COAT.get(key,((27,30,33),.62,.04))
+    if installed:
+        # Guarded tones between the pale sage and darker olive survivor
+        # sets in 31–35. Keep the leatherette roll close to charcoal.
+        rgb={'nomex':(130,126,104),'web':(138,150,132),'hide':(35,38,44),
+             'hose':(48,62,56)}.get(key,rgb)
     field = np.zeros_like(x)
     ao = field+1
     relief = field.copy()
@@ -80,7 +85,23 @@ def paint(key, w, h,installed=False):
             yarn = (warp+fill)*.46+.33*twill
             field = np.round(yarn*11+noise(4,12)*2)*1.
             relief = yarn*.12
-            ao -= .17*np.exp(-((v-.075)/.135)**2)
+            if installed:
+                # Match the developed crown below. The two pressure
+                # ridges and short gathers die out before the guards.
+                left=(u-.5)*410
+                fore=(.5-v)*410+110
+                dx=abs(left)
+                padding=np.clip(1.-((fore-75)/143)**2-((dx-80)/101)**2,0.,1.)
+                rolled=np.clip(1.-((fore-166)/44)**2-((dx-96)/45)**2,0.,1.)
+                theta=dx-86+.63*(fore-186)
+                gather=(np.exp(-((theta-1)/2.36)**2)+
+                        .46*np.exp(-((theta+13)/3.61)**2))*rolled
+                field-=np.round(4*padding+10*gather)
+                relief-=np.round(35*gather)/32
+                ao-=np.round(gather*3)*.043
+                rough=.838-.025*np.round(2*padding)+.018*np.round(yarn)
+            else:
+                ao -= .17*np.exp(-((v-.075)/.135)**2)
         elif key=='web':
             braid = np.cos(tau*x/6)+.6*np.cos(tau*(x+y)/12)+.4*np.sin(tau*y/4)
             relief = braid*.08
@@ -98,10 +119,26 @@ def paint(key, w, h,installed=False):
             box = np.maximum(box,thread(c-a*.367,a*1.066)*(a<12.8))
             field += 65*box
             relief += .28*box
+            if installed:
+                # Twin bound edges over the face weave. The upper
+                # float of each pick rubs smoother than the valley.
+                floaters=np.round(braid*2)
+                binding=np.clip(1-abs(edge-.068)*105,0.,1.)
+                field+=np.rint(13*binding+17*seam)
+                relief+=binding*.176
+                rough=.737-.014*floaters-.059*binding+.046*seam
+                ao-=.082*(edge<.048)+.061*(braid<-.79)
         elif key=='hide':
             grain = np.round(noise(12,2)*1.6)
             field = grain+np.rint(1.5*noise(3,8))
             relief = grain*.016
+            if installed:
+                # Embossed vinyl. A shallow pore is duller than the
+                # smooth land surrounding it. Keep the cut seams sharp.
+                pores=np.maximum(0.,-grain-1.5)
+                rough=.438+.021*pores-.008*field
+                relief-=.022*pores
+                field=field-np.round(1.5*pores)
         else:
             # Two separately guarded rows with the thread set in a sunken
             # channel. The top half is leather, the bottom is olive canvas.
@@ -149,6 +186,16 @@ def paint(key, w, h,installed=False):
         field = 11*ridge+1.7*np.cos(tau*x/6)
         relief = 2.1*ridge
         ao = .83+.17*ridge
+        if installed:
+            # Keep all sixteen corrugations. Round the contact ridge,
+            # pinch the return and carry a slight fabric relief around
+            # the rubber jacket, sharing phase across both swages.
+            crown=.5+.5*ridge
+            fiber=np.cos(tau*x/6)*np.sin(tau*y/6)
+            rough=.691-.196*crown+.013*fiber
+            relief=1.96*ridge-.37*np.cos(tau*y*32/h)+.024*fiber
+            field+=np.rint(5*crown+2*fiber)
+            ao=.69+.31*crown
     elif key in ('stud','screw'):
         r = np.hypot(u-.5,v-.5)*2
         color[:] = (97,102,104) if key=='stud' else (158,163,170)
@@ -393,6 +440,12 @@ class Batch:
         n = n or self.res(20,16)
         if self.rig.installed and self.tag in ('oxygen','anti G','Adel clamp','catapult','drogue actuator'):
             n = min(n,10)
+        if self.rig.installed and self.name=='EjectionSeat':
+            # Secondary stationary stud heads and stamped washers only.
+            # Leave the through-shafts and every moving journal intact.
+            if self.tag in ('link stud','fairlead') or (
+                    self.tag in ('grip spindle l','grip spindle r') and len(rz)==3):
+                n=min(n,10)
         axis = axis.normalized()
         q = Z.rotation_difference(axis)
         rays = [q@Vector((cos(i*tau/n),sin(i*tau/n),0)) for i in range(n)]
@@ -795,15 +848,24 @@ def frame(b):
     b.panel((0,0,-808),X,Y,[(-194,-109),(-174,-132),(174,-132),(194,-109),
             (194,206),(165,242),(104,242),(96,174),(-96,174),(-104,242),
             (-165,242),(-194,206)],24,'black',4)
-    b.pad((0,-59,-833),X,-Y,329,99,18,6,'gull',2)
+    # The load shoe and two channels sit between the bucket return
+    # and the pressure floor. Retain their exact flat lands, depth,
+    # footprint and fasteners. Clip the concealed corners once.
+    def shoe(x,y,z,w,h,r,d):
+        if b.rig.installed:
+            b.panel((x,y,z),X,-Y,rounded(w,h,r,1),d,'gull')
+        else:
+            b.pad((x,y,z),X,-Y,w,h,r,d,'gull',2)
+    shoe(0,-59,-833,329,99,18,6)
     for s in (-1,1):
-        b.pad((132*s,110,-835),X,-Y,26,197,10,7,'gull',2)
+        shoe(132*s,110,-835,26,197,10,7)
         for y in (30,183):
             b.stud((132*s,y,-835),-Z,4,'screw')
     b.tag = 'back ribs'
     for s in (-1,1):
-        b.panel(c+X*(s*178)+FWD*5,-X,UP,rounded(24,636,10,b.res(5,3)),8,'gull',2)
-        b.panel(c+X*(s*148)+FWD*2,-X,UP,rounded(11,615,5,b.res(5,3)),3,'black')
+        outer,inner=(2,1) if b.rig.installed else (b.res(5,3),)*2
+        b.panel(c+X*(s*178)+FWD*5,-X,UP,rounded(24,636,10,outer),8,'gull',2)
+        b.panel(c+X*(s*148)+FWD*2,-X,UP,rounded(11,615,5,inner),3,'black')
         # Domed rivets have a closed skirt seated below the paint.
         # In the installed variant the lumbar pad and back pan hide
         # the internal rows of rib rivets. Retain the exposed edge studs.
@@ -1194,7 +1256,7 @@ def hose(b,knots,segments,clamps,r,end):
 def flange(b,s,z,half):
     p = back(s*173,z)+FWD*12
     # Narrow ears above and below the round body fit between adjacent studs.
-    n = b.res(5,3)
+    n = 2 if b.rig.installed else b.res(5,3)
     plate = [(23,half+8)]+[(10*cos(a),half+22+10*sin(a))
              for a in [radians(36+54*i/n) for i in range(2*n+1)]]+[(-23,half+8)]
     b.panel(p,-X,UP,plate+[(-x,-y) for x,y in plate],9,'gull',1.6)
@@ -1368,7 +1430,9 @@ def roller(b,centre,axis,span):
 def traction(b,p,u,v,w,h):
     """A bright milled lip and a sunken diamond-cut centre, one closed skin."""
     n = u.cross(v)
-    corners = b.res(5,3)
+    # Preserve all four machined lands, the 1.8 mm inside corner,
+    # the original pattern, its physical pitch and the grip width.
+    corners = 2 if b.rig.installed else b.res(5,3)
     rows = [[p+u*x+v*y+n*z for x,y in rounded(w-2*d,h-2*d,4.2-d,corners)]
             for d,z in [(0,-.6),(.6,1.35),(1.7,1.35),(2.4,.54)]]
     b.loft(rows,'steel',sides=['gull','steel','black'],top='knurl')
@@ -1477,7 +1541,10 @@ def lap_release(b):
 def hip(b,s):
     b.tag = 'hip'
     bar = Vector((s*168,112,-721))
-    b.pad((s*186,112,-721),-s*Y,Z,65,31,7,6,'gull',1.8)
+    if b.rig.installed:
+        b.panel((s*186,112,-721),-s*Y,Z,rounded(65,31,7,2),6,'gull',1.8)
+    else:
+        b.pad((s*186,112,-721),-s*Y,Z,65,31,7,6,'gull',1.8)
     for k in (-1,1):
         b.stud((s*186,112+k*27,-721),-s*X,3.6,'screw')
         c = bar+(k*21+2)*Y

@@ -942,6 +942,11 @@ def main():
         assert sum('rails' in v for v in checks['linear_flags'].values()) == 2
         assert len(coverage['ink']) >= 37
         assert not any(row['hidden_strokes'] for row in coverage['ink'].values())
+        for prefix in ('','Rear_'):
+            for scale in ('Airspeed','Altimeter','AOA','VSI'):
+                key=prefix+'Needle_'+scale+'_0'
+                row=coverage['ink'][key]
+                assert row['samples']>100 and not any(row['blocked']),(key,row)
         hydraulic = [row for key,row in coverage['ink'].items() if 'Hydraulic' in key]
         assert len(hydraulic) == 4 and not any(any(row['blocked']) for row in hydraulic)
         assert len(coverage['arcs']) >= 56 and len(coverage['plates']) >= 80

@@ -6,6 +6,7 @@ Lengths are visual fits in panel mm. Depth increases toward the pilot.
 The little oblique face houses the camera prism.
 """
 from math import cos, radians, sin, tau
+import numpy as np
 
 from .front_main_panel import Tile, radial, rotate
 
@@ -16,6 +17,7 @@ def housing(panel, x, p, profile):
     The magazine projects aft over the level. Its exposed height is 42 mm.
     The divided front face has two actual cutouts for the catch and counter.
     """
+    first=len(panel.parts)
     ring = profile(208,80,6,39,0)
     p.face(ring[::-1],'grip')
     for w,depth,r,d,z,mat in (
@@ -42,6 +44,8 @@ def housing(panel, x, p, profile):
             flush_stud(panel,x+t*100,d,-53.,1.23,3.48)
     lens(panel,x)
     drive(panel,p,x)
+    for part in [p,*panel.parts[first:]]:
+        part.mats=['passive' if key=='print' else key for key in part.mats]
 
 
 def film_window(panel,p,x,corners):
@@ -146,9 +150,28 @@ def lens(panel, x):
         return body.points((x+r*u,z+h,d-slope*h)
                            for u,v in xy for h in [offset+r*v])
 
+    def optic(name,loop,radius,front):
+        # A smooth convex field inside a machined cell. Preserve the
+        # depth of the glass and both clear stops on the actual bore.
+        # Radius and coating colour are visual estimates.
+        w=2*radius
+        t=panel.tiles[name]=Tile(w,w,10 if radius<5 else 6,(11,19,22))
+        q=np.hypot(t.x,t.z)/radius
+        t.rgb[q<.57]=(6,8,11)
+        t.rgb[q>.83]=(47,48,46)
+        t.rgb[q>.87]=(70,72,73)
+        t.rgb[q>.91]=(21,22,23)
+        t.rough=np.where(q<.83,.104,.365)
+        t.metal=np.where(q<.83,0.,.46)
+        t.ao[:]=1.-.43*np.clip((q-.77)/.16,0.,1.)
+        t.engrave[:]=radius*.175*np.maximum(0.,.83**2-q*q)
+        t.engrave+=radius*.022*np.clip(1.-np.abs(q-.878)/.047,0.,1.)
+        uv=[(.5+.5*front*u,.5+.5*v) for u,v in xy]
+        body.face(loop[::front],'camera_cell',uv=(t,uv[::front]))
+
     k=1.27
     section = ring(10.83,47.28)
-    body.face(section[::-1],'lens')
+    optic('sight objective',section,10.83,-1)
     for r,d,s,mat,smooth in ((10.83,51.32,0,'oxide',True),
                              (14.38,51.32,0,'knob',False),
                              (14.38,64.18,0,'grip',True),
@@ -164,10 +187,11 @@ def lens(panel, x):
     # Etching follows the sloped plate. The prism opening is instead
     # bored along the camera axis and appears circular looking forward.
     factor = (1 + k*k)**-.5
-    tile = panel.tiles['sight camera stops'] = Tile(28.5,46,6.,(29,31,33))
-    yellowed = (tile.z*factor>.45-.17*abs(tile.x))
-    tile.rgb[yellowed]=(109,105,95)
-    tile.metal,tile.rough=.34,.44
+    tile = panel.tiles['sight camera stops'] = Tile(28.5,46,6.,(22,24,26))
+    margin=13.67-np.hypot(tile.x,tile.z*factor)
+    tile.rgb[tile.z*factor>.45-.17*abs(tile.x)]=(57,57,55)
+    tile.metal=.024
+    tile.rough=.69-.24*np.clip((.53-margin)*2,0.,1.)
     for angle,caption in ((-64,'2.8'),(-20,'5.6'),(20,'11'),(64,'22')):
         r,s = radial(angle,12.96)
         if abs(angle)>45:
@@ -191,7 +215,7 @@ def lens(panel, x):
         body.face(points,'print',uv=(tile,uv))
     prism = ring(3.77,106.25,0.,-4.35)
     body.bridge(inner,prism,'shadow',True)
-    body.face(prism,'lens')
+    optic('sight camera prism',prism,3.77,1)
 
     # A separate circumferential f-stop ring. Narrow ivory sight line
     # on the crest, read against the four stationary etched ticks.

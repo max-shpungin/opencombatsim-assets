@@ -425,7 +425,8 @@ def channel_wheel(p,x,y,r,cmd,tile,dark):
     # Press the skirt over a rolled perimeter. The exposed lip flares
     # from 2.04 at the outside up to the actual post crown at 2.43.
     # The clinch shoulders and both ends of the bore stay at full size.
-    base=[(16,r+1.2,0),(16,r+.95,2.04)]
+    outer=12 if g.tandem and r<8 else 16
+    base=[(outer,r+1.2,0),(outer,r+.95,2.04)]
     if band:
         # The band selector has its own fixed spindle.
         base.extend(((12,2.84,2.43),(12,2.84,.04)))
@@ -447,7 +448,7 @@ def channel_wheel(p,x,y,r,cmd,tile,dark):
         for i in f.vertices:
             x0,y0,h=points[i]
             radial=Vector((x0,y0,0.)).normalized()
-            if i<32:
+            if i<2*outer:
                 # Round the coined edge in both directions. The covered
                 # centre retains a flat bearing plane at the spindle.
                 b=-.15 if h<1. else (.63 if f.index<seams[0] else 1.45)

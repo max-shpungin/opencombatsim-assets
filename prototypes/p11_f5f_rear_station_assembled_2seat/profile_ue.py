@@ -56,7 +56,7 @@ def editor_measure():
     scene.source = out / "f5f_2seat.glb"
     scene.raw = scene.source.read_bytes()
     scene.doc = json.loads(scene.raw[20:20+int.from_bytes(scene.raw[12:16], "little")])
-    scene.audit(render_images=False)
+    components=scene.audit(render_images=False)
     assert not json.loads((out / "editor.json").read_bytes())["errors"]
     # Keep the editor's own perspective view out of the measurement. A
     # sky-only capture below must have zero cockpit commands.
@@ -67,6 +67,14 @@ def editor_measure():
             mesh.set_visible_in_scene_capture_only(True)
             models.append(mesh)
     import_formats(scene, models, out)
+    if os.environ.get('P11_REFERENCE_CAPTURE')=='1':
+        # Comparison of an archived assembly. Use its imported materials
+        # and three original lights, on the same 5.9 full-precision import.
+        scene.reference_lighting()
+        rig=None
+    else:
+        from ue_surfaces import Studio
+        rig=Studio(scene,components)
     camera, lens, target = scene.setup_camera()
     world = scene.world
     script = getattr(ue, "EditorPythonScripting", None) or ue.EditorPythonScriptingLibrary
@@ -90,9 +98,11 @@ def editor_measure():
             scene.frame_view(camera, lens, key)
             times = []
             for frame in range(WARMUP + SAMPLES):
+                start = time.perf_counter_ns()
+                if rig:
+                    rig.update(lens,key)
                 if frame == WARMUP:
                     command(f"r.MeshDrawCommands.DumpStats {token}_{key}")
-                start = time.perf_counter_ns()
                 lens.capture_scene()
                 ue.RenderingLibrary.read_render_target_pixel(world, target, 0, 0)
                 elapsed = (time.perf_counter_ns() - start) / 1e6
@@ -105,15 +115,19 @@ def editor_measure():
                 yield
         command("r.MeshDrawCommands.Stats 0")
         # Separate captures isolate UE's end-of-pipe RHI counters. Each
-        # frame has one normal SceneCapture2D, without forced readback,
-        # texture export or the mesh draw command dump. Paired controls
-        # use the identical view, hiding only imported cockpit actors.
+        # frame has the active reflective captures followed by the eye.
+        # No readback, texture export or draw dump. Sky hides the imported
+        # actors. Fixed retains the same lit, stationary scene and centre
+        # image with exactly one mirror update before the sample.
         assert models, "Missing cockpit mesh actors in control sample"
         command("csv.CompressionMode 0")
         command("CsvCategory RHI enable")
         command("CsvCategory DrawCall enable")
         for seat in ("pilot", "wso"):
-            for variant, shift in (("sky", 0.), ("centre", 0.), ("left", -3.2), ("right", 3.2)):
+            variants=[("sky",0.),("centre",0.),("left",-3.2),("right",3.2)]
+            if rig:
+                variants.append(("fixed",0.))
+            for variant,shift in variants:
                 scene.frame_view(camera, lens, seat)
                 if shift:
                     camera.set_actor_location(camera.get_actor_location()+ue.Vector(0,shift,0), False, True)
@@ -121,19 +135,29 @@ def editor_measure():
                 if variant=="sky":
                     for mesh in models:
                         lens.hide_component(mesh)
-                for _ in range(ENGINE_WARMUP):
+                name=seat+'_'+variant
+                if rig and variant=='fixed':
+                    rig.update(lens,name)
+                def render():
+                    if rig and variant not in ('sky','fixed'):
+                        rig.update(lens,name)
                     lens.capture_scene()
+                for _ in range(ENGINE_WARMUP):
+                    render()
                     yield
                 command(f"CsvProfile STARTFILE={token}_{seat}_{variant}")
                 command("CsvProfile START")
                 for _ in range(ENGINE_FRAMES):
-                    lens.capture_scene()
+                    render()
                     yield
                 command("CsvProfile STOP")
                 for _ in range(10):
-                    lens.capture_scene()
+                    render()
                     yield
         command("ListTextures")
+        if rig:
+            (out/'reflectors.json').write_text(json.dumps(rig.activity,indent=2)+'\n')
+            rig.release()
         ue.RenderingLibrary.release_render_target2d(target)
         (out / "timings.json").write_text(json.dumps(samples, indent=2))
         for _ in range(5):
@@ -162,7 +186,7 @@ def read_rhi(out):
     results = {}
     for seat in ("pilot", "wso"):
         samples = results[seat] = {}
-        for variant in ("sky", "centre", "left", "right"):
+        for variant in ("sky","centre","left","right")+(("fixed",) if (out/'reflectors.json').exists() else ()):
             prefix = f"{out.name}_{seat}_{variant}"
             path, = (HARNESS/"Saved"/"Profiling").rglob(prefix + ".csv")
             shutil.copy2(path, out/f"engine_{seat}_{variant}.csv")
@@ -247,6 +271,10 @@ def report(out):
             size, kb, fmt, name = match.groups()
             textures[name] = dict(size=size, kb=int(kb), format=fmt)
     result["rhi_draws"] = read_rhi(out)
+    result["reflectors"] = (json.loads((out/'reflectors.json').read_bytes())
+                              if (out/'reflectors.json').exists() else None)
+    result["capture_mode"] = ("current materials, lights and live reflections" if result["reflectors"]
+                              else "historic materials and lights, matched full-precision import")
     result["rhi_scope"] = ("Medians of UE whole-frame RHI draw counts. Each eye rendered separately. "
                            "See rhi.json for paired sky controls and GPUTime in ms.")
     result["texture_count"] = len(textures)
@@ -280,7 +308,8 @@ def launch():
                         "-unattended", "-nop4", "-nosplash", "-nosound", "-NoLiveCoding",
                         "-NoCrashDialog", "-stdout", "-FullStdOutLogOutput",
                         "-NoTextureStreaming", "-NoAnalytics"],
-                       env=dict(os.environ, P11_PROFILE_OUTPUT=str(out)),
+                       env=dict(os.environ, P11_PROFILE_OUTPUT=str(out),
+                                P11_REFERENCE_CAPTURE='1' if args.revision else '0'),
                        check=True, timeout=900, stdout=log, stderr=subprocess.STDOUT)
     if not (out/"timings.json").is_file():
         raise RuntimeError(f"UE did not finish the measurement, check {out / 'profile.log'}")

@@ -23,6 +23,8 @@ def collect():
         page = (folder / "review_packet.html").read_text("utf-8")
         cameras = json.JSONDecoder().raw_decode(page.split("const views=", 1)[1].lstrip())[0]
         payload = json.loads(page.split('id="ocs-review-payload" type="application/json">', 1)[1].split("</script>", 1)[0])
+        mesh = gzip.decompress(base64.b64decode(payload["lods"][0]["b64"], validate=True))
+        assert hashlib.sha256(mesh).hexdigest() == report["sha256"]
         for key, pair in (report["captures"] | report["panel_details"]).items():
             for engine in ("ue", "web"):
                 data = (folder / f"{engine}_{key}.png").read_bytes()

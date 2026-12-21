@@ -682,6 +682,8 @@ const cockpitBrowser = (() => {
       for(const node of nodes)box.appendChild(node);
     };
     section('Lighting',[byId('grp-light')]);
+    section('Lamp supply preview',[byId('dc-only'),el('div','supply-note',
+      'With AC off, turn up ENG INSTR to check the emergency flood lights.')]);
     section('Surface',[byId('grp-shade')]);
     section('Pilot sight',[byId('grp-sight')]);
     section('Instrument samples',[find('.samples')]);
@@ -698,7 +700,7 @@ const cockpitBrowser = (() => {
       const selected=state.selectedControlId;
       note.value=JSON.stringify({build:reviewGuide.sha.slice(0,12),seat:family[nav.seat],
         view:state.camPreset,eye_mm:mm(activeScene().batches.currentView.eye),
-        aim_mm:mm(state.target),fov:views[state.camPreset][3],light:state.lightMode,
+        aim_mm:mm(state.target),fov:views[state.camPreset][3],light:state.lightMode,dcOnly:!!state.dcOnly,
         shading:state.shadeMode,sample:find('[data-demo].active')?.dataset.demo,
         selected,value:state.controlValues[selected]});
     };
@@ -721,7 +723,7 @@ const cockpitBrowser = (() => {
         d.close();
       });
     }
-    for(const b of d.querySelectorAll('[data-light],[data-shade]')){
+    for(const b of d.querySelectorAll('[data-light],[data-shade],#dc-only')){
       b.addEventListener('click',()=>{if(tech.open)describe()});
     }
   }

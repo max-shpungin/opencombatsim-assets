@@ -558,7 +558,7 @@ class Part:
             bm.free()
         mesh.update()
         if self.corner_normals:
-            # Explicit normals on the rolled gauge lips only. Keep Blender's
+            # Explicit normals on the rolled lips, ferrules and caps. Keep Blender's
             # automatic loop normals on all other surfaces of the same part.
             assert not self.maps and not hasattr(self,'turned_normals')
             normals = [(0.,0.,0.)]*len(mesh.loops)
@@ -752,9 +752,12 @@ class Panel:
         if self.installed:
             # Countersunk head: the perimeter lands on the instrument
             # housing. Share all vertices across the convex drive patch.
-            n=10 if radius<=2.8 else 12
+            # The physical head, drive rotation and painted relief are
+            # independent. Keep the original orientation of each cross.
+            n=8 if radius<=2.8 else 10
             rim=[(cos(i*tau/n),sin(i*tau/n)) for i in range(n)]
-            angle=round(x*7+z*11) % (n//2) * (360/n)
+            steps=n+2
+            angle=round(x*7+z*11) % (steps//2) * (360/steps)
             base=p.points((x+a,z+b,d-.06) for a,b in
                     (rotate(u*radius,v*radius,angle) for u,v in rim))
             peak,=p.points([(x,z,d+1.05)])
@@ -769,7 +772,7 @@ class Panel:
         p.graphic(self.tiles['stud'], x, z, 1.68*radius, 1.68*radius, d+1.05, n,
                   angle=round(x*7+z*11) % (n//2) * (360/n))
 
-    def label(self, p, text, x, z, w, h, d, cap, bg=(38, 40, 43), fg=INK, angle=0):
+    def label_tile(self, text, w, h, cap, bg=(38, 40, 43), fg=INK):
         key = (text, w, h, cap, bg, fg)
         if key not in self.tiles:
             tile = Tile(w, h, min(6, 510/w), bg)
@@ -778,7 +781,10 @@ class Panel:
                 tile.text(line, 0, (len(lines)/2-i-.5)*cap*1.45, cap, .98)
             tile.ink(fg, .15)
             self.tiles[key] = tile
-        p.graphic(self.tiles[key], x, z, w, h, d, angle=angle)
+        return self.tiles[key]
+
+    def label(self, p, text, x, z, w, h, d, cap, bg=(38, 40, 43), fg=INK, angle=0):
+        p.graphic(self.label_tile(text, w, h, cap, bg, fg), x, z, w, h, d, angle=angle)
 
     def knob(self, cid, x, z, d, radius=6, length=10, mat='knob', mark=False,
              *, name=None, span=270., stops=None,sleeve=False):
@@ -931,12 +937,24 @@ class Panel:
         self.gauge('AOA', first, LOW_ROW, 127)
         self.gauge('Standby', (first+last)/2, LOW_ROW)
         self.gauge('VSI', last, LOW_ROW, -87)
-        self.gauge('Trim', -151 if self.installed else INNER,
-                   -133 if self.installed else -131, -79, od=37.5)
+        if self.installed:
+            from . import f2_gauges
+            kind,_,x,z,_,od = f2_gauges.cases(0)[0]
+            self.gauge(kind, x, z, od=od)
+        else:
+            self.gauge('Trim', INNER, -131, -79, od=37.5)
         self.gauge('Clock', 150 if self.installed else 136, -147 if self.installed else -144, 54, -61)
         self.gauge('RWR', 159 if self.installed else 141, MAIN_ROW, primary=True)
         self.gauge('Accel', 147 if self.installed else 131, LOW_ROW, -46, -101)
 
+        if self.installed:
+            f2_gauges.install(self, 0)
+        else:
+            self.standalone_engines()
+        self.intake_doors()
+
+    def standalone_engines(self):
+        """P-08 retains the original 2¼-inch inventory."""
         for i, side in enumerate(('_L', '_R')):
             x = 237 + 60*i
             self.gauge('Hydraulic', x, -142.5, 116+i*4, side=side, od=37.5)
@@ -960,6 +978,8 @@ class Panel:
         for x,word in ((262.5,'UTILITY'),(271.5,'FLTCONT')):
             self.label(p,'|'.join(word),x,-143,7,38,4.7,3.6)
         self.screw(267,-122,4.6,2.1)
+
+    def intake_doors(self):
         p = self.part('AuxIntakeDoors')
         x = 356
         p.block(x,-235,38,80,0,5.5,'flat',6,1)
@@ -1388,6 +1408,28 @@ def build_front_main_panel(parent=None, *, batch=True, repeater=None):
         repeater(panel)
     atlas(panel.tiles, materials['print'])
     if repeater:
+        # Screws, camera scales and similar inscriptions are paint over
+        # metal. They share atlas space with edge-lit charts but no lamps.
+        glaze=materials['passive']=materials['print'].copy()
+        glaze.name='F-2 mechanical inscriptions'
+        glaze['ocs_passive']=1
+        panel.repeater.m['passive']=glaze
+        # The two end windows are the only parts of the camera reflecting
+        # an entrance pupil. Keep the etched index and the bore separate.
+        cell=materials['camera_cell']=glaze.copy()
+        cell.name='KB-26A optical cell'
+        cell['ocs_aperture_id']='sight_camera_f_stop'
+        tips=materials['miniature']=materials['ivory'].copy()
+        tips.name='F-2 flight miniature'
+        tips['ocs_light_group']='flight'
+        panel.repeater.m['miniature']=tips
+        passive={panel.tiles['stud'],panel.tiles['indexer slot']}
+        for desk in (panel,panel.repeater):
+            for piece in desk.parts:
+                for face,(tile,_) in piece.maps.items():
+                    if tile in passive:
+                        assert piece.mats[face]=='print'
+                        piece.mats[face]='passive'
         from .annunciators import finish_lenses
         finish_lenses(panel)
         finish_lenses(panel.repeater)

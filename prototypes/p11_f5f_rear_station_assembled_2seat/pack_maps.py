@@ -2,6 +2,7 @@
 Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
 """
 from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -11,9 +12,10 @@ from zopfli.zlib import compress
 
 import zlib
 import numpy as np
+import normal_palette
 
 
-def paint_palette(image,exponent):
+def paint_palette(image,exponent,bound=None):
     """Fit the authored seat and hardware paint at the resolution of the source map.
 
     Seed from well-separated actual colors. Sublinear weights prevent
@@ -24,7 +26,8 @@ def paint_palette(image,exponent):
     colors = np.array([c for w,c in hist],dtype=np.float64)
     order = np.lexsort(colors.T[::-1])
     x = colors[order]
-    weight = np.asarray([w for w,c in hist],dtype='f8')[order]**exponent
+    counts = np.asarray([w for w,c in hist],dtype='f8')[order]
+    weight = counts**exponent
     chosen = []
     closest = np.full(len(x),1.e8)
     for _ in range(min(256,len(x))):
@@ -37,11 +40,31 @@ def paint_palette(image,exponent):
         d = (x[:,None,0]-y[None,:,0])**2
         for k in (1,2):
             d += (x[:,None,k]-y[None,:,k])**2
+        if bound is not None:
+            # A hard channel limit prevents a tiny fitting or stencil
+            # occupying few texels from being sacrificed to the substrate.
+            for k in range(3):
+                delta = np.abs(x[:,None,k]-y[None,:,k])
+                d += 1.e6*np.maximum(0.,delta-bound)
         ids = d.argmin(1)
-        mass = np.bincount(ids,weight,minlength=len(y))
-        centroid = np.array([np.bincount(ids,t*weight,minlength=len(y)) for t in x.T]).T
+        measure = weight if bound is None else counts
+        mass = np.bincount(ids,measure,minlength=len(y))
+        centroid = np.array([np.bincount(ids,t*measure,minlength=len(y)) for t in x.T]).T
         a = np.rint(centroid/np.maximum(1,mass[:,None]))
         a[mass==0] = y[mass==0]
+        if bound is not None:
+            low,high = np.zeros_like(y),np.full_like(y,255.)
+            np.maximum.at(low,ids,x-bound)
+            np.minimum.at(high,ids,x+bound)
+            a = np.clip(a,low,high)
+            cost = d[np.arange(len(x)),ids]
+            if cost.max()>=1.e6:
+                # Move the representative with the least squared error
+                # penalty on removal to the farthest unrepresented point.
+                d[np.arange(len(x)),ids] = np.inf
+                penalty = np.bincount(ids,(d.min(1)-cost)*counts,minlength=len(y))
+                a[low>high] = y[low>high]
+                a[penalty.argmin()] = x[cost.argmax()]
         if np.array_equal(y,a) or j==23:
             break
         y = a
@@ -169,6 +192,11 @@ src = path.read_bytes()
 end = 20+struct.unpack_from('<I',src,12)[0]
 doc = json.loads(src[20:end])
 images = {im['bufferView']:im['name'] for im in doc['images']}
+power = {'Console_Normal':.70, 'Instructor_Normal':.70, 'Quadrant_Normal':.60,
+         'Northrop_Normal':.70, 'E3_Recesses':.70, 'E3_shell_Normal':.70}
+kept_rgb = {'F2_hardware_Normal', 'F2_hardware_ORM', 'B8_Normal'}
+normal_report = {}
+channel_report = {}
 data = bytearray()
 seen = set()
 parts = []
@@ -179,21 +207,51 @@ for i,view in enumerate(doc['bufferViews']):
         frame = Image.open(BytesIO(part)).convert('RGB')
         assert max(frame.size)<=2048
         indexed = frame.quantize(256, dither=Image.Dither.NONE)
-        fit = {'F2_hardware_Paint':(.52,.65,14),'Northrop_Albedo':(.49,.5,8)}
+        name = images[i]
+        if name in power:
+            baseline = normal_palette.measure(frame, indexed)
+            indexed = normal_palette.fit(frame, power[name])
+        fit = {'F2_hardware_Paint':(.52,.65,14),'Northrop_Albedo':(.53,.5,8),
+               'B8_ORM':(.69,.70,8),'E3_shell_ORM':(.48,.74,12),
+               'Console_ORM':(.46,.32,10),'Instructor_ORM':(.46,.26,10),
+               'E3_ORM':(.49,.44,10),'Quadrant_ORM':(.57,.29,10),
+               'E3_shell_Paint':(.46,.23,10),'E3_Legends':(.49,.38,10),
+               'Console_Color':(.46,.09,10),'Instructor_Color':(.46,.11,10),
+               'Quadrant_Color':(.46,.08,10),'B8_Albedo':(.49,.08,8)}
         if images[i] in fit:
             exponent,average,peak = fit[images[i]]
-            candidate = paint_palette(frame,exponent)
+            candidate = paint_palette(frame,exponent, None if name=='F2_hardware_Paint' else peak)
             delta = ImageChops.difference(frame,candidate.convert('RGB'))
             error = ImageStat.Stat(delta)
             print(images[i],'palette RMS',error.rms,'max',error.extrema)
-            if max(error.rms)<average and max(hi for lo,hi in error.extrema)<=peak:
-                indexed = candidate
+            assert max(error.rms)<average and max(hi for lo,hi in error.extrema)<=peak,name
+            indexed = candidate
         error = ImageStat.Stat(ImageChops.difference(frame,indexed.convert('RGB'))).rms
         encoded = BytesIO()
         indexed.save(encoded,'PNG',optimize=True)
         print(images[i],len(part),encoded.tell(),[round(e,3) for e in error])
-        if max(error)<1.25 and encoded.tell()<len(part):
+        if name not in kept_rgb and max(error)<1.25 and encoded.tell()<len(part):
             part = encoded.getvalue()
+        decoded = Image.open(BytesIO(part)).convert('RGB')
+        assert decoded.size==frame.size
+        delta = ImageStat.Stat(ImageChops.difference(frame,decoded))
+        channel_report[name] = dict(size=frame.size,source=sha256(frame.tobytes()).hexdigest(),
+                                    packed=sha256(decoded.tobytes()).hexdigest(),rms=delta.rms,
+                                    peak=[hi for lo,hi in delta.extrema])
+        if name.endswith('_Normal') or name == 'E3_Recesses':
+            packed = Image.open(BytesIO(part))
+            current = normal_palette.measure(frame, packed)
+            report = normal_report[name] = dict(final=current)
+            if name in kept_rgb:
+                assert current['exact'] and packed.mode == 'RGB'
+            if name in power:
+                report.update(previous_method=baseline, exponent=power[name])
+                assert all(x <= y for x, y in zip(current['rgb_rms'], baseline['rgb_rms'])), name
+                for key in ('direction', 'reconstruct_z'):
+                    assert current[key]['rms_deg'] < baseline[key]['rms_deg'], name
+                    assert current[key]['max_deg'] < baseline[key]['max_deg'], name
+                    assert current[key]['over8'] == 0, name
+                print(name, 'angular error', current['direction'], flush=True)
     parts.append(part)
 
 # Limit transient predictor storage even on large workstations. Preserve
@@ -204,6 +262,14 @@ with ThreadPoolExecutor(max_workers=2) as workers:
         assert part not in seen
         seen.add(part)
         parts[i] = part
+        if images[i] in normal_report:
+            normal_report[images[i]]['png_bytes'] = len(part)
+assert len(normal_report) == 8, normal_report.keys()
+assert len(channel_report)==24
+(path.parent/'_renders'/'channel_packing.json').write_text(
+    json.dumps(channel_report, indent=2) + '\n', encoding='utf-8')
+(path.parent/'_renders'/'normal_packing.json').write_text(
+    json.dumps(normal_report, indent=2) + '\n', encoding='utf-8')
 for view,part in zip(doc['bufferViews'],parts,strict=True):
     view.update(byteOffset=len(data),byteLength=len(part))
     data.extend(part)

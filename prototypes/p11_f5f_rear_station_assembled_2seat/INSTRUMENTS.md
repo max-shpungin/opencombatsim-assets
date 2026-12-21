@@ -29,7 +29,7 @@ Search for a control ID in the reviewer's control list. Hold a spring-loaded but
 | Oxygen | Each local supply lever trips its diluter to 100% at OFF. The pressure, quantity and flow indications retain their supplied values. |
 | Seat | Either handgrip moves the pair. The first 12° unlock the legbraces. Full travel raises and locks the grips and exposes both blades for mechanical inspection. **Reset seat preview** restores that seat's grips and triggers. The seat stays installed. |
 | Harness | The HBU release requires the squeeze catch. Dragging the release engages both. The individual `front_hbu_squeeze` and `rear_hbu_squeeze` controls expose the short travel for inspection. The webbing stays fitted. |
-| Crew equipment | Inspect the anti-G dust cap, utility light tilt, intensity, pushbutton and red or white spot and flood positions. The lens sample casts no light on other surfaces. The canopy breaker pin moves while the tool stays in its holder. |
+| Crew equipment | Inspect the anti-G dust cap, utility light tilt, intensity, pushbutton and red or white spot and flood positions. Aim down over the outboard console to see its pool and cast shadows. Compare the lens positions at low intensity and press for full power. The canopy breaker pin moves while the tool stays in its holder. |
 | Aft shelf | Four separate switches show missile selection, IFF antenna test, auxiliary inlet door test and attitude and heading power. The service setting is visual. The fitted breaker caps stay in. |
 
 ## Public interface
@@ -55,7 +55,7 @@ panel.level("rear_master_caution_btn")
 
 | Call | Contract |
 | --- | --- |
-| `demo(key)` | Reset controls, instruments and lighting, then apply `trim` (Datum), `turn`, `flags`, `test0`, `test1` or `dim`. A new sample replaces the previous inputs |
+| `demo(key)` | Reset controls, instruments and lighting, then apply `trim` (Datum), `turn`, `flags`, `test0`, `test1` or `dim`. A new sample replaces the previous inputs. The environment and review supply mode remain independent |
 | `ranges(seat)`, `read(seat)` | Independent copies of each station's signal definitions and readings. Each range is [minimum, maximum, datum]. Seat 0 is pilot and 1 is instructor |
 | `set(seat, values)` | Update only the named signals. Unknown names and non-finite values are rejected before applying the patch. Finite values clamp at the defined bounds. Supply integers to discrete codes and digits |
 | `controls()` | Read exported interaction tags keyed by control ID |
@@ -104,7 +104,7 @@ Each driven piece carries `ocs_instrument_seat` and an ASCII JSON string in `ocs
 | `group` | Lighting group for this mechanism. Static engravings also use `ocs_light_group` where a dedicated lamp circuit is required |
 | `tube`, `radius` | Tube type and active face radius in mm. Resolve diagnostic coordinates from the surface's own center and radius. All three tubes use fixed geometry and original etched art |
 
-The packet resolves these mappings in `instruments.js`. `renderer.js` supplies chart V offset, lighting and lens response for each visible instance. `instrument_shader.glsl` adds the vector strokes to the APQ and ALR glass. The GLB itself shows the rest pose.
+The packet resolves these mappings in `instruments.js`. `renderer.js` supplies chart V offset, lighting and lens response for each visible instance. `instrument_shader.glsl` adds the vector strokes to the APQ and ALR glass. The transient UE harness reads those same commands, including each drive and lamp independently. See [lighting and optics](SURFACES.md) for power and lighting controls. The GLB itself shows the rest pose.
 
 The UE import checks verify numeric and string control tags and compare every decoded instrument mapping, its exact text digest and seat. The original `ocs_travel_m` vectors and `ocs_inoperative` Boolean remain in the GLB. Scalar `ocs_press_x_m`, `ocs_press_y_m`, `ocs_press_z_m` and the instructor's `ocs_trigger_status` duplicate these values for importers without vector or Boolean support. Apply only one representation. The UE captures show imported geometry and materials before a runtime adapter has been installed.
 
@@ -136,7 +136,33 @@ Each address resolves to one surface. A lamp command affects neither spring posi
 - Both AoA indexers show a red downward V above the green circle and a yellow upward chevron below it. Intermediate examples light two adjacent shapes. Holding both lamp tests suppresses both indexers while the fire bars stay lit.
 - Each of the 3 × 7 caution arrays has 21 independent addresses. The two upper side warnings for hydraulic pressure flank a spare. The matrix uses the F-2 signal names recorded in the exported tags. For example, the historic `caution_lamp_yaw` now addresses the INS tile. All six matrix spares and two instructor fuel spares carry `ocs_lamp_test_only`. They remain dark outside TEST unless explicitly driven for a lens diagnostic.
 - The instructor fuel windows `rear_fuel_warning_0` through `_6` run from left to right by row. CENTERLINE ON, PYLONS ON and SPARE are green. LEFT BOOST OFF, CROSSFEED ON, RIGHT BOOST OFF and the remaining spare are yellow. COMPASS DIRECT GYRO has its own yellow annunciator. MSL, DF, GUNS and MAN emit white.
-- FCR emits green. The HOOK and MASTER CAUTION lenses emit yellow. FIRE emits red and remains at full level with warning lights dimmed. The local DIM/BRT switch returns to center. The reviewer uses 20% of the normal driving level for dimmed warnings when FLT INSTR is on and FLOOD is below 3 o'clock. This response and the warm lightplate transfer are uncalibrated visual settings.
+- FCR emits green. The HOOK and MASTER CAUTION lenses emit yellow. FIRE emits red and remains at full level with warning lights dimmed. The local DIM/BRT switch returns to center. The reviewer uses 20% of the normal driving level for dimmed warnings when FLT INSTR is on and FLOOD is below 3 o'clock. The warning sample returns to bright with AC unavailable. That 20% drive and the internal white light levels are uncalibrated visual settings.
+
+## F-2 instrument cases and clamps
+
+The local Pass 5 refit covers 4.157, 6.16, 6.26 and 6.32. The owner authorized a departure from the inventory’s 2¼-inch entry on 20 December. The [tachometer case record](https://www.wbparts.com/rfq/6620-00-043-6082.html) and [EHU-31/A record](https://www.parttarget.com/6685-00-022-7983_6685000227983_8DJ179WBA1.html) give a nominal 2-inch case. The [EHU-31A/A](https://aerobasegroup.com/nsn/6685-00-111-4172) and MIL-I-83262/1A §3.5 corroborate that size on a related part. The face remains the EHU-31/A studied against Figures 1-32 and 5-1. The [MS33639 clamp interface](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=41950) differs from the MS33638 flange pattern on the primary instruments.
+
+Nominal case size, clamp grip and exposed rim are separate dimensions. The [MS28042 clamp table](https://www.avionicsmounts.com/pdf/MS28042%20Clamps.pdf#page=3) and [mounting section](https://avionicsmounts.com/pdf/Catalog6.pdf#page=8) give a 1.932-inch grip family and two radii of 1.250 and 1.203 inches for the 2-inch mounting. Their sum gives 62.306 mm between head centres. The model shows the exposed parts. The rim estimate of 50.8 mm is 60.4% of the unchanged 84.14 mm flight flange. Owner photos 01 and 02 suggest about 59% and Dash-1 Figures 1-13 and 1-14 about 61%. The diagonal at 45°, the upper left adjusting head (9.2 mm diameter, 3.2 mm high) and lower right fixed head (7.8 mm diameter, 0.48 mm high) follow the plates and photos 10 and 11. Their profiles are estimates.
+
+The two visible screw heads can differ in size. As a dimensional cross-check, the MS28042-1A row on page 3 of the clamp table specifies the [MS35215-58 adjusting screw](https://military-fasteners.com/catalog/pdf/MS35215-58#page=2) and the [MS24693BB52 mounting screw](https://military-fasteners.com/products/ms24693bb52-machine-screw). The pan head is 9.07–9.47 mm in diameter and 3.10–3.38 mm high. The countersunk head is 7.24–8.43 mm across. Both modelled diameters fall inside these ranges. Photos 10 and 11 show more relief on the upper left and much less contrast on the lower right. The catalog pairing supports the geometry, while the exact clamp variant and exposed countersink height on each USAF gauge remain uncertain.
+
+The local measurements below use millimetres. Pitch is horizontal × vertical, measured between centres. The previous values are from GLB `cf2b66d01638`. All group centres, both flat spans and the step under the rear lower group stay fixed.
+
+| Group | Prior rim and pitch | Fitted rim and pitch | Estimate from plate or photo |
+| --- | --- | --- | --- |
+| Pilot RPM, EGT, nozzle, oil, flow, quantity and cabin altitude | 57, 60 × 58 | 50.8, 55 × 56 | In Figure 1-13 the tachometers and EGT rims span about 70 pixels. Nozzles span 69.7–69.9, oil 69.2, flow 69.9, quantity 70.3 and cabin altitude 69.5 on that image. |
+| Instructor RPM, EGT and nozzle | 60.3, 66 × 63 | 50.8, 56 × 57 | In Figure 1-14 the tachometers span about 100 pixels, EGT 99 and nozzles 99–101. |
+| Instructor flow, quantity and oil | 57.53, 62 | 50.8, 57 | Figure 1-20 gives about 136, 135 and 134 pixels with a pitch of 150–153. These cases sit on the 13 mm carrier. |
+| Hydraulic pairs | 37.5, 60 forward and 40 aft | 28.5, 42 both | Photo 01 gives 44.5/77.5 of the tachometer, or 29.2 mm. Figure 1-13 gives 38–39/70 and Figure 1-20 about 74/135 with 111 pixels between centres. Each pair has two outer screws and one on the shared nameplate. |
+| Pitch trim | 37.5 | 26.5 | The trim rims span about 36/70 and 52/100 of the tachometer in Figures 1-13 and 1-14. The two original trim centres stay fixed. |
+
+Only RPM and EGT have the cited case-size evidence. Similar visible diameters on other instruments do not establish identical parts or clamp hardware. The painted face diameters are 45.44 mm for RPM, 46.44 for EGT, 45.92 for nozzle, 44.44 for the three paired-hand dials, 45.72 for cabin altitude, 24.06 for pressure and 22.40 for trim. Each crystal seats 0.31 mm below the rolled edge. The retaining cones, hands, caps and printed inserts fit the individual faces. Angular mappings and scale artwork are unchanged.
+
+Run `python -B "$p/gauge_fit.py"` with the prototype path in `$p`. The test reconstructs bearing surfaces from indexed triangles and measures all 25 rims and 48 heads, including the two nameplates and the lower rear carrier. It projects each full chart to its own aperture for the design eye, the three stereo pairs and eight displaced viewpoints. This tests obstruction by the rolled edge. The separate instrument and rendering checks cover sight lines through the rest of the cockpit, pointer motion and lighting. See `_renders/gauge_fit.json` for the GLB hash and dimensions, and `_renders/clearance.json` for the assembled hood and clamp checks.
+
+**Hydraulic nameplate sight line.** Across the 25 refitted faces, bands and both nameplates, all 892,073 mark samples at the seven design origins cleared the surrounding structure. A stricter study also required uninterrupted plate lettering over four extra head positions. It failed on 299 of 17,992 extra samples. With the pilot 105 mm forward and 70 mm up, the fixed brow covers 134 of 200 sampled points on U and all 165 on F. The obstruction is above the gauges. At the same forward displacement with no rise, every point of both letters remains clear.
+
+At 64 mm eye spacing and that raised position, the left and right eyes lose 114 and 155 points of U. Both lose F. Pass 4 lost every sampled point of both letters from both pupils in that pose. This comparison uses each revision’s own letter masks. Keep the coaming and eye datums fixed for the headset fit review. Local measurements are in [the full ray count](_renders/p5_lock3/ink.json) and [the two-revision pupil test](_renders/p5_lock3/hydraulic_pupils.json).
 
 ## Evidence and remaining work
 

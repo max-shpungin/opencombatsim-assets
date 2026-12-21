@@ -461,6 +461,31 @@ def recode(doc,blob,edits):
     return data,saved
 
 
+def retain_panel_returns(doc, blob, edits, retain):
+    """Protect fine grooves and the outer cheek joints on both stations.
+
+    Ray and centre-sample tests alone did not cover the same silhouettes
+    on the two tested rasterizers. Keep the whole slot lining and both
+    sides of each panel-to-tub joint, including any spanning triangle.
+    Coordinates are local glTF metres, so the same box applies aft.
+    """
+    count = len(retain)
+    for mi, pi, ids in edits:
+        prim = doc['meshes'][mi]['primitives'][pi]
+        name = doc['materials'][prim['material']]['name']
+        if name == 'Deep slots':
+            retain.update((mi, pi, k) for k in ids)
+        elif name == 'F5E | Gull gray - castings and trim':
+            pos = stream(doc, blob, prim['attributes']['POSITION'])
+            tri = stream(doc, blob, prim['indices']).reshape(-1, 3)
+            x, y, z = pos[tri[ids]].transpose(2, 0, 1)
+            lateral = (np.ptp(x, axis=1) < .000001) & (abs(x).min(1) >= .43499)
+            joint = ((y.max(1) >= -.30) & (y.min(1) <= -.22) &
+                     (z.min(1) <= -.58) & (z.max(1) >= -.68))
+            retain.update((mi, pi, ids[k]) for k in np.flatnonzero(lateral & joint))
+    return len(retain) - count
+
+
 def edge_veto(doc,blob,model,owner,edits,survey,out):
     """An extra veto at native review resolution using the local offline viewer.
 
@@ -508,7 +533,8 @@ def edge_veto(doc,blob,model,owner,edits,survey,out):
             corner += len(points)
     assert len(legend)<=65536, 'Sixteen-bit edge code overflow'
     raw = b''.join(buffers)
-    plan = dict(input_sha256=model.hash,ranges=ranges,cameras=viewpoints(),
+    from flood_mounts import mounts
+    plan = dict(input_sha256=model.hash,ranges=ranges,cameras=viewpoints(),mounts=mounts(model),
                 count=len(legend),payload=hashlib.sha256(raw).hexdigest())
     source = json.dumps(plan,separators=(',',':')).encode()
     (out/'edge_probes.json').write_bytes(source)
@@ -521,9 +547,16 @@ def edge_veto(doc,blob,model,owner,edits,survey,out):
     normal,margin = stats['passes']
     assert not normal['biased'] and margin['biased']
     assert normal['frames']==margin['frames']==len(viewpoints())+216+27
-    assert len(set(report['protect']))==stats['retained']==margin['retained']
+    extra = stats['secondary']
+    assert extra['pupils']==36 and extra['contacts']['frames']==margin['frames']+36
+    assert extra['sun']['frames']==5
+    assert extra['floods']['frames']==12 and extra['utility']['frames']==188
+    assert extra['reflections']['frames']==sum(extra['lenses']) and min(extra['lenses'])>0
+    added = sum(extra[k]['additional'] for k in ('sun','floods','utility','contacts','reflections'))
+    assert len(set(report['protect']))==stats['retained']==extra['retained']==margin['retained']+added
     assert all(0<=index<len(legend) for index in report['protect'])
     retain = {legend[index] for index in report['protect']}
+    survey['panel_returns'] = retain_panel_returns(doc,blob,edits,retain)
     result = []
     by_node = Counter()
     for i,j,ids in edits:

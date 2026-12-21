@@ -12,19 +12,40 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 const device = process.argv.includes('--device');
+const secondaryTrial=process.argv.includes('--light-trial');
+const pointerWells=process.argv.includes('--needle-wells');
+const retainedGPU=process.argv.includes('--retained-gpu');
+const gpuFixture=process.argv.includes('--gpu-fixture');
 const cyan = process.argv.includes('--cyan');
-const comparePacked = process.argv.includes('--retained');
+const args=process.argv.slice(2);
+if(args.includes('--hatch-diffuse')){
+  const mode=['--surfaces','--gpu-fixture','--hatch-diffuse'];
+  if(args.includes('--match-preview'))mode.push('--match-preview');
+  if(args.length!==mode.length||!mode.every(x=>args.includes(x))||process.env.P11_SAMPLE)
+    throw Error('Use --surfaces --gpu-fixture --hatch-diffuse with optional --match-preview');
+}
+const allCameras=args.includes('--all-cameras');
+const cameraReplay=allCameras&&gpuFixture&&args.includes('--match-preview');
+if(allCameras&&args.length!==1+Number(gpuFixture)+Number(cameraReplay))
+  throw Error('Use --all-cameras alone or with --gpu-fixture and optional --match-preview');
+const cameraFixture=gpuFixture&&(cyan||allCameras);
+const comparePacked = retainedGPU||process.argv.includes('--retained');
 const guardEdges = process.argv.includes('--guard-edges');
 if(guardEdges && process.argv.length!==3)throw Error('Use --guard-edges separately');
-if(comparePacked && process.argv.length!==3)throw Error('Use --retained separately');
+if(comparePacked && process.argv.length!==3)throw Error('Use --retained or --retained-gpu separately');
 if(device && process.argv.length!==3)throw Error('Use --device alone for hardware measurements');
 const diagnose = process.argv.includes('--diagnose');
 const enclosure = process.argv.includes('--enclosure');
 const checks = process.argv.includes('--instrument-check');
 const layout = process.argv.includes('--layout');
-if(layout && process.argv.length!==3)throw Error('Use --layout separately');
 const instruments = checks||process.argv.includes('--instruments');
-if(instruments && process.argv.length!==3)throw Error('Use --instruments by itself');
+const inspection=layout||instruments||enclosure;
+const hardwareProbe=retainedGPU||cameraFixture||(gpuFixture&&
+  (inspection||process.argv.includes('--surfaces')||secondaryTrial||pointerWells));
+if(gpuFixture&&!hardwareProbe)throw Error('Name a GPU fixture, for example --all-cameras --gpu-fixture');
+if(cameraFixture&&args.length!==2+Number(cameraReplay))throw Error('Use --cyan or --all-cameras with --gpu-fixture');
+if((layout||instruments||(enclosure&&gpuFixture))&&process.argv.length!==3+Number(gpuFixture))
+  throw Error('Use one inspection option, optionally with --gpu-fixture');
 if(enclosure && (process.argv.includes('--profile')||diagnose))
   throw Error('Run --enclosure separately from --profile or --diagnose');
 const profile = process.argv.includes('--profile') || diagnose || enclosure;
@@ -36,7 +57,7 @@ const child = spawn(chrome, [
   '--headless=new', '--disable-background-networking', '--disable-extensions',
   '--no-first-run', '--no-default-browser-check', '--remote-debugging-pipe',
   '--user-data-dir=' + scratch + (device?'deviceStudio':guardEdges?'edgeStudio':'studio'),
-  ...(device?['--enable-gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader']), 'about:blank'
+  ...(device||hardwareProbe?['--enable-gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader']), 'about:blank'
 ], {windowsHide:true, stdio:['ignore','ignore','ignore','pipe','pipe']});
 
 child.on('error',err=>{throw err});
@@ -72,6 +93,18 @@ async function evaluate(expression) {
   if (reply.exceptionDetails) throw new Error(reply.exceptionDetails.exception?.description);
   return reply.result.value;
 }
+async function readAdapter(){
+  const device=await evaluate('('+function(){
+    const g=document.querySelector('#gl-canvas').getContext('webgl2');
+    const ext=g.getExtension('WEBGL_debug_renderer_info');
+    return {renderer:ext?g.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',
+      version:g.getParameter(g.VERSION),browser:navigator.userAgent};
+  }.toString()+')()');
+  if(hardwareProbe&&/swiftshader|warp|microsoft basic render|unknown|llvmpipe|software rasterizer/i.test(device.renderer))
+    throw Error('Hardware comparison requested but unavailable: '+device.renderer);
+  console.log('Renderer',device.renderer);
+  return device;
+}
 const click = css => evaluate('document.querySelector(' + JSON.stringify(css) + ').click()');
 const size = (width,height) => send('Emulation.setDeviceMetricsOverride',
   {width,height,deviceScaleFactor:1,mobile:false});
@@ -83,7 +116,8 @@ async function screenshot(name) {
 
 // A full run now renders more than 430 views in software. This watchdog
 // bounds the batch only. Keep the texture load and motion checks separate.
-const timeout = setTimeout(() => {child.kill(); throw Error('Timed out waiting for Chrome')},comparePacked?3600000:profile?900000:1200000);
+const timeout = setTimeout(() => {child.kill(); throw Error('Timed out waiting for Chrome')},
+  (comparePacked?5:profile?2:3)*3600000);
 session: try {
   const target = await send('Target.createTarget', {url:'about:blank'});
   ({sessionId} = await send('Target.attachToTarget', {...target,flatten:true}));
@@ -107,7 +141,15 @@ session: try {
       await sleep(400);
       if(errors.length) throw Error(errors.join(' / '));
       loaded=await evaluate('Number(document.getElementById("gl-canvas")?.dataset.loaded||0)');
-      if(loaded===expected) return;
+      if(loaded===expected) {
+        if(!archived){
+          const file=url.pathname.endsWith('/previsibility.html')?'_renders/before_visibility.glb':
+            url.pathname.endsWith('/solid_needles.html')?'_renders/before_needles.glb':'f5f_2seat.glb';
+          const model=createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex');
+          if(await evaluate(frame+'.dataset.modelHash')!==model)throw Error('Browser decoded GLB differs from '+file);
+        }
+        return;
+      }
       if(loaded>expected) break;
     }
     throw Error('Loaded '+loaded+' of '+expected+' textures from '+url.href);
@@ -117,17 +159,43 @@ session: try {
     await size(1200,800);
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
   }
-  if(guardEdges){
+  if(guardEdges||secondaryTrial){
     const {protect}=await import('./sample_guards.mjs');
-    await protect({scratch,evaluate,errors});
+    await protect({scratch,evaluate,errors,trial:secondaryTrial});
     break session;
   }
   if(comparePacked){
     const {retained}=await import('./retained_views.mjs');
-    await retained({scratch,send,open,studio,size,evaluate,errors});
+    await retained({scratch,send,open,studio,size,evaluate,errors,retainedGPU,readAdapter});
+    break session;
+  }
+  if(pointerWells){
+    const {compareWells}=await import('./compare_wells.mjs');
+    await compareWells({scratch,send,open,studio,evaluate,errors,hardwareProbe});
     break session;
   }
   const packet=new URL(cyan?'_renders/cyan.html':'review_packet.html',import.meta.url);
+  if(process.argv.includes('--surfaces')){
+    const {verifySurfaces}=await import('./surface_checks.mjs');
+    const options=JSON.parse(process.env.P11_SAMPLE||'{}');
+    if(options.tag)packet.pathname=packet.pathname.replace(/review_packet.html$/,'_renders/p5bench/transport.html');
+    packet.hash='diagnostic';
+    if(process.argv.includes('--fallback')){
+      // Simulate the absence of float render targets only. Never use
+      // this capability restriction for standard or timing comparisons.
+      await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+function(){
+        const p=WebGL2RenderingContext.prototype,get=p.getExtension;
+        p.getExtension=function(name){
+          return name==='EXT_color_buffer_float'?null:get.call(this,name);
+        };
+      }.toString()+')()'});
+    }
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+meter.toString()+')()'});
+    await open(packet);
+    await studio();
+    await verifySurfaces({evaluate,scratch,errors,packet,options,hardwareProbe,size});
+    break session;
+  }
   if(device){
     // Use Chrome's default hardware path, without overriding driver policy.
     // Leave the controlled SwiftShader captures and evidence unchanged.
@@ -164,7 +232,17 @@ session: try {
   }
   if(instruments)packet.hash='diagnostic';
   await open(packet);
+  const adapter=(inspection&&gpuFixture)||cameraFixture?await readAdapter():null;
   const keys=await evaluate('Array.from(document.querySelectorAll("[data-cam]"),b=>b.dataset.cam)');
+  const wanted=args.filter(k=>!['--cyan','--all-cameras','--gpu-fixture'].includes(k)&&
+    !(cameraReplay&&k==='--match-preview'));
+  if(!layout&&!instruments){
+    for(const k of wanted){
+      if(k==='verify'||keys.includes(k))continue;
+      if(profile&&['--profile','--diagnose','--enclosure'].includes(k))continue;
+      throw Error('Unknown inspection camera or option '+k);
+    }
+  }
   console.log(keys,await evaluate(frame+'.dataset.loaded'));
   // Compare the actual rows with the binding and seat on the exported node.
   // A matching total alone would miss duplicates and cross-seat exchanges.
@@ -204,6 +282,7 @@ session: try {
       cameras:document.querySelectorAll('[data-cam]:not([hidden])').length
     });
     const report={viewports:[],home:[]};
+    if(adapter)report.adapter=adapter;
     const sizes=[[1200,768],[1550,1070],[1920,1080],[820,960],[760,970],[390,844],[320,640]];
     for(const pair of sizes){
       await size(...pair);
@@ -334,6 +413,31 @@ session: try {
   await click('[data-station=null]');
   await rowsForSeat();
   await studio();
+  // A hardware instrument replay must use the same adapter and produce
+  // the complete ordered list of original PNGs from the preview.
+  const hardwareDigest=bytes=>createHash('sha256').update(bytes).digest('hex');
+  let witness,source;
+  if(cameraFixture){
+    witness={adapter,model:signature,packet:hardwareDigest(readFileSync(packet)),
+      fixture:cyan?'cyan':'cameras',expected:keys,frames:[]};
+    if(cameraReplay){
+      source=JSON.parse(readFileSync(scratch+'cameras_hardware.json'));
+      if(source.model!==signature||source.packet===witness.packet||
+          JSON.stringify(source.adapter)!==JSON.stringify(adapter)||
+          JSON.stringify(source.expected)!==JSON.stringify(keys))
+        throw Error('Use the complete packet with the original model, cameras and hardware');
+      witness.preview=source.packet;
+    }
+  }
+  if(adapter&&instruments&&!checks){
+    const final=await evaluate('!!document.querySelector("[data-pair]")');
+    witness={adapter,model:signature,packet:hardwareDigest(readFileSync(packet)),final,frames:[]};
+    if(final){
+      source=JSON.parse(readFileSync(scratch+'instruments_hardware_preview.json'));
+      if(source.final||source.model!==signature||JSON.stringify(source.adapter)!==JSON.stringify(adapter))
+        throw Error('Rebuild the instrument preview on this device and model');
+    }
+  }
   const capture=async (key,axis=false,suffix='')=>{
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
     const data=await evaluate('(()=>{const canvas='+frame+'; const g=canvas.getContext("webgl2");const p=g.getParameter(g.CURRENT_PROGRAM);const proj=g.getUniform(p,g.getUniformLocation(p,"u_proj"));return [g.getError(),360/Math.PI*Math.atan(1/proj[5]),proj[14]/(proj[10]-1),canvas.toDataURL().split(",")[1]]})()');
@@ -347,11 +451,32 @@ session: try {
     const fixed=axis?18:wide?84:pressure?(name.startsWith('rear')?8:21):detail[name];
     if(data[0]||Math.abs(data[1]-expected)>.01||Math.abs(data[2]-.003)>.00001||
        (fixed!==undefined&&expected!==fixed))throw Error(name+' '+data.slice(0,3));
-    writeFileSync(scratch+(cyan?'cyan_':'web_')+key+suffix+'.png',Buffer.from(data[3],'base64'));
+    const png=Buffer.from(data[3],'base64');
+    if(witness){
+      if(png.readUInt32BE(16)!==1200||png.readUInt32BE(20)!==800)
+        throw Error('Capture dimensions '+key+suffix);
+      witness.frames.push([key+suffix,hardwareDigest(png)]);
+    }
+    const path=scratch+(cyan?'cyan_':'web_')+key+suffix+'.png';
+    if(cameraReplay){
+      if(!png.equals(readFileSync(path)))throw Error('Camera PNG differs from preview '+key+suffix);
+    }else writeFileSync(path,png);
+    if(!cyan&&key+suffix==='crank_head_open'){
+      // Same sky, lighting and projection as the negative mechanism view.
+      const sky=await evaluate('ocsProbe.frame({empty:true});'+frame+'.toDataURL().split(",")[1]');
+      const empty=Buffer.from(sky,'base64');
+      if(witness){
+        if(empty.readUInt32BE(16)!==1200||empty.readUInt32BE(20)!==800)
+          throw Error('Hatch background dimensions');
+        witness.frames.push(['crank_head_sky',hardwareDigest(empty)]);
+      }
+      writeFileSync(scratch+'web_crank_head_sky.png',empty);
+    }
     console.log(key+suffix,data.slice(0,3));
   };
   if(instruments) {
     const proof=await evaluate('('+verifyInstruments.toString()+')()');
+    if(adapter)proof.adapter=adapter;
     await size(480,320);
     await evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
     Object.assign(proof,await evaluate('('+verifySelections.toString()+')()'));
@@ -620,11 +745,22 @@ session: try {
        rwr_int_knob:.1,rwr_dim_knob:.12},'gain');
     await click('[data-demo=trim]');
     if(errors.length) throw Error(errors.join(' / '));
+    if(witness){
+      const suffix=witness.final?'final':'preview';
+      writeFileSync(scratch+'instruments_hardware_'+suffix+'.json',JSON.stringify(witness,null,2)+'\n');
+      console.log('Hardware instrument captures',suffix,witness.frames.length);
+      if(source&&JSON.stringify(source.frames)!==JSON.stringify(witness.frames))
+        throw Error('Instrument capture list or PNG differs from the hardware preview');
+    }
     break session;
   }
-  const wanted = process.argv.slice(2).filter(k=>k!=='--cyan');
   if(profile){
     await inspect({original,evaluate,click,size,scratch,diagnose,enclosure});
+    if(enclosure&&adapter){
+      const hardware={adapter,model:signature,packet:hardwareDigest(readFileSync(packet)),
+        profile:hardwareDigest(readFileSync(scratch+'enclosure_profile.json'))};
+      writeFileSync(scratch+'enclosure_hardware.json',JSON.stringify(hardware,null,2)+'\n');
+    }
     await size(1200,800);
   }
   for(const key of keys){
@@ -718,6 +854,16 @@ session: try {
   await send('Input.dispatchKeyEvent',{type:'keyUp',code:'KeyW',key:'w'});
   if(before===await evaluate(frame+'.toDataURL()')) throw Error('Free flight');
   if(errors.length) throw Error(errors.join(' / '));
+  if(cameraFixture){
+    const recorded=new Set(witness.frames.map(([k])=>k));
+    if(!keys.length||recorded.size!==witness.frames.length||keys.some(k=>!recorded.has(k)))
+      throw Error('Incomplete hardware camera sweep');
+    if(cameraReplay&&JSON.stringify(source.frames)!==JSON.stringify(witness.frames))
+      throw Error('Camera captures differ from complete preview');
+    writeFileSync(scratch+witness.fixture+(cameraReplay?'_hardware_final':'_hardware')+'.json',
+      JSON.stringify(witness,null,2)+'\n');
+    console.log('Hardware cameras',keys.length,'images',recorded.size);
+  }
 } finally {
   clearTimeout(timeout);
   child.kill();

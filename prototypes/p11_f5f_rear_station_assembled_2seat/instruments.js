@@ -39,26 +39,6 @@ function positionInstrument(node,t,q) {
   }
   return q;
 }
-function hoodAngle(law,t) {
-  if(law[0]!=='4bar') {
-    const [a,b,c,d,e,f]=law;
-    return t*(a+(b+t*(c+d*t))/(1+t*(e+f*t)));
-  }
-  if(t===0)return 0;
-  // Two fixed bearings C,D and two lifting pins A,B. Intersect
-  // the circles after rotating AB by the selected hood angle.
-  const [,k,ay,az,by,bz,cy,cz,dy,dz]=law;
-  const st=Math.sin(t),ct=Math.cos(t);
-  const u=(by-ay)*ct-(bz-az)*st, v=(by-ay)*st+(bz-az)*ct;
-  const x=dy-cy-u,h=dz-cz-v,d=Math.hypot(x,h);
-  const r=(ay-cy)**2+(az-cz)**2, s=(by-dy)**2+(bz-dz)**2;
-  const a=(r-s+d*d)/(2*d),b=Math.sqrt(r-a*a);
-  const m=(x*a-h*b)/d,n=(h*a+x*b)/d;
-  const delta=(y,z,p,q)=>Math.atan2(y*q-z*p,y*p+z*q);
-  if(k===1)return delta(by-dy,bz-dz,cy+m+u-dy,cz+n+v-dz);
-  const crank=delta(ay-cy,az-cz,m,n);
-  return k?t-crank:crank;
-}
 const pairedCover='tandem_canopy', pilotCover='front_canopy_clamshell', instructorCover='rear_canopy_clamshell';
 const hatchKeys=[pilotCover,instructorCover],latchKeys=['canopy_lever','rear_canopy_lever'];
 function showHatch(panel,id,v) {
@@ -103,7 +83,7 @@ function prepareInstruments(sc) {
     }
     node.owner=owner;
     node.station=owner.extras.ocs_seat_id??e.ocs_instrument_seat??
-        Number(/^(Rear_|Instructor_)/.test(node.name));
+        Number(/^(Rear_|Instructor_|CockpitTub_Rear$)/.test(node.name));
     const desk=panel.desks[node.station];
     if(e.ocs_instrument) {
       if(e.ocs_instrument_seat!==node.station)throw Error('Invalid instrument seat '+node.name);
@@ -304,13 +284,13 @@ function lampLevel(sc,id) {
   if(!local&&id.startsWith('rwr_'))level=Math.min(1,level*2*c.rwr_dim_knob);
   const idFlood=p+'lighting_flood_knob', f=panel.nodes.get(idFlood).extras;
   const floodAngle=f.ocs_pointer_deg + (c[idFlood]-f.ocs_shape_rest)*f.ocs_range_deg;
-  if(!fire&&panel.desks[seat].dim&&c[p+'lighting_flt_instr_knob']>0&&floodAngle<f.ocs_dim_inhibit_deg)
+  if(!state.dcOnly&&!fire&&panel.desks[seat].dim&&c[p+'lighting_flt_instr_knob']>0&&floodAngle<f.ocs_dim_inhibit_deg)
     return level*.2;
   return level;
 }
 function utilitySample(seat) {
-  // Fig 1-65 and p 1-118. This is an optical sample on the lens itself,
-  // independent of the warning-lamp test. It casts no cockpit light.
+  // Fig 1-65 and p 1-118. A DC utility lamp with its own lens,
+  // downstream cone and momentary full-power button.
   const p=(seat?'rear_':'')+'utility_light_',c=state.controlValues;
   const pos=Math.round(c[p+'lens']*3);
   const white=pos>=2,flood=(pos&1)===1;
@@ -322,10 +302,18 @@ function lightingLevels(sc) {
   const c=state.controlValues;
   return sc.panel.desks.map((desk,seat)=>{
     const p=seat?'rear_':'',light=which=>c[p+'lighting_'+which+'_knob']||0;
+    // Visual comparison with DC available. This is a review condition,
+    // independent of the position of the actual switches and rheostats.
+    if(state.dcOnly)return {flight:0,engine:0,console:0,armament:0,sight:0,
+      compass:0,flood:Number(light('eng_instr')>0)};
     return {flight:light('flt_instr'),engine:light('eng_instr'),console:light('console'),
-      armament:c.armt_light_knob||0,sight:sc.panel.sightLamp?c.armt_light_knob:0,
-      compass:c.compass_light_sw?light('eng_instr'):0,flood:light('flood')};
+      armament:seat?0:c.armt_light_knob||0,sight:!seat&&sc.panel.sightLamp?c.armt_light_knob:0,
+      compass:!seat&&c.compass_light_sw?light('eng_instr'):0,flood:light('flood')};
   });
+}
+function fNumber() {
+  // T.O. 1F-5E-34-1-1 Fig 1-27 item 5, marked selector detents.
+  return [2.8,5.6,11,22][Math.round(3*state.controlValues.sight_camera_f_stop)];
 }
 function scopeLevels() {
   // Reviewer controls shape a stationary test trace. The PER setting only

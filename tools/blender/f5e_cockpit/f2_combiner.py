@@ -147,7 +147,10 @@ def pilot_box(p,x,z):
                         (27.39,54.37,2.15,108.72,'knob'),
                         (25.24,52.22,1.55,108.72,'rim'),
                         (25.04,52.02,1.45,107.91,'flat'),
-                        (16.37,47.83,1.31,82.28,'flat')):
+                        # Allow 0.60 mm behind the chevrons. The
+                        # shallower pocket loses mask fragments in D24
+                        # from the instructor's left-hand sightline.
+                        (16.37,47.83,1.31,81.76,'flat')):
         t=max(0.,(d-82.28)/26.44)
         ring=p.points((x+u+4.37*t,z+v,d) for u,v in rounded(w,h,c))
         if previous is not None:
@@ -159,6 +162,6 @@ def pilot_box(p,x,z):
         # Recess the partitions well behind the external sunshade.
         ends=[p.points((x+a,h+b,d) for a,b in
                        ((lo,-.76),(hi,-.76),(hi,.76),(lo,.76)))
-              for d,lo,hi in ((82.24,-8.29,8.29),(86.37,-8.16,9.52))]
+              for d,lo,hi in ((81.72,-8.29,8.29),(86.37,-8.16,9.52))]
         p.bridge(*ends,'flat')
         p.face(ends[-1],'knob')

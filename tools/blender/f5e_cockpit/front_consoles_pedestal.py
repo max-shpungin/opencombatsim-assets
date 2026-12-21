@@ -420,6 +420,7 @@ class Atlas:
         self.name = name
         self.g = g
         self.lenses = []
+        self.passive = []
         g.SIZE = 4096
         g.ATLAS = np.empty((3, g.SIZE, g.SIZE, 3), dtype=np.uint8)
         g.ATLAS[0], g.ATLAS[1], g.ATLAS[2] = g.BLACK, (255, 149, 6), (128, 128, 255)
@@ -462,6 +463,13 @@ class Atlas:
 
     def finish(self):
         map_atlas(self.g, self.name)
+        if self.passive:
+            paint = self.g.INK.copy()
+            paint.name = 'F-2 '+self.name+' stencils'
+            paint['ocs_passive'] = 1
+            for obj, slot in self.passive:
+                assert obj.data.materials[slot]==self.g.INK
+                obj.data.materials[slot] = paint
         for obj,slot,group in getattr(self,'lighting',()):
             ink = self.g.INK.copy()
             ink.name = 'F-2 '+group+' legend plate'
@@ -476,7 +484,9 @@ class Atlas:
             lens["ocs_lens_rgb"] = list(light)
             bs = self.g.shader(lens)
             bs.inputs["Emission Color"].default_value = (*light, 1)
-            bs.inputs["Emission Strength"].default_value = .002
+            # P-11 exports a de-energized annunciator. The per-lens
+            # linear output remains available in the control material.
+            bs.inputs["Emission Strength"].default_value = 0. if self.g.tandem else .002
             slot = 0 if len(obj.data.materials)==1 else 1
             assert obj.data.materials[slot]==self.g.INK
             obj.data.materials[slot] = lens
@@ -519,12 +529,16 @@ class Panel:
         case=g.tandem and name in ('Map case','Rear_Map case')
         stock=console.stock(self,units) if case else h
         self.t = t = atlas.tile(strip,w,stock,(110,118,121) if light else g.BLACK)
+        if g.tandem:
+            t.roughness=np.full_like(t.x,t.roughness)
         self.face = face = build_mil_dtl_7788_lightplate(name+" plate", w, h, (0, 0, -.0055),
                                              face_material=g.TUB if light else g.SATIN,
                                              backplate_material=g.TUB, parent=self.root)
         face.data.materials.append(g.INK)
         if g.tandem and name=='Left vertical':
             atlas.lighting = [(face,3,'armament')]
+        elif g.tandem and light:
+            atlas.passive.append((face,3))
         face.data.update()
         for poly in face.data.polygons:
             if poly.normal.z > .999 and poly.center.z > .005:
@@ -544,11 +558,19 @@ class Panel:
                 grommet(self,x,y)
             else:
                 self.seat(x, y, 4.7)
-        # A broken bright edge where paint has rubbed off on the exposed bevel.
         d = np.minimum(w/2-abs(t.x), stock/2-abs(t.z))
-        wear = (d > 1.95) & (d < 2.3) & (np.sin(t.x*.46+t.z*.15) > .71)
-        t.color[wear & (g.RNG.random(d.shape) < .42)] = (133, 131, 119)
-        self.metal = wear & (t.color[:, :, 0] == 133)
+        variation = g.RNG.random(d.shape)
+        self.metal = None
+        if g.tandem:
+            # The slightly rounded rim rolls into a smooth painted face.
+            # Crazed or exposed metal would be out of place on a lightplate.
+            rim=np.clip(1-(d-1.31)/.83,0.,1.)
+            t.relief-=rim**2*.074
+            t.roughness-=.057*np.round(rim*3)/3
+        else:
+            wear = (d > 1.95) & (d < 2.3) & (np.sin(t.x*.46+t.z*.15) > .71)
+            t.color[wear & (variation < .42)] = (133, 131, 119)
+            self.metal = wear & (t.color[:, :, 0] == 133)
 
     def finish(self):
         t = self.t
@@ -558,7 +580,8 @@ class Panel:
         t.mask[:] = np.round(t.mask*8)/8
         t.ao[:] = np.round(t.ao*16)/16
         t.bake(ink=(22, 24, 28) if self.light else self.g.WHITE, grain=0)
-        t.dest[1, :, :, 2][self.metal] = 150
+        if self.metal is not None:
+            t.dest[1, :, :, 2][self.metal] = 150
 
     def label(self, text, x, y, h=3.18):
         self.t.legend(text, x, y, h)
@@ -580,6 +603,14 @@ class Panel:
         clip = np.s_[max(0, int(iy-b*a)):int(iy+b*a), max(0, int(ix-b*a)):int(ix+b*a)]
         d = np.hypot(t.x[clip]-x, t.z[clip]-y)-r
         t.ao[clip] *= 1-.78*np.exp(-np.maximum(d, 0)/1.85)
+        if self.g.tandem:
+            # A retaining ring and the heel of a thumb burnish the seat
+            # and near side of a larger control. Keep the legend intact.
+            extent=1.2+min(1.7,r*.13)
+            land=np.clip(1-abs(d-.58)/extent,0.,1.)
+            if r>5:
+                land*=np.clip(.66+(y-t.z[clip])/r,.32,1.)
+            t.roughness[clip]-=.017*np.round(land*4)
         t.relief[clip] -= .18*np.clip(1.4-abs(d-.46)*3.2, 0, 1)
 
     def box(self, x, y, z, w, h, depth, mat, bevel=0, angle=0):

@@ -110,7 +110,12 @@ def indexer(panel,x,z,*,pilot=False):
         lamp = panel.lamp(cid,(x,h,39.28+dx),legacy,'AOA_'+state.title())
         lens(panel,lamp,color,printed=False)
         bs = panel.m[cid].node_tree.nodes['Principled BSDF'].inputs
-        bs['Base Color'].default_value = (*glass,1.)
+        # The unpowered mask is seen through a smoked filter. A saturated
+        # diffuser makes all three cues look active even without current.
+        # Keep the original emission address and full powered colour.
+        bs['Base Color'].default_value = (*(0.009+.085*c for c in glass),1.)
+        bs['Metallic'].default_value = 0.
+        bs['Roughness'].default_value = .39
         bs['Emission Color'].default_value = (*glass,1.)
         bs['Emission Strength'].default_value = 0
         # Broken chevrons and interrupted ring. The dark gap is part of
@@ -136,8 +141,9 @@ def indexer(panel,x,z,*,pilot=False):
                     lamp.face([bands[0][i],bands[0][i+1],bands[1][i+1],bands[1][i]],cid)
         key = 'Filter_'+('amber' if color=='yellow' else color)
         if key not in panel.m:
-            panel.m[key] = enamel('AOA dome '+key[7:],glass,.115,.06,.27)
-        band = ring(8.12,6.68,1.81,39.21 if pilot else 40.28)
+            tint = tuple(.023+.31*c for c in glass)
+            panel.m[key] = enamel('AOA dome '+key[7:],tint,.115,.06,.27)
+        band = ring(8.12,6.68,1.81,38.69 if pilot else 40.28)
         rim = ring(8.02,6.59,1.73,41.1)
         cap = ring(6.18,4.83,1.37,41.73)
         p.bridge(band,rim,key,True)

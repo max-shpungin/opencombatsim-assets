@@ -5,6 +5,30 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 // and culling calculations use the current glTF world frame in metres.
 const GLASS = {w:.146,h:.110,k:Math.tan(40*Math.PI/180)};
 const fields = new Map();
+// A finish is an optical interface or a class of surface relief. Preserve
+// each original glTF material, texture and factor, including lamp addresses.
+function finish(name){
+  if(/SATIN_BLACK_PHENOLIC|MOLDED_PHENOLIC|Ivory tip|Satin red cap/.test(name))return 1;
+  if(/rubber/i.test(name))return 2;
+  if(/CADMIUM|nickel|Knurled/i.test(name))return 3;
+  if(/^FS_|Palm casting/.test(name))return 4;
+  if(/anodized|oxide steel|parkerized|graphite/i.test(name))return 5;
+  if(name.includes("WRINKLE"))return 6;
+  if(name.includes("crystal"))return 7;
+  if(name==="Blown acrylic")return 8;
+  if(name==="Laminated glass edge")return 9;
+  if(name==="OCS_HUD")return 10;
+  if(name==="Silvered mirror")return 11;
+  if(name==="Smoked sapphire")return 12;
+  if(name.includes("AOA dome")||name==="Amber acrylic")return 13;
+  if(name.includes("Improved seat"))return 14;
+  if(name.includes("MS25451"))return 15;
+  if(name.includes("Gull gray"))return 16;
+  if(name.includes("Quadrant"))return 17;
+  if(name==="F-2 hardware")return 18;
+  if(name==="KB-26A optical cell")return 19;
+  return 0;
+}
 function uniform(name) {
   if (!fields.has(name)) fields.set(name,gl.getUniformLocation(pbrProg,name));
   return fields.get(name);
@@ -66,17 +90,21 @@ function makeDisplayTexture(gl,name) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-  let current;
+  let current,custom;
   // The same interface also accepts an externally supplied RGBA8 buffer.
   function upload(source,width,height) {
     gl.bindTexture(gl.TEXTURE_2D,texture);
     if(source instanceof Uint8Array) {
       if(source.byteLength!==width*height*4) throw Error("Sight RGBA8 length");
+      custom=[source.slice(),width,height];
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,width,height,0,gl.RGBA,gl.UNSIGNED_BYTE,source);
-    } else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,source);
+    } else {
+      custom=null;
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,source);
+    }
     gl.generateMipmap(gl.TEXTURE_2D);
   }
-  return {texture,upload,update(marked,focus) {
+  return {texture,upload,backup:()=>custom,update(marked,focus) {
     if(current!==marked) {upload(sightCanvas(marked,focus));current=marked;}
   }};
 }
@@ -118,7 +146,8 @@ function buildStreams(doc,bin,materials,closed) {
     const m=materials[i], source=doc.materials[i], p=source.pbrMetallicRoughness;
     // Lens name and emission remain on the individual control. Only the
     // other, immutable uniforms and texture bindings are shared.
-    const key=JSON.stringify([m.baseColor,m.metallic,m.roughness,!!m.alphaBlend,
+    m.finish=finish(m.name);
+    const key=JSON.stringify([m.finish,m.baseColor,m.metallic,m.roughness,!!m.alphaBlend,
           p.baseColorTexture?.index,source.normalTexture?.index,p.metallicRoughnessTexture?.index,!!m.dispTex]);
     if(!states.has(key))states.set(key,states.size);
     return states.get(key);
@@ -139,6 +168,7 @@ function buildStreams(doc,bin,materials,closed) {
     return {...shapes.get(key),material:m,state:material(p.material),
             lensRGB:doc.materials[p.material].extras?.ocs_lens_rgb,
             lightGroup:doc.materials[p.material].extras?.ocs_light_group,
+            passive:!!doc.materials[p.material].extras?.ocs_passive,
             closed:closedKeys.has(mi+"/"+pi),alpha:!!m.alphaBlend};
   }));
   return {meshes,array,memory,materials:materials.length,states:states.size,
@@ -146,7 +176,7 @@ function buildStreams(doc,bin,materials,closed) {
 }
 
 function makeBatches(sc,streams) {
-  prepareInstruments(sc);
+  if(!sc.panel)prepareInstruments(sc);
   const {array,memory}=streams;
   const groups=new Map(), blockers=[], indicators=[], selection=new Map();
   let count=0;
@@ -199,9 +229,27 @@ function makeBatches(sc,streams) {
       }
       const tube=node.instrument?.tube;
       const etched=!!m.baseTex&&/engraved|legend|quadrant|instructor/i.test(m.name);
-      const role=tube?(tube==="ALR"?1:2+node.station):isLens&&m.baseTex?-1:0;
-      const group=node.lighting||p.lightGroup||(etched?"console":null);
-      const entry={node,control,p,moving,on,off,isLens,role,group,selectable:!lamp||isLens,
+      const role=tube?(tube==="ALR"?1:2+node.station):
+        m.finish===19?-12:
+        m.finish===18&&node.name.startsWith("CockpitTub_")?-10:
+        m.finish===16&&/^(Pilot|Instructor)_Panels$/.test(node.name)?-11:
+        m.finish===11?(node.name==="PilotCanopy_Frame"?-7:-8):
+        m.name==="Amber acrylic"&&/^(rear_)?gear_handle$/.test(control)?-13:
+        !isLens?0:control.endsWith("gear_warning_lamp")?-4:
+        m.name.startsWith("Gear lens")?-5:m.name.startsWith("Hook warning")?-6:
+        /^iff_(reply|test)_lamp$/.test(control)?-14:
+        /^(rear_)?tacan_test_lamp$/.test(control)?-15:
+        /^(rear_)?fcr_lamp$/.test(control)?-16:
+        m.baseTex?-1:-9;
+      // A lighted chart on a setting knob does not make its metal shaft
+      // or surround luminous. Untextured moving needles and bugs do carry
+      // index paint. Restrict the latter to the actual instrument drives.
+      const external=!!control&&!node.instrument||m.finish===18||p.passive||node.name==="Dial_CameraMotor";
+      const paint=!external&&(m.baseTex||p.lightGroup||
+        node.instrument&&/IVORY|WHITE|ORANGE_YELLOW|INSIGNIA_RED/.test(m.name));
+      const group=role===-10||role===-11?"flood":
+        paint?(node.lighting||node.parent?.instrument?.group||p.lightGroup||(etched?"console":null)):null;
+      const entry={node,control,p,moving,on,off,isLens,role,group,id:count+1,selectable:!lamp||isLens,
                    bounds:new Float64Array(6)};
       if(e.ocs_reflector&&e.ocs_reflector===m.name)entry.beam='core';
       if(e.ocs_diffuser&&e.ocs_diffuser===m.name)entry.beam='rim';
@@ -279,6 +327,9 @@ function worldBounds(entry) {
   const m=entry.node.worldMat,box=entry.bounds;
   if(entry.transform===m)return box;
   entry.transform=m;
+  return boundsAt(entry,m,box);
+}
+function boundsAt(entry,m,box) {
   const c=entry.p.center,r=entry.p.half;
   for(let j=0;j<3;j++) {
     box[j]=m[12+j]+m[j]*c[0]+m[4+j]*c[1]+m[8+j]*c[2];
@@ -335,13 +386,15 @@ function hidden(volumes,b) {
 function drawCockpit(sc,view,proj,eye,options={}) {
   const b=sc.batches, stats={source:sc.primCount,frustum:0,occluded:0,visible:0,closed:0,
       calls:0,instances:0,triangles:0,changes:0,blended:0,wire:0,index8:0,index16:0};
-  const wire=state.shadeMode==="wire",full=options.reference;
+  const depth=options.depth,mirror=!!options.clip;
+  const wire=!depth&&!mirror&&state.shadeMode==="wire",full=options.reference;
   const planes=frustum(view,proj);
-  const volumes=full||wire||options.occlusion===false?[]:shadowVolumes(b.blockers,eye,planes[5]);
+  const volumes=full||wire||mirror||depth||options.occlusion===false?[]:shadowVolumes(b.blockers,eye,planes[5]);
   const opaque=[],blend=[];
   const levels=lightingLevels(sc);
   const selected=b.selection.get(state.selectedControlId);
   for(const g of b.ordered) {
+    if((depth||options.identities===true||options.identities==="parts")&&g.p.alpha||mirror&&g.p.material.finish===11)continue;
     g.count=0;
     g.exterior=g.p.closed&&!wire;
     for(const item of g.entries) {
@@ -362,7 +415,9 @@ function drawCockpit(sc,view,proj,eye,options={}) {
       b.rows[start+3]=item.node.scroll||0;
       b.rows[start+7]=item.role;
       b.rows[start+11]=item.role>0?1000/item.node.instrument.radius:
-        item.isLens||!item.group?0:(lighting[item.group]||0)+.12*lighting.flood;
+        item.role===-12?fNumber():
+        item.role===-13?lampLevel(sc,item.node.station?'rear_gear_warning_lamp':'gear_warning_lamp'):
+        item.isLens||!item.group?0:(lighting[item.group]||0);
       if(item.beam) {
         const sample=utilitySample(item.node.station);
         b.rows[start+7]=sample.flood?-3:-2;
@@ -372,43 +427,51 @@ function drawCockpit(sc,view,proj,eye,options={}) {
         const signal=lampLevel(sc,item.control);
         for(let j=0;j<3;j++)b.rows[start+16+j]=item.on[j]*signal;
       } else b.rows.set(item.off,start+16);
-      b.rows[start+19]=item.selectable && selected?.has(item.control) ? .08 : 0;
+      b.rows[start+19]=options.identities?item.id:item.selectable && selected?.has(item.control) ? .08 : 0;
       if(g.p.alpha)g.depth=-(view[2]*box[0]+view[6]*box[1]+view[10]*box[2]+view[14]);
     }
     if(!g.count)continue;
-    g.cull=g.exterior&&(g.p.alpha||options.backfaces!==false);
+    g.cull=!depth&&g.exterior&&(g.p.alpha||options.backfaces!==false);
     stats.visible+=g.count;
     if(g.cull)stats.closed+=g.count;
     (g.p.alpha?blend:opaque).push(g);
   }
   blend.sort((a,b)=>b.depth-a.depth);
-  const mode=options.sight??state.sight??1;
+  if(depth){
+    gl.useProgram(studio.depthProg);
+    gl.uniformMatrix4fv(studio.depthView,false,view);
+    gl.uniformMatrix4fv(studio.depthProj,false,proj);
+  }else{
+  const mode=mirror?0:options.sight??state.sight??1;
   gl.activeTexture(gl.TEXTURE3);
-  sc.screen.update(mode===2||mode===3,sc.focus);
+  if(!mirror)sc.screen.update(mode===2||mode===3,sc.focus);
   gl.uniform1i(uniform("u_sight_mode"),mode);
   scopeSignals(sc);
   gl.uniform4f(uniform("u_glass"),...sc.focus,GLASS.k);
   gl.uniform2f(uniform("u_span"),GLASS.w,GLASS.h);
+  gl.uniform1i(uniform("u_shade_mode"),!mirror&&state.shadeMode==="normal"?1:0);
+  }
   gl.bindBuffer(gl.ARRAY_BUFFER,b.instances);
   gl.bufferSubData(gl.ARRAY_BUFFER,0,b.rows);
-  gl.uniform1i(uniform("u_shade_mode"),state.shadeMode==="normal"?1:0);
   let previous=-1,previousTangent=null,lastCull=false;
   const textures=[];
   gl.disable(gl.CULL_FACE);
   gl.cullFace(gl.BACK);
   function submit(g) {
     const p=g.p,m=p.material,idx=p.indices;
-    if(options.coverage)gl.uniform1i(uniform("u_shade_mode"),g.exterior?4:5);
+    if(!depth&&options.coverage)gl.uniform1i(uniform("u_shade_mode"),g.exterior?4:5);
     if(lastCull!==g.cull) {
       if(g.cull)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);
       lastCull=g.cull;
     }
-    if(previous!==p.state) {
+    if(!depth&&previous!==p.state) {
       stats.changes++;
       previous=p.state;
       gl.uniform4fv(uniform("u_base_color"),m.baseColor);
       gl.uniform1f(uniform("u_metallic"),m.metallic);
       gl.uniform1f(uniform("u_roughness"),m.roughness);
+      gl.uniform1i(uniform("u_finish"),m.finish);
+      gl.uniform1i(uniform("u_stencil"),Number(!!m.stencil));
       for(const [i,name,tex] of [[0,"base",m.baseTex],[1,"norm",m.normTex],[2,"orm",m.ormTex],[3,"disp",m.dispTex?.texture]]) {
         gl.uniform1f(uniform("u_has_"+name+"_tex"),tex?1:0);
         if(textures[i]!==tex||!Object.hasOwn(textures,i)) {
@@ -418,7 +481,7 @@ function drawCockpit(sc,view,proj,eye,options={}) {
         }
       }
     }
-    if(previousTangent!==p.hasTangent) {
+    if(!depth&&previousTangent!==p.hasTangent) {
       gl.uniform1f(uniform("u_has_tangent"),p.hasTangent?1:0);
       previousTangent=p.hasTangent;
     }
@@ -466,11 +529,16 @@ function drawCockpit(sc,view,proj,eye,options={}) {
   }
   gl.disable(gl.BLEND);gl.depthMask(true);
   for(const g of opaque)submit(g);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  // Both the main view and the mirror atlas start opaque. Transmit
+  // the destination colour through the glass, keeping its coverage
+  // exactly one even on hardware that rounds each half-float blend.
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);
   if(!options.coverage)for(const g of blend)submit(g);
   gl.depthMask(true);gl.disable(gl.CULL_FACE);
-  b.currentView={view,proj,eye};
-  sc.stats=stats;
+  if(!depth&&!mirror){
+    b.currentView={view,proj,eye};
+    sc.stats=stats;
+  }
   return stats;
 }
 

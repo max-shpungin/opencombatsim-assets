@@ -51,7 +51,17 @@ def crown(g,parent,name,center,radius,height,basis):
         assert abs(radius*2-d['head_diameter_mm'])<1.e-6
         height=d['head_crown_height_mm']
         center=(*center[:2],0.)
+    # Keep the specified head circle, rise and raised spherical normals.
+    # The farthest point of the pressed groove is inside the new rim.
     count=12 if dzus else 10
+    # Leave the retaining heads on the moving throttle and wheel
+    # controls exactly as built, even through their rigid children.
+    support=parent
+    while support and 'ocs_control_id' not in support:
+        support=support.parent
+    if g.tandem and not support:
+        count-=2
+        assert radius*(1-cos(tau/(2*count)))<.33
     rim=[(cos(tau*i/count),sin(tau*i/count)) for i in range(count)]
     points=[basis@Vector((radius*u,radius*v,0)) for u,v in rim]+[
             basis@Vector((0,0,height))]

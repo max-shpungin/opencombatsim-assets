@@ -599,7 +599,7 @@ def pedal_bay(shell,sign):
     normal = width.cross(direction)
     for center,radius in ((upper,10.4),(lower,8)):
         shell.turn(center,0,[(sign*7,radius),(-sign*4,radius),
-                   (-sign*5,radius-.9)],TRIM,14,'screw',caps=(False,True))
+                   (-sign*5,radius-.9)],TRIM,12 if shell.s.tandem else 14,'screw',caps=(False,True))
     shell.plate(0,sign*268.5,sign*278,
              [(806,-853),(826,-853),(826,-837),(821,-831),(811,-831),(806,-838)],TRIM)
     def span(length,r):
@@ -794,7 +794,14 @@ def toe_casting(toe,x,rows):
     for section,width,key in (
             (((17,145),(14,146),(14,148),(17,150),(23,150),(23,146)),60.5,TRIM),
             (((-11,4),(-15,6),(-16,9),(-15,12),(-11,14),(-9,8)),67.9,ALLOY)):
+        first=len(toe.faces)
         toe.plate(0,x-width,x+width,[(PEDAL+d,-741+h) for d,h in section],key)
+        if key==ALLOY:
+            # Parameterise the rolled aluminium lip along the actual
+            # bend. The polished strip follows the contacting boot.
+            samples=(.003,.029,.048,.067,.094)
+            for i,(a,b) in enumerate(zip(samples,samples[1:]),1):
+                toe.props[first+i]=('fin',[(0,a),(0,b),(1,b),(1,a)],'fixed')
 
 
 def windblast(bed):
