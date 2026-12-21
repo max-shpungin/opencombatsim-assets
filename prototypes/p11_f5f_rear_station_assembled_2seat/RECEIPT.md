@@ -2,13 +2,13 @@
 
 - **Status**: `completed`
 - **Branch**: `proto/p-11` (base `main` @ `6df7a32`)
-- **Completed (UTC)**: `2026-12-21T09:34:28+00:00`
+- **Completed (UTC)**: `2026-12-21T11:24:00+00:00`
 - **Asset Class**: `cockpit`
 - **Validator (`check-asset`)**: `PASSED`
-- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18688.2 KB)
+- **Review Packet**: `prototypes/p11_f5f_rear_station_assembled_2seat/review_packet.html` (18688.4 KB)
 
 ## Plain-English Summary
-Pass 5 refits the engine instruments within the fixed panels and updates native materials, lighting response, optics and covered geometry. Both stations passed the asset and UE 5.9 import checks. The exact GLB is in the offline review. See the register for remaining clearance, lighting, geometry budget and headset work ahead of independent acceptance.
+Pass 6 closes the independent night radio finding in both seats and preserves all 456 controls and 59 hands. UE 5.9 and the offline packet passed their checks. Conditional for integration pending physical VR fit, legibility, runtime performance and listed limitations.
 
 ## Files Recorded on Branch
 - `prototypes/p02_f5e_gear_flap_panel/RECEIPT.json`
@@ -104,6 +104,7 @@ Pass 5 refits the engine instruments within the fixed panels and updates native 
 - `prototypes/p10c_f5e_improved_ejection_seat/generate_f5e_ejection_seat.py`
 - `prototypes/p10c_f5e_improved_ejection_seat/review_packet.html`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/INSTRUMENTS.md`
+- `prototypes/p11_f5f_rear_station_assembled_2seat/P11_READINESS.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/P11_REFINEMENT.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/README.md`
 - `prototypes/p11_f5f_rear_station_assembled_2seat/RECEIPT.json`

@@ -399,7 +399,9 @@ def digit_tile(p):
         return a.digits
     t = a.digits = a.tile('wheels',30.75,107,(19,21,20),.44)
     cream = np.logical_and(t.x>-5.3, t.x<5.3)
-    t.color[cream] = (223,217,193)
+    # Near-neutral stock admits console light through the frequency field
+    # and through the reversed numerals and X/Y marks on the dark sleeves.
+    t.color[cream] = (221,218,213)
     for i in range(10):
         y = (4.5-i)*STEP
         for x in (-10.,0.):
@@ -409,8 +411,10 @@ def digit_tile(p):
         if i==3:
             t.legend('OFF',10,y,2.6,.86)
     ink = np.empty_like(t.color)
-    ink[:] = (230,225,196)
+    ink[:] = (230,226,222)
     ink[cream] = (24,23,22)
+    # The oxygen shutter below X/Y keeps its original passive OFF ink.
+    ink[(t.x>5.3) & (t.z<3*STEP)] = (230,225,196)
     t.bake(ink=ink,grain=0)
     return t
 
