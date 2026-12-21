@@ -324,6 +324,34 @@ def main() -> int:
                 if missing:
                     errors.append(f"[Queue] Task `{tid}` spec_control_ids absent from ref_packs: {missing}")
 
+    # 6. Dual-frustum harness & Python pipeline smoke checks
+    node_test = repo / "prototypes/browser_harness/test_dual_frustum.mjs"
+    if node_test.is_file():
+        res = subprocess.run(["node", str(node_test)], cwd=repo, capture_output=True, text=True)
+        if res.returncode != 0:
+            errors.append(f"[Harness] test_dual_frustum.mjs failed: {(res.stderr or res.stdout).strip()}")
+
+    import py_compile
+    for py_root in (repo / "tools/blender", repo / "tools/proto", repo / "tools/asset_review"):
+        if py_root.is_dir():
+            for py_f in sorted(py_root.rglob("*.py")):
+                try:
+                    py_compile.compile(str(py_f), doraise=True)
+                except py_compile.PyCompileError as exc:
+                    errors.append(f"[Pipeline] py_compile failed on {py_f.relative_to(repo)}: {exc}")
+
+    rp_script = repo / "tools/asset_review/build_review_packet.py"
+    if rp_script.is_file():
+        res = subprocess.run([sys.executable, str(rp_script), "--help"], cwd=repo, capture_output=True, text=True)
+        if res.returncode != 0:
+            errors.append(f"[Pipeline] build_review_packet.py --help failed: {(res.stderr or res.stdout).strip()}")
+
+    ue_env = repo / "tools/proto/ue5_env.py"
+    if ue_env.is_file():
+        res = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, 'tools/proto'); import ue5_env"], cwd=repo, capture_output=True, text=True)
+        if res.returncode != 0:
+            errors.append(f"[Pipeline] ue5_env.py import smoke failed: {(res.stderr or res.stdout).strip()}")
+
     if errors:
         print(f"OPENCOMBATSIM-ASSETS CHECK FAILED ({len(errors)} error(s)):", file=sys.stderr)
         for e in errors[:50]:
@@ -333,7 +361,7 @@ def main() -> int:
     print(
         f"OPENCOMBATSIM-ASSETS CHECK PASSED: {glb_count} GLB(s) CC BY-SA 4.0 OK, "
         f"{len(seen_sources)} ref source(s) across {len(seen_packs)} pack(s), "
-        f"{task_count} queue task(s), SPDX headers OK, 0 firewall leaks."
+        f"{task_count} queue task(s), dual-frustum & Python pipeline smoke OK, SPDX headers OK, 0 firewall leaks."
     )
     return 0
 

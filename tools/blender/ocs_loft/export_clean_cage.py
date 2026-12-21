@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a clean low-vertex quad control cage from Blender into a diffable PolyForm-licensed TOML table.
+"""Export a clean low-vertex quad control cage from Blender into a diffable LGPL-3.0-only TOML table.
 
 SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 
