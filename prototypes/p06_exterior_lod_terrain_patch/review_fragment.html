@@ -1,0 +1,78 @@
+<!--
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
+-->
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+      <path fill="currentColor" d="M20 1l3 15 15 11v3l-15-5-1 8 5 4v2l-7-2-7 2v-2l5-4-1-8-15 5v-3l15-11z"/>
+    </svg>
+    <strong>OpenCombatSim</strong><span>P-06</span>
+  </div>
+  <nav aria-label="Workspace"><button id="inspect" class="active">Airframe</button><button id="compare">WebGL2 &amp; UE5</button></nav>
+  <span class="offline">● &nbsp; OFFLINE</span>
+</header>
+<main>
+  <section class="model">
+    <div class="toolbar">
+      <div><button data-cam="hero">Perspective</button><button data-cam="side">Side</button><button data-cam="top">Plan</button><button data-cam="belly">Belly</button><button data-cam="aft">Aft</button></div>
+      <div><button data-shade="pbr">PBR</button><button data-shade="normal">Normals</button><button data-shade="wire">Wire</button></div>
+    </div>
+    <div class="stage">
+      <canvas id="gl-canvas" aria-label="Orbit the F-5E model"></canvas>
+      <div class="caption"><small>01 &nbsp; / &nbsp; EXTERIOR STUDY</small><h1>F-5E <span>Tiger II</span></h1></div>
+      <div class="hint">Drag to orbit &nbsp; · &nbsp; Shift-drag to pan &nbsp; · &nbsp; Scroll to zoom</div>
+      <button id="reset" aria-label="Restore default perspective">↺ &nbsp; Reset view</button>
+    </div>
+    <div class="rail"><div id="lods" aria-label="Detail level"></div><output id="hud-metrics"></output></div>
+  </section>
+  <aside class="model">
+    <div class="eyebrow">AIRFRAME &nbsp; / &nbsp; 01</div>
+    <h2>Geometry</h2>
+    <div class="dimensions"><span>Length<b>14.681 m</b></span><span>Span<b>8.128 m</b></span><span>Height<b>4.064 m</b></span></div>
+    <div class="row"><h3>Lighting</h3><div><button data-light="noon">Noon</button><button data-light="overcast">Cloud</button><button data-light="glint">Glint</button></div></div>
+    <hr>
+    <div class="row"><h2>Articulation</h2><button id="neutral">Reset all</button></div>
+    <p>Move any of the 14 hinges. The pose and camera stay fixed when switching levels.</p>
+    <div id="hinges"></div>
+    <details><summary>Asset notes &amp; license</summary>
+      <p>Single-seat silhouette with an original blue and amber finish, opaque glazing and seven inert station covers. Gear pivots show rotation only. The proxy has no modeled wheel wells or gear sequencing.</p>
+      <p>The 512 px skin uses sRGB color, linear occlusion, roughness and metallic channels, and a +Y tangent normal map. The far mesh simplifies the curved sections and omits small fittings.</p>
+      <p id="license"></p>
+    </details>
+  </aside>
+  <section class="comparison">
+    <div class="toolbar">
+      <div><button data-view="corridor">Corridor</button><button data-view="threshold">Threshold</button><button data-view="apron">Aircraft</button></div>
+      <div><button data-mode="wipe">Wipe</button><button data-mode="split">Side by side</button></div>
+    </div>
+    <div class="stage">
+      <div id="pair">
+        <img alt="UE5 Interchange capture" id="ue">
+        <img alt="Browser WebGL2 capture" id="web">
+        <span class="tag">WEBGL2</span><span class="tag amber">UE5</span>
+        <span id="divider"></span>
+      </div>
+    </div>
+    <div class="rail"><span>WebGL2</span><input id="wipe" type="range" min="0" max="100" value="50" aria-label="Wipe between engines"><span class="amber">UE5</span></div>
+  </section>
+  <aside class="comparison">
+    <div class="eyebrow">OCSWLD03 &nbsp; / &nbsp; 02</div>
+    <h2>Fulda corridor</h2>
+    <p id="view-note"></p>
+    <h3>Runway 10/28 &nbsp; · &nbsp; Eisenach</h3>
+    <p>Both engines share a runway-centered frame, a 50° vertical field of view and the same camera positions. The WebGL2 render is darker and cooler. Compare the edges of the stripes and rooflines with the wipe.</p>
+    <div id="measurements"></div>
+    <p id="height"></p>
+    <p>Elevation bands show relief. The runway follows the sampled centerline with a level 50 m section at midfield. Building skirts extend into the slope. The parked aircraft casts a static shadow on the center pad.</p>
+    <hr>
+    <h3>Interchange &nbsp; · &nbsp; LOD0</h3>
+    <p id="import"></p>
+    <p>Interchange baked node transforms into static meshes. Its metadata skipped numeric arrays. The scalar <code>ocs_motion</code> field preserved each pivot, axis and range. The importer kept ORM linear and flipped normal green.</p>
+    <details><summary>Terrain credits &amp; terms</summary>
+      <p id="attribution"></p>
+      <p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
+      <p>No sponsorship, endorsement or official status by the EU, ESA, DLR, Airbus or OpenStreetMap contributors is implied. Subsequent users must retain and pass on these credits, disclaimer, non-endorsement and flow-down terms when distributing the data or derived works.</p>
+    </details>
+  </aside>
+</main>
+<footer><span>TRACK B &nbsp; / &nbsp; ASSET REVIEW</span><span>CC BY-NC 4.0 &nbsp; · &nbsp; Max Shpungin</span></footer>

@@ -1,0 +1,988 @@
+{
+  "angles": {
+    "standby": [
+      ["Lower row","fore_standby","aft_standby"],
+      ["Cage","pilot_cage","rear_cage"],
+      ["G meter","fore_g_meter","aft_g_meter"],
+      ["Clock","hood","scope_case"]
+    ],
+    "gear": [
+      ["Chute","chute_draw","aft_draw"],
+      ["Gear","mount","aft_mount"],
+      ["Lights","down_lights","rear_drum"],
+      ["Hook","pilot_hook","rear_hook"]
+    ],
+    "sight": [
+      ["Controls","sight_controls","scope_case"],
+      ["Assembly","camera_assembly","repeat"],
+      ["Indexer","camera_lights","instructor_aoa"],
+      ["AoA hood","indexer_profile","-"]
+    ],
+    "camera": [
+      ["Assembly","camera_assembly","-"],
+      ["Latch","camera_head","-"],
+      ["Aperture","camera_prism","-"],
+      ["Film","camera_scale","-"],
+      ["Drive","camera_drive","-"],
+      ["Test","camera_run","-"],
+      ["Indexer","camera_lights","-"],
+      ["AoA hood","indexer_profile","-"]
+    ],
+    "stick": [
+      ["Grip","b8_hand","rear_b8_hand"],
+      ["Left","b8_port","rear_b8_port"],
+      ["Right","b8_right","rear_b8_right"],
+      ["Trim","b8_trim","rear_b8_trim"],
+      ["Trigger","b8_reverse","rear_b8_reverse"],
+      ["Steering","b8_nws","rear_b8_nws"],
+      ["Boot","b8_boot","rear_b8_boot"]
+    ]
+  },
+  "groups": {
+    "flight": [
+      "Flight instruments",
+      "pilot_flight",
+      "rear_flight",
+      "airspeed_index_knob adi_pitch_trim_knob adi_fast_erect_btn"
+    ],
+    "altitude": [
+      "Altitude and heading",
+      "pilot_nav",
+      "rear_nav",
+      "altimeter_baro_knob altimeter_mode_sw hsi_hdg_knob hsi_crs_knob"
+    ],
+    "standby": [
+      "Standby instruments",
+      "fore_standby",
+      "aft_standby",
+      "stby_adi_pull_btn stby_adi_cage_knob clock_set_knob clock_aux_knob accelerometer_reset"
+    ],
+    "sight": [
+      "Sight and reticle",
+      "sight_controls",
+      "scope_case",
+      "sight_mode_selector sight_reticle_int_knob sight_reticle_depr_knob sight_panel_light_btn panel_light_knob panel_bit_test_sw video_trim camera_lamp fcs_lamp manual_lamp mode_lamp"
+    ],
+    "camera": [
+      "Sight camera",
+      "camera_head",
+      "-",
+      "sight_camera_f_stop sight_camera_load_lock sight_camera_fps sight_camera_test sight_camera_overrun"
+    ],
+    "indexer": [
+      "Angle of attack",
+      "camera_lights",
+      "instructor_aoa",
+      "aoa_fast_lamp aoa_onspeed_lamp aoa_slow_lamp"
+    ],
+    "scope": [
+      "Radar display",
+      "apq",
+      "repeat",
+      "radar_bright_knob radar_pers_knob radar_video_knob radar_cursor_knob radar_pitch_knob radar_scale_knob radar_scale_5_lamp radar_scale_10_lamp radar_scale_20_lamp radar_scale_40_lamp radar_ex_g_lamp radar_fail_lamp radar_in_range_lamp radar_lock_on_lamp fcr_lamp"
+    ],
+    "warning": [
+      "Radar warning",
+      "alr",
+      "-",
+      "rwr_pwr_btn rwr_sys_test_btn rwr_mode_btn rwr_audio_knob rwr_int_knob rwr_dim_knob rwr_handoff_btn rwr_launch_btn rwr_low_alt_btn rwr_search_btn rwr_sep_btn rwr_t_btn rwr_unknown_btn"
+    ],
+    "engine": [
+      "Engines and warnings",
+      "engines",
+      "aft_engines",
+      "fire_warning_l_lamp fire_warning_r_lamp fire_l_lamp fire_r_lamp master_caution_btn"
+    ],
+    "gear": [
+      "Gear and hook",
+      "mount",
+      "aft_mount",
+      "gear_handle gear_downlock_override gear_flap_warning_silence gear_warning_lamp gear_down_lamp_l gear_down_test_l gear_down_lamp_n gear_down_test_n gear_down_lamp_r gear_down_test_r arresting_hook_btn flap_position_indicator"
+    ],
+    "chute": [
+      "Drag chute",
+      "chute_draw",
+      "aft_draw",
+      "drag_chute_handle drag_chute_twist drag_chute_release"
+    ],
+    "throttle": [
+      "Throttles",
+      "fore_port_rail",
+      "aft_port_rail",
+      "throttle_l throttle_r finger_lift_l finger_lift_r"
+    ],
+    "thumb": [
+      "Throttle switches",
+      "power_cheek",
+      "rear_thumb",
+      "speed_brake_switch flap_thumb_switch missile_uncage_switch microphone_button chaff_flare_release_button sight_cage_button"
+    ],
+    "flaps": [
+      "Flaps and trim",
+      "pilot_manuv",
+      "rear_manuv",
+      "flap_lever aoa_manuv_sw rudder_trim_knob yaw_damper_sw pitch_damper_sw"
+    ],
+    "radar": [
+      "Radar hand control",
+      "pilot_mode",
+      "rear_mode",
+      "radar_mode_knob radar_range_knob radar_acq_btn radar_tdc_slew_cap radar_tdc_slew_az radar_elev_wheel"
+    ],
+    "start": [
+      "Engine start and fuel",
+      "fore_port_lightplate",
+      "aft_port_lightplate",
+      "engine_start_l_btn engine_start_r_btn fuel_shutoff_l_guard fuel_shutoff_l_sw fuel_shutoff_r_guard fuel_shutoff_r_sw pitot_heat_sw engine_heat_sw nose_strut_sw landing_taxi_light_sw"
+    ],
+    "arm": [
+      "Armament",
+      "pilot_stores",
+      "-",
+      "master_arm_guard master_arm_sw external_stores_knob bombs_arm_sw bombs_arm_lateral_sw armt_light_knob armt_interval_sw armt_pos_1_sw armt_pos_2_sw armt_pos_3_sw armt_pos_4_sw armt_pos_5_sw armt_pos_6_sw armt_pos_7_sw missile_volume_knob"
+    ],
+    "jett": [
+      "Stores release",
+      "pilot_jett",
+      "rear_jett",
+      "emer_all_jett_btn select_jett_pull_btn select_jett_sw select_jett_btn"
+    ],
+    "override": [
+      "Instructor overrides",
+      "-",
+      "rear_jett",
+      "comm_nav_override_guard comm_nav_override_sw radar_recon_override_guard radar_recon_override_sw compass_direct_gyro_lamp"
+    ],
+    "shelf": [
+      "Aft equipment shelf",
+      "-",
+      "shelf_access",
+      "missile_select_sw iff_ant_test_sw aux_inlet_test_sw att_hdg_power_sw"
+    ],
+    "alternate": [
+      "Alternate gear",
+      "alternate",
+      "-",
+      "alternate_gear_handle"
+    ],
+    "dispense": [
+      "Countermeasures",
+      "pilot_program",
+      "-",
+      "ale40_chaff_knob ale40_flare_knob flare_jettison_guard flare_jettison_sw"
+    ],
+    "stick": [
+      "Control stick",
+      "b8_port",
+      "rear_b8",
+      "stick_pitch_roll stick_roll trim_pitch trim_roll stick_trigger weapon_release nosewheel_steering pitch_damper_cutoff radar_search"
+    ],
+    "radio": [
+      "UHF radio",
+      "pilot_uhf",
+      "rear_uhf",
+      "uhf_function_knob uhf_freq_mode_knob uhf_channel_knob uhf_volume_knob uhf_tuning_1_knob uhf_tuning_2_knob uhf_tuning_3_knob uhf_tuning_4_knob uhf_tuning_5_knob uhf_preset_chart_guard uhf_preset_set_btn uhf_squelch_sw uhf_tone_btn"
+    ],
+    "tacan": [
+      "TACAN",
+      "pilot_tacan",
+      "rear_tacan",
+      "tacan_mode_knob tacan_channel_tens tacan_channel_units tacan_band_sw tacan_volume_knob tacan_test_btn tacan_test_lamp"
+    ],
+    "comm": [
+      "Intercom and navigation",
+      "pilot_transfer_face",
+      "rear_transfer_face",
+      "intercom_volume_knob intercom_sw nav_mode_knob"
+    ],
+    "transfer": [
+      "Transfer and antennas",
+      "pilot_antenna",
+      "-",
+      "transfer_comm_sw transfer_nav_sw transfer_radar_sw comm_antenna_sw compass_mode_sw"
+    ],
+    "pedals": [
+      "Pedals and brakes",
+      "pilot_down",
+      "rear_down",
+      "rudder_pedal_l rudder_pedal_r toe_brake_l toe_brake_r rudder_pedal_adjust"
+    ],
+    "fuel": [
+      "Fuel and power",
+      "fore_stbd_lightplate",
+      "aft_stbd_lightplate",
+      "batt_master_sw generator_l_sw generator_r_sw fuel_boost_l_sw fuel_boost_r_sw crossfeed_sw fuel_auto_balance_pull_btn fuel_auto_balance_sw ext_fuel_center_sw ext_fuel_pylons_sw fuel_oxygen_test_sw fuel_oxygen_gauge_test_btn fuel_warning_0 fuel_warning_1 fuel_warning_2 fuel_warning_3 fuel_warning_4 fuel_warning_5 fuel_warning_6"
+    ],
+    "climate": [
+      "Cabin controls",
+      "pilot_env",
+      "-",
+      "cabin_press_guard cabin_press_ram_dump_sw cabin_temp_sw cabin_temp_trim_sw cabin_temp_knob canopy_defog_knob"
+    ],
+    "air": [
+      "Air outlets",
+      "fore_vent",
+      "aft_vent",
+      "cabin_air_flow cabin_air_azimuth cabin_air_tilt canopy_air_vane"
+    ],
+    "oxygen": [
+      "Oxygen",
+      "pilot_regulator",
+      "rear_regulator",
+      "oxygen_supply_lever oxygen_diluter_lever oxygen_emergency_lever oxygen_flow_indicator"
+    ],
+    "lights": [
+      "Lighting and lamp test",
+      "pilot_test_face",
+      "rear_test_face",
+      "lighting_warning_sw caution_lamp_test_btn lighting_console_knob lighting_eng_instr_knob lighting_flt_instr_knob lighting_flood_knob lighting_interior_sw lighting_nav_knob lighting_beacon_sw lighting_formation_knob compass_light_sw"
+    ],
+    "iff": [
+      "IFF transponder",
+      "pilot_iff_face",
+      "-",
+      "iff_master_pull_btn iff_selector_3 iff_selector_2 iff_code_pull_btn iff_selector_1 iff_m1_sw iff_m2_sw iff_m3_sw iff_c_sw iff_mode_4_sw iff_ident_sw iff_test_sw iff_mon_sw iff_reply_lamp iff_test_lamp iff_digit_wheel_1 iff_digit_wheel_2 iff_digit_wheel_3 iff_digit_wheel_4 iff_digit_wheel_5 iff_digit_wheel_6"
+    ],
+    "utility": [
+      "Utility lamp",
+      "lamp",
+      "aft_lamp",
+      "utility_light_btn utility_light_intensity utility_light_tilt utility_light_lens"
+    ],
+    "harness": [
+      "Seat and harness",
+      "seat_load",
+      "aft_seat_load",
+      "seat_adjust shoulder_harness_lock hbu_squeeze hbu_release"
+    ],
+    "eject": [
+      "Ejection handles",
+      "seat_load",
+      "aft_seat_load",
+      "ejection_handgrip_l firing_trigger_l ejection_handgrip_r firing_trigger_r"
+    ],
+    "sequence": [
+      "Ejection sequence",
+      "-",
+      "rear_sequence",
+      "ejection_sequence_pull_btn ejection_sequence"
+    ],
+    "suit": [
+      "Anti-G suit",
+      "g_cap",
+      "g_kit",
+      "anti_g_dust_cap anti_g_test_btn"
+    ],
+    "hood": [
+      "Canopy and locks",
+      "pilot_lock",
+      "aft_lock",
+      "canopy_lever canopy_breaker_pin canopy_clamshell tandem_canopy"
+    ],
+    "escape": [
+      "Canopy jettison",
+      "egress",
+      "aft_egress",
+      "canopy_jettison_handle canopy_jettison"
+    ],
+    "cautions": [
+      "Caution lights",
+      "pilot_regulator",
+      "rear_regulator",
+      "caution_lamp_l_gen caution_lamp_canopy caution_lamp_r_gen caution_lamp_hyd_1 caution_lamp_trim caution_lamp_hyd_2 caution_lamp_fuel caution_lamp_cabin caution_lamp_oxy_low caution_lamp_l_fuel caution_lamp_ice caution_lamp_r_fuel caution_lamp_l_oil caution_lamp_yaw caution_lamp_r_oil caution_lamp_flaps caution_lamp_pitch caution_lamp_dir_gyro caution_lamp_l_inlet caution_lamp_dc_bus caution_lamp_r_inlet"
+    ]
+  },
+  "labels": {
+    "airspeed_index_knob": "Airspeed index",
+    "adi_pitch_trim_knob": "Attitude pitch trim",
+    "adi_fast_erect_btn": "Fast erect",
+    "altimeter_baro_knob": "Altimeter pressure",
+    "altimeter_mode_sw": "Altimeter mode",
+    "hsi_hdg_knob": "HSI heading",
+    "hsi_crs_knob": "HSI course",
+    "stby_adi_pull_btn": "Pull to cage",
+    "stby_adi_cage_knob": "Standby attitude cage",
+    "clock_set_knob": "Clock setting",
+    "clock_aux_knob": "Clock auxiliary",
+    "accelerometer_reset": "G-meter reset",
+    "sight_mode_selector": "Sight mode",
+    "sight_reticle_int_knob": "Reticle intensity",
+    "sight_reticle_depr_knob": "Reticle depression",
+    "sight_panel_light_btn": "Sight panel light",
+    "panel_light_knob": "Panel light",
+    "panel_bit_test_sw": "Built-in test",
+    "video_trim": "Video trim",
+    "camera_lamp": "DF lamp",
+    "fcs_lamp": "MSL lamp",
+    "manual_lamp": "MAN lamp",
+    "mode_lamp": "GUNS lamp",
+    "sight_camera_f_stop": "Lens aperture · f-stop",
+    "sight_camera_load_lock": "Magazine · LOAD / LOCK",
+    "sight_camera_test": "Camera test",
+    "sight_camera_fps": "Frame rate · FPS",
+    "sight_camera_overrun": "Overrun · seconds",
+    "aoa_fast_lamp": "AoA fast",
+    "aoa_onspeed_lamp": "AoA on speed",
+    "aoa_slow_lamp": "AoA slow",
+    "radar_bright_knob": "Radar brightness",
+    "radar_pers_knob": "Radar persistence",
+    "radar_video_knob": "Radar video",
+    "radar_cursor_knob": "Radar cursor",
+    "radar_pitch_knob": "Radar pitch",
+    "radar_scale_knob": "Radar scale",
+    "radar_scale_5_lamp": "5-mile scale",
+    "radar_scale_10_lamp": "10-mile scale",
+    "radar_scale_20_lamp": "20-mile scale",
+    "radar_scale_40_lamp": "40-mile scale",
+    "radar_ex_g_lamp": "Excess G",
+    "radar_fail_lamp": "Radar fail",
+    "radar_in_range_lamp": "In range",
+    "radar_lock_on_lamp": "Lock on",
+    "fcr_lamp": "Fire control radar",
+    "rwr_pwr_btn": "RWR power",
+    "rwr_sys_test_btn": "System test",
+    "rwr_mode_btn": "RWR mode",
+    "rwr_audio_knob": "RWR volume",
+    "rwr_int_knob": "RWR intensity",
+    "rwr_dim_knob": "RWR dimmer",
+    "rwr_handoff_btn": "Handoff",
+    "rwr_launch_btn": "Launch",
+    "rwr_low_alt_btn": "Low altitude",
+    "rwr_search_btn": "Search",
+    "rwr_sep_btn": "Separate",
+    "rwr_t_btn": "T",
+    "rwr_unknown_btn": "Vessel",
+    "fire_warning_l_lamp": "Left fire warning",
+    "fire_warning_r_lamp": "Right fire warning",
+    "fire_l_lamp": "Left fire warning",
+    "fire_r_lamp": "Right fire warning",
+    "master_caution_btn": "Master caution",
+    "gear_handle": "Landing gear handle",
+    "gear_downlock_override": "Downlock override",
+    "gear_flap_warning_silence": "Gear and flap silence",
+    "gear_warning_lamp": "Gear warning",
+    "gear_down_lamp_l": "Left gear down",
+    "gear_down_test_l": "Test left gear",
+    "gear_down_lamp_n": "Nose gear down",
+    "gear_down_test_n": "Test nose gear",
+    "gear_down_lamp_r": "Right gear down",
+    "gear_down_test_r": "Test right gear",
+    "arresting_hook_btn": "Arresting hook",
+    "flap_position_indicator": "Flap position",
+    "drag_chute_handle": "Chute handle",
+    "drag_chute_twist": "Chute release cam",
+    "drag_chute_release": "Chute final pull",
+    "throttle_l": "Left throttle",
+    "throttle_r": "Right throttle",
+    "finger_lift_l": "Left finger lift",
+    "finger_lift_r": "Right finger lift",
+    "speed_brake_switch": "Speed brake",
+    "flap_thumb_switch": "Thumb flap switch",
+    "missile_uncage_switch": "Missile uncage",
+    "microphone_button": "Microphone",
+    "chaff_flare_release_button": "Chaff and flare release",
+    "sight_cage_button": "Sight cage",
+    "flap_lever": "Flap lever",
+    "aoa_manuv_sw": "AoA maneuver",
+    "rudder_trim_knob": "Rudder trim",
+    "yaw_damper_sw": "Yaw damper",
+    "pitch_damper_sw": "Pitch damper",
+    "radar_mode_knob": "Radar mode",
+    "radar_range_knob": "Radar range",
+    "radar_acq_btn": "Acquisition",
+    "radar_tdc_slew_cap": "TDC slew cap",
+    "radar_tdc_slew_az": "TDC azimuth",
+    "radar_elev_wheel": "Radar elevation",
+    "engine_start_l_btn": "Left engine start",
+    "engine_start_r_btn": "Right engine start",
+    "fuel_shutoff_l_guard": "Left fuel shutoff guard",
+    "fuel_shutoff_l_sw": "Left fuel shutoff",
+    "fuel_shutoff_r_guard": "Right fuel shutoff guard",
+    "fuel_shutoff_r_sw": "Right fuel shutoff",
+    "pitot_heat_sw": "Pitot heat",
+    "engine_heat_sw": "Engine heat",
+    "nose_strut_sw": "Nose strut",
+    "landing_taxi_light_sw": "Landing and taxi light",
+    "master_arm_guard": "Master arm guard",
+    "master_arm_sw": "Master arm",
+    "external_stores_knob": "External stores",
+    "bombs_arm_sw": "Bombs arm",
+    "bombs_arm_lateral_sw": "Bombs arm lateral",
+    "armt_light_knob": "Armament lights",
+    "armt_interval_sw": "Release interval",
+    "armt_pos_1_sw": "Station 1",
+    "armt_pos_2_sw": "Station 2",
+    "armt_pos_3_sw": "Station 3",
+    "armt_pos_4_sw": "Station 4",
+    "armt_pos_5_sw": "Station 5",
+    "armt_pos_6_sw": "Station 6",
+    "armt_pos_7_sw": "Station 7",
+    "missile_volume_knob": "Missile volume",
+    "emer_all_jett_btn": "Emergency jettison",
+    "select_jett_pull_btn": "Jettison unlock",
+    "select_jett_sw": "Jettison selector",
+    "select_jett_btn": "Selective jettison",
+    "comm_nav_override_guard": "Comm and nav guard",
+    "comm_nav_override_sw": "Comm and nav override",
+    "radar_recon_override_guard": "Radar and recon guard",
+    "radar_recon_override_sw": "Radar and recon override",
+    "att_hdg_power_sw": "Attitude and heading power",
+    "aux_inlet_test_sw": "Auxiliary inlet test",
+    "missile_select_sw": "Missile select",
+    "iff_ant_test_sw": "IFF antenna test",
+    "compass_direct_gyro_lamp": "Compass direct gyro",
+    "alternate_gear_handle": "Alternate gear pull",
+    "ale40_chaff_knob": "Chaff program",
+    "ale40_flare_knob": "Flare program",
+    "flare_jettison_guard": "Flare jettison guard",
+    "flare_jettison_sw": "Flare jettison",
+    "stick_pitch_roll": "Stick pitch",
+    "stick_roll": "Stick roll",
+    "trim_pitch": "Pitch trim",
+    "trim_roll": "Roll trim",
+    "stick_trigger": "Trigger",
+    "weapon_release": "Weapon release",
+    "nosewheel_steering": "Nosewheel steering",
+    "pitch_damper_cutoff": "Pitch damper cutoff",
+    "radar_search": "Radar search",
+    "uhf_function_knob": "UHF function",
+    "uhf_freq_mode_knob": "Frequency mode",
+    "uhf_channel_knob": "Preset channel",
+    "uhf_volume_knob": "UHF volume",
+    "uhf_tuning_1_knob": "Frequency · digit 1",
+    "uhf_tuning_2_knob": "Frequency · digit 2",
+    "uhf_tuning_3_knob": "Frequency · digit 3",
+    "uhf_tuning_4_knob": "Frequency · digit 4",
+    "uhf_tuning_5_knob": "Frequency · digit 5",
+    "uhf_preset_chart_guard": "Preset cover",
+    "uhf_preset_set_btn": "Store preset",
+    "uhf_squelch_sw": "Squelch",
+    "uhf_tone_btn": "Tone",
+    "tacan_mode_knob": "TACAN mode",
+    "tacan_channel_tens": "Channel tens",
+    "tacan_channel_units": "Channel units",
+    "tacan_band_sw": "TACAN band",
+    "tacan_volume_knob": "TACAN volume",
+    "tacan_test_btn": "TACAN test",
+    "tacan_test_lamp": "TACAN test light",
+    "intercom_volume_knob": "Intercom volume",
+    "intercom_sw": "Intercom power",
+    "nav_mode_knob": "Navigation mode",
+    "transfer_comm_sw": "Radio transfer",
+    "transfer_nav_sw": "Navigation transfer",
+    "transfer_radar_sw": "Radar transfer",
+    "comm_antenna_sw": "Radio antenna",
+    "compass_mode_sw": "Compass mode",
+    "rudder_pedal_l": "Left rudder pedal",
+    "rudder_pedal_r": "Right rudder pedal",
+    "toe_brake_l": "Left toe brake",
+    "toe_brake_r": "Right toe brake",
+    "rudder_pedal_adjust": "Pedal adjustment",
+    "batt_master_sw": "Battery master",
+    "generator_l_sw": "Left generator",
+    "generator_r_sw": "Right generator",
+    "fuel_boost_l_sw": "Left fuel boost",
+    "fuel_boost_r_sw": "Right fuel boost",
+    "crossfeed_sw": "Crossfeed",
+    "fuel_auto_balance_pull_btn": "Balance unlock",
+    "fuel_auto_balance_sw": "Automatic balance",
+    "ext_fuel_center_sw": "Center tank",
+    "ext_fuel_pylons_sw": "Pylon tanks",
+    "fuel_oxygen_test_sw": "Fuel and oxygen test",
+    "fuel_oxygen_gauge_test_btn": "Gauge test",
+    "fuel_warning_0": "Centerline on",
+    "fuel_warning_1": "Pylons on",
+    "fuel_warning_2": "Spare 1",
+    "fuel_warning_3": "Left boost off",
+    "fuel_warning_4": "Crossfeed on",
+    "fuel_warning_5": "Right boost off",
+    "fuel_warning_6": "Spare 2",
+    "cabin_press_guard": "Pressurization guard",
+    "cabin_press_ram_dump_sw": "Cabin pressure",
+    "cabin_temp_sw": "Temperature mode",
+    "cabin_temp_trim_sw": "Temperature trim",
+    "cabin_temp_knob": "Cabin temperature",
+    "canopy_defog_knob": "Canopy defog",
+    "cabin_air_flow": "Cabin airflow",
+    "cabin_air_azimuth": "Vent direction",
+    "cabin_air_tilt": "Vent tilt",
+    "canopy_air_vane": "Canopy air vane",
+    "oxygen_supply_lever": "Oxygen supply",
+    "oxygen_diluter_lever": "Diluter",
+    "oxygen_emergency_lever": "Emergency oxygen",
+    "oxygen_flow_indicator": "Flow indicator",
+    "lighting_warning_sw": "Warning light test",
+    "caution_lamp_test_btn": "Caution light test",
+    "lighting_console_knob": "Console lights",
+    "lighting_eng_instr_knob": "Engine instruments",
+    "lighting_flt_instr_knob": "Flight instruments",
+    "lighting_flood_knob": "Flood lights",
+    "lighting_interior_sw": "Interior lighting",
+    "lighting_nav_knob": "Navigation lights",
+    "lighting_beacon_sw": "Beacon",
+    "lighting_formation_knob": "Formation lights",
+    "compass_light_sw": "Compass light",
+    "iff_master_pull_btn": "IFF master unlock",
+    "iff_selector_3": "IFF master",
+    "iff_selector_2": "IFF master linkage",
+    "iff_code_pull_btn": "IFF code unlock",
+    "iff_selector_1": "IFF code",
+    "iff_m1_sw": "Mode 1",
+    "iff_m2_sw": "Mode 2",
+    "iff_m3_sw": "Mode 3",
+    "iff_c_sw": "Mode C",
+    "iff_mode_4_sw": "Mode 4",
+    "iff_ident_sw": "Identify",
+    "iff_test_sw": "IFF test",
+    "iff_mon_sw": "Monitor",
+    "iff_reply_lamp": "Reply lamp",
+    "iff_test_lamp": "Test lamp",
+    "iff_digit_wheel_1": "IFF digit 1",
+    "iff_digit_wheel_2": "IFF digit 2",
+    "iff_digit_wheel_3": "IFF digit 3",
+    "iff_digit_wheel_4": "IFF digit 4",
+    "iff_digit_wheel_5": "IFF digit 5",
+    "iff_digit_wheel_6": "IFF digit 6",
+    "utility_light_btn": "Utility lamp",
+    "utility_light_intensity": "Lamp brightness",
+    "utility_light_tilt": "Lamp tilt",
+    "utility_light_lens": "Lamp lens",
+    "seat_adjust": "Seat height",
+    "shoulder_harness_lock": "Shoulder harness",
+    "hbu_squeeze": "Buckle squeeze",
+    "hbu_release": "Harness release",
+    "ejection_handgrip_l": "Left ejection grip",
+    "firing_trigger_l": "Left firing trigger",
+    "ejection_handgrip_r": "Right ejection grip",
+    "firing_trigger_r": "Right firing trigger",
+    "ejection_sequence_pull_btn": "Sequence unlock",
+    "ejection_sequence": "Sequence selector",
+    "anti_g_dust_cap": "Anti-G dust cover",
+    "anti_g_test_btn": "Anti-G test",
+    "canopy_lever": "Canopy latch",
+    "canopy_breaker_pin": "Breaker pin",
+    "canopy_clamshell": "Canopy",
+    "tandem_canopy": "Both canopies",
+    "canopy_jettison_handle": "Canopy jettison",
+    "canopy_jettison": "Canopy jettison",
+    "caution_lamp_l_gen": "L GENERATOR",
+    "caution_lamp_canopy": "CANOPY",
+    "caution_lamp_r_gen": "R GENERATOR",
+    "caution_lamp_hyd_1": "UTILITY HYD",
+    "caution_lamp_trim": "SPARE · upper",
+    "caution_lamp_hyd_2": "FLIGHT HYD",
+    "caution_lamp_fuel": "EXT TANKS EMPTY",
+    "caution_lamp_cabin": "IFF",
+    "caution_lamp_oxy_low": "OXYGEN",
+    "caution_lamp_l_fuel": "L FUEL LOW",
+    "caution_lamp_ice": "ENGINE ANTI ICE ON",
+    "caution_lamp_r_fuel": "R FUEL LOW",
+    "caution_lamp_l_oil": "L FUEL PRESS",
+    "caution_lamp_yaw": "INS",
+    "caution_lamp_r_oil": "R FUEL PRESS",
+    "caution_lamp_flaps": "AOA / FLAPS",
+    "caution_lamp_pitch": "AIR DATA COMPUTER",
+    "caution_lamp_dir_gyro": "DIR GYRO",
+    "caution_lamp_l_inlet": "SPARE · left",
+    "caution_lamp_dc_bus": "DC OVERLOAD",
+    "caution_lamp_r_inlet": "SPARE · right"
+  },
+  "navigation": [
+    [
+      "home",
+      "Home",
+      [
+        [
+          "Forward",
+          "pilot",
+          "wso",
+          "gear flight altitude engine scope sight"
+        ],
+        [
+          "Wide",
+          "fore_plan",
+          "aft_plan",
+          "gear flight scope throttle stick fuel"
+        ],
+        [
+          "Horizon",
+          "pilot_level",
+          "rear_level",
+          "indexer hood"
+        ],
+        [
+          "Look back",
+          "pilot_six_r",
+          "rear_six_r",
+          "hood"
+        ],
+        [
+          "Tandem",
+          "hero",
+          "hero",
+          "hood"
+        ]
+      ]
+    ],
+    [
+      "panel",
+      "Panel",
+      [
+        [
+          "Overview",
+          "main",
+          "aft_main",
+          "flight altitude standby engine gear scope sight"
+        ],
+        [
+          "Flight",
+          "pilot_flight",
+          "rear_flight",
+          "flight"
+        ],
+        [
+          "Heading",
+          "pilot_nav",
+          "rear_nav",
+          "altitude"
+        ],
+        [
+          "Standby",
+          "fore_standby",
+          "aft_standby",
+          "standby"
+        ],
+        [
+          "Sight",
+          "sight_controls",
+          "scope_case",
+          "sight camera indexer"
+        ],
+        [
+          "Camera",
+          "camera_head",
+          "-",
+          "camera sight"
+        ],
+        [
+          "Gear & chute",
+          "chute_draw",
+          "aft_draw",
+          "gear chute"
+        ],
+        [
+          "Radar",
+          "apq",
+          "repeat",
+          "scope"
+        ],
+        [
+          "RWR",
+          "alr",
+          "-",
+          "warning"
+        ],
+        [
+          "Engines",
+          "engines",
+          "aft_engines",
+          "engine"
+        ]
+      ]
+    ],
+    [
+      "left",
+      "Left",
+      [
+        [
+          "Console",
+          "fore_port_rail",
+          "aft_port_rail",
+          "throttle thumb flaps radar alternate"
+        ],
+        [
+          "Throttle",
+          "power_cheek",
+          "rear_thumb",
+          "throttle thumb"
+        ],
+        [
+          "Flaps",
+          "pilot_manuv",
+          "rear_manuv",
+          "flaps radar"
+        ],
+        [
+          "Radar control",
+          "pilot_mode",
+          "rear_mode",
+          "radar"
+        ],
+        [
+          "Engine start",
+          "fore_port_lightplate",
+          "aft_port_lightplate",
+          "start arm override jett"
+        ],
+        [
+          "Stores",
+          "pilot_stores",
+          "-",
+          "arm jett"
+        ],
+        [
+          "Release",
+          "pilot_jett",
+          "rear_jett",
+          "jett override"
+        ],
+        [
+          "Overrides",
+          "-",
+          "aft_port_lightplate",
+          "override start"
+        ],
+        [
+          "Aft shelf",
+          "-",
+          "shelf_access",
+          "shelf"
+        ],
+        [
+          "Dispenser",
+          "pilot_program",
+          "-",
+          "dispense flaps"
+        ],
+        [
+          "Gear pull",
+          "alternate",
+          "-",
+          "alternate"
+        ],
+        [
+          "Breakers",
+          "left_bank",
+          "aft_left_bank",
+          ""
+        ]
+      ]
+    ],
+    [
+      "center",
+      "Center",
+      [
+        [
+          "Pedestal",
+          "fore_rack",
+          "aft_rack",
+          "radio tacan comm"
+        ],
+        [
+          "Stick",
+          "b8_port",
+          "rear_b8",
+          "stick"
+        ],
+        [
+          "Radio",
+          "pilot_uhf",
+          "rear_uhf",
+          "radio comm"
+        ],
+        [
+          "TACAN",
+          "pilot_tacan",
+          "rear_tacan",
+          "tacan"
+        ],
+        [
+          "Intercom",
+          "pilot_transfer_face",
+          "rear_transfer_face",
+          "comm radio"
+        ],
+        [
+          "Pedals",
+          "pilot_down",
+          "rear_down",
+          "pedals"
+        ],
+        [
+          "Knees",
+          "fore_knees",
+          "aft_knees",
+          "pedals stick radio"
+        ]
+      ]
+    ],
+    [
+      "right",
+      "Right",
+      [
+        [
+          "Console",
+          "fore_stbd_rail",
+          "aft_stbd_rail",
+          "oxygen lights cautions hood"
+        ],
+        [
+          "Power & fuel",
+          "fore_stbd_lightplate",
+          "aft_stbd_lightplate",
+          "fuel climate"
+        ],
+        [
+          "Oxygen",
+          "pilot_regulator",
+          "rear_regulator",
+          "oxygen cautions"
+        ],
+        [
+          "Cautions",
+          "pilot_regulator",
+          "rear_regulator",
+          "cautions oxygen"
+        ],
+        [
+          "Lights",
+          "pilot_test_face",
+          "rear_test_face",
+          "lights"
+        ],
+        [
+          "IFF",
+          "pilot_iff_face",
+          "-",
+          "iff"
+        ],
+        [
+          "Transfer",
+          "pilot_antenna",
+          "-",
+          "transfer"
+        ],
+        [
+          "Cabin",
+          "pilot_env",
+          "-",
+          "climate"
+        ],
+        [
+          "Air vent",
+          "fore_vent",
+          "aft_vent",
+          "air"
+        ],
+        [
+          "Lamp",
+          "lamp",
+          "aft_lamp",
+          "utility"
+        ],
+        [
+          "Breakers",
+          "right_bank",
+          "aft_right_bank",
+          ""
+        ]
+      ]
+    ],
+    [
+      "seat",
+      "Seat",
+      [
+        [
+          "Overview",
+          "seat_load",
+          "aft_seat_load",
+          "harness eject sequence"
+        ],
+        [
+          "Handgrips",
+          "arm_controls",
+          "aft_arm_controls",
+          "eject"
+        ],
+        [
+          "Buckle",
+          "lap_belt",
+          "aft_lap_belt",
+          "harness"
+        ],
+        [
+          "Seat height",
+          "seat_trim",
+          "aft_seat_trim",
+          "harness"
+        ],
+        [
+          "Sequence",
+          "-",
+          "rear_sequence",
+          "sequence"
+        ],
+        [
+          "Anti-G",
+          "g_cap",
+          "g_kit",
+          "suit"
+        ]
+      ]
+    ],
+    [
+      "canopy",
+      "Canopy",
+      [
+        [
+          "Outside",
+          "canopy",
+          "canopy",
+          "hood"
+        ],
+        [
+          "Latch",
+          "pilot_lock",
+          "aft_lock",
+          "hood"
+        ],
+        [
+          "Jettison",
+          "egress",
+          "aft_egress",
+          "escape"
+        ],
+        [
+          "Arch",
+          "pilot_arch",
+          "rear_arch",
+          "hood"
+        ],
+        [
+          "Left mirror",
+          "fore_canopy_l",
+          "aft_canopy_l",
+          "hood"
+        ],
+        [
+          "Right mirror",
+          "fore_canopy_r",
+          "aft_canopy_r",
+          "hood"
+        ],
+        [
+          "Left shoulder",
+          "pilot_shoulder_l",
+          "rear_shoulder_l",
+          "hood"
+        ],
+        [
+          "Right shoulder",
+          "pilot_shoulder_r",
+          "rear_shoulder_r",
+          "hood"
+        ]
+      ]
+    ]
+  ]
+}

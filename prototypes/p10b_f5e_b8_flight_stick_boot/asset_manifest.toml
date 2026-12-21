@@ -1,0 +1,19 @@
+asset_id = "f5e_b8_stick"
+asset_class = "cockpit"
+display_name = "F-5E · B-8 flight stick and canvas boot"
+primary_file = "f5e_b8_stick.glb"
+generator_script = "generate_f5e_b8_stick.py"
+license = "CC BY-SA 4.0"
+seat_count = 1
+min_interactive_controls = 9
+required_display_materials = []
+required_node_names = ["CanvasBoot_Front"]
+required_control_ids = [
+  "front_stick_pitch_roll", "front_stick_roll", "front_trim_pitch", "front_trim_roll",
+  "front_weapon_release", "front_stick_trigger", "front_radar_search",
+  "front_nosewheel_steering", "front_pitch_damper_cutoff",
+]
+max_triangles = 14000
+max_textures = 3
+max_texture_dim = 2048
+max_file_bytes = 1572864

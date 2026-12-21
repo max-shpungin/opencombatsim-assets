@@ -1,6 +1,6 @@
 """Shared clean-room modular Blender package and canonical datum constants for Northrop F-5E / F-5F cockpits.
 
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 
 Each Batch 2 modular cockpit task (`P-08`, `P-09`, `P-10a`, `P-10b`, `P-11`) authors its own dedicated submodule
 here (`front_main_panel.py`, `front_consoles_pedestal.py`, `tub_canopy_pedals.py`, `stick_and_seat.py`, `rear_station_f5f.py`)

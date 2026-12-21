@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a self-contained offline strict-CSP visual review packet (review_packet.html <= 20 MB).
 
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 """
 
 from __future__ import annotations
@@ -20,11 +20,72 @@ from pathlib import Path
 
 MAX_HTML_BYTES = 20 * 1024 * 1024
 GATE_1D_TOKENS = (
-    "Max Shpungin",
-    "CC BY-NC 4.0",
-    "https://creativecommons.org/licenses/by-nc/4.0/",
+    "Max Shpungin & OpenCombatSim Contributors",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
     "Section 5",
 )
+
+QUALITY_TIER_BUDGETS = {
+    "hero_cockpit": {"lod_tris": [250_000], "lod_prims": [320], "max_mats": 24},
+    "hero_airframe": {"lod_tris": [150_000, 45_000, 15_000, 4_000], "lod_prims": [55, 32, 16, 8], "max_mats": 10},
+    "fleet_airframe": {"lod_tris": [75_000, 18_000, 5_000, 900], "lod_prims": [30, 16, 8, 3], "max_mats": 6},
+    "fleet_rotorcraft": {"lod_tris": [75_000, 18_000, 5_000, 900], "lod_prims": [30, 16, 8, 3], "max_mats": 6},
+    "fleet_ground": {"lod_tris": [25_000, 6_000, 1_800, 350], "lod_prims": [16, 10, 5, 2], "max_mats": 4},
+    "sam_iads": {"lod_tris": [35_000, 6_000, 1_800, 350], "lod_prims": [16, 10, 5, 2], "max_mats": 4},
+    "structure_military": {"lod_tris": [35_000, 5_000, 1_200, 300], "lod_prims": [12, 8, 4, 2], "max_mats": 4},
+    "structure_civilian_kit": {"lod_tris": [20_000, 5_000, 1_500, 150], "lod_prims": [8, 6, 4, 2], "max_mats": 3},
+    "ordnance_prop": {"lod_tris": [8_000, 1_200, 250], "lod_prims": [4, 2, 1], "max_mats": 2},
+    "crew_infantry": {"lod_tris": [6_000, 1_500, 400, 120], "lod_prims": [4, 3, 2, 1], "max_mats": 2},
+    "foliage_prop": {"lod_tris": [1_200, 400, 16], "lod_prims": [3, 2, 1], "max_mats": 2},
+    "silhouette_proxy": {"lod_tris": [1_000, 250], "lod_prims": [2, 1], "max_mats": 1},
+}
+
+
+def _image_dims_from_bytes(data: bytes) -> tuple[int, int] | None:
+    if len(data) >= 28 and data[:12] == b"\xABKTX 20\xBB\r\n\x1A\n":
+        w, h = struct.unpack("<II", data[20:28])
+        if w > 0 and h > 0:
+            return (w, h)
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = struct.unpack(">II", data[16:24])
+        return (w, h)
+    if len(data) >= 4 and data[0] == 0xFF and data[1] == 0xD8:
+        idx = 2
+        while idx + 4 <= len(data):
+            if data[idx] != 0xFF:
+                idx += 1
+                continue
+            while idx < len(data) and data[idx] == 0xFF:
+                idx += 1
+            if idx >= len(data):
+                break
+            marker = data[idx]
+            idx += 1
+            if marker in (0xD9, 0xDA) or idx + 2 > len(data):
+                break
+            seg_len = struct.unpack(">H", data[idx : idx + 2])[0]
+            if seg_len < 2 or idx + seg_len > len(data):
+                break
+            if marker in (0xC0, 0xC1, 0xC2) and seg_len >= 7:
+                h, w = struct.unpack(">HH", data[idx + 3 : idx + 7])
+                return (w, h)
+            idx += seg_len
+    return None
+
+
+def _estimate_bcn_mipchain_bytes(w: int, h: int) -> int:
+    total = 0
+    mw, mh = w, h
+    while mw >= 1 and mh >= 1:
+        bx = (max(mw, 4) + 3) // 4
+        by = (max(mh, 4) + 3) // 4
+        total += bx * by * 16
+        if mw == 1 and mh == 1:
+            break
+        mw = max(1, mw // 2)
+        mh = max(1, mh // 2)
+    return total
 
 
 def inspect_glb_header(glb_bytes: bytes) -> dict:
@@ -34,6 +95,13 @@ def inspect_glb_header(glb_bytes: bytes) -> dict:
     if magic != b"glTF" or version != 2 or chunk_type != 0x4E4F534A or 20 + chunk_len > len(glb_bytes):
         raise ValueError("Invalid glTF 2.0 binary container header")
     doc = json.loads(glb_bytes[20 : 20 + chunk_len].decode("utf-8"))
+    bin_off = 20 + chunk_len
+    bin_blob = b""
+    if bin_off + 8 <= len(glb_bytes):
+        bin_len, bin_type = struct.unpack("<II", glb_bytes[bin_off : bin_off + 8])
+        if bin_type == 0x004E4942 and bin_off + 8 + bin_len <= len(glb_bytes):
+            bin_blob = glb_bytes[bin_off + 8 : bin_off + 8 + bin_len]
+
     copyright_str = (doc.get("asset") or {}).get("copyright", "") or ""
     copyright_ok = all(tok in copyright_str for tok in GATE_1D_TOKENS)
 
@@ -42,6 +110,25 @@ def inspect_glb_header(glb_bytes: bytes) -> dict:
     meshes = doc.get("meshes") or []
     materials = doc.get("materials") or []
     accessors = doc.get("accessors") or []
+    buffer_views = doc.get("bufferViews") or []
+    used_mat_indices = set()
+    opaque_double_sided = []
+    for m_idx, m in enumerate(materials):
+        if m.get("doubleSided") and str(m.get("alphaMode", "OPAQUE")).upper() != "BLEND":
+            opaque_double_sided.append(m.get("name") or f"material_{m_idx}")
+
+    bcn_bytes = 0
+    for img in doc.get("images") or []:
+        bv_idx = img.get("bufferView")
+        if isinstance(bv_idx, int) and 0 <= bv_idx < len(buffer_views):
+            bv = buffer_views[bv_idx]
+            off = int(bv.get("byteOffset", 0))
+            ln = int(bv.get("byteLength", 0))
+            if 0 <= off and off + ln <= len(bin_blob):
+                dims = _image_dims_from_bytes(bin_blob[off : off + ln])
+                if dims:
+                    bcn_bytes += _estimate_bcn_mipchain_bytes(dims[0], dims[1])
+
     total_tris = 0
     prim_count = 0
 
@@ -63,6 +150,7 @@ def inspect_glb_header(glb_bytes: bytes) -> dict:
             for prim in meshes[midx].get("primitives") or []:
                 prim_count += 1
                 mat_idx = prim.get("material")
+                used_mat_indices.add(mat_idx if isinstance(mat_idx, int) else -1)
                 if isinstance(mat_idx, int) and 0 <= mat_idx < len(materials):
                     mname = materials[mat_idx].get("name") or ""
                     if (
@@ -86,6 +174,9 @@ def inspect_glb_header(glb_bytes: bytes) -> dict:
         "copyright_ok": copyright_ok,
         "node_count": len(doc.get("nodes") or []),
         "primitive_count": prim_count,
+        "material_count": max(len(materials), len(used_mat_indices)),
+        "opaque_double_sided": sorted(opaque_double_sided),
+        "bcn_vram_bytes": bcn_bytes,
         "triangle_count": total_tris,
         "texture_count": len(doc.get("images") or []),
         "displays": sorted(displays),
@@ -162,7 +253,7 @@ def build_html(payload: dict) -> str:
     payload_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
 
     page = f"""<!--
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -197,9 +288,21 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   }}
   .app {{
     display: grid;
-    grid-template-rows: 52px 1fr 30px;
+    grid-template-rows: 52px 32px 1fr 30px;
     height: 100vh; width: 100vw;
   }}
+  .scorecard {{
+    display: flex; align-items: center; gap: 10px; padding: 0 16px;
+    background: #0a1017; border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 11px; overflow-x: auto; white-space: nowrap;
+  }}
+  .sc-chip {{
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--bg-2); color: var(--text-1);
+  }}
+  .sc-chip.ok {{ border-color: rgba(16, 185, 129, 0.45); color: var(--emerald-bright); background: var(--emerald-bg); }}
+  .sc-chip.warn {{ border-color: rgba(245, 158, 11, 0.55); color: var(--amber-bright); background: var(--amber-bg); }}
   header {{
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 16px; background: var(--bg-1); border-bottom: 1px solid var(--border);
@@ -420,7 +523,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       <div class="brand-mark"></div>
       <div class="brand-title" id="hdr-title">{title_esc}</div>
       <span class="badge" id="hdr-class">CLASS</span>
-      <span class="badge ok" id="hdr-copyright">CC BY-NC 4.0</span>
+      <span class="badge ok" id="hdr-copyright">CC BY-SA 4.0</span>
     </div>
     <div class="header-meta">
       <span class="badge" id="hdr-stats">0 tris</span>
@@ -428,6 +531,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       <span class="badge" id="hdr-offline">OFFLINE STRICT-CSP</span>
     </div>
   </header>
+  <div class="scorecard" id="vr-scorecard" aria-label="VR Frame-Budget Scorecard"></div>
 
   <main class="workspace">
     <section class="viewport-pane">
@@ -439,6 +543,16 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
           <button type="button" class="pill" data-cam="wso">WSO / Aft</button>
           <button type="button" class="pill" data-cam="top">Top</button>
           <button type="button" class="pill" data-cam="closeup">Close-Up</button>
+          <button type="button" class="pill" data-cam="spec_5m" title="Close 5 m F2/F7/F12 spectator orbit">F2/F7 5m</button>
+          <button type="button" class="pill" data-cam="spec_2m" title="Close 2.2 m F6 ordnance/detail orbit">F6 2.2m</button>
+          <button type="button" class="pill" data-cam="dist_50m">50m LOD1</button>
+          <button type="button" class="pill" data-cam="dist_300m">300m LOD2</button>
+          <button type="button" class="pill" data-cam="dist_2km">2km LOD3</button>
+        </div>
+        <div class="tool-group" id="grp-lineup" hidden>
+          <span class="tool-label">Mode</span>
+          <button type="button" class="pill active" data-vmode="single">Single Asset</button>
+          <button type="button" class="pill amber" data-vmode="lineup">Family Lineup</button>
         </div>
         <div class="tool-group" id="grp-light">
           <span class="tool-label">Light</span>
@@ -985,11 +1099,13 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   const WHITE_TEX = createSolidTexture(gl, [255, 255, 255, 255]);
   const FLAT_NORM_TEX = createSolidTexture(gl, [128, 128, 255, 255]);
 
-  // Build subtle reference floor grid
+  // Build subtle reference floor grid (1 m minor lines, 5 m major extent for Family Lineup)
   const gridVerts = [];
-  for (let i = -8; i <= 8; i++) {{
-    const p = i * 0.5;
-    gridVerts.push(p, 0, -4, p, 0, 4, -4, 0, p, 4, 0, p);
+  for (let i = -30; i <= 30; i++) {{
+    gridVerts.push(i, 0, -20, i, 0, 20);
+  }}
+  for (let j = -20; j <= 20; j++) {{
+    gridVerts.push(-30, 0, j, 30, 0, j);
   }}
   const gridVao = gl.createVertexArray();
   gl.bindVertexArray(gridVao);
@@ -1002,6 +1118,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
 
   const state = {{
     lodIndex: 0,
+    viewMode: "single",
     lightMode: "noon",
     shadeMode: "pbr",
     camPreset: "hero",
@@ -1017,6 +1134,7 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     slotAImg: PAYLOAD.browser_shot || null,
     slotBImg: PAYLOAD.ue5_shot || null,
     scenes: [],
+    lineupScenes: [],
     flight: {{}},
     dirty: true,
   }};
@@ -1302,16 +1420,40 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     for (const r of scene.roots) visit(r, id);
   }}
 
-  // Load all embedded LODs
+  // Load all embedded LODs + optional Family Lineup assets
   for (const lod of PAYLOAD.lods) {{
     state.scenes.push(buildGlSceneFromLod(lod));
+  }}
+  for (const item of (PAYLOAD.lineup || [])) {{
+    const ls = buildGlSceneFromLod(item);
+    updateSceneWorldMatrices(ls);
+    state.lineupScenes.push(ls);
   }}
 
   function activeScene() {{
     return state.scenes[state.lodIndex] || state.scenes[0] || null;
   }}
 
+  function selectNearestLod(targetLevel) {{
+    if (!PAYLOAD.lods || PAYLOAD.lods.length === 0) return;
+    let bestIdx = 0;
+    let bestDiff = 999;
+    PAYLOAD.lods.forEach((l, i) => {{
+      const d = Math.abs(l.level - targetLevel);
+      if (d < bestDiff || (d === bestDiff && l.level > PAYLOAD.lods[bestIdx].level)) {{
+        bestDiff = d;
+        bestIdx = i;
+      }}
+    }});
+    state.lodIndex = bestIdx;
+    document.querySelectorAll("#grp-lod button.pill").forEach((b, j) => b.classList.toggle("active", j === bestIdx));
+  }}
+
   function applyCameraPreset(preset) {{
+    if (preset === "dist_50m") selectNearestLod(1);
+    else if (preset === "dist_300m") selectNearestLod(2);
+    else if (preset === "dist_2km") selectNearestLod(3);
+    else if (preset === "spec_5m" || preset === "spec_2m") selectNearestLod(0);
     const sc = activeScene();
     state.camPreset = preset;
     if (!sc) {{
@@ -1326,7 +1468,22 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
       state.orbitPitch = Math.asin(Math.max(-0.98, Math.min(0.98, dy / dist)));
       state.orbitYaw = Math.atan2(dx, dz);
     }};
-    if (sc.nodes.some(n => n.motion?.group === "Slats")) {{
+    if (preset === "spec_5m") {{
+      state.target = [...sc.center];
+      state.orbitYaw = 0.72; state.orbitPitch = 0.24; state.orbitDist = 5.0;
+    }} else if (preset === "spec_2m") {{
+      state.target = [...sc.center];
+      state.orbitYaw = 0.56; state.orbitPitch = 0.16; state.orbitDist = 2.2;
+    }} else if (preset === "dist_50m") {{
+      state.target = [...sc.center];
+      state.orbitYaw = 0.72; state.orbitPitch = 0.22; state.orbitDist = 50.0;
+    }} else if (preset === "dist_300m") {{
+      state.target = [...sc.center];
+      state.orbitYaw = 0.72; state.orbitPitch = 0.22; state.orbitDist = 300.0;
+    }} else if (preset === "dist_2km") {{
+      state.target = [...sc.center];
+      state.orbitYaw = 0.72; state.orbitPitch = 0.22; state.orbitDist = 2000.0;
+    }} else if (sc.nodes.some(n => n.motion?.group === "Slats")) {{
       const views = {{
         hero:[[-12.8,6.3,-10.3],[0,1.52,-.74]], pilot:[[-2.45,2.75,-3.33],[0,1.91,-1.85]],
         wso:[[-4.6,3.3,11.9],[0,2.1,5.52]], top:[[.01,31,1.9],[0,1.4,0]],
@@ -1373,10 +1530,47 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
   // ---------- UI Initialization ----------
   document.getElementById("hdr-class").textContent = String(PAYLOAD.asset_class || "cockpit").toUpperCase();
   const cpBadge = document.getElementById("hdr-copyright");
-  cpBadge.textContent = PAYLOAD.copyright_ok ? "GATE 1D: CC BY-NC 4.0 OK" : "GATE 1D: MISSING";
+  cpBadge.textContent = PAYLOAD.copyright_ok ? "GATE 1D: CC BY-SA 4.0 OK" : "GATE 1D: MISSING";
   cpBadge.className = "badge " + (PAYLOAD.copyright_ok ? "ok" : "warn");
   document.getElementById("hdr-controls").textContent = `${{PAYLOAD.controls.length}} controls`;
   document.getElementById("ftr-build").textContent = `ID: ${{PAYLOAD.asset_id}} · Built ${{PAYLOAD.built_utc}}`;
+
+  // Top-bar VR Frame-Budget Scorecard
+  const scHost = document.getElementById("vr-scorecard");
+  if (scHost && PAYLOAD.budget_scorecard) {{
+    const bs = PAYLOAD.budget_scorecard;
+    const chip = (label, val, cls) => {{
+      const el = document.createElement("span");
+      el.className = "sc-chip " + (cls || "");
+      el.textContent = `${{label}}: ${{val}}`;
+      scHost.appendChild(el);
+    }};
+    chip("TIER", String(bs.quality_tier || "unassigned"), "");
+    chip("LOD TRIS", bs.lod_tris_summary || "n/a", bs.tris_ok ? (bs.headroom_warn ? "warn" : "ok") : "warn");
+    chip("DRAW CALLS", `${{bs.prim_count}}${{bs.max_prims ? " / " + bs.max_prims : ""}}`, bs.prims_ok ? "ok" : "warn");
+    chip("MATERIALS", `${{bs.mat_count}}${{bs.max_mats ? " / " + bs.max_mats : ""}}`, bs.mats_ok ? "ok" : "warn");
+    chip("BCn VRAM", `${{Number(bs.bcn_vram_mb || 0).toFixed(2)}} MB`, "");
+    if (bs.opaque_double_sided > 0) chip("DOUBLE-SIDED", `${{bs.opaque_double_sided}} VIOLATION(S)`, "warn");
+    chip("UE 5.9 PARITY", bs.ue5_parity_status || "PENDING", bs.ue5_parity_status === "VERIFIED" ? "ok" : "warn");
+  }}
+
+  // Family Lineup Scale-Grid Switcher
+  const lineupGrp = document.getElementById("grp-lineup");
+  if (lineupGrp && state.lineupScenes.length > 0) {{
+    lineupGrp.hidden = false;
+    lineupGrp.querySelectorAll("button.pill").forEach((b) => {{
+      b.addEventListener("click", () => {{
+        state.viewMode = b.dataset.vmode;
+        lineupGrp.querySelectorAll("button.pill").forEach((x) => x.classList.toggle("active", x === b));
+        if (state.viewMode === "lineup") {{
+          state.target = [0, 1.5, 0]; state.orbitYaw = 0.35; state.orbitPitch = 0.25; state.orbitDist = 28.0;
+        }} else {{
+          applyCameraPreset(state.camPreset);
+        }}
+        state.dirty = true;
+      }});
+    }});
+  }}
 
   // LOD selector pills
   const lodGroup = document.getElementById("grp-lod");
@@ -2055,8 +2249,8 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
     ];
     const view = mat4LookAt(eye, state.target, [0, 1, 0]);
     const fovDeg = tiger ? Math.max(30, 2 * Math.atan(.476 * h/w) * 180/Math.PI) : (state.camPreset === "pilot" || state.camPreset === "wso") ? 68 : 50;
-    const zNear = (sc.radius && sc.radius < 2.5) ? 0.005 : 0.02;
-    const proj = mat4Perspective((fovDeg * Math.PI) / 180, w / h, zNear, 200.0);
+    const zNear = (state.orbitDist > 120) ? 0.5 : (sc.radius && sc.radius < 2.5) ? 0.005 : 0.02;
+    const proj = mat4Perspective((fovDeg * Math.PI) / 180, w / h, zNear, 6000.0);
 
     gl.viewport(0, 0, w, h);
     if (tiger) gl.clearColor(.285,.34,.398,1);
@@ -2110,63 +2304,78 @@ Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungi
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
       }}
-      for (const nd of sc.nodes) {{
-        if (nd.mesh < 0 || (state.flight.Stores && nd.motion?.group === "Stores")) continue;
-        const cid = nd.extras?.ocs_control_id;
-        const isSel = cid && cid === state.selectedControlId ? 1.0 : 0.0;
-        const isLamp = cid && nd.extras?.ocs_control_kind === "indicator_lamp";
-        const isLampLit = isLamp && state.controlValues[cid] > 0.5;
-        const prims = sc.meshes[nd.mesh];
-        const hasEmissivePrim = isLamp && prims.some((p) => Math.max(p.material.emissive[0], p.material.emissive[1], p.material.emissive[2]) > 0.05);
-        const hasBrightPrim = isLamp && !hasEmissivePrim && prims.some((p) => Math.max(p.material.baseColor[0], p.material.baseColor[1], p.material.baseColor[2]) > 0.12);
-        gl.uniformMatrix4fv(locModel, false, nd.worldMat);
-        for (const pr of prims) {{
-          const m = pr.material;
-          if (opaquePass === m.alphaBlend) continue;
-          gl.uniform4fv(locBase, m.baseColor);
-          gl.uniform1f(locMetal, m.metallic);
-          gl.uniform1f(locRough, m.roughness);
-          const eMax = Math.max(m.emissive[0], m.emissive[1], m.emissive[2]);
-          const bMax = Math.max(m.baseColor[0], m.baseColor[1], m.baseColor[2]);
-          const isLens = isLamp && (hasEmissivePrim ? eMax > 0.05 : hasBrightPrim ? bMax > 0.12 : prims.length === 1);
-          let emis = isLens && !isLampLit ? [m.emissive[0] * 0.12, m.emissive[1] * 0.12, m.emissive[2] * 0.12] : m.emissive;
-          if (isLens && isLampLit) {{
-            if (eMax > 0.05) {{
-              const gain = Math.max(1.0, 1.35 / eMax);
-              emis = [Math.min(1.5, m.emissive[0] * gain), Math.min(1.5, m.emissive[1] * gain), Math.min(1.5, m.emissive[2] * gain)];
-            }} else if (bMax > 0.12) {{
-              emis = [m.baseColor[0] * 1.15, m.baseColor[1] * 1.15, m.baseColor[2] * 1.15];
-            }} else {{
-              emis = [0.95, 0.72, 0.18];
+      const items = (state.viewMode === "lineup" && state.lineupScenes.length > 0)
+        ? state.lineupScenes
+        : [sc];
+      let xCursor = 0.0;
+      const totalSpan = items.length > 1
+        ? items.reduce((acc, s) => acc + Math.max(2.0, s.radius * 2.1) + 2.0, -2.0)
+        : 0.0;
+      if (items.length > 1) xCursor = -totalSpan * 0.5;
+      for (const curSc of items) {{
+        const xOff = items.length > 1 ? (xCursor + Math.max(1.0, curSc.radius * 1.05)) : 0.0;
+        if (items.length > 1) xCursor += Math.max(2.0, curSc.radius * 2.1) + 2.0;
+        const xlate = mat4Identity();
+        xlate[12] = xOff;
+        for (const nd of curSc.nodes) {{
+          if (nd.mesh < 0 || (state.flight.Stores && nd.motion?.group === "Stores")) continue;
+          const cid = nd.extras?.ocs_control_id;
+          const isSel = cid && cid === state.selectedControlId ? 1.0 : 0.0;
+          const isLamp = cid && nd.extras?.ocs_control_kind === "indicator_lamp";
+          const isLampLit = isLamp && state.controlValues[cid] > 0.5;
+          const prims = curSc.meshes[nd.mesh];
+          const hasEmissivePrim = isLamp && prims.some((p) => Math.max(p.material.emissive[0], p.material.emissive[1], p.material.emissive[2]) > 0.05);
+          const hasBrightPrim = isLamp && !hasEmissivePrim && prims.some((p) => Math.max(p.material.baseColor[0], p.material.baseColor[1], p.material.baseColor[2]) > 0.12);
+          const modelMat = items.length > 1 ? mat4Mul(xlate, nd.worldMat) : nd.worldMat;
+          gl.uniformMatrix4fv(locModel, false, modelMat);
+          for (const pr of prims) {{
+            const m = pr.material;
+            if (opaquePass === m.alphaBlend) continue;
+            gl.uniform4fv(locBase, m.baseColor);
+            gl.uniform1f(locMetal, m.metallic);
+            gl.uniform1f(locRough, m.roughness);
+            const eMax = Math.max(m.emissive[0], m.emissive[1], m.emissive[2]);
+            const bMax = Math.max(m.baseColor[0], m.baseColor[1], m.baseColor[2]);
+            const isLens = isLamp && (hasEmissivePrim ? eMax > 0.05 : hasBrightPrim ? bMax > 0.12 : prims.length === 1);
+            let emis = isLens && !isLampLit ? [m.emissive[0] * 0.12, m.emissive[1] * 0.12, m.emissive[2] * 0.12] : m.emissive;
+            if (isLens && isLampLit) {{
+              if (eMax > 0.05) {{
+                const gain = Math.max(1.0, 1.35 / eMax);
+                emis = [Math.min(1.5, m.emissive[0] * gain), Math.min(1.5, m.emissive[1] * gain), Math.min(1.5, m.emissive[2] * gain)];
+              }} else if (bMax > 0.12) {{
+                emis = [m.baseColor[0] * 1.15, m.baseColor[1] * 1.15, m.baseColor[2] * 1.15];
+              }} else {{
+                emis = [0.95, 0.72, 0.18];
+              }}
             }}
-          }}
-          gl.uniform3fv(locEmis, emis);
-          gl.uniform1f(locHi, isSel);
-          gl.uniform1f(locHasTan, pr.hasTangent ? 1.0 : 0.0);
-          gl.uniform1f(locHasBase, m.baseTex ? 1.0 : 0.0);
-          gl.uniform1f(locHasNorm, m.normTex ? 1.0 : 0.0);
-          gl.uniform1f(locHasOrm, m.ormTex ? 1.0 : 0.0);
-          gl.uniform1f(locHasDisp, m.dispTex ? 1.0 : 0.0);
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.baseTex || WHITE_TEX);
-          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, m.normTex || FLAT_NORM_TEX);
-          gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, m.ormTex || WHITE_TEX);
-          gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, m.dispTex || WHITE_TEX);
+            gl.uniform3fv(locEmis, emis);
+            gl.uniform1f(locHi, isSel);
+            gl.uniform1f(locHasTan, pr.hasTangent ? 1.0 : 0.0);
+            gl.uniform1f(locHasBase, m.baseTex ? 1.0 : 0.0);
+            gl.uniform1f(locHasNorm, m.normTex ? 1.0 : 0.0);
+            gl.uniform1f(locHasOrm, m.ormTex ? 1.0 : 0.0);
+            gl.uniform1f(locHasDisp, m.dispTex ? 1.0 : 0.0);
+            gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.baseTex || WHITE_TEX);
+            gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, m.normTex || FLAT_NORM_TEX);
+            gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, m.ormTex || WHITE_TEX);
+            gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, m.dispTex || WHITE_TEX);
 
-          gl.bindVertexArray(pr.vao);
-          if (state.shadeMode === "wire") {{
-            gl.uniform1i(locMode, 2);
-            gl.enable(gl.POLYGON_OFFSET_FILL);
-            gl.polygonOffset(1.0, 1.0);
-            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.ebo);
-            gl.drawElements(gl.TRIANGLES, pr.indexCount, gl.UNSIGNED_INT, 0);
-            gl.disable(gl.POLYGON_OFFSET_FILL);
-            gl.uniform1i(locMode, 3);
-            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.wireEbo);
-            gl.drawElements(gl.LINES, pr.wireCount, gl.UNSIGNED_INT, 0);
-          }} else {{
-            gl.uniform1i(locMode, state.shadeMode === "normal" ? 1 : 0);
-            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.ebo);
-            gl.drawElements(gl.TRIANGLES, pr.indexCount, gl.UNSIGNED_INT, 0);
+            gl.bindVertexArray(pr.vao);
+            if (state.shadeMode === "wire") {{
+              gl.uniform1i(locMode, 2);
+              gl.enable(gl.POLYGON_OFFSET_FILL);
+              gl.polygonOffset(1.0, 1.0);
+              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.ebo);
+              gl.drawElements(gl.TRIANGLES, pr.indexCount, gl.UNSIGNED_INT, 0);
+              gl.disable(gl.POLYGON_OFFSET_FILL);
+              gl.uniform1i(locMode, 3);
+              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.wireEbo);
+              gl.drawElements(gl.LINES, pr.wireCount, gl.UNSIGNED_INT, 0);
+            }} else {{
+              gl.uniform1i(locMode, state.shadeMode === "normal" ? 1 : 0);
+              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, pr.ebo);
+              gl.drawElements(gl.TRIANGLES, pr.indexCount, gl.UNSIGNED_INT, 0);
+            }}
           }}
         }}
       }}
@@ -2236,18 +2445,26 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=None, help="Path to asset_manifest.toml")
     parser.add_argument("--glb", type=Path, default=None, help="Primary .glb path (optional if --manifest supplies it)")
     parser.add_argument("--lod", action="append", default=[], help="Additional LOD entry formatted as LEVEL:PATH")
+    parser.add_argument("--lineup", action="append", default=[], help="Family lineup entry formatted as LABEL:GLB_PATH (repeatable)")
     parser.add_argument("--audio", action="append", default=[], help="Dry foley .wav clip path (repeatable)")
     parser.add_argument("--browser-shot", type=Path, default=None, help="Optional Browser WebGL2 comparison PNG/JPG")
-    parser.add_argument("--ue5-shot", type=Path, default=None, help="Optional UE5 Interchange comparison PNG/JPG")
+    parser.add_argument("--ue5-shot", type=Path, default=None, help="Headless UE 5.9 Interchange/fastgltf comparison PNG/JPG")
+    parser.add_argument("--require-ue5", action="store_true", help="Fail if no headless UE 5.9 comparison screenshot is provided")
     parser.add_argument("--title", default=None, help="Custom review packet title")
     parser.add_argument("--out", type=Path, required=True, help="Output self-contained .html path")
     args = parser.parse_args()
 
     asset_id = "ocs_asset_review"
     asset_class = "cockpit"
+    quality_tier = None
+    manifest_max_tris = None
+    manifest_max_prims = None
+    manifest_max_mats = None
+    manifest_requires_ue5 = False
     display_name = None
     primary_glb: Path | None = args.glb
     lod_entries: list[tuple[int, Path]] = []
+    lineup_entries: list[tuple[str, Path]] = []
     audio_paths: list[Path] = [Path(p) for p in args.audio]
 
     manifest_license = ""
@@ -2256,6 +2473,11 @@ def main() -> int:
         base_dir = args.manifest.parent
         asset_id = raw_m.get("asset_id", asset_id)
         asset_class = raw_m.get("asset_class", asset_class)
+        quality_tier = raw_m.get("quality_tier")
+        manifest_max_tris = raw_m.get("max_triangles")
+        manifest_max_prims = raw_m.get("max_primitives")
+        manifest_max_mats = raw_m.get("max_materials")
+        manifest_requires_ue5 = bool(raw_m.get("requires_ue5", False))
         display_name = raw_m.get("display_name")
         manifest_license = str(raw_m.get("license", ""))
         prim_rel = raw_m.get("primary_file")
@@ -2265,6 +2487,19 @@ def main() -> int:
             primary_glb = base_dir / prim_rel
         for lod in raw_m.get("lods") or []:
             lod_entries.append((int(lod["level"]), base_dir / lod["file"]))
+        for fl in raw_m.get("family_lineup") or []:
+            lineup_entries.append((str(fl.get("label", "Variant")), base_dir / fl["file"]))
+
+    for spec in args.lineup:
+        if ":" not in spec:
+            raise ValueError(f"--lineup must be formatted LABEL:GLB_PATH, got `{spec}`")
+        lbl, path_s = spec.split(":", 1)
+        lineup_entries.append((lbl.strip(), Path(path_s)))
+
+    if (args.require_ue5 or manifest_requires_ue5) and not (args.ue5_shot and args.ue5_shot.is_file()):
+        raise RuntimeError(
+            "Mandatory headless UE 5.9 comparison screenshot missing (`--ue5-shot <png>` required for requires_ue5 assets)"
+        )
 
     for spec in args.lod:
         if ":" not in spec:
@@ -2278,8 +2513,8 @@ def main() -> int:
     if primary_glb is None:
         if asset_class == "foley_audio" and audio_payload:
             primary_meta = {
-                "copyright": manifest_license or "CC BY-NC 4.0",
-                "copyright_ok": "CC BY-NC 4.0" in manifest_license,
+                "copyright": manifest_license or "CC BY-SA 4.0",
+                "copyright_ok": "CC BY-SA 4.0" in manifest_license,
                 "displays": [],
                 "controls": [],
             }
@@ -2314,10 +2549,52 @@ def main() -> int:
                 "b64": base64.b64encode(lbytes).decode("ascii"),
             })
 
+    lineup_payload = []
+    for idx, (lbl, lp) in enumerate(lineup_entries):
+        if lp.is_file():
+            lb = lp.read_bytes()
+            lm = inspect_glb_header(lb)
+            lineup_payload.append({
+                "level": idx,
+                "label": lbl,
+                "file": lp.name,
+                "triangles": lm["triangle_count"],
+                "b64": base64.b64encode(lb).decode("ascii"),
+            })
+
+    tier_cfg = QUALITY_TIER_BUDGETS.get(quality_tier or "")
+    max_tris_0 = manifest_max_tris or (tier_cfg["lod_tris"][0] if tier_cfg else None)
+    max_prims_0 = manifest_max_prims or (tier_cfg["lod_prims"][0] if tier_cfg else None)
+    max_mats_0 = manifest_max_mats or (tier_cfg["max_mats"] if tier_cfg else None)
+    prim_tris = int(primary_meta.get("triangle_count", 0))
+    prim_prims = int(primary_meta.get("primitive_count", 0))
+    prim_mats = int(primary_meta.get("material_count", 0))
+    ue5_shot_uri = encode_image_data_uri(args.ue5_shot) if args.ue5_shot and args.ue5_shot.is_file() else None
+    lod_tris_summary = " / ".join(f"{l['label']}:{l['triangles']}" for l in lods_payload) or f"{prim_tris}"
+    if max_tris_0:
+        lod_tris_summary += f" (max {max_tris_0})"
+    budget_scorecard = {
+        "quality_tier": quality_tier or asset_class,
+        "lod_tris_summary": lod_tris_summary,
+        "tris_ok": (max_tris_0 is None) or (prim_tris <= max_tris_0),
+        "headroom_warn": bool(max_tris_0 and prim_tris > (max_tris_0 * 9) // 10),
+        "prim_count": prim_prims,
+        "max_prims": max_prims_0,
+        "prims_ok": (max_prims_0 is None) or (prim_prims <= max_prims_0),
+        "mat_count": prim_mats,
+        "max_mats": max_mats_0,
+        "mats_ok": (max_mats_0 is None) or (prim_mats <= max_mats_0),
+        "bcn_vram_mb": round(float(primary_meta.get("bcn_vram_bytes", 0)) / (1024.0 * 1024.0), 2),
+        "opaque_double_sided": len(primary_meta.get("opaque_double_sided", [])),
+        "ue5_parity_status": "VERIFIED" if ue5_shot_uri else ("REQUIRED" if (args.require_ue5 or manifest_requires_ue5) else "PENDING"),
+    }
+
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "asset_id": asset_id,
         "asset_class": asset_class,
+        "quality_tier": quality_tier,
+        "budget_scorecard": budget_scorecard,
         "title": args.title or display_name or default_title,
         "primary_file": primary_file_name,
         "built_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%MZ"),
@@ -2326,9 +2603,10 @@ def main() -> int:
         "displays": primary_meta["displays"],
         "controls": primary_meta["controls"],
         "lods": lods_payload,
+        "lineup": lineup_payload,
         "audio_clips": audio_payload,
         "browser_shot": encode_image_data_uri(args.browser_shot) if args.browser_shot and args.browser_shot.is_file() else None,
-        "ue5_shot": encode_image_data_uri(args.ue5_shot) if args.ue5_shot and args.ue5_shot.is_file() else None,
+        "ue5_shot": ue5_shot_uri,
     }
 
     html_out = build_html(payload)

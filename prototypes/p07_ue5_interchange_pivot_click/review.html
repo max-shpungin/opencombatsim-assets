@@ -1,0 +1,62 @@
+<!--
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
+-->
+<header>
+  <div class="wrap mast">
+    <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+      <path d="M3 22 18 4l15 18-15-7zM9 26l9-4 9 4M18 22v8"/>
+    </svg>
+    <strong>OPENCOMBATSIM</strong><span class="rule"></span><span>TRACK B &nbsp; / &nbsp; P-07</span>
+    <span class="pass" id="pass"></span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div><p class="kicker">UE5 INTERCHANGE &nbsp; / &nbsp; P-02 PANEL</p>
+      <h1>Cockpit control response</h1>
+    </div>
+    <div class="actions">
+      <button id="json">Save trace ↓</button><button id="glb">Save GLB ↓</button>
+    </div>
+  </div>
+  <p class="intro">Compare the imported control before a click and one Rust step later. Each pair uses the same UE5 camera.</p>
+  <nav aria-label="Choose a control" id="tabs"></nav>
+  <section class="workbench" aria-label="Recorded UE5 comparison">
+    <div class="bar">
+      <div id="steps" role="group" aria-label="Recorded switch transitions"></div>
+      <button id="mode" aria-pressed="false">Overlay</button>
+    </div>
+    <div id="views">
+      <figure><figcaption><span>Before</span><b id="prev"></b></figcaption>
+        <img id="a" width="960" height="800" alt="">
+      </figure>
+      <figure><figcaption><span>Applied</span><b id="next"></b></figcaption>
+        <img id="b" width="960" height="800" alt="">
+      </figure>
+    </div>
+    <div id="blend" hidden>
+      <label for="mix">Before</label><input type="range" id="mix" min="0" max="100" value="50" aria-label="Applied frame opacity"><label for="mix">Applied</label>
+    </div>
+    <div class="caption" aria-live="polite"><strong id="motion"></strong><span id="explain"></span></div>
+  </section>
+  <div class="evidence">
+    <section><h2>Click and readback</h2>
+      <p class="mono" id="control"></p>
+      <dl id="event"></dl>
+    </section>
+    <section><h2>Imported component</h2>
+      <p class="mono" id="node"></p>
+      <dl id="binding"></dl>
+    </section>
+  </div>
+  <section class="notes">
+    <h2>What the test covers</h2>
+    <p id="counts"></p>
+    <p id="scope"></p>
+    <p>The three green lenses share one gear gauge. The small lamp in the handle follows its parent. Its warning logic is outside this test.</p>
+    <details><summary>Scene metadata and material maps</summary><pre id="metadata"></pre></details>
+    <details><summary>Selected event and off-target ray</summary><pre id="raw"></pre></details>
+    <details><summary>Provenance and license</summary><p id="license"></p><pre id="hashes"></pre></details>
+  </section>
+</main>
+<footer class="wrap">OPENCOMBATSIM &nbsp; / &nbsp; OFFLINE REVIEW <span id="engine"></span></footer>

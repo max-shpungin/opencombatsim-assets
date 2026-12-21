@@ -1,0 +1,26 @@
+asset_id = "f5f_2seat"
+asset_class = "cockpit"
+display_name = "F-5F Tiger II - F-2 tandem cockpit"
+primary_file = "f5f_2seat.glb"
+generator_script = "generate_f5f_2seat_cockpit.py"
+license = "CC BY-SA 4.0"
+seat_count = 2
+min_interactive_controls = 17
+required_display_materials = ["OCS_HUD"]
+required_control_ids = [
+    "sight_mode_selector", "drag_chute_handle", "arresting_hook_btn",
+    "front_throttle_l", "front_throttle_r", "gear_handle", "flap_thumb_switch",
+    "master_arm_sw", "batt_master_sw", "uhf_function_knob", "canopy_lever",
+    "front_stick_pitch_roll", "rear_stick_pitch_roll", "rear_throttle_l",
+    "rear_throttle_r", "rear_gear_handle", "rear_comm_nav_override_sw",
+    "rear_radar_recon_override_sw", "rear_ejection_sequence", "tandem_canopy",
+]
+required_node_names = [
+    "OpticalSight_CombinerGlass", "RadarScope_APQ159", "CockpitTub_Front",
+    "WindscreenBow_Front", "TandemCanopy_Clamshell", "EjectionSeat_Front",
+    "EjectionSeat_Rear", "Rear_RadarScope_APQ159", "CockpitTub_Rear",
+]
+max_triangles = 250000
+max_textures = 24
+max_texture_dim = 2048
+max_file_bytes = 14680064

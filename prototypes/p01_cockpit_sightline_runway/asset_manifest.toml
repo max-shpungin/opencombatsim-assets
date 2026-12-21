@@ -1,0 +1,14 @@
+asset_id = "cockpit_sightline_blockout"
+asset_class = "cockpit"
+display_name = "P-01 · Fulda cockpit sightline"
+primary_file = "cockpit_sightline_blockout.glb"
+generator_script = "generate_sightline_blockout.py"
+license = "CC BY-SA 4.0"
+seat_count = 1
+min_interactive_controls = 0
+required_display_materials = []
+required_control_ids = []
+required_node_names = ["PilotEye", "CanopyBow", "Glareshield", "InstrumentDeck"]
+max_triangles = 30000
+max_file_bytes = 2097152
+max_textures = 0

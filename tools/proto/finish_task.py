@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Enforce Codex positive writable allowlist & read-only firewall, validate outputs, write RECEIPT.json/MD, and commit on proto/<id>.
 
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 """
 
 from __future__ import annotations
@@ -33,11 +33,14 @@ try:
 except ImportError:
     Image = None
 
-POLYFORM_NOTICE_EXTS = (".py", ".js", ".mjs", ".hlsl", ".cpp", ".h", ".hpp", ".html", ".htm")
-POLYFORM_REQUIRED_TOKENS = (
+CODE_NOTICE_EXTS = (".py", ".js", ".mjs", ".hlsl", ".cpp", ".h", ".hpp", ".html", ".htm")
+CODE_NOTICE_TOKENS = (
     "Max Shpungin",
-    "PolyForm Noncommercial License 1.0.0",
-    "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "LGPL-3.0-only",
+)
+CPP_MIT_TOKENS = (
+    "Max Shpungin",
+    "MIT OR Apache-2.0",
 )
 LOOSE_IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tga", ".tif", ".tiff")
 MIN_DHASH_LUMA_STD = 8.0
@@ -58,12 +61,12 @@ SHARED_WRITABLE_PREFIXES = (
     "prototypes/browser_harness/",
     "prototypes/ue5_harness/",
     "tools/blender/",
-    "tools/proto/",
-    "tools/asset_review/",
     "assets/prototypes/",
 )
 
 READ_ONLY_PREFIXES = (
+    "tools/asset_review/",
+    "tools/proto/",
     "crates/",
     "modules/",
     "tools/ci/",
@@ -82,10 +85,12 @@ READ_ONLY_EXACT = {
     "Cargo.lock",
     "deny.toml",
     "LICENSE",
+    "LICENSE-CODE",
     "LICENSE-ASSETS",
     "CONTRIBUTING.md",
     ".gitignore",
     "README.md",
+    "queue.toml",
     "prototypes/queue.toml",
     "docs/ASSET_PROTOTYPE_QUEUE.md",
     "docs/HANDOFF.md",
@@ -204,25 +209,25 @@ def _extract_glb_embedded_images(glb_path: Path) -> list[tuple[str, bytes]]:
     return extracted
 
 
-def audit_polyform_required_notices(repo: Path, touched_rel_paths: list[str]) -> list[str]:
-    """Enforce column-1 PolyForm-Noncommercial-1.0.0 `Required Notice:` header on all touched code/shader/HTML files."""
+def audit_code_license_notices(repo: Path, touched_rel_paths: list[str]) -> list[str]:
+    """Enforce LGPL-3.0-only (or MIT OR Apache-2.0 on C++ harness) SPDX header on all touched code/shader/HTML files."""
     errors: list[str] = []
     for rel in sorted(set(touched_rel_paths)):
         norm = rel.replace("\\", "/").lstrip("./")
-        if "/_renders/" in f"/{norm}" or not norm.lower().endswith(POLYFORM_NOTICE_EXTS):
+        if "/_renders/" in f"/{norm}" or not norm.lower().endswith(CODE_NOTICE_EXTS):
             continue
         fp = repo / norm
         if not fp.is_file():
             continue
         txt = fp.read_text(encoding="utf-8", errors="ignore")
-        has_col1_notice = False
-        for line in txt.splitlines():
-            if line.startswith("Required Notice:") and all(tok in line for tok in POLYFORM_REQUIRED_TOKENS):
-                has_col1_notice = True
-                break
-        if not has_col1_notice:
+        header = "\n".join(txt.splitlines()[:25])
+        is_cpp = norm.lower().endswith((".cpp", ".h", ".hpp"))
+        has_lgpl = all(tok in header for tok in CODE_NOTICE_TOKENS)
+        has_mit = all(tok in header for tok in CPP_MIT_TOKENS)
+        if not (has_mit if is_cpp else (has_lgpl or has_mit)):
+            expected = "SPDX-License-Identifier: MIT OR Apache-2.0" if is_cpp else "SPDX-License-Identifier: LGPL-3.0-only"
             errors.append(
-                f"`{norm}` is missing a column-1 `Required Notice:` header citing `Max Shpungin` and `PolyForm Noncommercial License 1.0.0`"
+                f"`{norm}` is missing `{expected}` and `Max Shpungin` notice header"
             )
     return errors
 
@@ -599,14 +604,16 @@ def main() -> int:
         base_ref = "HEAD"
     base_sha = run_git(repo, ["rev-parse", "--short", base_ref]).stdout.strip()
 
-    queue_path = repo / "prototypes" / "queue.toml"
+    queue_path = repo / "queue.toml"
     if not queue_path.is_file():
-        print("ERROR: Missing prototypes/queue.toml", file=sys.stderr)
+        queue_path = repo / "prototypes" / "queue.toml"
+    if not queue_path.is_file():
+        print("ERROR: Missing queue.toml (or prototypes/queue.toml)", file=sys.stderr)
         return 2
     queue = tomllib.loads(queue_path.read_text(encoding="utf-8"))
     task = next((t for t in queue.get("tasks", []) if t["id"].upper() == tid), None)
     if task is None:
-        print(f"ERROR: Task `{tid}` not found in prototypes/queue.toml", file=sys.stderr)
+        print(f"ERROR: Task `{tid}` not found in {queue_path.name}", file=sys.stderr)
         return 2
 
     task_prefix = task["dir"].rstrip("/") + "/"
@@ -630,11 +637,11 @@ def main() -> int:
             print(f"  - {v}", file=sys.stderr)
         return 3
 
-    # 1b. Enforce PolyForm-Noncommercial-1.0.0 column-1 `Required Notice:` header on touched code/HTML files
+    # 1b. Enforce LGPL-3.0-only / MIT OR Apache-2.0 SPDX header on touched code/HTML files
     touched_for_checks = sorted(set(committed) | set(working))
-    notice_errors = audit_polyform_required_notices(repo, touched_for_checks)
+    notice_errors = audit_code_license_notices(repo, touched_for_checks)
     if notice_errors:
-        print("ERROR: Licensing Firewall violation (missing PolyForm-Noncommercial-1.0.0 Required Notice header):", file=sys.stderr)
+        print("ERROR: Licensing Firewall violation (missing LGPL-3.0-only / MIT OR Apache-2.0 notice header):", file=sys.stderr)
         for ne in notice_errors:
             print(f"  - {ne}", file=sys.stderr)
         return 3
@@ -652,24 +659,19 @@ def main() -> int:
         print(f"ERROR: Missing required asset manifest: {task['dir']}/asset_manifest.toml", file=sys.stderr)
         return 3
     if manifest_path.is_file() and not args.skip_validator:
-        proc = subprocess.run(
-            [
-                "cargo",
-                "run",
-                "--quiet",
-                "--release",
-                "-p",
-                "ocs-runner",
-                "--",
-                "check-asset",
-                "--manifest",
-                str(manifest_path),
-                "--json",
-            ],
-            cwd=str(repo),
-            text=True,
-            capture_output=True,
-        )
+        import os as _os
+        core_repo = Path(_os.environ.get("OCS_CORE_REPO", str(repo.parent / "ocs-local"))).resolve()
+        prebuilt_exe = core_repo / "target" / "release" / ("ocs-runner.exe" if sys.platform == "win32" else "ocs-runner")
+        if prebuilt_exe.is_file():
+            val_cmd = [str(prebuilt_exe), "check-asset", "--manifest", str(manifest_path), "--json"]
+        else:
+            val_cmd = [
+                "cargo", "run", "--quiet", "--release",
+                "--manifest-path", str(core_repo / "Cargo.toml"),
+                "-p", "ocs-runner", "--",
+                "check-asset", "--manifest", str(manifest_path), "--json",
+            ]
+        proc = subprocess.run(val_cmd, cwd=str(repo), text=True, capture_output=True)
         if proc.returncode != 0:
             print(
                 f"ERROR: `ocs-runner check-asset` failed for {manifest_path}:\n{proc.stderr}\n{proc.stdout}",

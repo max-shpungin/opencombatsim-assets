@@ -1,0 +1,15 @@
+reference_docs/
+reference_repos/
+**/_renders/
+**/*.uasset
+**/*.umap
+**/DerivedDataCache/
+**/Intermediate/
+**/Saved/
+**/Binaries/
+**/Build/
+*.blend1
+*_work_cage.blend
+__pycache__/
+*.pyc
+.DS_Store

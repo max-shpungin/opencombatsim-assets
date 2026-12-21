@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Claim the next actionable prototype task from prototypes/queue.toml on a clean proto/<id> branch.
 
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 """
 
 from __future__ import annotations
@@ -56,15 +56,16 @@ def branch_has_receipt(repo: Path, branch_name: str, task_dir: str) -> tuple[boo
 
 
 def load_queue_toml(repo: Path, base_ref: str, prefer_local: bool = False) -> dict:
-    local_q = repo / "prototypes" / "queue.toml"
-    if prefer_local and local_q.is_file():
-        return tomllib.loads(local_q.read_text(encoding="utf-8"))
-    show = run_git(repo, ["show", f"{base_ref}:prototypes/queue.toml"], check=False)
-    if show.returncode == 0 and show.stdout.strip():
-        return tomllib.loads(show.stdout)
-    if not local_q.is_file():
-        raise FileNotFoundError(f"Missing prototypes/queue.toml on {base_ref} and locally")
-    return tomllib.loads(local_q.read_text(encoding="utf-8"))
+    for rel in ("queue.toml", "prototypes/queue.toml"):
+        local_q = repo / rel
+        if prefer_local and local_q.is_file():
+            return tomllib.loads(local_q.read_text(encoding="utf-8"))
+        show = run_git(repo, ["show", f"{base_ref}:{rel}"], check=False)
+        if show.returncode == 0 and show.stdout.strip():
+            return tomllib.loads(show.stdout)
+        if local_q.is_file():
+            return tomllib.loads(local_q.read_text(encoding="utf-8"))
+    raise FileNotFoundError(f"Missing queue.toml (or prototypes/queue.toml) on {base_ref} and locally")
 
 
 def check_wave_gate(repo: Path, base_ref: str, task: dict) -> tuple[bool, str | None]:
@@ -288,7 +289,7 @@ def main() -> int:
         merged_prereqs = [f"{d['id']} ({d['receipt_ref']})" for d in prereqs if d.get("receipt_ref")]
 
     validation_cmd = (
-        f"cargo run --release -p ocs-runner -- check-asset --manifest {task['dir']}/asset_manifest.toml"
+        f"..\\ocs-local\\target\\release\\ocs-runner.exe check-asset --manifest {task['dir']}/asset_manifest.toml"
         if task.get("requires_asset_manifest")
         else None
     )

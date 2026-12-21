@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a 4-angle matched Blender sheet of a .glb and composite it beside primary visual_refs views inside .gitignore'd _renders/.
 
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 
 Usage:
     python tools/blender/render_ref_comparison.py --glb prototypes/p02_f5e_gear_flap_panel/f5e_gear_flap_panel.glb --pack f5e_e3_gear_flap_quadrant --out prototypes/p02_f5e_gear_flap_panel/_renders/ref_vs_model_sheet.png

@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "task_id": "P-01",
+  "title": "Browser Cockpit Sightline & Marked Runway Strip",
+  "asset_class": "cockpit",
+  "branch": "proto/p-01",
+  "base_main_sha": "9cadedd",
+  "completed_utc": "2026-12-14T22:06:12+00:00",
+  "status": "completed",
+  "manifest_validated": true,
+  "review_packet_path": "prototypes/p01_cockpit_sightline_runway/review_packet.html",
+  "review_packet_bytes": 4129579,
+  "summary": "Built a procedural cockpit and marked Fulda runway 08 with a live offline Pilot Eye view. Verified the depth-only clear and an unobstructed runway in three browser views.",
+  "owner_notes": "The strip uses the Fulda ETAR_08 dimensions with synthetic scenery. Edge showed no visible clipping or flicker at 72, 96 and 480 m. Repeated renders matched exactly. Reversing the equal-depth rule changed 21 to 32 isolated pixels off the runway per view, with no adjacent changes and none on the runway. The cockpit stayed within 0.0832 to 0.9819 m across head travel. Browser only. UE5 and FFI were outside P-01.",
+  "validator_summary": {
+    "asset_id": "cockpit_sightline_blockout",
+    "asset_class": "cockpit",
+    "display_name": "P-01 \u00b7 Fulda cockpit sightline",
+    "primary_file": "cockpit_sightline_blockout.glb",
+    "file_bytes": 1471360,
+    "copyright_ok": true,
+    "gltf": {
+      "displays": {},
+      "controls": {},
+      "parts": [
+        {
+          "name": "CanopyBow",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.038,
+            0.052,
+            0.064,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 1604
+        },
+        {
+          "name": "CanopyBow",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.009,
+            0.012,
+            0.016,
+            1.0
+          ],
+          "material_name": "Rubber",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 4932
+        },
+        {
+          "name": "CanopyBow",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.12,
+            0.147,
+            0.16,
+            1.0
+          ],
+          "material_name": "Satin",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 3440
+        },
+        {
+          "name": "CanopyBow",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.097,
+            0.104,
+            1.0
+          ],
+          "material_name": "Enamel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 1548
+        },
+        {
+          "name": "CanopyBow",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.003,
+            0.006,
+            0.009,
+            1.0
+          ],
+          "material_name": "Ink",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 324
+        },
+        {
+          "name": "CanopyBow",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.024,
+            0.029,
+            0.035,
+            1.0
+          ],
+          "material_name": "Leather",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 56
+        },
+        {
+          "name": "Glareshield",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.038,
+            0.052,
+            0.064,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 178
+        },
+        {
+          "name": "Glareshield",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.024,
+            0.029,
+            0.035,
+            1.0
+          ],
+          "material_name": "Leather",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 204
+        },
+        {
+          "name": "Glareshield",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.009,
+            0.012,
+            0.016,
+            1.0
+          ],
+          "material_name": "Rubber",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 748
+        },
+        {
+          "name": "Glareshield",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.12,
+            0.147,
+            0.16,
+            1.0
+          ],
+          "material_name": "Satin",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 748
+        },
+        {
+          "name": "Glareshield",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.003,
+            0.006,
+            0.009,
+            1.0
+          ],
+          "material_name": "Ink",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 656
+        },
+        {
+          "name": "Glareshield",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.64,
+            0.315,
+            0.055,
+            1.0
+          ],
+          "material_name": "Brass",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 12
+        },
+        {
+          "name": "InstrumentDeck",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.038,
+            0.052,
+            0.064,
+            1.0
+          ],
+          "material_name": "Graphite",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 0,
+          "triangle_count": 2068
+        },
+        {
+          "name": "InstrumentDeck",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.073,
+            0.097,
+            0.104,
+            1.0
+          ],
+          "material_name": "Enamel",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 1,
+          "triangle_count": 88
+        },
+        {
+          "name": "InstrumentDeck",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.009,
+            0.012,
+            0.016,
+            1.0
+          ],
+          "material_name": "Rubber",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 2,
+          "triangle_count": 3260
+        },
+        {
+          "name": "InstrumentDeck",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.12,
+            0.147,
+            0.16,
+            1.0
+          ],
+          "material_name": "Satin",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 3,
+          "triangle_count": 3720
+        },
+        {
+          "name": "InstrumentDeck",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.003,
+            0.006,
+            0.009,
+            1.0
+          ],
+          "material_name": "Ink",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 4,
+          "triangle_count": 2140
+        },
+        {
+          "name": "InstrumentDeck",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.76,
+            0.805,
+            0.72,
+            1.0
+          ],
+          "material_name": "Ivory",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 5,
+          "triangle_count": 3288
+        },
+        {
+          "name": "InstrumentDeck",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "color_rgba": [
+            0.64,
+            0.315,
+            0.055,
+            1.0
+          ],
+          "material_name": "Brass",
+          "control_id": null,
+          "seat_id": null,
+          "primitive_index": 6,
+          "triangle_count": 12
+        }
+      ],
+      "copyright": "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS without warranties per Section 5); commercial use requires a separate written commercial license from Max Shpungin.",
+      "total_triangles": 29026,
+      "texture_count": 0,
+      "max_texture_dim": 0,
+      "node_names": [
+        "CanopyBow",
+        "Glareshield",
+        "InstrumentDeck",
+        "PilotEye"
+      ]
+    },
+    "lod_reports": [],
+    "foley": null
+  },
+  "touched_files": [
+    "prototypes/p01_cockpit_sightline_runway/README.md",
+    "prototypes/p01_cockpit_sightline_runway/RECEIPT.json",
+    "prototypes/p01_cockpit_sightline_runway/RECEIPT.md",
+    "prototypes/p01_cockpit_sightline_runway/asset_manifest.toml",
+    "prototypes/p01_cockpit_sightline_runway/build_sightline_review.py",
+    "prototypes/p01_cockpit_sightline_runway/cockpit_sightline_blockout.glb",
+    "prototypes/p01_cockpit_sightline_runway/generate_sightline_blockout.py",
+    "prototypes/p01_cockpit_sightline_runway/review_packet.html",
+    "prototypes/p01_cockpit_sightline_runway/sightline.js",
+    "prototypes/p01_cockpit_sightline_runway/sightline_harness.html",
+    "prototypes/p01_cockpit_sightline_runway/verify_sightline.py"
+  ]
+}

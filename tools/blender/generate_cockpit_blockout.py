@@ -1,6 +1,6 @@
 """Headless Blender generator for OpenCombatSim's convention-based 2-seat cockpit blockout (.glb).
 
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 
 Usage:
     blender -b --factory-startup --python-exit-code 1 -P tools/blender/generate_cockpit_blockout.py -- --out assets/cockpits/generic_2seat_blockout.glb
@@ -13,9 +13,9 @@ import sys
 import bpy
 
 ASSET_COPYRIGHT = (
-    "Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). "
+    "Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets). "
     "Licensed under Creative Commons Attribution-NonCommercial 4.0 International "
-    "(CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/, provided AS-IS "
+    "(CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/, provided AS-IS "
     "without warranties per Section 5); commercial use requires a separate written "
     "commercial license from Max Shpungin."
 )

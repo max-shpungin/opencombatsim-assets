@@ -1,0 +1,96 @@
+/*
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+*/
+:root {
+  color-scheme:dark;
+  --bg:#090f12; --surface:#111a1f; --line:#2a3940; --soft:#a9bac1;
+  --emerald:#65ebbc; --amber:#ffc276;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  font:16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color:#edf5f4; background:var(--bg);
+}
+* {box-sizing:border-box}
+body, figure, h1, h2, p, dl, dd {margin:0}
+.wrap {max-width:1140px; width:91%; margin:auto}
+header {border-bottom:1px solid var(--line)}
+.mast, footer, .title, .actions, .bar, #steps, figcaption, .caption, #blend:not([hidden]) {display:flex; align-items:center; gap:12px}
+.mast, .kicker, footer, figcaption, .mono, .pass {font:12px/1.4 var(--mono); letter-spacing:.055em}
+.mast {min-height:64px; color:var(--soft)}
+.mast strong {font:700 14px "Segoe UI", sans-serif; color:white; letter-spacing:.11em}
+svg, .pass, figcaption span, .kicker, .mono {color:var(--emerald)}
+.rule {background:var(--line); height:20px; width:1px; margin:0 4px}
+.pass {margin-left:auto; border:1px solid #245447; background:#102c26; padding:6px 10px; border-radius:5px}
+.title {margin:32px 0 7px; justify-content:space-between}
+.kicker {letter-spacing:.14em; margin-bottom:7px}
+h1 {font-size:clamp(28px,3.2vw,42px); line-height:1.15; letter-spacing:-.04em; font-weight:620}
+h2 {font-size:19px; font-weight:600; letter-spacing:-.02em; margin-bottom:6px}
+.intro, .caption, .notes p, dt, footer {color:var(--soft)}
+button, summary {cursor:pointer}
+button {
+  background:var(--surface); color:#d8e6ea; border:1px solid #35464e;
+  font-family:inherit; font-weight:550; font-size:14px; line-height:1.35;
+  padding:10px 15px; border-radius:6px;
+}
+button:hover {border-color:var(--emerald); color:white}
+:focus-visible {outline:2px solid var(--amber); outline-offset:3px}
+button[aria-pressed=true] {background:#13382e; color:var(--emerald); border-color:#3e8f77}
+nav {display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:24px 0 14px}
+nav button {text-align:left; padding:14px 16px; display:flex; align-items:center; gap:12px; font-size:16px}
+nav button span {color:var(--soft); font:13px var(--mono)}
+nav button[aria-pressed=true] span {color:var(--emerald)}
+.workbench, .evidence section, .notes {border:1px solid var(--line); background:var(--surface); border-radius:11px; overflow:hidden}
+.bar {padding:13px 18px; justify-content:space-between; border-bottom:1px solid var(--line)}
+#steps {gap:7px; flex-wrap:wrap}
+#steps button, #mode {font-size:13px; padding:7px 12px; white-space:nowrap}
+#steps button[aria-pressed=true] {color:var(--amber); background:#332819; border-color:#846338}
+#views {display:grid; grid-template-columns:1fr 1fr; background:#000; gap:1px}
+figure {min-width:0; display:grid; background:#000; justify-items:center; width:100%}
+figcaption {width:100%; justify-content:space-between; padding:12px 18px; color:#c1d2d8; background:#0d1519}
+figcaption b {font-weight:400}
+figcaption span {text-transform:uppercase; font-weight:bold}
+figure:first-child figcaption span {color:var(--amber)}
+figure:first-child {border-right:1px solid var(--line)}
+img {display:block; width:100%; max-width:620px; height:auto; object-fit:contain}
+#views.overlay {grid-template-columns:1fr}
+.overlay figure {grid-area:1/1; border:0; background:transparent}
+.overlay figcaption {display:none}
+#blend {max-width:640px; padding:16px; margin:auto; font:14px var(--mono)}
+#mix {flex:auto; min-width:0; accent-color:var(--emerald)}
+.caption {font-size:15px; padding:15px 18px; gap:18px; border-top:1px solid var(--line)}
+.caption strong {color:var(--emerald); white-space:nowrap; font:600 15px var(--mono)}
+.evidence {display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0}
+.evidence section, .notes {padding:22px 24px}
+.mono {font-size:14px; overflow-wrap:anywhere; letter-spacing:0}
+dl {margin-top:18px; display:grid; grid-template-columns:auto 1fr; gap:10px; font-size:14px; align-items:baseline}
+dd {font-family:var(--mono); text-align:right; overflow-wrap:anywhere}
+.notes p {max-width:94ch; font-size:15px; margin:10px 0}
+details {border-top:1px solid var(--line)}
+details:first-of-type {margin-top:20px}
+summary {padding:12px 0; color:var(--emerald); font-weight:550}
+pre {background:var(--bg); padding:18px; max-height:45vh; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.5 var(--mono)}
+footer {justify-content:space-between; padding:22px 0 32px}
+@media(max-width:850px) {
+  nav {grid-template-columns:repeat(2,1fr)}
+  .mast .rule, .mast .rule + span {display:none}
+  .title, .caption {flex-direction:column; align-items:start}
+  .caption {gap:5px}
+  .title {margin-top:22px}
+  .evidence {grid-template-columns:1fr}
+  .bar {align-items:start}
+  .evidence section, .notes {padding:17px}
+}
+@media(max-width:600px) {
+  .wrap {width:94%}
+  .mast {gap:7px}
+  .mast strong {font-size:11px}
+  .pass {font-size:10px; padding:6px}
+  .intro {font-size:14px}
+  nav {gap:6px; margin:16px 0 10px}
+  nav button {font-size:14px; padding:11px 9px; gap:8px}
+  .bar {padding:10px; gap:6px}
+  #steps button, #mode {font-size:12px; padding:7px}
+  #views:not(.overlay) {grid-template-columns:1fr}
+  figure:first-child {border:0}
+  figcaption {padding:10px; font-size:11px}
+  footer {letter-spacing:0; font-size:10px}
+}

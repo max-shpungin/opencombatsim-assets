@@ -1,0 +1,59 @@
+<!--
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
+-->
+<nav id="nav" aria-label="Review sections">
+  <b><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <path stroke="currentColor" stroke-width="1.6" d="M14 2 25 8.2v11.6L14 26 3 19.8V8.2zM3 14h6l3-5 4 10 3-5h6"/>
+  </svg>OpenCombatSim <small>P-04</small></b>
+  <div><button data-page="motion" aria-pressed="true">Motion</button>
+    <button data-page="audit" aria-pressed="false">Verification</button>
+    <button data-page="context" aria-pressed="false">3D blockout</button></div>
+</nav>
+<main id="motion" class="p04">
+  <div class="row intro">
+    <div><span class="kicker" id="engine"></span><h1>Large-world motion</h1></div>
+    <div class="row modes">
+      <div class="group" aria-label="Pose source" role="group"><button data-mode="recorded">Recorded</button><button data-mode="live">Live DLL</button></div>
+      <div class="group" aria-label="Sample rate" role="group"><button data-hz="90">90 Hz</button><button data-hz="120">120 Hz</button></div>
+    </div>
+  </div>
+  <p class="lead" id="verdict"></p>
+  <div class="plot-grid">
+    <section class="chart">
+      <div class="row"><h2>Distance per frame</h2><span id="window"></span></div>
+      <div class="row legend"><span>● &nbsp;UE airframe</span><span>◆ &nbsp;Hold last tick</span></div>
+      <canvas id="motionPlot" aria-label="Meters traveled per frame compared with holding the most recent tick"></canvas>
+      <div class="row scrub"><button id="back" aria-label="Previous frame">‹</button>
+        <input id="frame" type="range" min="0" step="1" aria-label="Sample frame">
+        <button id="next" aria-label="Next frame">›</button><output id="elapsed"></output>
+      </div>
+    </section>
+    <section class="sample">
+      <div class="row"><h2>Frame inspector</h2><strong id="number"></strong></div>
+      <dl id="fields"></dl>
+      <p id="comparison"></p>
+    </section>
+  </div>
+  <section class="cost">
+    <div class="row"><h2>CPU time per sample</h2><button id="slowest">Inspect peak &nbsp; ↗</button></div>
+    <div id="times"></div>
+    <canvas id="timingPlot" aria-label="CPU durations across six seconds, with the scheduled interval marked"></canvas>
+    <p id="budget"></p>
+  </section>
+  <p class="fine">UE ran headless. Timings cover pose acquisition, interpolation and transform readback. GPU rendering, display pacing and OpenXR latency remain unmeasured.</p>
+</main>
+<main id="audit" class="p04" hidden>
+  <span class="kicker">P-04 &nbsp; / &nbsp; Native UE readbacks</span><h1>Verification</h1>
+  <p id="counts" class="lead"></p>
+  <h2>Motion accuracy</h2>
+  <div class="scroll"><table><thead><tr><th>Source</th><th>Rate</th><th>Samples</th><th>Stalls</th><th>Step error · cm</th><th>Camera error · cm</th><th>Angle error · rad</th></tr></thead><tbody id="accuracy"></tbody></table></div>
+  <p id="space"></p>
+  <h2>CPU timings in milliseconds</h2>
+  <div class="scroll"><table><thead><tr><th>Source</th><th>Rate</th><th>Interval</th><th>Median</th><th>p95</th><th>p99</th><th>Peak</th><th>Peak after frame 0</th><th>Over</th></tr></thead><tbody id="cpu"></tbody></table></div>
+  <p id="timingNote"></p>
+  <h2>Repeat run</h2>
+  <p id="repeat"></p>
+  <h2>Test method</h2><div id="methods"></div>
+  <details><summary>Full verification JSON</summary><pre id="source"></pre></details>
+  <p class="fine">The 3D blockout opens the repository’s separate WebGL2 viewer. The UE test uses a movable actor and a mounted camera component.</p>
+</main>

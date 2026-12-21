@@ -1,0 +1,551 @@
+# OpenCombatSim Assets — 5-Phase Contract-Driven Astra Queue (`queue.toml`)
+#
+# Outcome + Engine-Interface Briefs only (<= 10 lines each).
+# Read AGENTS.md before starting any task. `tools/asset_review/` is READ_ONLY.
+
+schema_version = 2
+repo = "https://github.com/max-shpungin/opencombatsim-assets.git"
+asset_license = "CC BY-SA 4.0"
+script_license = "LGPL-3.0-only"
+
+# --- Completed Historical Baseline (P-01 .. P-12b) ---
+
+[[tasks]]
+id = "P-01"
+phase = 0
+status = "done"
+title = "Generic 2-Seat Cockpit Sightline & Runway Blockout"
+dir = "prototypes/p01_cockpit_sightline_runway"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-02"
+phase = 0
+status = "done"
+title = "F-5E Gear/Flap Left Sub-Panel"
+dir = "prototypes/p02_f5e_gear_flap_panel"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-03"
+phase = 0
+status = "done"
+title = "UE5 Interchange Parity Probe"
+dir = "prototypes/p03_ue5_interchange_parity"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-04"
+phase = 0
+status = "done"
+title = "UE5 FFI LWC Motion Probe"
+dir = "prototypes/p04_ue5_ffi_lwc_motion"
+asset_class = "prop"
+quality_tier = "silhouette_proxy"
+
+[[tasks]]
+id = "P-05"
+phase = 0
+status = "done"
+title = "UE5 Switch Roundtrip Probe"
+dir = "prototypes/p05_ue5_switch_roundtrip"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-06"
+phase = 0
+status = "done"
+title = "F-5E Exterior LOD0..3 Terrain Patch Stand-In"
+dir = "prototypes/p06_exterior_lod_terrain_patch"
+asset_class = "airframe"
+quality_tier = "hero_airframe"
+
+[[tasks]]
+id = "P-07"
+phase = 0
+status = "done"
+title = "UE5 Interchange Pivot Click Probe"
+dir = "prototypes/p07_ue5_interchange_pivot_click"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-08"
+phase = 0
+status = "done"
+title = "F-5E Front Main Instrument Panel & Optical Sight"
+dir = "prototypes/p08_f5e_front_main_panel_sight"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-09"
+phase = 0
+status = "done"
+title = "F-5E Front Consoles & Vertical Pedestal"
+dir = "prototypes/p09_f5e_front_consoles_vertical_pedestal"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-10a"
+phase = 0
+status = "done"
+title = "F-5E Tub, Canopy & Rudder Pedals"
+dir = "prototypes/p10a_f5e_tub_canopy_pedals"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-10b"
+phase = 0
+status = "done"
+title = "F-5E B-8 Flight Stick & Boot"
+dir = "prototypes/p10b_f5e_b8_flight_stick_boot"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-10c"
+phase = 0
+status = "done"
+title = "F-5E Improved Ejection Seat"
+dir = "prototypes/p10c_f5e_improved_ejection_seat"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-11"
+phase = 0
+status = "done"
+title = "F-5F Rear Station & Assembled 2-Seat Cockpit (Pass 6 Receipt)"
+dir = "prototypes/p11_f5f_rear_station_assembled_2seat"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+
+[[tasks]]
+id = "P-12a"
+phase = 0
+status = "done"
+title = "F-5E Hero Fuselage & Empennage Kit"
+dir = "prototypes/p12a_f5e_hero_fuselage_empennage"
+asset_class = "airframe"
+quality_tier = "hero_airframe"
+
+[[tasks]]
+id = "P-12b"
+phase = 0
+status = "done"
+title = "F-5E Hero Wings, Gear & Stores Kit"
+dir = "prototypes/p12b_f5e_hero_wings_gear_stores"
+asset_class = "airframe"
+quality_tier = "hero_airframe"
+
+# --- Phase 1: F-5E/F Hero Closure & 3 Early UE 5.9 Prototypes ---
+
+[[tasks]]
+id = "P-11b"
+phase = 1
+title = "F-5F 2-Seat Cockpit VR Coalesce, Canopy Airflow UVs, KTX2 & OTTO B-8 Grip"
+dir = "prototypes/p11b_f5f_cockpit_vr_coalesce"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-11"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Coalesce Pass-6 f5f_2seat.glb to <=320 prims & <=24 mats (1 shared emissive lamp atlas), author OCS_CANOPY_GLASS fore-to-aft airflow UVs, pack KTX2 (BC7/BC5), and remodel the earmarked OTTO B-8 stick grip per P11_REFINEMENT.md."
+deliverables = [
+  "f5f_2seat.glb (<=250k tris, <=320 prims, <=24 mats, 1 shared lamp atlas, OCS_CANOPY_GLASS airflow UVs, KTX2)",
+  "Remodeled OTTO B-8 stick grip matching owner study proportions in _renders/owner_refs/abaec65/otto-b8/",
+  "Headless UE 5.9 Interchange parity captures (Pilot & WSO eyes) + review_packet.html",
+]
+acceptance_criteria = [
+  "ocs-runner check-asset passes with quality_tier = hero_cockpit and 0 opaque doubleSided violations",
+  "Preserves OCS_HUD, Seat 0/1 controls, and all required ocs_control_id bindings",
+  "Stop once VR scorecard is green, UE 5.9 matches WebGL2, and OTTO B-8 silhouette reads cleanly at close macro.",
+]
+
+[[tasks]]
+id = "P-12c"
+phase = 1
+title = "F-5E Tiger II Single-Seat Hero Exterior (LOD0..3)"
+dir = "prototypes/p12c_f5e_hero_exterior"
+asset_class = "airframe"
+quality_tier = "hero_airframe"
+max_passes = 3
+depends_on_proto = ["P-12a", "P-12b"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Assemble and optimize the single-seat F-5E Tiger II Hero exterior (LOD0..3) from P-12a/P-12b kits with 4K KTX2 skin, 2K decal cards, PilotSocket_0, ocs_part gear/doors/surfaces, and ISM store sockets."
+deliverables = [
+  "f5e_exterior_lod{0..3}.glb (<=150k/45k/15k/4k tris, <=55..8 prims, <=10 mats, KTX2)",
+  "Headless UE 5.9 Interchange renders + 50m/300m/2km LOD review_packet.html",
+]
+acceptance_criteria = [
+  "ocs-runner check-asset passes hero_airframe budgets with strictly decreasing LOD tris and lod_screen_sizes",
+  "Zero seam gaps across canopy, wing root, and gear doors; clean F2 5m spectator orbit and UE 5.9 parity.",
+]
+
+[[tasks]]
+id = "P-13"
+phase = 1
+title = "F-5F Tiger II Twin-Seat Shark-Nose Hero Exterior (LOD0..3)"
+dir = "prototypes/p13_f5f_hero_exterior"
+asset_class = "airframe"
+quality_tier = "hero_airframe"
+max_passes = 3
+depends_on_proto = ["P-12c"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Loft the lengthened twin-canopy shark-nose F-5F forward fuselage with PilotSocket_0/1 reusing P-12c wings, tail, gear, and KTX2 skin kit, verified in Family Lineup next to P-12c."
+deliverables = [
+  "f5f_exterior_lod{0..3}.glb (<=150k/45k/15k/4k tris, <=55..8 prims, <=10 mats, KTX2)",
+  "Family Lineup review_packet.html alongside P-12c F-5E + headless UE 5.9 parity captures",
+]
+acceptance_criteria = [
+  "ocs-runner check-asset passes hero_airframe budgets with twin-seat canopy silhouette matching exact length delta",
+  "Stop once P-12c/P-13 scale lineup, gear articulation, and UE 5.9 renders pass cleanly.",
+]
+
+[[tasks]]
+id = "P-14"
+phase = 1
+title = "UE 5.9 Prototype 1: 20x20 km Low-Level Fulda Valley 3-Layer Scenery Slice"
+dir = "prototypes/p14_ue5_fulda_valley_scenery"
+asset_class = "prop"
+quality_tier = "ue5_scenery_slice"
+max_passes = 3
+depends_on_proto = ["P-12c"]
+requires_asset_manifest = false
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Build a 20x20 km 150 ft / 480 kt low-level Fulda Valley slice proving 3-layer German scenery: Layer A footprint-exact BuildingPrism roofs/skirts/interior mapping, Layer B VFR masts/steeples/pylons, and Layer C hedgerows/crops/traffic."
+deliverables = [
+  "Headless UE 5.9 fly-through frames at 150 ft AGL over town, ridge, and river bridge",
+  "3-layer scenery report JSON + review_packet.html with embedded UE 5.9 captures",
+]
+acceptance_criteria = [
+  "Zero floating building corners on Hessian slopes; 1:1 BuildingPrism footprint alignment with ocs-world",
+  "Stop once 3-layer low-level visual read and draw-call profile are captured cleanly.",
+]
+
+[[tasks]]
+id = "P-15"
+phase = 1
+title = "UE 5.9 Prototype 2: 16 GB VR Lean-Deferred+DLAA vs Forward+MSAA Shootout"
+dir = "prototypes/p15_ue5_vr_shootout"
+asset_class = "prop"
+quality_tier = "ue5_vr_shootout"
+max_passes = 3
+depends_on_proto = ["P-11b", "P-12c", "P-14"]
+requires_asset_manifest = false
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "cpp_ocs_ffi"
+summary = "Construct the permanent OcsBench_WorstCaseVrBubble stress scene (1 hero cockpit + 3 close + 24 mid/far + 80 ground/SAM + 15k HISM buildings + clouds) and benchmark Lean-Deferred+DLAA vs Forward+MSAA on 16 GB VRAM."
+deliverables = [
+  "OcsBench_WorstCaseVrBubble harness + vr_stress_receipt.json (p95 ms, RHI draw calls, tris/eye, VRAM GB)",
+  "Side-by-side AA/aliasing captures in review_packet.html",
+]
+acceptance_criteria = [
+  "Tier-2 90 Hz stereo ceiling measured cleanly (<=9.5 ms p95, <=2500 RHI draw calls, <=3.5M tris/eye, <=13.5 GB VRAM)",
+  "Stop once clear winner recommendation and reproducible benchmark receipt are recorded.",
+]
+
+[[tasks]]
+id = "P-16"
+phase = 1
+title = "UE 5.9 Prototype 3: Packaged TargetType.Game fastgltf OcsVisualTestbed.exe"
+dir = "prototypes/p16_ue5_fastgltf_testbed"
+asset_class = "prop"
+quality_tier = "ue5_runtime_gltf"
+max_passes = 3
+depends_on_proto = ["P-11b", "P-12c", "P-15"]
+requires_asset_manifest = false
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "cpp_ocs_ffi"
+summary = "Package a stock UE 5.9 TargetType.Game executable ingesting zero-cooked .glb + KTX2 via fastgltf at runtime, linking ocs_ffi.dll (MIT OR Apache-2.0) with live (prev, curr, alpha) LWC poses, OCS_HUD, and OCS_CANOPY_GLASS shader."
+deliverables = [
+  "Packaged OcsVisualTestbed.exe build receipt + live runtime capture showing cockpit, exterior, HUD & rain glint",
+  "review_packet.html documenting zero-cooked fastgltf load time and VRAM footprint",
+]
+acceptance_criteria = [
+  "Zero .uasset cooking for aircraft .glb files; dynamic ocs_ffi.dll linkage passes cleanly",
+  "Stop once packaged Game exe launches, loads .glb + KTX2 at runtime, and steps live FFI poses.",
+]
+
+# --- Phase 2: v0.3 Hero F-16C Blk 50 Exterior, Shared Ordnance, Tankers/AWACS & Fighter/Strike Families ---
+
+[[tasks]]
+id = "P-20"
+phase = 2
+title = "F-16C Block 50 Hero Exterior (LOD0..3)"
+dir = "prototypes/p20_f16c_blk50_hero_exterior"
+asset_class = "airframe"
+quality_tier = "hero_airframe"
+max_passes = 3
+depends_on_proto = ["P-13"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author the 2010 F-16C Block 50 Hero exterior (LOD0..3) with F110-GE-129 MCID intake, PilotSocket_0, ocs_part gear/LEF/flaperons/speedbrakes, ISM pylon sockets, and 4K KTX2 skin."
+deliverables = ["f16c_blk50_lod{0..3}.glb + headless UE 5.9 captures + review_packet.html"]
+acceptance_criteria = ["Passes hero_airframe check-asset budgets and clean F2 5m spectator orbit + UE 5.9 parity."]
+
+[[tasks]]
+id = "P-21"
+phase = 2
+title = "NATO Shared Ordnance, Pylons, Tanks & Pods Pack (1 Shared Atlas)"
+dir = "prototypes/p21_nato_ordnance_pack"
+asset_class = "prop"
+quality_tier = "ordnance_prop"
+max_passes = 2
+depends_on_proto = ["P-20"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Build shared NATO missiles, bombs, pods, pylons, and drop tanks (AIM-9/7/120, AGM-65/88, Mk-82/84, GBU-12/31, BLU-107, ALQ-131/184, AAQ-14/28, 300/370/600 gal tanks) on 1 shared 4K KTX2 munition atlas."
+deliverables = ["Per-weapon LOD0..2 .glb pack + Family Lineup scale-grid review_packet.html"]
+acceptance_criteria = ["Passes ordnance_prop budgets (<=8k/1.2k/250 tris, <=4/1 prims, <=2 mats) sharing 1 atlas."]
+
+[[tasks]]
+id = "P-22"
+phase = 2
+title = "Warsaw Pact Shared Ordnance, Pylons, Tanks & Pods Pack (1 Shared Atlas)"
+dir = "prototypes/p22_pact_ordnance_pack"
+asset_class = "prop"
+quality_tier = "ordnance_prop"
+max_passes = 2
+depends_on_proto = ["P-21"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Build shared Warsaw Pact missiles, bombs, rocket pods, and tanks (R-60M, R-73, R-23/24, R-27R/ER/T, R-77, Kh-25/29/58, FAB-250/500, UB-32/B-8M1) on 1 shared 4K KTX2 munition atlas."
+deliverables = ["Per-weapon LOD0..2 .glb pack + Family Lineup scale-grid review_packet.html"]
+acceptance_criteria = ["Passes ordnance_prop budgets sharing 1 Pact atlas with clean F6 1.5-3 m close orbit."]
+
+[[tasks]]
+id = "P-23"
+phase = 2
+title = "Tanker, AWACS & Airlift Heavy Fleet Pack"
+dir = "prototypes/p23_heavy_support_fleet"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 2
+depends_on_proto = ["P-20"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author KC-135R, KC-10A (articulated ocs_part boom + drogue), E-3A/C AWACS, Il-78 3-point tanker, and C-160 Transall LOD0..3 airframes with tinted clear flight-deck glazing."
+deliverables = ["5 heavy fleet LOD0..3 .glb families + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes fleet_airframe budgets (<=75k/18k/5k/900 tris, <=30/3 prims, <=6 mats) and 8m boom view."]
+
+[[tasks]]
+id = "P-24"
+phase = 2
+title = "NATO Frontline Fighter & Strike Families"
+dir = "prototypes/p24_nato_fleet_airframes"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-21"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author F-4E/F/G/RF-4E Phantom family, F-15C/E, A-10A/C, and variable-sweep Tornado IDS/ECR (ocs_part wing sweep) with tinted clear canopies and seated pilot+seat silhouettes."
+deliverables = ["NATO fleet LOD0..3 .glb packs + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes fleet_airframe budgets (<=65k fighter target, <=75k hard ceiling) and F2 3-8 m orbit."]
+
+[[tasks]]
+id = "P-25"
+phase = 2
+title = "Warsaw Pact 16th Air Army & NVA Fighter/Strike Families"
+dir = "prototypes/p25_pact_fleet_airframes"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+max_passes = 3
+depends_on_proto = ["P-22"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author MiG-29A/S, MiG-21bis, Su-27SM, Su-25/K/SM, and variable-sweep MiG-23ML/MLD, MiG-27D/K, Su-17M4/22M4, and Su-24M/M2/MR with tinted clear canopies and seated pilot silhouettes."
+deliverables = ["Pact fleet LOD0..3 .glb packs + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes fleet_airframe budgets with distinct wing-sweep articulation and UE 5.9 parity."]
+
+# --- Phase 3: Airbase/Target Structures, German VFR Landmarks, Foliage & 3 4K Trim Atlases ---
+
+[[tasks]]
+id = "P-30"
+phase = 3
+title = "NATO & Pact Airbase Hardened Shelters & Ops Structures (Intact + Destroyed)"
+dir = "prototypes/p30_airbase_military_structures"
+asset_class = "ground"
+quality_tier = "structure_military"
+max_passes = 2
+depends_on_proto = ["P-14"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author TAB-VEE/PAS, AU-11/13/16 (animated blast doors), QRA barns, ATC towers, PAR/PRMG/RSBN trailers, POL farms, and ammo bunkers as paired Intact + Destroyed meshes on 1 shared 4K KTX2 atlas."
+deliverables = ["Paired Intact/Destroyed LOD0..3 .glb pack + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes structure_military budgets (<=35k/5k/1.2k/300 tris, <=12/2 prims, <=4 mats)."]
+
+[[tasks]]
+id = "P-31"
+phase = 3
+title = "Strategic Bridges, AVLB Pontoon & C2 Bunker Pack"
+dir = "prototypes/p31_bridges_and_c2_bunkers"
+asset_class = "ground"
+quality_tier = "structure_military"
+max_passes = 2
+depends_on_proto = ["P-30"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author Rhine/Main/Fulda/Werra/Elbe road & rail bridge spans (Intact + dropped Destroyed states), AVLB pontoon span, CRC/GCI bunkers, rail yards, and supply depots."
+deliverables = ["Bridge/bunker LOD0..3 .glb pack + review_packet.html"]
+acceptance_criteria = ["Passes structure_military budgets with crisp F12 5m target-camera read and clean deck heights."]
+
+[[tasks]]
+id = "P-32"
+phase = 3
+title = "3 4K Central German Trim Atlases & 18 VFR Landmarks / Vertical Hazards"
+dir = "prototypes/p32_german_trim_and_landmarks"
+asset_class = "prop"
+quality_tier = "structure_civilian_kit"
+max_passes = 2
+depends_on_proto = ["P-14"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author 3 shared 4K Central German roof/facade trim atlases (Hessian village, urban/Plattenbau, industrial) plus ~18 VFR landmarks & hazards (steeples, HV pylons, guyed masts, cooling towers, viaducts, 2010 wind turbines, road/rail/barge traffic)."
+deliverables = ["3 4K KTX2 German trim atlases + landmark LOD0..3 .glb kit + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes structure_civilian_kit budgets (<=20k/5k/1.5k/150 tris, <=8/2 prims, <=3 mats)."]
+
+[[tasks]]
+id = "P-33"
+phase = 3
+title = "Central European Foliage & Octahedral Impostor Atlas"
+dir = "prototypes/p33_european_foliage_pack"
+asset_class = "prop"
+quality_tier = "foliage_prop"
+max_passes = 2
+depends_on_proto = ["P-14"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author seasonal conifer, broadleaf, and field-boundary hedgerow LOD0..2 meshes plus >1.2 km octahedral impostors on 1 shared KTX2 atlas matching ForestCanopy lethal obstacle heights."
+deliverables = ["Foliage LOD0..2 .glb pack + octahedral impostor atlas + review_packet.html"]
+acceptance_criteria = ["Passes foliage_prop budgets (<=1.2k/400/16 tris, <=3/1 prims, <=2 mats)."]
+
+# --- Phase 4: AI Rotorcraft, SAM/IADS, Armor/Artillery, Infantry & Aircrew ---
+
+[[tasks]]
+id = "P-40"
+phase = 4
+title = "NATO & Pact AI Campaign Rotorcraft Pack (RotorBlurDisc)"
+dir = "prototypes/p40_ai_rotorcraft_fleet"
+asset_class = "airframe"
+quality_tier = "fleet_rotorcraft"
+max_passes = 3
+depends_on_proto = ["P-24", "P-25"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author AH-64A/D, AH-1F, PAH-1, UH-60A/L, UH-1D, CH-53G, Mi-24D/V/P, and Mi-8MT with ocs_part main/tail rotor hubs, >250 RPM RotorBlurDiscs, clear canopies, and cargo doors."
+deliverables = ["9 rotorcraft LOD0..3 .glb packs + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes fleet_rotorcraft budgets (<=75k/18k/5k/900 tris, <=30/3 prims, <=6 mats)."]
+
+[[tasks]]
+id = "P-41"
+phase = 4
+title = "NATO & Pact SAM / SHORAD / EWR IADS Pack"
+dir = "prototypes/p41_sam_iads_pack"
+asset_class = "ground"
+quality_tier = "sam_iads"
+max_passes = 3
+depends_on_proto = ["P-30"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author SA-2/3/5/6/8/10/11/13/15/19, ZSU-23-4, P-18/19/37, Patriot, HAWK, Roland, and Gepard TELs/radars with turret_az_el_rad pivots and Intact/Destroyed states."
+deliverables = ["SAM/EWR LOD0..3 .glb packs + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes sam_iads budgets (<=35k/6k/1.8k/350 tris, <=16/2 prims, <=4 mats) and F7 3-8 m orbit."]
+
+[[tasks]]
+id = "P-42"
+phase = 4
+title = "NATO & Pact Armor, IFV/APC, Artillery & Logistics Pack"
+dir = "prototypes/p42_ground_armor_artillery"
+asset_class = "ground"
+quality_tier = "fleet_ground"
+max_passes = 2
+depends_on_proto = ["P-41"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author M1A1/A2, Leopard 2A4/A6, Bradley, Marder, M113, M109, M270, HEMTT vs T-80BV/U, T-72M1/B, T-64B, BMP-1/2, BTR-70/80, 2S1/2S3/2S19, BM-21/27, and Ural-4320 sharing NATO/Pact hull & wheel kits."
+deliverables = ["Ground fleet LOD0..3 .glb packs + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes fleet_ground budgets (<=25k/6k/1.8k/350 tris, <=16/2 prims, <=4 mats) with scorch/thermal UV slots."]
+
+[[tasks]]
+id = "P-43"
+phase = 4
+title = "Seated PilotSocket_* Aircrew & Posed HISM 5-Role Squad Infantry"
+dir = "prototypes/p43_aircrew_and_infantry"
+asset_class = "prop"
+quality_tier = "crew_infantry"
+max_passes = 2
+depends_on_proto = ["P-24", "P-25"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author seated NATO/Pact aircrew (1986 & 2010 HGU-55/ZSh-7) for PilotSocket_* plus static posed HISM 5-role squad infantry (Rifle, ATGM, MANPADS, Mortar, JTAC — zero per-soldier skeletal skinning)."
+deliverables = ["Aircrew + 5-role infantry LOD0..3 .glb pack + Family Lineup review_packet.html"]
+acceptance_criteria = ["Passes crew_infantry budgets (<=6k/1.5k pilot, <=1.2k/400/120 infantry, <=4/1 prims, <=2 mats)."]
+
+# --- Phase 5: W5-6 Hero F-16C Block 50 Clickable Cockpit ---
+
+[[tasks]]
+id = "P-50"
+phase = 5
+title = "F-16C Block 50 (2010 CCIP) Hero Clickable 3D Cockpit"
+dir = "prototypes/p50_f16c_blk50_hero_cockpit"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+max_passes = 4
+depends_on_proto = ["P-11b", "P-20"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+summary = "Author the 2010 F-16C Block 50 clickable cockpit (<=250k tris, <=320 prims, <=24 mats, 1 shared emissive lamp atlas, OCS_HUD + MFD_LEFT/RIGHT + DED + RWR + OCS_CANOPY_GLASS bubble canopy, FSSC sidestick & F110 throttle)."
+deliverables = ["f16c_blk50_cockpit.glb + headless UE 5.9 parity captures + review_packet.html"]
+acceptance_criteria = ["Passes hero_cockpit check-asset budgets, 1 shared lamp atlas, seamless bubble-canopy airflow UVs, and UE 5.9 parity."]

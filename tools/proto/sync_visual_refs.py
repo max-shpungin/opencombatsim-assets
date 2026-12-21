@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Synchronize, crop, and SHA-256/dHash-verify OpenCombatSim's .gitignore'd 3D visual-reference vault.
 
-Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 """
 
 from __future__ import annotations

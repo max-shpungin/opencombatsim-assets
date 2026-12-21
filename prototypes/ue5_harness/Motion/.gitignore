@@ -1,0 +1,8 @@
+/Binaries/
+/Intermediate/
+/DerivedDataCache/
+/Saved/
+/Content/
+/Config/DefaultInput.ini
+/.vs/
+*.sln*

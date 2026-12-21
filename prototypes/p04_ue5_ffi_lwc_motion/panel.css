@@ -1,0 +1,85 @@
+/*
+Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+*/
+
+[hidden] {display:none!important}
+html,body {height:auto;overflow:visible}
+body {--line:#283941;--muted:#9dafba;--mint:#51e1b0;--gold:#f4b754;background:#091015}
+#nav, #nav b, #nav div, .p04 .row, .p04 .group {display:flex;align-items:center;gap:12px}
+#nav {min-height:62px;padding:0 max(4vw,(100vw - 1240px)/2);justify-content:space-between;
+  border-bottom:1px solid var(--line);background:#0e181e}
+#nav b {font-size:16px;letter-spacing:-.35px}
+#nav svg, #nav button[aria-pressed=true], .p04 .kicker, #number, .legend span:first-child, .p04 .mint {color:var(--mint)}
+#nav small {border-left:1px solid #3c4f58;padding-left:14px;color:#abbcc7;font:13px var(--font-mono)}
+#nav div {gap:24px}
+#nav button, .p04 button {color:var(--muted);font:600 13px var(--font-sans);background:transparent;cursor:pointer;
+  border:0;padding:9px 16px}
+#nav button {height:62px;padding:0 2px;border-bottom:2px solid transparent}
+#nav button[aria-pressed=true] {border-color:var(--mint)}
+#nav button:hover, .p04 button:hover {color:white;background:#1c2b34}
+#nav :focus-visible,.p04 :focus-visible {outline:2px solid var(--gold)}
+.p04 {width:min(92%,1240px);margin:0 auto;padding:30px 0;font-size:14px;line-height:1.52;font-variant-numeric:tabular-nums}
+.p04 .row {justify-content:space-between}
+.p04 .kicker {letter-spacing:1.6px;font:600 11px var(--font-mono)}
+.p04 h1 {font-weight:600;font-size:clamp(27px,3vw,40px);line-height:1.15;letter-spacing:-1.25px;margin:5px 0 0}
+.p04 h2 {font-size:17px;letter-spacing:-.3px;margin:0;font-weight:600}
+.p04 p {color:#b7c8d2;margin:12px 0 0}
+.p04 .lead {font-size:15px;margin:10px 0 24px}
+.p04 .group {gap:2px;padding:3px;border:1px solid var(--line);background:#101b22;border-radius:8px}
+.p04 button {border-radius:5px}
+.p04 button[aria-pressed=true] {color:#84f6cf;background:#164237}
+.plot-grid {display:grid;grid-template-columns:minmax(0, 2.4fr) minmax(280px, 1fr);gap:16px}
+.p04 section {min-width:0;padding:18px 22px;background:#101b22;border:1px solid var(--line);border-radius:12px}
+.p04 .legend {justify-content:flex-start;gap:24px;font-size:13px;margin:6px 0}
+.p04 canvas {width:100%;height:213px;display:block;cursor:crosshair;touch-action:pan-y}
+.p04 .legend span+span, .p04 .gold, #slowest {color:var(--gold)}
+#window,#elapsed,#number,.p04 dd,#times {font:13px var(--font-mono)}
+#window,.p04 dt,.p04 .fine,.p04 th {color:var(--muted)}
+.p04 .scrub {margin-top:10px}
+.scrub button {border:1px solid #344950;background:#17262e;font-size:20px;line-height:1;padding:5px 11px}
+#frame {width:100%;min-width:0;cursor:ew-resize;accent-color:var(--mint);height:24px}
+#elapsed {min-width:63px;text-align:right;white-space:nowrap}
+#fields {display:grid;grid-template-columns:1fr auto;line-height:2.15;align-items:center;margin:13px 0 9px}
+.p04 dd {margin:0;text-align:right;color:#e0edf4}
+#comparison {border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.p04 .cost {margin-top:16px}
+#times {display:flex;flex-wrap:wrap;gap:7px 22px;margin:5px 0 11px;color:var(--muted)}
+#times b {color:#d8e8ed;font-weight:500}
+#slowest {border:1px solid #5e5037;padding:6px 11px}
+#timingPlot {height:126px}
+#budget,.p04 .fine {font-size:13px}
+#audit h2 {margin:28px 0 10px}
+.scroll {overflow:auto;border:1px solid var(--line);border-radius:8px}
+.p04 table {border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font:13px var(--font-mono)}
+.p04 th,.p04 td {padding:12px 14px}
+.p04 th {font:600 13px var(--font-sans);background:#172630}
+.p04 td {border-top:1px solid var(--line);background:#101b22}
+.p04 td:first-child,.p04 th:first-child {text-align:left}
+.p04 details {margin-top:20px}
+.p04 summary {color:var(--mint);cursor:pointer}
+.p04 pre {white-space:pre-wrap;overflow-wrap:anywhere;color:#b7c8d2}
+#context {width:100%;height:calc(100dvh - 63px)}
+@media(max-width:900px){
+  .plot-grid {grid-template-columns:1fr}
+  .p04 .intro {align-items:flex-start;flex-direction:column}
+  .p04 .lead {margin:16px 0}
+  #context .header-meta,#context footer>div:last-child {display:none}
+}
+@media(max-width:620px){
+  #nav {gap:0;display:block;padding-top:12px}
+  #nav button {height:44px}
+  #nav div {gap:18px}
+  .p04 {padding:20px 0}
+  .p04 section {padding:14px}
+  .p04 .row {gap:7px}
+  .p04 .group button {padding:8px 10px}
+  .p04 h2 {font-size:15px}
+  #window,#times {font-size:11px}
+  .p04 .kicker {letter-spacing:1px}
+  #slowest {font-size:12px;padding:5px}
+  #context {height:calc(100dvh - 85px);grid-template-rows:42px 1fr 26px}
+  #context .badge,#context .toolbar .tool-label {display:none}
+  #context .toolbar {overflow:auto;max-height:84px}
+  #context .brand-title {max-width:80vw}
+  #context .workspace {grid-template-rows:52% 48%}
+}

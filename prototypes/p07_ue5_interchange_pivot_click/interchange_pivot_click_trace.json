@@ -1,0 +1,4978 @@
+{
+  "task": "P-07",
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "scene": {
+    "source": "f5e_gear_flap_panel.glb",
+    "sha256": "785489f49e99f01a726d84e6b143194fa2e83390587b964427a80a838c24e808",
+    "method": "InterchangeManager.import_scene",
+    "frame": "Local (x,z,y) cm scaled from glTF meters at 100 UU/m. Scene yaw +90 for world (-z,x,y).",
+    "parts": {
+      "flap_position_indicator": {
+        "parent": "flap_position_window_bezel",
+        "mesh": "flap_position_indicator",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_0.StaticMeshComponent0",
+        "slots": [
+          "Recess",
+          "MS33558_engraved_enamel"
+        ],
+        "pivot_error_cm": 5e-07,
+        "local_cm": [
+          1.100001,
+          0.650001,
+          -0.9
+        ],
+        "world_cm": [
+          68.849999,
+          -16.9,
+          -6.9
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "flap_position_window_bezel": {
+        "parent": "Scene",
+        "mesh": "flap_position_window_bezel",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_1.StaticMeshComponent0",
+        "slots": [
+          "FS_36231_DARK_GULL_GRAY",
+          "Black_oxide",
+          "FS_37038_INSIGNIA_FLAT_BLACK",
+          "MS33558_engraved_enamel",
+          "SATIN_BLACK_PHENOLIC"
+        ],
+        "pivot_error_cm": 4.2e-07,
+        "local_cm": [
+          -18.000001,
+          -69.499999,
+          -6.0
+        ],
+        "world_cm": [
+          69.499999,
+          -18.000001,
+          -6.0
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Gear_lens_l": {
+        "parent": "landing_gear_subpanel",
+        "mesh": "Gear_lens_l_Mesh",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_2.StaticMeshComponent0",
+        "slots": [
+          "Black_oxide",
+          "Gear_lens_l_LensMat"
+        ],
+        "pivot_error_cm": 4.3e-07,
+        "local_cm": [
+          -2.800001,
+          -2.749997,
+          3.7
+        ],
+        "world_cm": [
+          71.249992,
+          -27.3,
+          -18.799999
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Gear_lens_n": {
+        "parent": "landing_gear_subpanel",
+        "mesh": "Gear_lens_n_Mesh",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_3.StaticMeshComponent0",
+        "slots": [
+          "Black_oxide",
+          "Gear_lens_n_LensMat"
+        ],
+        "pivot_error_cm": 4.9e-07,
+        "local_cm": [
+          0.0,
+          -2.749997,
+          5.3
+        ],
+        "world_cm": [
+          71.249992,
+          -24.499999,
+          -17.199999
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Gear_lens_r": {
+        "parent": "landing_gear_subpanel",
+        "mesh": "Gear_lens_r_Mesh",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_4.StaticMeshComponent0",
+        "slots": [
+          "Black_oxide",
+          "Gear_lens_r_LensMat"
+        ],
+        "pivot_error_cm": 4.8e-07,
+        "local_cm": [
+          2.8,
+          -2.749997,
+          3.7
+        ],
+        "world_cm": [
+          71.249992,
+          -21.699999,
+          -18.799999
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "gear_downlock_override": {
+        "parent": "landing_gear_subpanel",
+        "mesh": "gear_downlock_override",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_5.StaticMeshComponent0",
+        "slots": [
+          "FS_31136_INSIGNIA_RED"
+        ],
+        "pivot_error_cm": 4.9e-07,
+        "local_cm": [
+          2.600001,
+          -2.749997,
+          -3.299999
+        ],
+        "world_cm": [
+          71.249992,
+          -21.899998,
+          -25.799999
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "gear_flap_warning_silence": {
+        "parent": "landing_gear_subpanel",
+        "mesh": "gear_flap_warning_silence",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_6.StaticMeshComponent0",
+        "slots": [
+          "SATIN_BLACK_PHENOLIC"
+        ],
+        "pivot_error_cm": 6.6e-07,
+        "local_cm": [
+          -2.7,
+          -2.749997,
+          -3.299999
+        ],
+        "world_cm": [
+          71.249992,
+          -27.199998,
+          -25.799999
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "gear_warning_lamp": {
+        "parent": "gear_handle",
+        "mesh": "gear_warning_lamp",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_7.StaticMeshComponent0",
+        "slots": [
+          "Ruby_lamp"
+        ],
+        "pivot_error_cm": 5.5e-07,
+        "local_cm": [
+          0.0,
+          4.574543,
+          -1.756003
+        ],
+        "world_cm": [
+          66.875452,
+          -24.499999,
+          -24.656002
+        ],
+        "rpy_deg": [
+          21.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "gear_handle": {
+        "parent": "landing_gear_subpanel",
+        "mesh": "gear_handle",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_8.StaticMeshComponent0",
+        "slots": [
+          "SATIN_BLACK_PHENOLIC",
+          "Black_oxide",
+          "Amber_acrylic",
+          "Amber_ribs",
+          "Worn_nickel",
+          "MS33558_engraved_enamel"
+        ],
+        "pivot_error_cm": 4e-07,
+        "local_cm": [
+          0.0,
+          -2.950001,
+          -0.399999
+        ],
+        "world_cm": [
+          71.449995,
+          -24.499999,
+          -22.899999
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "landing_gear_subpanel": {
+        "parent": "Scene",
+        "mesh": "landing_gear_subpanel",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_9.StaticMeshComponent0",
+        "slots": [
+          "FS_36231_DARK_GULL_GRAY",
+          "Black_oxide",
+          "MS33558_engraved_enamel",
+          "FS_37038_INSIGNIA_FLAT_BLACK",
+          "CADMIUM_CHROMATE_STEEL",
+          "Worn_nickel",
+          "Recess",
+          "Slot"
+        ],
+        "pivot_error_cm": 4.9e-07,
+        "local_cm": [
+          -24.499999,
+          -68.499994,
+          -22.499999
+        ],
+        "world_cm": [
+          68.499994,
+          -24.499999,
+          -22.499999
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "flap_lever": {
+        "parent": "throttle_quadrant_e3",
+        "mesh": "flap_lever",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_10.StaticMeshComponent0",
+        "slots": [
+          "Slot",
+          "Graphite",
+          "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+        ],
+        "pivot_error_cm": 2.3e-07,
+        "local_cm": [
+          -4.950002,
+          6.800002,
+          -3.400001
+        ],
+        "world_cm": [
+          32.199997,
+          -40.450001,
+          -37.900001
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ThrottleFingerLift_L": {
+        "parent": "ThrottleLever_L",
+        "mesh": "ThrottleFingerLift_L",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_11.StaticMeshComponent0",
+        "slots": [
+          "Worn_nickel",
+          "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+        ],
+        "pivot_error_cm": 5.2e-07,
+        "local_cm": [
+          0.0,
+          -1.6,
+          3.9
+        ],
+        "world_cm": [
+          40.599999,
+          -36.499998,
+          -32.800001
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ThrottleLeft_MissileUncageSw": {
+        "parent": "ThrottleLever_L",
+        "mesh": "ThrottleLeft_MissileUncageSw",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_12.StaticMeshComponent0",
+        "slots": [
+          "SATIN_BLACK_PHENOLIC"
+        ],
+        "pivot_error_cm": 3.3e-07,
+        "local_cm": [
+          -2.3,
+          0.0,
+          8.199999
+        ],
+        "world_cm": [
+          38.999999,
+          -38.799998,
+          -28.500003
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ThrottleLever_L": {
+        "parent": "throttle_quadrant_e3",
+        "mesh": "ThrottleLever_L",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_13.StaticMeshComponent0",
+        "slots": [
+          "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
+          "Black_oxide",
+          "MS33558_engraved_enamel",
+          "CADMIUM_CHROMATE_STEEL",
+          "Worn_nickel"
+        ],
+        "pivot_error_cm": 4.8e-07,
+        "local_cm": [
+          -0.999999,
+          0.0,
+          -2.200001
+        ],
+        "world_cm": [
+          38.999999,
+          -36.499998,
+          -36.700001
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "flap_thumb_switch": {
+        "parent": "ThrottleLever_R",
+        "mesh": "flap_thumb_switch",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_14.StaticMeshComponent0",
+        "slots": [
+          "Black_oxide",
+          "Graphite"
+        ],
+        "pivot_error_cm": 7.2e-07,
+        "local_cm": [
+          2.200001,
+          0.5,
+          6.5
+        ],
+        "world_cm": [
+          38.499999,
+          -30.199999,
+          -30.200002
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "microphone_button": {
+        "parent": "ThrottleLever_R",
+        "mesh": "microphone_button",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_15.StaticMeshComponent0",
+        "slots": [
+          "SATIN_BLACK_PHENOLIC"
+        ],
+        "pivot_error_cm": 6e-07,
+        "local_cm": [
+          2.200001,
+          -1.249999,
+          7.2
+        ],
+        "world_cm": [
+          40.249997,
+          -30.199999,
+          -29.500002
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "speed_brake_switch": {
+        "parent": "ThrottleLever_R",
+        "mesh": "speed_brake_switch",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_16.StaticMeshComponent0",
+        "slots": [
+          "SATIN_BLACK_PHENOLIC"
+        ],
+        "pivot_error_cm": 3.1e-07,
+        "local_cm": [
+          0.400001,
+          0.400001,
+          8.53
+        ],
+        "world_cm": [
+          38.599998,
+          -31.999999,
+          -28.170002
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ThrottleFingerLift_R": {
+        "parent": "ThrottleLever_R",
+        "mesh": "ThrottleFingerLift_R",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_17.StaticMeshComponent0",
+        "slots": [
+          "Worn_nickel",
+          "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+        ],
+        "pivot_error_cm": 5.2e-07,
+        "local_cm": [
+          0.0,
+          -1.6,
+          3.9
+        ],
+        "world_cm": [
+          40.599999,
+          -32.4,
+          -32.800001
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ThrottleRight_ChaffFlareBtn": {
+        "parent": "ThrottleLever_R",
+        "mesh": "ThrottleRight_ChaffFlareBtn",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_18.StaticMeshComponent0",
+        "slots": [
+          "Worn_nickel",
+          "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM"
+        ],
+        "pivot_error_cm": 3.3e-07,
+        "local_cm": [
+          0.656876,
+          3.14787,
+          6.799999
+        ],
+        "world_cm": [
+          35.852128,
+          -31.743124,
+          -29.900002
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ThrottleRight_SightCageSw": {
+        "parent": "ThrottleLever_R",
+        "mesh": "ThrottleRight_SightCageSw",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_19.StaticMeshComponent0",
+        "slots": [
+          "SATIN_BLACK_PHENOLIC"
+        ],
+        "pivot_error_cm": 6.5e-07,
+        "local_cm": [
+          1.530001,
+          -2.450001,
+          6.900001
+        ],
+        "world_cm": [
+          41.45,
+          -30.87,
+          -29.800001
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ThrottleLever_R": {
+        "parent": "throttle_quadrant_e3",
+        "mesh": "ThrottleLever_R",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_20.StaticMeshComponent0",
+        "slots": [
+          "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM",
+          "Black_oxide",
+          "MS33558_engraved_enamel",
+          "CADMIUM_CHROMATE_STEEL"
+        ],
+        "pivot_error_cm": 5.1e-07,
+        "local_cm": [
+          3.099999,
+          0.0,
+          -2.200001
+        ],
+        "world_cm": [
+          38.999999,
+          -32.4,
+          -36.700001
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "throttle_quadrant_e3": {
+        "parent": "Scene",
+        "mesh": "throttle_quadrant_e3",
+        "component": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_21.StaticMeshComponent0",
+        "slots": [
+          "FS_37038_INSIGNIA_FLAT_BLACK",
+          "FS_36231_DARK_GULL_GRAY",
+          "Black_oxide",
+          "MS33558_engraved_enamel",
+          "Recess",
+          "Slot"
+        ],
+        "pivot_error_cm": 4.5e-07,
+        "local_cm": [
+          -35.499999,
+          -38.999999,
+          -34.5
+        ],
+        "world_cm": [
+          38.999999,
+          -35.499999,
+          -34.5
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bindings": {
+      "flap_position_indicator": {
+        "node": "flap_position_indicator",
+        "user_data": {
+          "ocs_axis": "x",
+          "ocs_control_id": "flap_position_indicator",
+          "ocs_control_kind": "rotary",
+          "ocs_detents": "0.0,0.25,0.5,0.75,1.0",
+          "ocs_range_deg": "288",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.flap_position_indicator.ocs_control_id": "flap_position_indicator",
+          "INTERCHANGE.flap_position_indicator.ocs_control_kind": "rotary",
+          "INTERCHANGE.flap_position_indicator.ocs_seat_id": "0",
+          "INTERCHANGE.flap_position_indicator.ocs_axis": "x",
+          "INTERCHANGE.flap_position_indicator.ocs_range_deg": "288",
+          "INTERCHANGE.flap_position_indicator.ocs_detents": "0.0,0.25,0.5,0.75,1.0"
+        },
+        "sound_profile": "rotary"
+      },
+      "gear_down_lamp_l": {
+        "node": "Gear_lens_l",
+        "user_data": {
+          "ocs_control_id": "gear_down_lamp_l",
+          "ocs_control_kind": "indicator_lamp",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.Gear_lens_l.ocs_control_id": "gear_down_lamp_l",
+          "INTERCHANGE.Gear_lens_l.ocs_control_kind": "indicator_lamp",
+          "INTERCHANGE.Gear_lens_l.ocs_seat_id": "0"
+        },
+        "sound_profile": "indicator_lamp"
+      },
+      "gear_down_lamp_n": {
+        "node": "Gear_lens_n",
+        "user_data": {
+          "ocs_control_id": "gear_down_lamp_n",
+          "ocs_control_kind": "indicator_lamp",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.Gear_lens_n.ocs_control_id": "gear_down_lamp_n",
+          "INTERCHANGE.Gear_lens_n.ocs_control_kind": "indicator_lamp",
+          "INTERCHANGE.Gear_lens_n.ocs_seat_id": "0"
+        },
+        "sound_profile": "indicator_lamp"
+      },
+      "gear_down_lamp_r": {
+        "node": "Gear_lens_r",
+        "user_data": {
+          "ocs_control_id": "gear_down_lamp_r",
+          "ocs_control_kind": "indicator_lamp",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.Gear_lens_r.ocs_control_id": "gear_down_lamp_r",
+          "INTERCHANGE.Gear_lens_r.ocs_control_kind": "indicator_lamp",
+          "INTERCHANGE.Gear_lens_r.ocs_seat_id": "0"
+        },
+        "sound_profile": "indicator_lamp"
+      },
+      "gear_downlock_override": {
+        "node": "gear_downlock_override",
+        "user_data": {
+          "ocs_control_id": "gear_downlock_override",
+          "ocs_control_kind": "momentary",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.gear_downlock_override.ocs_control_id": "gear_downlock_override",
+          "INTERCHANGE.gear_downlock_override.ocs_control_kind": "momentary",
+          "INTERCHANGE.gear_downlock_override.ocs_seat_id": "0"
+        },
+        "sound_profile": "momentary"
+      },
+      "gear_flap_warning_silence": {
+        "node": "gear_flap_warning_silence",
+        "user_data": {
+          "ocs_control_id": "gear_flap_warning_silence",
+          "ocs_control_kind": "momentary",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.gear_flap_warning_silence.ocs_control_id": "gear_flap_warning_silence",
+          "INTERCHANGE.gear_flap_warning_silence.ocs_control_kind": "momentary",
+          "INTERCHANGE.gear_flap_warning_silence.ocs_seat_id": "0"
+        },
+        "sound_profile": "momentary"
+      },
+      "gear_warning_lamp": {
+        "node": "gear_warning_lamp",
+        "user_data": {
+          "ocs_control_id": "gear_warning_lamp",
+          "ocs_control_kind": "indicator_lamp",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.gear_warning_lamp.ocs_control_id": "gear_warning_lamp",
+          "INTERCHANGE.gear_warning_lamp.ocs_control_kind": "indicator_lamp",
+          "INTERCHANGE.gear_warning_lamp.ocs_seat_id": "0"
+        },
+        "sound_profile": "indicator_lamp"
+      },
+      "gear_handle": {
+        "node": "gear_handle",
+        "user_data": {
+          "ocs_axis": "x",
+          "ocs_control_id": "gear_handle",
+          "ocs_control_kind": "toggle_2pos",
+          "ocs_range_deg": "42",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.gear_handle.ocs_control_id": "gear_handle",
+          "INTERCHANGE.gear_handle.ocs_control_kind": "toggle_2pos",
+          "INTERCHANGE.gear_handle.ocs_seat_id": "0",
+          "INTERCHANGE.gear_handle.ocs_axis": "x",
+          "INTERCHANGE.gear_handle.ocs_range_deg": "42"
+        },
+        "sound_profile": "toggle_2pos"
+      },
+      "flap_lever": {
+        "node": "flap_lever",
+        "user_data": {
+          "ocs_axis": "x",
+          "ocs_control_id": "flap_lever",
+          "ocs_control_kind": "toggle_3pos",
+          "ocs_detents": "0.0,0.5,1.0",
+          "ocs_range_deg": "80",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.flap_lever.ocs_control_id": "flap_lever",
+          "INTERCHANGE.flap_lever.ocs_control_kind": "toggle_3pos",
+          "INTERCHANGE.flap_lever.ocs_seat_id": "0",
+          "INTERCHANGE.flap_lever.ocs_axis": "x",
+          "INTERCHANGE.flap_lever.ocs_range_deg": "80",
+          "INTERCHANGE.flap_lever.ocs_detents": "0.0,0.5,1.0"
+        },
+        "sound_profile": "toggle_3pos"
+      },
+      "flap_thumb_switch": {
+        "node": "flap_thumb_switch",
+        "user_data": {
+          "ocs_axis": "x",
+          "ocs_control_id": "flap_thumb_switch",
+          "ocs_control_kind": "toggle_3pos",
+          "ocs_detents": "0.0,0.5,1.0",
+          "ocs_range_deg": "0",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.flap_thumb_switch.ocs_control_id": "flap_thumb_switch",
+          "INTERCHANGE.flap_thumb_switch.ocs_control_kind": "toggle_3pos",
+          "INTERCHANGE.flap_thumb_switch.ocs_seat_id": "0",
+          "INTERCHANGE.flap_thumb_switch.ocs_axis": "x",
+          "INTERCHANGE.flap_thumb_switch.ocs_range_deg": "0",
+          "INTERCHANGE.flap_thumb_switch.ocs_detents": "0.0,0.5,1.0"
+        },
+        "sound_profile": "toggle_3pos"
+      },
+      "microphone_button": {
+        "node": "microphone_button",
+        "user_data": {
+          "ocs_control_id": "microphone_button",
+          "ocs_control_kind": "momentary",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.microphone_button.ocs_control_id": "microphone_button",
+          "INTERCHANGE.microphone_button.ocs_control_kind": "momentary",
+          "INTERCHANGE.microphone_button.ocs_seat_id": "0"
+        },
+        "sound_profile": "momentary"
+      },
+      "speed_brake_switch": {
+        "node": "speed_brake_switch",
+        "user_data": {
+          "ocs_axis": "y",
+          "ocs_control_id": "speed_brake_switch",
+          "ocs_control_kind": "toggle_3pos",
+          "ocs_detents": "0.0,0.5,1.0",
+          "ocs_range_deg": "12",
+          "ocs_seat_id": "0"
+        },
+        "mesh_tags": {
+          "INTERCHANGE.speed_brake_switch.ocs_control_id": "speed_brake_switch",
+          "INTERCHANGE.speed_brake_switch.ocs_control_kind": "toggle_3pos",
+          "INTERCHANGE.speed_brake_switch.ocs_seat_id": "0",
+          "INTERCHANGE.speed_brake_switch.ocs_axis": "y",
+          "INTERCHANGE.speed_brake_switch.ocs_range_deg": "12",
+          "INTERCHANGE.speed_brake_switch.ocs_detents": "0.0,0.5,1.0"
+        },
+        "sound_profile": "toggle_3pos"
+      }
+    },
+    "textures": {
+      "P02_Normal": {
+        "srgb": false,
+        "flip_green": true,
+        "normal_map": true
+      },
+      "P02_ORM": {
+        "srgb": false,
+        "flip_green": false,
+        "normal_map": false
+      },
+      "P02_Color": {
+        "srgb": true,
+        "flip_green": false,
+        "normal_map": false
+      },
+      "Satin_Normal": {
+        "srgb": false,
+        "flip_green": true,
+        "normal_map": true
+      },
+      "Satin_ORM": {
+        "srgb": false,
+        "flip_green": false,
+        "normal_map": false
+      },
+      "Cast_Normal": {
+        "srgb": false,
+        "flip_green": true,
+        "normal_map": true
+      },
+      "Cast_ORM": {
+        "srgb": false,
+        "flip_green": false,
+        "normal_map": false
+      }
+    },
+    "material_maps": {
+      "MS33558_engraved_enamel": {
+        "NormalTexture": "P02_Normal",
+        "OcclusionTexture": "P02_ORM",
+        "BaseColorTexture": "P02_Color",
+        "MetallicRoughnessTexture": "P02_ORM"
+      },
+      "FS_37038_INSIGNIA_FLAT_BLACK": {
+        "NormalTexture": "Satin_Normal",
+        "OcclusionTexture": "Satin_ORM",
+        "MetallicRoughnessTexture": "Satin_ORM"
+      },
+      "FS_36440_LIGHT_AIRCRAFT_GRAY_CAST_ALUMINUM": {
+        "NormalTexture": "Cast_Normal",
+        "OcclusionTexture": "Cast_ORM",
+        "MetallicRoughnessTexture": "Cast_ORM"
+      }
+    }
+  },
+  "manifest": "data/theaters/fulda_corridor_ci/TheaterManifest.toml",
+  "seed": 2026801,
+  "platform": "A-10C",
+  "entity": "1125904201809922",
+  "seat": 0,
+  "initial": {
+    "gear_handle": 0,
+    "flap_lever": -1,
+    "flap_thumb_switch": -1,
+    "speed_brake_switch": -1
+  },
+  "setup_hash": "8f54a77bf9d61613",
+  "events": [
+    {
+      "control": null,
+      "start_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end_cm": [
+        0.0,
+        100.0,
+        0.0
+      ],
+      "ray": {
+        "sent": "",
+        "callbacks": 0,
+        "requested": -1,
+        "tick_before": 2
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "a50c1a63c966e7e4"
+    },
+    {
+      "control": "gear_handle",
+      "start_cm": [
+        51.402871,
+        -15.307276,
+        -20.463398
+      ],
+      "end_cm": [
+        70.744474,
+        -26.04818,
+        -21.321659
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_8.StaticMeshComponent0",
+        "face": 993,
+        "impact_cm": [
+          66.51600071465757,
+          -23.699996720487828,
+          -21.134025395434062
+        ],
+        "sent": "gear_handle",
+        "callbacks": 1,
+        "requested": 1,
+        "tick_before": 3
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 1,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 1,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875452,
+          -24.499999,
+          -24.656002
+        ],
+        "emissive_rgb": [
+          [
+            0.012,
+            0.72,
+            0.13
+          ],
+          [
+            0.012,
+            0.72,
+            0.13
+          ],
+          [
+            0.012,
+            0.72,
+            0.13
+          ]
+        ]
+      },
+      "step_hash": "f6fa23bd677102da"
+    },
+    {
+      "control": "gear_handle",
+      "start_cm": [
+        51.402871,
+        -15.307276,
+        -20.463398
+      ],
+      "end_cm": [
+        70.749276,
+        -26.04818,
+        -25.709149
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_8.StaticMeshComponent0",
+        "face": 858,
+        "impact_cm": [
+          66.5197530019643,
+          -23.69999656845153,
+          -24.56231950975299
+        ],
+        "sent": "gear_handle",
+        "callbacks": 1,
+        "requested": 0,
+        "tick_before": 4
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 1,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 1,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875452,
+          -24.499999,
+          -24.656002
+        ],
+        "emissive_rgb": [
+          [
+            0.012,
+            0.72,
+            0.13
+          ],
+          [
+            0.012,
+            0.72,
+            0.13
+          ],
+          [
+            0.012,
+            0.72,
+            0.13
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 1,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 1,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875452,
+          -24.499999,
+          -24.656002
+        ],
+        "emissive_rgb": [
+          [
+            0.012,
+            0.72,
+            0.13
+          ],
+          [
+            0.012,
+            0.72,
+            0.13
+          ],
+          [
+            0.012,
+            0.72,
+            0.13
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "fff53d3515f216dc"
+    },
+    {
+      "control": "flap_lever",
+      "start_cm": [
+        21.693267,
+        -32.395679,
+        -31.486035
+      ],
+      "end_cm": [
+        30.514179,
+        -42.463581,
+        -39.128492
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_10.StaticMeshComponent0",
+        "face": 1521,
+        "impact_cm": [
+          28.532917664777727,
+          -40.202233523256034,
+          -37.411922845653685
+        ],
+        "sent": "flap_lever",
+        "callbacks": 1,
+        "requested": 2,
+        "tick_before": 5
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 2,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -40.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "3c58916a31188d40"
+    },
+    {
+      "control": "flap_lever",
+      "start_cm": [
+        21.693267,
+        -32.395679,
+        -31.486035
+      ],
+      "end_cm": [
+        31.764158,
+        -42.463581,
+        -36.444204
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_10.StaticMeshComponent0",
+        "face": 1526,
+        "impact_cm": [
+          29.31952196658722,
+          -40.01967114792488,
+          -35.240644431225185
+        ],
+        "sent": "flap_lever",
+        "callbacks": 1,
+        "requested": 0,
+        "tick_before": 6
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 2,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -40.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 2,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -40.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 0,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              40.0,
+              -0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "112d34fb0e4ca3c0"
+    },
+    {
+      "control": "flap_lever",
+      "start_cm": [
+        21.693267,
+        -32.395679,
+        -31.486035
+      ],
+      "end_cm": [
+        31.282067,
+        -42.463581,
+        -41.988247
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_10.StaticMeshComponent0",
+        "face": 1462,
+        "impact_cm": [
+          29.083493303658017,
+          -40.155156509466146,
+          -39.58024160995625
+        ],
+        "sent": "flap_lever",
+        "callbacks": 1,
+        "requested": 1,
+        "tick_before": 7
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 0,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              40.0,
+              -0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 0,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              40.0,
+              -0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "f6d793d1d085ff4c"
+    },
+    {
+      "control": "flap_thumb_switch",
+      "start_cm": [
+        36.20722,
+        -22.961959,
+        -27.844573
+      ],
+      "end_cm": [
+        39.073194,
+        -31.422009,
+        -30.788859
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_14.StaticMeshComponent0",
+        "face": 307,
+        "impact_cm": [
+          38.483230320183374,
+          -29.680499153655653,
+          -30.18277467039694
+        ],
+        "sent": "flap_thumb_switch",
+        "callbacks": 1,
+        "requested": 2,
+        "tick_before": 8
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 2,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.08,
+              6.378
+            ],
+            "world_cm": [
+              38.919999,
+              -30.199999,
+              -30.322002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "c66d1068096e5e78"
+    },
+    {
+      "control": "flap_thumb_switch",
+      "start_cm": [
+        36.20722,
+        -22.961959,
+        -27.844573
+      ],
+      "end_cm": [
+        39.598194,
+        -31.422009,
+        -30.941359
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_14.StaticMeshComponent0",
+        "face": 307,
+        "impact_cm": [
+          38.90015856111312,
+          -29.68049915355051,
+          -30.30388239743683
+        ],
+        "sent": "flap_thumb_switch",
+        "callbacks": 1,
+        "requested": 0,
+        "tick_before": 9
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 2,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.08,
+              6.378
+            ],
+            "world_cm": [
+              38.919999,
+              -30.199999,
+              -30.322002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 2,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.08,
+              6.378
+            ],
+            "world_cm": [
+              38.919999,
+              -30.199999,
+              -30.322002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 0,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.92,
+              6.622
+            ],
+            "world_cm": [
+              38.079999,
+              -30.199999,
+              -30.078002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "455db3728c9a12ec"
+    },
+    {
+      "control": "flap_thumb_switch",
+      "start_cm": [
+        36.20722,
+        -22.961959,
+        -27.844573
+      ],
+      "end_cm": [
+        38.548194,
+        -31.422009,
+        -30.636359
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_14.StaticMeshComponent0",
+        "face": 307,
+        "impact_cm": [
+          38.066302079240565,
+          -29.680499153760795,
+          -30.061666943353266
+        ],
+        "sent": "flap_thumb_switch",
+        "callbacks": 1,
+        "requested": 1,
+        "tick_before": 10
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 0,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.92,
+              6.622
+            ],
+            "world_cm": [
+              38.079999,
+              -30.199999,
+              -30.078002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 0,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.92,
+              6.622
+            ],
+            "world_cm": [
+              38.079999,
+              -30.199999,
+              -30.078002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "afcf94bb2874b814"
+    },
+    {
+      "control": "speed_brake_switch",
+      "start_cm": [
+        34.923699,
+        -24.014502,
+        -26.372207
+      ],
+      "end_cm": [
+        39.519073,
+        -31.083874,
+        -28.61945
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_16.StaticMeshComponent0",
+        "face": 747,
+        "impact_cm": [
+          38.57699784000971,
+          -29.634617127467425,
+          -28.158754021898503
+        ],
+        "sent": "speed_brake_switch",
+        "callbacks": 1,
+        "requested": 2,
+        "tick_before": 11
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 2
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              -0.0,
+              -0.0,
+              -6.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "8ead55f9415c2fcb"
+    },
+    {
+      "control": "speed_brake_switch",
+      "start_cm": [
+        34.923699,
+        -24.014502,
+        -26.372207
+      ],
+      "end_cm": [
+        39.823512,
+        -31.099829,
+        -28.61945
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_16.StaticMeshComponent0",
+        "face": 747,
+        "impact_cm": [
+          38.82347347009992,
+          -29.653733131837356,
+          -28.160794061648456
+        ],
+        "sent": "speed_brake_switch",
+        "callbacks": 1,
+        "requested": 0,
+        "tick_before": 12
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 2
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              -0.0,
+              -0.0,
+              -6.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 2
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              -0.0,
+              -0.0,
+              -6.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 0
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              6.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "1c258cd7ab79d6a7"
+    },
+    {
+      "control": "speed_brake_switch",
+      "start_cm": [
+        34.923699,
+        -24.014502,
+        -26.372207
+      ],
+      "end_cm": [
+        39.214633,
+        -31.099829,
+        -28.61945
+      ],
+      "ray": {
+        "hit": "/Engine/Maps/Entry.Entry:PersistentLevel.f5e_gear_flap_panel_node_16.StaticMeshComponent0",
+        "face": 746,
+        "impact_cm": [
+          38.328463352816705,
+          -29.6365567142033,
+          -28.155346242878053
+        ],
+        "sent": "speed_brake_switch",
+        "callbacks": 1,
+        "requested": 1,
+        "tick_before": 13
+      },
+      "before": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 0
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              6.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "queued": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 0
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              6.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "applied": {
+        "switches": {
+          "gear_handle": 0,
+          "flap_lever": 1,
+          "flap_thumb_switch": 1,
+          "speed_brake_switch": 1
+        },
+        "gear_down": 0,
+        "poses": {
+          "gear_handle": {
+            "local_cm": [
+              0.0,
+              -2.950001,
+              -0.399999
+            ],
+            "world_cm": [
+              71.449995,
+              -24.499999,
+              -22.899999
+            ],
+            "rpy_deg": [
+              -42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_lever": {
+            "local_cm": [
+              -4.950002,
+              6.800002,
+              -3.400001
+            ],
+            "world_cm": [
+              32.199997,
+              -40.450001,
+              -37.900001
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "flap_thumb_switch": {
+            "local_cm": [
+              2.200001,
+              0.5,
+              6.5
+            ],
+            "world_cm": [
+              38.499999,
+              -30.199999,
+              -30.200002
+            ],
+            "rpy_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "speed_brake_switch": {
+            "local_cm": [
+              0.400001,
+              0.400001,
+              8.53
+            ],
+            "world_cm": [
+              38.599998,
+              -31.999999,
+              -28.170002
+            ],
+            "rpy_deg": [
+              -0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hub_cm": [
+          66.875451,
+          -24.499999,
+          -21.143997
+        ],
+        "emissive_rgb": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "step_hash": "cfcd932f9cd8612e"
+    }
+  ],
+  "frames": {
+    "gear_handle_3": {
+      "file": "gear_handle_3.jpg",
+      "tick": 3,
+      "value": 0,
+      "eye_cm": [
+        51.402871,
+        -15.307276,
+        -20.463398
+      ],
+      "sha256": "a6388713fc27e5da4d312c0d6b6aef9aea2bb299e8c3583678001dd3d12bac5a"
+    },
+    "gear_handle_4": {
+      "file": "gear_handle_4.jpg",
+      "tick": 4,
+      "value": 1,
+      "eye_cm": [
+        51.402871,
+        -15.307276,
+        -20.463398
+      ],
+      "sha256": "0c424c7450858ecb39399fa0294c5402206f0a7deebdfb2b1096e41284f97b0b"
+    },
+    "gear_handle_5": {
+      "file": "gear_handle_5.jpg",
+      "tick": 5,
+      "value": 0,
+      "eye_cm": [
+        51.402871,
+        -15.307276,
+        -20.463398
+      ],
+      "sha256": "a6388713fc27e5da4d312c0d6b6aef9aea2bb299e8c3583678001dd3d12bac5a"
+    },
+    "flap_lever_5": {
+      "file": "flap_lever_5.jpg",
+      "tick": 5,
+      "value": 1,
+      "eye_cm": [
+        21.693267,
+        -32.395679,
+        -31.486035
+      ],
+      "sha256": "6eaeb493563bc239c76e5ea72aeed7538f1877cb298e2e50ae5950b0eda07b8c"
+    },
+    "flap_lever_6": {
+      "file": "flap_lever_6.jpg",
+      "tick": 6,
+      "value": 2,
+      "eye_cm": [
+        21.693267,
+        -32.395679,
+        -31.486035
+      ],
+      "sha256": "331b6ecd11a452a9e46b7247317a3eac17440e8f7604f09587264782db1d6a43"
+    },
+    "flap_lever_7": {
+      "file": "flap_lever_7.jpg",
+      "tick": 7,
+      "value": 0,
+      "eye_cm": [
+        21.693267,
+        -32.395679,
+        -31.486035
+      ],
+      "sha256": "0d082746468554b6c23c49bd0ae527a3b5845c367dede9b62423f8af3783f19d"
+    },
+    "flap_lever_8": {
+      "file": "flap_lever_8.jpg",
+      "tick": 8,
+      "value": 1,
+      "eye_cm": [
+        21.693267,
+        -32.395679,
+        -31.486035
+      ],
+      "sha256": "6eaeb493563bc239c76e5ea72aeed7538f1877cb298e2e50ae5950b0eda07b8c"
+    },
+    "flap_thumb_switch_8": {
+      "file": "flap_thumb_switch_8.jpg",
+      "tick": 8,
+      "value": 1,
+      "eye_cm": [
+        36.20722,
+        -22.961959,
+        -27.844573
+      ],
+      "sha256": "cbed348bdbcd739ec25ffbf923ff06e3c4993c17a315bf799987d86ba1cecfdd"
+    },
+    "flap_thumb_switch_9": {
+      "file": "flap_thumb_switch_9.jpg",
+      "tick": 9,
+      "value": 2,
+      "eye_cm": [
+        36.20722,
+        -22.961959,
+        -27.844573
+      ],
+      "sha256": "a45696a57d5c463cfa35d3b082bff984187fc6ea7d31c2b4fd9b893c3883b01c"
+    },
+    "flap_thumb_switch_10": {
+      "file": "flap_thumb_switch_10.jpg",
+      "tick": 10,
+      "value": 0,
+      "eye_cm": [
+        36.20722,
+        -22.961959,
+        -27.844573
+      ],
+      "sha256": "68ffeb66f447b505eb5d52c48913af890f8e041557f6aa3ff44eed7702eb9b49"
+    },
+    "flap_thumb_switch_11": {
+      "file": "flap_thumb_switch_11.jpg",
+      "tick": 11,
+      "value": 1,
+      "eye_cm": [
+        36.20722,
+        -22.961959,
+        -27.844573
+      ],
+      "sha256": "cbed348bdbcd739ec25ffbf923ff06e3c4993c17a315bf799987d86ba1cecfdd"
+    },
+    "speed_brake_switch_11": {
+      "file": "speed_brake_switch_11.jpg",
+      "tick": 11,
+      "value": 1,
+      "eye_cm": [
+        34.923699,
+        -24.014502,
+        -26.372207
+      ],
+      "sha256": "a9815b081a858b07324a9bf2b3c427d38ee0f09ea945ad53c48d8bae86b48a85"
+    },
+    "speed_brake_switch_12": {
+      "file": "speed_brake_switch_12.jpg",
+      "tick": 12,
+      "value": 2,
+      "eye_cm": [
+        34.923699,
+        -24.014502,
+        -26.372207
+      ],
+      "sha256": "9ea55b0ebf6d3233ce5774fb3c31322f08dca59b0ec6314d2bb9a4d76803b7dd"
+    },
+    "speed_brake_switch_13": {
+      "file": "speed_brake_switch_13.jpg",
+      "tick": 13,
+      "value": 0,
+      "eye_cm": [
+        34.923699,
+        -24.014502,
+        -26.372207
+      ],
+      "sha256": "1c26eb0aae61027b8e7805dc412d964a77ed6139098c7564e0fd9a9c856e0baa"
+    },
+    "speed_brake_switch_14": {
+      "file": "speed_brake_switch_14.jpg",
+      "tick": 14,
+      "value": 1,
+      "eye_cm": [
+        34.923699,
+        -24.014502,
+        -26.372207
+      ],
+      "sha256": "a9815b081a858b07324a9bf2b3c427d38ee0f09ea945ad53c48d8bae86b48a85"
+    }
+  },
+  "ffi_sha256": "72c77beccf1fea2ebf175ea68e998b8a6e998a2bda350e3e4336d856780e8b57",
+  "summary": {
+    "clicks": 11,
+    "misses": 1,
+    "premature_changes": 0,
+    "latency_steps": 1,
+    "meshes": 22,
+    "slots": 60,
+    "controls": 12,
+    "fields": 50,
+    "sound_profiles": 0,
+    "max_pivot_error_cm": 7.2e-07
+  }
+}

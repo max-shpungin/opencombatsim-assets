@@ -1,4 +1,4 @@
-// Required Notice: Copyright (c) 2026 Max Shpungin (https://github.com/max-shpungin/opencombatsim). Licensed under PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0) for noncommercial purposes; commercial use requires a separate written commercial license from Max Shpungin.
+// SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 //
 // Dual-Frustum Near-Cockpit Depth Pass Helper for OpenCombatSim Browser Prototyping (`P-00` / `P-01+`).
 // Renders a depth-cleared `[0.04 m .. 8.0 m]` cockpit pass directly over the `[2.5 m .. 46,000 m]`
