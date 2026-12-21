@@ -8,6 +8,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -178,6 +179,20 @@ class TestProduction(unittest.TestCase):
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             self.assertEqual(tool.main(), code, out.getvalue())
         return out.getvalue()
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows redirected CLI output")
+    def test_redirected_handoff_preserves_unicode(self):
+        self.git("init", "-b", "main")
+        note = "Monitor test ≈ 14% → verify in UE"
+        (self.root / "DECISIONS.md").write_text(note, encoding="utf-8")
+        (self.root / "queue.toml").write_text("tasks=[]", encoding="utf-8")
+        self.git("add", "DECISIONS.md", "queue.toml")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-m", "Fixture")
+        output = subprocess.check_output(
+            [sys.executable, str(Path(start.__file__).resolve()), "--repo", str(self.root), "--handoffs"],
+            env=dict(os.environ, PYTHONIOENCODING="cp1252"), cwd=self.root)
+        self.assertIn(note, output.decode("utf-8"))
 
     @patch.object(start, "resolve_ue5_root", return_value={"found": True})
     def test_local_claim_resume_finish_and_handoff(self, _):
