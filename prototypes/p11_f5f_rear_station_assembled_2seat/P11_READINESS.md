@@ -2,6 +2,8 @@
 
 **CONDITIONAL ACCEPTANCE WITH LISTED LIMITATIONS**
 
+**Open owner follow-up on `abaec65`** — [Remodel the joystick grip and buttons in both seats using the supplied OTTO B-8 photos and diagram](P11_REFINEMENT.md#otto-b-8-grip-remodel). The existing stick base is approved and stays unchanged.
+
 I recommend moving the two-seat asset into controlled UE integration. Keep final VR and training sign-off open. The independent reviewer cleared the night radio defect in the corrected GLB. Before shipping, confirm full-stick leg clearance, seated radio readability and motion in a tracked headset. Measure the powered rear view with live mirrors in the full scene. The pilot compass-light lever also points to the wrong label when powered. Correct it before evaluating switch operation for training.
 
 Across the [357 entries](P11_REFINEMENT.md), 316 are verified, 40 are deferred and physical headset testing is blocked. A verified measurement can still document a limitation. The earlier High items retained under the scope lock remain visible in the register. No Critical or High finding from the independent audit remains open.

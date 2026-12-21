@@ -1,5 +1,7 @@
 # P-11 | F-5F tandem cockpit refinement
 
+**Open after owner review of `abaec65`** — [Redo the OTTO B-8 grip and buttons in both seats](#otto-b-8-grip-remodel). The owner approved the stick base.
+
 **Earlier restart, 21 December 2026 at 00:21 UTC.** Verified all 116 entries and 67 pending paths in the [laptop restart checkpoint](_renders/checkpoint_P5_20261221_0005/RESUME.md). The 04:16 scope lock supersedes its test order and the later interrupted preview. The [paused snapshot](_renders/lock_20261221_0416/paused.json) identifies the exact source and GLB for the scope comparison.
 
 **Current work** — Pass 6 complete for the local asset. **Conditional acceptance with listed limitations.** See the [readiness report](P11_READINESS.md), [review packet](review_packet.html) and [receipt](RECEIPT.md). The independent reviewer closed 6.47. Of 357 entries, 316 are verified, 40 deferred, and 6.06 remains blocked on hardware. The next work belongs to the owner’s acceptance decision, tracked headset fit and OCS integration. No push or merge.
@@ -21,6 +23,19 @@ Figures 1-7 and 1-8 provide a separate scale check via the known radio bay. The 
 The owner’s Sven Zimmerman and Renato oblique photos confirm the stepped shoulders, inclined thumb shelf and lower port housing. The Standard F-5E image shows the separate return, diagonal break and lower pressing next to LG DOWN and the strut box behind. The F-2 panel and placement take precedence. [Pilot Center](https://eshop.pilotcenter.gr/product/f-5-freedom-fighter-replica-control-stick/?lang=en) shows a different grip with a pushbutton at the thumb. Only the general silhouette is comparable. Owner photos 25 and 28 share the same grip view.
 
 **Grip coverage, 20 Dec.** In addition to the seated and oblique views, the owner supplied Parra and Dermo cockpit photos, a loose grip and the paired OTTO B8 views. These show the undercut at the head, thin palm shelf, lower plunger and curved, full-depth trigger. The pilot and instructor use the F-2 variant in T.O. 1F-5E-34-1-1 Fig 1-28 and should retain the lower paddle shown in Dash-1 Fig 1-54. [Mason](https://www.masoncontrols.com/products/controls/cobra-and-b8-mc2-grip/) lists multiple switches and attachments. An [F-4EJ grip](https://www.military-spec-an.com/entry/JASDFF4EJControlgripused) provides a [trigger-face photograph](https://cdn-ak.f.st-hatena.com/images/fotolife/a/akmuzifal6489/20210909/20210909083316.jpg) and [section detail](https://cdn-ak.f.st-hatena.com/images/fotolife/a/akmuzifal6489/20210909/20210909083319.jpg) for shared shape only. Excluded the [surplus RAM gallery](https://www.ebay.com/itm/286859701655) as an F-2 template after inspection of all five photographs showed extra controls and another shell. No complete, identified F-2 photo rotation or dimensioned undercut was found. See `_renders/p4_grip_coverage14.png` and `_renders/p4_grip_shape13.png`.
+
+## OTTO B-8 grip remodel
+
+**OPEN · Owner review, 21 December 2026 · P-11 receipt `abaec65` · Both seats**
+
+Redo the joystick handle and its controls using the **OTTO B-8** as the visual reference. The owner accepted the existing base. Keep the base, boot, shaft, pivot and installed position unchanged. This follow-up supersedes the grip’s visual sign-off in 4.136 and includes the upper shoulder in 6.21. Leave the separate installation and receiver studies in 6.19–6.20 deferred.
+
+Use all six owner photos and the OTTO exploded diagram supplied together with this request. These links point to local, untracked study copies.
+
+- Compare the curved handle, finger grooves, head profile and palm shelf against the [OTTO pair](_renders/owner_refs/abaec65/otto-b8/04-otto-b8-pair.png), [thumb side](_renders/owner_refs/abaec65/otto-b8/05-thumb-side.png) and [palm side](_renders/owner_refs/abaec65/otto-b8/06-palm-side.png).
+- Check the trim hat, red button spacing, moulded switch housings, trigger and textured inserts against the [control-side close-up](_renders/owner_refs/abaec65/otto-b8/01-control-side.png), [worn grip](_renders/owner_refs/abaec65/otto-b8/02-worn-grip.png), [trigger profile](_renders/owner_refs/abaec65/otto-b8/03-trigger-profile.png) and [11-00751 Diagram.pdf](_renders/owner_refs/abaec65/otto-b8/11-00751%20Diagram.pdf). The diagram shows how the parts fit together. Preserve the F-5F control functions where switch options differ.
+
+Before closing, compare close-ups at the same angles as the photos, then verify the silhouette and button placement from both seats. Check that the controls still move correctly.
 
 ## Scope and operating instructions
 
