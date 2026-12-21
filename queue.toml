@@ -190,7 +190,7 @@ deliverables = ["f5f_2seat.glb (<=250k tris, <=320 prims, <=24 mats, 1 shared la
 acceptance_criteria = ["ocs-runner check-asset passes with quality_tier = hero_cockpit and 0 opaque doubleSided violations", "Preserves OCS_HUD, Seat 0/1 controls, and all required ocs_control_id bindings", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE.", "Compare both grips with all six local owner photos and exploded drawing. Check control travel and preserve every existing binding. Inspect both eyes against P-11 limitations."]
 ref_packs = ["f5e_f2_full_cockpit_2seat"]
 owner_study = "prototypes/p11_f5f_rear_station_assembled_2seat/_renders/owner_refs/abaec65/otto-b8"
-decisions = ["B01", "B02"]
+decisions = ["B01", "B02", "B05"]
 
 [[tasks]]
 id = "P-12c"

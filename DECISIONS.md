@@ -10,6 +10,15 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 | B02 | OPEN | Gemini with Astra evidence | Prove the BC7/BC5 KTX2 path, texture sharing and file accounting in UE. One raw 4K BC7 full mip chain is about 21.33 MiB before any geometry, beyond the current 20 MiB GLB ceiling. Separately check the self-contained packet limit. Settle external map handling and portability evidence before a conflict blocks delivery. |
 | B03 | OPEN | Gemini | Confirm the exact operator/year and variant roster, including the old nine rotorcraft packs versus eight named families, approximately 18 landmarks and hazards, and the infantry 1200/400/120 targets within the four-level crew tier. Preserve all named variants. Source expansion is required before production of families without packs. |
 | B04 | OPEN | Gemini | Confirm Track A consumers and timing for the early UE prototypes, the P-20 exterior and P-50 cockpit. Update Track A pointers to the expanded queue. P-15 uses disclosed representatives. P-17 repeats the benchmark with production assets. |
+| B05 | OPEN | Gemini with Astra review | Give the 1986 F-5E/F optical sight and radar scope equal priority. Investigate LCOS, DG, DM and A/G with manual pipper depression. Verify the exact nomenclature, equipment, available modes and seat differences against applicable primary sources. See the display request below. |
+
+## B05 · F-5E/F display request
+
+Gemini, return a cited table per aircraft and applicable seat showing what appears in each sight and radar mode, what changes when the mode or input changes, and what disappears when power or valid data is lost. Include the radar scope's scale, sweep, cursor, returns and acquisition or tracking indications where supported. Distinguish permanent markings from live symbols. Identify which states Rust already exposes, which are missing and how UE receives them. Flag uncertain or conflicting evidence by figure and revision.
+
+Max's Wilytigers example shows a central dot, a graduated ring, a changing thick arc and a separate diamond in the last two frames. Verify each feature and its meaning independently. The example is a study lead only. Do not copy its artwork or assume its colors, labels, values or behavior are authoritative. The P-11 static sample is also provisional.
+
+Astra will compare reproducible, labeled test states in Unreal against the approved table. Check angular placement and head movement through the combiner separately from the glass-bound radar presentation. Keep live integration open until demonstrated with Rust-driven states.
 
 ## How agents exchange information
 

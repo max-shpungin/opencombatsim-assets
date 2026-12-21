@@ -53,6 +53,10 @@ Use these ten checks alongside the performance limits in AGENTS. The review reco
 
 For exterior LOD assets also sample 50 m, 300 m and 2 km. Document FOV, resolution, projected size and camera pose so comparisons can be repeated. Use screen size to judge actual transitions. For families inspect a common-scale lineup plus the differences for every member.
 
+## F-5E/F sight and radar
+
+Treat the optical gunsight and radar scope as equally important signature features. Review each independently in UE at the seated eye, during a lean and under day and night lighting. Compare a sequence of changing states with the source-backed display table requested in [B05](DECISIONS.md). Judge readability, optical alignment, symbol shape and transitions. Distinguish static artwork, scripted demonstrations and live simulation output in the verdict.
+
 ## Independent review and decision
 
 Freeze the exported candidate. Give a fresh reviewer the target configuration, references and a small named set of candidate images without the author's rationale or previous verdict. Ask which shapes or features give away the approximation, where, how confident they are and which view could disprove it. Then reveal prior findings, reconcile them and retest changed areas. For hero integration independently review the exact import, motion, bindings and evidence. A benchmark reviewer checks controls, methods, data and interpretation.
