@@ -11,6 +11,13 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 | B03 | OPEN | Gemini | Confirm the exact operator/year and variant roster, including the old nine rotorcraft packs versus eight named families, approximately 18 landmarks and hazards, and the infantry 1200/400/120 targets within the four-level crew tier. Preserve all named variants. Source expansion is required before production of families without packs. |
 | B04 | OPEN | Gemini | Confirm Track A consumers and timing for the early UE prototypes, the P-20 exterior and P-50 cockpit. Update Track A pointers to the expanded queue. P-15 uses disclosed representatives. P-17 repeats the benchmark with production assets. |
 | B05 | OPEN | Gemini with Astra review | Give the 1986 F-5E/F optical sight and radar scope equal priority. Investigate LCOS, DG, DM and A/G with manual pipper depression. Verify the exact nomenclature, equipment, available modes and seat differences against applicable primary sources. See the display request below. |
+| B06 | OPEN | Gemini with Astra evidence | Make monitor flight in the 3D cockpit a first-class mode alongside VR. Define a usable default without head tracking, view controls and independent monitor acceptance. Use the F-5 radar hood as the first visibility test. |
+
+## B06 · Monitor play and cockpit visibility
+
+Gemini, identify the Track A owner and milestone for the flight camera and input bindings. Cover adjustable field of view and seated eye offset, free look, zoom, recenter, optional head tracking and a bindable hold-to-focus view that restores the previous view on release. Confirm how the sight stays aligned when the eye translates and how cockpit picking follows the active view. Keep aircraft state and displayed information identical across modes.
+
+Astra will measure the default single-eye view and a plausible leaned view in P-UE1, with the original radar hood. Report lost display area separately from unreadable markings. Suggest seat-relative positions for each cockpit. A different simulator's reported hood angle is an unverified design idea, not evidence of the F-5 installation. Consider a reversible monitor-only visual aid only if camera-based options fail, subject to Max's approval.
 
 ## B05 · F-5E/F display request
 

@@ -157,6 +157,7 @@ profile = "experiment"
 asset_class = "prop"
 quality_tier = "ue5_inspection"
 report = "baseline.json"
+decisions = ["B01", "B02", "B05", "B06"]
 max_passes = 3
 depends_on_proto = ["P-11", "P-12a", "P-12b"]
 requires_asset_manifest = false
@@ -166,7 +167,7 @@ ue5_scope = "interchange_python_only"
 summary = "Establish a reusable offscreen Unreal inspection run before changing any F-5 art. Use the existing P-11 cockpit and P-12a/b exterior kits as read-only fixtures."
 signature = "Recreate pilot and instructor views, close hardware and exterior angles in neutral and operational light. Separate import defects from lighting and geometry."
 deliverables = ["Reusable UE inspection command under prototypes/ue5_harness, reproducible camera and lighting settings, captures and baseline.json.", "Report whole-file and per-seat geometry, movable bindings, material counts and measured draws separately. Test a clean-room BC7/BC5 KTX2 sample through import and account for the 20 MiB limits."]
-acceptance_criteria = ["Repeat a capture from a clean import with the same source hash and camera. Report scale, shading, controls and any unsupported texture path.", "Explain whether the existing control representation can meet P-11b. Record a recommendation for Track A. A measured incompatibility is a valid result. No runtime or headset claim."]
+acceptance_criteria = ["Repeat a capture from a clean import with the same source hash and camera. Report scale, shading, controls and any unsupported texture path.", "Compare single-camera forward and leaned monitor views in both P-11 seats per B06. Record radar edge visibility, legibility and sight alignment with the original hood. Separate camera evidence from live avionics, input or headset claims.", "Explain whether the existing control representation can meet P-11b. Record a recommendation for Track A. A measured incompatibility is a valid result. No runtime or headset claim."]
 ref_packs = ["f5e_f2_full_cockpit_2seat", "f5e_f2_exterior_stores"]
 
 [[tasks]]
@@ -190,7 +191,7 @@ deliverables = ["f5f_2seat.glb (<=250k tris, <=320 prims, <=24 mats, 1 shared la
 acceptance_criteria = ["ocs-runner check-asset passes with quality_tier = hero_cockpit and 0 opaque doubleSided violations", "Preserves OCS_HUD, Seat 0/1 controls, and all required ocs_control_id bindings", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE.", "Compare both grips with all six local owner photos and exploded drawing. Check control travel and preserve every existing binding. Inspect both eyes against P-11 limitations."]
 ref_packs = ["f5e_f2_full_cockpit_2seat"]
 owner_study = "prototypes/p11_f5f_rear_station_assembled_2seat/_renders/owner_refs/abaec65/otto-b8"
-decisions = ["B01", "B02", "B05"]
+decisions = ["B01", "B02", "B05", "B06"]
 
 [[tasks]]
 id = "P-12c"
