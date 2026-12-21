@@ -55,11 +55,11 @@ For exterior LOD assets also sample 50 m, 300 m and 2 km. Document FOV, resoluti
 
 ## Monitor and VR acceptance
 
-The same 3D cockpit must support monitor flight without a headset or head tracker. Check monitor and VR separately. Use a single camera for monitor tests. Combining what is visible to two eyes can hide a monitor obstruction. Use a normal forward view that preserves the runway, sight and primary instrument scan. All required instruments, annunciators and controls must be readable and operable through ordinary view controls. They need not all fit in the forward frame.
+The same 3D cockpit must support monitor flight without a headset or head tracker. Check monitor and VR separately. In one uncropped normal flight frame at native display size, verify that a player can read the radar picture and scale, see the sight, scan primary flight instruments and critical warnings, and maintain a useful forward view of the horizon or runway and surrounding cockpit. Apply this to equipment fitted at each seat. A wide FOV that makes the instruments illegible fails. Needing a camera move, zoom, lean or overlay for that scan also fails. Free look and close inspection remain appropriate for secondary controls and fine print.
 
 For the F-5E and each F-5F station, check the available equipment at 1080p and 1440p in 16:9 and a representative ultrawide view. Record resolution, FOV, eye position and actual render scale. Check daylight and night contrast, including unfamiliar readings. Confirm selectable controls remain accessible after moving the camera. Test transitions and return to the prior pose and zoom once the runtime bindings exist. Keep a proposed view preset distinct from a working player control.
 
-For the radar, inspect the active area, edge marks, scale and adjacent knobs from the normal eye and an aligned, physically plausible lean. Compare against an unobstructed diagnostic view. Flag any hidden usable region and distinguish it from the natural bezel mask. Zoom tests readability. Eye translation tests obstruction. Preserve the source geometry and retest sight alignment and outside visibility before recommending a default. See B06.
+For the radar, test the center and edges of the usable area with clearly labeled test marks and an unfamiliar scale setting. Record missing marks separately from unreadable ones. Use a lean or close-up only to diagnose obstruction versus resolution. Compare potential fixes in the full forward frame and retain the original geometry as the baseline. See B06.
 
 ## F-5E/F sight and radar
 

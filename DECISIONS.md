@@ -15,7 +15,9 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 
 ## B06 · Monitor play and cockpit visibility
 
-Gemini, identify the Track A owner and milestone for the flight camera and input bindings. Cover adjustable field of view and seated eye offset, free look, zoom, recenter, optional head tracking and a bindable hold-to-focus view that restores the previous view on release. Confirm how the sight stays aligned when the eye translates and how cockpit picking follows the active view. Keep aircraft state and displayed information identical across modes.
+Max requires one continuous normal flight view. The player must be able to glance between the radar, gunsight, primary flight instruments, critical warnings and the outside scene while retaining the surrounding cockpit. No camera change, head tracking, lean, zoom or pop-out may be necessary for that scan. A dedicated radar view cannot satisfy B06.
+
+Gemini, identify the Track A owner and milestone for the flight camera and input bindings. Cover adjustable field of view and seated eye offset, free look, zoom, recenter and optional head tracking. Confirm sight alignment and cockpit picking. Keep aircraft state and displayed information identical across modes. Close inspection is optional for fine detail.
 
 Astra will measure the default single-eye view and a plausible leaned view in P-UE1, with the original radar hood. Report lost display area separately from unreadable markings. Suggest seat-relative positions for each cockpit. A different simulator's reported hood angle is an unverified design idea, not evidence of the F-5 installation. Consider a reversible monitor-only visual aid only if camera-based options fail, subject to Max's approval.
 
