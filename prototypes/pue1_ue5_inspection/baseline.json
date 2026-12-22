@@ -1,0 +1,3010 @@
+{
+  "inputs": {
+    "p11": {
+      "path": "prototypes/p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb",
+      "bytes": 14415124,
+      "sha256": "8a5af764269d8dbd1db22a9c2d42e30318c67389ef43a770401a93007789d23c"
+    },
+    "p12a": {
+      "path": "prototypes/p12a_f5e_hero_fuselage_empennage/f5e_hero_fuselage.glb",
+      "bytes": 7636328,
+      "sha256": "4b6bcc561134f29d54e78f41ab0074a3854bfe47ece607f560ad6486e664999f"
+    },
+    "p12b": {
+      "path": "prototypes/p12b_f5e_hero_wings_gear_stores/f5e_hero_wings_gear_stores.glb",
+      "bytes": 7818324,
+      "sha256": "abefde22e846407abd9a0815b306106e814c09d7a48beb45e5e0842e54871333"
+    },
+    "track_a": {
+      "path": "../ocs-local/docs/TRACK_B_REPLIES.md",
+      "sha256": "1354a57bbe452823646aefcd55ff875955840be7ed3de875d9f62f30a3790168",
+      "note": "Working copy at inspection. Last file commit f5bf82b. B05 ratified table, Code [2]."
+    }
+  },
+  "settings": {
+    "engine": "5.9.0-61469031+++UE5+Release-5.9",
+    "repeat_pngs": 44,
+    "states": {
+      "day": {
+        "state": 1,
+        "scale": 20,
+        "airspeed_kt": 367,
+        "rpm_left_pct": 83,
+        "emitting": {
+          "rear_aoa_onspeed_lamp": 1.65,
+          "rear_fcs_lamp": 1.65,
+          "rear_fire_l_lamp": 1.65,
+          "rear_master_caution_btn": 1.65,
+          "rear_radar_scale_20_lamp": 1.65,
+          "aoa_onspeed_lamp": 1.65,
+          "fcr_lamp": 1.65,
+          "fire_warning_l_lamp": 1.65,
+          "master_caution_btn": 1.65,
+          "radar_scale_20_lamp": 1.65
+        }
+      },
+      "night": {
+        "state": 1,
+        "scale": 5,
+        "airspeed_kt": 283,
+        "rpm_left_pct": 76,
+        "emitting": {
+          "rear_aoa_onspeed_lamp": 0.3465,
+          "rear_fcs_lamp": 0.3465,
+          "rear_fire_l_lamp": 0.3465,
+          "rear_master_caution_btn": 0.3465,
+          "rear_radar_scale_5_lamp": 0.3465,
+          "aoa_onspeed_lamp": 0.3465,
+          "fcr_lamp": 0.3465,
+          "fire_warning_l_lamp": 0.3465,
+          "master_caution_btn": 0.3465,
+          "radar_scale_5_lamp": 0.3465
+        }
+      },
+      "track": {
+        "state": 2,
+        "scale": 10,
+        "airspeed_kt": 367,
+        "rpm_left_pct": 83,
+        "emitting": {
+          "rear_aoa_onspeed_lamp": 1.65,
+          "rear_fcs_lamp": 1.65,
+          "rear_fire_l_lamp": 1.65,
+          "rear_master_caution_btn": 1.65,
+          "rear_radar_in_range_lamp": 1.65,
+          "rear_radar_lock_on_lamp": 1.65,
+          "rear_radar_scale_10_lamp": 1.65,
+          "aoa_onspeed_lamp": 1.65,
+          "fcr_lamp": 1.65,
+          "fire_warning_l_lamp": 1.65,
+          "master_caution_btn": 1.65,
+          "radar_in_range_lamp": 1.65,
+          "radar_lock_on_lamp": 1.65,
+          "radar_scale_10_lamp": 1.65
+        }
+      },
+      "manual": {
+        "state": 3,
+        "scale": 40,
+        "airspeed_kt": 283,
+        "rpm_left_pct": 76,
+        "emitting": {
+          "rear_aoa_onspeed_lamp": 1.65,
+          "rear_fire_l_lamp": 1.65,
+          "rear_manual_lamp": 1.65,
+          "rear_master_caution_btn": 1.65,
+          "rear_radar_scale_40_lamp": 1.65,
+          "aoa_onspeed_lamp": 1.65,
+          "fcr_lamp": 1.65,
+          "fire_warning_l_lamp": 1.65,
+          "master_caution_btn": 1.65,
+          "radar_scale_40_lamp": 1.65
+        }
+      },
+      "dark": {
+        "state": 0,
+        "scale": 0,
+        "airspeed_kt": null,
+        "rpm_left_pct": null,
+        "emitting": {}
+      },
+      "A": {
+        "state": 1,
+        "scale": 10,
+        "airspeed_kt": 236,
+        "rpm_left_pct": 64,
+        "emitting": {
+          "rear_aoa_onspeed_lamp": 1.65,
+          "rear_fcs_lamp": 1.65,
+          "rear_fire_r_lamp": 1.65,
+          "rear_master_caution_btn": 1.65,
+          "rear_radar_scale_10_lamp": 1.65,
+          "aoa_onspeed_lamp": 1.65,
+          "fcr_lamp": 1.65,
+          "fire_warning_r_lamp": 1.65,
+          "master_caution_btn": 1.65,
+          "radar_scale_10_lamp": 1.65
+        }
+      },
+      "B": {
+        "state": 1,
+        "scale": 5,
+        "airspeed_kt": 417,
+        "rpm_left_pct": 88,
+        "emitting": {
+          "rear_aoa_onspeed_lamp": 0.3465,
+          "rear_fcs_lamp": 0.3465,
+          "rear_fire_r_lamp": 0.3465,
+          "rear_master_caution_btn": 0.3465,
+          "rear_radar_scale_5_lamp": 0.3465,
+          "aoa_onspeed_lamp": 0.3465,
+          "fcr_lamp": 0.3465,
+          "fire_warning_r_lamp": 0.3465,
+          "master_caution_btn": 0.3465,
+          "radar_scale_5_lamp": 0.3465
+        }
+      },
+      "C": {
+        "state": 1,
+        "scale": 20,
+        "airspeed_kt": 321,
+        "rpm_left_pct": 70,
+        "emitting": {
+          "rear_aoa_onspeed_lamp": 0.3465,
+          "rear_fcs_lamp": 0.3465,
+          "rear_master_caution_btn": 0.3465,
+          "rear_radar_scale_20_lamp": 0.3465,
+          "aoa_onspeed_lamp": 0.3465,
+          "fcr_lamp": 0.3465,
+          "master_caution_btn": 0.3465,
+          "radar_scale_20_lamp": 0.3465
+        }
+      }
+    },
+    "rerun": [
+      "python -B prototypes/ue5_harness/inspect_f5.py",
+      "python -B prototypes/ue5_harness/reduce_f5.py prototypes/pue1_ue5_inspection/_renders/<printed-run-directory-name>"
+    ],
+    "acquisition": {
+      "main": "UE1ee7f0ecf3",
+      "paired_timing": "UE1c189c5aae",
+      "rear_clearance": "UE169ced5bb6",
+      "scope": "Content-only Interchange Python in fresh editor processes and import packages. Repeat and measure have identical bounds, camera settings, stimuli and all 44 common PNGs byte for byte. The rear clearance follow-up changes one pose and the display inputs. Intermediate files are local only."
+    },
+    "hardware": "Windows 11 26H2 26300.10251, Ryzen 7 9800X3D, RTX 5090, NVIDIA 616.92",
+    "renderer": "UnrealEditor-Cmd -RenderOffscreen -NoTextureStreaming, D3D12 PCD3D_SM5, non-Nanite LOD0, full UV and tangent precision, MikkTSpace, authored normals. SceneCapture2D final LDR RGBA8, gamma 2.2, manual bias +1, toe 0.15, AA method 1. No bloom or motion blur.",
+    "units": "Eye and offset in mm right, forward, up. UE XYZ cm = 100 * (-glTF Z, glTF X, glTF Y) after root yaw +90. Pitch positive up. Yaw positive right. Angles in degrees. HFOV expands with aspect. Seat null means exterior, offset is world position.",
+    "render_scale": 1.0,
+    "scale_check": "100 percent requested, dynamic resolution disabled. Native target width and height checked again against every exported IHDR. No resampling or cropping.",
+    "lights": "Directions toward source in right/forward/up. (-460,320,840) 2.4 lux warm key, (450,-850,330) 1.0 cool fill, (-400,-350,-650) 0.55 cool bounce. Multipliers 1 neutral/day, 2.2 sun, 0.095 night. Exterior casts key shadows on z=0. Cockpit shadow-free diagnostic fill, procedural 60 m wide runway starts 1000 m forward, 60 m below, with analytic paint. SkyAtmosphere and ground to 12 km. No terrain simulation.",
+    "scope": "The P-11 tandem F-5F and P-12a/b E kits are separate fixtures. Historical powered driver absent. Reused audit and convex mirror rig. Added transient graph, lamp and hand stimuli only. No exterior nose or crew in cockpit frames. No live module, packaged executable, interaction, tracking or physical VR test.",
+    "other_poses": {
+      "quarter_neutral": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -10500,
+          12800,
+          4400
+        ],
+        "offset_rfu_mm": [
+          -10500,
+          12800,
+          4400
+        ],
+        "pitch": -9.0,
+        "yaw": 140.64,
+        "hfov": 52.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "side_neutral": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -21000,
+          0,
+          2100
+        ],
+        "offset_rfu_mm": [
+          -21000,
+          0,
+          2100
+        ],
+        "pitch": 0.0,
+        "yaw": 90.0,
+        "hfov": 45.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "quarter_sun": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -10500,
+          12800,
+          4400
+        ],
+        "offset_rfu_mm": [
+          -10500,
+          12800,
+          4400
+        ],
+        "pitch": -9.0,
+        "yaw": 140.64,
+        "hfov": 52.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 2.2
+      },
+      "side_sun": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -21000,
+          0,
+          2100
+        ],
+        "offset_rfu_mm": [
+          -21000,
+          0,
+          2100
+        ],
+        "pitch": 0.0,
+        "yaw": 90.0,
+        "hfov": 45.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 2.2
+      },
+      "static0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "static1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "track0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "track1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "track0_scope": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          16,
+          160,
+          -95
+        ],
+        "offset_rfu_mm": [
+          16,
+          160,
+          -95
+        ],
+        "pitch": -24,
+        "yaw": 0.0,
+        "hfov": 35.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "track1_scope": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          80,
+          -1340,
+          75
+        ],
+        "offset_rfu_mm": [
+          80,
+          90,
+          -55
+        ],
+        "pitch": -24,
+        "yaw": 0.0,
+        "hfov": 35.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "manual0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "manual1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "dark0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "dark1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "s0_normal": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "s0_console": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -52,
+        "yaw": -51,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "s1_normal": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "s1_console": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -52,
+        "yaw": -51,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      }
+    },
+    "cost_protocol": "s0 pilot, s1 instructor. Each uses the same day state and design eye as the corresponding normal capture. Fixed and culled freeze one update. Culled masks only the opposite station's explicitly tagged mesh controls and instruments from the eye. Base hides cockpit mesh components. Live calls the mirror update before every eye. Mirror helper retains historical 1.5 aspect frustum test and may conservatively update off-frame surfaces. Counts measure submitted work.",
+    "cost_units": "Each CSV statistic is [median,min,max] over middle 32 of 48 whole editor frames following 24 warm-ups per condition. GPUTime and FrameTime in ms. Draw dumps acquired separately, counting positive VisibleInstances on SM_ rows per pass. BasePass and translucent triangles are submitted geometry, not pixel coverage or unique primitives across all passes.",
+    "timing_control": "Second session measured 10 fixed/live/live/fixed blocks without editor ticks within each view. First two blocks discarded. 16 observations per condition include Python updates and synchronous one-pixel fence. Deltas are differences of medians. Console controls have zero active captures yet nonzero dispatch overhead. Variable frame pacing prohibits an FPS estimate.",
+    "reviewed_files": {
+      "dark0.png": "f908db965cd8ea66a58e1078ca9e14cfef50494360c910799b1f320dbc1f5f68",
+      "day0_2560.png": "3cc290a5ceff6b80ce94fd1a1569e2ac24d6f75a4074b4a04999fd7515a52da5",
+      "day0_3440.png": "3f20de5ec07bd66dcb003d45977473c56c7b33a06cf50bbdc43a1f989f2a8cb3",
+      "day0_limit.png": "a0b3cf91112e5b5b5ed201918ccd753762fc727aa9a4c04dbdfe26ad6bfb7cd9",
+      "night0_1920.png": "b118a299ec0efa0ab4362e2cc527e5f85df959c6b3be220b478ab3a670015db6",
+      "night0_2560.png": "74c9a3eae7f72b0e12a5caf845cec72769b0a1fa9374384726505c27a6ae49d7",
+      "night0_3440.png": "3529869f1242b5d7bf046ed450bd6e1a60e1fee4c4b7c576a402ecf51145e681",
+      "quarter_neutral.png": "05a818870fc4318c4918842e707d490673e23001dd3e1ae776f1b0b66c081274",
+      "quarter_sun.png": "3df5a5257dfc9d939611dd8f0f94e5193f976c3f6857a7137682cd66b39a1150",
+      "s0_console_fixed.png": "4f51d5b2630360f06cc9ec965f94938ee2f15ec16fc6c8d52748fdd85fb8782c",
+      "s1_console_fixed.png": "76290fb648d9965880b9158124b72668c8ae934c7435e233372dfe8d53f095dc",
+      "s1_normal_culled.png": "710fa2a5454e76be134507854ec63553fdd622f64d339a4b8690cb8b506c627a",
+      "s1_normal_fixed.png": "cc5f62b4c87e276df9d4d366e691e958b9bb4d7645c30fd2fed9c8abd310cf2d",
+      "side_neutral.png": "bdae0f731491666f8d34ad3e430658d2f391b1a8e2fcabd3717f5d95c9a2e3d6",
+      "static0.png": "65e3a23ec2572fbed791af0c5627bc154a3e56d9ace0cb5b5706260a55201e52",
+      "static1.png": "5bf4494fc58cfc6b2b54a4a58247cf87f95e6dfca7f0683b773e1e026949e16c",
+      "station_A_1920.png": "c2b189aa3915e3db447f8d3d5b42c45321cc9e208fd75b56aee7d5383932c780",
+      "station_A_2560.png": "9d48d7f1551267efc06cfa4af26757462119091d9bbc9a71d2d831d14d36430e",
+      "station_A_3440.png": "0e00c3f34c4050c1bb56303fe19696c97c166e2a051d50060b3df288ac97a244",
+      "station_B_1920.png": "df55dc17c7fa4a5e568e7d4f7afdfae24726ad15fac46aed3979a5da77abab0f",
+      "station_B_2560.png": "e26d25bf45204eba695d951f48491cd993eba239098298db7d1cd9bc1dac96e2",
+      "station_B_3440.png": "acbf255cb9ca014d647ee6da8ab65672c3e40f82d4c4991201dbf4bacd3a7245",
+      "station_C_1920.png": "ee18fb999b060a9c6a6deed122848eca47572508ce67cc1784ffb608b2f7dec7",
+      "track0.png": "e6f924cdd719420e80df298339ec2189304c3136643ca3a6a993cdcd25dfbc27",
+      "ue5.png": "59133b416d0454a9e308cdb78e01a4e8b441c5fe846dc9e31014216aac28a265"
+    },
+    "naming": "ue5.png = day0_1920. Cost names ending in _fixed or _culled use the corresponding s0/s1 pose. Other evidence filenames equal capture keys. Full local sweeps are regenerable."
+  },
+  "measurements": {
+    "geometry": {
+      "p11": {
+        "triangles": 247711,
+        "primitive_uses": 988,
+        "materials": 185,
+        "images": 24,
+        "nodes": 703,
+        "ue": {
+          "meshes": 666,
+          "bounds_cm": [
+            -228.569907,
+            -46.250004,
+            -87.600006,
+            135.800003,
+            46.250004,
+            34.200003
+          ],
+          "gear": {}
+        },
+        "bounds_error_cm": 1.5e-06,
+        "controls": [
+          {
+            "seat": 0,
+            "bindings": 267,
+            "direct_mesh": 251,
+            "lamp_mesh": 43,
+            "nonlamp_mesh": 208,
+            "needles": 30
+          },
+          {
+            "seat": 1,
+            "bindings": 189,
+            "direct_mesh": 174,
+            "lamp_mesh": 53,
+            "nonlamp_mesh": 121,
+            "needles": 29
+          }
+        ],
+        "translation_error_cm": 8.076294880298582e-07,
+        "eyes_cm": {
+          "Shell_Front": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Shell_Rear": [
+            -142.999995,
+            0.0,
+            13.0
+          ]
+        },
+        "displays": [
+          "OCS_HUD"
+        ],
+        "sidedness_mismatches": 0
+      },
+      "p12a": {
+        "triangles": 62721,
+        "primitive_uses": 34,
+        "materials": 19,
+        "images": 5,
+        "nodes": 12,
+        "ue": {
+          "meshes": 9,
+          "bounds_cm": [
+            -734.049988,
+            -215.5,
+            83.300003,
+            734.049988,
+            215.5,
+            406.400024
+          ],
+          "gear": {}
+        },
+        "bounds_error_cm": 1.1e-05
+      },
+      "p12b": {
+        "triangles": 69864,
+        "primitive_uses": 106,
+        "materials": 4,
+        "images": 7,
+        "nodes": 98,
+        "ue": {
+          "meshes": 97,
+          "bounds_cm": [
+            -734.029484,
+            -406.400013,
+            -2e-06,
+            439.34201,
+            406.400013,
+            188.061859
+          ],
+          "gear": {
+            "LandingGear_Main_L": [
+              -234.949994,
+              -199.054994,
+              1e-06,
+              -176.950002,
+              -155.137098,
+              130.562901
+            ],
+            "LandingGear_Main_R": [
+              -234.949994,
+              155.137098,
+              1e-06,
+              -176.950002,
+              199.054994,
+              130.562901
+            ],
+            "LandingGear_Nose": [
+              289.15,
+              -11.0,
+              -2e-06,
+              330.149984,
+              11.0,
+              125.800002
+            ]
+          }
+        },
+        "bounds_error_cm": 1.19e-05
+      },
+      "assessment": "All 456 unique logical bindings reconciled on both imports. 425 direct control meshes, 31 indirect nodes. Even omitting 96 direct lamp meshes, 329 controls plus 59 separately driven hands exceed 320 at one primitive each. 247711 triangles exceed the 90 percent warning threshold. No limit change."
+    },
+    "seat_cost": {
+      "s0_normal": {
+        "base": {
+          "RHI/DrawCalls": [
+            129.0,
+            129.0,
+            129.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            2082.0,
+            2082.0,
+            2082.0
+          ],
+          "GPUTime": [
+            0.71745,
+            0.692,
+            0.9858
+          ],
+          "FrameTime": [
+            15.58015,
+            14.9911,
+            16.1358
+          ],
+          "visible_rows": {},
+          "basepass_triangles": 0,
+          "translucent_triangles": 0
+        },
+        "fixed": {
+          "RHI/DrawCalls": [
+            1433.0,
+            1433.0,
+            1433.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            330248.0,
+            330248.0,
+            330248.0
+          ],
+          "GPUTime": [
+            1.57955,
+            1.4577,
+            2.4036
+          ],
+          "FrameTime": [
+            15.57175,
+            15.0274,
+            16.5986
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 343,
+            "BasePass": 358,
+            "DepthPass": 358,
+            "TranslucencyAll": 11
+          },
+          "basepass_triangles": 107177,
+          "translucent_triangles": 4357
+        },
+        "live": {
+          "RHI/DrawCalls": [
+            3104.0,
+            3104.0,
+            3104.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            1416539.0,
+            1416539.0,
+            1416539.0
+          ],
+          "GPUTime": [
+            1.7397,
+            1.7231,
+            1.7817
+          ],
+          "FrameTime": [
+            8.33365,
+            8.2937,
+            8.3724
+          ],
+          "vs_fixed_RGB": {
+            "max": 61,
+            "over8": 1895,
+            "over60": 1,
+            "bbox60": [
+              1012,
+              808,
+              1012,
+              808
+            ]
+          }
+        },
+        "culled": {
+          "RHI/DrawCalls": [
+            1433.0,
+            1433.0,
+            1433.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            330248.0,
+            330248.0,
+            330248.0
+          ],
+          "GPUTime": [
+            0.91455,
+            0.9035,
+            0.9556
+          ],
+          "FrameTime": [
+            15.58825,
+            14.9843,
+            16.5243
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 343,
+            "BasePass": 358,
+            "DepthPass": 358,
+            "TranslucencyAll": 11
+          },
+          "basepass_triangles": 107177,
+          "translucent_triangles": 4357,
+          "vs_fixed_RGB": {
+            "max": 53,
+            "over8": 1873,
+            "over60": 0,
+            "bbox60": null
+          }
+        },
+        "masked_components": 253
+      },
+      "s0_console": {
+        "base": {
+          "RHI/DrawCalls": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            2070.0,
+            2070.0,
+            2070.0
+          ],
+          "GPUTime": [
+            0.60005,
+            0.582,
+            0.6287
+          ],
+          "FrameTime": [
+            15.51755,
+            14.9728,
+            16.1111
+          ],
+          "visible_rows": {},
+          "basepass_triangles": 0,
+          "translucent_triangles": 0
+        },
+        "fixed": {
+          "RHI/DrawCalls": [
+            978.0,
+            978.0,
+            978.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            445163.0,
+            445163.0,
+            445163.0
+          ],
+          "GPUTime": [
+            1.6102,
+            1.5292,
+            2.431
+          ],
+          "FrameTime": [
+            15.5588,
+            15.0731,
+            16.0879
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 244,
+            "BasePass": 245,
+            "DepthPass": 245,
+            "TranslucencyAll": 9
+          },
+          "basepass_triangles": 145963,
+          "translucent_triangles": 4240
+        },
+        "live": {
+          "RHI/DrawCalls": [
+            978.0,
+            978.0,
+            978.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            445163.0,
+            445163.0,
+            445163.0
+          ],
+          "GPUTime": [
+            0.89425,
+            0.8771,
+            0.9301
+          ],
+          "FrameTime": [
+            8.33345,
+            8.3132,
+            21.1104
+          ],
+          "vs_fixed_RGB": {
+            "max": 37,
+            "over8": 917,
+            "over60": 0,
+            "bbox60": null
+          }
+        },
+        "culled": {
+          "RHI/DrawCalls": [
+            978.0,
+            978.0,
+            978.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            445163.0,
+            445163.0,
+            445163.0
+          ],
+          "GPUTime": [
+            1.7739,
+            1.6095,
+            2.9199
+          ],
+          "FrameTime": [
+            15.5616,
+            14.9762,
+            16.4874
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 244,
+            "BasePass": 245,
+            "DepthPass": 245,
+            "TranslucencyAll": 9
+          },
+          "basepass_triangles": 145963,
+          "translucent_triangles": 4240,
+          "vs_fixed_RGB": {
+            "max": 38,
+            "over8": 873,
+            "over60": 0,
+            "bbox60": null
+          }
+        },
+        "masked_components": 253
+      },
+      "s1_normal": {
+        "base": {
+          "RHI/DrawCalls": [
+            131.0,
+            131.0,
+            131.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            2106.0,
+            2106.0,
+            2106.0
+          ],
+          "GPUTime": [
+            0.76395,
+            0.7143,
+            1.6156
+          ],
+          "FrameTime": [
+            15.57405,
+            15.0499,
+            16.5287
+          ],
+          "visible_rows": {},
+          "basepass_triangles": 0,
+          "translucent_triangles": 0
+        },
+        "fixed": {
+          "RHI/DrawCalls": [
+            1659.0,
+            1659.0,
+            1659.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            533468.0,
+            533468.0,
+            533468.0
+          ],
+          "GPUTime": [
+            0.9407,
+            0.9279,
+            2.9214
+          ],
+          "FrameTime": [
+            15.5603,
+            15.0162,
+            16.1086
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 304,
+            "BasePass": 324,
+            "DepthPass": 324,
+            "TranslucencyAll": 16
+          },
+          "basepass_triangles": 173124,
+          "translucent_triangles": 6128
+        },
+        "live": {
+          "RHI/DrawCalls": [
+            4857.0,
+            4857.0,
+            4857.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            2400338.0,
+            2400338.0,
+            2400338.0
+          ],
+          "GPUTime": [
+            2.58865,
+            2.5618,
+            2.6637
+          ],
+          "FrameTime": [
+            9.2251,
+            8.4202,
+            11.2424
+          ],
+          "vs_fixed_RGB": {
+            "max": 45,
+            "over8": 1401,
+            "over60": 0,
+            "bbox60": null
+          }
+        },
+        "culled": {
+          "RHI/DrawCalls": [
+            1286.0,
+            1286.0,
+            1286.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            526964.0,
+            526964.0,
+            526964.0
+          ],
+          "GPUTime": [
+            0.8997,
+            0.8909,
+            0.9109
+          ],
+          "FrameTime": [
+            15.55555,
+            15.0051,
+            16.1195
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 296,
+            "BasePass": 316,
+            "DepthPass": 316,
+            "TranslucencyAll": 16
+          },
+          "basepass_triangles": 172352,
+          "translucent_triangles": 6128,
+          "vs_fixed_RGB": {
+            "max": 171,
+            "over8": 6392,
+            "over60": 2295,
+            "bbox60": [
+              370,
+              348,
+              443,
+              458
+            ]
+          }
+        },
+        "masked_components": 350
+      },
+      "s1_console": {
+        "base": {
+          "RHI/DrawCalls": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            2070.0,
+            2070.0,
+            2070.0
+          ],
+          "GPUTime": [
+            0.60455,
+            0.5945,
+            0.625
+          ],
+          "FrameTime": [
+            15.618,
+            15.0144,
+            16.0876
+          ],
+          "visible_rows": {},
+          "basepass_triangles": 0,
+          "translucent_triangles": 0
+        },
+        "fixed": {
+          "RHI/DrawCalls": [
+            799.0,
+            799.0,
+            799.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            415403.0,
+            415403.0,
+            415403.0
+          ],
+          "GPUTime": [
+            1.4739,
+            0.8707,
+            2.0114
+          ],
+          "FrameTime": [
+            15.56305,
+            15.0221,
+            16.5089
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 190,
+            "BasePass": 192,
+            "DepthPass": 192,
+            "TranslucencyAll": 10
+          },
+          "basepass_triangles": 136387,
+          "translucent_triangles": 3768
+        },
+        "live": {
+          "RHI/DrawCalls": [
+            799.0,
+            799.0,
+            799.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            415403.0,
+            415403.0,
+            415403.0
+          ],
+          "GPUTime": [
+            1.4845,
+            0.8633,
+            1.5276
+          ],
+          "FrameTime": [
+            8.34455,
+            8.3317,
+            13.2733
+          ],
+          "vs_fixed_RGB": {
+            "max": 35,
+            "over8": 765,
+            "over60": 0,
+            "bbox60": null
+          }
+        },
+        "culled": {
+          "RHI/DrawCalls": [
+            793.0,
+            793.0,
+            793.0
+          ],
+          "RHI/PrimitivesDrawn": [
+            412997.0,
+            412997.0,
+            412997.0
+          ],
+          "GPUTime": [
+            1.53135,
+            0.8426,
+            2.302
+          ],
+          "FrameTime": [
+            8.5379,
+            8.3324,
+            21.2801
+          ],
+          "visible_rows": {
+            "AnisotropyPass": 189,
+            "BasePass": 191,
+            "DepthPass": 191,
+            "TranslucencyAll": 10
+          },
+          "basepass_triangles": 135597,
+          "translucent_triangles": 3768,
+          "vs_fixed_RGB": {
+            "max": 55,
+            "over8": 818,
+            "over60": 0,
+            "bbox60": null
+          }
+        },
+        "masked_components": 350
+      },
+      "assessment": "No culling credit. The instructor loses visible port canopy hardware in s1_normal_culled, x370–443 y348–458 above 60 RGB delta. SM_PilotCanopy_Balance disappears from the command list. Rear console loses a tandem clamshell submission. Pilot counts unchanged. Frame noise is also present in fixed vs live controls. Masking ignores untagged descendants and leaves mirrors intact."
+    },
+    "mirrors": {
+      "s0_normal": {
+        "active": [
+          0,
+          1
+        ],
+        "delta_draws": 1671.0,
+        "delta_gpu_ms": 0.16015,
+        "delta_editor_ms": -7.2381,
+        "paired_wall_ms": {
+          "fixed": 3.01305,
+          "live": 7.33065
+        },
+        "delta_wall_ms": 4.3176
+      },
+      "s0_console": {
+        "active": [],
+        "delta_draws": 0.0,
+        "delta_gpu_ms": -0.71595,
+        "delta_editor_ms": -7.22535,
+        "paired_wall_ms": {
+          "fixed": 2.8195,
+          "live": 3.7263
+        },
+        "delta_wall_ms": 0.9068
+      },
+      "s1_normal": {
+        "active": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "delta_draws": 3198.0,
+        "delta_gpu_ms": 1.64795,
+        "delta_editor_ms": -6.3352,
+        "paired_wall_ms": {
+          "fixed": 2.97985,
+          "live": 10.53765
+        },
+        "delta_wall_ms": 7.5578
+      },
+      "s1_console": {
+        "active": [],
+        "delta_draws": 0.0,
+        "delta_gpu_ms": 0.0106,
+        "delta_editor_ms": -7.2185,
+        "paired_wall_ms": {
+          "fixed": 2.87235,
+          "live": 4.5215
+        },
+        "delta_wall_ms": 1.6491
+      },
+      "assessment": "Two front and four instructor 512 square RGBA16F updates under the inherited curved, nonrecursive reflection policy. The two normal views add 1671 and 3198 RHI draws. Both console views add zero. Whole-frame cadence falls by about 7 ms even for empty mirror sets. Neither GPU nor wall deltas isolate a pure reflection cost."
+    },
+    "textures": {
+      "samples": {
+        "PNG.glb": {
+          "bytes": 2020,
+          "sha256": "8a875e32e16f47b1adc8989f8024e8e92525237c2ca867e8541639a271ecc45c",
+          "assets": [
+            "PNGColor",
+            "PNGORM",
+            "PNGNormal",
+            "PNGProbe",
+            "PNG"
+          ],
+          "bindings": {
+            "NormalTexture": {
+              "name": "PNGNormal",
+              "srgb": false,
+              "flip_green": true,
+              "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+            },
+            "OcclusionTexture": {
+              "name": "PNGORM",
+              "srgb": false,
+              "flip_green": false,
+              "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+            },
+            "BaseColorTexture": {
+              "name": "PNGColor",
+              "srgb": true,
+              "flip_green": false,
+              "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+            },
+            "MetallicRoughnessTexture": {
+              "name": "PNGORM",
+              "srgb": false,
+              "flip_green": false,
+              "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+            }
+          }
+        },
+        "Basis.glb": {
+          "bytes": 3572,
+          "sha256": "f4d2cfc3a5cb7c51f0117bb7282fc286705b5cf5432ef42c978128bee19bae82",
+          "assets": [],
+          "bindings": {}
+        },
+        "Native.glb": {
+          "bytes": 1552,
+          "sha256": "8db0cbbcd673637f6e4dd7f10c8074afd33a5ffaab192011ae6fc43fad5ec933",
+          "assets": [
+            "NativeProbe",
+            "Native"
+          ],
+          "bindings": {}
+        },
+        "NativeColor.ktx2": {
+          "bytes": 688,
+          "sha256": "7080c4da3fe485f9c3a7782c329d45a54c38f3fc472e6a3f1f20cb3dda9d8714",
+          "assets": [],
+          "bindings": {}
+        },
+        "NativeORM.ktx2": {
+          "bytes": 688,
+          "sha256": "8e1232da03665429a4540e15ab06a9377fafafa235e3763031da10922ca547d1",
+          "assets": [],
+          "bindings": {}
+        },
+        "NativeNormal.ktx2": {
+          "bytes": 704,
+          "sha256": "54ba0b31a7cd96072eedb039d559ed3342a79bb89225013268ad3a26f7af215f",
+          "assets": [],
+          "bindings": {}
+        }
+      },
+      "resident": {
+        "p12a": {
+          "KiB": 54784,
+          "chains": {
+            "Normal": [
+              "PF_BC5",
+              "4096x4096",
+              13,
+              21888
+            ],
+            "Alloy": [
+              "PF_DXT1",
+              "4096x4096",
+              13,
+              10944
+            ],
+            "ORM": [
+              "PF_DXT1",
+              "4096x4096",
+              13,
+              10944
+            ],
+            "Numbers": [
+              "PF_DXT5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "Transfers": [
+              "PF_DXT5",
+              "2048x2048",
+              12,
+              5504
+            ]
+          }
+        },
+        "p12b": {
+          "KiB": 60288,
+          "chains": {
+            "WingNormal": [
+              "PF_BC5",
+              "4096x4096",
+              13,
+              21888
+            ],
+            "WingColor": [
+              "PF_DXT1",
+              "4096x4096",
+              13,
+              10944
+            ],
+            "WingORM": [
+              "PF_DXT1",
+              "4096x4096",
+              13,
+              10944
+            ],
+            "EquipmentNormal": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "Transfers": [
+              "PF_DXT5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "EquipmentColor": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "EquipmentORM": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ]
+          }
+        },
+        "p11": {
+          "KiB": 80576,
+          "chains": {
+            "B8_Normal": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "Console_Normal": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "E3_Recesses": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "E3_shell_Normal": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "F2_hardware_Normal": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "Northrop_Normal": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "Quadrant_Normal": [
+              "PF_BC5",
+              "2048x2048",
+              12,
+              5504
+            ],
+            "B8_Albedo": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "B8_ORM": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "Console_Color": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "Console_ORM": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "E3_Legends": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "E3_ORM": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "E3_shell_ORM": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "E3_shell_Paint": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "F2_hardware_ORM": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "F2_hardware_Paint": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "Instructor_Normal": [
+              "PF_BC5",
+              "2048x1024",
+              12,
+              2752
+            ],
+            "Northrop_Albedo": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "Northrop_ORM": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "Quadrant_Color": [
+              "PF_DXT1",
+              "2048x2048",
+              12,
+              2752
+            ],
+            "Instructor_Color": [
+              "PF_DXT1",
+              "2048x1024",
+              12,
+              1408
+            ],
+            "Instructor_ORM": [
+              "PF_DXT1",
+              "2048x1024",
+              12,
+              1408
+            ],
+            "Quadrant_ORM": [
+              "PF_DXT1",
+              "1024x1024",
+              11,
+              704
+            ]
+          }
+        },
+        "PNG": {
+          "KiB": 12,
+          "chains": {
+            "PNGColor": [
+              "PF_DXT1",
+              "16x16",
+              5,
+              4
+            ],
+            "PNGNormal": [
+              "PF_BC5",
+              "16x16",
+              5,
+              4
+            ],
+            "PNGORM": [
+              "PF_DXT1",
+              "16x16",
+              5,
+              4
+            ]
+          }
+        }
+      },
+      "packet_bytes": 19141636,
+      "chain_4096_bytes": 22369648,
+      "method": "16x16 GLB triangle probes. Identical PNG control, embedded required KHR_texture_basisu (ETC1S via libktx), and external native KTX2 URI experiment. Direct file imports cross-check external results. No native blocks mislabeled as Basis. Native URIs are a compatibility probe outside core glTF image support.",
+      "expected": {
+        "color_srgb": [
+          213,
+          89,
+          43
+        ],
+        "orm_linear_occlusion_roughness_metallic": [
+          39,
+          127,
+          221
+        ],
+        "normal_linear_plusY": [
+          97,
+          191,
+          234
+        ],
+        "vkFormat": [
+          146,
+          145,
+          141
+        ],
+        "levels": 5
+      },
+      "result": "Stock UE rejects required KHR_texture_basisu before asset creation. Native mesh and material import with zero texture parameters. Each external image reports unsupported extension and standalone import reports unknown extension. No KTX swizzle, gamma, mip or reuse verdict beyond zero imported resources. PNG alone bound color sRGB, ORM linear to two parameters, normal linear with green flip. No additional source flip.",
+      "accounting": "Resident chains show [UE format, top size, levels, reported KiB] with streaming disabled. PNG ORM is one 4 KiB allocation reused by two parameters. Native URI files total 2080 B and BC blocks total 1104 B across 3 maps. KTX2 cross-LOD reuse unproven. Do not sum allocations as measured VRAM or packaged bytes.",
+      "cap_bytes": 20971520,
+      "packet_note": "Existing P-11 packet measured on disk only. A raw 4096-square BC7 or BC5 chain alone exceeds either cap by 1398128 B, before container and geometry. No packet generated."
+    },
+    "monitor": {
+      "day0_1920": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 11.67,
+          "percent_of_height": 14.23,
+          "projected_px": 18.79
+        },
+        "cyan_B_minus_R": {
+          "center": 78,
+          "top": -8,
+          "bottom": 81,
+          "left": 81,
+          "right": 81
+        },
+        "verdict": "fail",
+        "basis": "Top line and tick hidden although remaining ticks, scale, ring, warnings, primary and engine needles and horizon are in view. Knob hides part of runway.",
+        "frame": "evidence/ue5.png"
+      },
+      "day0_2560": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 11.67,
+          "percent_of_height": 14.23,
+          "projected_px": 25.06
+        },
+        "cyan_B_minus_R": {
+          "center": 80,
+          "top": -8,
+          "bottom": 81,
+          "left": 81,
+          "right": 81
+        },
+        "verdict": "fail",
+        "basis": "Top line and tick hidden although remaining ticks, scale, ring, warnings, primary and engine needles and horizon are in view. Knob hides part of runway.",
+        "frame": "evidence/day0_2560.png"
+      },
+      "day0_3440": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 92.78633,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 11.67,
+          "percent_of_height": 14.23,
+          "projected_px": 25.06
+        },
+        "cyan_B_minus_R": {
+          "center": 80,
+          "top": -8,
+          "bottom": 81,
+          "left": 80,
+          "right": 81
+        },
+        "verdict": "fail",
+        "basis": "Top line and tick hidden although remaining ticks, scale, ring, warnings, primary and engine needles and horizon are in view. Knob hides part of runway.",
+        "frame": "evidence/day0_3440.png"
+      },
+      "day0_provisional": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            -85,
+            25
+          ],
+          "offset_rfu_mm": [
+            0,
+            -85,
+            25
+          ],
+          "pitch": -8,
+          "yaw": 0.0,
+          "hfov": 60.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 10.8,
+          "percent_of_height": 13.17,
+          "projected_px": 21.92
+        }
+      },
+      "day0_aft": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            -100,
+            -18
+          ],
+          "offset_rfu_mm": [
+            0,
+            -100,
+            -18
+          ],
+          "pitch": -12,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 7.51,
+          "percent_of_height": 9.16,
+          "projected_px": 12.26
+        }
+      },
+      "day0_limit": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            -150,
+            -27
+          ],
+          "offset_rfu_mm": [
+            0,
+            -150,
+            -27
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 5.87,
+          "percent_of_height": 7.16,
+          "projected_px": 8.12
+        },
+        "eye_gap_mm": {
+          "EjectionSeat_Front": 6.64,
+          "PilotCanopy_Frame": 337.01
+        }
+      },
+      "day0_lean": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            28,
+            55,
+            -20
+          ],
+          "offset_rfu_mm": [
+            28,
+            55,
+            -20
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 80.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 12.02,
+          "percent_of_height": 14.66,
+          "projected_px": 19.6
+        }
+      },
+      "day1_1920": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            130
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 78,
+          "top": 81,
+          "bottom": 82,
+          "left": 85,
+          "right": 82
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "day1_2560": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            130
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 83,
+          "top": 86,
+          "bottom": 82,
+          "left": 80,
+          "right": 82
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "day1_3440": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            130
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 92.78633,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 83,
+          "top": 86,
+          "bottom": 81,
+          "left": 80,
+          "right": 81
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "day1_provisional": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1490,
+            150
+          ],
+          "offset_rfu_mm": [
+            0,
+            -60,
+            20
+          ],
+          "pitch": -7,
+          "yaw": 0.0,
+          "hfov": 60.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        }
+      },
+      "day1_aft": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            185
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            55
+          ],
+          "pitch": -12,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        }
+      },
+      "day1_limit": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        }
+      },
+      "day1_lean": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            80,
+            -1385,
+            160
+          ],
+          "offset_rfu_mm": [
+            80,
+            45,
+            30
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 80.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        }
+      },
+      "day0_scope": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            16,
+            160,
+            -95
+          ],
+          "offset_rfu_mm": [
+            16,
+            160,
+            -95
+          ],
+          "pitch": -24,
+          "yaw": 0.0,
+          "hfov": 35.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "loss": {
+          "mm": 8.95,
+          "percent_of_height": 10.91,
+          "projected_px": 47.83
+        }
+      },
+      "day1_scope": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            80,
+            -1340,
+            75
+          ],
+          "offset_rfu_mm": [
+            80,
+            90,
+            -55
+          ],
+          "pitch": -24,
+          "yaw": 0.0,
+          "hfov": 35.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        }
+      },
+      "night0_1920": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "loss": {
+          "mm": 11.67,
+          "percent_of_height": 14.23,
+          "projected_px": 18.79
+        },
+        "cyan_B_minus_R": {
+          "center": 64,
+          "top": -4,
+          "bottom": 63,
+          "left": 63,
+          "right": 63
+        },
+        "verdict": "fail",
+        "basis": "Top line and tick hidden although remaining ticks, scale, ring, warnings, primary and engine needles and horizon are in view. Knob hides part of runway.",
+        "frame": "evidence/night0_1920.png"
+      },
+      "night0_2560": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 0.095
+        },
+        "loss": {
+          "mm": 11.67,
+          "percent_of_height": 14.23,
+          "projected_px": 25.06
+        },
+        "cyan_B_minus_R": {
+          "center": 64,
+          "top": -4,
+          "bottom": 63,
+          "left": 63,
+          "right": 63
+        },
+        "verdict": "fail",
+        "basis": "Top line and tick hidden although remaining ticks, scale, ring, warnings, primary and engine needles and horizon are in view. Knob hides part of runway.",
+        "frame": "evidence/night0_2560.png"
+      },
+      "night0_3440": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 92.78633,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 0.095
+        },
+        "loss": {
+          "mm": 11.67,
+          "percent_of_height": 14.23,
+          "projected_px": 25.06
+        },
+        "cyan_B_minus_R": {
+          "center": 64,
+          "top": -4,
+          "bottom": 64,
+          "left": 63,
+          "right": 64
+        },
+        "verdict": "fail",
+        "basis": "Top line and tick hidden although remaining ticks, scale, ring, warnings, primary and engine needles and horizon are in view. Knob hides part of runway.",
+        "frame": "evidence/night0_3440.png"
+      },
+      "night0_provisional": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            -85,
+            25
+          ],
+          "offset_rfu_mm": [
+            0,
+            -85,
+            25
+          ],
+          "pitch": -8,
+          "yaw": 0.0,
+          "hfov": 60.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "loss": {
+          "mm": 10.8,
+          "percent_of_height": 13.17,
+          "projected_px": 21.92
+        }
+      },
+      "night0_aft": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            -100,
+            -18
+          ],
+          "offset_rfu_mm": [
+            0,
+            -100,
+            -18
+          ],
+          "pitch": -12,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "loss": {
+          "mm": 7.51,
+          "percent_of_height": 9.16,
+          "projected_px": 12.26
+        }
+      },
+      "night0_limit": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            0,
+            -150,
+            -27
+          ],
+          "offset_rfu_mm": [
+            0,
+            -150,
+            -27
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "loss": {
+          "mm": 5.87,
+          "percent_of_height": 7.16,
+          "projected_px": 8.12
+        }
+      },
+      "night0_lean": {
+        "camera": {
+          "seat": 0,
+          "eye_rfu_mm": [
+            28,
+            55,
+            -20
+          ],
+          "offset_rfu_mm": [
+            28,
+            55,
+            -20
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 80.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "loss": {
+          "mm": 12.02,
+          "percent_of_height": 14.66,
+          "projected_px": 19.6
+        }
+      },
+      "night1_1920": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            130
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 63,
+          "top": 63,
+          "bottom": 63,
+          "left": 63,
+          "right": 63
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "night1_2560": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            130
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 63,
+          "top": 63,
+          "bottom": 63,
+          "left": 63,
+          "right": 63
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "night1_3440": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            130
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            0
+          ],
+          "pitch": -14.0,
+          "yaw": 0.0,
+          "hfov": 92.78633,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 64,
+          "top": 64,
+          "bottom": 64,
+          "left": 64,
+          "right": 63
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "night1_provisional": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1490,
+            150
+          ],
+          "offset_rfu_mm": [
+            0,
+            -60,
+            20
+          ],
+          "pitch": -7,
+          "yaw": 0.0,
+          "hfov": 60.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        }
+      },
+      "night1_aft": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            185
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            55
+          ],
+          "pitch": -12,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        }
+      },
+      "night1_limit": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 76.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        }
+      },
+      "night1_lean": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            80,
+            -1385,
+            160
+          ],
+          "offset_rfu_mm": [
+            80,
+            45,
+            30
+          ],
+          "pitch": -14,
+          "yaw": 0.0,
+          "hfov": 80.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        }
+      },
+      "raised_night1_1920": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 63,
+          "top": 63,
+          "bottom": 63,
+          "left": 63,
+          "right": 62
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "raised_night1_2560": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 63,
+          "top": 63,
+          "bottom": 63,
+          "left": 63,
+          "right": 62
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "raised_night1_3440": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 86.51202,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 64,
+          "top": 64,
+          "bottom": 63,
+          "left": 64,
+          "right": 63
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "raised_day1_1920": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 77,
+          "top": 85,
+          "bottom": 82,
+          "left": 81,
+          "right": 82
+        },
+        "eye_gap_mm": {
+          "EjectionSeat_Rear": 94.47,
+          "InstructorCanopy_Frame": 118.23
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "raised_day1_2560": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 70.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 78,
+          "top": 81,
+          "bottom": 82,
+          "left": 81,
+          "right": 82
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "raised_day1_3440": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1505,
+            220
+          ],
+          "offset_rfu_mm": [
+            0,
+            -75,
+            90
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 86.51202,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 77,
+          "top": 80,
+          "bottom": 81,
+          "left": 81,
+          "right": 81
+        },
+        "verdict": "diagnostic",
+        "basis": "All five marks. Design eye loses runway threshold behind front headrest. Raised aft eye recovers threshold with less seat clearance. Superseded by station A/B."
+      },
+      "station_A_1920": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            215
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            85
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 74.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 79,
+          "top": 81,
+          "bottom": 83,
+          "left": 82,
+          "right": 83
+        },
+        "fire_mean_red_49x19_LR": [
+          88.36,
+          178.44
+        ],
+        "eye_gap_mm": {
+          "EjectionSeat_Rear": 167.74,
+          "InstructorCanopy_Frame": 124.59
+        },
+        "verdict": "pass",
+        "basis": "Instructor monitor framing. All marks, scale, warnings, primary and engine needles, horizon and threshold together. Dim runway and weaker FIRE discrimination at night.",
+        "frame": "evidence/station_A_1920.png"
+      },
+      "station_A_2560": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            215
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            85
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 74.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 82,
+          "top": 81,
+          "bottom": 84,
+          "left": 81,
+          "right": 83
+        },
+        "verdict": "pass",
+        "basis": "Instructor monitor framing. All marks, scale, warnings, primary and engine needles, horizon and threshold together. Dim runway and weaker FIRE discrimination at night.",
+        "frame": "evidence/station_A_2560.png"
+      },
+      "station_A_3440": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            215
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            85
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 90.71673,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 1.0
+        },
+        "cyan_B_minus_R": {
+          "center": 81,
+          "top": 81,
+          "bottom": 85,
+          "left": 81,
+          "right": 81
+        },
+        "verdict": "pass",
+        "basis": "Instructor monitor framing. All marks, scale, warnings, primary and engine needles, horizon and threshold together. Dim runway and weaker FIRE discrimination at night.",
+        "frame": "evidence/station_A_3440.png"
+      },
+      "station_B_1920": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            215
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            85
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 74.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 63,
+          "top": 63,
+          "bottom": 63,
+          "left": 63,
+          "right": 62
+        },
+        "fire_mean_red_49x19_LR": [
+          88.39,
+          121.52
+        ],
+        "verdict": "pass",
+        "basis": "Instructor monitor framing. All marks, scale, warnings, primary and engine needles, horizon and threshold together. Dim runway and weaker FIRE discrimination at night.",
+        "frame": "evidence/station_B_1920.png"
+      },
+      "station_B_2560": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            215
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            85
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 74.0,
+          "size": [
+            2560,
+            1440
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 63,
+          "top": 63,
+          "bottom": 63,
+          "left": 63,
+          "right": 62
+        },
+        "verdict": "pass",
+        "basis": "Instructor monitor framing. All marks, scale, warnings, primary and engine needles, horizon and threshold together. Dim runway and weaker FIRE discrimination at night.",
+        "frame": "evidence/station_B_2560.png"
+      },
+      "station_B_3440": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            215
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            85
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 90.71673,
+          "size": [
+            3440,
+            1440
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 64,
+          "top": 63,
+          "bottom": 63,
+          "left": 63,
+          "right": 63
+        },
+        "verdict": "pass",
+        "basis": "Instructor monitor framing. All marks, scale, warnings, primary and engine needles, horizon and threshold together. Dim runway and weaker FIRE discrimination at night.",
+        "frame": "evidence/station_B_3440.png"
+      },
+      "station_C_1920": {
+        "camera": {
+          "seat": 1,
+          "eye_rfu_mm": [
+            0,
+            -1430,
+            215
+          ],
+          "offset_rfu_mm": [
+            0,
+            0,
+            85
+          ],
+          "pitch": -16.0,
+          "yaw": 0.0,
+          "hfov": 74.0,
+          "size": [
+            1920,
+            1080
+          ],
+          "light": 0.095
+        },
+        "cyan_B_minus_R": {
+          "center": 62,
+          "top": 63,
+          "bottom": 62,
+          "left": 63,
+          "right": 62
+        },
+        "fire_mean_red_49x19_LR": [
+          88.38,
+          88.43
+        ],
+        "verdict": "pass",
+        "basis": "Instructor monitor framing. All marks, scale, warnings, primary and engine needles, horizon and threshold together. Dim runway and weaker FIRE discrimination at night.",
+        "frame": "evidence/station_C_1920.png"
+      },
+      "protocol": "A/B are the proposed instructor day/night frames. C is a warning control. Pilot day/night are design eye. No pose change within a test. Cyan measurement is max B minus R in a 5x5 sample at the projected test tick, independent of scale and needle readability. The front top never exceeds -4, other tested marks reach at least +62. Loss is center-column height from projected opaque rubber triangles at 0.01 mm spacing. Pixel figures are projections, not counts of dark pixels.",
+      "front_constraint": "Upper range point (16,660.83,-279) mm. Even the most permissive inner lip crown (16,612,-269.10) needs an eye below -112.58 mm at the furthest aft -160 mm headbox station. Ring bottom through glass lower edge (679,-51) requires at least -30.02 mm there. More forward positions widen this 82.56 mm gap. Side slopes lower the opening. Pitch and FOV cannot remove it.",
+      "instructor_recommendation": {
+        "default_monitor_eye_offset_m": [
+          0,
+          0.085,
+          0
+        ],
+        "axis": "glTF right/up/aft relative to design eye (0,.13,1.43)",
+        "default_monitor_pitch_deg": -16,
+        "default_monitor_hfov_deg": 74,
+        "ultrawide_hfov_deg": 90.71673,
+        "scope": "Provisional P-11 editor framing only"
+      }
+    },
+    "displays": {
+      "source": "Track A B05 Code [2], T.O. 1F-5E-1 Change 9 Figs 1-12 through 1-14, 1-38. T.O. 1F-5E-34-1-1 Change 2 Fig 1-14 and pp 1-27, 1-41 to 1-49. No new mode authority.",
+      "static": "Original P-11 binds OCS_HUD on OpticalSight_CombinerGlass. Both Dial_APQ159 and Rear_Dial_APQ159 share F5E engraved instrument artwork. Missing OCS_RADAR_SCOPE and OCS_RADAR_REPEATER. No instructor sight.",
+      "scripted": "Transient unlit on imported dial surfaces. Grid, horizon, sweep and diagnostic cyan center plus four 40 mm edge ticks. Acquisition bars on 5/10/20 search samples, suppressed on 40. Track shows a cross, LK ON and IN RANGE. Sight uses a camera ray, amber 2 mrad dot, 50 mrad ring, index ticks, test arc and diamond in track. Manual shifts 40 mrad down behind hardware. Dark removes traces and sight, retaining previous hand positions. Lamps include a diagnostic left or right fire and caution stimulus unrelated to flight state.",
+      "test_limits": "Single stills, no data bus. Artificial tick positions, symbol sizes, gains and timing do not establish authentic modes. Mechanical switches, drum and companion gauges remain static. No live trajectory, loss timer, interlock, breakaway or DG/DM verification. Camera translation moves the panel relative to the ray and clips the ring at the low eye. This is not an angular accuracy certification.",
+      "fcr": "Both GLB lenses tagged green. Front shown powered green. Code [2] calls for yellow. owner_09, pack 10 Payerne and 09 lamp check do not establish energized 1986 F-2 lens color. Do not infer single-seat equipment from these photos.",
+      "rear_mode_ids": {
+        "MSL": "rear_fcs_lamp",
+        "DF": "rear_camera_lamp",
+        "GUNS": "rear_mode_lamp",
+        "MAN": "rear_manual_lamp"
+      },
+      "modes": "All four extras specify white despite amber material suffixes. MSL and MAN commanded. DF and GUNS mapped only.",
+      "live": false
+    },
+    "exterior": {
+      "assets": [
+        "p12a",
+        "p12b"
+      ],
+      "world": "Both roots share origin and +90 yaw. Separate GLBs. No assembly export.",
+      "dimensions_m": {
+        "length": 14.681,
+        "span": 8.128,
+        "height": 4.064,
+        "tread": 3.81,
+        "wheelbase": 5.156
+      },
+      "contacts": "16 vertices each within 0.1 mm of grade. Main contact centers at right ±1905, forward -2059.5 mm. Nose at right 0, forward 3096.5. All imported gear bounds touch within 0.00001 cm.",
+      "fit": "Matched daylight views place wing roots against the intake shoulders and gear on grade. Empty bay between bows. Glazing reads faintly. Port splitter, wing root and contrasting gear doors need close audit. Check P-12a NozzleBlanks against P-12b petals before assembly. No dynamic clearance, LOD or installed cockpit verdict."
+    }
+  },
+  "task_id": "P-UE1",
+  "limitations": "Editor calibration of existing assets. Keep P-11 conditional readiness, deferred register, grip override, compass lever and physical fit open. No new pin, adoption, production budget waiver or F-5E cockpit inference.",
+  "recommendation": "Preserve the hood, investigate a reversible monitor aid only with Max approval. Carry the instructor pose to P-11d for validation. Preserve shared hardware, prototype batching, and resolve KTX ingestion and live display routing before adoption."
+}
