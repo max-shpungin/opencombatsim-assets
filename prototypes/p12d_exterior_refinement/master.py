@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: LGPL-3.0-only
+# Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors
+"""P-12d source entry point. Keep the assembly and its output paths independent."""
+from pathlib import Path
+from functools import partial
+import subprocess
+import sys
+from types import SimpleNamespace
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "p12c_f5e_hero_exterior")]
+import generate
+import installation
+import rigging
+import finish
+
+
+def controls(objects):
+    rigging.controls(objects)
+    finish.refine(objects)
+
+
+def assemble():
+    out = HERE / "_renders"
+    if "--repeat" in sys.argv:
+        out /= "reproduce"
+    out.mkdir(exist_ok=True, parents=True)
+    generate.OUT = out
+    if "--baseline" not in sys.argv:
+        if "--reuse-maps" not in sys.argv:
+            subprocess.run(["python", "-B", str(HERE / "pigment.py"), str(out / "maps")], check=True)
+            sys.argv.append("--reuse-maps")
+        # Keep P-12c's complete interface and export sequence.
+        generate.installation = SimpleNamespace(bay=installation.bay, motion=installation.motion,
+            bleed=finish.bleed, auxiliary=installation.auxiliary, lip_power=1.74,
+            muzzle_inset=(.016,.027))
+        generate.rigging = SimpleNamespace(controls=controls)
+        generate.build_wings_gear_stores = partial(generate.build_wings_gear_stores, formed_petals=True)
+    generate.assemble()
+
+
+if __name__ == "__main__":
+    assemble()

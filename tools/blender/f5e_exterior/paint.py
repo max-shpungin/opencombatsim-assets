@@ -21,9 +21,13 @@ ART = {
     "intake": (974, 678, 1040, 150),
 }
 NUMBERS = ("49","01549","service")
+SERVICE_LABELS = ((1130,731,"OIL"),(2376,795,"LIFT"),(1525,2121,"DRAIN"),
+                  (2259,2183,"HYD"),(3090,2100,"HOT"))
+LABEL_ART = {name: (1560, 865+i*83, 440, 73)
+             for i,name in enumerate(("OIL","LIFT","DRAIN","HYD","HOT","FUEL"))}
 
 
-def transfers(out):
+def transfers(out, *, lettering=False):
     from PIL import Image, ImageDraw
     from ocs_mil_std.typography import MS33558_GLYPHS
     ink, red, gold = "#101927", "#ac2223", "#ffbc2f"
@@ -103,6 +107,15 @@ def transfers(out):
     for i,label in enumerate(("F-5E   01549","EMERGENCY CANOPY RELEASE","OPEN PANEL  PULL HANDLE","STAND CLEAR OF CANOPY")):
         letters("data",label,ink,(.02,.04+.25*i,.49 if not i else .98,.18+.25*i))
     letters("intake","DANGER   INTAKE",red)
+    if lettering:
+        # Spare space to the right of RESCUE, clear of the data placard.
+        for label, (u,v,width,height) in LABEL_ART.items():
+            cap = height*.76
+            for i,char in enumerate(label):
+                for path in MS33558_GLYPHS[char]:
+                    pen.line([((u+width/2+cap*(i-len(label)/2+.1+x/8))*scale,
+                               (v+height*.88-cap*y/8)*scale) for x,y in path],
+                             "#34404c",round(cap*.14*scale),joint="curve")
     save("Transfers.png")
 
 
@@ -160,7 +173,7 @@ def relief(out,height,density):
     im.save(out,optimize=True)
 
 
-def weather(out):
+def weather(out, *, lettering=False):
     from PIL import Image,ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
@@ -323,9 +336,9 @@ def weather(out):
         c.line((x-4,2733,x+4,2731),245,1.5)
     for y in (2711,2753):
         seam([(106,y),(2395,y)])
-    for x,y,text in [(1130,731,"OIL"),(2376,795,"LIFT"),(1525,2121,"DRAIN"),
-                     (2259,2183,"HYD"),(3090,2100,"HOT")]:
-        p.stencil(x,y,text,47,9)
+    for x,y,text in SERVICE_LABELS:
+        if not lettering:
+            p.stencil(x,y,text,47,9)
         p.line((x,y+14,x+48,y+14),68,1.5)
     # Rolled stainless gun trough, with a narrow row of flush fasteners.
     for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:

@@ -168,7 +168,34 @@ def wrap(s,centre,axis,profile,n,rect,repeat=1):
         s.strips(rows,"Equipment")
 
 
-def nozzle(m,side,label):
+def close_feather(leaf, rows, centre, inner):
+    """Add the reverse skin and narrow folded edges for backface culling."""
+    # The outside plate already turns under at the exit. Carry that return
+    # forward over the darker inner seal without duplicating the rolled edge.
+    outer = rows if inner else rows[:4]
+    back = []
+    for row in outer:
+        strip = []
+        for idx,tex in row:
+            p = leaf.verts[idx]
+            radial = p-centre
+            radial.y = 0
+            strip.append(leaf.vertex(p+radial.normalized()*(.0008 if inner else -.0012),tex))
+        back.append(strip)
+    leaf.strips(back,"Equipment" if inner else "burnt",not inner)
+    if not inner:
+        leaf.bridge(back[-1],rows[-1],"burnt",True)
+    leaf.bridge(outer[0],back[0],"rim",not inner)
+    if inner:
+        leaf.bridge(outer[-1],back[-1],"rim",inner)
+    for k in (0,-1):
+        for a,b,c,d in zip(outer,outer[1:],back,back[1:]):
+            leaf.face([a[k],b[k],d[k],c[k]],"dark",inner^(k<0))
+        if not inner:
+            leaf.face([rows[3][k],rows[4][k],rows[5][k],rows[6][k],back[-1][k]],"rim",k<0)
+
+
+def nozzle(m,side,label,formed=False):
     centre = Vector(m.frame.point(side*NOZZLE_X,NOZZLE_D,NOZZLE_Z))
     s = Part(m,"J85"+label)
     def pt(a,l,r):
@@ -243,6 +270,8 @@ def nozzle(m,side,label):
                                uv(38+1960*(l-.075)/.306,12+124*(3 if inner else i%3)+60+56*k)))
                 rows.append(row)
             leaf.strips(rows,"Equipment",inner)
+            if formed:
+                close_feather(leaf,rows,centre,inner)
             if not inner:
                 leaf.rod(pt(a,.121,.211),pt(a,.206,.211),.006,"steel",6,.003)
                 leaf.rod(pt(a,.196,.207),pt(a,.196,.215),.005,"rim",8,caps=True)
@@ -1207,12 +1236,13 @@ class Installation:
         return hit.z
 
 
-def build_wings_gear_stores(map_dir,airframe=F5E,*,fuselage,parent=None,rebake=True,installed=False):
+def build_wings_gear_stores(map_dir,airframe=F5E,*,fuselage,parent=None,rebake=True,installed=False,
+                            formed_petals=False):
     assert not any(o.name=="NozzleBlanks" for o in fuselage.children)
     m = Installation(airframe,parent,materials(map_dir,rebake),fuselage)
     m.installed = installed
     for side,label in SIDES:
-        nozzle(m,side,label)
+        nozzle(m,side,label,formed_petals)
         wing(m,side,label)
         main_bay(m,side,label)
         leg(m,side,label)

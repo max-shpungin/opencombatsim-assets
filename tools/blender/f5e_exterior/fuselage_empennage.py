@@ -401,7 +401,8 @@ def forebody(m,side):
         last = row
     if gun:
         x,z = forward(2.43,28)
-        centre = m.frame.point(side*(x-.020),2.43,z-.034)
+        dx,dz = getattr(getattr(m,"assembly",None),"muzzle_inset",(.020,.034))
+        centre = m.frame.point(side*(x-dx),2.43,z-dz)
         turn(m.trim,centre,(0,1,0),[(-.112,.024),(-.06,.031),(-.038,.030),(-.035,.027),
              (-.034,.022),(.018,.021),(.021,.022),(.025,.021),(.026,.018),(.026,.012),
              (.024,.010),(-.046,.010),(-.047,0)],24,
@@ -770,7 +771,9 @@ def inlet(m,side):
             a = u*pi
             sn = max(0.,sin(a))**.68
             cs = cos(a)
-            station = 6.043+.049*cs+.32*sn**2.55+fwd
+            # Adjust the leading turn independently of the shoulder and throat.
+            power = getattr(getattr(m, "assembly", None), "lip_power", 2.55)
+            station = 6.043+.049*cs+.32*sn**power+fwd
             x = wall+(.88-wall)*scale*sn
             z = 1.495-.386*scale*mix(cs,1.5*cs-.5*cs**3,.37)
             # Match the exact facets of the receiving body at the splice.

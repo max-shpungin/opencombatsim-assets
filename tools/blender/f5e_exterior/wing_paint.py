@@ -30,7 +30,11 @@ def plan(x,d):
     return 32+(d-6)*850,52+(x-.7)*1230
 
 
-def bake(folder,wing):
+PANEL_FIELDS = ((1.04,7.79,275,141),(1.75,9.67,333,236),(2.83,9.64,246,283),
+                (1.02,9.22,268,145),(3.4,9.64,137,85),(2.19,10.27,132,90))
+
+
+def bake(folder,wing, *, lettering=False):
     import numpy as np
     from PIL import Image, ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
@@ -82,8 +86,7 @@ def bake(folder,wing):
         seam((1.41,8.46),(3.88,9.80))
         seam((1.35,9.15),(2.48,9.52),(3.85,10.09))
         seam((.8,10.47),(3.86,10.20))
-        for x,d,width,height in [(1.04,7.79,275,141),(1.75,9.67,333,236),(2.83,9.64,246,283),
-                                 (1.02,9.22,268,145),(3.4,9.64,137,85),(2.19,10.27,132,90)]:
+        for x,d,width,height in PANEL_FIELDS:
             a,b = plan(x,d)
             box = (a-width/2,b-height/2,a+width/2,b+height/2)
             for mask in (c,w,o):
@@ -93,7 +96,8 @@ def bake(folder,wing):
             m.rounded_rectangle(box,28,(244,98-tone,79+tone))
             w.rounded_rectangle(box,28,outline=166,width=5)
             c.rounded_rectangle(box,28,outline=210,width=2)
-            p.stencil(a-28,b-6,"LIFT" if x>2 else "FUEL","#495463",11)
+            if not lettering:
+                p.stencil(a-28,b-6,"LIFT" if x>2 else "FUEL","#495463",11)
             c.rounded_rectangle((a-47,b-17,a-37,b+17),3,outline=180,width=2)
             c.line((a-46,b+8,a-38,b+8),213,3)
             for j in (-1,1):
