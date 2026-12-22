@@ -1,0 +1,80 @@
+# Prototype Completion Receipt — P-12-audit: F-5 exterior reconciliation audit
+
+- **Status**: `completed`
+- **Delivery stage**: `audit`
+- **Branch**: `proto/p-12-audit` (base `main` @ `c7cdbed598ea118146e51d2f9223ae0fed0adcee`)
+- **Completed (UTC)**: `2026-12-22T02:10:06+00:00`
+- **Asset Class**: `prop`
+- **Validator (`check-asset`)**: `N/A / skipped`
+- **Review Packet**: `None`
+
+## Plain-English Summary
+Audited both unchanged F-5E kits in UE 5.9. Verified stance, traced blocked wells and exhausts, measured the tandem bay shortfall and reproduced a reversed stabilator command. Mapped all 14 moving parts and seven stations. Existing pins retained.
+
+## Files Recorded on Branch
+- `prototypes/p12audit_exterior_audit/README.md`
+- `prototypes/p12audit_exterior_audit/RECEIPT.json`
+- `prototypes/p12audit_exterior_audit/RECEIPT.md`
+- `prototypes/p12audit_exterior_audit/TRACK_A.md`
+- `prototypes/p12audit_exterior_audit/captures.json`
+- `prototypes/p12audit_exterior_audit/evidence/brakes.png`
+- `prototypes/p12audit_exterior_audit/evidence/cores.png`
+- `prototypes/p12audit_exterior_audit/evidence/deflected.png`
+- `prototypes/p12audit_exterior_audit/evidence/exhaust.png`
+- `prototypes/p12audit_exterior_audit/evidence/front.png`
+- `prototypes/p12audit_exterior_audit/evidence/guns.png`
+- `prototypes/p12audit_exterior_audit/evidence/inlet.png`
+- `prototypes/p12audit_exterior_audit/evidence/lip.png`
+- `prototypes/p12audit_exterior_audit/evidence/main.png`
+- `prototypes/p12audit_exterior_audit/evidence/nose.png`
+- `prototypes/p12audit_exterior_audit/evidence/nosegear.png`
+- `prototypes/p12audit_exterior_audit/evidence/plan.png`
+- `prototypes/p12audit_exterior_audit/evidence/racks.png`
+- `prototypes/p12audit_exterior_audit/evidence/tail.png`
+- `prototypes/p12audit_exterior_audit/evidence/tandem.png`
+- `prototypes/p12audit_exterior_audit/evidence/ue5.png`
+- `prototypes/p12audit_exterior_audit/evidence/uncapped.png`
+- `prototypes/p12audit_exterior_audit/evidence/wells.png`
+- `prototypes/p12audit_exterior_audit/evidence/wing.png`
+- `prototypes/p12audit_exterior_audit/exterior_audit.json`
+- `prototypes/p12audit_exterior_audit/inspect_exterior.py`
+- `prototypes/p12audit_exterior_audit/measure.py`
+- `prototypes/p12audit_exterior_audit/measurements.json`
+- `prototypes/p12audit_exterior_audit/motion.json`
+- `prototypes/p12audit_exterior_audit/probe_motion.mjs`
+- `prototypes/p12audit_exterior_audit/production_review.json`
+- `prototypes/pue1_ue5_inspection/RECEIPT.json`
+- `prototypes/pue1_ue5_inspection/RECEIPT.md`
+- `prototypes/pue1_ue5_inspection/TRACK_A.md`
+- `prototypes/pue1_ue5_inspection/baseline.json`
+- `prototypes/pue1_ue5_inspection/evidence/dark0.png`
+- `prototypes/pue1_ue5_inspection/evidence/day0_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/day0_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/day0_limit.png`
+- `prototypes/pue1_ue5_inspection/evidence/night0_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/night0_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/night0_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/quarter_neutral.png`
+- `prototypes/pue1_ue5_inspection/evidence/quarter_sun.png`
+- `prototypes/pue1_ue5_inspection/evidence/s0_console_fixed.png`
+- `prototypes/pue1_ue5_inspection/evidence/s1_console_fixed.png`
+- `prototypes/pue1_ue5_inspection/evidence/s1_normal_culled.png`
+- `prototypes/pue1_ue5_inspection/evidence/s1_normal_fixed.png`
+- `prototypes/pue1_ue5_inspection/evidence/side_neutral.png`
+- `prototypes/pue1_ue5_inspection/evidence/static0.png`
+- `prototypes/pue1_ue5_inspection/evidence/static1.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_A_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_A_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_A_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_B_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_B_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_B_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_C_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/track0.png`
+- `prototypes/pue1_ue5_inspection/evidence/ue5.png`
+- `prototypes/pue1_ue5_inspection/production_review.json`
+- `prototypes/ue5_harness/inspect_f5.py`
+- `prototypes/ue5_harness/inspection_displays.py`
+- `prototypes/ue5_harness/inspection_editor.py`
+- `prototypes/ue5_harness/inspection_maps.py`
+- `prototypes/ue5_harness/reduce_f5.py`
