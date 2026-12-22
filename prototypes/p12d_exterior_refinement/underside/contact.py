@@ -12,8 +12,10 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 OUT = Path(__file__).resolve().parent/"_renders"
+if "--closure" in sys.argv:
+    OUT = OUT.parents[1]/"closure"/"_renders"
 sys.dont_write_bytecode = True
-sys.path.insert(0,str(OUT.parent))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from brace import solve
 
 MODEL = OUT/"F5E.glb"

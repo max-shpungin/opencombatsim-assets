@@ -67,7 +67,7 @@ def join(target, part):
     mesh.update()
 
 
-def aft_equipment(objects, model):
+def aft_equipment(objects, model, closure=None):
     # Fig. 1-2, 26 and 27. Locked and flush service state. Take each mounting
     # surface from the actual tessellated keel, including the lateral camber.
     mesh = objects["Airframe"].data
@@ -98,7 +98,7 @@ def aft_equipment(objects, model):
     hook.rod(pivot-X*.052,pivot+X*.052,.033,"dark",16)
     turn(hook,pivot,axis,[(.005,.031),(.054,.043),(.12,.044),(.132,.04),(.32,.031),
          (.353,.031),(.362,.027),(span-.174,.021),(span-.16,.024),(span-.089,.024),
-         (span-.078,.027),(span-.012,.026)],14,
+           (span-.078,.027),(span-(.068 if closure else .012),.026)],20 if closure else 14,
          ["dark","grey","steel","grey","aluminium","dark","grey","steel","rim","dark","steel"],"dark")
     # Uplock and saddle bridge the small gap above the shank.
     lock = pivot.lerp(jaw,.862)
@@ -108,6 +108,15 @@ def aft_equipment(objects, model):
                    ((-.049,.073),(.044,.073),(.021,-.009),(-.027,-.009))],
                    X*side*.014,"aluminium","steel")
     hook.rod(lock-X*.044,lock+X*.044,.009,"steel",10,caps=True)
+    if closure:
+        closure.hook_end(hook,jaw,axis,lock)
+    else:
+        original_jaw(hook,jaw)
+    hook.emit()
+    starter_door(model,foot)
+
+
+def original_jaw(hook,jaw):
     # Forged forward-facing throat and broad replaceable wear shoe.
     profile = [(.072,.023),(-.019,.026),(-.052,.011),(-.066,-.021),(-.056,-.053),
                (-.025,-.069),(.039,-.069),(.093,-.048),(.104,-.029),(.041,-.042),
@@ -117,8 +126,9 @@ def aft_equipment(objects, model):
                ((-.046,-.058),(-.024,-.074),(.043,-.074),(.089,-.052),
                 (.066,-.052),(.032,-.064),(-.024,-.064))],X*.08,"steel","rim")
     hook.rod(jaw+Y*.029-X*.041,jaw+Y*.029+X*.041,.011,"rim",10,caps=True)
-    hook.emit()
 
+
+def starter_door(model,foot):
     door = Part(model,"Fittings_StarterDoor")
     # The starter supply attaches behind a closed door (Fig. 1-81).
     # Follow the local underside through the hinge line and latch.
@@ -365,7 +375,7 @@ def lettering(objects, model):
 
 def refine(objects, joins=None):
     model = SimpleNamespace(root=objects["TigerII"],mats=bpy.data.materials,frame=F5E)
-    aft_equipment(objects,model)
+    aft_equipment(objects,model,getattr(joins,"closure",None))
     bay_detail(objects,model,joins)
     wells(objects,model)
     if not getattr(joins,"formed_brakes",False):

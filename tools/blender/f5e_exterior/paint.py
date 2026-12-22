@@ -260,7 +260,7 @@ def _gun_finish(grain):
     return tiles
 
 
-def weather(out, *, lettering=False, gun_doors=False, livery=None, spine=None):
+def weather(out, *, lettering=False, gun_doors=False, livery=None, spine=None, detailing=None):
     from PIL import Image,ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
@@ -513,6 +513,8 @@ def weather(out, *, lettering=False, gun_doors=False, livery=None, spine=None):
                 t = min(1,max(0,(i-6)/72))
                 col = field[y:y+1310,x+sign*i]
                 col[:] = common*(1-t)+col*t
+    if detailing:
+        detailing.enamel(surface,groove,edge,stain)
     shade = surface + mottling + grain - 109*groove + 38*edge - 72*stain
     # Heat tint and trailing soot remain local to the liner UV island.
     liner = np.s_[143:1247,3768:4041]
@@ -596,6 +598,8 @@ def weather(out, *, lettering=False, gun_doors=False, livery=None, spine=None):
                              154+29*deposit-30*rub+bay_grain,163+35*rub-78*deposit][i])
                 for rect,base,orm,tooling in finishes:
                     ch[rect] = (base if name=="Alloy" else orm)[i]
+            if detailing:
+                detailing.inlet_finish(ch,name,i,tile,depth,shade,groove,edge,lip)
             for rect,mask,base,orm,relief_delta in patches:
                 value = (base if name=="Alloy" else orm)[i]
                 ch[rect] += mask*(value-ch[rect])
@@ -611,6 +615,8 @@ def weather(out, *, lettering=False, gun_doors=False, livery=None, spine=None):
     for rect,base,orm,tooling in finishes:
         height[rect] = tooling
     for rect,mask,base,orm,relief_delta in patches:
+        if detailing and detailing.JACKET==rect:
+            height[rect] *= 1-mask
         height[rect] += mask*relief_delta
     relief(out/"Normal.png",height,.72)
 

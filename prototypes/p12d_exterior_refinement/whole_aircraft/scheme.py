@@ -13,7 +13,7 @@ def ramp(t,a,b):
     return t*t*(3-2*t)
 
 
-def alconbury(grain,mottling,groove):
+def alconbury(grain,mottling,groove,*,jacket=None):
     patches = []
     # The nose UV is mirrored at y=22. Flare to meet the swept screen
     # footprint, with a narrow painted border outside the pressure seal.
@@ -63,6 +63,8 @@ def alconbury(grain,mottling,groove):
                      119+33*heat+5*g+10*sweep-23*roll-19*halo,210-28*heat+18*roll),
                     -.52*joint-.36*line+.14*roll-.62*rivet+.19*halo+.025*sweep))
 
+    if jacket:
+        patches[-1] = jacket(rect,mask,d,q,g,stain,heat,oxide,lap)
     # Remove the generic inspection cover straddling two fin fittings.
     # The joint and shorter trailing band follow the fixed fin above the
     # moving panel. Both sides keep the same hinge axis.

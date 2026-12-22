@@ -13,12 +13,18 @@ if __name__ == '__main__':
     folder.mkdir(exist_ok=True, parents=True)
     paint.transfers(folder, lettering=True)
     finish = None
+    metal = None
     if "--whole" in sys.argv:
         from whole_aircraft.scheme import alconbury
         finish = alconbury
+        if "--closure" in sys.argv:
+            from functools import partial
+            from closure import metal
+            finish = partial(alconbury,jacket=metal.jacket)
     spine = None
     if "--underside" in sys.argv:
         from underside.laps import spine
-    paint.weather(folder, lettering=True, gun_doors="--deflectors" in sys.argv, livery=finish,spine=spine)
+    paint.weather(folder, lettering=True, gun_doors="--deflectors" in sys.argv, livery=finish,
+                  spine=spine,detailing=metal)
     for wing in (True, False):
         wing_paint.bake(folder, wing, lettering=True,formed_rack="--underside" in sys.argv)

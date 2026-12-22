@@ -72,9 +72,12 @@ def apply_brace(rig,components,state,source):
     log[state] = errors
 
 
+if "focused" in globals():
+    views = focused
 spec = importlib.util.spec_from_file_location("whole_views",HERE.parent/"whole_aircraft"/"views.py")
 inspection = importlib.util.module_from_spec(spec)
 inspection.__file__ = __file__
-inspection.focus_views = SimpleNamespace(views=views,apply=apply_brace,keep=("ue5","nosegear","main","brakes","racks","deflected","pitch","open"),
+inspection.focus_views = SimpleNamespace(views=views,apply=apply_brace,keep=globals().get(
+    "capture",("ue5","nosegear","main","brakes","racks","deflected","pitch","open")),
     names={row[0] for group in views.values() for row in group})
 spec.loader.exec_module(inspection)

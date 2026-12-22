@@ -211,9 +211,10 @@ def bead(objects,model,sweep=None):
     bs.inputs["Alpha"].default_value = .42
 
 
-def refine(objects,sweep=None):
+def refine(objects,sweep=None,*,own_chute_uv=False):
     model = SimpleNamespace(root=objects["TigerII"],mats=bpy.data.materials,frame=F5E)
-    painted_chute(objects["Fittings"])
+    if not own_chute_uv:
+        painted_chute(objects["Fittings"])
     fin_fittings(objects,model)
     bead(objects,model,sweep)
     bay(objects,model)

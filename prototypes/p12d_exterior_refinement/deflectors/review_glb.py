@@ -19,6 +19,9 @@ elif "--canopy" in sys.argv:
 elif "--underside" in sys.argv:
     OUT = OUT.parents[1]/"underside"/"_renders"
     TARGET = OUT/"F-5E-1986-Whole-Aircraft-v6.glb"
+elif "--closure" in sys.argv:
+    OUT = OUT.parents[1]/"closure"/"_renders"
+    TARGET = OUT/"F-5E-1986-Whole-Aircraft-v7.glb"
 
 
 def pack():

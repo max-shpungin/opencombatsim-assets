@@ -1,6 +1,6 @@
 # P-12d · 1986 F-5E exterior at five metres
 
-**Latest owner revision for P-12e** — use [v6 moving panels and undercarriage](underside/README.md) and `underside/build.py`. Preserve the [v5 nose and canopy](canopy/README.md) and [v4 whole aircraft](whole_aircraft/README.md) work it contains. The original receipt below describes an earlier export.
+**Latest owner revision for P-12e** — use [v7 intake, closure and aft details](closure/README.md) and `closure/build.py`. It includes the [v6 moving panels and undercarriage](underside/README.md), [v5 nose and canopy](canopy/README.md) and [v4 whole aircraft](whole_aircraft/README.md). The original receipt below describes an earlier export.
 
 [Whole aircraft](evidence/ue5.png) · [Closed canopy](evidence/bay_sun.png) · [Guns](evidence/grazing.png) · [Starboard inlet](evidence/starboard.png) · [Measurements](exterior_refinement.json) · [Review](production_review.json) · [Sources](SOURCES.md)
 

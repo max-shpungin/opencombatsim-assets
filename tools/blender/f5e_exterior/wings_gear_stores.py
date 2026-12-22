@@ -848,7 +848,11 @@ def main_bay(m,side,label):
             outer = m.belly(x,dd) if x<ROOT else 1.33-height(x,dd)
             rows.append([s.pt(side*x,d,fair_z(x)),s.pt(side*x,mix(d,dd,.4),mix(fair_z(x),outer,.26)),
                          s.pt(side*x,dd,outer+.006)])
-        s.strips(rows,"grey",side*sg<0)
+        # On the revised surround, face the ramp out into the airstream.
+        if getattr(m.hardware,"well_return",None):
+            m.hardware.well_return(s,rows,side*sg>0)
+        else:
+            s.strips(rows,"grey",side*sg<0)
         for x in (.38,.64,.79,.99,1.24,1.52,1.69):
             former(s,pt(x,d,fair_z(x)+.022),pt(x,d,roof(x)),(0,sg,0),
                    holes=2 if x<.70 else 0)

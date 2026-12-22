@@ -1365,6 +1365,8 @@ def vertical(m):
                    for d,z in [(hinge-.028,2.098),(hinge+.035,2.098),(13.32,2.094),
                                (13.45,2.090),(13.68,2.090),(13.92,2.090)]],"Seal",True,False,"Seal")
     # Separate rolled door seam, latch escutcheons and aft pressure cap.
+    if hasattr(getattr(m,"assembly",None),"chute"):
+        return m.assembly.chute(m)
     rows = []
     for q,r in [(-.84,.051),(-.72,.085),(-.53,.093),(-.28,.097),(-.02,.098),
                 (.017,.098),(.022,.093),(.030,.093),(.033,.098),(.183,.093),(.271,.079),
