@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors
 """Paired F-5E exterior recesses. Dimensions and deployment are visual estimates."""
-from math import cos, sin, sqrt, tau
-from mathutils import Vector
+from math import cos, sin, sqrt, tau, radians
+from mathutils import Matrix, Vector
 from f5e_exterior.fuselage_empennage import Surface, SKIN, forward, fore_uv, turn, mix, ease
 
 
@@ -34,6 +34,48 @@ def perimeter(w, h):
             [(w-i, h) for i in range(w)] + [(0, h-i) for i in range(h)])
 
 
+def reliefs(leaf, pivot, axis, side):
+    """Small ring silhouettes from the open inset, built into the inner face.
+
+    Their exact support is inferred. Keep all of it on the existing leaf node.
+    Work in the sloping hinge frame so the two sides share a single section.
+    """
+    inward = Vector((-side,0,0))
+    up = axis.cross(inward)
+    # Work back from the silhouette in the open-position drawing. Match
+    # the two circular outlines to the direction of the visible barrel.
+    across = Matrix.Rotation(-radians(TRAVEL),3,axis) @ Vector((0,side,0))
+    for along,offset,height in ((-.006,.117,-.029),(-.054,.104,-.032)):
+        origin = pivot + along*side*axis
+        center = origin + offset*inward + height*up
+        turn(leaf,center,across,[(-.007,.022),(-.005,.025),(.005,.025),
+             (.007,.022),(.007,.016),(.006,.014),(-.006,.014),
+             (-.007,.016),(-.007,.022)],24,
+             ["Titanium","Graphite","Titanium","Titanium","Frame","Graphite",
+              "Frame","Titanium"])
+
+        # Pressed web with a narrow rolled edge. The two feet follow the
+        # curved skin across its width and terminate inside its thickness.
+        def seat(u):
+            v = .05
+            for _ in range(4):
+                pt = origin+u*inward+v*up
+                z = section(leaf.model.frame.y(0)-pt.y,abs(pt.x))[1]
+                v += (z-.003-pt.z)/up.z
+            return u,v
+
+        def web(t,w):
+            x = offset
+            outline = [(x-.012+t,height+.018),(x+.012-t,height+.018),
+                       (x+.021-t,height+.021),(x+.020-t,.009),
+                       seat(x+.022-t),seat(x),seat(x-.022+t),seat(x-.041+t),
+                       (x-.028+t,.026),(x-.021+t,height+.021)]
+            return [leaf.vertex(origin+u*inward+v*up+w*axis) for u,v in outline]
+
+        rows = [web(t,w) for t,w in ((.002,-.005),(0,-.0035),(0,.0035),(.002,.005))]
+        leaf.strips(rows,["Titanium","Graphite","Titanium"],loop=True,caps="Graphite")
+
+
 def insert(m, side, grid, is_door):
     shell = m.hull
     w, h = len(grid[0])-1, len(grid)-1
@@ -44,11 +86,14 @@ def insert(m, side, grid, is_door):
     def layout(i, j, lip=0):
         u, v = 2*i/w-1, 2*j/h-1
         if is_door:
-            return X-u*(.055-lip), 2.366+v*(.084-lip)
+            # Break the four corners without disturbing the grid shared with the nose.
+            if abs(u)==abs(v)==1:
+                u, v = u*.955, v*.968
+            return .240-u*(.077-lip), 2.374+v*(.092-lip)
         # Rounded heel and shallow runout just behind the panel seam.
         a = u*sqrt(1-.5*v*v)
         b = v*sqrt(1-.5*u*u)
-        return X-a*(.034-lip)*(1-.13*b), 2.680+b*(.185-lip)
+        return X-a*(.034-lip)*(1-.13*b), 2.675+b*(.190-lip)
 
     def skin(s, x, d, drop=0):
         k, z = section(d, x)
@@ -72,7 +117,7 @@ def insert(m, side, grid, is_door):
             u, v = 2*i/w-1, 2*j/h-1
             scale = 1-26*lip
             return ((3904+110*scale*u*sqrt(1-.5*v*v))/4096,
-                    1-(685+480*scale*v*sqrt(1-.5*u*u))/4096)
+                    1-(414+240*scale*v*sqrt(1-.5*u*u))/4096)
         rim = [(point[0],tile(i,j,0)) for point,(i,j) in zip(rim,border)]
         for lip, depth in [(.002,.00045),(.004,.002),(.006,.005),
                            (.007,.009),(.009,.033),(.012,.050)]:
@@ -88,9 +133,9 @@ def insert(m, side, grid, is_door):
         # Plain tube with a fine edge roll, no flared collar.
         z = section(2.62,X)[1]
         tip = Vector(m.frame.point(side*X, 2.498, z))
-        turn(m.trim,tip,(0,1,0),[(-.354,.016),(-.003,.016),(-.0005,.0157),
-             (0,.015),(0,.0104),(-.00065,.010)],
-             32,["Graphite","Gunmetal","Gunmetal","Graphite","Boot"])
+        turn(m.trim,tip,(0,1,0),[(-.354,.016),(-.003,.016),(-.0005,.0159),
+             (0,.0153),(0,.0106),(-.00065,.010)],
+             32,["Graphite","Graphite","Gunmetal","Gunmetal","Boot"])
         # Keep direct editor light off the interior by giving it a separate
         # occluded strip at the end of the same alloy tile.
         axis = Vector((0,1,0))
@@ -98,45 +143,61 @@ def insert(m, side, grid, is_door):
         b = axis.cross(a)
         def ring(distance,radius):
             return [m.trim.vertex(tip-distance*axis+radius*(a*cos(tau*i/32)+b*sin(tau*i/32)),
-                    ((3810+5*i)/4096,1-(1200+260*distance)/4096)) for i in range(33)]
+                    ((3810+5*i)/4096,1-(671.5+130*distance)/4096)) for i in range(33)]
         m.trim.strips([ring(.00065,.010),ring(.095,.010),ring(.096,0)],SKIN)
         return
 
-    # A real blind pocket remains behind the closed leaf, with a turned-down
-    # jamb and a dark sill. Keep the outside paint continuous across the gap.
-    for lip, depth, mat in [(.0006,.001,SKIN),(.0008,.006,"Seal"),(.002,.038,"Well"),
-                            (.008,.044,"Graphite")]:
+    # Keep the approved straight hinge datum independent of corner rounding.
+    p, q = [Vector(m.frame.point(side*.3148,d,section(d,.3148)[1]))
+            for d in (2.2842,2.4478)]
+    axis = (p-q).normalized()*side
+    pivot = (p+q)*.5
+    pivot.z -= .002
+
+    # Reuse the lower half of the gun atlas for the floor and stamped back.
+    def tile(i,j,y):
+        return ((3794+220*i/w)/4096,1-(y+220*j/h)/4096)
+
+    def pan(i,j,lip,depth):
+        x,d = layout(i,j,lip)
+        z = pivot.z+(pivot.y-m.frame.y(d))*(q.z-p.z)/(p.y-q.y)-depth
+        return shell.pt(side*x,d,z,tile(i,j,718))
+
+    # A stepped seat and a folded return lead down into a drained bay.
+    # The bottom follows the hinge rake, leaving room for the moving insert.
+    for lip, depth, mat in [(.0006,.001,SKIN),(.0008,.010,"Seal"),
+                            (.0038,.011,"Graphite"),(.0045,.015,"Well")]:
         nxt = [skin(shell,*layout(i,j,lip),depth) for i,j in border]
         shell.bridge(rim,nxt,mat,reverse,loop=True)
         rim = nxt
-    shell.strips([[skin(shell,*layout(i,j,lip),depth) for i in range(w+1)]
-                  for j in range(h+1)],"Well",reverse)
-    # The manual inset shows two circular features on the forward wall.
-    for x in (X-.021, X+.020):
-        stem = Vector(m.frame.point(side*x,2.293,section(2.293,x)[1]-.024))
-        turn(m.trim,stem,(0,-1,0),[(-.004,.012),(.002,.012),(.003,.009),
-             (.001,.008),(.001,0)],16,["Graphite","Steel","Gunmetal","Depth"])
+    for lip,depth,mat in [(.005,.059,"Graphite"),(.012,.068,"Seal")]:
+        nxt = [pan(i,j,lip,depth) for i,j in border]
+        shell.bridge(rim,nxt,mat,reverse,loop=True)
+        rim = nxt
+    shell.strips([[pan(i,j,lip,depth) for i in range(w+1)]
+                  for j in range(h+1)],SKIN,reverse)
 
     name = "GunGasDeflector_" + ("L" if reverse else "R")
     leaf = Surface(m, name)
-    def panel(gap, drop):
-        return [[skin(leaf,*layout(i,j,gap),drop) for i in range(w+1)] for j in range(h+1)]
-    face = panel(.0022,0)
-    back = panel(.0027,.004)
+    face = [[skin(leaf,*layout(i,j,.0022)) for i in range(w+1)] for j in range(h+1)]
+    back = [[(skin(leaf,*layout(i,j,.010),.006)[0],tile(i,j,986))
+             for i in range(w+1)] for j in range(h+1)]
     leaf.strips(face, SKIN, reverse)
-    leaf.strips(back, "Titanium", not reverse)
-    wall = [[row[j][i] for i,j in border] for row in (face, panel(.0018,.0008), back)]
-    leaf.strips(wall, ["Frame","Graphite"], not reverse, loop=True)
+    leaf.strips(back, SKIN, not reverse)
+    wall = [[face[j][i] for i,j in border]]
+    for gap,drop in [(.0018,.0008),(.0024,.0036),(.007,.0038)]:
+        wall.append([skin(leaf,*layout(i,j,gap),drop) for i,j in border])
+    wall.append([back[j][i] for i,j in border])
+    leaf.strips(wall, ["Frame","Graphite","Titanium","Graphite"], not reverse, loop=True)
+    reliefs(leaf,pivot,axis,side)
 
-    # Outboard hinge line through the long edge. Its rake follows the deck.
-    p, q = [leaf.verts[row[0][0]].copy() for row in (face[0],face[-1])]
-    axis = (p-q).normalized()
-    pivot = (p+q)*.5
-    pivot.z -= .002
-    axis *= side
-    for dist in (-.052,.052):
-        turn(m.trim,pivot+dist*axis,axis,[(-.012,.0029),(.012,.0029)],
-             12,"Gunmetal",close="Gunmetal")
+    # Short end bushings and shoulders, kept distinct from the long panel seam.
+    for s in (-1,1):
+        end_pin = pivot - .016*side*axis if s==-side else pivot
+        turn(m.trim,end_pin,s*axis,[(.048,.003),(.049,.0045),(.057,.0045),
+             (.057,.003),(.059,.003),(.059,.0045),(.073,.0045),(.074,.003),
+             (.086,.003)],12,["Steel","Gunmetal","Steel","Graphite","Steel",
+                            "Gunmetal","Steel","Graphite"],close="Gunmetal")
     obj = leaf.emit(pivot)
     m.assembly.motion(obj, GROUP, axis, 0, TRAVEL)
     obj["ocs_part"] = name

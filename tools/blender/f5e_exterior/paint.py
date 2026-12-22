@@ -351,14 +351,32 @@ def weather(out, *, lettering=False, gun_doors=False):
             r.ellipse((x-3,y-3,x+3,y+3),225)
     if gun_doors:
         # Keep the stock panel joint and access hatch off the moving skin.
-        for canvas, value in ((p,128),(c,0),(o,0),(r,0)):
-            canvas.rectangle((942,189,1350,388),value)
-        for x,y in ((977,238),(977,296),(977,351),(1100,248),(1100,343),
-                    (1139,231),(1184,220),(1231,211),(1276,214),(1310,248),
-                    (1280,288),(1237,302),(1190,312),(1147,323)):
-            dzus(x,y,.64)
-        # Light rubbing at the outlet, darkening only where it turns inward.
-        o.ellipse((1175,239,1290,289),74)
+        for canvas, value in ((c,0),(o,0),(r,0)):
+            canvas.rectangle((942,185,1350,392),value)
+        panel = [(962,393),(962,184),(1339,184),(1339,342),
+                 (1092,374),(1092,393)]
+        p.polygon(panel,128)
+        # The fixed blast panel wraps around a notch for the door. Follow
+        # the sloping arc-length UVs rather than crossing the lip of the slot.
+        seam(panel)
+        for i,(x,y) in enumerate(((975,205),(975,245),(975,285),(975,326),(975,367),
+                                  (1007,195),(1055,193),(1104,207),(1104,354),
+                                  (1132,207),(1178,207),(1224,207),(1270,207),
+                                  (1314,207),(1328,245),(1328,294),(1316,329),
+                                  (1272,334),(1226,340),(1181,345),(1136,350))):
+            a = (i*1.97)%pi
+            c.ellipse((x-2.5,y-5,x+2.5,y+5),outline=205,width=.85)
+            r.arc((x-2,y-4,x+2,y+4),25,145,158)
+            for angle in (a,a+pi*.5):
+                dx,dy = 1.85*cos(angle),3.6*sin(angle)
+                c.line((x-dx,y-dy,x+dx,y+dy),248,1.2)
+        # Restrained rubbing behind the muzzle. Keep the door exterior painted.
+        for x,y,length in ((1102,291,43),(1165,321,81),(1245,236,55)):
+            for k in range(5):
+                o.ellipse((x+2*k,y-13+k,x+length-2*k,y+13-k),14+10*k)
+        for y in (225,339):
+            for x in (1001,1068):
+                c.ellipse((x-1.5,y-3,x+1.5,y+3),outline=147,width=.7)
     plate,cut,wear,oil = (mask.resolve() for mask in (p,c,r,o))
     # Correlated tonal wash, with elongated streaks along local airflow.
     noise = np.random.default_rng(49)
@@ -400,11 +418,32 @@ def weather(out, *, lettering=False, gun_doors=False):
     if gun_doors:
         # Replace the old stainless liner tile. The new pressed lip runs
         # from painted skin into a shadowed heel with a smooth transition.
-        height_field = np.clip((y-344)/384,0,1)
-        fade = np.clip((1-np.hypot((x-3904)/110,(y-685)/480))/.28,0,1)
-        soot = np.maximum(height_field*fade,(y>1186).astype(float))
+        height_field = np.clip((y-243.5)/192,0,1)
+        fade = np.clip((1-np.hypot((x-3904)/110,(y-414)/240))/.28,0,1)
+        scuff = np.exp(-2.3*cross**2-((y-261)/67)**2)
+        soot = np.maximum(np.clip(height_field*fade+.24*scuff*fade,0,1),
+                          (y>664).astype(float))
         groove[liner] = 0
         edge[liner] = 0
+        # In the same island, reserve two small tiles for the pan and inner
+        # face. Darken the returns and two mounting rows. Expose rubbed metal
+        # along the edges of the stamped sheet. No source imagery is used.
+        trim = np.s_[700:1228,3768:4041]
+        ty,tx = np.mgrid[700:1228,3768:4041]
+        leaf = ty>=960
+        u,v = (tx-3904)/110.,(ty-np.where(leaf,1096,828))/110.
+        margin = 1-np.maximum(abs(u),abs(v))
+        shadow = np.exp(-np.maximum(0,margin)*7)
+        bay_grain = mottling[trim]+grain[trim]*2
+        rub = np.exp(-((margin-.08)*45)**2)*leaf
+        deposit = np.exp(-3.6*(u-.24)**2-13*(abs(v-.03)-.43)**2)
+        # Local drain on the floor. Its precise position is illustrative.
+        drain = np.hypot(u+.56,(v+.72)*1.65)*(~leaf)+leaf
+        relief_band = np.exp(-((drain-.076)*61)**2)
+        recess = np.clip((.07-drain)*60,0,1)
+        groove[trim] = .55*rub+.7*relief_band+recess
+        metal = (56+49*leaf+bay_grain+27*rub+59*relief_band-26*deposit
+                 -31*shadow)*(1-.88*recess)
     # Reserve a tile clear of all flying surfaces for the continuous
     # inlet throat. Fade direct colour, ambient and normal relief together.
     tile = np.s_[3460:4040,3568:4050]
@@ -434,6 +473,9 @@ def weather(out, *, lettering=False, gun_doors=False):
                 paint = [178,189,198][i]+mottling[liner]+grain[liner]
                 ch[liner] = (paint*(1-.985*soot) if name=="Alloy" else
                              [249-237*soot,100+122*soot,76+176*soot][i])
+                ch[trim] = (metal*[.94,1.,1.06][i] if name=="Alloy" else
+                            [218-120*shadow-68*deposit-80*recess,
+                             154+29*deposit-30*rub+bay_grain,163+35*rub-78*deposit][i])
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")

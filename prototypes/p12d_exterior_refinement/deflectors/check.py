@@ -21,6 +21,41 @@ doors = run.group("GunGasDeflectors")
 assert doors == ["GunGasDeflector_L","GunGasDeflector_R"]
 rec = dict(sha256=run.report["sha256"], samples_per_leaf=201, visual_states={}, checks={})
 points, faces = run.geom["Fittings"]
+
+
+def check_attachments(name):
+    """Connected islands of the reimported leaf must touch one another."""
+    verts, tris = run.geom[name]
+    # glTF splits positions at normals, UV seams and material changes.
+    parent = {}
+    def root(v):
+        while parent[v] != v:
+            parent[v] = parent[parent[v]]
+            v = parent[v]
+        return v
+    key = [tuple(round(float(c),6) for c in v) for v in verts]
+    for tri in tris:
+        for i in tri:
+            parent.setdefault(key[i],key[i])
+            parent[root(key[i])] = root(key[tri[0]])
+    groups = {}
+    for tri in tris:
+        groups.setdefault(root(key[tri[0]]),[]).append(tri)
+    # One skin, two rings, two webs. Traversal also catches a detached pair.
+    assert len(groups)==5,(name,len(groups))
+    trees = [BVHTree.FromPolygons(verts,g,all_triangles=True) for g in groups.values()]
+    seen = {0}
+    stack = [0]
+    while stack:
+        tree = trees[stack.pop()]
+        for i,t in enumerate(trees):
+            if i not in seen and tree.overlap(t):
+                seen.add(i)
+                stack.append(i)
+    assert len(seen)==len(trees),(name,"detached",seen)
+    return len(seen)
+
+
 for name,sign in zip(doors,(-1,1)):
     # Separate fixed barrel geometry from the intentionally touching hinge pins.
     barrels = [f for f in faces if all(2.49 < 7.3405-points[k].y < 2.86 and
@@ -54,7 +89,8 @@ for name,sign in zip(doors,(-1,1)):
                 axes_cm=[[100*b,100*a,100*c] for a,b,c in
                          (mat@Vector(v) for v in ((0,0,0),(1,0,0),(0,1,0)))])
     assert drift<1e-6 and heights==heights[::-1] and max(heights)-heights[0]>.02
-    rec["checks"][name] = dict(pivot_drift_m=drift,barrel_triangles=len(barrels),
+    rec["checks"][name] = dict(connected_islands=check_attachments(name),
+        pivot_drift_m=drift,barrel_triangles=len(barrels),
         witness_lift_m=max(heights)-heights[0],min_witness_to_barrel_m=gap)
 print("Door sweep",rec["checks"])
 (OUT/"doors.json").write_text(json.dumps(rec,indent=2))

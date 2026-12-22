@@ -1,11 +1,11 @@
 {
-  "scope": "Local complete exterior preview for owner review before P-12e",
-  "previous": "06922b8",
-  "inspection_source_sha256": "bcc6c2482b6f7ee0df55902851e1749b623fb08a881b856b9e9eba0a64ed3bf4",
+  "scope": "Local whole-aircraft exterior preview v2 for owner review before P-12e",
+  "previous": "8c430a1",
+  "inspection_source_sha256": "eb5724b3ef0bd0a8cf8786fcf4be3a3c5676e1913d16fd97115c6af43eb52045",
   "playback": {
-    "sha256": "a1efce8fac227df784ea28b1a40bff53a6499d6def90bef1aa96cdf9a7e52549",
-    "file": "F-5E-1986-Whole-Aircraft.glb",
-    "bytes": 17248008,
+    "sha256": "5e3705e284a30de6f109a0bfae029170a0304042913b8bd5f9308a9525cc0c2a",
+    "file": "F-5E-1986-Whole-Aircraft-v2.glb",
+    "bytes": 17420772,
     "blender": "5.3.1",
     "nodes": 221,
     "images": 14,
@@ -252,16 +252,18 @@
   },
   "sweep": {
     "GunGasDeflector_L": {
+      "connected_islands": 5,
       "pivot_drift_m": 0.0,
       "barrel_triangles": 416,
-      "witness_lift_m": 0.05304849147796631,
-      "min_witness_to_barrel_m": 0.05939825624227524
+      "witness_lift_m": 0.07882153987884521,
+      "min_witness_to_barrel_m": 0.0785408690571785
     },
     "GunGasDeflector_R": {
+      "connected_islands": 5,
       "pivot_drift_m": 0.0,
       "barrel_triangles": 416,
-      "witness_lift_m": 0.05304849147796631,
-      "min_witness_to_barrel_m": 0.05939825624227524
+      "witness_lift_m": 0.07882153987884521,
+      "min_witness_to_barrel_m": 0.0785408690571785
     }
   },
   "samples_per_leaf": 201,
@@ -285,6 +287,34 @@
     "nozzle_rays": 361984
   },
   "cameras": {
+    "deck_raised": {
+      "seat": null,
+      "eye_rfu_mm": [
+        -1290.7258552763844,
+        7671.269618025618,
+        5413.813883741294
+      ],
+      "offset_rfu_mm": [
+        -1290.7258552763844,
+        7671.269618025618,
+        5413.813883741294
+      ],
+      "pitch": -51.51423332177322,
+      "yaw": 155.4925947698703,
+      "hfov": 14.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "light": 1.45,
+      "aim_rfu_m": [
+        0,
+        4.84,
+        1.5
+      ],
+      "range_m": 5.0,
+      "state": "raised"
+    },
     "grazing_closed": {
       "seat": null,
       "eye_rfu_mm": [
@@ -312,6 +342,34 @@
       ],
       "range_m": 5.0,
       "state": "closed"
+    },
+    "grazing_raised": {
+      "seat": null,
+      "eye_rfu_mm": [
+        -119.89208574332497,
+        10005.50357263854,
+        1365.1573749576512
+      ],
+      "offset_rfu_mm": [
+        -119.89208574332497,
+        10005.50357263854,
+        1365.1573749576512
+      ],
+      "pitch": 2.0039574461411185,
+      "yaw": 178.62516521943058,
+      "hfov": 13.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "light": 2.2,
+      "aim_rfu_m": [
+        0,
+        5.01,
+        1.54
+      ],
+      "range_m": 5.0,
+      "state": "raised"
     },
     "plan_raised": {
       "seat": null,
@@ -480,37 +538,68 @@
       ],
       "range_m": 14.0,
       "state": "parked"
+    },
+    "well_raised": {
+      "seat": null,
+      "eye_rfu_mm": [
+        1665.9787655743694,
+        1848.8035325337107,
+        4957.50089293927
+      ],
+      "offset_rfu_mm": [
+        1665.9787655743694,
+        1848.8035325337107,
+        4957.50089293927
+      ],
+      "pitch": -42.96098380546729,
+      "yaw": -31.7594800848128,
+      "hfov": 6.6,
+      "size": [
+        1920,
+        1080
+      ],
+      "light": 1.6,
+      "aim_rfu_m": [
+        -0.26,
+        4.96,
+        1.55
+      ],
+      "range_m": 5.0,
+      "state": "raised"
     }
   },
   "engine": "5.9.0-61469031+++UE5+Release-5.9",
   "sha256": {
-    "evidence/grazing_closed.png": "b434474744bb176accb10de60d2e43049b378d5d3821068ea4e36dbce30fea49",
-    "evidence/plan_raised.png": "a5be9e4667d632bac747e24ba78da0241bae724955909a717f2b0d2894aeadb2",
-    "evidence/quarter_closed.png": "b30d97a111fce33094a3900770498058ed67102291f88d589abf6e2787252d63",
-    "evidence/quarter_half.png": "f59dada92390b35c5af08399afd3e72dbc3b62e17ed880245bb5e3bed598df37",
-    "evidence/quarter_raised.png": "364f6b8f01231aa6ff72020e16d88fb4c40975ee6390eb11ced48f31f9dae50a",
-    "evidence/side_closed.png": "b4e3451e68a550b789633faf7c0618559585e7b8121310ef3142cd0ea968d495",
-    "evidence/ue5.png": "9cf9e08cd3592908997a48d050ae6afea3462d9bc31679bb44c53512eb6ea344",
-    "_renders/F-5E-1986-Whole-Aircraft.glb": "a1efce8fac227df784ea28b1a40bff53a6499d6def90bef1aa96cdf9a7e52549",
-    "_renders/F-5E-1986-Whole-Aircraft.blend": "678e4c7254a24eab70225834b4d08e4e1f9c9b2e472c51ee9a0e381ee6f01bf4",
-    "_renders/F5E.glb": "bcc6c2482b6f7ee0df55902851e1749b623fb08a881b856b9e9eba0a64ed3bf4",
-    "_renders/motion.json": "44760eec90b443afb733e0326dac254c8750406acea7c64b030c26b635d7c324",
-    "_renders/doors.json": "a8a899b2d3ea2b2d3431fafa9d253d2e749b346aec738ba6d15a741c32a5ee1c",
-    "_renders/poses.json": "2c7d45d31e66e4912490e0c3f49b713b494297a2cdb518000ec8457ba439afba",
-    "_renders/playback.json": "bea4154c673448d33f71db0266d28560c58b9ed641c453879f53bd3ce9f8284f",
-    "_renders/ue917d4406a/detail/run.json": "6e9a7917aebaebfc69a0f55a18f4c89e11889955488de530870479cc17455944",
-    "SOURCES.md": "3c46dd1cddef1597fc3c79d557725da088e8e9403a10c893d912757511558bd4"
+    "evidence/deck_raised.png": "4a94051c0d3bbfb2b10613eeb30b333d8fd7203af90b297ed00396af3da6f8c7",
+    "evidence/grazing_closed.png": "8445b2e1486c6f56508462fcfcccca26029872c66b2b116289edc7c7b04ffbc3",
+    "evidence/grazing_raised.png": "68477236ca385e3e7d592edc987512e7bb6825da0388809dc3a34104436783b1",
+    "evidence/plan_raised.png": "a1b06c516e29fd19993b916b307cb0ffda625f529e26f49658597315128b102c",
+    "evidence/quarter_closed.png": "5a7e120c390ce31e844cb86029cd70a8da9b332e4a2f9f8bbcc7dd438ba8ba2c",
+    "evidence/quarter_half.png": "12fbfbaa8930ee28c56315ad6288cd0ae1f72c4d5419e8e780dc5729fa61d7d9",
+    "evidence/quarter_raised.png": "7bd90f6bb53fc989173fa7bfe5db5cb4576018b00ba13891e536f476501c059f",
+    "evidence/side_closed.png": "3a173145bf16f34e835c14bae52fd2889533caa5e8d21f12200a8ec4f28d6884",
+    "evidence/ue5.png": "4ab49baaa83a7583bd494f0af0a8776b22ece20880573ccfcfa05a6df3b22454",
+    "evidence/well_raised.png": "3cd815782d552dec9b3b5def99b11837b016980904670ed691dff428040e4f70",
+    "_renders/F-5E-1986-Whole-Aircraft-v2.glb": "5e3705e284a30de6f109a0bfae029170a0304042913b8bd5f9308a9525cc0c2a",
+    "_renders/F-5E-1986-Whole-Aircraft-v2.blend": "7806f17d63f95ff2d52b1211735788df55ba6b5734dfd385234f00561d600777",
+    "_renders/F5E.glb": "eb5724b3ef0bd0a8cf8786fcf4be3a3c5676e1913d16fd97115c6af43eb52045",
+    "_renders/motion.json": "7854f935b1aa7c30784116529e817aa7bf45d086d844f37de8983bf9f82076c1",
+    "_renders/doors.json": "767c3f323489954fcc4968506adad0ba02c3b2c38cd17b864a32c27e3d846bd8",
+    "_renders/poses.json": "75947d051543ac09bae99a19bbd92866771d87154b7722012adec8cf9cf17d84",
+    "_renders/playback.json": "2c2f1342e3c8bb4c2518ede4c92a5d282b3afb19154fc87b4b403f1808680ec4",
+    "_renders/ueab4961207/detail/run.json": "6d2d77fe17fa2a99cd8fb132a64111c7bddba6354fd6d930ccb93fbb03621167",
+    "SOURCES.md": "2ff00e8892104f5fb90d14452db9f0f943ef51a541c84e8f53427e4e5d1ad929"
   },
   "source_lf_sha256": {
     "prototypes/p12d_exterior_refinement/deflectors/build.py": "bc04f9d5d794b77ab66669539dafd79018d1589b038ff1336b258e2639e710a6",
-    "prototypes/p12d_exterior_refinement/deflectors/check.py": "a5283a174c32ca65320f9135af0ee392a7bbce6e54541d0275ef0842d08878f9",
-    "prototypes/p12d_exterior_refinement/deflectors/gun_deck.py": "1a4652d78cdf6d77598753d60d4098f68eab4e3d66c1f749a45f6561feeff36b",
+    "prototypes/p12d_exterior_refinement/deflectors/check.py": "9192eb11f68e318713758ab4f1aba391a4c456fcd3fbe90868bb63fb98aa69b2",
+    "prototypes/p12d_exterior_refinement/deflectors/gun_deck.py": "b546fa296eaa5fe7b79a621fdc82821eff265eca3daa8cc31d20632e217fc36b",
     "prototypes/p12d_exterior_refinement/deflectors/playback.py": "b5327aef27a4c6b3dca6320fd036b7342b574fbb8ca430a247a6165f74adb45d",
-    "prototypes/p12d_exterior_refinement/deflectors/review_glb.py": "1a37a28cfa733a700b9d68e18ce860caa6d7a9b554c007a1a1eea8f576c9368a",
-    "prototypes/p12d_exterior_refinement/deflectors/views.py": "9a68a0865b2f3c12bf36c8450bd1b579a9098f7120d0e245dfc286f875483550",
+    "prototypes/p12d_exterior_refinement/deflectors/review_glb.py": "b10b452bcc5385061839b330f0534d6486da58548578c9d6149a6ddf53fadeef",
+    "prototypes/p12d_exterior_refinement/deflectors/views.py": "326ba09db04c295ad9a0a320f0cc932836837c3c62933701e29d5425a1e2844b",
     "prototypes/p12d_exterior_refinement/master.py": "080047f01e6f02306a112827bc34bf623b987e78a6e19a6f60ddb8f2a321f00a",
     "prototypes/p12d_exterior_refinement/pigment.py": "4a32c22f8353bb54ce23fc8302d19f4e4ff26269805db55e05fa019af90dedfb",
     "tools/blender/f5e_exterior/fuselage_empennage.py": "b1caa7ce99d9e3842ed299cdb2ae1c25b84173268c8e8f754761c71521c3734f",
-    "tools/blender/f5e_exterior/paint.py": "061e3129ff595e0480e14889e9253eee7f06074f70706a1bce0089d5b66dbc0f"
+    "tools/blender/f5e_exterior/paint.py": "e2a228e7ecc8396d74beb06c4ee65afa57d1ad9062b68565b3aa403b37804075"
   }
 }

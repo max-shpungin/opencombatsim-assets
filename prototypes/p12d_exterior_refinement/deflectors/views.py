@@ -62,6 +62,11 @@ def focus(rig):
                 yield from shot("grazing_"+label,(0,5.01,1.54),(-.024,1,-.035),13.,label,2.2)
                 yield from shot("plan_"+label,(0,4.58,1.47),(-.16,.03,1),24.,label)
                 yield from shot("side_"+label,(0,4.2,1.5),(-1,.72,.10),51.,label,1.65)
+            if label == "raised":
+                yield from shot("well_raised",(-.26,4.96,1.55),(.52,-.84,.92),6.6,label,1.6)
+                yield from shot("lip_raised",(.26,4.95,1.53),(-.25,1,.82),6.8,label,1.6)
+            if label in ("closed","raised"):
+                yield from shot("deck_"+label,(0,4.84,1.5),(-.31,.68,.94),14.,label,1.45)
         rig.light(1.)
 
     rig.snap = snap
