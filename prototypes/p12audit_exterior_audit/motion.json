@@ -1,0 +1,167 @@
+{
+  "stabilator_commands_deg": [
+    -20,
+    -17,
+    0,
+    5,
+    17
+  ],
+  "gear_fields": "local quaternion components",
+  "roll_columns_deg": [
+    "command",
+    "L",
+    "R"
+  ],
+  "p06_all_four": {
+    "parts": 14,
+    "Stabilator_L": [
+      -20,
+      -17,
+      0,
+      5,
+      5
+    ],
+    "Stabilator_R": [
+      -20,
+      -17,
+      0,
+      5,
+      5
+    ],
+    "gear": [
+      {
+        "gearPosFrac": 1,
+        "nose_x": 0,
+        "left_main_z": 0
+      },
+      {
+        "gearPosFrac": 0.85,
+        "nose_x": 0.047695,
+        "left_main_z": 0.046106
+      },
+      {
+        "gearPosFrac": 0.5,
+        "nose_x": 0.382683,
+        "left_main_z": 0.370557
+      },
+      {
+        "gearPosFrac": 0.15,
+        "nose_x": 0.672577,
+        "left_main_z": 0.654178
+      },
+      {
+        "gearPosFrac": 0,
+        "nose_x": 0.707107,
+        "left_main_z": 0.688355
+      }
+    ],
+    "left_lef_qx": -0.194371,
+    "left_tef_deg": 20,
+    "left_brake_deg": 48,
+    "roll": [
+      [
+        16.25,
+        16.25,
+        -16.25
+      ],
+      [
+        25,
+        25,
+        -25
+      ],
+      [
+        30,
+        25,
+        -30
+      ],
+      [
+        -30,
+        -30,
+        25
+      ]
+    ]
+  },
+  "p12a": {
+    "parts": 2,
+    "TailplanePivot": [
+      5,
+      5,
+      0,
+      -5.882353,
+      -20
+    ]
+  },
+  "p12b": {
+    "parts": 94,
+    "gear": [
+      {
+        "gearPosFrac": 1,
+        "nose_x": 0,
+        "left_main_z": 0,
+        "nose_door_z": -0.71325,
+        "inner_left_z": 0.62932
+      },
+      {
+        "gearPosFrac": 0.85,
+        "nose_x": 0,
+        "left_main_z": 0,
+        "nose_door_z": -0.71325,
+        "inner_left_z": 0.62932
+      },
+      {
+        "gearPosFrac": 0.5,
+        "nose_x": 0.398749,
+        "left_main_z": 0.450098,
+        "nose_door_z": -0.71325,
+        "inner_left_z": 0.62932
+      },
+      {
+        "gearPosFrac": 0.15,
+        "nose_x": 0.731354,
+        "left_main_z": 0.803857,
+        "nose_door_z": -0.71325,
+        "inner_left_z": 0.62932
+      },
+      {
+        "gearPosFrac": 0,
+        "nose_x": 0.731354,
+        "left_main_z": 0.803857,
+        "nose_door_z": 0,
+        "inner_left_z": 0
+      }
+    ],
+    "left_lef_qx": -0.184764,
+    "left_tef_deg": 20,
+    "left_brake_deg": 48,
+    "rod": {
+      "deg": 65.572301,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "roll": [
+      [
+        16.25,
+        16.25,
+        -22.75
+      ],
+      [
+        25,
+        25,
+        -35
+      ],
+      [
+        30,
+        25,
+        -35
+      ],
+      [
+        -30,
+        -35,
+        25
+      ]
+    ]
+  }
+}
