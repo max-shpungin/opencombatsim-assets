@@ -1,0 +1,104 @@
+{
+  "task_id": "P-UE1",
+  "passes": 3,
+  "decision": "accepted",
+  "scope": "UE 5.9 editor measurement only. Setup and controlled import, measurement with focused camera checks, independent interpretation and blind warning retest. Negative findings retained. No aircraft modification, adoption or budget change.",
+  "independent_review": "Independent methods reviewer verified all three source digests, 44 byte-identical repeat frames, 16 CSV draw medians, all controls and hands. Inspected quarter_sun, day0_2560, s1_normal_fixed vs s1_normal_culled and the raised instructor night trial. Confirmed hood loss by independent intersections. Rejected culling credit and isolated GPU timing claims. Dark hand fields corrected to null because the last pose remains. Separate visual reviewer read day0_1920, night0_2560, day1_1920, night1_3440 and day1_limit blind, then four raised instructor views. Identified missing pilot top mark, obscured rear runway at datum and weak night FIRE separation. A final changed-state read of station_C_1920, station_A_2560, station_B_1920 and station_B_3440 correctly identified neither/right/right/right FIRE, scales 20/10/5/5, approximate speeds 320/235/415/415 kt and left RPM near 71/64/88/88 percent. Commands were 321/236/417/417 and 70/64/88/88. Reviewer passed instructor framing with lower night confidence. Author checked remaining native pairs. No exact needle or operational qualification inferred.",
+  "ue_method": "From repo root run python -B prototypes/ue5_harness/inspect_f5.py then reduce_f5.py on its run directory as described in TRACK_A.md. Two independent UE imports, separate texture probe, balanced timing and rear camera retest. The baseline records all camera/lighting settings, hardware and inputs.",
+  "limitations": "Pilot upper radar edge blocked. Empty cockpit bay in E exterior. No installed F nose or occupants. The night rig is a contrast test. KTX paths rejected. Display marks and limited hand and lamp changes are scripted. Live displays, real input, native runtime, packaged performance and headset fit remain open. Retain P-11 register, owner grip override, compass lever issue and original conditional readiness.",
+  "result": "Measurement complete. The pilot loses 11.67 mm of radar height. Recommend provisional rear offset 85 mm up, pitch -16 degrees, 74 degrees horizontal at 16:9. Retain the original hood and gates. Reject blanket culling. Address texture ingestion and display bindings before adoption.",
+  "ue_captures": [
+    "evidence/dark0.png",
+    "evidence/day0_2560.png",
+    "evidence/day0_3440.png",
+    "evidence/day0_limit.png",
+    "evidence/night0_1920.png",
+    "evidence/night0_2560.png",
+    "evidence/night0_3440.png",
+    "evidence/quarter_neutral.png",
+    "evidence/quarter_sun.png",
+    "evidence/s0_console_fixed.png",
+    "evidence/s1_console_fixed.png",
+    "evidence/s1_normal_culled.png",
+    "evidence/s1_normal_fixed.png",
+    "evidence/side_neutral.png",
+    "evidence/static0.png",
+    "evidence/static1.png",
+    "evidence/station_A_1920.png",
+    "evidence/station_A_2560.png",
+    "evidence/station_A_3440.png",
+    "evidence/station_B_1920.png",
+    "evidence/station_B_2560.png",
+    "evidence/station_B_3440.png",
+    "evidence/station_C_1920.png",
+    "evidence/track0.png",
+    "evidence/ue5.png"
+  ],
+  "sha256": {
+    "evidence/dark0.png": "f908db965cd8ea66a58e1078ca9e14cfef50494360c910799b1f320dbc1f5f68",
+    "evidence/day0_2560.png": "3cc290a5ceff6b80ce94fd1a1569e2ac24d6f75a4074b4a04999fd7515a52da5",
+    "evidence/day0_3440.png": "3f20de5ec07bd66dcb003d45977473c56c7b33a06cf50bbdc43a1f989f2a8cb3",
+    "evidence/day0_limit.png": "a0b3cf91112e5b5b5ed201918ccd753762fc727aa9a4c04dbdfe26ad6bfb7cd9",
+    "evidence/night0_1920.png": "b118a299ec0efa0ab4362e2cc527e5f85df959c6b3be220b478ab3a670015db6",
+    "evidence/night0_2560.png": "74c9a3eae7f72b0e12a5caf845cec72769b0a1fa9374384726505c27a6ae49d7",
+    "evidence/night0_3440.png": "3529869f1242b5d7bf046ed450bd6e1a60e1fee4c4b7c576a402ecf51145e681",
+    "evidence/quarter_neutral.png": "05a818870fc4318c4918842e707d490673e23001dd3e1ae776f1b0b66c081274",
+    "evidence/quarter_sun.png": "3df5a5257dfc9d939611dd8f0f94e5193f976c3f6857a7137682cd66b39a1150",
+    "evidence/s0_console_fixed.png": "4f51d5b2630360f06cc9ec965f94938ee2f15ec16fc6c8d52748fdd85fb8782c",
+    "evidence/s1_console_fixed.png": "76290fb648d9965880b9158124b72668c8ae934c7435e233372dfe8d53f095dc",
+    "evidence/s1_normal_culled.png": "710fa2a5454e76be134507854ec63553fdd622f64d339a4b8690cb8b506c627a",
+    "evidence/s1_normal_fixed.png": "cc5f62b4c87e276df9d4d366e691e958b9bb4d7645c30fd2fed9c8abd310cf2d",
+    "evidence/side_neutral.png": "bdae0f731491666f8d34ad3e430658d2f391b1a8e2fcabd3717f5d95c9a2e3d6",
+    "evidence/static0.png": "65e3a23ec2572fbed791af0c5627bc154a3e56d9ace0cb5b5706260a55201e52",
+    "evidence/static1.png": "5bf4494fc58cfc6b2b54a4a58247cf87f95e6dfca7f0683b773e1e026949e16c",
+    "evidence/station_A_1920.png": "c2b189aa3915e3db447f8d3d5b42c45321cc9e208fd75b56aee7d5383932c780",
+    "evidence/station_A_2560.png": "9d48d7f1551267efc06cfa4af26757462119091d9bbc9a71d2d831d14d36430e",
+    "evidence/station_A_3440.png": "0e00c3f34c4050c1bb56303fe19696c97c166e2a051d50060b3df288ac97a244",
+    "evidence/station_B_1920.png": "df55dc17c7fa4a5e568e7d4f7afdfae24726ad15fac46aed3979a5da77abab0f",
+    "evidence/station_B_2560.png": "e26d25bf45204eba695d951f48491cd993eba239098298db7d1cd9bc1dac96e2",
+    "evidence/station_B_3440.png": "acbf255cb9ca014d647ee6da8ab65672c3e40f82d4c4991201dbf4bacd3a7245",
+    "evidence/station_C_1920.png": "ee18fb999b060a9c6a6deed122848eca47572508ce67cc1784ffb608b2f7dec7",
+    "evidence/track0.png": "e6f924cdd719420e80df298339ec2189304c3136643ca3a6a993cdcd25dfbc27",
+    "evidence/ue5.png": "59133b416d0454a9e308cdb78e01a4e8b441c5fe846dc9e31014216aac28a265",
+    "../p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb": "8a5af764269d8dbd1db22a9c2d42e30318c67389ef43a770401a93007789d23c",
+    "../p12a_f5e_hero_fuselage_empennage/f5e_hero_fuselage.glb": "4b6bcc561134f29d54e78f41ab0074a3854bfe47ece607f560ad6486e664999f",
+    "../p12b_f5e_hero_wings_gear_stores/f5e_hero_wings_gear_stores.glb": "abefde22e846407abd9a0815b306106e814c09d7a48beb45e5e0842e54871333"
+  },
+  "findings": [
+    {
+      "status": "accepted",
+      "observation": "Both clean imports reconcile all 456 bindings and 59 hands. 988 primitive uses exceed v1.",
+      "evidence": "baseline.json measurements.geometry and evidence/static0.png"
+    },
+    {
+      "status": "accepted",
+      "observation": "The pilot loses the upper test mark at every normal resolution. Center and three other edges remain visible.",
+      "evidence": "evidence/ue5.png, evidence/day0_limit.png and baseline.json measurements.monitor"
+    },
+    {
+      "status": "accepted",
+      "observation": "Raising the instructor eye 85 mm restores the threshold and keeps all five marks in one frame. Dim warnings need runtime retest.",
+      "evidence": "evidence/station_A_1920.png, evidence/station_B_1920.png and evidence/station_C_1920.png"
+    },
+    {
+      "status": "accepted",
+      "observation": "The apparent instructor draw reduction removes visible hardware. Mirror cost is separately measured with console controls.",
+      "evidence": "evidence/s1_normal_fixed.png, evidence/s1_normal_culled.png and baseline.json measurements.mirrors"
+    },
+    {
+      "status": "accepted",
+      "observation": "Stock import rejects embedded Basis and external native KTX2. PNG control uses one shared ORM.",
+      "evidence": "baseline.json measurements.textures.samples"
+    },
+    {
+      "status": "accepted",
+      "observation": "Front optical and both finite surfaces respond to the diagnostic harness. Two radar bindings are missing from source.",
+      "evidence": "evidence/track0.png, evidence/dark0.png, evidence/station_A_2560.png and baseline.json measurements.displays"
+    },
+    {
+      "status": "accepted",
+      "observation": "Both E kits share scale, origin and grade. Installation review remains with the audit.",
+      "evidence": "evidence/quarter_neutral.png, evidence/quarter_sun.png, evidence/side_neutral.png and baseline.json measurements.exterior"
+    }
+  ]
+}
