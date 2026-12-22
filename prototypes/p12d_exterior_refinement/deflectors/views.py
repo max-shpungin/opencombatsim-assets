@@ -65,7 +65,12 @@ def focus(rig):
             if label == "raised":
                 yield from shot("well_raised",(-.26,4.96,1.55),(.52,-.84,.92),6.6,label,1.6)
                 yield from shot("lip_raised",(.26,4.95,1.53),(-.25,1,.82),6.8,label,1.6)
+                yield from shot("orbit_raised",(0,4.69,1.54),(-1,.41,1.5),33.,label,1.35)
+            if label in ("closed","half","raised"):
+                yield from shot("port_"+label,(-.25,4.88,1.53),(.57,.68,1.35),9.5,label,1.7)
+                yield from shot("inside_"+label,(.233,4.9,1.565),(-.89,1.18,.93),8.6,label,1.5)
             if label in ("closed","raised"):
+                yield from shot("rim_"+label,(-.26,4.8,1.56),(-.6,1.,.07),7.6,label,1.75)
                 yield from shot("deck_"+label,(0,4.84,1.5),(-.31,.68,.94),14.,label,1.45)
         rig.light(1.)
 

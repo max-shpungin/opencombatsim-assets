@@ -173,6 +173,93 @@ def relief(out,height,density):
     im.save(out,optimize=True)
 
 
+def _gun_finish(grain):
+    """Front atlas gutter. Strip coordinates correspond to gun_deck.atlas().
+    Derive colour, roughness and shallow tooling marks from the same masks.
+    """
+    from PIL import Image
+    rng = np.random.default_rng(317)
+    tiles = []
+
+    def patch(y0,y1):
+        tile = np.s_[y0:y1,24:672]
+        y,x = np.mgrid[tile]
+        def field(w,h):
+            src = Image.fromarray(rng.normal(size=(h,w)).astype(np.float32))
+            return np.asarray(src.resize((x.shape[1],x.shape[0]),Image.Resampling.BICUBIC))
+        return tile,x,y,field(23,13)+.62*field(122,74)+.38*grain[tile]
+
+    def finish(value,ao,rough,metal,height,tint):
+        color = [value-3+tint,value+1,value+5-tint]
+        tiles.append((tile,color,[ao,rough,metal],height))
+
+    def band(a,width):
+        return np.exp(-(a/width)**2)
+
+    tile,x,y,g = patch(24,322)
+    # Worn blue-black tube. The machined face breaks into small catches of
+    # light at its two edges. Keep the transition to the bore fully dark.
+    phase = (x-48)*np.pi/300
+    face = np.clip((y-201)/9,0,1)
+    wear = np.clip(.53+.15*np.sin(phase*7)+.21*g,0,1)
+    roll = band(y-207,4)+band(y-250,3)
+    fade = np.clip((276-y)/21,0,1)
+    steel = (57+12*band(y-184,42)+g*3+face*(26+12*g)+68*wear*roll)
+    finish(4+fade*steel,6+fade*233,192-fade*(90+24*roll+6*g),
+           211+32*roll,.032*g*face+roll*.08,face*(5+4*g))
+
+    tile,x,y,g = patch(328,612)
+    # The unrolled liner follows 16/6/16/6 perimeter intervals.
+    u,v = (x-48)*44/600,(y-354)/202
+    joint = np.minimum.reduce([abs(u-n) for n in (0,16,22,38,44)])
+    corner = band(joint,.7)
+    roll = band(joint-.48,.09)+band(v-.11,.022)+band(v-.89,.025)
+    fold = band(joint-.35,.07)+band(v-.135,.023)
+    hollow = np.maximum(band(v,.16),band(v-1,.21))
+    lip = band(v-.04,.04)
+    d = np.hypot((joint-1.15)*13.6,(v-.205)*202)
+    marks = band(d-3.4,.9)
+    streak = np.exp(-3.5*v.clip(0,1))*np.sin(.36*x+g*.25)
+    finish(74+g*5-28*hollow-20*corner+37*roll-23*fold+21*lip-28*marks+5*streak,
+           206-90*corner-85*hollow-25*fold,160+10*g-44*roll-27*lip,
+           143+55*roll,.19*roll-.24*fold-.43*marks+.02*g,4*streak)
+
+    tile,x,y,g = patch(620,920)
+    # The two pressed cheeks share the same form but pick up different wear.
+    u,v = (x-np.where(x<346,191,501))/2210,(846-y)/1840
+    radial = np.hypot(u,v)
+    rim = band(radial-.0183,.00105)
+    ridge = band(radial-.0205,.00082)
+    flame = np.clip((.067-v)*14,0,1)
+    wear = np.clip(.69+g*.15+.09*np.sin(37*np.arctan2(v,u)),0,1)
+    panel = np.hypot((u+.006)/.015,(v-.059+.17*u)/.026)
+    pressed = np.clip((.97-panel)*6,0,1)
+    stripe = band(panel-1,.08)
+    finish(107+6*g-44*flame-23*pressed+wear*(74*rim+34*ridge)+26*stripe,
+           235-32*pressed-56*band(v-.107,.023),117+39*flame+8*g-52*rim,
+           205-55*flame+31*rim,.34*stripe+.1*ridge-.62*pressed+.032*g,
+           5*g*flame+11*band(radial-.024,.009))
+
+    tile,x,y,g = patch(928,1280)
+    # Curved doubler and hinge strap. Recessed heads with a glint on one side.
+    strap = x<170
+    dx = np.where(strap,x-104,abs(x-346)-112)
+    dy = abs(y-1112)-104
+    radius = np.hypot(dx,dy)
+    seat = band(radius-9,1.35)
+    head = np.clip((8-radius)*.68,0,1)
+    line = band(np.minimum(abs(dx),abs(dy)),1.25)*head
+    step = np.where(strap,abs(x-104)-19,np.maximum(abs(x-346)-128,abs(y-1112)-121))
+    fold = band(step,2)
+    stamp = band(step+4,1.7)
+    rub = np.clip(.72+.21*g,0,1)*fold
+    root = band((y-1112)-.18*(x-346)-4,25)+band((y-1112)-.18*(x-346)-86,24)
+    finish(102+g*6+48*rub-32*root-44*seat+35*head-60*line-19*stamp,
+           226-67*root-82*seat,135+7*g+20*root-34*head-44*rub,
+           174+41*head+39*rub,.2*fold-.24*stamp-.58*seat-.38*line+.25*head+.02*g,3+3*g)
+    return tiles
+
+
 def weather(out, *, lettering=False, gun_doors=False):
     from PIL import Image,ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
@@ -415,13 +502,17 @@ def weather(out, *, lettering=False, gun_doors=False):
     hot = np.exp(-2*cross**2-((y-990)/295)**2)
     bore = (abs(cross)<1)&(y>179)&(y<1211)
     soot = np.clip(.47*bore+.59*hot+.016*np.sin(x*.24)*hot,0,1)
+    finishes = _gun_finish(grain) if gun_doors else []
     if gun_doors:
         # Replace the old stainless liner tile. The new pressed lip runs
         # from painted skin into a shadowed heel with a smooth transition.
         height_field = np.clip((y-243.5)/192,0,1)
         fade = np.clip((1-np.hypot((x-3904)/110,(y-414)/240))/.28,0,1)
         scuff = np.exp(-2.3*cross**2-((y-261)/67)**2)
-        soot = np.maximum(np.clip(height_field*fade+.24*scuff*fade,0,1),
+        debris = np.clip(.66+grain[liner]*.12+mottling[liner]*.09,0,1)
+        track = np.exp(-((abs(cross)-.46)/.23)**2-((y-316)/138)**2)
+        soot = np.maximum(np.clip(height_field*fade+.42*scuff*debris*fade+
+                          .38*track*debris*fade,0,1),
                           (y>664).astype(float))
         groove[liner] = 0
         edge[liner] = 0
@@ -441,8 +532,15 @@ def weather(out, *, lettering=False, gun_doors=False):
         drain = np.hypot(u+.56,(v+.72)*1.65)*(~leaf)+leaf
         relief_band = np.exp(-((drain-.076)*61)**2)
         recess = np.clip((.07-drain)*60,0,1)
-        groove[trim] = .55*rub+.7*relief_band+recess
-        metal = (56+49*leaf+bay_grain+27*rub+59*relief_band-26*deposit
+        # Pressed floor with a stepped return and shallow longitudinal beads.
+        pan = ~leaf
+        step = np.exp(-((margin-.114)*43)**2)*pan
+        beads = np.hypot((abs(u)-.59)*1.5,np.maximum(abs(v)-.39,0))
+        ridge = np.exp(-((beads-.086)*44)**2)*pan
+        recess += np.clip((.082-beads)*19,0,1)*.54*pan
+        rub += step+.67*ridge
+        groove[trim] = .55*rub+.7*relief_band+recess-.86*ridge
+        metal = (79+26*leaf+bay_grain+43*rub+59*relief_band-26*deposit
                  -31*shadow)*(1-.88*recess)
     # Reserve a tile clear of all flying surfaces for the continuous
     # inlet throat. Fade direct colour, ambient and normal relief together.
@@ -476,6 +574,8 @@ def weather(out, *, lettering=False, gun_doors=False):
                 ch[trim] = (metal*[.94,1.,1.06][i] if name=="Alloy" else
                             [218-120*shadow-68*deposit-80*recess,
                              154+29*deposit-30*rub+bay_grain,163+35*rub-78*deposit][i])
+                for rect,base,orm,tooling in finishes:
+                    ch[rect] = (base if name=="Alloy" else orm)[i]
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")
@@ -485,6 +585,8 @@ def weather(out, *, lettering=False, gun_doors=False):
     save("ORM",[249-111*groove-43*stain,lacquer-33*edge+62*stain,
                 76+surface*1.5+edge*124-39*groove],".jpg")
     height = -.38*groove+.08*edge
+    for rect,base,orm,tooling in finishes:
+        height[rect] = tooling
     relief(out/"Normal.png",height,.72)
 
 

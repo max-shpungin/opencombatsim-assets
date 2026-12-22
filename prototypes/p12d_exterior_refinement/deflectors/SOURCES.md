@@ -17,3 +17,11 @@ Scope is the 1986 single-seat exterior in UE. The existing P-12d source receipt 
 * **Recheck of Fig. 1-33**, open inset. The two circular outlines appear one behind the other along the aircraft, ahead of the muzzle. Try two spaced, open reliefs carried by the moving piece in place of the fixed dots in 8c430a1. Attachment, interior finish, flange and support shapes are artistic inferences. Compare both faces and the silhouette at partial and full travel. Leave hidden equipment out.
 
 Opening dimensions, local bevel, hinge axis, travel and pocket fittings are visual estimates. Use a reversible normalized pose for the editor. Track A owns the live state and schedule. No time constant, simulation input or production interface is inferred from these photos.
+
+## Third owner study
+
+Max requested a more convincing opening and allowed interpretation of the shape. Use the Swiss overhead view to judge the dark footprint at aircraft scale, Fig. 1-33 for the two openings, and the oblique close-up for the worn lip and the break in the paint at the hinge. Compare against the same UE viewpoints from 56d6228. Hold the parked front view back for a silhouette check.
+
+**Payerne walkaround 6143**, local exterior_walkaround/f5e_swiss_payerne_6143_guns.jpg, SHA-256 6ec7161cb51fe36a3ff8c7a93d235e684b80fdc6c36eb161d618ed50b6bb8c8f. The grazing view shows dark faces with a very narrow inner catchlight. The skin has broader, softer reflections. The doors are closed and in shadow. This view gives no evidence of the inside of the recess.
+
+Try a tapered and rounded opening, two pierced ribs on a common backing and a turned-down liner. These are original visual interpretations. Keep motion on the same two nodes. Preserve the surrounding loft, muzzle locations and hinge datums. Judge the result in the assembled aircraft and avoid inferring hidden equipment from the drawings.

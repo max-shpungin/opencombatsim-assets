@@ -41,9 +41,15 @@ def check_attachments(name):
     groups = {}
     for tri in tris:
         groups.setdefault(root(key[tri[0]]),[]).append(tri)
-    # One skin, two rings, two webs. Traversal also catches a detached pair.
+    # Skin, backing plate, hinge strip and two integral pierced ribs.
     assert len(groups)==5,(name,len(groups))
     trees = [BVHTree.FromPolygons(verts,g,all_triangles=True) for g in groups.values()]
+    for group,tree in zip(groups.values(),trees):
+        corners = [set(key[i] for i in tri) for tri in group]
+        assert all(corners[a]&corners[b] for a,b in tree.overlap(tree)),(name,"folded surface")
+        edges = [(key[i],key[j]) for a,b,c in group for i,j in ((a,b),(b,c),(c,a))]
+        unique = set(edges)
+        assert len(unique)==len(edges) and all((b,a) in unique for a,b in edges),(name,"open seam")
     seen = {0}
     stack = [0]
     while stack:

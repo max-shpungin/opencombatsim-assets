@@ -8,7 +8,7 @@ from pathlib import Path
 import struct
 
 OUT = Path(__file__).resolve().parent/"_renders"
-TARGET = OUT/"F-5E-1986-Whole-Aircraft-v2.glb"
+TARGET = OUT/"F-5E-1986-Whole-Aircraft-v3.glb"
 
 
 def pack():
