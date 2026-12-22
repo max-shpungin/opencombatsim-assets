@@ -16,14 +16,16 @@ import rigging
 import finish
 
 
-def controls(objects, detail=None):
+def controls(objects, detail=None, joins=None):
     rigging.controls(objects)
-    finish.refine(objects)
-    if detail:
+    finish.refine(objects,joins)
+    if joins:
+        detail(objects,sweep=joins.sweep)
+    elif detail:
         detail(objects)
 
 
-def assemble(out=None, gun_deck=None, detail=None):
+def assemble(out=None, gun_deck=None, detail=None, joins=None):
     out = out or HERE / "_renders"
     if "--repeat" in sys.argv:
         out /= "reproduce"
@@ -39,8 +41,9 @@ def assemble(out=None, gun_deck=None, detail=None):
         # Keep P-12c's complete interface and export sequence.
         generate.installation = SimpleNamespace(bay=installation.bay, motion=installation.motion,
             bleed=finish.bleed, auxiliary=installation.auxiliary, lip_power=1.74,
-            muzzle_inset=(.016,.027), gun_deck=gun_deck, rudder_top=3.035 if detail else 3.49)
-        generate.rigging = SimpleNamespace(controls=partial(controls,detail=detail))
+            muzzle_inset=(.016,.027), gun_deck=gun_deck, rudder_top=3.035 if detail else 3.49,
+            shoulder_camber=joins.CAMBER if joins else 0.)
+        generate.rigging = SimpleNamespace(controls=partial(controls,detail=detail,joins=joins))
         generate.build_wings_gear_stores = partial(generate.build_wings_gear_stores, formed_petals=True)
     generate.assemble()
 

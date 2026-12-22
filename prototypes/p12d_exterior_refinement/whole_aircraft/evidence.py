@@ -21,13 +21,13 @@ EXTRA = ("ue5","rear","windshield","fin_detail","nose_raised","tail_match",
          "fixed_parked","fixed_deploy","open_ramp")
 
 
-def inspect(folder):
-    audit.OUT = OUT
+def verify_assembly(folder,out):
+    audit.OUT = out
     ue = audit.read(folder/"run.json")
-    doors, sweep, poses, playback = [audit.read(OUT/(n+".json"))
+    doors, sweep, poses, playback = [audit.read(out/(n+".json"))
                                      for n in ("doors","motion","poses","playback")]
-    model = OUT/"F5E.glb"
-    portable = OUT/playback["file"]
+    model = out/"F5E.glb"
+    portable = out/playback["file"]
     assert all(v["sha256"]==audit.digest(model) for v in (ue,doors,sweep,poses))
     assert playback["sha256"]==audit.digest(portable)
     assert portable.stat().st_size==playback["bytes"]
@@ -54,6 +54,19 @@ def inspect(folder):
     assert audit.motion(nodes["Rudder"])["travel"]==[-30,30]
     dims["rudder_moving_top_m"] = round(top,5)
     repeat = audit.compare_build(doc,buf)
+    result = dict(inspection_source_sha256=ue["sha256"],engine=ue["engine"],
+        checks=checks,poses=ue["poses"],deflector_error_cm=ue["deflectors"],
+        sweep=doors["checks"],samples_per_leaf=doors["samples_per_leaf"],
+        installation_tests=sweep["tests"],playback=playback,dimensions=dims,
+        sight_paths_m=joints["level_sight_d_m_by_x"],cockpit=interfaces["relative_to_eye_rfu_mm"],
+        repeat=repeat)
+    return result,ue,parts
+
+
+def inspect(folder):
+    verified,ue,_ = verify_assembly(folder,OUT)
+    model = OUT/"F5E.glb"
+    portable = OUT/verified["playback"]["file"]
     prior = audit.read(PRIOR/"review.json")["inspection_source_sha256"]
     evidence = HERE/"evidence"
     evidence.mkdir(exist_ok=True)
@@ -84,17 +97,13 @@ def inspect(folder):
     scripts.extend([HERE.parent/n for n in ("master.py","pigment.py","finish.py")])
     scripts.extend(ROOT/"tools/blender/f5e_exterior"/n for n in ("paint.py","fuselage_empennage.py"))
     result = dict(scope="F-5E 49 v4 owner review before LOD production",previous="9e2abc9",
-        inspection_source_sha256=ue["sha256"],v3_source_sha256=prior,engine=ue["engine"],
-        checks=checks,poses=ue["poses"],deflector_error_cm=ue["deflectors"],
-        sweep=doors["checks"],samples_per_leaf=doors["samples_per_leaf"],
-        installation_tests=sweep["tests"],playback=playback,dimensions=dims,
-        sight_paths_m=joints["level_sight_d_m_by_x"],cockpit=interfaces["relative_to_eye_rfu_mm"],
-        repeat=repeat,matched_v3_views=PAIRS,cameras={n:ue["frames"][n] for n in PAIRS+EXTRA},
+        **verified,v3_source_sha256=prior,matched_v3_views=PAIRS,
+        cameras={n:ue["frames"][n] for n in PAIRS+EXTRA},
         sha256={p.relative_to(HERE).as_posix():audit.digest(p) for p in paths},
         source_lf_sha256={p.relative_to(ROOT).as_posix():hashlib.sha256(
             p.read_bytes().replace(b"\r\n",b"\n")).hexdigest() for p in scripts})
     (HERE/"review.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8",newline="\n")
-    print(dims["bare_source"], repeat, playback["sha256"])
+    print(verified["dimensions"]["bare_source"], verified["repeat"], verified["playback"]["sha256"])
 
 
 if __name__=="__main__":

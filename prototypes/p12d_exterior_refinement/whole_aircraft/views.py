@@ -9,6 +9,9 @@ import sys
 from pathlib import Path
 sys.dont_write_bytecode=True
 here=Path(__file__).resolve()
+if "--match-canopy" in sys.argv:
+    os.environ["OCS_MATCH_CANOPY"]="1"
+joins=globals().get("canopy_review",False) or os.environ.get("OCS_MATCH_CANOPY")=="1"
 root=here.parents[3]
 base=root/"prototypes/p12c_f5e_hero_exterior/inspect_ue.py"
 sys.path[:0]=[str(root/"tools/proto"),str(root/"prototypes/ue5_harness")]
@@ -35,6 +38,10 @@ def review(rig):
         else:
             del rig.data["frames"][key]
         def add(n,a,d,h,r=5.,light=1.4):
+            if joins and n not in ("windshield","glass","open_ramp","nose_match","glance",
+                                    "deck_raised","clean","rear_frame","head_on","shoulder","open_frame",
+                                    "open_profile","heel","apron"):
+                return
             rig.light(light)
             eye=[1000*(v+r*u/math.hypot(*d)) for v,u in zip(a,d)]
             x,y,z=d
@@ -66,11 +73,20 @@ def review(rig):
                     yield from add("deck_"+label,(0,4.84,1.5),(-.31,.68,.94),14.,5,1.45)
                     yield from add("nose_"+label,(0,4.2,1.63),(.55,.78,1),51.,5,1.6)
         if key=="open":
+            if joins:
+                yield from add("open_frame",(0,1.26,2.24),(-1,.42,.23),22,5,1.95)
+                yield from add("open_profile",(0,1.85,2.36),(-1,0,0),14,12,1.95)
             yield from add("tub",(0,1.88,2.07),(.6,.5,1),33,5,1.95)
             yield from add("alcone",(0,0,2.02),(1,0,.027),21,44,1.8)
             yield from add("tail_match",(0,-5.87,2.35),(1,0,.027),18,18,1.8)
             yield from add("open_ramp",(.1,2.,2.),(.96,.49,.22),47,5,1.85)
         if key=="side":
+            if joins:
+                yield from add("rear_frame",(-.14,1.265,2.235),(-1,.18,.115),15,5,2.15)
+                yield from add("head_on",(0,2.94,1.924),(0,1,0),10,14,1.85)
+                yield from add("shoulder",(0,3.04,1.906),(-.34,1,.30),18,5,2.15)
+                yield from add("heel",(-.36,1.29,2.12),(-1,-.48,-.012),12,5,2.15)
+                yield from add("apron",(0,2.14,1.99),(-1,.48,-.035),29,5,2.15)
             yield from add("nose_match",(0,3.98,1.62),(1,.025,.027),21,18,1.8)
             yield from add("glance",(0,2.,2.07),(-1,.32,.12),38,5,2.15)
             yield from add("flightline",(0,.34,1.65),(1,.58,.08),48,17.5,1.7)

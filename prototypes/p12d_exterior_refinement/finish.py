@@ -140,7 +140,7 @@ def aft_equipment(objects, model):
     door.emit()
 
 
-def bay_detail(objects, model):
+def bay_detail(objects, model, joins=None):
     # The fixed dash is seen through both the open and closed hood. Keep
     # the protected coaming, optical centre and three sight rays intact.
     dash = Part(model,"DashTrim")
@@ -174,21 +174,25 @@ def bay_detail(objects, model):
         for d in (5.19,5.32,5.45,5.58,5.71,5.84,6.,6.19):
             turn(trim,rail(d),X*side,[(0,.006),(.005,.006),(.006,.0045)],8,
                  ["Gunmetal","Steel"],"Gunmetal")
-        # Moving, swept rear skirt. Match the pane's angular sampling and
-        # leave the existing aft bead and fixed pressure wall untouched.
-        def band(d,h):
-            width,z,crown = arch_dims(d)
+        # Follow the pane's angular sampling. Form the skirt against the
+        # original aft bead before applying any shared sweep to the joint.
+        def band(station,h):
             row = []
             for j in range(HIGH+1):
                 a = math.pi*j/(2*HIGH)
+                d = joins.skirt(station,a) if joins else station
+                width,z,crown = arch_dims(d)
                 at = d-.255*math.cos(a)**2*ease(5.41,6.32,d)
                 pos = Vector(F5E.point(side*(width+h)*math.cos(a),at,
                                      z+(crown-z+h)*math.sin(a)+.03*(1-ease(0,2,j))))
                 row.append(trim.vertex(pos-lid.location))
             return row
-        hoop = [band(d,h) for d,h in ((6.106,-.013),(6.106,.002),(6.11,.005),
-                    (6.12,.006),(6.248,.006),(6.262,.002),(6.262,-.012),(6.245,-.015))]
-        trim.strips(hoop+[hoop[0]],["Seal","Steel","Frame","Frame","Frame","Steel","Gunmetal","Seal"],side<0)
+        spans = 5 if joins else 1
+        skin = [(6.12+.128*i/spans,.006) for i in range(spans+1)]
+        hoop = [band(d,h) for d,h in [(6.106,-.013),(6.106,.002),(6.11,.005),
+                    *skin,(6.262,.002),(6.262,-.012),(6.245,-.015)]]
+        trim.strips(hoop+[hoop[0]],["Seal","Steel"]+["Frame"]*(spans+2)+
+                    ["Steel","Gunmetal","Seal"],side<0)
         trim.face([r[0] for r in hoop],"Gunmetal",side>0)
         # A substantial folded flange, shoulder gusset and pin boss.
         path = [rail(5.16+i*.0465) for i in range(24)]
@@ -358,10 +362,10 @@ def lettering(objects, model):
             join(obj,cards)
 
 
-def refine(objects):
+def refine(objects, joins=None):
     model = SimpleNamespace(root=objects["TigerII"],mats=bpy.data.materials,frame=F5E)
     aft_equipment(objects,model)
-    bay_detail(objects,model)
+    bay_detail(objects,model,joins)
     wells(objects,model)
     for side in "LR":
         brake_web(objects["SpeedBrake_"+side])

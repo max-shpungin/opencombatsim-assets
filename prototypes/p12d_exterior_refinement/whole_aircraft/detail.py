@@ -173,7 +173,7 @@ def bay(objects,model):
     join(objects["PressureBay"],kit)
 
 
-def bead(objects,model):
+def bead(objects,model,sweep=None):
     lid = objects["Canopy"]
     trim = Part(model,"GlazingChannel")
     for d in (5.16,6.244):
@@ -183,6 +183,12 @@ def bead(objects,model):
                           d-.255*cos(a)**2*ease(5.41,6.32,d),
                           z+(h-z-.004)*sin(a)))-lid.location
         trim.pipe([point(pi*j/(2*HIGH)) for j in range(1,2*HIGH)],.006,"Seal")
+    if sweep:
+        # Form the aft bead with its two mating surfaces before adding
+        # the rigid pin brackets or the equipment on the rear shelf.
+        join(lid,trim)
+        sweep(objects)
+        trim = Part(model,"StayBrackets")
     for side in (-1,1):
         # A gusset on the inside of the rear rail carries the existing
         # horizontal pin. Both cheeks travel rigidly with the canopy.
@@ -205,9 +211,9 @@ def bead(objects,model):
     bs.inputs["Alpha"].default_value = .42
 
 
-def refine(objects):
+def refine(objects,sweep=None):
     model = SimpleNamespace(root=objects["TigerII"],mats=bpy.data.materials,frame=F5E)
     painted_chute(objects["Fittings"])
     fin_fittings(objects,model)
+    bead(objects,model,sweep)
     bay(objects,model)
-    bead(objects,model)

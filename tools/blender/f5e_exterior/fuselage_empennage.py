@@ -293,7 +293,7 @@ FLANGE = FOOT+.018
 FORE_END = 3.90
 
 
-def forward(d,j):
+def forward(d,j,camber=0.):
     """Single field for both sides of the gun deck and swept sill patch.
     A quarter ellipse above a rolled shoulder has a vertical join tangent.
     Its depth at the screen is exactly run * rake, so the entire elliptical
@@ -310,7 +310,10 @@ def forward(d,j):
     depth = nose(BOW_D)-nose(foot)
     def drop(u):
         edge = BOW_D-(BOW_D-foot)*u
-        return (1-u)*(depth+.134*ease(0,1.16,edge-d))
+        # Roll the upper shoulder into the existing windscreen footprint.
+        # sin²(2 theta) preserves both end tangents and the centre profile.
+        roll = camber*ease(3.1,3.94,d)*ease(0,.275,edge-d)
+        return (1-u)*(depth+.134*ease(0,1.16,edge-d)) + roll*4*u*u*(1-u*u)
     shoulder = h-drop(0)
     if j<=LOW:
         u = j/LOW
@@ -354,6 +357,7 @@ def trough(d,j):
 
 def forebody(m,side):
     s = m.hull
+    camber = getattr(getattr(m,"assembly",None),"shoulder_camber",0.)
     gun = not m.frame.tandem or side<0
     deck = getattr(getattr(m,"assembly",None),"gun_deck",None) if gun else None
     last = None
@@ -371,7 +375,7 @@ def forebody(m,side):
             js[24:33] = [24+i/2 for i in range(17)]
         for j in js:
             at,k,e = trough(d,j) if gun else (d,j,0.)
-            x,z = forward(at,k)
+            x,z = forward(at,k,camber)
             row.append(s.pt(side*(x-.031*e),at,z-.054*e,fore_uv(at,k)))
         if fine and 1.85<=d<=2.57:
             liner = [(row[24+i][0],((3904-128*cos(pi*i/16))/4096,1-(160+1070*(d-1.85)/.72)/4096))
@@ -427,6 +431,7 @@ def forebody(m,side):
 def windscreen(m,side,last):
     """Intersect the same curved station field with the P-10a sill ellipse."""
     s,g = m.hull,m.panes
+    camber = getattr(getattr(m,"assembly",None),"shoulder_camber",0.)
     flip = side<0
     prev = last
     for i in range(1,15):
@@ -436,7 +441,7 @@ def windscreen(m,side,last):
             _,y = tub.footprint(sin(a),18)
             end = BOW_D-(y-tub.BOW)*.001
             d = mix(FORE_END,end,i/14)
-            x,z = forward(d,j)
+            x,z = forward(d,j,camber)
             row.append(s.pt(side*x,d,z,fore_uv(d,j)))
         if i==(8 if side<0 else 14):
             # Replace the panel cell above the yellow release placard.
