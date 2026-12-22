@@ -859,7 +859,9 @@ def main_bay(m,side,label):
         press(door,panel,2 if inner else 5,3 if inner else 2,.034 if inner else .018,.006,tyre_relief=not inner)
         if inner:
             for d in (9.301,9.499):
-                hinge_arm(door,pt(left,d,1.058),pt(.414,d,1.088),.048)
+                # Relieve the clevis knee where the tyre passes at 77% retraction.
+                reach = .031 if getattr(m,'installed',False) else .048
+                hinge_arm(door,pt(left,d,1.058),pt(.414,d,1.088),reach)
             door.rig(pt(left,MAIN_AXLE_D,1.058),"NoseDoors",Y,[0,-side*78],rest=side*78)
         else:
             for d in (9.252,9.548):
@@ -1205,9 +1207,10 @@ class Installation:
         return hit.z
 
 
-def build_wings_gear_stores(map_dir,airframe=F5E,*,fuselage,parent=None,rebake=True):
+def build_wings_gear_stores(map_dir,airframe=F5E,*,fuselage,parent=None,rebake=True,installed=False):
     assert not any(o.name=="NozzleBlanks" for o in fuselage.children)
     m = Installation(airframe,parent,materials(map_dir,rebake),fuselage)
+    m.installed = installed
     for side,label in SIDES:
         nozzle(m,side,label)
         wing(m,side,label)

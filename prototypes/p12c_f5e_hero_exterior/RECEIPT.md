@@ -1,0 +1,132 @@
+# Prototype Completion Receipt — P-12c: F-5E exterior assembly and cockpit alignment
+
+- **Status**: `completed`
+- **Delivery stage**: `source`
+- **Branch**: `proto/p-12c-production` (base `main` @ `20357372855371eaddae0a82332fd8a18cbc30ed`)
+- **Completed (UTC)**: `2026-12-22T04:41:23+00:00`
+- **Asset Class**: `prop`
+- **Validator (`check-asset`)**: `N/A / skipped`
+- **Review Packet**: `None`
+
+## Plain-English Summary
+Assembled the 1986 F-5E against the audited front station. Verified cockpit and gear fit, control travel, both exhausts and seven attachment frames in the source and UE 5.9 editor. Retained the original views and independent retests for P-12d.
+
+## Files Recorded on Branch
+- `prototypes/p11a_cockpit_audit/README.md`
+- `prototypes/p11a_cockpit_audit/RECEIPT.json`
+- `prototypes/p11a_cockpit_audit/RECEIPT.md`
+- `prototypes/p11a_cockpit_audit/TRACK_A.md`
+- `prototypes/p11a_cockpit_audit/cockpit_audit.json`
+- `prototypes/p11a_cockpit_audit/evidence/aft_hood.png`
+- `prototypes/p11a_cockpit_audit/evidence/b8_hand.png`
+- `prototypes/p11a_cockpit_audit/evidence/b8_port.png`
+- `prototypes/p11a_cockpit_audit/evidence/camera_head.png`
+- `prototypes/p11a_cockpit_audit/evidence/engines.png`
+- `prototypes/p11a_cockpit_audit/evidence/headbox.png`
+- `prototypes/p11a_cockpit_audit/evidence/hero.png`
+- `prototypes/p11a_cockpit_audit/evidence/mag_card.png`
+- `prototypes/p11a_cockpit_audit/evidence/rear_b8_reverse.png`
+- `prototypes/p11a_cockpit_audit/evidence/seat.png`
+- `prototypes/p11a_cockpit_audit/evidence/seat_load.png`
+- `prototypes/p11a_cockpit_audit/evidence/ue5.png`
+- `prototypes/p11a_cockpit_audit/inspect_details.py`
+- `prototypes/p11a_cockpit_audit/inventory.py`
+- `prototypes/p11a_cockpit_audit/production_review.json`
+- `prototypes/p11a_cockpit_audit/protected.json`
+- `prototypes/p12audit_exterior_audit/README.md`
+- `prototypes/p12audit_exterior_audit/RECEIPT.json`
+- `prototypes/p12audit_exterior_audit/RECEIPT.md`
+- `prototypes/p12audit_exterior_audit/TRACK_A.md`
+- `prototypes/p12audit_exterior_audit/captures.json`
+- `prototypes/p12audit_exterior_audit/evidence/brakes.png`
+- `prototypes/p12audit_exterior_audit/evidence/cores.png`
+- `prototypes/p12audit_exterior_audit/evidence/deflected.png`
+- `prototypes/p12audit_exterior_audit/evidence/exhaust.png`
+- `prototypes/p12audit_exterior_audit/evidence/front.png`
+- `prototypes/p12audit_exterior_audit/evidence/guns.png`
+- `prototypes/p12audit_exterior_audit/evidence/inlet.png`
+- `prototypes/p12audit_exterior_audit/evidence/lip.png`
+- `prototypes/p12audit_exterior_audit/evidence/main.png`
+- `prototypes/p12audit_exterior_audit/evidence/nose.png`
+- `prototypes/p12audit_exterior_audit/evidence/nosegear.png`
+- `prototypes/p12audit_exterior_audit/evidence/plan.png`
+- `prototypes/p12audit_exterior_audit/evidence/racks.png`
+- `prototypes/p12audit_exterior_audit/evidence/tail.png`
+- `prototypes/p12audit_exterior_audit/evidence/tandem.png`
+- `prototypes/p12audit_exterior_audit/evidence/ue5.png`
+- `prototypes/p12audit_exterior_audit/evidence/uncapped.png`
+- `prototypes/p12audit_exterior_audit/evidence/wells.png`
+- `prototypes/p12audit_exterior_audit/evidence/wing.png`
+- `prototypes/p12audit_exterior_audit/exterior_audit.json`
+- `prototypes/p12audit_exterior_audit/inspect_exterior.py`
+- `prototypes/p12audit_exterior_audit/measure.py`
+- `prototypes/p12audit_exterior_audit/measurements.json`
+- `prototypes/p12audit_exterior_audit/motion.json`
+- `prototypes/p12audit_exterior_audit/probe_motion.mjs`
+- `prototypes/p12audit_exterior_audit/production_review.json`
+- `prototypes/p12c_f5e_hero_exterior/.gitattributes`
+- `prototypes/p12c_f5e_hero_exterior/README.md`
+- `prototypes/p12c_f5e_hero_exterior/RECEIPT.json`
+- `prototypes/p12c_f5e_hero_exterior/RECEIPT.md`
+- `prototypes/p12c_f5e_hero_exterior/SOURCES.md`
+- `prototypes/p12c_f5e_hero_exterior/evidence/aperture.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/brakes.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/loaded.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/nosegear.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/open.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/pitch.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/racks.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/return_closed.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/side.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/splitter.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/transit.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/ue5.png`
+- `prototypes/p12c_f5e_hero_exterior/evidence/unloaded.png`
+- `prototypes/p12c_f5e_hero_exterior/exterior_assembly.json`
+- `prototypes/p12c_f5e_hero_exterior/fixtures.py`
+- `prototypes/p12c_f5e_hero_exterior/generate.py`
+- `prototypes/p12c_f5e_hero_exterior/inspect_ue.py`
+- `prototypes/p12c_f5e_hero_exterior/installation.py`
+- `prototypes/p12c_f5e_hero_exterior/ortho.py`
+- `prototypes/p12c_f5e_hero_exterior/production_review.json`
+- `prototypes/p12c_f5e_hero_exterior/repeat.py`
+- `prototypes/p12c_f5e_hero_exterior/report.py`
+- `prototypes/p12c_f5e_hero_exterior/rigging.py`
+- `prototypes/p12c_f5e_hero_exterior/sweep.py`
+- `prototypes/pue1_ue5_inspection/RECEIPT.json`
+- `prototypes/pue1_ue5_inspection/RECEIPT.md`
+- `prototypes/pue1_ue5_inspection/TRACK_A.md`
+- `prototypes/pue1_ue5_inspection/baseline.json`
+- `prototypes/pue1_ue5_inspection/evidence/dark0.png`
+- `prototypes/pue1_ue5_inspection/evidence/day0_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/day0_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/day0_limit.png`
+- `prototypes/pue1_ue5_inspection/evidence/night0_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/night0_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/night0_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/quarter_neutral.png`
+- `prototypes/pue1_ue5_inspection/evidence/quarter_sun.png`
+- `prototypes/pue1_ue5_inspection/evidence/s0_console_fixed.png`
+- `prototypes/pue1_ue5_inspection/evidence/s1_console_fixed.png`
+- `prototypes/pue1_ue5_inspection/evidence/s1_normal_culled.png`
+- `prototypes/pue1_ue5_inspection/evidence/s1_normal_fixed.png`
+- `prototypes/pue1_ue5_inspection/evidence/side_neutral.png`
+- `prototypes/pue1_ue5_inspection/evidence/static0.png`
+- `prototypes/pue1_ue5_inspection/evidence/static1.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_A_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_A_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_A_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_B_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_B_2560.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_B_3440.png`
+- `prototypes/pue1_ue5_inspection/evidence/station_C_1920.png`
+- `prototypes/pue1_ue5_inspection/evidence/track0.png`
+- `prototypes/pue1_ue5_inspection/evidence/ue5.png`
+- `prototypes/pue1_ue5_inspection/production_review.json`
+- `prototypes/ue5_harness/inspect_f5.py`
+- `prototypes/ue5_harness/inspection_displays.py`
+- `prototypes/ue5_harness/inspection_editor.py`
+- `prototypes/ue5_harness/inspection_maps.py`
+- `prototypes/ue5_harness/reduce_f5.py`
+- `tools/blender/f5e_exterior/fuselage_empennage.py`
+- `tools/blender/f5e_exterior/wings_gear_stores.py`
