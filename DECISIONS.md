@@ -11,7 +11,7 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 | B03 | ACCEPTED | Gemini | Track A confirmed eight rotorcraft families with twelve variants, 18 landmarks/hazards/traffic items and 1200/600/400/120 infantry targets. Before later families execute, reconcile roster deltas and expand missing catalog packs. Do not expand the F-5E/F milestone. |
 | B04 | ACCEPTED | Gemini | Track A confirmed the [F-5 delivery map](F5_PLAN.md), both P-12-audit motion decisions, P-15 representative benchmark and P-17 production replay. Keep P-11 and P-06 pinned pending P-11d. |
 | B05 | OPEN | Gemini with Astra review | Track A accepted the P-11a rear control and FCR lamp findings. Verify scripted states in UE. Live Rust-driven sight and radar states remain open. |
-| B06 | OPEN | Gemini with Astra evidence | The F-5F instructor view passed the baseline. The pilot radar hood still blocks the required scan. Preserve the hood pending Max's decision. |
+| B06 | ACCEPTED | Max · Gemini and Astra to implement | Optional pilot radar hood. Default **off in 2D, on in VR**. Live switching and visibility acceptance remain open. |
 | B07 | IMPLEMENTED | Gemini | Track A publishes receipt-based [roadmap progress](#b07--public-roadmap-progress) from a tracked snapshot. |
 
 <a id="coordination-update-after-track-a-commit-f5bf82b"></a>
@@ -48,12 +48,16 @@ Astra will compare reproducible, labeled test states in Unreal against the appro
 
 ## B06 · Monitor play and cockpit visibility
 
+**Max's decision, 2026-12-22.** Make the pilot's rubber radar hood optional on the F-5E and F-5F. Default it **off in 2D** (including monitors with head tracking) and **on in VR**. The player can override either default. This resolves the choice left pending in Track A's reply at `6ad30e1`.
+
+Track B keeps the original `E3_RubberHood` independently switchable through batching. Only the projecting rubber hood changes visibility. Keep the instrument panel glare shield, radar bezel, glass, display plane, controls, picking and physical eye unchanged. Leave the F-5F instructor repeater alone. The round scopes in `f5e_f2_full_cockpit_2seat` owner views 02 and 04 support the exposed configuration. Track A owns the UE preference and mode defaults. The decision authorizes the option. Switch behavior, monitor readability and tracked VR still need separate verification.
+
 Max requires one continuous normal flight view. The player must be able to glance between the radar, gunsight, primary flight instruments, critical warnings and the outside scene while retaining the surrounding cockpit. No camera change, head tracking, lean, zoom or pop-out may be necessary for that scan. A dedicated radar view cannot satisfy B06.
 
 Track A owns the single-camera rig, controls, collimation and picking in W3-18, then F-5 seat calibration in W5-1. Support adjustable field of view and seated eye offset, free look, zoom, recenter and optional head tracking. Keep aircraft state and displayed information identical across modes. P-UE1 measured the following in UE 5.9.
 
 - **F-5F instructor** passed with eye offset `[0, 0.085, 0]` m, pitch −16° and 74° horizontal FOV at 16:9. Keep this preset provisional until P-11d repeats the test with occupied seats and powered lighting.
-- **F-5F pilot** failed. `E3_RubberHood` hides 11.67 mm (14.23%) of the radar centerline. Even at the aft limit, the eye must be 82.56 mm lower to clear the hood than the sight ring allows. Keep the hood intact. Max's choice between retaining the obstruction and studying a reversible monitor-only aid affects final visibility acceptance. P-11b can proceed with the baseline geometry.
+- **F-5F pilot** failed with the hood fitted. `E3_RubberHood` hides 11.67 mm (14.23%) of the radar centerline. Even at the aft limit, the eye must be 82.56 mm lower to clear the hood than the sight ring allows. Retain this comparison and test the hood-off monitor default on each aircraft independently.
 - **F-5E pilot** requires a separate test on P-11s.
 
 ## B07 · Public roadmap progress
