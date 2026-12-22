@@ -10,6 +10,8 @@ from mathutils.bvhtree import BVHTree
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+if "--whole" in sys.argv:
+    HERE = HERE.parent/"whole_aircraft"
 OUT = HERE / "_renders"
 BASE = HERE.parents[1]/"p12c_f5e_hero_exterior"
 spec = importlib.util.spec_from_file_location("sweep",BASE/"sweep.py")

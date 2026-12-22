@@ -1,5 +1,7 @@
 # P-12d · 1986 F-5E exterior at five metres
 
+**Latest owner revision for P-12e** — see the [v4 comparison and rebuild instructions](whole_aircraft/README.md). Use `whole_aircraft/build.py` for that assembly. The original receipt and its measurements below remain tied to the earlier export.
+
 [Whole aircraft](evidence/ue5.png) · [Closed canopy](evidence/bay_sun.png) · [Guns](evidence/grazing.png) · [Starboard inlet](evidence/starboard.png) · [Measurements](exterior_refinement.json) · [Review](production_review.json) · [Sources](SOURCES.md)
 
 The single-seat master is ready for P-12e. UE 5.9 imported both versions in separate editor sessions. All 52 camera, lighting and pose records matched, including 45 at 5 m from the target. Each image below opens the original 1920 × 1080 capture. Both columns use the same focal length within each row.

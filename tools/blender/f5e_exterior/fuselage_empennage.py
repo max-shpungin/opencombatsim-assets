@@ -1256,7 +1256,7 @@ def vertical(m):
     hinge = RUDDER_AXIS_D
     gap = .003
     top = FIN[3][4]-(.044 if m.frame.tandem else 0)
-    divide = 3.49
+    divide = getattr(getattr(m,"assembly",None),"rudder_top",3.49)
     # Bring the root up through the crown on a shallow, increasing rake.
     # The two small rolls on the tip leave the central cap dead level.
     def edges(z):
@@ -1284,10 +1284,11 @@ def vertical(m):
 
     for sign in (-1,1):
         last = None
-        cap_z = [divide,divide+.006,3.60,3.755,top-.17,top-.16,
+        stations = [3.1,3.32,3.45]
+        cap_z = [divide,divide+.006]+[z for z in stations if z>divide]+[3.60,3.755,top-.17,top-.16,
                  top-.042,top-.024,top-.012,top-.005,top-.001,top]
         for z in [2.04,2.15,2.182,2.201,2.212,2.222,2.232,2.25,2.27,2.305,2.34,2.38,
-                  2.48,2.63,2.87,3.1,3.32,3.45]+cap_z:
+                  2.48,2.63,2.87]+[z for z in stations if z<divide]+cap_z:
             le,te = edges(z)
             end = edge_d(z)
             row = [skin_point(z,mix(le,end,(1-cos(pi*i/22))*.5),sign,1-.27*ease(top-.012,top,z))
@@ -1308,7 +1309,7 @@ def vertical(m):
             te = edges(z)[1]
             rows.append([skin_point(z,mix(edge_d(z),te,i/9),sign,1-.27*ease(top-.012,top,z))
                          for i in range(10)])
-        s.strips(rows,[SKIN]*5+["Ivory"]*(len(cap_z)-6),sign>0)
+        s.strips(rows,["Ivory" if z>top-.16 else SKIN for z in cap_z[1:]],sign>0)
         if sign<0:
             other = rows
         else:
@@ -1318,8 +1319,9 @@ def vertical(m):
     # Rolled rudder nose with a cylindrical hinge line and tapered trailing edge.
     rudder = Surface(m,"Rudder")
     rows = []
-    for z,k in [(2.099,.94),(2.104,.99),(2.16,1),(2.32,1),(2.65,1),(3.1,1),(3.35,1),
-                (divide-.018,1),(divide-.008,.99),(divide-gap,.94)]:
+    body = [(2.099,.94),(2.104,.99),(2.16,1),(2.32,1),(2.65,1)]
+    body.extend((z,1) for z in (3.1,3.35) if z<divide-.018)
+    for z,k in body+[(divide-.018,1),(divide-.008,.99),(divide-gap,.94)]:
         te = edges(z)[1]
         r = radius(z)*k
         outline = []
@@ -1337,13 +1339,13 @@ def vertical(m):
     motion(obj,"ext_rudder","Yaw",[0,1,0],[-30,30])
     # Concealed hinge line. A narrow flexible seal closes the daylight
     # behind the circular nose and the journal stays inside the envelope.
-    for z in (2.18,2.72,3.398):
+    for z in (2.18,2.72,divide-.092):
         turn(m.bearings,m.frame.point(0,hinge,z),(0,0,1),
              [(-.04,.011),(.04,.011)],12,"Titanium","Titanium")
     for sign in (-1,1):
         m.bearings.strips([[m.bearings.pt(sign*x,d,z) for x,d in
                           [(0,edge_d(z)-.004),(.009,hinge-radius(z)+.004)]]
-                          for z in (2.103,2.2,3.477)],"Seal",sign>0)
+                          for z in (2.103,2.2,divide-.013)],"Seal",sign>0)
     # A fixed, narrow rubbing strip over the chute closes the heel seam
     # under the centred rudder without entering the yaw envelope.
     m.trim.strips([[m.trim.pt(x,d,z+lift) for x,lift in

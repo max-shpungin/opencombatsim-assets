@@ -6,9 +6,13 @@ import json
 import math
 from pathlib import Path
 import struct
+import sys
 
 OUT = Path(__file__).resolve().parent/"_renders"
 TARGET = OUT/"F-5E-1986-Whole-Aircraft-v3.glb"
+if "--whole" in sys.argv:
+    OUT = OUT.parents[1]/"whole_aircraft"/"_renders"
+    TARGET = OUT/"F-5E-1986-Whole-Aircraft-v4.glb"
 
 
 def pack():

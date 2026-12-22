@@ -12,6 +12,10 @@ if __name__ == '__main__':
     folder = Path(sys.argv[1])
     folder.mkdir(exist_ok=True, parents=True)
     paint.transfers(folder, lettering=True)
-    paint.weather(folder, lettering=True, gun_doors="--deflectors" in sys.argv)
+    finish = None
+    if "--whole" in sys.argv:
+        from whole_aircraft.scheme import alconbury
+        finish = alconbury
+    paint.weather(folder, lettering=True, gun_doors="--deflectors" in sys.argv, livery=finish)
     for wing in (True, False):
         wing_paint.bake(folder, wing, lettering=True)

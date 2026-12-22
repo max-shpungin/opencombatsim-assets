@@ -260,7 +260,7 @@ def _gun_finish(grain):
     return tiles
 
 
-def weather(out, *, lettering=False, gun_doors=False):
+def weather(out, *, lettering=False, gun_doors=False, livery=None):
     from PIL import Image,ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
@@ -555,6 +555,7 @@ def weather(out, *, lettering=False, gun_doors=False):
     collar = np.s_[2680:2784,2432:4079]
     patina = [(105,105,107),(114,99,83),(79,72,84),(57,65,79),(42,44,48)]
     colors = [np.interp(np.arange(104),[0,25,52,76,103],v)[:,None] for v in zip(*patina)]
+    patches = livery(grain,mottling,groove) if livery else []
     def save(name,channels,fmt):
         for i,ch in enumerate(channels):
             if name=="Alloy":
@@ -576,6 +577,9 @@ def weather(out, *, lettering=False, gun_doors=False):
                              154+29*deposit-30*rub+bay_grain,163+35*rub-78*deposit][i])
                 for rect,base,orm,tooling in finishes:
                     ch[rect] = (base if name=="Alloy" else orm)[i]
+            for rect,mask,base,orm,relief_delta in patches:
+                value = (base if name=="Alloy" else orm)[i]
+                ch[rect] += mask*(value-ch[rect])
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")
@@ -587,6 +591,8 @@ def weather(out, *, lettering=False, gun_doors=False):
     height = -.38*groove+.08*edge
     for rect,base,orm,tooling in finishes:
         height[rect] = tooling
+    for rect,mask,base,orm,relief_delta in patches:
+        height[rect] += mask*relief_delta
     relief(out/"Normal.png",height,.72)
 
 
