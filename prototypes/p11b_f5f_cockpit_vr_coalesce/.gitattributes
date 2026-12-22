@@ -1,0 +1,2 @@
+# Keep the locked generator's exact output and digest on CRLF checkouts.
+review_packet.html text eol=lf

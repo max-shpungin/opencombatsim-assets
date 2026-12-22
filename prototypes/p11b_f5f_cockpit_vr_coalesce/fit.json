@@ -1,0 +1,955 @@
+{
+  "sha256": "ca6a044a3af0fc7e70749128cc6c5e773185a0afe9151769e247c1212b5adaee",
+  "clearance": {
+    "handle_pairs": 7728,
+    "link_pairs": 252,
+    "opposing_hoods": 1764,
+    "degrees": [
+      0.0,
+      0.02,
+      0.1,
+      0.5,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "seals": {
+    "tail_-1": 1125,
+    "sill_-1": 34230,
+    "return_-1": 1125,
+    "rear_rail_-1": 13350,
+    "pair_-1": 40176,
+    "trim_0_-1": 2448,
+    "wall_0_-1": 22890,
+    "carrier_0_-1": 480,
+    "trim_1_-1": 2448,
+    "wall_1_-1": 22890,
+    "carrier_1_-1": 480,
+    "tail_1": 1125,
+    "sill_1": 34230,
+    "return_1": 1125,
+    "rear_rail_1": 13350,
+    "pair_1": 40176,
+    "trim_0_1": 2448,
+    "wall_0_1": 22890,
+    "carrier_0_1": 480,
+    "trim_1_1": 2448,
+    "wall_1_1": 22890,
+    "carrier_1_1": 480,
+    "diaphragm": 20725,
+    "intercockpit": 22620,
+    "stern": 20725
+  },
+  "orientation": {
+    "sha256": "8a5af764269d8dbd1db22a9c2d42e30318c67389ef43a770401a93007789d23c",
+    "eye_mm": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        85,
+        0
+      ],
+      [
+        0,
+        -95,
+        -260
+      ],
+      [
+        85,
+        -70,
+        -260
+      ],
+      [
+        -85,
+        -70,
+        -260
+      ],
+      [
+        110,
+        30,
+        -160
+      ],
+      [
+        -110,
+        30,
+        -160
+      ],
+      [
+        0,
+        -145,
+        0
+      ],
+      [
+        0,
+        115,
+        0
+      ],
+      [
+        145,
+        15,
+        -135
+      ],
+      [
+        -145,
+        15,
+        -135
+      ],
+      [
+        0,
+        130,
+        1430
+      ],
+      [
+        0,
+        215,
+        1430
+      ],
+      [
+        0,
+        35,
+        1170
+      ],
+      [
+        85,
+        60,
+        1170
+      ],
+      [
+        -85,
+        60,
+        1170
+      ],
+      [
+        110,
+        160,
+        1270
+      ],
+      [
+        -110,
+        160,
+        1270
+      ],
+      [
+        0,
+        -15,
+        1430
+      ],
+      [
+        0,
+        245,
+        1430
+      ],
+      [
+        145,
+        145,
+        1295
+      ],
+      [
+        -145,
+        145,
+        1295
+      ]
+    ],
+    "flipped": 5133,
+    "both": 163
+  },
+  "quality": {
+    "triangles": 247874,
+    "collapsed": 0,
+    "collapsed_uv_on_live": 0,
+    "coincident_tub_walls": 0,
+    "uv_float32": 247874,
+    "uv_normalized_u16": 0,
+    "uv_half_invalid": 0,
+    "opposed_normals": 0,
+    "min_normal_length": 0.9999998807907104,
+    "min_tangent_length": 1.0,
+    "min_bitangent_length": 1.0
+  },
+  "sight": {
+    "center_xyz_mm": [
+      0.0,
+      632.84951,
+      4.0
+    ],
+    "bounds": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "max_uv_error": 4.6e-08,
+    "front_facing": true,
+    "center": [
+      0.5,
+      0.5
+    ],
+    "marks": [
+      [
+        0.2,
+        0.4
+      ],
+      [
+        0.72,
+        0.6
+      ],
+      [
+        0.5,
+        0.23
+      ]
+    ],
+    "ipd": {
+      "58": {
+        "glass_disparity_deg": 5.24732,
+        "parallel_hit_u": [
+          0.30137,
+          0.69863
+        ],
+        "reference_disparity_deg": 0
+      },
+      "64": {
+        "glass_disparity_deg": 5.78927,
+        "parallel_hit_u": [
+          0.280822,
+          0.719178
+        ],
+        "reference_disparity_deg": 0
+      },
+      "72": {
+        "glass_disparity_deg": 6.51146,
+        "parallel_hit_u": [
+          0.253425,
+          0.746575
+        ],
+        "reference_disparity_deg": 0
+      }
+    }
+  },
+  "crown_mm": [
+    298.829,
+    209.693
+  ],
+  "pad_mm": [
+    159.146,
+    159.146
+  ],
+  "sweep": {
+    "0/turn": {
+      "eyes": 444,
+      "pad_penetrations": 0,
+      "min_surface_mm": 35.404,
+      "min_pad_gap_mm": 38.029,
+      "clips_3": 0,
+      "clips_40": 0,
+      "clip_surfaces": {},
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "EjectionSeat_Front",
+      "pose": [
+        90,
+        72,
+        -1,
+        -90,
+        0,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "0/tilt": {
+      "eyes": 1872,
+      "pad_penetrations": 0,
+      "min_surface_mm": 26.814,
+      "min_pad_gap_mm": 26.871,
+      "clips_3": 0,
+      "clips_40": 104,
+      "clip_surfaces": {
+        "EjectionSeat_Front": 104
+      },
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "EjectionSeat_Front",
+      "pose": [
+        90,
+        72,
+        1,
+        90,
+        -65,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "min_visible_depth_mm": 18.4497,
+      "depth_pose": [
+        90,
+        72,
+        1,
+        90,
+        -65,
+        -15,
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "0/lean": {
+      "eyes": 504,
+      "pad_penetrations": 0,
+      "min_surface_mm": 5.796,
+      "min_pad_gap_mm": 5.821,
+      "clips_3": 0,
+      "clips_40": 8,
+      "clip_surfaces": {
+        "EjectionSeat_Front": 8
+      },
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "EjectionSeat_Front",
+      "pose": [
+        90,
+        72,
+        1,
+        90,
+        -12,
+        0,
+        [
+          0,
+          0,
+          -145
+        ]
+      ],
+      "min_visible_depth_mm": 5.0087,
+      "depth_pose": [
+        90,
+        72,
+        -1,
+        -90,
+        -12,
+        0,
+        [
+          0,
+          0,
+          -145
+        ]
+      ]
+    },
+    "0/shoulder": {
+      "eyes": 1368,
+      "pad_penetrations": 0,
+      "min_surface_mm": 98.862,
+      "min_pad_gap_mm": 154.731,
+      "clips_3": 0,
+      "clips_40": 0,
+      "clip_surfaces": {},
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "EjectionSeat_Front",
+      "pose": [
+        90,
+        72,
+        1,
+        145,
+        -35,
+        0,
+        [
+          145,
+          135,
+          15
+        ]
+      ]
+    },
+    "0/fixed_neck_stress": {
+      "eyes": 1368,
+      "pad_penetrations": 250,
+      "min_surface_mm": 0.043,
+      "min_pad_gap_mm": -27.71,
+      "clips_3": 92,
+      "clips_40": 1036,
+      "clip_surfaces": {
+        "EjectionSeat_Front": 1128
+      },
+      "crossed": 250,
+      "first_surfaces": {
+        "EjectionSeat_Front": 250
+      },
+      "nearest": "EjectionSeat_Front",
+      "pose": [
+        90,
+        58,
+        1,
+        120,
+        0,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "first_crossing_pose": [
+        90,
+        58,
+        -1,
+        -125,
+        -35,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "0/crown_stress": {
+      "eyes": 72,
+      "pad_penetrations": 0,
+      "min_surface_mm": 2.399,
+      "min_pad_gap_mm": null,
+      "clips_3": 6,
+      "clips_40": 42,
+      "clip_surfaces": {
+        "PilotCanopy_Frame": 48
+      },
+      "crossed": 30,
+      "first_surfaces": {
+        "PilotCanopy_Frame": 30
+      },
+      "nearest": "PilotCanopy_Frame",
+      "pose": [
+        75,
+        72,
+        -1,
+        0,
+        60,
+        0,
+        [
+          -84,
+          0,
+          215
+        ]
+      ],
+      "first_crossing_pose": [
+        75,
+        58,
+        -1,
+        0,
+        60,
+        0,
+        [
+          -84,
+          0,
+          300
+        ]
+      ]
+    },
+    "0/aft_stress": {
+      "eyes": 72,
+      "pad_penetrations": 58,
+      "min_surface_mm": 0.232,
+      "min_pad_gap_mm": -129.144,
+      "clips_3": 12,
+      "clips_40": 60,
+      "clip_surfaces": {
+        "EjectionSeat_Front": 72
+      },
+      "crossed": 58,
+      "first_surfaces": {
+        "EjectionSeat_Front": 58
+      },
+      "nearest": "EjectionSeat_Front",
+      "pose": [
+        75,
+        64,
+        -1,
+        -75,
+        0,
+        0,
+        [
+          0,
+          -75,
+          0
+        ]
+      ],
+      "first_crossing_pose": [
+        75,
+        58,
+        -1,
+        -75,
+        0,
+        0,
+        [
+          0,
+          -145,
+          0
+        ]
+      ]
+    },
+    "1/turn": {
+      "eyes": 444,
+      "pad_penetrations": 0,
+      "min_surface_mm": 35.404,
+      "min_pad_gap_mm": 38.029,
+      "clips_3": 0,
+      "clips_40": 0,
+      "clip_surfaces": {},
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "EjectionSeat_Rear",
+      "pose": [
+        90,
+        72,
+        -1,
+        -90,
+        0,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "1/tilt": {
+      "eyes": 1872,
+      "pad_penetrations": 0,
+      "min_surface_mm": 26.814,
+      "min_pad_gap_mm": 26.871,
+      "clips_3": 0,
+      "clips_40": 104,
+      "clip_surfaces": {
+        "EjectionSeat_Rear": 104
+      },
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "EjectionSeat_Rear",
+      "pose": [
+        90,
+        72,
+        1,
+        90,
+        -65,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "min_visible_depth_mm": 18.4497,
+      "depth_pose": [
+        90,
+        72,
+        1,
+        90,
+        -65,
+        -15,
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "1/lean": {
+      "eyes": 504,
+      "pad_penetrations": 0,
+      "min_surface_mm": 5.796,
+      "min_pad_gap_mm": 5.821,
+      "clips_3": 0,
+      "clips_40": 48,
+      "clip_surfaces": {
+        "InstructorCanopy_Frame": 40,
+        "EjectionSeat_Rear": 8
+      },
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "EjectionSeat_Rear",
+      "pose": [
+        90,
+        72,
+        1,
+        90,
+        -12,
+        0,
+        [
+          0,
+          0,
+          -145
+        ]
+      ],
+      "min_visible_depth_mm": 5.0086,
+      "depth_pose": [
+        90,
+        72,
+        -1,
+        -90,
+        -12,
+        0,
+        [
+          0,
+          0,
+          -145
+        ]
+      ]
+    },
+    "1/shoulder": {
+      "eyes": 1368,
+      "pad_penetrations": 0,
+      "min_surface_mm": 69.081,
+      "min_pad_gap_mm": 154.731,
+      "clips_3": 0,
+      "clips_40": 4,
+      "clip_surfaces": {
+        "InstructorCanopy_Frame": 4
+      },
+      "crossed": 0,
+      "first_surfaces": {},
+      "nearest": "InstructorCanopy_Frame",
+      "pose": [
+        90,
+        72,
+        1,
+        -115,
+        35,
+        0,
+        [
+          -145,
+          135,
+          15
+        ]
+      ],
+      "min_visible_depth_mm": 39.8633,
+      "depth_pose": [
+        90,
+        72,
+        1,
+        -135,
+        35,
+        0,
+        [
+          -145,
+          135,
+          15
+        ]
+      ]
+    },
+    "1/fixed_neck_stress": {
+      "eyes": 1368,
+      "pad_penetrations": 250,
+      "min_surface_mm": 0.043,
+      "min_pad_gap_mm": -27.71,
+      "clips_3": 92,
+      "clips_40": 1036,
+      "clip_surfaces": {
+        "EjectionSeat_Rear": 1128
+      },
+      "crossed": 250,
+      "first_surfaces": {
+        "EjectionSeat_Rear": 250
+      },
+      "nearest": "EjectionSeat_Rear",
+      "pose": [
+        90,
+        58,
+        1,
+        120,
+        0,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "first_crossing_pose": [
+        90,
+        58,
+        -1,
+        -125,
+        -35,
+        0,
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "1/crown_stress": {
+      "eyes": 72,
+      "pad_penetrations": 0,
+      "min_surface_mm": 33.431,
+      "min_pad_gap_mm": null,
+      "clips_3": 0,
+      "clips_40": 0,
+      "clip_surfaces": {},
+      "crossed": 72,
+      "first_surfaces": {
+        "InstructorCanopy_Frame": 72
+      },
+      "first_crossing_pose": [
+        75,
+        58,
+        -1,
+        0,
+        60,
+        0,
+        [
+          -84,
+          0,
+          175
+        ]
+      ],
+      "nearest": "InstructorCanopy_Frame",
+      "pose": [
+        75,
+        72,
+        -1,
+        0,
+        60,
+        0,
+        [
+          84,
+          0,
+          175
+        ]
+      ]
+    },
+    "1/aft_stress": {
+      "eyes": 72,
+      "pad_penetrations": 58,
+      "min_surface_mm": 0.232,
+      "min_pad_gap_mm": -129.144,
+      "clips_3": 12,
+      "clips_40": 60,
+      "clip_surfaces": {
+        "EjectionSeat_Rear": 72
+      },
+      "crossed": 58,
+      "first_surfaces": {
+        "EjectionSeat_Rear": 58
+      },
+      "nearest": "EjectionSeat_Rear",
+      "pose": [
+        75,
+        64,
+        -1,
+        -75,
+        0,
+        0,
+        [
+          0,
+          -75,
+          0
+        ]
+      ],
+      "first_crossing_pose": [
+        75,
+        58,
+        -1,
+        -75,
+        0,
+        0,
+        [
+          0,
+          -145,
+          0
+        ]
+      ]
+    }
+  },
+  "upper_dials": {
+    "1/Clock/0": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Clock/-29": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Clock/29": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Clock/-32": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Clock/32": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Clock/-36": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Clock/36": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Trim/0": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Trim/-29": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Trim/29": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Trim/-32": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Trim/32": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Trim/-36": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "1/Trim/36": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Clock/0": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Clock/-29": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Clock/29": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Clock/-32": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Clock/32": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Clock/-36": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Clock/36": {
+      "rays": 8085,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Trim/0": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Trim/-29": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Trim/29": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Trim/-32": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Trim/32": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Trim/-36": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    },
+    "0/Trim/36": {
+      "rays": 2709,
+      "blocked": 0,
+      "obstacles": {}
+    }
+  }
+}

@@ -101,14 +101,14 @@ def ground():
     return plane, mid
 
 
-def initialize():
+def initialize(*, cockpit_only=False):
     global cockpit, models, camera, lens, target, asphalt, lights, exterior, plane
     cockpit = scene.audit(render_images=False)
     report = json.loads((out / "editor.json").read_bytes())
     assert not report["errors"], report["errors"][:3]
     data["imports"]["p11"] = describe(cockpit)
     models = meshes(cockpit)
-    exterior = import_kit("p12a") + import_kit("p12b")
+    exterior = [] if cockpit_only else import_kit("p12a") + import_kit("p12b")
     from ue_illumination import place
     air = place(scene, ue.SkyAtmosphere, ue.SkyAtmosphereComponent, ue.Vector(0, 0, -180000))
     air.set_editor_property("transform_mode", ue.SkyAtmosphereTransformMode.PLANET_TOP_AT_COMPONENT_TRANSFORM)
@@ -295,7 +295,7 @@ def corroborate(rig, samples):
             yield
 
 
-def profile(rig):
+def profile(rig, variants=("base", "fixed", "live", "culled")):
     command("csv.CompressionMode 0")
     command("CsvCategory RHI enable")
     command("CsvCategory DrawCall enable")
@@ -309,7 +309,7 @@ def profile(rig):
         for pose, pitch, yaw in [("normal", -14, 0), ("console", -52, -51)]:
             label = f"s{seat}_{pose}"
             row = data["costs"][label] = {"hidden": len(other)}
-            for variant in ("base", "fixed", "live", "culled"):
+            for variant in variants:
                 key = label + "_" + variant
                 hide = list(models.values()) if variant=="base" else other if variant=="culled" else []
                 view(key, seat, pitch=pitch, yaw=yaw, hide=hide)
@@ -362,7 +362,9 @@ def tick(_dt):
     script.set_keep_python_script_alive(False)
 
 
-script = getattr(ue, "EditorPythonScripting", None) or ue.EditorPythonScriptingLibrary
-script.set_keep_python_script_alive(True)
-iterator = execute()
-handle = ue.register_slate_post_tick_callback(tick)
+# P-11b imports the calibrated view and lighting functions for a separate cockpit.
+if __name__ != "inspection_editor":
+    script = getattr(ue, "EditorPythonScripting", None) or ue.EditorPythonScriptingLibrary
+    script.set_keep_python_script_alive(True)
+    iterator = execute()
+    handle = ue.register_slate_post_tick_callback(tick)

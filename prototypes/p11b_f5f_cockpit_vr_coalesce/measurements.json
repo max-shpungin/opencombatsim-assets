@@ -1,0 +1,1228 @@
+{
+  "sha256": "ca6a044a3af0fc7e70749128cc6c5e773185a0afe9151769e247c1212b5adaee",
+  "glb_bytes": 15032152,
+  "geometry": {
+    "seats": [
+      {
+        "bindings": 267,
+        "direct_motion": 208,
+        "indirect": 16,
+        "direct_lamp": 43,
+        "needles": 30
+      },
+      {
+        "bindings": 189,
+        "direct_motion": 121,
+        "direct_lamp": 53,
+        "indirect": 15,
+        "needles": 29
+      }
+    ],
+    "sections": {
+      "direct_motion": 361,
+      "direct_lamp": 96,
+      "other_instruments": 119,
+      "followers_and_inserts": 49,
+      "fixed_and_structural": 51,
+      "needles": 59
+    },
+    "nodes_with_geometry": {
+      "direct_motion": 329,
+      "direct_lamp": 96,
+      "other_instruments": 119,
+      "followers_and_inserts": 46,
+      "fixed_and_structural": 17,
+      "needles": 59
+    },
+    "direct_motion": {
+      "angle": 257,
+      "mm": 68,
+      "vector": 4
+    },
+    "rigid_floor": 388,
+    "verified_local_facets": 247711,
+    "fixed_materials": 17,
+    "uses": 735,
+    "hypothetical_cross_station_fixed_merge": 701
+  },
+  "packet_sha256": "3d1696427a9427d6403c7a7bc211ec22bb71aac7df9c16a77776fd7740ac5970",
+  "packet_bytes": 20875110,
+  "import_report": {
+    "engine": "5.9.0-61469031+++UE5+Release-5.9",
+    "actors": 704,
+    "method": "InterchangeManager.import_scene",
+    "interaction_fields": 4695,
+    "design_eye_uu": {
+      "Shell_Front": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Shell_Rear": [
+        -142.999995,
+        0.0,
+        13.0
+      ]
+    },
+    "max_translation_error_uu": 8.076294880298582e-07,
+    "normal_maps": {
+      "F2_Finishes_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "F2_hardware_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "F2_Annunciators_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Console_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Northrop_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "E3_Recesses": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Quadrant_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "B8_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Instructor_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "E3_shell_Normal": {
+        "flip_green": true,
+        "srgb": false
+      }
+    },
+    "errors": [],
+    "portable_controls": {
+      "nosewheel_steering_Front": {
+        "ocs_travel_m": [
+          -0.0008101216554641724,
+          7.50112533569336e-05,
+          0.0012601890563964844
+        ]
+      },
+      "weapon_release_Front": {
+        "ocs_travel_m": [
+          -0.0,
+          -0.0025999999046325685,
+          0.0
+        ]
+      },
+      "nosewheel_steering_Rear": {
+        "ocs_travel_m": [
+          -0.0008101216554641724,
+          7.50112533569336e-05,
+          0.0012601890563964844
+        ]
+      },
+      "stick_trigger_Rear": {
+        "ocs_inoperative": true
+      },
+      "weapon_release_Rear": {
+        "ocs_travel_m": [
+          -0.0,
+          -0.0025999999046325685,
+          0.0
+        ]
+      }
+    },
+    "imported_nanite": 0,
+    "bounds_error_cm": 1.4920024895559436e-06,
+    "bindings": 456,
+    "instruments": 178,
+    "materials": {
+      "slots": 735,
+      "single_sided": 716,
+      "opaque_single_sided": 714,
+      "materials": {
+        "F2_Finishes": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "F2_Finishes",
+          "uses": 331
+        },
+        "F2_hardware_Paint_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "F2_hardware_Paint_PBR",
+          "uses": 53
+        },
+        "F2_Annunciators": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "F2_Annunciators",
+          "uses": 114
+        },
+        "Console_Color_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Console_Color_PBR",
+          "uses": 37
+        },
+        "Northrop_Albedo_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Northrop_Albedo_PBR",
+          "uses": 24
+        },
+        "E3_Legends_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "E3_Legends_PBR",
+          "uses": 82
+        },
+        "OCS_RADAR_REPEATER": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "OCS_RADAR_REPEATER",
+          "uses": 1
+        },
+        "Domed_instrument_crystal": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "Domed instrument crystal",
+          "uses": 6
+        },
+        "OCS_RADAR_SCOPE": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "OCS_RADAR_SCOPE",
+          "uses": 1
+        },
+        "Laminated_glass_edge": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "Laminated glass edge",
+          "uses": 1
+        },
+        "OCS_HUD": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "OCS_HUD",
+          "uses": 1
+        },
+        "Quadrant_Color_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Quadrant_Color_PBR",
+          "uses": 8
+        },
+        "Amber_acrylic": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Amber acrylic",
+          "uses": 2
+        },
+        "AOA_dome_red": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "AOA dome red",
+          "uses": 2
+        },
+        "AOA_dome_green": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "AOA dome green",
+          "uses": 2
+        },
+        "AOA_dome_amber": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "AOA dome amber",
+          "uses": 2
+        },
+        "B8_Albedo_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "B8_Albedo_PBR",
+          "uses": 18
+        },
+        "Instructor_Color_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Instructor_Color_PBR",
+          "uses": 3
+        },
+        "E3_shell_Paint_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "E3_shell_Paint_PBR",
+          "uses": 36
+        },
+        "Blown_acrylic": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "Blown acrylic",
+          "uses": 2
+        },
+        "OCS_CANOPY_GLASS": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "OCS_CANOPY_GLASS",
+          "uses": 3
+        },
+        "Silvered_mirror": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Silvered mirror",
+          "uses": 2
+        },
+        "Utility_reflector": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Utility reflector",
+          "uses": 2
+        },
+        "Utility_diffuser": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Utility diffuser",
+          "uses": 2
+        }
+      },
+      "mismatches": []
+    },
+    "visible_costs": {
+      "s0_normal": {
+        "mirrors": [
+          0,
+          1
+        ],
+        "base": [
+          138.0,
+          138.0,
+          138.0
+        ],
+        "fixed": [
+          1114.0,
+          1114.0,
+          1114.0
+        ],
+        "visible": {
+          "AnisotropyPass": 222,
+          "BasePass": 254,
+          "DepthPass": 254,
+          "TranslucencyAll": 12
+        },
+        "triangles": 107271,
+        "live": [
+          2190.0,
+          2190.0,
+          2190.0
+        ],
+        "mirror_increment": 1076.0
+      },
+      "s0_console": {
+        "mirrors": [],
+        "base": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "fixed": [
+          662.0,
+          662.0,
+          662.0
+        ],
+        "visible": {
+          "AnisotropyPass": 137,
+          "BasePass": 140,
+          "DepthPass": 140,
+          "TranslucencyAll": 10
+        },
+        "triangles": 146121,
+        "live": [
+          662.0,
+          662.0,
+          662.0
+        ],
+        "mirror_increment": 0.0
+      },
+      "s1_normal": {
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "base": [
+          131.0,
+          131.0,
+          131.0
+        ],
+        "fixed": [
+          1328.0,
+          1328.0,
+          1328.0
+        ],
+        "visible": {
+          "AnisotropyPass": 184,
+          "BasePass": 218,
+          "DepthPass": 218,
+          "TranslucencyAll": 17
+        },
+        "triangles": 173285,
+        "live": [
+          3406.0,
+          3406.0,
+          3406.0
+        ],
+        "mirror_increment": 2078.0
+      },
+      "s1_console": {
+        "mirrors": [],
+        "base": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "fixed": [
+          552.0,
+          552.0,
+          552.0
+        ],
+        "visible": {
+          "AnisotropyPass": 105,
+          "BasePass": 111,
+          "DepthPass": 111,
+          "TranslucencyAll": 10
+        },
+        "triangles": 136531,
+        "live": [
+          552.0,
+          552.0,
+          552.0
+        ],
+        "mirror_increment": 0.0
+      }
+    }
+  },
+  "frames": {
+    "day_1920": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "sha256": "d7800c89e958791dfc3551de4831f48bdc8668040d4e2ad299c312e37a7437a6",
+      "cyan": {
+        "center": 77,
+        "top": -8,
+        "bottom": 80,
+        "left": 81,
+        "right": 81
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 18.79
+      }
+    },
+    "day_2560": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "sha256": "02511d8bc58dccbc24420e597bfdb869b5d7791ee1bade0628f9869f621a7350",
+      "cyan": {
+        "center": 80,
+        "top": -8,
+        "bottom": 81,
+        "left": 81,
+        "right": 81
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "day_3440": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 92.78633,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 1.0,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "sha256": "3c85317e9e41b259bf032988866be85fea936bbeb3274d08b198d974f0a3661d",
+      "cyan": {
+        "center": 80,
+        "top": -8,
+        "bottom": 81,
+        "left": 80,
+        "right": 80
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "night_1920": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 0.095,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "sha256": "914dc1c7a54fabc8f943265a517b5f15d9349c1f3ae7dba28c768c63f5ed2a9d",
+      "cyan": {
+        "center": 64,
+        "top": -4,
+        "bottom": 63,
+        "left": 63,
+        "right": 63
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 18.79
+      }
+    },
+    "night_2560": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "sha256": "339eb333153e68311d33fd39942e61e7f28e20cde71d640fed7f61cc1a8fadc1",
+      "cyan": {
+        "center": 64,
+        "top": -4,
+        "bottom": 63,
+        "left": 63,
+        "right": 63
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "night_3440": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 92.78633,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 0.095,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "sha256": "0276be5b11174bf7634ec584184b4f00b9d1478f5821d3a0dd6a31bdcb9238b3",
+      "cyan": {
+        "center": 64,
+        "top": -4,
+        "bottom": 63,
+        "left": 64,
+        "right": 64
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "A_1920": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "sha256": "59568e80af09a40169a738540484ea59ec38af4084000b7f4bc5aabd8f33dd85",
+      "cyan": {
+        "center": 79,
+        "top": 81,
+        "bottom": 84,
+        "left": 83,
+        "right": 83
+      }
+    },
+    "A_2560": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "sha256": "5eafce7cd0284f4350e5626785c01eb876f1d6563cd94ef40e29c6dd6d884ac2",
+      "cyan": {
+        "center": 82,
+        "top": 81,
+        "bottom": 84,
+        "left": 82,
+        "right": 83
+      }
+    },
+    "A_3440": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 90.71673,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 1.0,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "sha256": "0be0ea5e13868e950eb166637f6978c5bfbc570a284f4cf0f204d785e279239d",
+      "cyan": {
+        "center": 81,
+        "top": 81,
+        "bottom": 84,
+        "left": 81,
+        "right": 81
+      }
+    },
+    "B_1920": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 0.095,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "sha256": "a90a82e2bd3e80dbd1d1acd2428bee1a43329ea0f065b1f0c9f2dafaa0348f68",
+      "cyan": {
+        "center": 63,
+        "top": 63,
+        "bottom": 63,
+        "left": 63,
+        "right": 62
+      }
+    },
+    "B_2560": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "sha256": "b60ae71697e0bcb24374c0952da58b3b6201e14874dabf32e10b79e83564c97b",
+      "cyan": {
+        "center": 63,
+        "top": 63,
+        "bottom": 63,
+        "left": 63,
+        "right": 62
+      }
+    },
+    "B_3440": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 90.71673,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 0.095,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "sha256": "685e6aa40018c63e39d6760abea66dd88a1740b9f8c9f3b9e58fdbb846ab534c",
+      "cyan": {
+        "center": 64,
+        "top": 63,
+        "bottom": 63,
+        "left": 63,
+        "right": 63
+      }
+    },
+    "static0": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "sha256": "0428cdf99d7e2cc5402a53f567a919145894412af65acdfda0b5c77ed75a142c",
+      "rgb_change": {
+        "max": 46,
+        "over8": 6480,
+        "over60": 0,
+        "bbox60": null
+      }
+    },
+    "static1": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "sha256": "cdef5a890a8a819f4fec31036e5403887818440667b2db39276351d47dcbc1ae",
+      "rgb_change": {
+        "max": 51,
+        "over8": 5988,
+        "over60": 0,
+        "bbox60": null
+      }
+    },
+    "DM": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "mirrors": []
+      },
+      "sha256": "306ca0e781ba9db6cbf35e00c1ce7b4ad9ed374fab89644fb8ac18844d54139b"
+    },
+    "DG": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "mirrors": []
+      },
+      "sha256": "e50623653d73ecad95c52548e913ac77b61415d31f6a9ceefc20f109bfa27bd6"
+    },
+    "manual": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "mirrors": []
+      },
+      "sha256": "23647484240766e6e1b158dc787aa5e4a4192816671ec6e60bbef0f8afed7bb5"
+    },
+    "dark": {
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "mirrors": []
+      },
+      "sha256": "3bc19ae8a88152c8dfaaa0cdbb8169bfb814274370289838e36839f832cf8e91"
+    },
+    "ue5": {
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          768,
+          432
+        ],
+        "light": 1.0,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "sha256": "d74fa4fb070ffcd1f05dd54e9d6c6ccca9b82dd5367104026ef11ee26032f1a3"
+    }
+  },
+  "states": {
+    "day": {
+      "state": 1,
+      "scale": 20,
+      "airspeed_kt": 367,
+      "rpm_left_pct": 83,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_fcs_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_20_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fcr_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_20_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "MSL",
+      "authority": 0
+    },
+    "night": {
+      "state": 1,
+      "scale": 5,
+      "airspeed_kt": 283,
+      "rpm_left_pct": 76,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 0.35,
+        "rear_fire_l_lamp": 0.35,
+        "rear_mode_lamp": 0.35,
+        "rear_master_caution_btn": 0.35,
+        "rear_radar_scale_5_lamp": 0.35,
+        "aoa_onspeed_lamp": 0.35,
+        "fcr_lamp": 0.35,
+        "fire_warning_l_lamp": 0.35,
+        "master_caution_btn": 0.35,
+        "radar_scale_5_lamp": 0.35
+      },
+      "power": 0.35,
+      "mode": "GUNS",
+      "authority": 0
+    },
+    "A": {
+      "state": 1,
+      "scale": 10,
+      "airspeed_kt": 236,
+      "rpm_left_pct": 64,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_fcr_lamp": 1.65,
+        "rear_fcs_lamp": 1.65,
+        "rear_fire_r_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_10_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fire_warning_r_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_10_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "MSL",
+      "authority": 1
+    },
+    "B": {
+      "state": 1,
+      "scale": 5,
+      "airspeed_kt": 417,
+      "rpm_left_pct": 88,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 0.35,
+        "rear_fcr_lamp": 0.35,
+        "rear_fire_r_lamp": 0.35,
+        "rear_mode_lamp": 0.35,
+        "rear_master_caution_btn": 0.35,
+        "rear_radar_scale_5_lamp": 0.35,
+        "aoa_onspeed_lamp": 0.35,
+        "fire_warning_r_lamp": 0.35,
+        "master_caution_btn": 0.35,
+        "radar_scale_5_lamp": 0.35
+      },
+      "power": 0.35,
+      "mode": "GUNS",
+      "authority": 1
+    },
+    "dark": {
+      "state": 0,
+      "scale": 0,
+      "airspeed_kt": null,
+      "rpm_left_pct": null,
+      "emitting": {},
+      "power": 0.0,
+      "mode": "",
+      "authority": null
+    },
+    "DM": {
+      "state": 1,
+      "scale": 10,
+      "airspeed_kt": 236,
+      "rpm_left_pct": 64,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_camera_lamp": 1.65,
+        "rear_fcr_lamp": 1.65,
+        "rear_fcs_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_10_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_10_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "DF MSL",
+      "authority": 1
+    },
+    "DG": {
+      "state": 1,
+      "scale": 5,
+      "airspeed_kt": 417,
+      "rpm_left_pct": 88,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_camera_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_mode_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_5_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fcr_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_5_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "DF GUNS",
+      "authority": 0
+    },
+    "manual": {
+      "state": 3,
+      "scale": 40,
+      "airspeed_kt": 283,
+      "rpm_left_pct": 76,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_fcr_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_manual_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_40_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_40_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "MAN",
+      "authority": 1
+    }
+  }
+}

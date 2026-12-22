@@ -1,0 +1,587 @@
+{
+  "glb": "ca6a044a3af0fc7e70749128cc6c5e773185a0afe9151769e247c1212b5adaee",
+  "files": [
+    {
+      "file": "F2_hardware_Normal.ktx2",
+      "sha256": "9992c76cf610f5bb32a1084c3782679c6ba57d3b30fd5a06ef6047758e677fe6",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.2173,
+        0.2082
+      ],
+      "image": 0,
+      "png_sha256": "4a59a438d38d377339f55dc21b76e25c15e305a0ebbc12d0a77489e398379f1e"
+    },
+    {
+      "file": "F2_hardware_ORM.ktx2",
+      "sha256": "ed77e29cb648f17fce4905b04d250723a77612b6d569d7bf604598898b922fdc",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0791,
+        0.0974,
+        0.0705
+      ],
+      "image": 1,
+      "png_sha256": "f7e23cec44052169d0f1c6bf29fcc8c570b10fda9ac844e2e66631d2b283060c"
+    },
+    {
+      "file": "F2_hardware_Paint.ktx2",
+      "sha256": "6c4b15da1045fbdd7880182cc57f8a5b90e327635fa587456f164966bc15aae7",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0826,
+        0.0834,
+        0.084
+      ],
+      "image": 2,
+      "png_sha256": "00e214c7f16efaad6803abfde09def13832db53d7f82e5e2172205aed0740410"
+    },
+    {
+      "file": "Console_Normal.ktx2",
+      "sha256": "0c8230d5b932844f419427a05d8f0be67e7af09fd2bad3e87c30dfc74faa599e",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.1613,
+        0.1552
+      ],
+      "image": 3,
+      "png_sha256": "d26845dad9e00cd9ffe157021affddb5b099328ec08c42aaf4ade675dda4f954"
+    },
+    {
+      "file": "Console_ORM.ktx2",
+      "sha256": "7ef811d40c08064103a197974a2c532861168007f0d1ac9bc051b793cb0e3505",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.1183,
+        0.0741,
+        0.0192
+      ],
+      "image": 4,
+      "png_sha256": "f8fcc823c991b27f35be738d88a565c0765fe878f09f50f9fc213d2108cbcecc"
+    },
+    {
+      "file": "Console_Color.ktx2",
+      "sha256": "087d4e49c63b85a7b64d86a71e1c1db98910f72c1cc0660dfbda2def2b0d9451",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0636,
+        0.0666,
+        0.0751
+      ],
+      "image": 5,
+      "png_sha256": "eb552cacc83369049bebc152b5b6f8813c40ebe30ff0086eea6f9cbe525e85dc"
+    },
+    {
+      "file": "Instructor_Normal.ktx2",
+      "sha256": "3cebfc30aee3019e94f4af9cef04af28eb8d59de26414ff5b3933d86afecf051",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "levels": 12,
+      "bytes": 2796736,
+      "mip_bytes": 2796240,
+      "base_mae_8bit": [
+        0.1225,
+        0.1106
+      ],
+      "image": 6,
+      "png_sha256": "800b4cb9027103bc21ec845034bab0e41add4148decb5ced9d05a4f0188c46a8"
+    },
+    {
+      "file": "Instructor_ORM.ktx2",
+      "sha256": "db744c8ef13bd5400271956e45fa5e0342cdfd93d949f46bb38ff958cdd8d2d0",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "levels": 12,
+      "bytes": 2796720,
+      "mip_bytes": 2796240,
+      "base_mae_8bit": [
+        0.0826,
+        0.0457,
+        0.0114
+      ],
+      "image": 7,
+      "png_sha256": "95a9ca896e3da86b57d82fde265a1fc66551f804492dff1d674106d806dce6ef"
+    },
+    {
+      "file": "Instructor_Color.ktx2",
+      "sha256": "3a11e0646c1fd75a8f35f049e1d6748ff43acbdbb76a26eb1f20c8230001b44c",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "levels": 12,
+      "bytes": 2796720,
+      "mip_bytes": 2796240,
+      "base_mae_8bit": [
+        0.0416,
+        0.0466,
+        0.0493
+      ],
+      "image": 8,
+      "png_sha256": "e3dedc838cbc94f82f9f47a34d206cb8fe7eb97a5a94a5ab395b8dbbd0c1038b"
+    },
+    {
+      "file": "Northrop_Normal.ktx2",
+      "sha256": "346a6484c327cb808fb326ad1359cd988f676a0216a078c14d3d3e3d4e0a76e8",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.1937,
+        0.2208
+      ],
+      "image": 9,
+      "png_sha256": "1df29eb907bdb8f2bd14a9b27f0aaa9fdbf6c30a3e00ffb04faa689e8d8b125b"
+    },
+    {
+      "file": "Northrop_ORM.ktx2",
+      "sha256": "24d902a0faaa7e50b9d70d3d92f9879690b6dc2848f5d463a161ba89472d6fc9",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0317,
+        0.1754,
+        0.0051
+      ],
+      "image": 10,
+      "png_sha256": "2bb1222712cdc264cdd7ea5ce5858f60490af4478e65f370b7907a808242724a"
+    },
+    {
+      "file": "Northrop_Albedo.ktx2",
+      "sha256": "969b823affe4a22f079ec677d30b1d612cad636a9dfc11158953c24b0f03f420",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.1191,
+        0.133,
+        0.117
+      ],
+      "image": 11,
+      "png_sha256": "03ef4c8d19fdb8e8690f1793fe33197245ab112e1b584a1ce6491e0f6bdd76ba"
+    },
+    {
+      "file": "E3_Recesses.ktx2",
+      "sha256": "a3e08dac803193236ea33f8adcedd0f98f65283bb9d822f5cdedab02daef17b7",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0682,
+        0.0578
+      ],
+      "image": 12,
+      "png_sha256": "f25acd0575b1e44a3d1547357588b75d9167fba5013e2026935d96df5f2ab4d3"
+    },
+    {
+      "file": "E3_ORM.ktx2",
+      "sha256": "41328573dd110efc5910305452d16c221c64873527f5d27857af4210effe890d",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0427,
+        0.0267,
+        0.0087
+      ],
+      "image": 13,
+      "png_sha256": "5139d9942ce926015c469221aee8c19b1fd7b2cc83b64b05ffd9d6c2b44d19e7"
+    },
+    {
+      "file": "E3_Legends.ktx2",
+      "sha256": "bd066921ad507aa00e59f50a485a16c9492a2092d03649fb9089b1bf096bc332",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.1032,
+        0.092,
+        0.0913
+      ],
+      "image": 14,
+      "png_sha256": "9f2710a3405bb3264557852793692dc6bd9cbb196240e65ab80b38bed12e2d21"
+    },
+    {
+      "file": "Quadrant_Normal.ktx2",
+      "sha256": "ceb0be172ff1ad16b13d93dda3761962a972bcfca092f1cc3f997237ba21e7bc",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0893,
+        0.0847
+      ],
+      "image": 15,
+      "png_sha256": "4dfd4ab21bbde2b85d38cdd72c364208e6cfa0cd6a80996921a7c00a4724be81"
+    },
+    {
+      "file": "Quadrant_ORM.ktx2",
+      "sha256": "c2dd0c375d036cbfe34533dc0e2266d07eee84090bc3b56ddaa452008b80024f",
+      "vkFormat": 145,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "levels": 11,
+      "bytes": 1398592,
+      "mip_bytes": 1398128,
+      "base_mae_8bit": [
+        0.0676,
+        0.0445,
+        0.0433
+      ],
+      "image": 16,
+      "png_sha256": "925767f3d0d9f49b1b0d1fac59e0e18d944d311cc371ee4464d31193d0315341"
+    },
+    {
+      "file": "Quadrant_Color.ktx2",
+      "sha256": "bd5cf265548492e16b71c44308106f8b3bddf55210b615f065d4ff7546d18abc",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0108,
+        0.0164,
+        0.0179
+      ],
+      "image": 17,
+      "png_sha256": "f1e27d6fc69eb471239149262aeb6c14909440a6d3376af42faa6352a22252b0"
+    },
+    {
+      "file": "B8_Normal.ktx2",
+      "sha256": "dfc7fe1404fcca5f3df123c2dea7ac8d512c075aa1b2fc52eac6fa10c32ea39a",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.4925,
+        0.4974
+      ],
+      "image": 18,
+      "png_sha256": "a2cff06228c5e1d1dea6c569d8c5e8353089805243edfa291313481c12706f35"
+    },
+    {
+      "file": "B8_ORM.ktx2",
+      "sha256": "b174c431fff08c8097dc0b07131493d41ff8a21b3166f01820f5a01d94b664c8",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.1091,
+        0.1491,
+        0.0322
+      ],
+      "image": 19,
+      "png_sha256": "09f8160d88c48f340375e2706011f6628fb94e57a4e8280423456b7f5589689d"
+    },
+    {
+      "file": "B8_Albedo.ktx2",
+      "sha256": "24929f8df21e73d2bec6b88bf59d8cd8d20133e6e18d3a13ae737e2ed6ef58e7",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0391,
+        0.0146,
+        0.0229
+      ],
+      "image": 20,
+      "png_sha256": "86475e7ce65b9d055af8193692616a09b4a9d9b71e1b15efcfa7a46971cdc966"
+    },
+    {
+      "file": "E3_shell_Normal.ktx2",
+      "sha256": "52e0b297ae795a3635fa9acb5464249a7614aca04a67b60bf0c31932463aa28e",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0593,
+        0.0693
+      ],
+      "image": 21,
+      "png_sha256": "fe65ba29b228b920f7bb2ba44541c86fcf2e2cce960a8b16d92062968809ab2a"
+    },
+    {
+      "file": "E3_shell_ORM.ktx2",
+      "sha256": "a92cd2f87c06baa8ac4ef2b4f2969fca1fb40f52d03ab671c065be7614a92e61",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0263,
+        0.1019,
+        0.0285
+      ],
+      "image": 22,
+      "png_sha256": "fa80043a93ec53b422af660c7e7e7f33322f394e4b0cb0034c9bd9dd2e019e0b"
+    },
+    {
+      "file": "E3_shell_Paint.ktx2",
+      "sha256": "863b2623173283466e4bbe68b08e61e21be35c52189f9bb8bc52f709d9bcc108",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0328,
+        0.0397,
+        0.1677
+      ],
+      "image": 23,
+      "png_sha256": "f06d472ef4a63775df38537447dbcc6d868985714c0643820f412e3cb6e9964a"
+    },
+    {
+      "file": "F2_Annunciators_ORM.ktx2",
+      "sha256": "19410cd4fdc15ac90b20f41a68f29d338f635de0b7e7ded5a7d5326dec9d8d74",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0066,
+        0.0013,
+        0.0008
+      ],
+      "image": 24,
+      "png_sha256": "3a56f5dc7e63e1ab15a68195b10cfffeb4992d9f2bb60663b07cee1f22f1adf0"
+    },
+    {
+      "file": "F2_Annunciators_Color.ktx2",
+      "sha256": "614bef3e25ab794c5adb6507d580acf39e6e6a7b26e142e86538103a6961e8ab",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0126,
+        0.014,
+        0.0117
+      ],
+      "image": 25,
+      "png_sha256": "aaded9b25a77994c9b214b177ee58db5409861930e431fd9f4eafe66e064bd42"
+    },
+    {
+      "file": "F2_Annunciators_Normal.ktx2",
+      "sha256": "0d2291874075e4f1a2eaaf90a7459e276423fe24d7f0141e9bd9f49adde1eb3a",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0262,
+        0.0252
+      ],
+      "image": 26,
+      "png_sha256": "a02ff27308ba3760586b4882e78e689f257d08f7dad217a520e0d241ec02fcdc"
+    },
+    {
+      "file": "F2_Annunciators_Emission.ktx2",
+      "sha256": "336b935e51709a83959d6b7788a17372378ee29dadf6f2f5bbf8881ebc94c6d9",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0134,
+        0.0139,
+        0.0107
+      ],
+      "image": 27,
+      "png_sha256": "6e10dadf52b4094b258d1b18b082ec371ddd2953872cda8420e67f790c6d5332"
+    },
+    {
+      "file": "F2_Finishes_ORM.ktx2",
+      "sha256": "02f5b208c7daabaa62ccdffbf56f9def8e08920fd71954d64f77804aca906907",
+      "vkFormat": 145,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0051,
+        0.0089,
+        0.0083
+      ],
+      "image": 28,
+      "png_sha256": "4dab9e822ed2a13fea3fea156da55c7726931eec097ff0f250db07ba9c4a9acd"
+    },
+    {
+      "file": "F2_Finishes_Color.ktx2",
+      "sha256": "08989d201b349b52281e1b13ee8c5c14c084940ae29f1a5674bd51a0e1606d5e",
+      "vkFormat": 146,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592912,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0133,
+        0.0115,
+        0.0123
+      ],
+      "image": 29,
+      "png_sha256": "c10e5284da3f92d71abd0f9e5bf7d6633488a5bd94f2002557489a631df2ee8c"
+    },
+    {
+      "file": "F2_Finishes_Normal.ktx2",
+      "sha256": "ccd531d44dbca32e12c1e3b111010138796c20581a0b7285884775200b6562e8",
+      "vkFormat": 141,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "levels": 12,
+      "bytes": 5592928,
+      "mip_bytes": 5592432,
+      "base_mae_8bit": [
+        0.0472,
+        0.0314
+      ],
+      "image": 30,
+      "png_sha256": "d3e18cb8fc3974cbeec355156cb4635a4a617b3119122955f889ee51abcea65d"
+    }
+  ],
+  "unique": 31,
+  "file_bytes": 160797536,
+  "unique_mip_bytes": 160782512
+}

@@ -1,0 +1,93 @@
+{
+  "task_id": "P-11b",
+  "passes": 3,
+  "decision": "checkpoint",
+  "scope": "Technical consolidation of the P-11 F-2 tandem installation. B01 is open. No release or pin change.",
+  "independent_review": "A fresh visual reviewer compared the frozen pilot and instructor day, night and lean views with P-UE1 and the source studies. The first trial lost the vertical compass index, sky masking, rail fasteners and dark bow arcs. The corrected export restored them on the same six views. A fleck above W in the pilot lean leaves the index readable. The rear brow still grazes MASTER CAUTION and RADIO CALL. Small engine graduations remain harder to read at night. Blind readings included 20 and 5 up front, 10 and 5 aft, course 247 and pressure 29.92.",
+  "integration_review": "A separate reviewer compared P-11 and both exports by node, local surface, parent, ID, display and travel. Rechecked the final editor import, run, cost records, fit and DM, DG, manual and dark frames. Confirmed the 388 lower bound and original surfaces. The editor needs the portable metadata for four travel vectors and one inoperative flag. No live controls or bus were exercised.",
+  "ue_method": "Run inspect_ue.py from the repository root and follow CHECKPOINT.md. UE 5.9.0-61469031 stock Interchange, D3D12, offscreen SceneCapture2D, P-UE1 exposure, 100 percent scale, both stations, embedded diagnostic PNGs. See measurements.json for camera poses, hashes and scripted states.",
+  "limitations": "The SDK rejects 735 primitive uses. No validated runtime atlas interface, live hover, complete lamp or avionics sequencing, collimation, packaged KTX2 import, occupied fit, performance qualification or tracked headset test. The pilot scan obstruction and P-11a art register remain open.",
+  "findings": [
+    {
+      "observation": "Whole-file count exceeds the limit by 415. Even the 329 moving mesh controls and 59 hands alone exceed it by 68.",
+      "status": "open",
+      "required": true,
+      "owner": "Gemini / B01",
+      "evidence": "TRACK_A.md and measurements.json",
+      "next_action": "Resolve P-11b-01 before the remaining pass."
+    },
+    {
+      "observation": "Single-sided conversion initially removed visible compass and canopy coverage.",
+      "status": "accepted",
+      "evidence": "The corrected day_1920 and A_1920 frames plus lean0 and lean1 retest restore coverage. See fit.json orientation and measurements.json static comparisons."
+    },
+    {
+      "observation": "The unchanged hood hides 11.67 mm of the pilot radar centerline.",
+      "status": "deferred",
+      "required": false,
+      "impact": "B06 pilot scan still fails at the design eye.",
+      "owner": "Max and Track A",
+      "next_action": "Retain the hood for this technical slice. Resolve monitor policy before P-11d."
+    },
+    {
+      "observation": "Fine graduations and rear brow clearance inherit limitations. Grips, compass illumination and radio detail are unchanged.",
+      "status": "deferred",
+      "required": false,
+      "impact": "Final night readability and artistic acceptance remain open.",
+      "owner": "Astra",
+      "next_action": "Address the P-11a register in P-11c and reassess occupied eyes in P-11d."
+    },
+    {
+      "observation": "Native mip chains were built and decoded separately from the editor import.",
+      "status": "deferred",
+      "required": false,
+      "impact": "Packaged binding, reuse and residency are unverified.",
+      "owner": "P-16 / B02",
+      "next_action": "Test the packaged loader against the native_maps.json hashes and channel assignments."
+    }
+  ],
+  "checks": {
+    "dimensions": "Retained the 1.430 m separation and 130 mm step. Maximum imported translation and bounds errors below 0.000002 cm.",
+    "silhouette": "Daylight and lean comparisons preserve the stepped coamings, grip outlines, radar hood, mirror surrounds and both canopy bows.",
+    "construction": "All 247711 original local facets accounted for. Reverse coverage on 163 facets. Opaque seal probes match P-11.",
+    "completeness": "Both stations present with 267 pilot and 189 rear bindings, 30 and 29 needles and the three named display slots. Primitive limit fails.",
+    "motion": "Local surfaces and parent frames unchanged with identical axis, travel, stops and calibration. Mechanical sweep checks include 1764 opposing canopy placements. Sampled at-rest picking matches. Live control exercise pending.",
+    "materials": "24 materials. UE imported 714 single-sided opaque uses. Shared lamp material preserves the white dogfight pairs and yellow authority emission on dark green lenses.",
+    "texture": "31 diagnostic images. Ten linear normals with UE green flip. Canopy V increases aft. No collapsed live UVs. Native chain checks in native_maps.json.",
+    "authenticity": "1986 USAF F-2. Rear trigger remains mechanically operable and electrically inoperative. Retain independent radar search and withhold a rear cage command.",
+    "transitions": "One hero cockpit level. No LOD transition applies. Scripted snapshots cover off, powered, dim and changes of indication. Temporal behavior remains unverified.",
+    "presentation": "Day and night at 1920 x 1080, 2560 x 1440 and 3440 x 1440. Pilot top mark occluded. Raised instructor sees all five in this unoccupied editor test."
+  },
+  "members": {
+    "F-5F tandem cockpit": {
+      "manifests": [
+        "asset_manifest.toml"
+      ],
+      "observation": "day_1920 and night_1920 show the pilot sight and hood. A_1920 and B_1920 show the rear repeater and rail. DM and DG isolate the two paired indications."
+    }
+  },
+  "ue_captures": [
+    "evidence/A_1920.png",
+    "evidence/B_1920.png",
+    "evidence/DG.png",
+    "evidence/DM.png",
+    "evidence/dark.png",
+    "evidence/day_1920.png",
+    "evidence/manual.png",
+    "evidence/night_1920.png",
+    "evidence/ue5.png"
+  ],
+  "sha256": {
+    "f5f_2seat.glb": "ca6a044a3af0fc7e70749128cc6c5e773185a0afe9151769e247c1212b5adaee",
+    "review_packet.html": "3d1696427a9427d6403c7a7bc211ec22bb71aac7df9c16a77776fd7740ac5970",
+    "evidence/A_1920.png": "59568e80af09a40169a738540484ea59ec38af4084000b7f4bc5aabd8f33dd85",
+    "evidence/B_1920.png": "a90a82e2bd3e80dbd1d1acd2428bee1a43329ea0f065b1f0c9f2dafaa0348f68",
+    "evidence/DG.png": "e50623653d73ecad95c52548e913ac77b61415d31f6a9ceefc20f109bfa27bd6",
+    "evidence/DM.png": "306ca0e781ba9db6cbf35e00c1ce7b4ad9ed374fab89644fb8ac18844d54139b",
+    "evidence/dark.png": "3bc19ae8a88152c8dfaaa0cdbb8169bfb814274370289838e36839f832cf8e91",
+    "evidence/day_1920.png": "d7800c89e958791dfc3551de4831f48bdc8668040d4e2ad299c312e37a7437a6",
+    "evidence/manual.png": "23647484240766e6e1b158dc787aa5e4a4192816671ec6e60bbef0f8afed7bb5",
+    "evidence/night_1920.png": "914dc1c7a54fabc8f943265a517b5f15d9349c1f3ae7dba28c768c63f5ed2a9d",
+    "evidence/ue5.png": "d74fa4fb070ffcd1f05dd54e9d6c6ccca9b82dd5367104026ef11ee26032f1a3"
+  }
+}
