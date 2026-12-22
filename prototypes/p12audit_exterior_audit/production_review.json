@@ -1,0 +1,94 @@
+{
+  "task_id": "P-12-audit",
+  "decision": "accepted",
+  "passes": 2,
+  "scope": "Completed reconciliation audit of the unchanged 1986 F-5E exterior kits with F-5F fit study and P-06 integration comparison. Component actions and failed candidate behaviours remain in exterior_audit.json. No aircraft approved.",
+  "pass_record": [
+    "Freeze the P-UE1 inputs, inspect all 15 staged references, import the two kits together and measure 5 m views. Isolate hull occlusion, match the wing pair and overlay the protected P-11 eyes. Freeze originals in captures.json.",
+    "Reconcile two blind visual assessments and an independent integration assessment with prior receipts, source sections, axial probes, brake normals, motion replay and Track A limits. No changed aircraft to retest."
+  ],
+  "independent_review": "Two fresh read-only reviewers received only bounded references and frozen frames before reconciliation. Forebody reviewer used 02, 03, 06, 08, 11, 13 with ue5, nose, guns, lip, inlet, tandem and P-UE1 side_neutral. Flagged round cheek, heavy LEX, buried muzzles, empty bay and colliding tandem deck. Plan and front narrowed the proposed correction to lip sweep and local returns. The measured width converges at d 6.40. Source confirms a texture-only bleed field. Preserve the slope and recessed muzzle requirement pending angles matched to 11 and 13. Mechanical reviewer used 01, 03, 08, 12 and owner_02 with main, nosegear, brakes, wing, deflected, racks, tail and the exhaust triple. Rejected the blocked cores and wells, flagged thick cuffs, hanging nose doors, brake pinching, simple hinge ends and uncertain hook. A follow-up hull-hidden wells view exposed the plumbing while the angular lips remained. Geometry probes confirmed two independent exhaust closures, covered openings, 32 bores each and 23.28° maximum downward corner-normal deviation. Resolve fit before retesting the outline. No claim that shade alone indicates a missing part.",
+  "integration_review": "Separate read-only reviewer checked captures.json, inspect_exterior.py, front, racks, deflected and tandem, actual P-06 and kit metadata, sibling pins, parser and smoke predicates. Confirmed hashes and both eye transforms. Reproduced absent individual tail keys, reversed signed pitch, +94° nose conflict, synthetic door-test gap, changed station origins and missing rod extension using the actual CPU methods. Independent replay and geometry checks agreed. See motion.json, measurements.json and TRACK_A.md. The local origin checks do not establish rotation agreement through a sweep. Overlay measures a space conflict and cannot prove F installation.",
+  "ue_method": "Run python -B prototypes/p12audit_exterior_audit/inspect_exterior.py from this branch. Two fresh offscreen UE 5.9 Interchange sessions, final original detail set in evidence. P-UE1 provides the unchanged scale and light comparison. See captures.json and exterior_audit.json settings for controls, camera and replay.",
+  "limitations": "Separate historical GLBs on a common root datum. UE editor only, empty clean mounts, selected scripted endpoints, no continuous clearance sweep or loaded stores. No F exterior, cockpit acceptance, production LOD chain, full Track A CI, live avionics, packaged or physical headset test. B02 unresolved. Retain existing pins and limits.",
+  "result": "The E outline and stance support reuse. Fit the cockpit, remove both exhaust closures and cut the actual wells in P-12c. Correct the signed control interface. The F needs its own rear bay boundary. Prioritize local lip, door and brake treatment after assembly. The two raw kits exceed the production material and primitive allowances.",
+  "ue_captures": [
+    "evidence/plan.png",
+    "evidence/front.png",
+    "evidence/ue5.png",
+    "evidence/nose.png",
+    "evidence/guns.png",
+    "evidence/inlet.png",
+    "evidence/lip.png",
+    "evidence/nosegear.png",
+    "evidence/tail.png",
+    "evidence/exhaust.png",
+    "evidence/uncapped.png",
+    "evidence/cores.png",
+    "evidence/wing.png",
+    "evidence/main.png",
+    "evidence/brakes.png",
+    "evidence/deflected.png",
+    "evidence/racks.png",
+    "evidence/tandem.png",
+    "evidence/wells.png"
+  ],
+  "sha256": {
+    "../pue1_ue5_inspection/evidence/side_neutral.png": "bdae0f731491666f8d34ad3e430658d2f391b1a8e2fcabd3717f5d95c9a2e3d6",
+    "../pue1_ue5_inspection/evidence/quarter_sun.png": "3df5a5257dfc9d939611dd8f0f94e5193f976c3f6857a7137682cd66b39a1150",
+    "../pue1_ue5_inspection/evidence/quarter_neutral.png": "05a818870fc4318c4918842e707d490673e23001dd3e1ae776f1b0b66c081274",
+    "../p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb": "8a5af764269d8dbd1db22a9c2d42e30318c67389ef43a770401a93007789d23c",
+    "../p12a_f5e_hero_fuselage_empennage/f5e_hero_fuselage.glb": "4b6bcc561134f29d54e78f41ab0074a3854bfe47ece607f560ad6486e664999f",
+    "../p12b_f5e_hero_wings_gear_stores/f5e_hero_wings_gear_stores.glb": "abefde22e846407abd9a0815b306106e814c09d7a48beb45e5e0842e54871333",
+    "../p06_exterior_lod_terrain_patch/fighter_proxy_lod0.glb": "f03e7d3598d9bc98ccdb2c85a874cf1c0a21a96e076457be6467cb5a358f8e3d",
+    "../p06_exterior_lod_terrain_patch/fighter_proxy_lod1.glb": "590e6d4acec685b413ae3e05cc546236e92e4c91b5d5b313dedbfe486ef777d8",
+    "../p06_exterior_lod_terrain_patch/fighter_proxy_lod2.glb": "ef0abd6111ff2fc7b051f3901d745e836fbd8b0447033bf851d269ee9bfe2a40",
+    "../p06_exterior_lod_terrain_patch/fighter_proxy_lod3.glb": "c4a816242ccfabaf6d1193c58d29a2c9e15a525f8dde7cfa281bb9f5eb319785",
+    "evidence/plan.png": "f7fd03f722e04e987e2f56fe06311768236f8c463e573937a0f29031b9dd082f",
+    "evidence/front.png": "46c8c64f0e1083962336b6b460a011b8ee8f2851f9d5f0447de308d1aed8f6e0",
+    "evidence/ue5.png": "7d4fa1bdc9b99ee9c613d771e8de9b2a3f07897114c30bdffd4b333396bb2ad3",
+    "evidence/nose.png": "41ee9d89527c1646743b37f1576a26b4c5bd5c3fba8420c5aaf54f124ea42099",
+    "evidence/guns.png": "032b0661e9c8d31b5c80c1fe5e3dfb941eb2e4f4cb28b236baff3dd06085b6df",
+    "evidence/inlet.png": "08131ea33fbaeb50a7298e808b2177d348e3a8624fce6ab2248f992a16d0568c",
+    "evidence/lip.png": "f32fa4941a96daf8850fe6b50ace89d8a4d7b1c1f53ee8897a16b39b1d5017ab",
+    "evidence/nosegear.png": "090bb16b3ffdf015228c05cb30d0a9b5b2b07d094aac1ca1c3e7370632dab620",
+    "evidence/tail.png": "42d1bb0d364509e98b70706fa0a81e89f6c6748486206c848acbe6210ee43e3a",
+    "evidence/exhaust.png": "12ba9457dc1bf0f2676803e7ff56c39f952464413ce79c4ce68a11d7c2ca8b04",
+    "evidence/uncapped.png": "8f3a76c155f3d519b15d8a9151cc2f942e1532127c7659527c3b0636df899aa9",
+    "evidence/cores.png": "2f66dc94e0933051f0179ba7a77343766c944b2c277ca354b70c1c863c6c5617",
+    "evidence/wing.png": "4a84c5ebe121325870fb6b9aa576021d81ab822c54c2cd265da2bf49ef42cc04",
+    "evidence/main.png": "17e1a5f7cd3aca7fa41d560e6e2f7289ba397d9899031318bc74d3420b048893",
+    "evidence/brakes.png": "1e300b79aa0a0d87445ea95537e33dac4c9ebd5f9fce4d77ac0a92fef484199f",
+    "evidence/deflected.png": "67e2177319d48e679ed2022de40ab99ca558401c62e8211440610120a108b4c4",
+    "evidence/racks.png": "152e311e52f41a5b90847696e0a9a8aba114292f69a2fffe25f7301bb006c9c5",
+    "evidence/tandem.png": "4e5b10b021099b590f40ca9b8c0468927174ab3f277230cf2d59b853c70ea135",
+    "evidence/wells.png": "06254d075bc89ec1f10f335e096e0ba39a72a43f7f52511e24c44bd74381ec58"
+  },
+  "findings": [
+    {
+      "observation": "The E section and grade checks reproduce the main P-UE1 datums. The aft keel and lip are local exceptions for reconciliation.",
+      "status": "accepted",
+      "evidence": "measurements.json profile, evidence/plan.png, evidence/front.png, evidence/nosegear.png and P-UE1 side_neutral."
+    },
+    {
+      "observation": "A removable blank and a separate hull face close each J85. The original belly also intersects the required bay windows. P-12b’s source verification used a different, cut shell.",
+      "status": "accepted",
+      "evidence": "evidence/exhaust.png, evidence/uncapped.png, evidence/cores.png, evidence/main.png, evidence/wells.png and measurements.json axial and belly probes."
+    },
+    {
+      "observation": "The E opening and the extrapolated F opening are insufficient for the protected tandem installation. The nominal F bay falls 439 mm short of the rear acrylic extent.",
+      "status": "accepted",
+      "evidence": "evidence/tandem.png, captures.json tandem_eyes_cm and measurements.json tandem bounds."
+    },
+    {
+      "observation": "The kit cannot directly replace P-06. Physical pitch, gear stops, roll travel, brake state and station transforms need explicit reconciliation.",
+      "status": "accepted",
+      "evidence": "motion.json, measurements.json interfaces and TRACK_A.md."
+    },
+    {
+      "observation": "The current two-file sum is 132585 triangles, 140 primitive uses, 23 materials and 16 two-sided opaque materials. No hero-airframe budget pass is inferred.",
+      "status": "accepted",
+      "evidence": "measurements.json kits and exterior_audit.json accounting."
+    }
+  ]
+}
