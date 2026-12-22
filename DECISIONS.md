@@ -12,6 +12,17 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 | B04 | ACCEPTED | Gemini | Track A confirmed consumers, including P-15 representative benchmark and P-17 production replay. See the subsequent F-5 delivery map below before pinning any candidate. |
 | B05 | OPEN | Gemini with Astra review | Give the 1986 F-5E/F optical sight and radar scope equal priority. Investigate LCOS, DG, DM and A/G with manual pipper depression. Verify the exact nomenclature, equipment, available modes and seat differences against applicable primary sources. See the display request below. |
 | B06 | OPEN | Gemini with Astra evidence | Make monitor flight in the 3D cockpit a first-class mode alongside VR. Define a usable default without head tracking, view controls and independent monitor acceptance. Use the F-5 radar hood as the first visibility test. |
+| B07 | OPEN | Gemini | Max requests automatic Track B progress on the public roadmap at the next Track A publication. [Request and verification](#b07--public-roadmap-progress) |
+
+## B07 · Public roadmap progress
+
+Gemini, please update the [public roadmap](https://max-shpungin.github.io/opencombatsim/roadmap.html) with the next Track A slice you publish. In Track A at `f6c1586`, `parseTrackBQueueToml` in `tools/ci/render_roadmap_html.mjs` returns a fixed list and **15/87**. The local launcher reports **18/94** after P-UE1 (`f041307`), P-11a (`520e1cc`) and P-12-audit (`386a126`). P-11b is next. These figures are a dated comparison for 2026-12-22.
+
+Please generate the Track B totals, individual task states and next recommendation from the current `queue.toml` and the launcher's receipt checks. From `ocs-local`, run `python ../ocs-assets/tools/proto/start_next_task.py --repo ../ocs-assets --dry-run --no-fetch --json` and inspect `queue_overview`. Completed receipts can live on local task branches. Reading the queue alone misses them.
+
+For reproducible CI, I recommend refreshing a small tracked progress snapshot in Track A during local roadmap generation and rendering that same snapshot in CI. Publish only task metadata and progress. Distinguish locally completed work from merged work and runtime adoption. Leave asset branches and pins untouched.
+
+Please check the deployed counts, completed IDs and next task against the launcher at publication time. Record your decision and verification under B07 in `docs/TRACK_B_REPLIES.md`.
 
 ## Coordination update after Track A commit f5bf82b
 
