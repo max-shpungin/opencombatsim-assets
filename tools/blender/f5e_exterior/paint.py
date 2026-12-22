@@ -173,7 +173,7 @@ def relief(out,height,density):
     im.save(out,optimize=True)
 
 
-def weather(out, *, lettering=False):
+def weather(out, *, lettering=False, gun_doors=False):
     from PIL import Image,ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
@@ -349,6 +349,16 @@ def weather(out, *, lettering=False):
         for y in range(195,1220,74):
             c.ellipse((x-6,y-6,x+6,y+6),outline=242,width=3)
             r.ellipse((x-3,y-3,x+3,y+3),225)
+    if gun_doors:
+        # Keep the stock panel joint and access hatch off the moving skin.
+        for canvas, value in ((p,128),(c,0),(o,0),(r,0)):
+            canvas.rectangle((942,189,1350,388),value)
+        for x,y in ((977,238),(977,296),(977,351),(1100,248),(1100,343),
+                    (1139,231),(1184,220),(1231,211),(1276,214),(1310,248),
+                    (1280,288),(1237,302),(1190,312),(1147,323)):
+            dzus(x,y,.64)
+        # Light rubbing at the outlet, darkening only where it turns inward.
+        o.ellipse((1175,239,1290,289),74)
     plate,cut,wear,oil = (mask.resolve() for mask in (p,c,r,o))
     # Correlated tonal wash, with elongated streaks along local airflow.
     noise = np.random.default_rng(49)
@@ -387,6 +397,14 @@ def weather(out, *, lettering=False):
     hot = np.exp(-2*cross**2-((y-990)/295)**2)
     bore = (abs(cross)<1)&(y>179)&(y<1211)
     soot = np.clip(.47*bore+.59*hot+.016*np.sin(x*.24)*hot,0,1)
+    if gun_doors:
+        # Replace the old stainless liner tile. The new pressed lip runs
+        # from painted skin into a shadowed heel with a smooth transition.
+        height_field = np.clip((y-344)/384,0,1)
+        fade = np.clip((1-np.hypot((x-3904)/110,(y-685)/480))/.28,0,1)
+        soot = np.maximum(height_field*fade,(y>1186).astype(float))
+        groove[liner] = 0
+        edge[liner] = 0
     # Reserve a tile clear of all flying surfaces for the continuous
     # inlet throat. Fade direct colour, ambient and normal relief together.
     tile = np.s_[3460:4040,3568:4050]
@@ -412,6 +430,10 @@ def weather(out, *, lettering=False):
                 ch[tile] = [44+206*falloff-51*groove[tile],182-72*lip-45*edge[tile],88+116*lip][i]
                 ch[collar] = [220-72*groove[collar],98+stain[collar]*36,201+edge[collar]*24][i]
                 ch[liner] = [ch[liner]-65*soot,78+98*soot-21*edge[liner],218-65*soot][i]
+            if gun_doors:
+                paint = [178,189,198][i]+mottling[liner]+grain[liner]
+                ch[liner] = (paint*(1-.985*soot) if name=="Alloy" else
+                             [249-237*soot,100+122*soot,76+176*soot][i])
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")

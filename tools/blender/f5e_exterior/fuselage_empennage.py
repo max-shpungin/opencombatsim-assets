@@ -355,8 +355,14 @@ def trough(d,j):
 def forebody(m,side):
     s = m.hull
     gun = not m.frame.tandem or side<0
+    deck = getattr(getattr(m,"assembly",None),"gun_deck",None) if gun else None
     last = None
     ds = [r[0] for r in HULL[1:9]]+[1.85,1.86,1.885,2.31,2.38,2.43,2.48,2.50,2.515,2.535,2.555,2.57,2.62]
+    if deck:
+        # Preserve the old kits and their closed, stamped troughs on replay.
+        gun = False
+        ds = [d for d in ds if not deck.start <= d <= deck.end] + deck.stations
+        panel = []
     for d in sweep(sorted(ds),.145):
         row = []
         fine = gun and 1.8<=d<=2.62
@@ -370,6 +376,8 @@ def forebody(m,side):
         if fine and 1.85<=d<=2.57:
             liner = [(row[24+i][0],((3904-128*cos(pi*i/16))/4096,1-(160+1070*(d-1.85)/.72)/4096))
                      for i in range(17)]
+        if deck and deck.start <= d <= deck.end:
+            panel.append(row[deck.lo:deck.hi+1])
         if not last:
             # Return the elliptical apex under the round probe ferrule.
             socket = [s.pt(side*.017*sin(pi*j/(LOW+HIGH)),.59,
@@ -380,7 +388,10 @@ def forebody(m,side):
                 if d<=1.8:
                     return "Boot"
                 return SKIN
-            if fine and 1.85<d<=2.57:
+            if deck and deck.start < d <= deck.end:
+                s.bridge(last[:deck.lo+1],row[:deck.lo+1],SKIN,side<0)
+                s.bridge(last[deck.hi:],row[deck.hi:],SKIN,side<0)
+            elif fine and 1.85<d<=2.57:
                 s.bridge(last[:25],row[:25],SKIN,side<0)
                 s.bridge(previous_liner,liner,SKIN,side<0)
                 s.bridge(last[40:],row[40:],SKIN,side<0)
@@ -399,6 +410,8 @@ def forebody(m,side):
         if fine and 1.85<=d<=2.57:
             previous_liner = liner
         last = row
+    if deck:
+        deck.install(m, side, panel)
     if gun:
         x,z = forward(2.43,28)
         dx,dz = getattr(getattr(m,"assembly",None),"muzzle_inset",(.020,.034))

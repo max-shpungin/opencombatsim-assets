@@ -12,6 +12,6 @@ if __name__ == '__main__':
     folder = Path(sys.argv[1])
     folder.mkdir(exist_ok=True, parents=True)
     paint.transfers(folder, lettering=True)
-    paint.weather(folder, lettering=True)
+    paint.weather(folder, lettering=True, gun_doors="--deflectors" in sys.argv)
     for wing in (True, False):
         wing_paint.bake(folder, wing, lettering=True)
