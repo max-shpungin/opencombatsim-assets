@@ -488,7 +488,7 @@ def arch_dims(d):
 
 
 def arch(m,side,d,glass,aft,lift=0,rail_v=None):
-    s = m.panes if glass else m.hull
+    s = getattr(m, "lid", m.panes) if glass else m.hull
     w,z,h = arch_dims(d)
     row = []
     for j in range(HIGH+1):
@@ -638,7 +638,7 @@ def barrel(m,side,lower,foot):
                 [(18,-1.4154),(17,3),(12,5),(5,4.5),(2.5,1.7),(0,0)]]
         if i:
             window = prev>=5.12 and d<=6.295
-            surf = m.panes if window else s
+            surf = getattr(m, "lid", m.panes) if window else s
             if window or d>6.4:
                 surf.bridge(arch(m,side,prev,window,False),arch(m,side,d,window,False),
                             "Optical" if window else SKIN,flip)
@@ -830,7 +830,10 @@ def inlet(m,side):
             "Frame" if i<len(inner) else "Depth")
         s.bridge(a,b,material,flip)
         if i==wall_end:
-            bleed_panel(s,side,a,b)
+            if hasattr(m, "assembly"):
+                m.assembly.bleed(s,side,a,b)
+            else:
+                bleed_panel(s,side,a,b)
         elif i<wall_end+3:
             # Keep the long closing quad off the return's panel lines.
             # The unbroken gutter carries the same axial falloff.
@@ -912,6 +915,11 @@ def diverter(m,side):
                    (.470,lower-.002),(.515,lower),(.515,upper),
                    (.496,upper-.007),(.47,upper-.01),(.498-.135*ease(.11,.66,u),upper-.01),
                    (.495-.12*ease(.11,.66,u),1.35)]
+        if hasattr(m, "assembly"):
+            # Continue the lower return into the cheek under the stand-off
+            # slot. Preserve the leading edge and the two captive spacers.
+            outline[-1] = (outline[-1][0],1.39)
+            outline.append((.369-.047*ease(.11,.66,u),1.397))
         row = []
         for x,z in outline:
             backset = .026+.016*ease(.42,.51,x)
@@ -1388,18 +1396,27 @@ def markings(m,hull,fin):
 
 
 def build_fuselage_empennage(map_dir, airframe=F5E, *, parent=None, liner=True,
-                             nozzle_blanks=True, rebake=True, ventral_offset=0.):
+                             nozzle_blanks=True, rebake=True, ventral_offset=0., assembly=None):
     m = Model(airframe,materials(map_dir,rebake),parent)
+    if assembly:
+        assert not liner and not nozzle_blanks
+        m.lid = Surface(m,"Canopy")
+        m.assembly = assembly
     ends = []
     for side in (-1,1):
         nose_row = forebody(m,side)
         lower,lip = windscreen(m,side,nose_row)
         ends.append(barrel(m,side,lower,lip))
         inlet(m,side)
-        auxiliary(m,side)
+        if assembly:
+            assembly.auxiliary(m, side)
+        else:
+            auxiliary(m,side)
     shroud(m,ends,nozzle_blanks)
     if liner:
         bay(m)
+    elif assembly:
+        assembly.bay(m)
     vertical(m)
     tailplanes(m)
     hull = m.hull.emit()

@@ -1,0 +1,128 @@
+{
+  "task_id": "P-12c",
+  "passes": 2,
+  "decision": "accepted",
+  "result": "Accept the single-seat 1986 F-5E installation for source refinement. The two kit generators now produce a fitted cockpit bay, working wells, independent tail controls, open exhausts and seven keyed mounts in one frame. All 21 audited origins and seven required control IDs agree. UE 5.9 retained all 224 nodes with no mismatched parent, position, scale, ocs_motion or ocs_part values. No unintended contact in the tested pairs. Carry the installation to P-12d and recheck the fitted P-11s at P-11d.",
+  "pass_history": [
+    "Fit the P-11a station to the P-12 modules. Remove the closures, split the moving parts and expose the attachment frames. Exercise the integrated export, compare the silhouettes and review in the editor.",
+    "Resolve the gear knee strike, brake engagement, pressure wall, collar return, sill contact, splitter return and metadata issues. Freeze the revised export, repeat the affected measurements and editor poses, and obtain independent retests."
+  ],
+  "independent_review": "Two independent read-only visual reviews used bounded references and the frozen UE views. The station reviewer flagged a sky crescent behind the seat and a dark inlet wedge. In the final collar, open, return_closed, return_open, splitter and lip views the inner collar is continuous and the wedge reads as a backed channel. The exterior reviewer questioned the nose door joint, projected overlap with the inboard gauges and nearly touching petals. The final nosegear, loaded, unloaded, aperture, keel and brakes views plus bearing counts and swept envelopes resolved the fit concerns. Both reviewers accepted the installation with high confidence. They retained finish and detail criticisms for P-12d.",
+  "integration_review": "A separate read-only reviewer checked the GLB, motion samples, UE import and loaded, unloaded, racks, hiked and aperture views. Earlier metal sill contact, a 48 degree range and inherited copyright text were corrected. On 3eac8e1b the reviewer verified the seat, eye, socket, 21 origins, signed pitch and reset, 14 part keys, 114 motion tags, late doors, 10 poses and pin engagement. An independent scan found about 13.216 mm clearance between each main leg and its inboard door near t=0.76644, 67.483 mm between the cockpit wall and nose well, and seal-only contact at 0 and 0.025 degrees with separation by 0.05. Accepted for source integration. Different bytes, production stores or a new pose solver require fresh tests.",
+  "ue_method": "Run README.md with Blender 5.3.1 and UE 5.9.0-61469031 Interchange Python. Fresh import in the offscreen editor, D3D12 on RTX 5090, 1920x1080 at 100%, P-UE1 rig. Original frames are unedited. The 5 m detail views use different focal lengths. Loaded and unloaded are a matched 7.2 m pair with the full centreline gauge in the collision test. Shot-specific settings and hashes for the local supplementary views are in exterior_assembly.json.",
+  "limitations": "Editor and local source only. The cockpit is an exterior installation pending P-11s and crew. Hike assumes rigid tyre contact. The lift and auxiliary vane curves are estimates. Motion tests sample prescribed paths, with precomputed poses in UE. The gauges do not establish production store fit. The GLB includes diagnostic solids, PNGs and individually posed petals. No shipping budgets, LOD transitions, live state, powered lights, packaging, headset or training acceptance. The review applies to the exact working export listed below.",
+  "ue_captures": [
+    "evidence/ue5.png",
+    "evidence/aperture.png",
+    "evidence/brakes.png",
+    "evidence/loaded.png",
+    "evidence/nosegear.png",
+    "evidence/open.png",
+    "evidence/pitch.png",
+    "evidence/racks.png",
+    "evidence/return_closed.png",
+    "evidence/side.png",
+    "evidence/splitter.png",
+    "evidence/transit.png",
+    "evidence/unloaded.png"
+  ],
+  "sha256": {
+    "_renders/F5E.glb": "3eac8e1b6191d1deb0a0afc08f4c5d9c74194ceb5220a59d562b39006797af03",
+    "_renders/reproduce/F5E.glb": "3757befd8e1c70618c6bd15f3ff06e572e6994da41b4ff4178fa6e36b23374bb",
+    "exterior_assembly.json": "f7ff0ad0eedc074868b840048f383b00715eda25eed169305fb072f81183bfb0",
+    "README.md": "96216624ac49942efbdaadccd705a764dd96e30443fa9062759167eb47116c4b",
+    "SOURCES.md": "7bfc60625a8e77d8e8362bd08211d91a7e6e29ce72cd2055cba531127d310ff2",
+    "evidence/aperture.png": "1a6055bbb5639ab45fd4f65518e647d1b37cf6aa55d5a3fe69713a75ced4136e",
+    "evidence/brakes.png": "26586c9f70882501857bbfcfb07598eaee1930a01e5995cf0f3a29422d8dfa02",
+    "evidence/loaded.png": "1bcb67e1f8d34a6fe1ff667f3328784bf15ec5a19d58afc77a82c158cb172380",
+    "evidence/nosegear.png": "418883f0f10414743392cb6b4acfc173126c3bcb80ec29f672261742d832b5e2",
+    "evidence/open.png": "40d9ca7dcc0570685ced22d8e497d397c178456e62e397cb33b30868bf8bb0d0",
+    "evidence/pitch.png": "40f31a559d46b3377d3b08ae0cc38f4312ced92f42077beb4641828f4a8bddfa",
+    "evidence/racks.png": "6233c4997ff3d1459cc27afe0cac34829f4ffde134ae21a79cb694dfb0839c56",
+    "evidence/return_closed.png": "653acd28f29c9e264681f1d43092ae9cc20e90fdb10b7e4952bc5b827e7eb241",
+    "evidence/side.png": "a48f85a952104bdf890d218a35eb4dd03d82436c70474adc3e2a05341fd6c1d4",
+    "evidence/splitter.png": "d9bc7451aac0959a80331e90fafd758169497d795bd76e017a125cc4c29374c7",
+    "evidence/transit.png": "983d457ad233b84bb2f120231df441cc7d3d5efc2b51633fed073c948d110132",
+    "evidence/ue5.png": "b7510933305012ef496f0a7bb4dab949a542312d394d252ac8db80f607bd4402",
+    "evidence/unloaded.png": "31f0ee1ce8ca9141311015137b84f1a832768c0bb1a486882692a640c7c22dbd",
+    "_renders/ue38e352bef/detail/aux.png": "5d1cd6b05b6bcea96ab48ba5f03aecbf1cc486a8f23de53dde61b55b826b40a4",
+    "_renders/ue38e352bef/detail/bay.png": "54d65c37975e0029bb6c55daaf9ca5c2a224af2f285453516971c3ed4e993bc0",
+    "_renders/ue38e352bef/detail/collar.png": "f49d40d7da4757f0a1e53e5bc4b6ec74ad7f2e5f745f36bb0eeab26ae3b3ddde",
+    "_renders/ue38e352bef/detail/deflected.png": "070116e7d2c910683d6072a80a2c8d227fb16d856f1c9f192d014e4bbe587ab5",
+    "_renders/ue38e352bef/detail/doors.png": "19a4e866984aaa424d63cfb73a60974afd15362e5f75f87a0c28bbeb955eccfe",
+    "_renders/ue38e352bef/detail/exhaust.png": "948f80a418cc6a8c4591c751f2e6d8efc0c4992b9c667082cb4bfb0c39f007fc",
+    "_renders/ue38e352bef/detail/flush.png": "ebb8ad277eb951a3f01c0da84e94fb5d13d2231384b25d7d0de27abe42c63737",
+    "_renders/ue38e352bef/detail/front.png": "d0399e2b31f9a4c1fc2c40c87bb15dca5379fd7c8bbe0c95397219b5defd0005",
+    "_renders/ue38e352bef/detail/hiked.png": "5021e086563bf047bd98e0b29320568913a1d2ea48baac8f06c28391dcb4d159",
+    "_renders/ue38e352bef/detail/inlet.png": "c4dcf717d72e57c78e8561512e41c52f0e915dcfabe850f506259dbf5175fb97",
+    "_renders/ue38e352bef/detail/keel.png": "e54934931c7b00da2ccc994c7cb5dd108f1177833f7d830f555948346a6d99e7",
+    "_renders/ue38e352bef/detail/lip.png": "69bda61813a4f06bd60dd22c3f726591a33689eedf34c029461c42541cc3f21d",
+    "_renders/ue38e352bef/detail/main.png": "a741996eebca83c7e5364437c10ec82f2bb4e5cd6d9e60c1771db72f335aaa1a",
+    "_renders/ue38e352bef/detail/plan.png": "ac177d13457ac04a0775f6f2a69d0f919ffb596ed15d5c8418291ab1b0b472c9",
+    "_renders/ue38e352bef/detail/return_open.png": "b9763faed2a935d2228694b2ff5fff67fac75d23d783c1925960e3d4f45881d3",
+    "_renders/ue38e352bef/detail/tail.png": "1e9d9dedeecc5865dbf93b24ec8c9e605df46990a86501b1c8381c1016e0acad",
+    "_renders/ue38e352bef/detail/wells.png": "e92887661d9bb530269fa3aa21957ec6a18e249a9ff3de8187b98854e1c06285"
+  },
+  "findings": [
+    {
+      "observation": "The single front seat, canopy heel and combiner agree with the protected station. The sightline is clear. The wall now ends aft of the nose well and the moving rails close against flexible seals.",
+      "status": "accepted",
+      "evidence": "open, return_closed, side and ue5. See measured relative_to_eye_rfu_mm, level_sight_d_m_by_x, canopy sweep and stay engagement."
+    },
+    {
+      "observation": "The installed ducts and both wing roots meet the barrel. A rolled inner surface closes the aft rim. The J85 rings are visible through both shrouds.",
+      "status": "accepted",
+      "evidence": "splitter and aperture. All 12,000 diverter rays hit. Axial rays reach the cores at d = 13.849444 m. The petal envelopes have at least 8.97 mm separation."
+    },
+    {
+      "observation": "The fitted legs, bearings, wells, late door sequence and brake rods clear the sampled motion. Gauge transforms remain fixed during pose replay.",
+      "status": "accepted",
+      "evidence": "nosegear, transit, racks, brakes, loaded and unloaded. Bearings retained at least 16 aft and 32 forward triangle contacts. The brake rod remains engaged by at least 19.7 mm. No hits in 406 static gauge tests or sampled travel."
+    },
+    {
+      "observation": "Opposite pitch signs work on each stabilator, the common parent stays fixed and differential aileron commands survive. The endpoint tests use this E installation.",
+      "status": "accepted",
+      "evidence": "pitch, aperture and exterior_assembly.json. Signed world angles cover rest, both intermediate positions, both limits and reset. UE compared 130 transforms in each of ten states with peak error below 0.00032 mm."
+    },
+    {
+      "observation": "The arresting hook is absent in keel. The starter inlet is unconfirmed. The local belly remains 77.4 mm deeper at d = 12.2 m than the station guide.",
+      "status": "deferred",
+      "required": false,
+      "impact": "The lower silhouette and equipment detail need another reference comparison. The current low tail clears through travel.",
+      "owner": "Astra, P-12d",
+      "next_action": "Check Fig. 1-2 items 26 and 27 with owner_02 and the registered side study. Fit the documented hardware and retest the local tail and belly."
+    },
+    {
+      "observation": "The vane edges, leading turn, canopy supports, well lips and door relief look simplified. Glass and the instrument surround read flat. The small starboard LIFT text is reversed and the perforated brakes still show triangular shading.",
+      "status": "deferred",
+      "required": false,
+      "impact": "Close exterior views expose finish and construction weaknesses despite the corrected fit.",
+      "owner": "Astra, P-12d",
+      "next_action": "Compare matched 5 m neutral and operational views. Refine the proven local defects, including the starboard transfer, and repeat affected clearance and marking tests."
+    },
+    {
+      "observation": "The seat and gauges are installation references. Full cockpit, pilot and production store envelopes are untested. The tip gauges use |x| = 4.136 m on the outer shoes.",
+      "status": "deferred",
+      "required": false,
+      "impact": "Other body, fin, occupant and cockpit dimensions may change clearance.",
+      "owner": "Astra, P-11s, P-12e and P-11d",
+      "next_action": "Recheck the final front assembly and crew against the eye, sight, sill and socket. Use each real attachment transform and verify loaded and empty at every LOD."
+    },
+    {
+      "observation": "The working assembly exceeds the hero ceilings. Each nozzle has one command but 32 rigid leaf nodes for inspection. UE renamed the Transfers texture to Transfers1. Rebuilds varied a few tangent vectors.",
+      "status": "deferred",
+      "required": false,
+      "impact": "Shipping cost, final texture binding and byte identity require fresh checks.",
+      "owner": "Astra, P-12e with Track A on B02",
+      "next_action": "Consolidate draws and nozzle deformation, resolve atlas delivery and verify final tangents. Freeze and validate all four production levels against fresh evidence."
+    },
+    {
+      "observation": "Physical actuator timing, suspension response, powered lenses and live CADC behavior are outside the editor pose replay.",
+      "status": "deferred",
+      "required": false,
+      "impact": "The tested paths establish geometric fit only.",
+      "owner": "Track A, W3-18 and W5-1 with Astra at candidate review",
+      "next_action": "Retest actual state inputs, joint solves, lighting and leg timing against the measured samples before runtime adoption."
+    }
+  ]
+}
