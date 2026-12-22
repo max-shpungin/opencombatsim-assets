@@ -1,5 +1,7 @@
 # F-5E 49 · whole aircraft v7
 
+[Creative director review and playback instructions](director/README.md) · [46-second exterior motion GLB](_renders/F-5E-1986-Exterior-Motion-v7.glb)
+
 [Review GLB](_renders/F-5E-1986-Whole-Aircraft-v7.glb) · [Packed Blender scene](_renders/F-5E-1986-Whole-Aircraft-v7.blend) · [Whole aircraft](evidence/ue5.png) · [Measurements](review.json) · [Basis](SOURCES.md)
 
 This is the P-12d inspection model for the 1986 single-seat exterior. Orbit in Material Preview. Press Space in Blender to see the five-second deflector cycle. The other controls are parked in both portable files. The editor tests exercised their transforms separately.
