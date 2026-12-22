@@ -34,7 +34,7 @@ PANEL_FIELDS = ((1.04,7.79,275,141),(1.75,9.67,333,236),(2.83,9.64,246,283),
                 (1.02,9.22,268,145),(3.4,9.64,137,85),(2.19,10.27,132,90))
 
 
-def bake(folder,wing, *, lettering=False):
+def bake(folder,wing, *, lettering=False,formed_rack=False):
     import numpy as np
     from PIL import Image, ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
@@ -192,6 +192,10 @@ def bake(folder,wing, *, lettering=False):
             for j in range(2):
                 for i in range(16):
                     x,v = 1110+i*55,y+23+j*(h-46)
+                    if formed_rack and y==900 and j and any(
+                            abs(x-pin)<20 for pin in (1347,1443,1621,1717)):
+                        # Leave the cross-pin washers a clear seating land.
+                        continue
                     # Correct for the longer rail's anisotropic unwrap.
                     rx,ry = (2.5,9) if y==1210 else (5,5)
                     box = x-rx,v-ry,x+rx,v+ry
@@ -211,6 +215,14 @@ def bake(folder,wing, *, lettering=False):
                 for x in range(1446,1635,24):
                     c.rounded_rectangle((x,v-18,x+5,v+18),2,fill=156)
                     w.line((x+6,v-16,x+6,v+16),165)
+                continue
+            if formed_rack:
+                # A recessed access cover and two slotted quarter turns.
+                # The inspection photos do not support a large black ID plate.
+                c.rounded_rectangle((1491,v-19,1587,v+19),7,outline=149,width=1)
+                for x in (1501,1577):
+                    c.ellipse((x-3,v-3,x+3,v+3),45,outline=189,width=1)
+                    c.line((x-2,v-1,x+2,v+1),178,1)
                 continue
             p.rectangle((1450,v-17,1628,v+16),"#394450")
             p.stencil(1465,v-7,"LOCK", "#ede9d4",14)

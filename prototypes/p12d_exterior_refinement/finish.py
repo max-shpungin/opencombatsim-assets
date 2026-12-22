@@ -171,7 +171,8 @@ def bay_detail(objects, model, joins=None):
         def rail(d):
             width,z,_ = arch_dims(d)
             return Vector(F5E.point(side*width,d-.255*ease(5.41,6.32,d),z+.029))-lid.location
-        for d in (5.19,5.32,5.45,5.58,5.71,5.84,6.,6.19):
+        studs = (5.19,5.32,5.45,5.58,5.71,5.84,6.,6.19)
+        for d in (studs[:-1] if getattr(joins,"formed_heel",False) else studs):
             turn(trim,rail(d),X*side,[(0,.006),(.005,.006),(.006,.0045)],8,
                  ["Gunmetal","Steel"],"Gunmetal")
         # Follow the pane's angular sampling. Form the skirt against the
@@ -367,8 +368,9 @@ def refine(objects, joins=None):
     aft_equipment(objects,model)
     bay_detail(objects,model,joins)
     wells(objects,model)
-    for side in "LR":
-        brake_web(objects["SpeedBrake_"+side])
+    if not getattr(joins,"formed_brakes",False):
+        for side in "LR":
+            brake_web(objects["SpeedBrake_"+side])
     lettering(objects,model)
     # Preserve a visible seat through the hood. Darken only the optical
     # surround and give the acrylic a slight neutral transmission.

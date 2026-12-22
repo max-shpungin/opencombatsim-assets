@@ -260,7 +260,7 @@ def _gun_finish(grain):
     return tiles
 
 
-def weather(out, *, lettering=False, gun_doors=False, livery=None):
+def weather(out, *, lettering=False, gun_doors=False, livery=None, spine=None):
     from PIL import Image,ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
@@ -276,11 +276,24 @@ def weather(out, *, lettering=False, gun_doors=False, livery=None):
             # The narrow forward barrel has nearly twice as many texels
             # per metre around the girth as it does along the station axis.
             ry = 2.85 if yy<1318 else 1.55
+            if spine and 3293<=xx<=3810 and yy<=318:
+                ry = 1.24  # Dorsal arch has its own girth scale.
+            under_sill = spine and 2100<xx<3030 and 390<yy<538
+            if under_sill:
+                ry = 2.04
+            # At each frame let the longitudinal row own the intersection.
+            # Consume the same wear samples even if a rivet is omitted.
+            omit = under_sill and x==u and 422<yy<463
             box = xx-1.55,yy-ry,xx+1.55,yy+ry
-            c.ellipse(box,44,outline=rng.randrange(211,254),width=.85)
-            r.arc(box,34,132,174,.65)
+            shade = rng.randrange(211,254)
+            if not omit:
+                c.ellipse(box,44,outline=shade,width=.85)
+                r.arc(box,34,132,174,.65)
             if rng.random()<.12:
-                o.line((xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4)),rng.randrange(40,130),2)
+                trail = (xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4))
+                tone = rng.randrange(40,130)
+                if not omit:
+                    o.line(trail,tone,2)
 
     def seam(points):
         c.line(points,226,1)
@@ -288,6 +301,10 @@ def weather(out, *, lettering=False, gun_doors=False, livery=None):
 
     def dzus(x,y,angle):
         aspect = 1.95 if y<1318 else 1.
+        if spine and y==454 and 2100<x<3030:
+            aspect = 1.32
+            if min(abs(x-frame) for frame in (2280,2660,2940))<12:
+                x -= 17
         ring = (x-3,y-3*aspect,x+3,y+3*aspect)
         c.ellipse(ring,outline=244,width=1)
         r.arc(ring,15,120,fill=185)
@@ -350,6 +367,8 @@ def weather(out, *, lettering=False, gun_doors=False, livery=None):
         for x in xs[1:-1]:
             for y in range(a+208,a+380,42):
                 dzus(x+13,y,rng.random()*pi)
+    if spine:
+        spine(p,c,r,o)
     # Recessed inspection panel ahead of the static port.
     door(1783,638,74,86)
     for x in (1801,1838):

@@ -1214,6 +1214,12 @@ def motion(obj,cid,group,axis,travel):
 
 
 def tailplanes(m):
+    formed = getattr(getattr(m,"assembly",None),"formed_edges",False)
+    def thickness(u,ratio,chord,k):
+        h = foil(u)*ratio*chord*.5
+        if formed and u>.88:
+            h += (.0013-foil(1)*ratio*chord*.5)*ease(.88,1,u)
+        return h*k
     pivot = m.frame.point(0,STAB_AXIS_D,STAB[0][3])
     group = empty("TailplanePivot",m.root,pivot)
     motion(group,"ext_all_movable_stabilators_lr","Pitch",[1,0,0],[5,-20])
@@ -1228,7 +1234,7 @@ def tailplanes(m):
                 u = (1+cos(pi*i/24))/2
                 d = mix(STAB[0][1],STAB[0][2],u)
                 x = sample(HULL[1:],d,2)+.004+.005*ease(12.27,12.75,d)+inset
-                h = (1 if i<=24 else -1)*foil(u)*STAB[0][4]*(STAB[0][2]-STAB[0][1])*.5*k
+                h = (1 if i<=24 else -1)*thickness(u,STAB[0][4],STAB[0][2]-STAB[0][1],k)
                 loop.append(s.pt(side*x,d,STAB[0][3]+h,
                                  ((2160+900*(d-12))/4096,1-(3990+390*(.75-x))/4096)))
             rows.append(loop)
@@ -1239,10 +1245,11 @@ def tailplanes(m):
                 a = pi*i/24
                 u = (1+cos(a))/2
                 d = mix(le,te,u)
-                height = (1 if i<=24 else -1)*foil(u)*th*(te-le)*.5*k
+                height = (1 if i<=24 else -1)*thickness(u,th,te-le,k)
                 loop.append(s.pt(side*x,d,z+height,((2160+900*(d-12))/4096,1-(3990-1040*v)/4096)))
             rows.append(loop)
-        s.strips(rows,SKIN,side>0,True,"Frame")
+        mat = (lambda j: "Frame" if j==48 else SKIN) if formed else SKIN
+        s.strips(rows,mat,side>0,True,"Frame")
         # Geometry is local to the common trunnion, not to a second pivot.
         obj = s.emit(pivot,group)
         obj.location = (0,0,0)

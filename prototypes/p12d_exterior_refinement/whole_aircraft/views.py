@@ -12,6 +12,7 @@ here=Path(__file__).resolve()
 if "--match-canopy" in sys.argv:
     os.environ["OCS_MATCH_CANOPY"]="1"
 joins=globals().get("canopy_review",False) or os.environ.get("OCS_MATCH_CANOPY")=="1"
+focus=globals().get("focus_views")
 root=here.parents[3]
 base=root/"prototypes/p12c_f5e_hero_exterior/inspect_ue.py"
 sys.path[:0]=[str(root/"tools/proto"),str(root/"prototypes/ue5_harness")]
@@ -33,11 +34,15 @@ def review(rig):
 
     def snap(key):
         f=rig.data["frames"][key].copy()
-        if key in ("ue5","bay","side","open","return_closed","tail","front","aperture","pitch","plan"):
+        if focus:
+            focus.apply(rig,components,f["state"],test.SHA)
+        if key in (focus.keep if focus else ("ue5","bay","side","open","return_closed","tail","front","aperture","pitch","plan")):
             yield from original(key)
         else:
             del rig.data["frames"][key]
         def add(n,a,d,h,r=5.,light=1.4):
+            if focus and n not in focus.names:
+                return
             if joins and n not in ("windshield","glass","open_ramp","nose_match","glance",
                                     "deck_raised","clean","rear_frame","head_on","shoulder","open_frame",
                                     "open_profile","heel","apron"):
@@ -48,6 +53,9 @@ def review(rig):
             rig.view(n,None,eye,math.degrees(math.atan2(-z,math.hypot(x,y))),h,yaw=math.degrees(math.atan2(-x,-y)))
             rig.data["frames"][n].update(aim_rfu_m=a,range_m=r,state=f["state"])
             yield from original(n)
+        if focus:
+            for args in focus.views.get(key,()):
+                yield from add(*args)
         if key=="bay":
             yield from add("glass",(.08,1.87,2.14),(1,.25,.18),38)
             yield from add("pipes",(0,-6.98,1.68),(-.39,-1,.12),26,5,2.)

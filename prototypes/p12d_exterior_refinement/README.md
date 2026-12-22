@@ -1,6 +1,6 @@
 # P-12d · 1986 F-5E exterior at five metres
 
-**Latest owner revision for P-12e** — see the [v5 nose and canopy comparison](canopy/README.md) and use `canopy/build.py` for that assembly. The [v4 review](whole_aircraft/README.md) and original receipt below describe their earlier exports.
+**Latest owner revision for P-12e** — use [v6 moving panels and undercarriage](underside/README.md) and `underside/build.py`. Preserve the [v5 nose and canopy](canopy/README.md) and [v4 whole aircraft](whole_aircraft/README.md) work it contains. The original receipt below describes an earlier export.
 
 [Whole aircraft](evidence/ue5.png) · [Closed canopy](evidence/bay_sun.png) · [Guns](evidence/grazing.png) · [Starboard inlet](evidence/starboard.png) · [Measurements](exterior_refinement.json) · [Review](production_review.json) · [Sources](SOURCES.md)
 

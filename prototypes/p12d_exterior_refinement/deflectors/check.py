@@ -14,6 +14,8 @@ if "--whole" in sys.argv:
     HERE = HERE.parent/"whole_aircraft"
 elif "--canopy" in sys.argv:
     HERE = HERE.parent/"canopy"
+elif "--underside" in sys.argv:
+    HERE = HERE.parent/"underside"
 OUT = HERE / "_renders"
 BASE = HERE.parents[1]/"p12c_f5e_hero_exterior"
 spec = importlib.util.spec_from_file_location("sweep",BASE/"sweep.py")

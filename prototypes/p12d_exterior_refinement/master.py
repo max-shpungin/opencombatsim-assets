@@ -25,7 +25,7 @@ def controls(objects, detail=None, joins=None):
         detail(objects)
 
 
-def assemble(out=None, gun_deck=None, detail=None, joins=None):
+def assemble(out=None, gun_deck=None, detail=None, joins=None, hardware=None):
     out = out or HERE / "_renders"
     if "--repeat" in sys.argv:
         out /= "reproduce"
@@ -36,15 +36,18 @@ def assemble(out=None, gun_deck=None, detail=None, joins=None):
             args = ["--deflectors"] if gun_deck else []
             if detail:
                 args.append("--whole")
+            if hardware:
+                args.append("--underside")
             subprocess.run(["python", "-B", str(HERE / "pigment.py"), str(out / "maps"), *args], check=True)
             sys.argv.append("--reuse-maps")
         # Keep P-12c's complete interface and export sequence.
         generate.installation = SimpleNamespace(bay=installation.bay, motion=installation.motion,
             bleed=finish.bleed, auxiliary=installation.auxiliary, lip_power=1.74,
             muzzle_inset=(.016,.027), gun_deck=gun_deck, rudder_top=3.035 if detail else 3.49,
-            shoulder_camber=joins.CAMBER if joins else 0.)
+            shoulder_camber=joins.CAMBER if joins else 0.,formed_edges=bool(hardware))
         generate.rigging = SimpleNamespace(controls=partial(controls,detail=detail,joins=joins))
-        generate.build_wings_gear_stores = partial(generate.build_wings_gear_stores, formed_petals=True)
+        generate.build_wings_gear_stores = partial(generate.build_wings_gear_stores,
+                                                   formed_petals=True,hardware=hardware)
     generate.assemble()
 
 

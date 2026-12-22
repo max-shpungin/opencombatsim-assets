@@ -16,6 +16,9 @@ if __name__ == '__main__':
     if "--whole" in sys.argv:
         from whole_aircraft.scheme import alconbury
         finish = alconbury
-    paint.weather(folder, lettering=True, gun_doors="--deflectors" in sys.argv, livery=finish)
+    spine = None
+    if "--underside" in sys.argv:
+        from underside.laps import spine
+    paint.weather(folder, lettering=True, gun_doors="--deflectors" in sys.argv, livery=finish,spine=spine)
     for wing in (True, False):
-        wing_paint.bake(folder, wing, lettering=True)
+        wing_paint.bake(folder, wing, lettering=True,formed_rack="--underside" in sys.argv)
