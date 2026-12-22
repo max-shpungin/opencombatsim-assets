@@ -1,0 +1,1550 @@
+{
+  "task_id": "P-11a",
+  "stage": "audit",
+  "scope": "1986 USAF F-5F F-2 pilot and instructor in the frozen P-11 cockpit. F-5E E-3 reuse assessed from P-08 to P-10c sources and GLBs. No assembled E cockpit is claimed.",
+  "result": "Preserve the installation. Both B-8 bodies and buttons require local replacement. Correct only the reversed compass-light throw. Withhold a pilot monitor default. Resolve B01, B02 and the B05 crew and lamp discrepancies before sign-off.",
+  "inputs": {
+    "aircraft": {
+      "../p08_f5e_front_main_panel_sight/f5e_front_main_panel.glb": "05227f5765326c8237728d0bf9845381e308a8a770e0cffbc3c82b0de1084214",
+      "../p09_f5e_front_consoles_vertical_pedestal/f5e_front_consoles_pedestal.glb": "a441582b09858a217cc1d3eb5a7c7bd10e2d1cd9df7a32f72452a76f9060cb12",
+      "../p10a_f5e_tub_canopy_pedals/f5e_tub_canopy_pedals.glb": "f8b847a6251a21f0375daec44377b3f323117737bca23a7907186fb481d3363a",
+      "../p10b_f5e_b8_flight_stick_boot/f5e_b8_stick.glb": "0a37797eadc471429e8707ba440f38dbfadc4ced5ca4e5796c39e548a0d26b94",
+      "../p10c_f5e_improved_ejection_seat/f5e_ejection_seat.glb": "9d23dff927afbc96473dbb41204a6adf025b40fd384e64e07ebab7d37ccfb8e1",
+      "../p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb": "8a5af764269d8dbd1db22a9c2d42e30318c67389ef43a770401a93007789d23c"
+    },
+    "receipt_and_source_sha256": {
+      "../pue1_ue5_inspection/baseline.json": "cab2a06d50e41e295faa6ffcad9acfa452db610a7d1736d36c9f9aaf95333cd4",
+      "../pue1_ue5_inspection/RECEIPT.json": "346cbfcda63b0e77a4819a465dd6398ad74ea595f24177e19f74e73d47223664",
+      "../pue1_ue5_inspection/production_review.json": "9284f3a9d7975daea7475054fe3215699943f1c90b86046de3d5cba3386b6f5d",
+      "../p11_f5f_rear_station_assembled_2seat/P11_REFINEMENT.md": "9b40a45f29bae9246f596a7118e47f5e13e7730d21ab8a522abf5a4dc09b8a2a",
+      "../p11_f5f_rear_station_assembled_2seat/P11_READINESS.md": "2682190564da11e1e48d7dcd416e2b607d8e3a80625740968acfa8084475c31c",
+      "../p08_f5e_front_main_panel_sight/generate_f5e_front_main_panel.py": "b2abad425de1ed714368e215f763341475ca0547bae1fe7359a419b3b04bc6f6",
+      "../p09_f5e_front_consoles_vertical_pedestal/generate_f5e_front_consoles.py": "10b343255ea72cee7ba722813de1f4c76c1b2c3469de829a97ab0f79f977ff8b",
+      "../p10a_f5e_tub_canopy_pedals/generate_f5e_tub_canopy_pedals.py": "15ceb330f0f37dea91ef324d5744617c472143c8bd24c852f6c99fc877f72dad",
+      "../p10b_f5e_b8_flight_stick_boot/generate_f5e_b8_stick.py": "fa52624f2c0dbb0a64b44266c5b487c15321a93e03043e12d4a18d38113b3a2b",
+      "../p10c_f5e_improved_ejection_seat/generate_f5e_ejection_seat.py": "62bbf834c7092e33dcbd8d1d0637f222c6060c2bed6376c343e55003d1d7b100",
+      "../p11_f5f_rear_station_assembled_2seat/generate_f5f_2seat_cockpit.py": "06f748f6b5af61b4fe6d28f9389d51994fb0a77b5c185eb12832d63d932d3ddf",
+      "../p08_f5e_front_main_panel_sight/RECEIPT.json": "86da558e8d987a8014b67153784cb0b6e04d35289d87ea99a32255775d6c3499",
+      "../p09_f5e_front_consoles_vertical_pedestal/RECEIPT.json": "049cbeee97bf974f45c24071c8e1c5f03a6b8df4b501769dad6ea9018f2cb006",
+      "../p10a_f5e_tub_canopy_pedals/RECEIPT.json": "2cbe8c7cf495559e1a24ff87a8818693c7f8257455c7a79b5d75f26a79bc0112",
+      "../p10b_f5e_b8_flight_stick_boot/RECEIPT.json": "6299d479c500811d235ef9f72d711e2e8c95a5ddb090bbef851269fda8ff549b",
+      "../p10c_f5e_improved_ejection_seat/RECEIPT.json": "97ede3f32b43e0b2472bed8da21d2b75a5d40065a417f269c10ff778d0029446",
+      "../p11_f5f_rear_station_assembled_2seat/RECEIPT.json": "c3ffab97f9c82fa970a17b06d18bde26a5dae15517d560f9c4a40afb1fa97b74"
+    },
+    "pack": {
+      "CONTROL_INVENTORY.md": "86064107432d6315641fc87e8e51a60a090fd6f8b681cd8c52104c15ad4df29d",
+      "MANIFEST.toml": "b7922b23887132c9626754647c37af47fb1991338e394293cd879cb90ecefbec",
+      "SPEC_SHEET.toml": "4f2a8f1c68e0920b31309cb546b51bf99f2483bb8b61ddb5a50c0111fa15ab15"
+    },
+    "owner_study": {
+      "01-control-side.png": "78f9ae967a40d4921c707929bd4df9d5f6d7b04d5e68d2e8dd7209f90b3d96cd",
+      "02-worn-grip.png": "0da2c453b200472540d5933de6a291c62948a90624fa5cf09ce11321119cb318",
+      "03-trigger-profile.png": "08b6ef920497a609a56bcad61113cbaca153043f18545091b628597c1a3c749e",
+      "04-otto-b8-pair.png": "296878cc196da408123ec103059ca68977e12c034e59cb9d865c450d4251fbc8",
+      "05-thumb-side.png": "951d84994c4ae407dd0d34d9d28dbac2661714c85606bf62775ba058a0a1ab52",
+      "06-palm-side.png": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "11-00751 Diagram.pdf": "02654f70ffeae0d5bfdc63906976585c90edd347f9a1a21952d30301b0d7547e"
+    },
+    "manuals": {
+      "USAF-TO-1F-5E-1-1984.pdf": "efb1ccb4e7fc8f5171263acdbc947ab4e4c2b88babc67f2bd7317946c89bc88a",
+      "USAF-TO-1F-5E-34-1-1-1980.pdf": "894210f82f213de73ccab578a4d1e9d261b77d8c0ab48cee7cf63572e8cac20a"
+    },
+    "track_a_reply_sha256": "1354a57bbe452823646aefcd55ff875955840be7ed3de875d9f62f30a3790168",
+    "identity": "P-UE1 f041307 and current P-11 agree on the whole GLB. Compared with the historical P-11 receipt GLB at 932529e (467daa1239109f29c058d2adf427acce9fc89cb25ee56a1bf1a90589d70b01f3), only asset.copyright differs in the parsed JSON. The binary chunk has the identical SHA-256 307bcfd0e9edd189d863c038911f9a122d0eacd77a5fdb3c0c0870ff3978e442. Earlier closed results are inherited within their stated limits.",
+    "source_record": {
+      "pack": "reference_docs/visual_refs/packs/f5e_f2_full_cockpit_2seat",
+      "views": "All 58 staged views inspected in four local study sheets. Verified each against MANIFEST.toml. Numbers and owner_ prefixes in evidence identify those views. Pack and tracked SPEC parse identically.",
+      "staged": [
+        "01_manual_fig1_7_e3_front_cockpit_arr_300dpi.png",
+        "02_manual_fig1_8_f2_rear_cockpit_arr_300dpi.png",
+        "03_manual_fig1_12_e3_front_main_panel_300dpi.png",
+        "04_manual_fig1_14_f2_rear_main_panel_300dpi.png",
+        "05_manual_fig1_24_e3_consoles_300dpi.png",
+        "06_manual_fig1_26_f2_rear_consoles_300dpi.png",
+        "07_manual_fig1_54_stick_controls_300dpi.png",
+        "08_manual_fig1_60_arc164_transfer_panel_300dpi.png",
+        "09_photo_f5e_lampcheck_full_panel_pd.jpg",
+        "10_photo_f5e_payerne_full_cockpit_vertical.jpg",
+        "11_photo_f5e_ejection_seat_headbox_linkage.jpg",
+        "12_manual_fig1_31_throttles_500dpi.png",
+        "13_photo_f5f_tandem_canopy_left.jpg",
+        "14_photo_f5f_tandem_canopy_right.jpg",
+        "15_manual_fig1_32_engine_controls_300dpi.png",
+        "16_manual_fig1_18_e3_front_vertical_panels_300dpi.png",
+        "17_manual_fig1_19_f2_front_vertical_panels_300dpi.png",
+        "18_manual_fig1_20_f2_rear_vertical_panels_300dpi.png",
+        "19_manual_fig1_25_f2_front_consoles_300dpi.png",
+        "20_manual_fig1_27_e_pedestal_panels_300dpi.png",
+        "21_manual_fig1_28_f_pedestal_panels_300dpi.png",
+        "22_manual_fig1_68_canopy_controls_300dpi.png",
+        "23_manual_fig1_70_improved_ejection_seat_300dpi.png",
+        "owner_01_f5e_front_panel_usaf_arc164_ortho.jpg",
+        "owner_02_f5e_e3_front_panel_apq159_ortho.jpg",
+        "owner_03_f5e_full_cockpit_consoles_throttles.jpg",
+        "owner_04_f5e_e3_pilot_eye_sightline.jpg",
+        "owner_05_f5e_e3_right_throttle_grip_4k.png",
+        "owner_06_usaf_f5e_74_1558_throttles_flaps.jpg",
+        "owner_07_f5e_e3_flaps_chute_asi_alt_hsi_4k.png",
+        "owner_08_f5e_aoa_stby_adi_vsi_4k.png",
+        "owner_09_f5e_asg31_optical_sight_camera_4k.png",
+        "owner_10_f5e_hyd_rpm_egt_aux_doors_4k.png",
+        "owner_11_f5e_egt_nozzle_oil_aux_doors_4k.png",
+        "owner_12_f5e_alr_rwr_scope_4k.png",
+        "owner_13_f5e_standby_compass_4k.png",
+        "owner_14_f5e_armament_panel_4k.png",
+        "owner_15_f5e_stores_emer_jettison_4k.png",
+        "owner_16_f5e_engine_start_fuel_shutoff_4k.png",
+        "owner_17_f5e_cabin_press_temp_anti_ice_4k.png",
+        "owner_18_f5e_fuel_boost_pumps_canopy_jett_4k.png",
+        "owner_19_f5e_damper_rudder_trim_ale40_4k.png",
+        "owner_20_f5e_apq159_left_console_radar_4k.png",
+        "owner_21_f5e_oxygen_reg_caution_panel_4k.png",
+        "owner_22_f5e_iff_panel_4k.png",
+        "owner_23_f5e_lighting_panel_4k.png",
+        "owner_24_f5e_b8_stick_pedestal_4k.png",
+        "owner_25_f5e_hotas_stick_throttle_callouts.png",
+        "owner_26_f5e_full_cockpit_boot_pedals_seat_pan.jpg",
+        "owner_27_f5e_right_canopy_lever_pedals_glareshield.jpg",
+        "owner_28_f5e_b8_stick_hotas_macro.jpg",
+        "owner_29_f5e_left_pedal_stick_inertia_reel_macro.jpg",
+        "owner_30_f5e_right_sidewall_canopy_lever_hose_macro.jpg",
+        "owner_31_f5e_improved_seat_left_3q_pilot_scale.jpg",
+        "owner_32_f5e_overhead_tub_cushion_canopy_lever_hose.jpg",
+        "owner_33_f5e_vmft401_improved_seat_headbox_canopy_linkage.jpg",
+        "owner_34_f5e_improved_seat_tub_right_side_profile.jpg",
+        "owner_35_f5e_improved_seat_front_3q_hero.jpg"
+      ],
+      "variant_limits": "USAF plates and the control inventory govern the equipment. Use 09, 10, owner_02/04/24/26/32 for shape only where radios differ. Exclude the early panel in owner_29 and Standard seat in owner_30. 13/14 show tandem profile, not dimensional sections. Owner_25 and 28 overlap.",
+      "grip": "P-11 _renders/owner_refs/abaec65/otto-b8. All six photographs and exploded drawing read for construction. Optional switch caps are not F-2 effectivity evidence.",
+      "manuals": "Local reference_docs/papers. T.O. 1F-5E-1 cover and effective pages show Change 9, 15 Nov 1990. Use page-level dates for 1986 applicability. T.O. 1F-5E-34-1-1 Change 2, 1 Mar 1980. TRACK_A.md records the precise discrepancies.",
+      "track_a": "../ocs-local/docs/TRACK_B_REPLIES.md at f6c1586. B04 acknowledges the candidate map. B01/B02/B05/B06 remain open."
+    }
+  },
+  "settings": {
+    "method": "Pass 1 froze the original P-UE1 files, compared source inventories, and added one focused stock detail import. Pass 2 reconciled fresh blind visual and separate integration assessments with P-11, the owner instructions and period plates. No remeshing, re-export, browser work or repeated closed sweeps.",
+    "rerun": "From the repository root run python -B prototypes/p11a_cockpit_audit/inspect_details.py with UE 5.9 installed. It prints a fresh ignored output directory. Run python -B prototypes/p11a_cockpit_audit/inventory.py --check for the GLB comparison. P-UE1 TRACK_A.md documents reproduction of the reused frames.",
+    "fresh_import": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "8a5af764269d8dbd1db22a9c2d42e30318c67389ef43a770401a93007789d23c",
+      "actors": 704,
+      "source_nodes": 703,
+      "method": "InterchangeManager.import_scene",
+      "errors": [],
+      "interaction_fields": 4591,
+      "design_eye_uu": {
+        "Shell_Front": [
+          0,
+          0,
+          0
+        ],
+        "Shell_Rear": [
+          -142.999995,
+          0,
+          13
+        ]
+      },
+      "max_translation_error_uu": 8.076294880298582e-7,
+      "uu_per_m": 100,
+      "frame": "Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y)."
+    },
+    "hardware": "Windows 11 26H2 26300.10251, Ryzen 7 9800X3D, RTX 5090, NVIDIA 616.92",
+    "renderer": "UnrealEditor-Cmd -RenderOffscreen -NoTextureStreaming, D3D12 PCD3D_SM5, non-Nanite LOD0, full UV and tangent precision, MikkTSpace, authored normals. SceneCapture2D final LDR RGBA8, gamma 2.2, manual bias +1, toe 0.15, AA method 1. No bloom or motion blur.",
+    "render_scale": 1,
+    "light": "Stock P-11 import_scene.reference_lighting, shadow-free directional sources at (460,-320,840), (-650,-850,150), (-400,350,-650) with respective intensities 1.92, 0.38, 0.34 and captured sky 0.66. Neutral, unoccupied, closed, static materials. No powered optics or active reflections in these details.",
+    "pose_key": "P-11 views.py. Each pose lists label, eye and target in mm right/forward/up, then vertical degrees. hfov_deg is the actual horizontal field. Close and exterior inspection cameras are not flight eyes.",
+    "details": {
+      "b8_hand": {
+        "pose": [
+          "Pilot grip and hand rest",
+          [
+            31,
+            75,
+            -343
+          ],
+          [
+            0,
+            286,
+            -508
+          ],
+          52
+        ],
+        "hfov_deg": 72.3783187866211,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "b8_port": {
+        "pose": [
+          "B-8 left insert",
+          [
+            -118,
+            242,
+            -486
+          ],
+          [
+            -5,
+            285,
+            -492
+          ],
+          56
+        ],
+        "hfov_deg": 77.14921569824219,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "rear_b8_reverse": {
+        "pose": [
+          "Instructor trigger side",
+          [
+            -33,
+            -962,
+            -301
+          ],
+          [
+            -3,
+            -1145,
+            -371
+          ],
+          59
+        ],
+        "hfov_deg": 80.63981628417969,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "headbox": {
+        "pose": [
+          "03  Headrest and port cover",
+          [
+            -321,
+            166,
+            11
+          ],
+          [
+            -50,
+            -168,
+            -35
+          ],
+          51
+        ],
+        "hfov_deg": 71.16465759277344,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "seat": {
+        "pose": [
+          "Rear seat",
+          [
+            -32,
+            -801,
+            68
+          ],
+          [
+            0,
+            -1460,
+            -230
+          ],
+          58
+        ],
+        "hfov_deg": 79.48458099365234,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "hero": {
+        "pose": [
+          "Tandem",
+          [
+            1720,
+            1140,
+            1280
+          ],
+          [
+            0,
+            -260,
+            -216
+          ],
+          52
+        ],
+        "hfov_deg": 72.3783187866211,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "mag_card": {
+        "pose": [
+          "Compass card and light",
+          [
+            69,
+            399,
+            64
+          ],
+          [
+            134,
+            562,
+            65
+          ],
+          42
+        ],
+        "hfov_deg": 59.866336822509766,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "engines": {
+        "pose": [
+          "Engine dials",
+          [
+            215,
+            377,
+            -210
+          ],
+          [
+            288,
+            700,
+            -248
+          ],
+          50
+        ],
+        "hfov_deg": 69.94261169433594,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "aft_hood": {
+        "pose": [
+          "Rear hood",
+          [
+            -148,
+            -1167,
+            10
+          ],
+          [
+            -253,
+            -736,
+            -37
+          ],
+          50
+        ],
+        "hfov_deg": 69.94261169433594,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "seat_load": {
+        "pose": [
+          "Seat and cushion",
+          [
+            95,
+            345,
+            -250
+          ],
+          [
+            0,
+            70,
+            -714
+          ],
+          54
+        ],
+        "hfov_deg": 74.78050231933594,
+        "size": [
+          1200,
+          800
+        ]
+      },
+      "camera_head": {
+        "pose": [
+          "Sight camera and latch",
+          [
+            -56,
+            431,
+            19
+          ],
+          [
+            0,
+            639,
+            -55
+          ],
+          35
+        ],
+        "hfov_deg": 50.62344741821289,
+        "size": [
+          1200,
+          800
+        ]
+      }
+    },
+    "fresh_evidence": "evidence/<detail key>.png copied byte-for-byte from audit_01e6a061f1. evidence/ue5.png is the unchanged P-UE1 day0_1920 pilot frame.",
+    "baseline": "../pue1_ue5_inspection/baseline.json contains full poses, lights, state values, rendering controls and tests. Other P-UE1 keys in observations refer to stems in its evidence directory.",
+    "baseline_lights": "Directions toward source in right/forward/up. (-460,320,840) 2.4 lux warm key, (450,-850,330) 1.0 cool fill, (-400,-350,-650) 0.55 cool bounce. Multipliers 1 neutral/day, 2.2 sun, 0.095 night. Exterior casts key shadows on z=0. Cockpit shadow-free diagnostic fill, procedural 60 m wide runway starts 1000 m forward, 60 m below, with analytic paint. SkyAtmosphere and ground to 12 km. No terrain simulation.",
+    "baseline_sha256": {
+      "../pue1_ue5_inspection/evidence/static0.png": "65e3a23ec2572fbed791af0c5627bc154a3e56d9ace0cb5b5706260a55201e52",
+      "../pue1_ue5_inspection/evidence/static1.png": "5bf4494fc58cfc6b2b54a4a58247cf87f95e6dfca7f0683b773e1e026949e16c",
+      "../pue1_ue5_inspection/evidence/ue5.png": "59133b416d0454a9e308cdb78e01a4e8b441c5fe846dc9e31014216aac28a265",
+      "../pue1_ue5_inspection/evidence/track0.png": "e6f924cdd719420e80df298339ec2189304c3136643ca3a6a993cdcd25dfbc27",
+      "../pue1_ue5_inspection/evidence/dark0.png": "f908db965cd8ea66a58e1078ca9e14cfef50494360c910799b1f320dbc1f5f68",
+      "../pue1_ue5_inspection/evidence/station_A_1920.png": "c2b189aa3915e3db447f8d3d5b42c45321cc9e208fd75b56aee7d5383932c780",
+      "../pue1_ue5_inspection/evidence/station_B_2560.png": "e26d25bf45204eba695d951f48491cd993eba239098298db7d1cd9bc1dac96e2",
+      "../pue1_ue5_inspection/evidence/s0_console_fixed.png": "4f51d5b2630360f06cc9ec965f94938ee2f15ec16fc6c8d52748fdd85fb8782c",
+      "../pue1_ue5_inspection/evidence/s1_console_fixed.png": "76290fb648d9965880b9158124b72668c8ae934c7435e233372dfe8d53f095dc",
+      "../pue1_ue5_inspection/evidence/s1_normal_fixed.png": "cc5f62b4c87e276df9d4d366e691e958b9bb4d7645c30fd2fed9c8abd310cf2d",
+      "../pue1_ue5_inspection/evidence/s1_normal_culled.png": "710fa2a5454e76be134507854ec63553fdd622f64d339a4b8690cb8b506c627a",
+      "../pue1_ue5_inspection/evidence/day0_limit.png": "a0b3cf91112e5b5b5ed201918ccd753762fc727aa9a4c04dbdfe26ad6bfb7cd9",
+      "../pue1_ue5_inspection/evidence/night0_1920.png": "b118a299ec0efa0ab4362e2cc527e5f85df959c6b3be220b478ab3a670015db6"
+    },
+    "evidence_sha256": {
+      "evidence/aft_hood.png": "39c1b2933edb6887a0de73c76b355835301d3c4f31babd272cffb9824df1d751",
+      "evidence/b8_hand.png": "f4614c37153527568b34ba1eb52182f7c764a1367c16077ee7bc91d211fec0e1",
+      "evidence/b8_port.png": "507a0418315befab5bb37e96cdbd5926528a9763b5f3e09f2bc42e0ae6d0cb9e",
+      "evidence/camera_head.png": "448f362711598bbd44b706d4f7235d015a287a453dd89e9fc080febb3d5cb340",
+      "evidence/engines.png": "51abe5c59fb579dcd9fc08d73c6cff10463a852ed53001496b684337ecbb292a",
+      "evidence/headbox.png": "c8ae2cdb21fc86ba5fa4a4bb41f0337a11bfb899ab7aeee425f8487d7328909f",
+      "evidence/hero.png": "63324d104d2f35b1cbecdc6b7e8d1e28f1d0cde93062bc66baa70cfc31f8568b",
+      "evidence/mag_card.png": "31a164e88a016ea6c5e6c381a5ea0b89da5fa2dbffadd94edc00fe9890cf5a3b",
+      "evidence/rear_b8_reverse.png": "8691376491e107cfd7ae4bf1ff997c7cbfbe797acde80ac7cfe13742237aeee1",
+      "evidence/seat.png": "48fad3b6888e4b10df992c092d78c8800a50c8c8ddff49256c0d862bd072a0ff",
+      "evidence/seat_load.png": "0bd6f403afd9189277baccde56683d243553012af6fe0c675eef0331629ca1c9",
+      "evidence/ue5.png": "59133b416d0454a9e308cdb78e01a4e8b441c5fe846dc9e31014216aac28a265"
+    }
+  },
+  "measurements": {
+    "components": {
+      "pilot_optics": {
+        "action": "preserve",
+        "receiver": "P-11b",
+        "evidence": "03, owner_09, Dash-34 Fig 1-19, camera_head, static0, ue5, track0, dark0",
+        "observation": "Single AN/ASG-31 glass, clips, camera bridge, adjustment slot and depression drum sit above the hood. Detail reveals the slotted top plate and pin. Keep the glass aperture, mechanical flags and mounting height. Confirm latch relief and MODE bracket against matched views before local detailing.",
+        "risk": "The ring and arc are scripted. Scripted depression can clip. A baked reticle or a second rear sight would be wrong. Verify angular alignment and clipping independently of finite CRT parallax."
+      },
+      "pilot_radar": {
+        "action": "refine",
+        "receiver": "P-11b",
+        "evidence": "03, owner_02, owner_09, P-UE1 monitor, static0, ue5, day0_limit",
+        "observation": "Keep the deep E3_RubberHood and dome. Isolate the actual Dial_APQ159 face as OCS_RADAR_SCOPE. Test scale lighting, center, edge ticks, range, changing traces and power loss at native scale.",
+        "risk": "The scripted grid replaces scale artwork. The hood masks the upper range line even in the low trial. Neither extra resolution nor a cropped display passes B06."
+      },
+      "instructor_repeater": {
+        "action": "refine",
+        "receiver": "P-11b",
+        "evidence": "02, 04, Dash-1 Fig 1-14 items 10,15,16, static1, station_A_1920, station_B_2560",
+        "observation": "Keep the shallow high starboard repeater, video trim, separate mode strip and its lack of an optical head. Bind Rear_Dial_APQ159 as OCS_RADAR_REPEATER. The raised trial shows all edge marks.",
+        "risk": "Do not apply the pilot hood or a duplicate optical image. The raised view grazes the upper warning strip. Test warnings again with the front occupant, including dark conditions."
+      },
+      "flight_and_navigation": {
+        "action": "preserve",
+        "receiver": "P-11b",
+        "evidence": "03, 04, owner_07/08, aft_hood, ue5, 3.02, 3.03, 3.38, 5.18",
+        "observation": "Keep primary and standby cap relief, separated speed bug, rotating Mach sleeve, HSI windows, drum and trim mappings. The rear bank sits left of the repeater. The apparent flat faces are strongest head on.",
+        "risk": "P-UE1 moves selected hands only. A frozen Mach window in a speed probe cannot disprove the separate window drive. Check all dependent parts together after batching."
+      },
+      "engine_bank": {
+        "action": "refine",
+        "receiver": "P-11c",
+        "evidence": "15, owner_10/11, engines, station_A_1920, 4.157, 6.16, 6.26, 6.32, 6.33, 6.36",
+        "observation": "Preserve two-inch RPM and EGT cases, distinct smaller pressure pair, diagonal fasteners, auxiliary intake plate and bank spacing. In the close view the small RPM hands and colored bands resolve but bright main blades approach the hubs. Rear lower gauges move to the vertical group.",
+        "risk": "Pointer paint and scale geometry depend on instrument fit. Use model-specific evidence before altering arcs or color breaks. Protect the smaller low-sun indicators and all 59 hands."
+      },
+      "warnings_and_rwr": {
+        "action": "optimize",
+        "receiver": "P-11b",
+        "evidence": "03, 04, 09, owner_12/21, engines, ue5, station_A_1920, 3.24, 3.28, 5.44, 6.51",
+        "observation": "Keep separate FIRE bars, master warning push, IP-1310/ALR, paired three-by-seven caution panels and independent AOA channels. Use one shared emissive atlas with addressable masks. The radio or radar material must never overwrite the circular threat scope.",
+        "risk": "Nominal 20-tile pack wording predates the verified 21-tile layout. Check Fig 1-64 and each applicable seat. Color names and the FCR question make name-driven binding unsafe."
+      },
+      "vertical_panels_and_guards": {
+        "action": "preserve",
+        "receiver": "P-11b",
+        "evidence": "16–18, owner_14–18, ue5, station_A_1920, 6.49, P-09 receipt",
+        "observation": "The guarded red master and paired fuel covers, seven selectors, yellow emergency control, air inlet and separate right power panel distinguish the pilot. The instructor has two red override guards, start and fuel controls and additional gauges.",
+        "risk": "Thin fasteners and override seats are easily lost to static merging. Preserve guard parents, latch constraints, pulls and independent light tests. Check extremes after changes."
+      },
+      "consoles_and_throttles": {
+        "action": "preserve",
+        "receiver": "P-11b",
+        "evidence": "05, 06, 12, 19, owner_05/06/19–23, s0_console_fixed, s1_console_fixed, 3.22, 4.25, 6.49",
+        "observation": "Keep the paired pale grips, separate lift gates, offset flap blade, radar hand control and station-specific console population. The pilot stability and dispenser plates differ from the sparse rear deck. Preserve rear springs and pilot detents.",
+        "risk": "The outside uncage cap is occluded in a normal angle. Preserve its picked identity through travel. The instructor cage control is a distinct authority question in P-11a-01."
+      },
+      "radios_and_pedals": {
+        "action": "preserve",
+        "receiver": "P-11c",
+        "evidence": "08, 20, 21, owner_01/26/29, Dash-1 Fig 1-29, b8_hand, 6.29, 6.47, 6.54",
+        "observation": "The ARC-164 and TACAN wheels sit between cast NORTHROP rudder pedals and above the breaker rack. Retain independent readouts, connecting cheeks, arm clearance, toe brake axes, adjustment and pedal planes.",
+        "risk": "The verified illumination repair does not establish low-resolution acuity. Keep revised wheel colors through atlas work. Reject Swiss dual-keypad references as a radio fit."
+      },
+      "stick_bodies_and_buttons": {
+        "action": "replace locally",
+        "receiver": "P-11c",
+        "evidence": "07, owner_24/25/28/29, OTTO 01–06 and 11-00751, b8_hand, b8_port, rear_b8_reverse, 4.136, 6.21",
+        "observation": "Both grips read too straight under a swollen crown. The release blends into the shoulder, the rocker stands high and the palm shelf ends sharply. Restore the projecting release ledge, deep undercut, finger scallops, curved trigger and thin rounded heel. Seat the ridged rocker close to its housing.",
+        "risk": "Loose OTTO examples have optional buttons. Use the F-2 rocker, existing aircraft-specific functions and independent controls. Do not transfer generic red side-button equipment."
+      },
+      "stick_installation": {
+        "action": "preserve",
+        "receiver": "P-11c",
+        "evidence": "07, owner_26/29/32, b8_hand, rear_b8_reverse, seat_load, 4.108, 6.19–20",
+        "observation": "Keep the approved bases, boots, shafts, receivers, cutoff pivots and installed axes at both seats. Use common front and rear sweeps after replacing the shells.",
+        "risk": "The receiver projection is uncertain and the long-leg proxy overlaps at full deflection. The shell override grants no installation shift."
+      },
+      "improved_seats": {
+        "action": "refine",
+        "receiver": "P-11c",
+        "evidence": "11, 23, owner_31–35, headbox, seat, seat_load, rear_b8_reverse, 6.50",
+        "observation": "Both seats retain the tapered pad, asymmetrical drogue housing, piercers, corrugated lines, stowed handles, buckle and U-notch. Repeated strap waves, thick shoulder guides and flat pad transitions deserve a local comparison against installed hardware.",
+        "risk": "Check front and rear piercer and coupling differences against the F inset. Retain firing interlocks and canopy clearances. A different harness stow or an early red headrest is not a replacement reference."
+      },
+      "tub_bows_and_coaming": {
+        "action": "preserve",
+        "receiver": "P-11d",
+        "evidence": "01, 02, 13, 14, 22, owner_27/30/33, hero, aft_hood, seat, 6.27–31, 6.40, 6.45",
+        "observation": "The raised rear eye, separate arches, center screen, sills and pressure walls remain legible. Keep both supporting profiles. Assess the aft pressed return locally in P-11c if ridging persists under raking light.",
+        "risk": "The shell is isolated. A narrow band in this perspective cannot set bow rake or thickness. Compare against the appropriate exterior and moving hood instead of globally scaling either tub."
+      },
+      "glazing_and_linkage": {
+        "action": "optimize",
+        "receiver": "P-11b",
+        "evidence": "13, 14, 22, hero, static1, s1_normal_fixed, s1_normal_culled, 4.54, 4.60, 5.48",
+        "observation": "The transparent skins expose both seat silhouettes across the stepped rail. Preserve the fixed windblast pane, separate moving frames, cranks, heel motion, latch and pilot balance arms. Carry airflow UVs to the contract canopy material.",
+        "risk": "Current Blown acrylic has TEXCOORD_0 on four owners. Its name and UV presence do not establish OCS_CANOPY_GLASS or flow direction. Blanket masking removes real hardware at both sides of the rear view."
+      },
+      "compass_light": {
+        "action": "refine",
+        "receiver": "P-11c",
+        "evidence": "owner_13, mag_card, 4.71, 5.31, 6.37, CompassLight_Front",
+        "observation": "The label places LIGHT above OFF. The 17.256 mm bat retains the reversed command mapping. Keep the installed bracket, card, legend, stroke magnitude, dimmer and bus semantics.",
+        "risk": "A neutral still proves label order only. The historical posed measurement plus unchanged export and source establish the defect. Verify both actual stops after the isolated correction."
+      },
+      "mirrors": {
+        "action": "preserve",
+        "receiver": "P-15",
+        "evidence": "owner_04, 01, 02, ue5, station_A_1920, P-UE1 mirrors, 5.23, 6.34, 6.53",
+        "observation": "Paired mirror outlines sit under each bow. Aft views include forward hardware and additional reflections. Retain real occluders and curvature.",
+        "risk": "The dark stock placeholders and scripted captures do not validate runtime reflection quality, stereo registration or packaged cost."
+      },
+      "surface_and_budget": {
+        "action": "optimize",
+        "receiver": "P-11b",
+        "evidence": "protected.json, P-UE1 geometry and textures, engines, seat_load, b8_hand, 5.51, 6.38, 6.52",
+        "observation": "Preserve separate matte enamel, worn hardware, green hoses, fabric, tinted glass and transmissive elements. The four static panel and fitting batches are a starting point. Check marks and seams through mip changes.",
+        "risk": "Most opaque uses are double-sided. Check exposed undersides and winding before one-sided conversion. Stock Interchange failed KTX2 probes. Repacking or dropping controls cannot be credited as a runtime solution."
+      }
+    },
+    "legacy_findings": {
+      "source": "../p11_f5f_rear_station_assembled_2seat/P11_REFINEMENT.md",
+      "register_counts": {
+        "total": 357,
+        "verified": 316,
+        "deferred": 40,
+        "blocked": 1
+      },
+      "method": "Keyed by the original row ID. Register status and severity remain historical. Status here assesses the issue for the receiving task. Rejected denotes a demonstrated defect or rejected interpretation. The action concerns the asset. Nothing was repaired in this audit.",
+      "by_id": {
+        "4.108": {
+          "subject": "B full stick against a clothed thigh",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "preserve",
+          "receiver": "W6-5b",
+          "owner": "Gemini",
+          "impact": "Full aft-left stick overlaps a long clothed thigh proxy by up to 11.954 mm. Knee clearance alone is insufficient.",
+          "next_action": "Fit both occupied stations through pedal, seat and stick travel. Record real contact before revisiting an installation."
+        },
+        "5.23": {
+          "subject": "Both mirror pairs",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unverified",
+          "action": "preserve",
+          "receiver": "W6-5b",
+          "owner": "Gemini",
+          "impact": "Curved mirrors change visible scene and occluders with pupil position.",
+          "next_action": "Compare both pairs against first-hit rays through head and hood motion in stereo."
+        },
+        "5.27": {
+          "subject": "Offline packet transport",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "optimize",
+          "receiver": "P-11b",
+          "owner": "Astra",
+          "impact": "The current packet consumes 19,141,636 bytes. Changing maps may exhaust the cap.",
+          "next_action": "Measure the locked packet on candidate bytes. Route overflow to B02 without changing the viewer or substituting geometry."
+        },
+        "5.51": {
+          "subject": "B geometry headroom",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "optimize",
+          "receiver": "P-11b",
+          "owner": "Astra",
+          "impact": "247,711 triangles leave 2,289 under the ceiling. The historical 5–10k reduction objective was missed.",
+          "next_action": "Reclaim invisible geometry only with silhouette and motion evidence. Leave room for both replacement grips and report the 90% warning."
+        },
+        "6.06": {
+          "subject": "B physical VR",
+          "severity": "C",
+          "register_status": "BLOCKED",
+          "status": "unverified",
+          "action": "preserve",
+          "receiver": "W6-5b",
+          "owner": "Gemini",
+          "impact": "Physical headset evidence is absent. Eye point distances cannot establish wearable fit.",
+          "next_action": "Keep hardware check blocked. Test both seats, seat range, 58–72 mm IPD, pupils, shoulders, high lean, reach, clearance, readability, tracking and stereo frame cost."
+        },
+        "6.08": {
+          "subject": "B performance evidence",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "unverified",
+          "action": "optimize",
+          "receiver": "P-15",
+          "owner": "Astra with Gemini",
+          "impact": "P-UE1 measures editor cost only. Synchronous readback includes driver and Python time.",
+          "next_action": "Measure CPU, GPU and sustained frame distribution in a representative scene, then profile the packaged headset."
+        },
+        "6.11": {
+          "subject": "UE5 offscreen seat-dependent visibility",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "rejected",
+          "action": "preserve",
+          "receiver": "P-11b",
+          "owner": "Astra",
+          "impact": "Whole-seat masking removes PilotCanopy_Balance at both sides of the instructor view. The draw reduction is invalid.",
+          "next_action": "Keep the shared mechanism. Compare both eyes, leans and reflections before crediting finer culling."
+        },
+        "6.12": {
+          "subject": "Review packet depth precision",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-11b",
+          "owner": "Astra",
+          "impact": "Distant front text can lose depth separation in the locked secondary check. See 6.24.",
+          "next_action": "Log the existing portability limitation once. Confirm a source or UE regression before touching physical layers."
+        },
+        "6.13": {
+          "subject": "Offline WebGL data maps",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-16",
+          "owner": "Astra with Gemini",
+          "impact": "Offline RGB data maps occupied RGBA storage. Savings would depend on native formats and sampling.",
+          "next_action": "Measure native BC5/BC7 residency and channel integrity separately. No viewer work."
+        },
+        "6.14": {
+          "subject": "Browser geometry buffers",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-16",
+          "owner": "Astra with Gemini",
+          "impact": "Overlapping accessor spans can be uploaded more than once.",
+          "next_action": "Compare deduplicated buffer ranges with actual packaged allocations, including alignment and indices."
+        },
+        "6.17": {
+          "subject": "I browser workload",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-15",
+          "owner": "Astra with Gemini",
+          "impact": "The historical rear occlusion reduction covered a small fixed region and one browser device.",
+          "next_action": "Do not apply that mask to moving eyes. Require conservative UE coverage, including mirror rays, on the final hierarchy."
+        },
+        "6.18": {
+          "subject": "B browser frame cost",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-15",
+          "owner": "Astra with Gemini",
+          "impact": "Old Intel frame times rose despite fewer calls. Different devices and depth paths confound comparison.",
+          "next_action": "Use matched UE camera and frame controls. Keep the browser timing historical."
+        },
+        "6.19": {
+          "subject": "B stick installation height and reach",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "W6-5b",
+          "owner": "Gemini",
+          "impact": "The photographic shift trial improves some projections but conflicts with seat fit and lacks calibrated scale.",
+          "next_action": "Freeze the mount and reach. Require occupant data and owner approval before any relocation."
+        },
+        "6.20": {
+          "subject": "B grip receiver and cutoff lever",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "W6-5b",
+          "owner": "Gemini",
+          "impact": "The shallow receiver and tucked cutoff paddle differ from oblique study views. The accepted base includes this joint.",
+          "next_action": "Retain receiver and actuator origin. Inspect unobstructed joint and full cutoff travel with physical reach evidence before reconsidering."
+        },
+        "6.21": {
+          "subject": "B B-8 upper shoulder",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "rejected",
+          "action": "replace locally",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "Owner override reopens shoulder and release spacing. The 6 mm point trial has no dimensional authority.",
+          "next_action": "Sculpt the shoulder with the grip. Check trim clearance, cap spread, silhouette and contacts at matched angles on both stations."
+        },
+        "6.22": {
+          "subject": "B contact and shadow passes",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-15",
+          "owner": "Astra with Gemini",
+          "impact": "CPU grouping of browser contact and shadow submissions has no measured engine gain.",
+          "next_action": "Profile actual UE shadow work with changing poses. Preserve contacts and original motion."
+        },
+        "6.23": {
+          "subject": "B mirror and main views",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "unverified",
+          "action": "optimize",
+          "receiver": "P-15",
+          "owner": "Astra with Gemini",
+          "impact": "P-UE1 found 1,671 and 3,198 extra forward draws with updated mirrors. CPU rejection counts give no GPU savings.",
+          "next_action": "Test reflected-frustum visibility per eye and pair against an uncropped reference with both stations present."
+        },
+        "6.24": {
+          "subject": "B distant flight instruments and placards",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-11b",
+          "owner": "Astra",
+          "impact": "A rear lateral lean lost front dial and chute ink on D24. The near views remained sound.",
+          "next_action": "Carry the known rear-lean exception. On a changed export check UE depth first and retain the physical near plane."
+        },
+        "6.27": {
+          "subject": "P flat instrument face, coaming and folds",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-11d",
+          "owner": "Astra",
+          "impact": "Pilot flat spans 792.24 mm versus estimated 736–758 mm. Fixed cutouts and 87 mm primary pitch constrain the panel.",
+          "next_action": "Keep the panel, folds, brow and cutouts. Reconsider only with calibrated case and rail evidence or demonstrated fit failure."
+        },
+        "6.28": {
+          "subject": "I face height, lower engine group and warning strip",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-11d",
+          "owner": "Astra",
+          "impact": "Rear flat spans 740.57 mm versus estimated 673–701 mm. Outer screws and warning strip constrain the margins.",
+          "next_action": "Check warning visibility and side support with occupant and canopy installed. Retain the sealed outer screw work."
+        },
+        "6.29": {
+          "subject": "B radio, TACAN, navigation and pedal adjustment",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-11d",
+          "owner": "Astra",
+          "impact": "Both 352.43 mm racks look short against pitch estimates. The cheek, pedal adjuster and radio fit are coupled.",
+          "next_action": "Keep origin, tilt and module positions. Use identified rack hardware and knee clearance before any layout proposal."
+        },
+        "6.30": {
+          "subject": "B cockpit envelope, console length and height",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-11d",
+          "owner": "Astra",
+          "impact": "Console lengths and heights cannot be inferred by scaling broken drawings from the 146.05 mm rail.",
+          "next_action": "Keep the two rail centres and 145.67 mm fitted plate widths. Verify sill and seat interfaces in the installation."
+        },
+        "6.31": {
+          "subject": "B windshield rake, canopy profile and external fit",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "preserve",
+          "receiver": "P-12-audit",
+          "owner": "Astra",
+          "impact": "Bow rake and rail profile remain uncertain. A 902 mm frame and roughly 883 mm clear span describe different boundaries.",
+          "next_action": "Compare homologous sill, crown and hinge stations with the bay. Recheck E in P-12c and F in P-13 before P-11d."
+        },
+        "6.33": {
+          "subject": "B tachometer, EGT and nozzle pointer heads",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "refine",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "Bright blade roots begin around 0.14–0.17 radius in the model versus about one third in owner_10/11. Shapes vary by case.",
+          "next_action": "Identify installed pointers before changing paint masks or facets. Preserve pivots, park angles, limit marks and independent units hands."
+        },
+        "6.34": {
+          "subject": "B reflected depth at silhouettes",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "W6-5b",
+          "owner": "Gemini",
+          "impact": "Seven UE mirror depth disagreements lay close to projected boundaries. Quantization affects silhouette attribution.",
+          "next_action": "Compare moving edges against geometric rays at target stereo resolution before adjusting reflection offsets."
+        },
+        "6.35": {
+          "subject": "B moving sun shadows in the review packet",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-15",
+          "owner": "Astra with Gemini",
+          "impact": "Browser partial shadow updates are estimates based on projected regions.",
+          "next_action": "Keep viewer unchanged. Measure native whole-frame shadow cost with motion if relevant."
+        },
+        "6.36": {
+          "subject": "B hydraulic and exhaust gas graduations, cabin altimeter",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "refine",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "Hydraulic spacing, EGT arc and missing cabin minors warrant part identification. Photo fits do not prove the fitted scales.",
+          "next_action": "Check installation-specific graduations and tip angles. Change graphics and calibration together only on confirmation, then check through the lip."
+        },
+        "6.37": {
+          "subject": "F standby compass light switch",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "rejected",
+          "action": "refine",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "Pilot compass lever goes up at OFF and down at LIGHT. Card response is separate and already works.",
+          "next_action": "Correct compass_light_sw alone. Measure tip below pivot at 0 and above at 1, verify both legends, dimmer, bus loss, recovery, reset and imported travel."
+        },
+        "6.38": {
+          "subject": "F and R breaker chart leading, borders and spacing",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "refine",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "The OXY QTY descender is 0.219 mm from a rule and the tightest breaker border gap is 0.256 mm.",
+          "next_action": "Check both charts after repacking under power and mip reduction. Adjust local leading only if words merge."
+        },
+        "6.39": {
+          "subject": "B dielectric reflections on dark textured pads and near-horizontal rays",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "P-11d",
+          "owner": "Astra",
+          "impact": "A dark pad highlight steps in the secondary renderer. Equivalent UE steps were much smaller.",
+          "next_action": "Keep dielectric settings and check grazing reflections under installed lighting. No cross-renderer exposure matching."
+        },
+        "6.40": {
+          "subject": "R aft coaming pressed skin, visible over pilot’s shoulder",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "refine",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "Rear pressed coaming shows rhythmic ridges beside the tack strip at grazing incidence. The topology study linked them to alternating normals.",
+          "next_action": "Confirm on the installed UE casting with a raking key before changing local tessellation. Preserve seam, support, closure and light response."
+        },
+        "6.41": {
+          "subject": "B simplified default browser preview",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "preserve",
+          "receiver": "Track A",
+          "owner": "Gemini",
+          "impact": "A simplified preview would conceal the cost of mirrors and contacts in a different renderer.",
+          "next_action": "Keep the locked presentation unchanged. Use P-UE1 controls for engine comparisons."
+        },
+        "6.43": {
+          "subject": "B UE material pass cost",
+          "severity": "H",
+          "register_status": "DEFERRED",
+          "status": "unverified",
+          "action": "optimize",
+          "receiver": "P-15",
+          "owner": "Astra with Gemini",
+          "impact": "Extra editor anisotropy rows do not establish redundant GPU work.",
+          "next_action": "Separate material passes from RHI totals under the final shaders. Retain quality settings until an isolated comparison supports a change."
+        },
+        "6.45": {
+          "subject": "P upper hydraulic plate at a raised eye",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "preserve",
+          "receiver": "W6-5b",
+          "owner": "Gemini",
+          "impact": "At 105 mm forward and 70 mm up the coaming hides upper hydraulic letters. Seated samples cleared.",
+          "next_action": "Measure identification from each pupil through normal and high leans. Do not lower the brow on this evidence."
+        },
+        "6.46": {
+          "subject": "B speckle in bright daylight",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "unverified",
+          "action": "preserve",
+          "receiver": "P-11d",
+          "owner": "Astra",
+          "impact": "Noon UE frames show sparse dark points under the pilot brow and on the front headrest from aft.",
+          "next_action": "Compare in motion at noon and low sun. Separate coverage, shadow filtering and surface normals before attributing a cause."
+        },
+        "6.48": {
+          "subject": "B sample state in the reviewer",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "rejected",
+          "action": "preserve",
+          "receiver": "W5-1",
+          "owner": "Gemini",
+          "impact": "The demo combines 315 kt with gear down and lamps dark, conflicting flap states and a reticle with the selector off.",
+          "next_action": "Reject as a coherent flight state. Feed one authoritative state to handles, indicators, lamps and display validity together. Preserve bench probes as diagnostics."
+        },
+        "6.50": {
+          "subject": "B seat surfaces, lower liners and vent collars",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "refine",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "Matching strap paths, plain pan liners and segmented vent collars stand out in close views.",
+          "next_action": "Review webbing layers, pad roll, liner finish and collar facets after the primary fixes. Keep fittings, contact geometry and variant limits."
+        },
+        "6.51": {
+          "subject": "B lens identity in asset data",
+          "severity": "L",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "optimize",
+          "receiver": "P-11b",
+          "owner": "Astra",
+          "impact": "Names mislead for six AOA lenses and four white mode windows. Material color words can misroute lighting.",
+          "next_action": "Key by control ID and lens metadata. Verify red slow, green on-speed, yellow fast and all white rear combinations off, dim and lit."
+        },
+        "6.52": {
+          "subject": "B static panel and fitting batches",
+          "severity": "L",
+          "register_status": "DEFERRED",
+          "status": "deferred",
+          "action": "optimize",
+          "receiver": "P-11b",
+          "owner": "Astra",
+          "impact": "Up to eight combinations of static slots are candidates only. No savings proven.",
+          "next_action": "Check Pilot and Instructor Panels and Fittings by material, UV, winding and visibility. Exclude drivers and measure the new counts."
+        },
+        "6.53": {
+          "subject": "B mirror edges, canopy and gauge highlights",
+          "severity": "L",
+          "register_status": "DEFERRED",
+          "status": "unverified",
+          "action": "preserve",
+          "receiver": "P-11d",
+          "owner": "Astra",
+          "impact": "Reflected edges step and the neutral studio gives weak canopy and gauge highlights.",
+          "next_action": "Test actual exterior reflections, solar angles, transmissivity and readability. Carry pupil registration into the headset check."
+        },
+        "6.54": {
+          "subject": "B UHF legibility at low angular resolution",
+          "severity": "M",
+          "register_status": "DEFERRED",
+          "status": "unresolved",
+          "action": "preserve",
+          "receiver": "P-11c",
+          "owner": "Astra",
+          "impact": "Night illumination was repaired in 6.47. At 1200 × 800 about six rows inside UHF windows still give ambiguous digits.",
+          "next_action": "Use unfamiliar UHF and TACAN settings at both seats after atlas changes. Separate missing ink from angular sampling and leave physical acuity to W6-5b."
+        }
+      },
+      "owner_overrides": [
+        {
+          "ids": [
+            "4.157",
+            "6.16",
+            "6.26",
+            "6.32",
+            "6.15"
+          ],
+          "status": "accepted",
+          "action": "preserve",
+          "receiver": "P-11b",
+          "decision": "20 Dec 2026 exception and 21 Dec lock. Preserve the evidenced nominal two-inch tachometer and EGT cases in both seats, independently fitted other cases, 28.5 mm hydraulic rims at 42 mm pitch and diagonal attachments. The 6.15 exception was local outer screw seating. Keep panel architecture, fixed cutouts and eye planes. No global rescale."
+        },
+        {
+          "ids": [
+            "4.136",
+            "6.21",
+            "6.19",
+            "6.20",
+            "4.108"
+          ],
+          "status": "rejected",
+          "action": "replace locally",
+          "receiver": "P-11c",
+          "decision": "Owner follow-up on abaec65 supersedes visual acceptance of 4.136 and the shoulder deferral in 6.21 for both grips and buttons. Override stops at the base. Keep 6.19 and 6.20 deferred and carry 4.108 for real fit. Preserve the control coverage in 4.02, 4.25, 4.26, 4.47 and 4.137."
+        },
+        {
+          "ids": [
+            "5.27",
+            "6.12",
+            "6.13",
+            "6.14",
+            "6.17",
+            "6.18",
+            "6.22",
+            "6.24",
+            "6.35",
+            "6.41"
+          ],
+          "status": "accepted",
+          "action": "preserve",
+          "receiver": "P-11b",
+          "decision": "The scope lock and current UE-first rules keep browser-only limitations as historical evidence. Use the locked packet when required. No custom codec, UI, depth workaround or viewer project."
+        }
+      ],
+      "closed_checks": [
+        {
+          "ids": [
+            "6.47",
+            "6.49"
+          ],
+          "evidence": "P11_READINESS.md, Night radio check and independent review",
+          "decision": "Keep the repaired wheel palette and existing moving outboard uncage inspection. The prior independent readback cleared the High. 6.54, native input and tracked acuity remain distinct. No rerun here."
+        },
+        {
+          "ids": [
+            "3.02",
+            "3.03",
+            "3.38",
+            "5.18"
+          ],
+          "evidence": "aft_hood, P-11 register and inspection_displays.py",
+          "decision": "Retain the 6.3 and 5.2 mm globe segments, Mach sleeve and fine carrier. Scripted hand-only movement explains the stationary window. Do not reopen sealed mechanics from that probe."
+        },
+        {
+          "ids": [
+            "4.12",
+            "4.54",
+            "4.60",
+            "5.48"
+          ],
+          "evidence": "headbox, hero, f2_headbox.piercers and P-11 register",
+          "decision": "Keep the existing different blade profiles and full linkage checks. The installed source gives both piercers a 33 mm profile rise with different heel sections. Fig 1-70 suggests more separation. Reconcile identified fitting and crown clearance before altering approved heights. Preserve three failed grayscale-only cases alongside passed color and mechanical evidence."
+        }
+      ],
+      "functional_errors": {
+        "6.37": {
+          "control": "compass_light_sw",
+          "node": "CompassLight_Front",
+          "status": "rejected",
+          "receiver": "P-11c",
+          "evidence": "6.37 measured +5.045 mm at OFF and −5.045 mm at LIGHT. Source tub_canopy_pedals.build_compass emits -span. Both P-10a and P-11 retain −34 degrees X with no explicit direction override. mag_card shows LIGHT above OFF. The neutral capture does not measure a powered stop.",
+          "protect": "Correct this single throw after P-11b. Preserve its position, total arc, profile, legends and working electrical response. Carry the corrected sense into P-11s at the E bracket."
+        },
+        "6.48": {
+          "status": "rejected",
+          "receiver": "W5-1",
+          "evidence": "The mixed bench state cannot verify control, switch or display consistency. See by_id.6.48."
+        },
+        "P-11a-01": {
+          "status": "unresolved",
+          "receiver": "Gemini / W5-1",
+          "evidence": "TRACK_A.md. Preserve rear_stick_trigger as electrically inoperative under 4.02, 4.26 and 4.47. Distinguish rear_sight_cage_button hardware from authority. No inferred runtime output."
+        },
+        "P-11a-02": {
+          "status": "unresolved",
+          "receiver": "Gemini / P-11b",
+          "evidence": "TRACK_A.md. Preserve lamp IDs. Separate F-only applicability from disputed powered color. 3.24, 3.28 and 5.44 prove installation and previous response, not 1986 tint."
+        }
+      }
+    },
+    "interfaces": {
+      "P-11b": {
+        "inventory": "protected.json",
+        "read": "controls maps every ID to a node. nodes records the local glTF translation in metres, quaternion XYZW, parent, direct geometry and complete extras. Absent translation and rotation mean zero and identity. needles lists the hands. Compare all IDs, seat, kind, axis, range, detents, sound, travel, rest, aliases, driver edges, instrument calibration and resulting world motion. A batch may reorganize static parts. Require an explicit mapping for changed carriers or lens materials.",
+        "repeat": "python -B prototypes/p11a_cockpit_audit/inventory.py --check",
+        "frozen_geometry": {
+          "triangles": 247711,
+          "primitive_uses": 988,
+          "materials": 185,
+          "images": 24,
+          "nodes": 703,
+          "ue": {
+            "meshes": 666,
+            "bounds_cm": [
+              -228.569907,
+              -46.250004,
+              -87.600006,
+              135.800003,
+              46.250004,
+              34.200003
+            ],
+            "gear": {}
+          },
+          "bounds_error_cm": 0.0000015,
+          "controls": [
+            {
+              "seat": 0,
+              "bindings": 267,
+              "direct_mesh": 251,
+              "lamp_mesh": 43,
+              "nonlamp_mesh": 208,
+              "needles": 30
+            },
+            {
+              "seat": 1,
+              "bindings": 189,
+              "direct_mesh": 174,
+              "lamp_mesh": 53,
+              "nonlamp_mesh": 121,
+              "needles": 29
+            }
+          ],
+          "translation_error_cm": 8.076294880298582e-7,
+          "eyes_cm": {
+            "Shell_Front": [
+              0,
+              0,
+              0
+            ],
+            "Shell_Rear": [
+              -142.999995,
+              0,
+              13
+            ]
+          },
+          "displays": [
+            "OCS_HUD"
+          ],
+          "sidedness_mismatches": 0
+        },
+        "coverage": {
+          "spec_controls": 17,
+          "spec_named_nodes": 7,
+          "spec": "All interactive ocs_* fields and required geometry matched. Staged and tracked TOML parse identically. This minimum is smaller than the protected interface.",
+          "logical": 456,
+          "direct": 425,
+          "indirect": 31,
+          "indicator_lamps": 96,
+          "lens_bindings": 100,
+          "instrument_nodes": 178,
+          "needles": 59,
+          "critical": "Descendant geometry is valid for the current finisher. Do not delete a parent that controls a second axis or an alias. Check the complete ID-to-geometry path for picks, guarded actions, followers, sound and each stop after batching."
+        },
+        "datums_mm": {
+          "frame": "Right, forward, up relative to the physical pilot eye. Nominal anchors from tools/blender/f5e_cockpit/__init__.py and SPEC. Installed pivots from current GLB. A nominal plane does not replace measured child transforms.",
+          "eyes": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1430,
+              130
+            ]
+          ],
+          "seat_reference": [
+            [
+              0,
+              -40,
+              -760
+            ],
+            [
+              0,
+              -1470,
+              -630
+            ]
+          ],
+          "stick_pivots": [
+            [
+              0,
+              295,
+              -720
+            ],
+            [
+              0,
+              -1135,
+              -590
+            ]
+          ],
+          "panel_origins": [
+            [
+              0,
+              700,
+              0
+            ],
+            [
+              0,
+              -730,
+              130
+            ]
+          ],
+          "front_lip_bottom_z": [
+            -105,
+            -398
+          ],
+          "gear_origin": [
+            -345,
+            685,
+            -323
+          ],
+          "gear_half_xz": [
+            46,
+            71
+          ],
+          "flap_window": [
+            -299,
+            695,
+            -157
+          ],
+          "flap_half_xz": [
+            26,
+            23
+          ],
+          "throttle_origin": [
+            -355,
+            390,
+            -435
+          ],
+          "console_x": [
+            -355,
+            355
+          ],
+          "rail_top_z": -515,
+          "rail_width": 146.05,
+          "pedestal_origin": [
+            0,
+            560,
+            -495
+          ],
+          "pedal_plane_y": 840,
+          "compass_pivot": [
+            168.35,
+            548.6,
+            74.2
+          ],
+          "combiner_origin": [
+            0,
+            681,
+            -51
+          ],
+          "scope_face_origins": [
+            [
+              16,
+              660.83,
+              -320
+            ],
+            [
+              127,
+              -749.17,
+              -162
+            ]
+          ],
+          "panel_flat_widths": [
+            792.24,
+            740.57
+          ],
+          "enclosure": "Preserve Shell_Front, Shell_Rear, both CockpitTub and EjectionSeat roots, WindscreenBow_Front, Intercockpit_Bulkhead, Intercockpit_Windblast_Screen, both sill seams, glazing lands and the closed pressure boundary. Use P-12-audit fit findings before treating any shell coordinate as an exterior socket."
+        },
+        "motion": [
+          "MS25451_Front and MS25451_Rear keep separate pitch parents (22 degrees X), roll children (−24 degrees Z), both trim axes, rocker, trigger stages, NWS, release and cutoff. Keep front authority distinct from the rear flag.",
+          "Twin throttles retain 58 degrees X, idle lift at 0.15 and detent at 0.78. Keep front and rear linked pairs, lifts, spring-centred rear flap and speed brake, pilot maintained positions, gear 42 degrees, test plungers, pedal and toe pivots.",
+          "Check partial and full hood motion independently. front_canopy_clamshell drives PilotCanopy_Balance (−100.404 degrees), rear_canopy_clamshell drives InstructorCanopy_Frame (+95.803 degrees) and tandem_canopy drives TandemCanopy_Clamshell. Preserve 38-degree hood travel, the four-bar parents, stay, seal, both 45-degree levers, latches and visible links.",
+          "Preserve the seat-adjust springs, 63-degree paired handle raises, brace followers, firing-trigger prerequisites, inertia locks, harness buckle, guards and sequencer pulls. Compare unchanged rest, intermediate and extremes before release."
+        ],
+        "B01": {
+          "status": "unresolved",
+          "limit": {
+            "triangles": 250000,
+            "primitives": 320,
+            "materials": 24
+          },
+          "observation": "329 direct non-lamp controls and 59 hands would need 388 uses with one primitive each before structural parts. This is a conditional lower bound for that representation. Seat visibility does not change the whole-file gate. 148 double-sided opaque materials account for 767 uses. Zero import mismatches indicates fidelity to the old flags.",
+          "next": "P-11b must demonstrate a compliant representation or checkpoint for Gemini. Protect shared linkage from blanket culling, convert opaque surfaces to correct one-sided winding with back-view checks, prove all picks, and measure seat visibility and mirrors separately."
+        },
+        "B02": {
+          "status": "unresolved",
+          "observation": "24 PNG images. Stock P-UE1 rejected required Basis and bound zero external native maps. Keep the 20 MiB GLB and locked packet caps. The single 4K BC chain would already take 22,369,648 bytes before headers.",
+          "next": "Validate an actual supported KTX2 path, shared lamp masks, channel space, ORM, +Y normals, digest reuse, residency, canopy airflow direction and all on/off/dim states. Retain P-16 packaged upload separately."
+        },
+        "B05": {
+          "status": "unresolved",
+          "surfaces": {
+            "OCS_HUD": "OpticalSight_CombinerGlass, pilot only, existing. Clip angular imagery to aperture. Keep camera and mechanical markings separate.",
+            "OCS_RADAR_SCOPE": "Dial_APQ159 on RadarScope_APQ159, finite, missing dedicated binding.",
+            "OCS_RADAR_REPEATER": "Rear_Dial_APQ159 on Rear_RadarScope_APQ159, finite, missing dedicated binding. Rear video trim remains separate."
+          },
+          "isolation": "80 nodes including Dial_ALR share F5E engraved instrument artwork. Target the two faces individually. Keep the fixed bezel, separately dimmed graticule and transient imagery independent. No MFDs.",
+          "rear_white_modes": {
+            "MSL": "rear_fcs_lamp",
+            "DF": "rear_camera_lamp",
+            "GUNS": "rear_mode_lamp",
+            "MAN": "rear_manual_lamp"
+          },
+          "mode_check": "Test blank, individual MSL, GUNS, MAN and DF+MSL, DF+GUNS. The baseline stimulated MSL and MAN only on this strip. B05 state, sequencing, validity and loss of power belong to Rust and the UE presentation. See P-11a-01/02.",
+          "independent_controls": [
+            "fcr_lamp",
+            "rear_fcr_lamp",
+            "transfer_radar_sw",
+            "rear_radar_recon_override_sw",
+            "rear_video_trim",
+            "radar_scale_knob",
+            "rear_radar_scale_knob",
+            "sight_mode_selector",
+            "sight_reticle_depr_knob",
+            "sight_reticle_int_knob",
+            "sight_panel_light_btn"
+          ]
+        },
+        "B06": {
+          "status": "unresolved",
+          "authority": "P-UE1 baseline.json measurements.monitor. Native day and night, render scale 1, 1920×1080, 2560×1440 and 3440×1440.",
+          "pilot": "Fail at all three sizes. Original eye, −14 degrees pitch and 76 degrees horizontal at 16:9. Hood masks 11.67 of 82 mm vertically at the center column, 18.79 / 25.06 / 25.06 pixels. The best longitudinal bound still leaves 82.56 mm between the eye limits for upper grid and full ring. Preserve hood. No passing default.",
+          "instructor": "Provisional editor framing pass at +85 mm up, −16 degrees pitch and 74 degrees horizontal at 16:9. The upper legends touch the brow. The front seat hides the threshold at the original eye. Retest with occupants, unfamiliar warnings and night contrast. No rear sight.",
+          "next": "P-11c retests both stations, P-11s starts a distinct E test and P-11d checks installed views. Recommend a reversible monitor-only study only with Max approval. Keep the physical eyes, runway and front nose checks separate."
+        }
+      }
+    },
+    "priorities": {
+      "P-11b": {
+        "goal": "Technical preservation before art changes. See interfaces.P-11b and protected.json.",
+        "order": [
+          "Demonstrate a viable whole-file solution to B01 and a validated texture path for B02 before costly repacking. Keep the gate. Checkpoint any unresolved conflict with measured evidence.",
+          "Protect all 456 IDs, 59 needles, station geometry and motion. Bind three actual display surfaces. Preserve independent lamp masks and alias paths. Keep inherited grip geometry and record the existing compass error.",
+          "Compare static, lit, dim and off states, control clearances and endpoints at affected views, both seat scans and shared canopy links against the frozen reference. Validate the real manifest and locked packet before a technical receipt."
+        ]
+      },
+      "P-11c": [
+        {
+          "rank": 1,
+          "ids": [
+            "6.37"
+          ],
+          "scope": "Required functional repair",
+          "work": "Fix only the pilot compass-light throw. Compare the two ends with owner_13 and mag_card, test bus, rheostat, reset and an unaffected toggle."
+        },
+        {
+          "rank": 2,
+          "ids": [
+            "4.136",
+            "6.21",
+            "4.108",
+            "6.19",
+            "6.20"
+          ],
+          "scope": "Required visual replacement in both seats",
+          "work": "Replace grip and controls above the approved joint. Use OTTO 04–06 for spine and shelf, 01–03 for shoulder, scallops, trigger depth, switch seats and insert edges, and the exploded drawing for assembly. Hold out one opposite profile. Compare both sides, rear trigger three-quarter and seated silhouette. Verify all axes and contacts through full travel, including rocker and cutoff."
+        },
+        {
+          "rank": 3,
+          "ids": [
+            "B05",
+            "B06",
+            "6.48",
+            "6.51",
+            "6.54"
+          ],
+          "scope": "Required presentation and regression checks",
+          "work": "Retest both sight and scope states, warnings, rear aliases and unfamiliar radio settings after changes. Include native day/night monitor scans. Keep the hood and optical datum. Escalate a persistent functional conflict without inferring approval of a visual aid."
+        },
+        {
+          "rank": 4,
+          "ids": [
+            "6.33",
+            "6.36",
+            "6.45"
+          ],
+          "scope": "Confirm before changing instrument artwork",
+          "work": "Identify exact fitted scales and hand shapes, then check paint and positions together over travel and both eyes. Keep the approved case refit."
+        },
+        {
+          "rank": 5,
+          "ids": [
+            "6.40",
+            "6.38",
+            "6.50",
+            "6.46"
+          ],
+          "scope": "Secondary close-up work where visible in UE",
+          "work": "Check rear skin under grazing light, breaker spacing at actual mips, strap and pad variation, liners and collar facets. Diagnose moving speckle separately. Preserve sealed fit and avoid speculative equipment."
+        }
+      ],
+      "P-11s": {
+        "goal": "Build one E-3 station from the corrected shared source. Use E branches for installation and rear closure. Early GLBs are evidence, not a drop-in assembly.",
+        "comparison": "Five earlier files total 176,361 triangles and 425 primitive uses before integration. All 208 IDs survive within 267 tandem-front IDs. Of the inherited fields only front_canopy_clamshell changes value. Many nodes add metadata. Seven previously direct controls gained parents over descendant geometry. Compare by identity, never by a raw count or name prefix.",
+        "source_controls": "protected.json early_shared assigns all 208 IDs to their original tasks. Preserve their E functions and include aliases and physical carriers. now_indirect identifies the seven changes. added_front covers the other 59. rear lists 189 exclusions as seat-1 IDs, including potential E functions to re-establish on seat 0.",
+        "indirect": [
+          "bombs_arm_sw",
+          "cabin_temp_sw",
+          "caution_lamp_test_btn",
+          "fuel_oxygen_gauge_test_btn",
+          "iff_selector_2",
+          "panel_light_knob",
+          "tacan_band_sw"
+        ],
+        "additional_front_classification": {
+          "exclude_F_only": [
+            "tandem_canopy",
+            "transfer_comm_sw",
+            "transfer_nav_sw",
+            "transfer_radar_sw",
+            "intercom_sw",
+            "intercom_volume_knob",
+            "aoa_manuv_sw",
+            "fcr_lamp"
+          ],
+          "adopt_shared_functions_with_E_mounts": [
+            "accelerometer_reset",
+            "altimeter_mode_sw",
+            "bombs_arm_lateral_sw",
+            "cabin_air_azimuth",
+            "cabin_air_flow",
+            "cabin_air_tilt",
+            "cabin_temp_trim_sw",
+            "comm_antenna_sw",
+            "drag_chute_release",
+            "drag_chute_twist",
+            "front_anti_g_dust_cap",
+            "front_hbu_release",
+            "front_hbu_squeeze",
+            "fuel_auto_balance_pull_btn",
+            "fuel_oxygen_test_sw",
+            "gear_down_test_l",
+            "gear_down_test_n",
+            "gear_down_test_r",
+            "nav_mode_knob",
+            "radar_ex_g_lamp",
+            "radar_fail_lamp",
+            "radar_in_range_lamp",
+            "radar_lock_on_lamp",
+            "radar_scale_10_lamp",
+            "radar_scale_20_lamp",
+            "radar_scale_40_lamp",
+            "radar_scale_5_lamp",
+            "select_jett_pull_btn",
+            "sight_camera_f_stop",
+            "sight_camera_fps",
+            "sight_camera_load_lock",
+            "sight_camera_overrun",
+            "sight_camera_test",
+            "sight_panel_light_btn",
+            "stby_adi_pull_btn",
+            "tacan_test_lamp",
+            "uhf_preset_chart_guard",
+            "uhf_preset_set_btn"
+          ],
+          "check_E_plate_and_fit": [
+            "canopy_air_vane",
+            "canopy_breaker_pin",
+            "caution_lamp_dir_gyro",
+            "iff_code_pull_btn",
+            "iff_ident_sw",
+            "iff_master_pull_btn",
+            "iff_mode_4_sw",
+            "iff_reply_lamp",
+            "iff_test_lamp",
+            "utility_light_btn",
+            "utility_light_intensity",
+            "utility_light_lens",
+            "utility_light_tilt"
+          ],
+          "rule": "These are audit recommendations. Confirm every exception against the E equipment, including IFF variant, caution matrix, breaker tool and side lamps. Maintain the 15 scoped spec entries as a floor. Remove orphan links and tandem-only behaviors even on retained IDs."
+        },
+        "sources": {
+          "P-08": {
+            "action": "refine",
+            "source": "front_main_panel.build_front_main_panel, P-08 generator, 41 IDs, 24 needles",
+            "evidence": "03, 09, owner_01/02/07–12, Dash-1 Figs 1-12 and 1-64, P-11a-02",
+            "reuse": "Carry the P-11c sight, fitted cases, warning bars, RWR per inventory and calibrated dials to the E layout. P-08 centers RadarScope_APQ159 at x=0 versus +16 mm in P-11. Keep the (V)-3 hood and add the actual finite scope surface alongside OCS_HUD. Check pilot camera, gear and flap recesses.",
+            "risk": "The repeater callback selects F-2 panel logic. Omitting it alone can lose fitted components. Omit FCR authority lamp and rear strip. Keep the PNL LT alias, clock functions and separate ACT/PWR and POWER identities."
+          },
+          "P-09": {
+            "action": "refine",
+            "source": "front_consoles_pedestal.build_front_consoles_pedestal and P-02 quadrant reuse, 145 IDs",
+            "evidence": "05, 08, 12, 16 vs 17, 19–21, owner_01/05/06/14–23, Dash-1 Figs 1-29 and 1-60 sheet 2",
+            "reuse": "Keep pilot twin throttles and finger lifts, maintained FXD, nose strut, guarded panel logic and seating fixes. Fit the E-3 ARC-164, TACAN, navigation selector, antenna cheek, pedal adjustment and 28 V breaker row. Carry 6.47 wheel inks and independent digit drives.",
+            "risk": "Fig 1-27 covers E/E-2 and staged 1-28 is an F comparison. Use Fig 1-29 for E-3. Omit F transfer panel, intercom cheek, AOA MANUV, rear overrides and sequence selector. Keep the inventory's USAF fit and exclude modern Swiss radios. Remove linked rear throttles."
+          },
+          "P-10a": {
+            "action": "refine",
+            "source": "tub_canopy_pedals.build_tub_canopy_pedals, single-seat branch, 7 IDs",
+            "evidence": "01, 22, owner_04/13/26/27/30/32, P-10a Clamshell_Front and P-11 PilotCanopy_Balance",
+            "reuse": "Use the single shell, bow, compass bracket, sealed rails, clamshell, latch and pedals. Keep the E hinge origin [0,-300,-218] mm right/forward/up and direct +38 degree lever law as the comparison. Transfer the corrected compass direction at the E pivot [312,563.8,-53] mm.",
+            "risk": "No tandem balance law or second canopy. Close rear shelf and pressure boundary, fit the headrest and services to the moving lid, check sill seams and full pedal and knee clearance. Compare with P-12c and installed P-12e before acceptance."
+          },
+          "P-10b": {
+            "action": "replace locally",
+            "source": "b8_stick.build_b8_stick, pilot, 9 IDs",
+            "evidence": "07, owner_24–29, OTTO study, b8_hand, b8_port, 4.136 and 6.21",
+            "reuse": "Carry the approved boot, clamp, shaft and pivot [0,295,-720] mm with the corrected P-11c grip. Preserve pitch, roll, both trim axes, two-stage trigger, release, rocker, steering and cutoff.",
+            "risk": "The early hero grip predates the override. Preserve the pilot trigger semantics. Repeat fit at both limits against the E seat, legs and pedal adjustment."
+          },
+          "P-10c": {
+            "action": "preserve",
+            "source": "ejection_seat.build_improved_ejection_seat, E preset, 6 IDs",
+            "evidence": "11, 23, owner_31–35, headbox, seat_load, f2_headbox.py",
+            "reuse": "Retain the Improved asymmetric headbox, drogue fittings, U-shaped pan, hoses, restraint, paired handles, trigger interlocks, adjust and reel lock. Review shared buckle refinements at the E reference point [0,-40,-760] mm.",
+            "risk": "Use the E detail of Fig 1-70 for crown, coupling and piercers. An installed F headbox or early red Standard seat would mix variants. Check both ends of seat movement and the closed crown."
+          }
+        },
+        "behind_seat": "Remove the instructor, repeater, override and ejection hardware, interstation screen and rear-only control paths. Restore E service functions behind the sole seat. Dash-34 Fig 1-19 item 10 locates the selector there, and Dash-1 p. 1-83 places ATT & HDG POWER behind the headrest. Use rear_missile_select_sw and rear_att_hdg_power_sw as functional leads only. Confirm E service switch, breaker and IFF applicability, IDs and positions with Track A before issuing an E manifest.",
+        "acceptance": "One seat, one optical combiner, one finite scope, no rear-only references. Verify the applicable E list, moving canopy, rear shelf, bay and eye alignment, independent B05 and B06, then pair P-11s with P-12e at P-11d. The F pair is P-11c with P-13."
+      }
+    }
+  },
+  "limitations": [
+    "The audit accepts a record of findings. All production changes and validation remain with receiving slices. No new manifest or locked packet belongs to this row.",
+    "The original hood fails the continuous pilot scan. The instructor offset is provisional. No occupants, installed F nose, E flight view, exterior fit or final monitor preset proven.",
+    "Both early and current GLBs are existing sources. No Blender rebuild or early E import. The fresh check covers static UE editor import and presentation. P-UE1 diagnostics exercise limited scripted states only.",
+    "No live avionics, electrical or control simulation, packaged loader, sustained runtime performance, physical VR or training verdict. Fit and aperture uncertainties stay open."
+  ],
+  "recommendation": "Use the protected inventory and preserve known-good installations. Route B05 through TRACK_A.md and carry P-UE1's budget and monitor conflicts. Complete the separate P-12-audit prerequisite before technical changes. No pin, limit, control-function or hood changes."
+}
