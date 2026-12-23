@@ -1,0 +1,913 @@
+{
+  "01-Walkaround": {
+    "count": 1470,
+    "source": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "motion": "0f614c114559a12071e96992191370f6ae8ee1b44159e458c1a6bb7df4742d34",
+    "cuts": [
+      {
+        "shot": "On the apron",
+        "offset": 0,
+        "count": 120,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 60,
+        "peak_time": 2.0,
+        "mean_luma_change_percentiles": [
+          0.324,
+          0.365,
+          0.3872,
+          0.4249
+        ]
+      },
+      {
+        "shot": "Closed  /  5 m",
+        "offset": 120,
+        "count": 180,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 144,
+        "peak_time": 4.8,
+        "mean_luma_change_percentiles": [
+          0.7937,
+          1.708,
+          3.0056,
+          3.0555
+        ]
+      },
+      {
+        "shot": "Raised  /  5 m",
+        "offset": 300,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 334,
+        "peak_time": 11.133,
+        "mean_luma_change_percentiles": [
+          1.0209,
+          2.2805,
+          3.7102,
+          3.7801
+        ]
+      },
+      {
+        "shot": "Seat and coaming",
+        "offset": 450,
+        "count": 120,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 554,
+        "peak_time": 18.467,
+        "mean_luma_change_percentiles": [
+          2.9942,
+          3.2286,
+          3.4528,
+          3.4645
+        ]
+      },
+      {
+        "shot": "Sill  /  1.5 m",
+        "offset": 570,
+        "count": 90,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 574,
+        "peak_time": 19.133,
+        "mean_luma_change_percentiles": [
+          2.9751,
+          3.4082,
+          3.6344,
+          3.6438
+        ]
+      },
+      {
+        "shot": "Upper wing",
+        "offset": 660,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 751,
+        "peak_time": 25.033,
+        "mean_luma_change_percentiles": [
+          1.5117,
+          1.9346,
+          2.1073,
+          2.1226
+        ]
+      },
+      {
+        "shot": "Flaps and paint",
+        "offset": 810,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 924,
+        "peak_time": 30.8,
+        "mean_luma_change_percentiles": [
+          2.2005,
+          3.2599,
+          3.6264,
+          3.6562
+        ]
+      },
+      {
+        "shot": "Auxiliary inlet",
+        "offset": 960,
+        "count": 90,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1020,
+        "peak_time": 34.0,
+        "mean_luma_change_percentiles": [
+          1.3978,
+          2.1704,
+          2.4761,
+          2.501
+        ]
+      },
+      {
+        "shot": "Fin and rudder",
+        "offset": 1050,
+        "count": 120,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1057,
+        "peak_time": 35.233,
+        "mean_luma_change_percentiles": [
+          0.7332,
+          0.8735,
+          1.0758,
+          1.116
+        ]
+      },
+      {
+        "shot": "Raking light  /  5 m",
+        "offset": 1170,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1190,
+        "peak_time": 39.667,
+        "mean_luma_change_percentiles": [
+          0.4059,
+          0.8279,
+          1.186,
+          1.2457
+        ]
+      },
+      {
+        "shot": "J85 and aft skin",
+        "offset": 1320,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1387,
+        "peak_time": 46.233,
+        "mean_luma_change_percentiles": [
+          0.9049,
+          2.3369,
+          3.3873,
+          3.4153
+        ]
+      }
+    ]
+  },
+  "02-Mechanisms": {
+    "count": 1128,
+    "source": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "motion": "0f614c114559a12071e96992191370f6ae8ee1b44159e458c1a6bb7df4742d34",
+    "cuts": [
+      {
+        "shot": "Brakes",
+        "offset": 0,
+        "count": 153,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 151,
+        "peak_time": 5.033,
+        "mean_luma_change_percentiles": [
+          0.0908,
+          0.2124,
+          0.472,
+          0.7987
+        ]
+      },
+      {
+        "shot": "Inboard webs and rod",
+        "offset": 153,
+        "count": 153,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 305,
+        "peak_time": 10.167,
+        "mean_luma_change_percentiles": [
+          0.0838,
+          0.4812,
+          1.6302,
+          2.1505
+        ]
+      },
+      {
+        "shot": "Auxiliary intake",
+        "offset": 306,
+        "count": 180,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 485,
+        "peak_time": 16.167,
+        "mean_luma_change_percentiles": [
+          0.0912,
+          0.1184,
+          0.6555,
+          3.3923
+        ]
+      },
+      {
+        "shot": "Right intake",
+        "offset": 486,
+        "count": 231,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 684,
+        "peak_time": 22.8,
+        "mean_luma_change_percentiles": [
+          0.7081,
+          1.2738,
+          3.4317,
+          3.841
+        ]
+      },
+      {
+        "shot": "Chute",
+        "offset": 717,
+        "count": 220,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 755,
+        "peak_time": 25.167,
+        "mean_luma_change_percentiles": [
+          0.0905,
+          0.1174,
+          0.9279,
+          1.0569
+        ]
+      },
+      {
+        "shot": "Starter",
+        "offset": 937,
+        "count": 102,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1015,
+        "peak_time": 33.833,
+        "mean_luma_change_percentiles": [
+          0.0797,
+          0.288,
+          1.4928,
+          1.7563
+        ]
+      },
+      {
+        "shot": "Gas deflectors",
+        "offset": 1039,
+        "count": 89,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1059,
+        "peak_time": 35.3,
+        "mean_luma_change_percentiles": [
+          0.1003,
+          0.2301,
+          0.9312,
+          1.0784
+        ]
+      }
+    ],
+    "quarter_count": 1128,
+    "max_mean_luma_delta_quarter": 0.2541319444444444
+  },
+  "03-Gear-and-controls": {
+    "count": 1474,
+    "source": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "motion": "0f614c114559a12071e96992191370f6ae8ee1b44159e458c1a6bb7df4742d34",
+    "cuts": [
+      {
+        "shot": "Main gear up",
+        "offset": 0,
+        "count": 192,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 100,
+        "peak_time": 3.333,
+        "mean_luma_change_percentiles": [
+          0.0777,
+          0.2268,
+          0.8338,
+          0.9412
+        ]
+      },
+      {
+        "shot": "Main gear down",
+        "offset": 192,
+        "count": 194,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 300,
+        "peak_time": 10.0,
+        "mean_luma_change_percentiles": [
+          0.0955,
+          0.2569,
+          0.9533,
+          1.114
+        ]
+      },
+      {
+        "shot": "Nose gear up",
+        "offset": 386,
+        "count": 192,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 466,
+        "peak_time": 15.533,
+        "mean_luma_change_percentiles": [
+          0.1293,
+          0.3523,
+          1.2966,
+          1.3244
+        ]
+      },
+      {
+        "shot": "Nose gear down",
+        "offset": 578,
+        "count": 194,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 681,
+        "peak_time": 22.7,
+        "mean_luma_change_percentiles": [
+          0.1332,
+          0.4045,
+          1.5417,
+          1.5713
+        ]
+      },
+      {
+        "shot": "Tail",
+        "offset": 772,
+        "count": 180,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 852,
+        "peak_time": 28.4,
+        "mean_luma_change_percentiles": [
+          0.1441,
+          0.1937,
+          0.2637,
+          0.3357
+        ]
+      },
+      {
+        "shot": "Flaps and ailerons",
+        "offset": 952,
+        "count": 283,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1052,
+        "peak_time": 35.067,
+        "mean_luma_change_percentiles": [
+          0.1352,
+          0.1479,
+          0.1951,
+          0.2426
+        ]
+      },
+      {
+        "shot": "Hook",
+        "offset": 1235,
+        "count": 239,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1278,
+        "peak_time": 42.6,
+        "mean_luma_change_percentiles": [
+          0.1141,
+          0.2575,
+          1.3525,
+          2.1651
+        ]
+      }
+    ],
+    "quarter_count": 1474,
+    "max_mean_luma_delta_quarter": 0.24473958333333334
+  },
+  "04-Canopy-and-lights": {
+    "count": 986,
+    "source": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "motion": "0f614c114559a12071e96992191370f6ae8ee1b44159e458c1a6bb7df4742d34",
+    "cuts": [
+      {
+        "shot": "Right bow  /  2.45 m",
+        "offset": 0,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 139,
+        "peak_time": 4.633,
+        "mean_luma_change_percentiles": [
+          0.112,
+          2.0859,
+          2.5755,
+          3.0702
+        ]
+      },
+      {
+        "shot": "Fixed frame  /  internal",
+        "offset": 150,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 290,
+        "peak_time": 9.667,
+        "mean_luma_change_percentiles": [
+          0.129,
+          0.141,
+          4.169,
+          4.8928
+        ]
+      },
+      {
+        "shot": "Left bow  /  internal",
+        "offset": 300,
+        "count": 150,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 440,
+        "peak_time": 14.667,
+        "mean_luma_change_percentiles": [
+          0.1341,
+          0.1457,
+          4.1059,
+          5.0512
+        ]
+      },
+      {
+        "shot": "Incidence  /  1.5 m",
+        "offset": 450,
+        "count": 137,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 519,
+        "peak_time": 17.3,
+        "mean_luma_change_percentiles": [
+          0.1394,
+          0.2338,
+          0.4174,
+          0.491
+        ]
+      },
+      {
+        "shot": "Position  /  port",
+        "offset": 587,
+        "count": 90,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 669,
+        "peak_time": 22.3,
+        "mean_luma_change_percentiles": [
+          0.1343,
+          0.1434,
+          5.9095,
+          6.3051
+        ]
+      },
+      {
+        "shot": "Position  /  starboard",
+        "offset": 677,
+        "count": 90,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 759,
+        "peak_time": 25.3,
+        "mean_luma_change_percentiles": [
+          0.1138,
+          0.1313,
+          4.467,
+          4.9427
+        ]
+      },
+      {
+        "shot": "Dusk  /  17.5 m",
+        "offset": 767,
+        "count": 120,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 877,
+        "peak_time": 29.233,
+        "mean_luma_change_percentiles": [
+          0.6881,
+          0.7669,
+          1.0135,
+          1.0301
+        ]
+      },
+      {
+        "shot": "Landing to taxi  /  port",
+        "offset": 887,
+        "count": 99,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 923,
+        "peak_time": 30.767,
+        "mean_luma_change_percentiles": [
+          0.1409,
+          0.432,
+          0.8774,
+          1.2535
+        ]
+      }
+    ],
+    "quarter_count": 986,
+    "max_mean_luma_delta_quarter": 0.23980902777777777
+  },
+  "05-Intake-passes": {
+    "count": 900,
+    "source": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "motion": "0f614c114559a12071e96992191370f6ae8ee1b44159e458c1a6bb7df4742d34",
+    "cuts": [
+      {
+        "shot": "Inlet  /  port  /  1.5 m  /  sky + apron",
+        "offset": 0,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 20,
+        "peak_time": 0.667,
+        "mean_luma_change_percentiles": [
+          1.3157,
+          1.6313,
+          2.2627,
+          2.3023
+        ]
+      },
+      {
+        "shot": "Inlet  /  starboard  /  1.5 m  /  sky + apron",
+        "offset": 75,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 95,
+        "peak_time": 3.167,
+        "mean_luma_change_percentiles": [
+          1.251,
+          1.7026,
+          2.4059,
+          2.4529
+        ]
+      },
+      {
+        "shot": "Inlet  /  port  /  1.5 m  /  fill",
+        "offset": 150,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 170,
+        "peak_time": 5.667,
+        "mean_luma_change_percentiles": [
+          1.3365,
+          1.6703,
+          2.4263,
+          2.4678
+        ]
+      },
+      {
+        "shot": "Inlet  /  starboard  /  1.5 m  /  fill",
+        "offset": 225,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 245,
+        "peak_time": 8.167,
+        "mean_luma_change_percentiles": [
+          1.2168,
+          1.607,
+          2.2708,
+          2.3255
+        ]
+      },
+      {
+        "shot": "Inlet  /  port  /  3 m  /  sky + apron",
+        "offset": 300,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 301,
+        "peak_time": 10.033,
+        "mean_luma_change_percentiles": [
+          1.1316,
+          2.2888,
+          4.6185,
+          4.723
+        ]
+      },
+      {
+        "shot": "Inlet  /  starboard  /  3 m  /  sky + apron",
+        "offset": 375,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 387,
+        "peak_time": 12.9,
+        "mean_luma_change_percentiles": [
+          1.0718,
+          2.3504,
+          4.4098,
+          4.6183
+        ]
+      },
+      {
+        "shot": "Inlet  /  port  /  3 m  /  fill",
+        "offset": 450,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 459,
+        "peak_time": 15.3,
+        "mean_luma_change_percentiles": [
+          1.1571,
+          2.3342,
+          4.796,
+          4.8762
+        ]
+      },
+      {
+        "shot": "Inlet  /  starboard  /  3 m  /  fill",
+        "offset": 525,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 537,
+        "peak_time": 17.9,
+        "mean_luma_change_percentiles": [
+          1.072,
+          2.2757,
+          4.1815,
+          4.3754
+        ]
+      },
+      {
+        "shot": "Inlet  /  port  /  5 m  /  sky + apron",
+        "offset": 600,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 602,
+        "peak_time": 20.067,
+        "mean_luma_change_percentiles": [
+          1.3174,
+          3.6366,
+          12.4509,
+          15.0552
+        ]
+      },
+      {
+        "shot": "Inlet  /  starboard  /  5 m  /  sky + apron",
+        "offset": 675,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 680,
+        "peak_time": 22.667,
+        "mean_luma_change_percentiles": [
+          1.2055,
+          3.8637,
+          11.1466,
+          11.7265
+        ]
+      },
+      {
+        "shot": "Inlet  /  port  /  5 m  /  fill",
+        "offset": 750,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 752,
+        "peak_time": 25.067,
+        "mean_luma_change_percentiles": [
+          1.3495,
+          3.7349,
+          12.5394,
+          15.1947
+        ]
+      },
+      {
+        "shot": "Inlet  /  starboard  /  5 m  /  fill",
+        "offset": 825,
+        "count": 75,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 830,
+        "peak_time": 27.667,
+        "mean_luma_change_percentiles": [
+          1.2182,
+          3.7368,
+          10.1766,
+          10.6964
+        ]
+      }
+    ],
+    "quarter_count": 900,
+    "max_mean_luma_delta_quarter": 0.28447916666666667
+  },
+  "06-Compressor": {
+    "count": 486,
+    "source": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "motion": "0f614c114559a12071e96992191370f6ae8ee1b44159e458c1a6bb7df4742d34",
+    "cuts": [
+      {
+        "shot": "Compressor L",
+        "offset": 0,
+        "count": 243,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 198,
+        "peak_time": 6.6,
+        "mean_luma_change_percentiles": [
+          0.0905,
+          0.2532,
+          3.037,
+          3.7538
+        ]
+      },
+      {
+        "shot": "Compressor R",
+        "offset": 243,
+        "count": 243,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 441,
+        "peak_time": 14.7,
+        "mean_luma_change_percentiles": [
+          0.0957,
+          0.2556,
+          2.7537,
+          3.1269
+        ]
+      }
+    ],
+    "quarter_count": 486,
+    "max_mean_luma_delta_quarter": 0.23979166666666665
+  },
+  "07-Turn": {
+    "count": 1440,
+    "source": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "motion": "7ca490f4ae602ea677dd72ce9316e84ca5f406d3ca37d3bae441d32b8e8fb50e",
+    "cuts": [
+      {
+        "shot": "Ground roll",
+        "offset": 0,
+        "count": 480,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 360,
+        "peak_time": 12.0,
+        "mean_luma_change_percentiles": [
+          0.1324,
+          0.2591,
+          0.2863,
+          0.3521
+        ]
+      },
+      {
+        "shot": "Steering",
+        "offset": 480,
+        "count": 480,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 629,
+        "peak_time": 20.967,
+        "mean_luma_change_percentiles": [
+          0.1229,
+          0.4025,
+          0.5018,
+          0.8313
+        ]
+      },
+      {
+        "shot": "Main wheels",
+        "offset": 960,
+        "count": 480,
+        "step_range": [
+          0.033333,
+          0.033333
+        ],
+        "peak_frame": 1340,
+        "peak_time": 44.667,
+        "mean_luma_change_percentiles": [
+          0.0834,
+          0.3164,
+          0.4572,
+          0.5939
+        ]
+      }
+    ],
+    "quarter_count": 1440,
+    "max_mean_luma_delta_quarter": 0.23057291666666666
+  }
+}

@@ -1,0 +1,1207 @@
+{
+  "version": "v8",
+  "base": "c76a39514dd07cec9d4c57ab01034ea645aa944b",
+  "branch": "proto/p-12d",
+  "limits": "High-detail source. Blender 5.3.1 and UE 5.9 editor. Fresh Creative Director decision pending.",
+  "original": {
+    "sha256": "1a05870324022377104930f4d246173ba90fcde0e574b82933c305df29a77fd7",
+    "file_count": 58,
+    "manifest": "71261e37f5e62fd1d8fb0c4fc3136e823f87cac65f384ada3079fa17ddb7520c",
+    "archive": "a19f7bc39f29e3c947d0310ec57d03f4369d2f5db68d12fb25de8e725d0b0e1f"
+  },
+  "inspection": "c96d1d1a2c12d78f5ba6ad0efa419e534b019a4a6d5f4659f0c493b4663ca1ea",
+  "airframe": "9339ddce99952f953c39c0d929df35eb96a96b639705ed290c1a2bbc5080f11c",
+  "delivery": {
+    "F-5E-1986-Whole-Aircraft-v8.glb": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+    "F-5E-1986-Exterior-Motion-v8.glb": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+    "F-5E-1986-Ground-Turn-v8.glb": "016e1734de1da122f09d05321a636ae1b0fc7044cd672b1e7fd62c1035323f4d"
+  },
+  "captured": {
+    "Before": 982,
+    "After": 1074,
+    "Sequences": 32,
+    "Comparisons": 42
+  },
+  "films": {
+    "locked": 23282,
+    "decoded": 142,
+    "detail_checks": 12,
+    "seconds": 3110,
+    "sampled": 363400,
+    "flagged_frames": 203,
+    "groups": 15,
+    "same_endpoint": 87,
+    "previous_frame": 118,
+    "retest": {
+      "extra_renders": 1992,
+      "extra_fixed": 408,
+      "extra_pairs": 102,
+      "rim": 8
+    }
+  },
+  "hook_requests": {
+    "record": "ae84e8a329d813bfa5e3c0d042aaa9ed8fe396d4de63c268f4aa73c94fec1a99",
+    "samples": 7748,
+    "admitted": 2,
+    "refused": 6
+  },
+  "roles": {
+    "whole": "07fcc18b7",
+    "aircraft": "0e1491e50",
+    "panel": "f8d3bd9d9",
+    "imported": "b40f61187",
+    "checker": "08733cbd2",
+    "ground": "57761dce3",
+    "primary": "d5edf1cc6",
+    "stock_v7": "66c514478",
+    "glass_v7": "876c2708f",
+    "light_control": "06846b128",
+    "four_views": "09a780610",
+    "playback": "e350f5ed1",
+    "load_test": "feb2e5b95",
+    "prior_motion": "7c7553f3e",
+    "prior_stills": "1f6763820",
+    "tyre_replay_stills": "f6d09a7a7",
+    "glazing_study": "a61b992bf",
+    "bow_study": "66fc3b9fd",
+    "surface_light": "8842ce59c",
+    "timing_retest": "26be6abbb"
+  },
+  "paired_v7": [
+    "68f64365b",
+    "549c36a8c",
+    "f2a01958f",
+    "1f2b47daf",
+    "f822cee4d",
+    "515d6acd4",
+    "0001c6949",
+    "1b2a93337",
+    "3264a45b4",
+    "69e25b483",
+    "72515b6fe",
+    "61444fad7"
+  ],
+  "jobs": {
+    "0001c6949": {
+      "case": "previous",
+      "groups": [
+        "additional"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 60,
+      "carcasses": null,
+      "result_sha256": "113af2a328dc762ceca32e5d04bb460a9ce79a066815a517ca163fd0e36e22ca",
+      "command": "python -B editor.py previous additional"
+    },
+    "06846b128": {
+      "case": "v8",
+      "groups": [
+        "full_buffers",
+        "readback",
+        "lip",
+        "shade",
+        "fittings",
+        "aft_light",
+        "lamps",
+        "ports",
+        "arrest",
+        "roots",
+        "revisit",
+        "reflection",
+        "apron",
+        "register",
+        "compare",
+        "station",
+        "study",
+        "glass",
+        "dolly",
+        "aerial",
+        "paint",
+        "mouth",
+        "sectors",
+        "travel",
+        "route",
+        "stance",
+        "trucks",
+        "swing",
+        "rubber",
+        "wells",
+        "chute",
+        "ends",
+        "jet",
+        "checks",
+        "surface_test",
+        "supplement",
+        "additional",
+        "identity",
+        "lamp_shell"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "b8aae4617bb8f8873323cb50d0b4e0b2f55e84d18e85f0a21d12b7a8e1ae5ada",
+      "motion": "33222632a9bdeb0cf6809bc8132fc09aa9bb22873259423f23f9c323e6ff3f1e",
+      "views": 990,
+      "carcasses": null,
+      "result_sha256": "d65348d8dabccbd949c1d73201f7bfbb21d5494b9e6b3d0210c7e6bfc01a802c",
+      "command": "python -B editor.py v8 full_buffers readback lip shade fittings aft_light lamps ports arrest roots revisit reflection apron register compare station study glass dolly aerial paint mouth sectors travel route stance trucks swing rubber wells chute ends jet checks surface_test supplement additional identity lamp_shell"
+    },
+    "07fcc18b7": {
+      "case": "v8",
+      "groups": [
+        "full_buffers",
+        "readback",
+        "lip",
+        "shade",
+        "fittings",
+        "aft_light",
+        "lamps",
+        "ports",
+        "arrest",
+        "roots",
+        "revisit",
+        "reflection",
+        "apron",
+        "register",
+        "compare",
+        "station",
+        "study",
+        "glass",
+        "dolly",
+        "aerial",
+        "paint",
+        "mouth",
+        "sectors",
+        "travel",
+        "route",
+        "stance",
+        "trucks",
+        "swing",
+        "rubber",
+        "wells",
+        "chute",
+        "ends",
+        "jet",
+        "checks",
+        "surface_test",
+        "supplement",
+        "additional",
+        "identity",
+        "lamp_shell",
+        "lamp_sequence",
+        "lamp_detail",
+        "return_test"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "c96d1d1a2c12d78f5ba6ad0efa419e534b019a4a6d5f4659f0c493b4663ca1ea",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 1075,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 256,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_256_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 112
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 222,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_222_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 115
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 239,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_239_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 122
+        }
+      },
+      "result_sha256": "d3ac1100328e88b31a73d795f9e2ae2a7720cadd90e377925e717fa1823021eb",
+      "command": "python -B timed_editor.py v8 full_buffers readback lip shade fittings aft_light lamps ports arrest roots revisit reflection apron register compare station study glass dolly aerial paint mouth sectors travel route stance trucks swing rubber wells chute ends jet checks surface_test supplement additional identity lamp_shell lamp_sequence lamp_detail return_test"
+    },
+    "08733cbd2": {
+      "case": "grid",
+      "groups": [
+        "charts"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "c96d1d1a2c12d78f5ba6ad0efa419e534b019a4a6d5f4659f0c493b4663ca1ea",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 45,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 256,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_256_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 222,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_222_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 239,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_239_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3
+        }
+      },
+      "result_sha256": "8dfa7c36018ee56a262212b54498bafba25d3f10b95a1f0b048000dbb479febd",
+      "command": "python -B timed_editor.py grid charts"
+    },
+    "09a780610": {
+      "case": "v8",
+      "groups": [
+        "quad0",
+        "quad1",
+        "quad2",
+        "quad3"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 93,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 222
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 227
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 227
+        }
+      },
+      "result_sha256": "bd9b1c318982c4f67d9fc4929864c81815dd0f18169c44ba617574b76544523a",
+      "command": "python -B timed_editor.py v8 quad0 quad1 quad2 quad3"
+    },
+    "0e1491e50": {
+      "case": "v8",
+      "groups": [
+        "aircraft",
+        "return_test",
+        "lamp_sequence",
+        "lamp_detail"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 94,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 7
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 9
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 12
+        }
+      },
+      "result_sha256": "b02bbadb1e2aede6f8a4feb4585efe021e8d66510491f42055b7aa8f664e5e95",
+      "command": "python -B timed_editor.py v8 aircraft return_test lamp_sequence lamp_detail"
+    },
+    "1b2a93337": {
+      "case": "previous",
+      "groups": [
+        "identity"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 17,
+      "carcasses": null,
+      "result_sha256": "5251fde8ec80e92fee9d715723d89ab598917aac36aa7cf358ea1be77438b482",
+      "command": "python -B editor.py previous identity"
+    },
+    "1f2b47daf": {
+      "case": "previous",
+      "groups": [
+        "revisit",
+        "reflection",
+        "swing",
+        "rubber",
+        "lamps"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 122,
+      "carcasses": null,
+      "result_sha256": "23c4d3a89635a7276ac245b428b08cb6426a3baffa525c512719013e13f02403",
+      "command": "python -B editor.py previous revisit reflection swing rubber lamps"
+    },
+    "1f6763820": {
+      "case": "v8",
+      "groups": [
+        "full_buffers",
+        "readback",
+        "lip",
+        "shade",
+        "fittings",
+        "aft_light",
+        "lamps",
+        "ports",
+        "arrest",
+        "roots",
+        "revisit",
+        "reflection",
+        "apron",
+        "register",
+        "compare",
+        "station",
+        "study",
+        "glass",
+        "dolly",
+        "aerial",
+        "paint",
+        "mouth",
+        "sectors",
+        "travel",
+        "route",
+        "stance",
+        "trucks",
+        "swing",
+        "rubber",
+        "wells",
+        "chute",
+        "ends",
+        "jet",
+        "checks",
+        "surface_test",
+        "supplement",
+        "additional",
+        "identity",
+        "lamp_shell",
+        "lamp_sequence",
+        "lamp_detail",
+        "return_test"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "c96d1d1a2c12d78f5ba6ad0efa419e534b019a4a6d5f4659f0c493b4663ca1ea",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 1075,
+      "carcasses": null,
+      "result_sha256": "3655ec803ad4d61f435b83b36fb47287e42eb329cb4801a72608d695754823c5",
+      "command": "python -B editor.py v8 full_buffers readback lip shade fittings aft_light lamps ports arrest roots revisit reflection apron register compare station study glass dolly aerial paint mouth sectors travel route stance trucks swing rubber wells chute ends jet checks surface_test supplement additional identity lamp_shell lamp_sequence lamp_detail return_test"
+    },
+    "26be6abbb": {
+      "case": "v8",
+      "groups": [
+        "aircraft",
+        "timing",
+        "timing_detail"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 21,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 183
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 183
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 183
+        }
+      },
+      "result_sha256": "d326cf9bd97007e071c99d5677c7325837cc2bb0b51642c5d1bb4c68520ece88",
+      "command": "python -B timed_editor.py v8 aircraft timing timing_detail"
+    },
+    "3264a45b4": {
+      "case": "previous",
+      "groups": [
+        "lamp_shell"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 40,
+      "carcasses": null,
+      "result_sha256": "d66be9e15439b8e56a9debc3bdfc5f6d7579faed66bce35155f539c5d6760dd2",
+      "command": "python -B editor.py previous lamp_shell"
+    },
+    "515d6acd4": {
+      "case": "previous",
+      "groups": [
+        "supplement",
+        "fittings",
+        "trucks"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 46,
+      "carcasses": null,
+      "result_sha256": "ebf22565b778a6b4de0d68df798d8b951f62147cc79abd0a39b5b440b04a9c91",
+      "command": "python -B editor.py previous supplement fittings trucks"
+    },
+    "549c36a8c": {
+      "case": "previous",
+      "groups": [
+        "compare",
+        "aerial",
+        "paint",
+        "checks"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 109,
+      "carcasses": null,
+      "result_sha256": "68290ac0e79584759cd33d63af8754021045efff0ddf77607df87a646b4bf952",
+      "command": "python -B editor.py previous compare aerial paint checks"
+    },
+    "57761dce3": {
+      "case": "taxi",
+      "groups": [
+        "apron_test",
+        "readback",
+        "turn",
+        "turn_run",
+        "turn_slow"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "016e1734de1da122f09d05321a636ae1b0fc7044cd672b1e7fd62c1035323f4d",
+      "views": 44,
+      "carcasses": null,
+      "result_sha256": "ded0f15ba6648a6a915cb4d468051378e93e04dbfa269ab4d52556b7a04e1188",
+      "command": "python -B editor.py taxi apron_test readback turn turn_run turn_slow"
+    },
+    "61444fad7": {
+      "case": "previous",
+      "groups": [
+        "return_test"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 43,
+      "carcasses": null,
+      "result_sha256": "56768f74d4290be0f0fa77a32461db1354a5dfc54c9fb5188979d4cc3f4ce6a2",
+      "command": "python -B editor.py previous return_test"
+    },
+    "66c514478": {
+      "case": "baseline",
+      "groups": [
+        "compare",
+        "glass"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "1a05870324022377104930f4d246173ba90fcde0e574b82933c305df29a77fd7",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 28,
+      "carcasses": null,
+      "result_sha256": "f794e08c0a7f3eadbaead68ec73a9bdd89ab0b828ab028612abde3ec3f35601f",
+      "command": "python -B editor.py baseline compare glass"
+    },
+    "66fc3b9fd": {
+      "case": "v8",
+      "groups": [
+        "aircraft",
+        "lip_probe"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 199,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        }
+      },
+      "result_sha256": "eddf95d5664ac3048f075f493e0ec3e90e0bec9c4c060742ade17c29c6cab7af",
+      "command": "python -B glazing_study.py v8 aircraft lip_probe"
+    },
+    "68f64365b": {
+      "case": "previous",
+      "groups": [
+        "station",
+        "compare",
+        "study",
+        "dolly",
+        "glass",
+        "aerial",
+        "paint",
+        "legs",
+        "wells",
+        "ports",
+        "arrest",
+        "ends",
+        "mouth",
+        "jet",
+        "sectors",
+        "chute",
+        "travel",
+        "stance",
+        "route"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 431,
+      "carcasses": null,
+      "result_sha256": "b973f20089cfd6b8e98718af1a3967a2d6caed463d45a33c6013d72e770ba25a",
+      "command": "python -B editor.py previous station compare study dolly glass aerial paint legs wells ports arrest ends mouth jet sectors chute travel stance route"
+    },
+    "69e25b483": {
+      "case": "previous",
+      "groups": [
+        "lamp_sequence"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 28,
+      "carcasses": null,
+      "result_sha256": "ba4216b87f3bbc9d0f95332484c7d5997fe9e599f6863b333af9dc39a983cbec",
+      "command": "python -B editor.py previous lamp_sequence"
+    },
+    "72515b6fe": {
+      "case": "previous",
+      "groups": [
+        "lamp_detail"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 8,
+      "carcasses": null,
+      "result_sha256": "4d8bc935248c935259fc46aa03260783bf0a9d03d6a8b9f35dd2dd92a83a7fb1",
+      "command": "python -B editor.py previous lamp_detail"
+    },
+    "7c7553f3e": {
+      "case": "v8",
+      "groups": [
+        "walk",
+        "film",
+        "details",
+        "surface"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 68,
+      "carcasses": null,
+      "result_sha256": "3889cab9456b1cb702f8252fe45b0c384233128a1f3515d31ed06238c00eb03f",
+      "command": "python -B editor.py v8 walk film details surface"
+    },
+    "876c2708f": {
+      "case": "optics",
+      "groups": [
+        "glass",
+        "compare"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "1a05870324022377104930f4d246173ba90fcde0e574b82933c305df29a77fd7",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 28,
+      "carcasses": null,
+      "result_sha256": "a4a1d4d3cb19cb898411bfd2e6c552d12fd7b3160a905cf37223d3dac757fbfd",
+      "command": "python -B timed_editor.py optics glass compare"
+    },
+    "8842ce59c": {
+      "case": "v8",
+      "groups": [
+        "aircraft",
+        "edge_probe"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 42,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3
+        }
+      },
+      "result_sha256": "05f5098fa7af4394396aac6662b865b51d327775293318e1fe3b7316200c9605",
+      "command": "python -B glazing_study.py v8 aircraft edge_probe"
+    },
+    "a61b992bf": {
+      "case": "v8",
+      "groups": [
+        "aircraft",
+        "window_probe",
+        "rear_reference"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 229,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        }
+      },
+      "result_sha256": "5d819fc700300a9b766bf4ea272f84b4e6565afaaacb1f8f05419e6dfe3e9b83",
+      "command": "python -B glazing_study.py v8 aircraft window_probe rear_reference"
+    },
+    "b40f61187": {
+      "case": "stock",
+      "groups": [
+        "compare",
+        "glass"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "c96d1d1a2c12d78f5ba6ad0efa419e534b019a4a6d5f4659f0c493b4663ca1ea",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 28,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 256,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_256_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 0
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 222,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_222_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 0
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 239,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_239_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 0
+        }
+      },
+      "result_sha256": "a51457543f02f30963aa94483f1d8e3a768d872d3b8d8d8a4812e71c9581ab54",
+      "command": "python -B timed_editor.py stock compare glass"
+    },
+    "d5edf1cc6": {
+      "case": "v8",
+      "groups": [
+        "walk",
+        "film",
+        "details",
+        "surface"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 68,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 121
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 151
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 130
+        }
+      },
+      "result_sha256": "8c13f0fc3a30e7b35406cfff1d2e09279135fb13ab2ed7cff2d8c51028cbd9bf",
+      "command": "python -B timed_editor.py v8 walk film details surface"
+    },
+    "e350f5ed1": {
+      "case": "v8",
+      "groups": [
+        "run",
+        "slow",
+        "run_angles",
+        "slow_angles"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 249,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3875
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3936
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 3920
+        }
+      },
+      "result_sha256": "9a3e168c00c3ffbf7ae27517073cb6ef5d43fb7e7cdcd5be5c8b193e47da39b1",
+      "command": "python -B timed_editor.py v8 run slow run_angles slow_angles"
+    },
+    "f2a01958f": {
+      "case": "previous",
+      "groups": [
+        "apron",
+        "roots",
+        "reflection"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 51,
+      "carcasses": null,
+      "result_sha256": "dc0f7fd86af964e04d7a80a9885a1aae5fb11c11482cf83f597a8764a6886512",
+      "command": "python -B editor.py previous apron roots reflection"
+    },
+    "f6d09a7a7": {
+      "case": "v8",
+      "groups": [
+        "full_buffers",
+        "readback",
+        "lip",
+        "shade",
+        "fittings",
+        "aft_light",
+        "lamps",
+        "ports",
+        "arrest",
+        "roots",
+        "revisit",
+        "reflection",
+        "apron",
+        "register",
+        "compare",
+        "station",
+        "study",
+        "glass",
+        "dolly",
+        "aerial",
+        "paint",
+        "mouth",
+        "sectors",
+        "travel",
+        "route",
+        "stance",
+        "trucks",
+        "swing",
+        "rubber",
+        "wells",
+        "chute",
+        "ends",
+        "jet",
+        "checks",
+        "surface_test",
+        "supplement",
+        "additional",
+        "identity",
+        "lamp_shell",
+        "lamp_sequence",
+        "lamp_detail",
+        "return_test"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "c96d1d1a2c12d78f5ba6ad0efa419e534b019a4a6d5f4659f0c493b4663ca1ea",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 1075,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 256,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_256_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 112
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 222,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_222_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 115
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 239,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_239_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 122
+        }
+      },
+      "result_sha256": "e406c89a827b568b268a4d559329410f3d03455e3829eea20c03fa7a1521709e",
+      "command": "python -B timed_editor.py v8 full_buffers readback lip shade fittings aft_light lamps ports arrest roots revisit reflection apron register compare station study glass dolly aerial paint mouth sectors travel route stance trucks swing rubber wells chute ends jet checks surface_test supplement additional identity lamp_shell lamp_sequence lamp_detail return_test"
+    },
+    "f822cee4d": {
+      "case": "previous",
+      "groups": [
+        "register",
+        "shade",
+        "lip",
+        "aft_light",
+        "arrest",
+        "surface_test",
+        "route"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "7e15684b97171d4bc9f01846e5b81f026ed35ce6bd22c3a70653d89d3d900e0f",
+      "motion": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+      "views": 180,
+      "carcasses": null,
+      "result_sha256": "21ae1edadcf0b38f906928706bf5e2194a4c43c644f8f5af4b979a342520990a",
+      "command": "python -B editor.py previous register shade lip aft_light arrest surface_test route"
+    },
+    "f8d3bd9d9": {
+      "case": "reference",
+      "groups": [
+        "compare",
+        "revisit",
+        "supplement"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "c96d1d1a2c12d78f5ba6ad0efa419e534b019a4a6d5f4659f0c493b4663ca1ea",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 38,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 256,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_256_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 222,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_222_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 239,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F5E_mesh_239_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 2
+        }
+      },
+      "result_sha256": "620d845374f45bcefb8f8194a5b4f344b329f657254ff09255f80b68c413b484",
+      "command": "python -B timed_editor.py reference compare revisit supplement"
+    },
+    "feb2e5b95": {
+      "case": "v8",
+      "groups": [
+        "aircraft",
+        "readback",
+        "footprint",
+        "trial"
+      ],
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "assembly": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844",
+      "motion": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+      "views": 72,
+      "carcasses": {
+        "Carcass_Nose": {
+          "asset": "Carcass_Nose",
+          "mesh": 254,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_254_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 49
+        },
+        "Carcass_Main_L": {
+          "asset": "Carcass_Main_L",
+          "mesh": 220,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_220_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 50
+        },
+        "Carcass_Main_R": {
+          "asset": "Carcass_Main_R",
+          "mesh": 237,
+          "index": 0,
+          "gltf": "Airborne",
+          "target": "F-5E-1986-Whole-Aircraft-v8_mesh_237_0_MorphTarget",
+          "lods": [
+            0
+          ],
+          "updates": 36
+        }
+      },
+      "result_sha256": "c95ed258c909a3584938650f995dc05e9d24e9c283daf2e144aca263ad63ee37",
+      "command": "python -B timed_editor.py v8 aircraft readback footprint trial"
+    }
+  }
+}

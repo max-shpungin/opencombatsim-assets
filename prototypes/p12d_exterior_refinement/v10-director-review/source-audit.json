@@ -1,0 +1,337 @@
+{
+  "sha256": {
+    "F-5E-1986-Exterior-Motion-v10.glb": "0f614c114559a12071e96992191370f6ae8ee1b44159e458c1a6bb7df4742d34",
+    "F-5E-1986-Ground-Turn-v10.glb": "7ca490f4ae602ea677dd72ce9316e84ca5f406d3ca37d3bae441d32b8e8fb50e",
+    "F-5E-1986-Whole-Aircraft-v10.glb": "00cfd15685e334008ab4fd356838734c22dbd610ed4244f476bac9e1e843039a",
+    "F-5E-1986-Exterior-Motion-v9.glb": "d9ee4cace5c015e6e425853a9439d05e291741cb8b32018045182e45647fe91e",
+    "F-5E-1986-Ground-Turn-v9.glb": "0b1a88092e32817384ac5b2124b857ed11f7dbab6f6771662009313578dcb793",
+    "F-5E-1986-Whole-Aircraft-v9.glb": "e53d495c40bea667fa951b0b78508c7fd9a9ed89fb8da22f82ee13efb760b4f0",
+    "F-5E-1986-Exterior-Motion-v8.glb": "5aa577c3f37617a073a25cb752a6ec90ca8dccfcab07be1abfbdc69cc7f691b4",
+    "F-5E-1986-Ground-Turn-v8.glb": "016e1734de1da122f09d05321a636ae1b0fc7044cd672b1e7fd62c1035323f4d",
+    "F-5E-1986-Whole-Aircraft-v8.glb": "a7a8640f679edad334ecdc3b6c2bc0013a6afba0c364ddf7caad16856b32d844"
+  },
+  "F-5E-1986-Exterior-Motion-v8.glb": {
+    "channel_count": 329,
+    "unequal_vs_v10": []
+  },
+  "F-5E-1986-Ground-Turn-v8.glb": {
+    "channel_count": 8,
+    "unequal_vs_v10": []
+  },
+  "F-5E-1986-Exterior-Motion-v9.glb": {
+    "channel_count": 329,
+    "unequal_vs_v10": []
+  },
+  "F-5E-1986-Ground-Turn-v9.glb": {
+    "channel_count": 8,
+    "unequal_vs_v10": []
+  },
+  "changed_rest_or_children_v9": [
+    "Aux_L_1",
+    "Aux_L_2",
+    "Aux_L_3",
+    "Aux_L_4",
+    "Aux_L_5",
+    "Aux_L_6",
+    "Aux_L_7",
+    "Aux_R_1",
+    "Aux_R_2",
+    "Aux_R_3",
+    "Aux_R_4",
+    "Aux_R_5",
+    "Aux_R_6",
+    "Aux_R_7"
+  ],
+  "turn": {
+    "keys": 961,
+    "steer_degrees": [
+      -15.5,
+      21.5
+    ],
+    "highest_yaw_deg": 44.043,
+    "Nose": {
+      "hub_path_m": 25.70672,
+      "revolutions": 19.95781,
+      "peak_longitudinal_error_mm_per_key": 0.00191,
+      "peak_sideways_mm_per_key": 0.00151
+    },
+    "Main_L": {
+      "hub_path_m": 23.93892,
+      "revolutions": 13.13792,
+      "peak_longitudinal_error_mm_per_key": 0.00184,
+      "peak_sideways_mm_per_key": 0.00151
+    },
+    "Main_R": {
+      "hub_path_m": 25.72983,
+      "revolutions": 14.12079,
+      "peak_longitudinal_error_mm_per_key": 0.00186,
+      "peak_sideways_mm_per_key": 0.00151
+    }
+  },
+  "Transfers_changed_alpha_pixels": 0,
+  "Numbers_changed_alpha_pixels": 0,
+  "native_normals": {
+    "port upper": [
+      252,
+      0
+    ],
+    "starboard upper": [
+      209,
+      0
+    ],
+    "lower": [
+      115,
+      0
+    ],
+    "aft": [
+      147,
+      0
+    ],
+    "aft right": [
+      147,
+      0
+    ],
+    "fin": [
+      42,
+      0
+    ]
+  },
+  "angles_deg": {
+    "Canopy.rotation": [
+      0.0,
+      0.0,
+      38.0,
+      0.0
+    ],
+    "LandingGear_Nose.rotation": [
+      0.0,
+      0.0,
+      94.0,
+      0.0
+    ],
+    "LandingGear_Main_L.rotation": [
+      0.0,
+      0.0,
+      107.0,
+      0.0
+    ],
+    "LandingGear_Main_R.rotation": [
+      0.0,
+      -107.0,
+      0.0,
+      0.0
+    ],
+    "Hook_arm.rotation": [
+      0.0,
+      0.0,
+      36.644,
+      0.0
+    ],
+    "Chute_Lid.rotation": [
+      0.0,
+      -81.0,
+      0.0,
+      0.0
+    ],
+    "SpeedBrake_L.rotation": [
+      0.0,
+      0.0,
+      45.0,
+      0.0
+    ],
+    "Aux_L_0.rotation": [
+      0.0,
+      -32.0,
+      0.0,
+      0.0
+    ],
+    "J85_Feather_L_00.rotation": [
+      0.0,
+      -7.5,
+      0.0,
+      0.0
+    ],
+    "Compressor_L.rotation": [
+      0.0,
+      0.0,
+      360.0,
+      360.0
+    ],
+    "SpeedBrake_R.rotation": [
+      0.0,
+      0.0,
+      45.0,
+      0.0
+    ],
+    "Aux_R_0.rotation": [
+      0.0,
+      0.0,
+      32.0,
+      0.0
+    ],
+    "J85_Feather_R_00.rotation": [
+      0.0,
+      -7.5,
+      0.0,
+      0.0
+    ],
+    "Compressor_R.rotation": [
+      0.0,
+      0.0,
+      360.0,
+      360.0
+    ],
+    "Rudder.rotation": [
+      0.0,
+      -30.0,
+      30.0,
+      0.0
+    ],
+    "Stabilator_L.rotation": [
+      0.0,
+      -17.0,
+      5.0,
+      0.0
+    ],
+    "Aileron_L.rotation": [
+      0.0,
+      -35.0,
+      25.0,
+      0.0
+    ],
+    "LeadingEdgeFlap_L.rotation": [
+      0.0,
+      -21.393,
+      0.0,
+      0.0
+    ],
+    "TrailingEdgeFlap_L.rotation": [
+      0.0,
+      0.0,
+      20.0,
+      0.0
+    ],
+    "Stabilator_R.rotation": [
+      0.0,
+      -17.0,
+      5.0,
+      0.0
+    ],
+    "Aileron_R.rotation": [
+      0.0,
+      -35.0,
+      25.0,
+      0.0
+    ],
+    "LeadingEdgeFlap_R.rotation": [
+      0.0,
+      -21.393,
+      0.0,
+      0.0
+    ],
+    "TrailingEdgeFlap_R.rotation": [
+      0.0,
+      0.0,
+      20.0,
+      0.0
+    ],
+    "AoA_Port.rotation": [
+      0.0,
+      -5.0,
+      12.0,
+      0.0
+    ]
+  },
+  "v10_triangles": 607762,
+  "different_positions_indices_or_morphs_vs_F-5E-1986-Whole-Aircraft-v9.glb": [
+    "Aileron_L",
+    "Aileron_R",
+    "Airframe",
+    "Aux_L_0",
+    "Aux_L_1",
+    "Aux_L_2",
+    "Aux_L_3",
+    "Aux_L_4",
+    "Aux_L_5",
+    "Aux_L_6",
+    "Aux_L_7",
+    "Aux_R_0",
+    "Aux_R_1",
+    "Aux_R_2",
+    "Aux_R_3",
+    "Aux_R_4",
+    "Aux_R_5",
+    "Aux_R_6",
+    "Aux_R_7",
+    "BrakeBearing_L",
+    "BrakeBearing_R",
+    "Chute_Bay",
+    "Chute_Lid",
+    "Diverter_L",
+    "Diverter_R",
+    "Duct_L",
+    "Duct_R",
+    "Fittings",
+    "LeadingEdgeFlap_L",
+    "LeadingEdgeFlap_R",
+    "Light_Wing_L",
+    "Light_Wing_R",
+    "Markings",
+    "PressureBay",
+    "SpeedBrake_L",
+    "SpeedBrake_R",
+    "TrailingEdgeFlap_L",
+    "TrailingEdgeFlap_R",
+    "WingBox_L",
+    "WingBox_R"
+  ],
+  "different_positions_indices_or_morphs_vs_F-5E-1986-Whole-Aircraft-v8.glb": [
+    "Aileron_L",
+    "Aileron_R",
+    "Airframe",
+    "Aux_L_0",
+    "Aux_L_1",
+    "Aux_L_2",
+    "Aux_L_3",
+    "Aux_L_4",
+    "Aux_L_5",
+    "Aux_L_6",
+    "Aux_L_7",
+    "Aux_R_0",
+    "Aux_R_1",
+    "Aux_R_2",
+    "Aux_R_3",
+    "Aux_R_4",
+    "Aux_R_5",
+    "Aux_R_6",
+    "Aux_R_7",
+    "BrakeBearing_L",
+    "BrakeBearing_R",
+    "Chute_Bay",
+    "Chute_Lid",
+    "Compressor_L",
+    "Compressor_R",
+    "Diverter_L",
+    "Diverter_R",
+    "Duct_L",
+    "Duct_R",
+    "Fittings",
+    "LeadingEdgeFlap_L",
+    "LeadingEdgeFlap_R",
+    "Light_Wing_L",
+    "Light_Wing_R",
+    "Markings",
+    "Mirror_L",
+    "Mirror_R",
+    "PressureBay",
+    "SpeedBrake_L",
+    "SpeedBrake_R",
+    "StandbyCompass",
+    "TrailingEdgeFlap_L",
+    "TrailingEdgeFlap_R",
+    "WingBox_L",
+    "WingBox_R"
+  ],
+  "different_positions_indices_or_morphs_vs_F-5E-1986-Exterior-Motion-v10.glb": [],
+  "different_positions_indices_or_morphs_vs_F-5E-1986-Ground-Turn-v10.glb": []
+}
