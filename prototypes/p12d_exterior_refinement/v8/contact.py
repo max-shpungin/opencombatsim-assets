@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: LGPL-3.0-only
+# Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors
+"""Frame selections for the independent and owner records. No captured reference imagery."""
+# A primary sequence of short, consistently framed contact prints.
+FIRST=[
+ ('First-look','Aircraft 49  /  Exterior study','FIRST LOOK',
+  [('ramp_stance','Forward quarter'),('at_rear','Aft quarter'),('ramp_side','Profile'),('ramp_front','Head on')]),
+ ('Walkaround','Around the airframe','RAMP',
+  [('ramp_flightline','Starboard'),('at_plan','Planform'),('field_6','Windscreen'),
+   ('ramp_eye_70_up','Canopy raised'),('wing_2','Port wing'),('flaps_2','Starboard wing')]),
+ ('Glazing','Hood up and down at five metres','LIGHTING',
+  [('sky_eye_0_down','Sky, nose'),('sky_eye_0_up','Sky, nose'),
+   ('sky_eye_47_down','Sky, port quarter'),('sky_eye_47_up','Sky, port quarter'),
+   ('sun088_down','Low sun, port beam'),('sun088_up','Low sun, port beam'),
+   ('canopy_L_shut','High port quarter'),('canopy_L_open','High port quarter'),
+   ('canopy_R_shut','High starboard quarter'),('canopy_R_open','High starboard quarter')]),
+ ('Station','Front compartment','CANOPY',
+  [('e3_shut','Through the hood'),('near_open','Instrument panel'),('crown_open','Console shoulders'),
+   ('aft_R_open','Aft deck'),('rail_L_shut','Port rail'),('heel_R_settle','Starboard heel')]),
+ ('Gear','Running gear','GROUND',
+  [('aerial_49','Nose profile'),('nose_R','Nose strut'),('ramp_wheel_L','Port main'),
+   ('patch_M_down','Contact patch'),('swivel_R','Steering'),('ankle_L_normal','Main strut')]),
+ ('Cycles','Gear and doors','UNDERSIDE',
+  [('keel_00','Parked'),('keel_02','Opening'),('keel_03','Retracting'),
+   ('keel_04','Up'),('keel_06','Extending'),('keel_07','Down'),
+   ('keel_09','Main door service'),('keel_12','Alternate extension')]),
+ ('Power','Intake and exhaust','PROPULSION',
+  [('duct_L_1','Port inlet'),('duct_R_3','Starboard inlet'),('trunk_2','Auxiliary doors'),
+   ('strake_R_open','Feathers and links'),('collars_0','Upper case'),('pipe_5m','Aft section')]),
+ ('Mechanisms','Service and recovery','HARDWARE',
+  [('service_open','Starter access'),('adaptor','Air fitting'),('lock_free','Hook catch'),
+   ('shoe_run','Shoe'),('bullet_part','Chute housing'),('exit_line','Extraction path')]),
+ ('Lamps','Exterior lighting','DAY AND DUSK',
+  [('axial_idle','Unlit'),('axial_roll','Taxi'),('axial_beam','Landing'),
+   ('loader_L_dusk','Port wing'),('fin_R_dusk','Fin'),('dusk_047','Ramp')])]
+
+# Full-sized UE plates available for a second, more detailed reading.
+SETS=[
+ ('Airframe and identity','ramp_flightline ramp_stance at_ue5 ramp_front ramp_side profile_starboard_open profile_port_open ramp_L ramp_R at_plan at_clean at_rear at_underside title_0 title_2 title_4 numbers_L numbers_R type_L_2 type_R_2 serial_L serial_R'),
+ ('Canopy orbit','ramp_eye_0_down ramp_eye_21_down ramp_eye_47_down ramp_eye_70_down ramp_eye_90_down ramp_eye_0_up ramp_eye_21_up ramp_eye_47_up ramp_eye_70_up ramp_eye_90_up sky_eye_0_down sky_eye_21_down sky_eye_47_down sky_eye_70_down sky_eye_90_down sky_eye_0_up sky_eye_21_up sky_eye_47_up sky_eye_70_up sky_eye_90_up sun025_down sun025_up sun061_down sun061_up sun088_down sun088_up field_2 field_4 field_6 field_8'),
+ ('Flight station','canopy_L_shut canopy_L_open canopy_R_shut canopy_R_open e3_shut e3_open f2_shut f2_open near_open crown_shut crown_open desk_shut desk_open overhead aft_L_shut aft_L_open aft_R_shut aft_R_open shelf_L_shut shelf_L_open shelf_R_open port_2 glass_rim'),
+ ('Rails and hood',' '.join(f'{part}_{side}_{state}' for side in ('L','R') for part in ('rail','heel') for state in ('shut','rise','open','settle','reset'))+' coaming_L_shut coaming_R_open front_pad_L front_pad_R rear_pad_L rear_pad_R'),
+ ('Surface finish','rake_tarmac_5 sky_tarmac_5 rake_top_5 sky_top_8 shine_2 shine_5 shine_7 wing_0 wing_2 wing_4 flaps_0 flaps_2 flaps_4 root_plan_L root_plan_R at_metal banking_roll oblique_flap rake_aft_8'),
+ ('Stance and travel','aerial_49 aerial_belly aerial_profile aerial_arch aerial_base keel_nose_park keel_nose_clear keel_nose_pass keel_nose_seat keel_nose_released blade_0 blade_2 blade_4 nose_L nose_R strut_L strut_R ramp_wheel_L ramp_wheel_R ankle_L_normal shield_L_high swivel_L swivel_R legs_loaded legs_flying patch_N_hiked patch_N_down patch_N_impact patch_N_rebound patch_M_down patch_M_impact patch_M_rebound patch_M_airborne'),
+ ('Gear cycles',' '.join(f'keel_{i:02}' for i in range(13))+' ns_normal ns_unlock ns_cross ns_clean ns_service ns_alternate ms_normal ms_unlock ms_cross ms_clean ms_service ms_alternate sys_normal sys_service sys_alternate reverse_L reverse_R seam_shut cut_shut cuff_pass'),
+ ('Propulsion','duct_L_0 duct_L_1 duct_L_3 duct_L_5 duct_R_0 duct_R_1 duct_R_3 duct_R_5 roll_L_2 roll_R_2 root_L_06 root_L_26 root_R_00 joint_L_1 joint_R_1 bore_fill trunk_2 auxiliary_00 auxiliary_04 auxiliary_08 auxiliary_11 collars_0 collars_4 collars_8 pipe_5m pipe_8m cans_open cans_split cans_pinch strake_R_open shaft_L_split bells_2'),
+ ('Controls','at_deck_closed at_deck_raised ear_L_2025 ear_R_2075 twins_2100 purge_low purge_high mouth_high ears_high at_brakes brake_eye brake_end at_pitch at_bank at_deflected arm_rise rolloff_press front_rib_lift rear_rib_lift wing_rib_lift split_bank torque_pitch torque_reverse aft_orbit_0 aft_orbit_2 aft_orbit_4'),
+ ('Ground services and recovery','service_shut service_start service_open adaptor coupling air_flange_rise air_flange_open air_swivel_open air_swivel_relatch air_swivel_seat hose_fit service_relock service_closed pin_face pin_reverse pin_removed lock_safe lock_command lock_off lock_free lock_swing lock_away lock_capture lock_held keeper_locked keeper_withdraw keeper_free keeper_return keeper_passing keeper_home hook_side_high hook_side_drop hook_side_ground crank_swing shoe_run catch_tall catch_dehike shoe_stop bullet_park bullet_release bullet_part bullet_open bullet_pilot bullet_line exit_open exit_line exit_reseat'),
+ ('Lamp recesses','shell_L_4_stow shell_R_4_stow shell_L_2_rise shell_R_2_rise shell_L_2_taxi shell_R_2_taxi shell_L_0_beam shell_R_0_beam'),
+ ('Light selection','head_fold head_down head_half head_beam head_load head_taxi rear_idle_L rear_idle_R arrival_fold arrival_down arrival_half arrival_beam arrival_load arrival_taxi signal_nav_bright signal_nav_crest signal_nav_trough signal_tail_crest signal_tail_trough signal_tip_crest signal_tip_trough signal_pair_bright signal_pair_crest signal_pair_trough'),
+ ('Wing rails and upper fuselage','rail_L_nav rail_R_nav rail_L_bright rail_R_bright rail_L_trough rail_R_trough white_L_bright white_R_bright'),
+ ('Lighting','axial_idle axial_roll axial_beam bucket_off bucket_taxi bucket_land bucket_stow lights_taxi lights_land taxiway_land primary_L_noon primary_R_dusk loader_L_dusk loader_R_dusk fin_R_dusk beacon_0 beacon_2 beacon_5 dusk_000 dusk_047 dusk_105 dusk_172')]
+
+# Titles are descriptive, without an evaluation.
+PAIRS=[
+ ('01-Glazing','Glazing and reflection',[('ramp_eye_21_down','Forward oblique'),('ramp_eye_70_down','Port quarter'),('ramp_eye_90_up','Raised hood')]),
+ ('01A-Panel','Instrument panel and sight',[('e3_shut','Through the hood'),('near_open','Free sightline'),('desk_open','Under the coaming')]),
+ ('02-Skin','Paint and service wear',[('rake_tarmac_5','Raking light'),('sky_top_8','Upper surfaces'),('rake_aft_8','Tail and exposed metal')]),
+ ('02-Wings','Roots and moving seams',[('root_plan_L','Port walk'),('root_plan_R','Starboard walk'),('oblique_flap','Flaps')]),
+ ('03A-Doors','Normal parked and retracted states',[('ns_normal','Nose down'),('ms_normal','Main down'),('seam_shut','Inboard doors up')]),
+ ('03-Catch','Arresting hook',[('lock_safe','Stowed'),('lock_free','Release interval'),('shoe_run','Runway')]),
+ ('04-Inlet','Duct and compressor',[('duct_L_0','Axial left'),('duct_R_1','Axial right'),('root_L_06','Lip and splitter')]),
+ ('05-Front','Bow and moving rail',[('rail_L_shut','Port side'),('rail_R_rise','Starboard lift'),('rail_R_open','Raised')]),
+ ('05-Heel','Rear rail return',[('heel_L_open','Port side'),('heel_R_settle','Last travel'),('heel_R_reset','Reseated')]),
+ ('05A-Rear','Rear pressure wall and shelf',[('aft_L_open','Port shoulder'),('aft_R_open','Starboard shoulder'),('shelf_L_shut','Hood closed')]),
+ ('06-Wells','Door seats and wells',[('cut_shut','Retracted'),('seam_pass','During travel'),('cuff_down','Trunnion')]),
+ ('07-Landing','Loaded gear',[('patch_M_down','Main contact'),('patch_N_down','Nose contact'),('shield_L_high','Hiked')]),
+ ('07B-Lamps','Under-inlet lamps',[('bucket_off','Parked'),('bucket_taxi','Taxi'),('bucket_land','Landing')]),
+ ('09-Ends','Control surfaces',[('front_rib_lift','Leading edge'),('wing_rib_lift','Wing end'),('torque_bank','Tail axis')]),
+ ('09A-Cap','Aft fairing',[('bullet_park','Closed'),('spine_park','Upper land'),('hot_park','Lower land')]),
+ ('10-Engines','Nozzle structure and heat',[('strake_R_open','Outer leaves'),('collars_4','Both nozzles'),('shaft_L_split','Inside face')]),
+ ('11-Air','Ground air inlet',[('service_shut','Door shut'),('adaptor','Recess'),('air_flange_open','Hinge side')]),
+ ('11A-Purge','Upper and lower gun doors',[('purge_high','Lower pairs'),('mouth_high','Return'),('ears_high','Deflectors')]),
+ ('Aerials','Ventral antennas',[('aerial_49','Starboard profile'),('aerial_belly','Lower skin'),('aerial_base','Mounting plates')]),
+ ('Identity','Aircraft identification',[('ramp_flightline','Profile of 49'),('serial_R','Fin'),('numbers_L','Nose')])]
