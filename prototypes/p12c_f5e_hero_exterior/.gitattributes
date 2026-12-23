@@ -1,0 +1,4 @@
+exterior_assembly.json text eol=lf
+production_review.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf

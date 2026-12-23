@@ -1,0 +1,2413 @@
+{
+  "inputs": {
+    "base": "2035737 with P-UE1 f041307, P-12-audit 386a126 and P-11a 520e1cc",
+    "track_a": "6ad30e1 B04",
+    "reference_record": "SOURCES.md",
+    "repo_sha256": {
+      "prototypes/p11a_cockpit_audit/cockpit_audit.json": "56907bce74255413148ba1701773e17220412a31b455b0cf57fcc82cb3b9dea5",
+      "prototypes/p12audit_exterior_audit/measurements.json": "b1f24f767ba2f07e17fe3d856ff0707bee0f603a6af165c2d2c205690fbaef56",
+      "reference_docs/visual_refs/packs/f5e_f2_exterior_stores/SPEC_SHEET.toml": "633bb1bed33ec8768a8bd113258905bd02461e6183b7dda3ca937a58c8e184aa",
+      "reference_docs/visual_refs/packs/f5e_f2_exterior_stores/CONTROL_INVENTORY.md": "3a80ab1b2fabf1c760275797ddcab12887a4e93c6556240e10c2f03d49e6b6cb",
+      "prototypes/p12a_f5e_hero_fuselage_empennage/f5e_hero_fuselage.glb": "4b6bcc561134f29d54e78f41ab0074a3854bfe47ece607f560ad6486e664999f",
+      "prototypes/p12b_f5e_hero_wings_gear_stores/f5e_hero_wings_gear_stores.glb": "abefde22e846407abd9a0815b306106e814c09d7a48beb45e5e0842e54871333"
+    },
+    "source_lf_sha256": {
+      "prototypes/p12c_f5e_hero_exterior/fixtures.py": "b86458c1d89e39c403ff0583b38bd84c7f36ef21243581f57190c4a7fc9940af",
+      "prototypes/p12c_f5e_hero_exterior/generate.py": "d9af8b87bb2badd1bce67afa2df586bf67505e3ab8d0717509435a051e2ace6d",
+      "prototypes/p12c_f5e_hero_exterior/inspect_ue.py": "e165598cbb6a3775e78fe7230378f3d6d1ff8d077ca4abea1cc1d0fffa18b302",
+      "prototypes/p12c_f5e_hero_exterior/installation.py": "9b928fb89eb6505336dd9366ea46a34e59d33d358dc3afa53254fd67f96a750c",
+      "prototypes/p12c_f5e_hero_exterior/ortho.py": "60e638ce606c1ab86fcf5a760e4c042ff2979df91cd7b4cf79fdc7669c39aa1f",
+      "prototypes/p12c_f5e_hero_exterior/repeat.py": "38c22fd16fbabee4fbcb1e00b91b3efe606db900666e00c4ea99d9200f3f8a13",
+      "prototypes/p12c_f5e_hero_exterior/report.py": "8ff473b15ae75b80d2b6dfc5b30f58025406e0d801eb20604dbd8928c1c336a8",
+      "prototypes/p12c_f5e_hero_exterior/rigging.py": "2562122fd6e4790c52a537e9a97cab7a1e52e1ab640221c8da0bfc91f45b0b15",
+      "prototypes/p12c_f5e_hero_exterior/sweep.py": "bd4a1ef4e706e396705fd5dc83c6c9251fdbf84f6c101c307f6c48c6c28a85ac",
+      "prototypes/ue5_harness/inspection_editor.py": "47a77e4c5fdabf1a06fab5b8c1b0e61997a27c5f69c2b2eb1d75b7bc9acba964",
+      "tools/blender/f5e_exterior/__init__.py": "db1fe9b0b3d1e25ac46dac12097fa13284097193a9843da51ee9fe2174a5911f",
+      "tools/blender/f5e_exterior/fuselage_empennage.py": "7f03ac2ce5fc11d6503e282a5cf5782bd95d6fa9cf629e9fdc75cd954130a534",
+      "tools/blender/f5e_exterior/paint.py": "a0c446803211918092de902195df9c74e9a622dcce5fb7985d91397347d2c81f",
+      "tools/blender/f5e_exterior/wing_paint.py": "e61972edaa4da3d4cfd239369aae80057c3b735e6092ce42d1334b394571b89b",
+      "tools/blender/f5e_exterior/wings_gear_stores.py": "de5ba1074830b80d053e3bb97153825f3bc707c73b9f9549f176ddfdad7a5b9b"
+    },
+    "working_export_sha256": "3eac8e1b6191d1deb0a0afc08f4c5d9c74194ceb5220a59d562b39006797af03",
+    "embedded_images_sha256": {
+      "Normal": "79f98e066e32c2addb1b6741b714e04d6b2cd1dd95eafd0f5a8c653331b6ffc0",
+      "ORM": "0a9aad6ec56cdc3e1f153d3eaa598783980c4c6c36508f46941515bf5d096268",
+      "Alloy": "c3013b486235d642b5916e0320c90e316e5852349d6b636fe61a2e958f95dc4e",
+      "Northrop_Normal": "d960c906c22a82d63b5d0a3f10464ad53b6e897da6261e589996f11c11aa5cba",
+      "Northrop_ORM": "b0decfef133cb0d3880784ead82b7af469050aad404046970d00baa2be2ba138",
+      "Northrop_Albedo": "03824a20a782576c34b7776600b2547a50b77090070b72cb4525b6ff1c8ae2aa",
+      "Numbers": "ce248146e46cda8d3dab7b922893a1ed6186d77704dd56f511ba1f32980f1ce1",
+      "Transfers": "f75f4a5b1e4cfcf1ee150a49f2217f96795a18183fc4a2e3eef7430790df120e",
+      "WingNormal": "c8c00316f00bc43882a3feae84ae5028677f26b0c705c22b5a16a1999a2d9fe1",
+      "WingORM": "2b6aacf2aa67a6ab020506b5a924b8a3b71bcdfa11f2d3c08e013a5d7f2baed2",
+      "WingColor": "32bac2838526873c25069adf155c7e383b943dbf707f1957a51a2a418f04d9f2",
+      "EquipmentNormal": "86dd513faa2e70f706d89a178239d9f3bce86d35f410a2e645a8df143e9a1334",
+      "EquipmentORM": "18a90f656b539d401762f8984ed088ff1e887385a381612f3e1c7be7bcff385a",
+      "EquipmentColor": "a1b420f2ad509cf2b50ac5c3a6f26a427e8a132e0f9ef8171cd39def3acc98aa"
+    },
+    "editor_png_sha256": {
+      "ue5.png": "b7510933305012ef496f0a7bb4dab949a542312d394d252ac8db80f607bd4402",
+      "bay.png": "54d65c37975e0029bb6c55daaf9ca5c2a224af2f285453516971c3ed4e993bc0",
+      "collar.png": "f49d40d7da4757f0a1e53e5bc4b6ec74ad7f2e5f745f36bb0eeab26ae3b3ddde",
+      "nosegear.png": "418883f0f10414743392cb6b4acfc173126c3bcb80ec29f672261742d832b5e2",
+      "inlet.png": "c4dcf717d72e57c78e8561512e41c52f0e915dcfabe850f506259dbf5175fb97",
+      "lip.png": "69bda61813a4f06bd60dd22c3f726591a33689eedf34c029461c42541cc3f21d",
+      "exhaust.png": "948f80a418cc6a8c4591c751f2e6d8efc0c4992b9c667082cb4bfb0c39f007fc",
+      "tail.png": "1e9d9dedeecc5865dbf93b24ec8c9e605df46990a86501b1c8381c1016e0acad",
+      "side.png": "a48f85a952104bdf890d218a35eb4dd03d82436c70474adc3e2a05341fd6c1d4",
+      "front.png": "d0399e2b31f9a4c1fc2c40c87bb15dca5379fd7c8bbe0c95397219b5defd0005",
+      "open.png": "40d9ca7dcc0570685ced22d8e497d397c178456e62e397cb33b30868bf8bb0d0",
+      "return_open.png": "b9763faed2a935d2228694b2ff5fff67fac75d23d783c1925960e3d4f45881d3",
+      "aux.png": "5d1cd6b05b6bcea96ab48ba5f03aecbf1cc486a8f23de53dde61b55b826b40a4",
+      "hiked.png": "5021e086563bf047bd98e0b29320568913a1d2ea48baac8f06c28391dcb4d159",
+      "return_closed.png": "653acd28f29c9e264681f1d43092ae9cc20e90fdb10b7e4952bc5b827e7eb241",
+      "splitter.png": "d9bc7451aac0959a80331e90fafd758169497d795bd76e017a125cc4c29374c7",
+      "main.png": "a741996eebca83c7e5364437c10ec82f2bb4e5cd6d9e60c1771db72f335aaa1a",
+      "wells.png": "e92887661d9bb530269fa3aa21957ec6a18e249a9ff3de8187b98854e1c06285",
+      "brakes.png": "26586c9f70882501857bbfcfb07598eaee1930a01e5995cf0f3a29422d8dfa02",
+      "deflected.png": "070116e7d2c910683d6072a80a2c8d227fb16d856f1c9f192d014e4bbe587ab5",
+      "pitch.png": "40f31a559d46b3377d3b08ae0cc38f4312ced92f42077beb4641828f4a8bddfa",
+      "aperture.png": "1a6055bbb5639ab45fd4f65518e647d1b37cf6aa55d5a3fe69713a75ced4136e",
+      "transit.png": "983d457ad233b84bb2f120231df441cc7d3d5efc2b51633fed073c948d110132",
+      "doors.png": "19a4e866984aaa424d63cfb73a60974afd15362e5f75f87a0c28bbeb955eccfe",
+      "racks.png": "6233c4997ff3d1459cc27afe0cac34829f4ffde134ae21a79cb694dfb0839c56",
+      "flush.png": "ebb8ad277eb951a3f01c0da84e94fb5d13d2231384b25d7d0de27abe42c63737",
+      "loaded.png": "1bcb67e1f8d34a6fe1ff667f3328784bf15ec5a19d58afc77a82c158cb172380",
+      "unloaded.png": "31f0ee1ce8ca9141311015137b84f1a832768c0bb1a486882692a640c7c22dbd",
+      "plan.png": "ac177d13457ac04a0775f6f2a69d0f919ffb596ed15d5c8418291ab1b0b472c9",
+      "keel.png": "e54934931c7b00da2ccc994c7cb5dd108f1177833f7d830f555948346a6d99e7"
+    },
+    "rebuild": {
+      "sha256": "3757befd8e1c70618c6bd15f3ff06e572e6994da41b4ff4178fa6e36b23374bb",
+      "binary_bytes_changed": 29,
+      "tangent_changes": [
+        {
+          "mesh": "EjectionSeat_Front",
+          "accessor": 491,
+          "vertices": 5,
+          "max_vector_delta": 0.04665027931332588
+        },
+        {
+          "mesh": "Fittings",
+          "accessor": 630,
+          "vertices": 1,
+          "max_vector_delta": 9.995698928833008e-05
+        }
+      ]
+    }
+  },
+  "settings": {
+    "engine": "5.9.0-61469031+++UE5+Release-5.9",
+    "system": "Windows 11 26H2, Ryzen 7 9800X3D, RTX 5090, D3D12",
+    "replay": "README.md, Blender 5.3.1 then python -B prototypes/p12c_f5e_hero_exterior/inspect_ue.py",
+    "scene": "Interchange scene, 100 cm/m, root yaw 90 deg. P-UE1 lights, 100% screen percentage, five ticks per capture, offscreen with texture streaming disabled.",
+    "cameras": {
+      "ue5": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -8265.666900065862,
+          11430.053632084304,
+          5517.520112031613
+        ],
+        "offset_rfu_mm": [
+          -8265.666900065862,
+          11430.053632084304,
+          5517.520112031613
+        ],
+        "pitch": -16.462891679563537,
+        "yaw": 142.00126755749537,
+        "hfov": 60.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          0.85,
+          1.55
+        ],
+        "range_m": 14.0,
+        "state": "parked"
+      },
+      "bay": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -4500.6386407150685,
+          4434.034275686247,
+          2835.98520580737
+        ],
+        "offset_rfu_mm": [
+          -4500.6386407150685,
+          4434.034275686247,
+          2835.98520580737
+        ],
+        "pitch": -13.485368319124955,
+        "yaw": 124.21570213243741,
+        "hfov": 60.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          -0.48,
+          1.7,
+          1.67
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "collar": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -4006.672659585002,
+          3813.13615000495,
+          4413.870142559301
+        ],
+        "offset_rfu_mm": [
+          -4006.672659585002,
+          3813.13615000495,
+          4413.870142559301
+        ],
+        "pitch": -27.695598544500662,
+        "yaw": 115.17352452453017,
+        "hfov": 30.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          1.93,
+          2.09
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "nosegear": {
+        "seat": null,
+        "eye_rfu_mm": [
+          4618.358812350375,
+          5367.34352494015,
+          251.98053064145876
+        ],
+        "offset_rfu_mm": [
+          4618.358812350375,
+          5367.34352494015,
+          251.98053064145876
+        ],
+        "pitch": 5.831537306502348,
+        "yaw": -111.80140948635182,
+        "hfov": 36.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          3.52,
+          0.76
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "inlet": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -1068.483666045671,
+          6091.045825570888,
+          1664.3366038949812
+        ],
+        "offset_rfu_mm": [
+          -1068.483666045671,
+          6091.045825570888,
+          1664.3366038949812
+        ],
+        "pitch": -1.998155332695784,
+        "yaw": 175.42607874009914,
+        "hfov": 14.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          -0.67,
+          1.11,
+          1.49
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "lip": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -3400.9128088287366,
+          5159.57766004226,
+          2246.123978807607
+        ],
+        "offset_rfu_mm": [
+          -3400.9128088287366,
+          5159.57766004226,
+          2246.123978807607
+        ],
+        "pitch": -8.466133489860889,
+        "yaw": 145.7842978675626,
+        "hfov": 21.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          -0.62,
+          1.07,
+          1.51
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "exhaust": {
+        "seat": null,
+        "eye_rfu_mm": [
+          373.8753917795549,
+          -12205.005223727398,
+          1759.700104474548
+        ],
+        "offset_rfu_mm": [
+          373.8753917795549,
+          -12205.005223727398,
+          1759.700104474548
+        ],
+        "pitch": -1.1425547633521478,
+        "yaw": -4.289153328819018,
+        "hfov": 18.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          -7.22,
+          1.66
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "tail": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -4311.466416133454,
+          -7503.930558937385,
+          4124.586566453382
+        ],
+        "offset_rfu_mm": [
+          -4311.466416133454,
+          -7503.930558937385,
+          4124.586566453382
+        ],
+        "pitch": -20.176748346017764,
+        "yaw": 66.73229518994306,
+        "hfov": 73.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          -5.65,
+          2.4
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "side": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -37000.0,
+          0.0,
+          1960.0
+        ],
+        "offset_rfu_mm": [
+          -37000.0,
+          0.0,
+          1960.0
+        ],
+        "pitch": 0.0,
+        "yaw": 90.0,
+        "hfov": 24.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          0,
+          1.96
+        ],
+        "range_m": 37.0,
+        "state": "parked"
+      },
+      "front": {
+        "seat": null,
+        "eye_rfu_mm": [
+          0.0,
+          52000.0,
+          1850.0
+        ],
+        "offset_rfu_mm": [
+          0.0,
+          52000.0,
+          1850.0
+        ],
+        "pitch": 0.0,
+        "yaw": 180.0,
+        "hfov": 10.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          0,
+          1.85
+        ],
+        "range_m": 52.0,
+        "state": "parked"
+      },
+      "open": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -4438.530344094229,
+          3087.1737997873265,
+          4218.568047960519
+        ],
+        "offset_rfu_mm": [
+          -4438.530344094229,
+          3087.1737997873265,
+          4218.568047960519
+        ],
+        "pitch": -22.439868040456044,
+        "yaw": 106.17215901578254,
+        "hfov": 39.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          1.8,
+          2.31
+        ],
+        "range_m": 5.0,
+        "state": "open"
+      },
+      "return_open": {
+        "seat": null,
+        "eye_rfu_mm": [
+          4730.472703803728,
+          3058.3607192932677,
+          2459.2189081521487
+        ],
+        "offset_rfu_mm": [
+          4730.472703803728,
+          3058.3607192932677,
+          2459.2189081521487
+        ],
+        "pitch": -2.168806855230626,
+        "yaw": -108.77803322244554,
+        "hfov": 32.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          1.45,
+          2.27
+        ],
+        "range_m": 5.0,
+        "state": "open"
+      },
+      "aux": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -5477.312336883674,
+          -2160.125669041408,
+          2406.596850532551
+        ],
+        "offset_rfu_mm": [
+          -5477.312336883674,
+          -2160.125669041408,
+          2406.596850532551
+        ],
+        "pitch": -8.239969724706267,
+        "yaw": 105.10957512234047,
+        "hfov": 21.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          -0.7,
+          -3.45,
+          1.69
+        ],
+        "range_m": 5.0,
+        "state": "open"
+      },
+      "hiked": {
+        "seat": null,
+        "eye_rfu_mm": [
+          4618.358812350375,
+          5367.34352494015,
+          341.9805306414587
+        ],
+        "offset_rfu_mm": [
+          4618.358812350375,
+          5367.34352494015,
+          341.9805306414587
+        ],
+        "pitch": 5.831537306502348,
+        "yaw": -111.80140948635182,
+        "hfov": 40.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          3.52,
+          0.85
+        ],
+        "range_m": 5.0,
+        "state": "hiked"
+      },
+      "return_closed": {
+        "seat": null,
+        "eye_rfu_mm": [
+          4730.472703803728,
+          3058.3607192932677,
+          2459.2189081521487
+        ],
+        "offset_rfu_mm": [
+          4730.472703803728,
+          3058.3607192932677,
+          2459.2189081521487
+        ],
+        "pitch": -2.168806855230626,
+        "yaw": -108.77803322244554,
+        "hfov": 32.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          1.45,
+          2.27
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "splitter": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -1686.9389166738497,
+          5940.578819474374,
+          719.2218593709596
+        ],
+        "offset_rfu_mm": [
+          -1686.9389166738497,
+          5940.578819474374,
+          719.2218593709596
+        ],
+        "pitch": 7.478585559707415,
+        "yaw": 166.5042667192042,
+        "hfov": 20.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          -0.53,
+          1.12,
+          1.37
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "main": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -2650.9958948161284,
+          807.6714612175468,
+          -3102.9876844483847
+        ],
+        "offset_rfu_mm": [
+          -2650.9958948161284,
+          807.6714612175468,
+          -3102.9876844483847
+        ],
+        "pitch": 52.42892227199528,
+        "yaw": 154.3231843181618,
+        "hfov": 38.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          -1.33,
+          -1.94,
+          0.86
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "wells": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -1245.8865503806287,
+          614.0034696480238,
+          -3316.160518553893
+        ],
+        "offset_rfu_mm": [
+          -1245.8865503806287,
+          614.0034696480238,
+          -3316.160518553893
+        ],
+        "pitch": 59.23047256768525,
+        "yaw": 150.85192815428698,
+        "hfov": 51.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          -1.62,
+          0.98
+        ],
+        "range_m": 5.0,
+        "state": "parked"
+      },
+      "brakes": {
+        "seat": null,
+        "eye_rfu_mm": [
+          442.4848926900214,
+          1516.4906514883235,
+          -3122.589933545649
+        ],
+        "offset_rfu_mm": [
+          442.4848926900214,
+          1516.4906514883235,
+          -3122.589933545649
+        ],
+        "pitch": 53.56373029938957,
+        "yaw": -171.43085812016236,
+        "hfov": 29.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          -1.42,
+          0.9
+        ],
+        "range_m": 5.0,
+        "state": "deploy"
+      },
+      "deflected": {
+        "seat": null,
+        "eye_rfu_mm": [
+          4271.307970818758,
+          -5783.620697108999,
+          4067.1878771504016
+        ],
+        "offset_rfu_mm": [
+          4271.307970818758,
+          -5783.620697108999,
+          4067.1878771504016
+        ],
+        "pitch": -33.19139692033724,
+        "yaw": -28.88658176691071,
+        "hfov": 52.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          2.25,
+          -2.12,
+          1.33
+        ],
+        "range_m": 5.0,
+        "state": "deploy"
+      },
+      "pitch": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -4311.466416133454,
+          -7503.930558937385,
+          4124.586566453382
+        ],
+        "offset_rfu_mm": [
+          -4311.466416133454,
+          -7503.930558937385,
+          4124.586566453382
+        ],
+        "pitch": -20.176748346017764,
+        "yaw": 66.73229518994306,
+        "hfov": 73.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          -5.65,
+          2.4
+        ],
+        "range_m": 5.0,
+        "state": "deploy"
+      },
+      "aperture": {
+        "seat": null,
+        "eye_rfu_mm": [
+          373.8753917795549,
+          -12205.005223727398,
+          1759.700104474548
+        ],
+        "offset_rfu_mm": [
+          373.8753917795549,
+          -12205.005223727398,
+          1759.700104474548
+        ],
+        "pitch": -1.1425547633521478,
+        "yaw": -4.289153328819018,
+        "hfov": 18.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          -7.22,
+          1.66
+        ],
+        "range_m": 5.0,
+        "state": "deploy"
+      },
+      "transit": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -1245.8865503806287,
+          614.0034696480238,
+          -3316.160518553893
+        ],
+        "offset_rfu_mm": [
+          -1245.8865503806287,
+          614.0034696480238,
+          -3316.160518553893
+        ],
+        "pitch": 59.23047256768525,
+        "yaw": 150.85192815428698,
+        "hfov": 60.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          -1.62,
+          0.98
+        ],
+        "range_m": 5.0,
+        "state": "mid"
+      },
+      "doors": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -1245.8865503806287,
+          614.0034696480238,
+          -3316.160518553893
+        ],
+        "offset_rfu_mm": [
+          -1245.8865503806287,
+          614.0034696480238,
+          -3316.160518553893
+        ],
+        "pitch": 59.23047256768525,
+        "yaw": 150.85192815428698,
+        "hfov": 60.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          -1.62,
+          0.98
+        ],
+        "range_m": 5.0,
+        "state": "doors"
+      },
+      "racks": {
+        "seat": null,
+        "eye_rfu_mm": [
+          0.0,
+          655.74457367442,
+          -3399.526988285962
+        ],
+        "offset_rfu_mm": [
+          0.0,
+          655.74457367442,
+          -3399.526988285962
+        ],
+        "pitch": 61.63095370672142,
+        "yaw": 180.0,
+        "hfov": 87.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          -1.72,
+          1
+        ],
+        "range_m": 5.0,
+        "state": "stowed"
+      },
+      "flush": {
+        "seat": null,
+        "eye_rfu_mm": [
+          -2546.834457029418,
+          1609.535330890935,
+          -9551.810237622576
+        ],
+        "offset_rfu_mm": [
+          -2546.834457029418,
+          1609.535330890935,
+          -9551.810237622576
+        ],
+        "pitch": 74.73317041284876,
+        "yaw": 118.44292862436335,
+        "hfov": 58.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          0.23,
+          1.06
+        ],
+        "range_m": 11.0,
+        "state": "stowed"
+      },
+      "loaded": {
+        "seat": null,
+        "eye_rfu_mm": [
+          0.0,
+          897.6996793186571,
+          -5816.763762701931
+        ],
+        "offset_rfu_mm": [
+          0.0,
+          897.6996793186571,
+          -5816.763762701931
+        ],
+        "pitch": 71.22196677755446,
+        "yaw": 180.0,
+        "hfov": 72.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          -1.42,
+          1
+        ],
+        "range_m": 7.2,
+        "state": "loaded"
+      },
+      "unloaded": {
+        "seat": null,
+        "eye_rfu_mm": [
+          0.0,
+          897.6996793186571,
+          -5816.763762701931
+        ],
+        "offset_rfu_mm": [
+          0.0,
+          897.6996793186571,
+          -5816.763762701931
+        ],
+        "pitch": 71.22196677755446,
+        "yaw": 180.0,
+        "hfov": 72.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.65,
+        "aim_rfu_m": [
+          0,
+          -1.42,
+          1
+        ],
+        "range_m": 7.2,
+        "state": "unloaded"
+      },
+      "plan": {
+        "seat": null,
+        "eye_rfu_mm": [
+          0.0,
+          0.0,
+          77500.0
+        ],
+        "offset_rfu_mm": [
+          0.0,
+          0.0,
+          77500.0
+        ],
+        "pitch": -90.0,
+        "yaw": 90.0,
+        "hfov": 12.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          0,
+          1.5
+        ],
+        "range_m": 76.0,
+        "state": "reset"
+      },
+      "keel": {
+        "seat": null,
+        "eye_rfu_mm": [
+          1341.640786499874,
+          -6728.854381999832,
+          -3062.1359549995796
+        ],
+        "offset_rfu_mm": [
+          1341.640786499874,
+          -6728.854381999832,
+          -3062.1359549995796
+        ],
+        "pitch": 63.43494882292201,
+        "yaw": -36.86989764584402,
+        "hfov": 60.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "aim_rfu_m": [
+          0,
+          -4.94,
+          1.41
+        ],
+        "range_m": 5.0,
+        "state": "reset"
+      }
+    }
+  },
+  "measurements": {
+    "dimensions": {
+      "axes": "right, height, d aft of probe in metres",
+      "bare_limits": [
+        [
+          -4.064,
+          0.0,
+          0.0
+        ],
+        [
+          4.064,
+          4.064,
+          14.680795
+        ]
+      ],
+      "maximum_inlet_width_m": 1.76,
+      "tyre_contact_m": {
+        "NoseSlider": [
+          0.0,
+          0.0,
+          4.244
+        ],
+        "LandingGear_Main_L": [
+          -1.905,
+          0.0,
+          9.4
+        ],
+        "LandingGear_Main_R": [
+          1.905,
+          0.0,
+          9.4
+        ]
+      },
+      "measured_m": {
+        "length_f5e_m": 14.680795,
+        "height_f5e_m": 4.064,
+        "wingspan_with_rails_m": 8.128,
+        "stabilator_span_m": 4.31,
+        "main_gear_tread_m": 3.81,
+        "wheelbase_f5e_m": 5.156
+      },
+      "delta_from_spec_mm": {
+        "length_f5e_m": -0.205,
+        "height_f5e_m": 0.0,
+        "wingspan_with_rails_m": 0.0,
+        "stabilator_span_m": -0.0001,
+        "main_gear_tread_m": 0.0,
+        "wheelbase_f5e_m": 0.0
+      },
+      "sections": {
+        "0.59": {
+          "measured_m": [
+            0.022,
+            1.18,
+            1.22
+          ],
+          "delta_mm": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "1.0": {
+          "measured_m": [
+            0.11955,
+            1.11762,
+            1.31776
+          ],
+          "delta_mm": [
+            4.55,
+            -2.38,
+            -2.24
+          ]
+        },
+        "1.4": {
+          "measured_m": [
+            0.20974,
+            1.05828,
+            1.40694
+          ],
+          "delta_mm": [
+            -0.26,
+            -1.72,
+            -3.06
+          ]
+        },
+        "1.8": {
+          "measured_m": [
+            0.295,
+            1.01,
+            1.49
+          ],
+          "delta_mm": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "2.2": {
+          "measured_m": [
+            0.364,
+            1.00017,
+            1.57
+          ],
+          "delta_mm": [
+            0.0,
+            0.17,
+            0.0
+          ]
+        },
+        "2.8": {
+          "measured_m": [
+            0.42676,
+            1.0,
+            1.68929
+          ],
+          "delta_mm": [
+            -0.24,
+            0.0,
+            -0.71
+          ]
+        },
+        "3.4": {
+          "measured_m": [
+            0.4578,
+            1.01872,
+            1.80076
+          ],
+          "delta_mm": [
+            -2.2,
+            18.72,
+            0.76
+          ]
+        },
+        "3.9": {
+          "measured_m": [
+            0.4705,
+            1.01718,
+            1.88923
+          ],
+          "delta_mm": [
+            -1.5,
+            17.18,
+            -0.77
+          ]
+        },
+        "4.24": {
+          "measured_m": [
+            0.47486,
+            1.01833,
+            1.94938
+          ],
+          "delta_mm": [
+            -0.14,
+            18.33,
+            -0.62
+          ]
+        },
+        "4.3": {
+          "measured_m": [
+            0.47491,
+            1.01883,
+            1.95858
+          ],
+          "delta_mm": [
+            -0.09,
+            18.83,
+            -1.42
+          ]
+        },
+        "4.75": {
+          "measured_m": [
+            0.47492,
+            1.0,
+            2.20909
+          ],
+          "delta_mm": [
+            -0.08,
+            0.0,
+            -0.91
+          ]
+        },
+        "5.16": {
+          "measured_m": [
+            0.47524,
+            1.0,
+            2.41
+          ],
+          "delta_mm": [
+            0.24,
+            0.0,
+            0.0
+          ]
+        },
+        "5.65": {
+          "measured_m": [
+            0.47912,
+            1.0,
+            2.49
+          ],
+          "delta_mm": [
+            -0.88,
+            0.0,
+            0.0
+          ]
+        },
+        "6.1": {
+          "measured_m": [
+            0.74141,
+            1.0,
+            2.49
+          ],
+          "delta_mm": [
+            41.41,
+            -10.0,
+            0.0
+          ]
+        },
+        "6.4": {
+          "measured_m": [
+            0.87992,
+            1.0,
+            2.48
+          ],
+          "delta_mm": [
+            -0.08,
+            -20.0,
+            0.0
+          ]
+        },
+        "7.2": {
+          "measured_m": [
+            0.85856,
+            1.02,
+            2.44
+          ],
+          "delta_mm": [
+            -1.44,
+            -0.0,
+            0.0
+          ]
+        },
+        "8.2": {
+          "measured_m": [
+            0.81862,
+            1.03,
+            2.36
+          ],
+          "delta_mm": [
+            -1.38,
+            -0.0,
+            -0.0
+          ]
+        },
+        "9.4": {
+          "measured_m": [
+            0.78885,
+            1.053,
+            2.28
+          ],
+          "delta_mm": [
+            -1.15,
+            -17.0,
+            -0.0
+          ]
+        },
+        "10.2": {
+          "measured_m": [
+            0.76925,
+            1.06104,
+            2.22
+          ],
+          "delta_mm": [
+            -0.75,
+            -48.96,
+            0.0
+          ]
+        },
+        "11.2": {
+          "measured_m": [
+            0.76474,
+            1.07,
+            2.2
+          ],
+          "delta_mm": [
+            -0.26,
+            -40.0,
+            0.0
+          ]
+        },
+        "12.2": {
+          "measured_m": [
+            0.72,
+            1.08262,
+            2.16
+          ],
+          "delta_mm": [
+            0.0,
+            -77.38,
+            0.0
+          ]
+        },
+        "13.0": {
+          "measured_m": [
+            0.65,
+            1.19076,
+            2.1
+          ],
+          "delta_mm": [
+            -0.0,
+            -39.24,
+            -0.0
+          ]
+        },
+        "13.8": {
+          "measured_m": [
+            0.54659,
+            1.33246,
+            2.04
+          ],
+          "delta_mm": [
+            -13.41,
+            2.46,
+            -0.0
+          ]
+        }
+      },
+      "columns": "Starboard extent, keel and crown. Barrel and ducts in Boot and Weathered alloy plus Optical panes. Excludes doors, rim hardware and fin on separate nodes.",
+      "bare_source": {
+        "triangles": 162633,
+        "primitives": 330,
+        "materials": 24
+      },
+      "editor_including_gauges": {
+        "meshes": 210,
+        "bounds_cm": [
+          -734.029484,
+          -435.661749,
+          -2e-06,
+          734.049988,
+          435.661749,
+          406.400024
+        ],
+        "gear": {
+          "LandingGear_Main_L": [
+            -234.949994,
+            -199.054994,
+            1e-06,
+            -176.950002,
+            -155.137098,
+            130.562901
+          ],
+          "LandingGear_Main_R": [
+            -234.949994,
+            155.137098,
+            1e-06,
+            -176.950002,
+            199.054994,
+            130.562901
+          ],
+          "LandingGear_Nose": [
+            295.961356,
+            -11.0,
+            89.866436,
+            320.14997,
+            11.0,
+            125.800002
+          ]
+        }
+      }
+    },
+    "joints": {
+      "open_belly": {
+        "nose": {
+          "abs_x_m": 0.061,
+          "d_m": 3.517,
+          "hull_heights_lr_m": [
+            [
+              1.81871
+            ],
+            [
+              1.818659
+            ]
+          ]
+        },
+        "main": {
+          "abs_x_m": 0.531,
+          "d_m": 9.403,
+          "hull_heights_lr_m": [
+            [
+              1.896838
+            ],
+            [
+              1.896877
+            ]
+          ]
+        },
+        "brake": {
+          "abs_x_m": 0.487,
+          "d_m": 8.532,
+          "hull_heights_lr_m": [
+            [
+              1.906439
+            ],
+            [
+              1.906437
+            ]
+          ]
+        }
+      },
+      "open_ducts": {
+        "L": {
+          "j85_x_height_m": [
+            -0.225,
+            1.664
+          ],
+          "j85_hits_d_m": [
+            13.849444
+          ],
+          "inlet_x_height_m": [
+            -0.568,
+            1.497
+          ],
+          "fittings_d_m": [
+            7.819281,
+            8.014
+          ],
+          "flap_aileron_gap_mm": 3.9999
+        },
+        "R": {
+          "j85_x_height_m": [
+            0.225,
+            1.664
+          ],
+          "j85_hits_d_m": [
+            13.849444
+          ],
+          "inlet_x_height_m": [
+            0.568,
+            1.497
+          ],
+          "fittings_d_m": [
+            7.819281,
+            8.014
+          ],
+          "flap_aileron_gap_mm": 3.9999
+        }
+      },
+      "level_sight_d_m_by_x": {
+        "-0.032": {
+          "Glazing": [
+            4.692555
+          ],
+          "OpticalSight_CombinerGlass": [
+            4.98032,
+            4.98432
+          ]
+        },
+        "0": {
+          "Glazing": [
+            4.690251
+          ],
+          "OpticalSight_CombinerGlass": [
+            4.98032,
+            4.98432
+          ]
+        },
+        "0.032": {
+          "Glazing": [
+            4.692555
+          ],
+          "OpticalSight_CombinerGlass": [
+            4.98032,
+            4.98432
+          ]
+        }
+      },
+      "brake_normals": {
+        "SpeedBrake_L": {
+          "downward_faces": 526,
+          "max_corner_to_face_deg": 18.49,
+          "faces_over_20_deg": 0
+        },
+        "SpeedBrake_R": {
+          "downward_faces": 526,
+          "max_corner_to_face_deg": 18.49,
+          "faces_over_20_deg": 0
+        }
+      },
+      "installed_intersections": {
+        "Airframe / Diverter_L": 153,
+        "Diverter_L / Duct_L": 65,
+        "Airframe / WingBox_L": 160,
+        "Duct_L / WingBox_L": 63,
+        "Airframe / Diverter_R": 157,
+        "Diverter_R / Duct_R": 65,
+        "Airframe / WingBox_R": 160,
+        "Duct_R / WingBox_R": 65
+      }
+    },
+    "interfaces": {
+      "frame": "Origins and axes in glTF right, up, aft metres. Unity parent frames except the stabilators at the shared static hinge. UE landmarks in world forward, right, up cm.",
+      "audited_origins": {
+        "LeadingEdgeFlap_L": {
+          "origin_m": [
+            -1.440999984741211,
+            1.3300000429153442,
+            1.0666559934616089
+          ],
+          "group": "Slats",
+          "axis": [
+            0.8886674046516418,
+            0.0,
+            -0.45855236053466797
+          ],
+          "travel": [
+            0,
+            -24
+          ],
+          "ocs_part": "LeadingEdgeFlap_L"
+        },
+        "LeadingEdgeFlap_R": {
+          "origin_m": [
+            1.440999984741211,
+            1.3300000429153442,
+            1.0666559934616089
+          ],
+          "group": "Slats",
+          "axis": [
+            0.8886674046516418,
+            0.0,
+            0.45855236053466797
+          ],
+          "travel": [
+            0,
+            -24
+          ],
+          "ocs_part": "LeadingEdgeFlap_R"
+        },
+        "TrailingEdgeFlap_L": {
+          "origin_m": [
+            -0.9089999794960022,
+            1.3300000429153442,
+            2.679500102996826
+          ],
+          "group": "Flaps",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            20
+          ],
+          "ocs_part": "TrailingEdgeFlap_L"
+        },
+        "TrailingEdgeFlap_R": {
+          "origin_m": [
+            0.9089999794960022,
+            1.3300000429153442,
+            2.679500102996826
+          ],
+          "group": "Flaps",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            20
+          ],
+          "ocs_part": "TrailingEdgeFlap_R"
+        },
+        "Aileron_L": {
+          "origin_m": [
+            -2.552000045776367,
+            1.3300000429153442,
+            2.679500102996826
+          ],
+          "group": "Roll",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            -35,
+            25
+          ],
+          "ocs_part": "Aileron_L"
+        },
+        "Aileron_R": {
+          "origin_m": [
+            2.552000045776367,
+            1.3300000429153442,
+            2.679500102996826
+          ],
+          "group": "Roll",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            -35,
+            25
+          ],
+          "ocs_part": "Aileron_R"
+        },
+        "Stabilator_L": {
+          "origin_m": [
+            0,
+            1.4500000476837158,
+            5.66949987411499
+          ],
+          "group": "Pitch",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            -17,
+            5
+          ],
+          "ocs_part": "Stabilator_L"
+        },
+        "Stabilator_R": {
+          "origin_m": [
+            0,
+            1.4500000476837158,
+            5.66949987411499
+          ],
+          "group": "Pitch",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            -17,
+            5
+          ],
+          "ocs_part": "Stabilator_R"
+        },
+        "Rudder": {
+          "origin_m": [
+            0,
+            2.0989999771118164,
+            5.829500198364258
+          ],
+          "group": "Yaw",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "travel": [
+            -30,
+            30
+          ],
+          "ocs_part": "Rudder"
+        },
+        "LandingGear_Nose": {
+          "origin_m": [
+            0,
+            1.2109999656677246,
+            -3.0964999198913574
+          ],
+          "group": "Gear",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            94
+          ],
+          "ocs_part": "LandingGear_Nose"
+        },
+        "LandingGear_Main_L": {
+          "origin_m": [
+            -1.6100000143051147,
+            1.246999979019165,
+            2.059499979019165
+          ],
+          "group": "Gear",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            -107
+          ],
+          "ocs_part": "LandingGear_Main_L"
+        },
+        "LandingGear_Main_R": {
+          "origin_m": [
+            1.6100000143051147,
+            1.246999979019165,
+            2.059499979019165
+          ],
+          "group": "Gear",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            107
+          ],
+          "ocs_part": "LandingGear_Main_R"
+        },
+        "SpeedBrake_L": {
+          "origin_m": [
+            -0.44999998807907104,
+            1.041763424873352,
+            0.8924999833106995
+          ],
+          "group": "Brakes",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            45
+          ],
+          "ocs_part": "SpeedBrake_L"
+        },
+        "SpeedBrake_R": {
+          "origin_m": [
+            0.44999998807907104,
+            1.041763424873352,
+            0.8924999833106995
+          ],
+          "group": "Brakes",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            45
+          ],
+          "ocs_part": "SpeedBrake_R"
+        },
+        "Station_Tip_L": {
+          "origin_m": [
+            -4.064000129699707,
+            1.3300000429153442,
+            2.5195000171661377
+          ],
+          "group": "Stations",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            0
+          ]
+        },
+        "Station_Outbd_L": {
+          "origin_m": [
+            -3.134999990463257,
+            1.059999942779541,
+            2.2890429496765137
+          ],
+          "group": "Stations",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            0
+          ]
+        },
+        "Station_Inbd_L": {
+          "origin_m": [
+            -2.4049999713897705,
+            1.0099999904632568,
+            2.081868886947632
+          ],
+          "group": "Stations",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            0
+          ]
+        },
+        "Station_CL": {
+          "origin_m": [
+            0,
+            0.8399999737739563,
+            0.5400000214576721
+          ],
+          "group": "Stations",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            0
+          ]
+        },
+        "Station_Inbd_R": {
+          "origin_m": [
+            2.4049999713897705,
+            1.0099999904632568,
+            2.081868886947632
+          ],
+          "group": "Stations",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            0
+          ]
+        },
+        "Station_Outbd_R": {
+          "origin_m": [
+            3.134999990463257,
+            1.059999942779541,
+            2.2890429496765137
+          ],
+          "group": "Stations",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            0
+          ]
+        },
+        "Station_Tip_R": {
+          "origin_m": [
+            4.064000129699707,
+            1.3300000429153442,
+            2.5195000171661377
+          ],
+          "group": "Stations",
+          "axis": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "travel": [
+            0,
+            0
+          ]
+        }
+      },
+      "control_ids": {
+        "ext_rudder": "Rudder",
+        "ext_all_movable_stabilators_lr": "Stabilator_L",
+        "ext_all_movable_stabilators_lr_right": "Stabilator_R",
+        "ext_ailerons_lr": "Aileron_L",
+        "ext_ailerons_lr_right": "Aileron_R",
+        "ext_main_gear_l": "LandingGear_Main_L",
+        "ext_main_gear_r": "LandingGear_Main_R",
+        "ext_tricycle_gear_and_speedbrakes": "LandingGear_Nose",
+        "ext_leading_edge_flaps_lr": "LeadingEdgeFlap_L",
+        "ext_leading_edge_flaps_lr_right": "LeadingEdgeFlap_R",
+        "ext_speedbrake_l": "SpeedBrake_L",
+        "ext_speedbrake_r": "SpeedBrake_R",
+        "ext_seven_hardpoint_stations": "Station_Tip_L",
+        "ext_trailing_edge_flaps_lr": "TrailingEdgeFlap_L",
+        "ext_trailing_edge_flaps_lr_right": "TrailingEdgeFlap_R"
+      },
+      "late_doors": {
+        "MainDoor_Inboard_L": {
+          "rest_xyzw": [
+            0,
+            0,
+            0.6293204426765442,
+            0.7771459221839905
+          ],
+          "group": "NoseDoors",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            78
+          ]
+        },
+        "MainDoor_Inboard_R": {
+          "rest_xyzw": [
+            0,
+            0,
+            -0.6293204426765442,
+            0.7771459221839905
+          ],
+          "group": "NoseDoors",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            -78
+          ]
+        },
+        "NoseDoor_Aft": {
+          "rest_xyzw": [
+            0,
+            0,
+            -0.7132503986358643,
+            0.7009093165397644
+          ],
+          "group": "NoseDoors",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            -91
+          ]
+        },
+        "NoseDoor_Forward": {
+          "rest_xyzw": [
+            0,
+            0,
+            -0.7132503986358643,
+            0.7009093165397644
+          ],
+          "group": "NoseDoors",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            -91
+          ]
+        },
+        "TrunnionDoor_L": {
+          "rest_xyzw": [
+            0,
+            0,
+            -0.829037606716156,
+            0.5591928362846375
+          ],
+          "group": "NoseDoors",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            -112
+          ]
+        },
+        "TrunnionDoor_R": {
+          "rest_xyzw": [
+            0,
+            0,
+            0.8290376663208008,
+            0.5591927766799927
+          ],
+          "group": "NoseDoors",
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel": [
+            0,
+            112
+          ]
+        }
+      },
+      "canopy": {
+        "group": "Canopy_0",
+        "axis": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "travel": [
+          0,
+          38
+        ],
+        "lift_m": 0.046,
+        "virtual_center": [
+          0.0,
+          2.0329999923706055,
+          -0.840499997138977
+        ]
+      },
+      "front_eye_rfu_mm": [
+        -0.0,
+        1690.50002,
+        2177.99997
+      ],
+      "relative_to_eye_rfu_mm": {
+        "DesignEye_0": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "measured": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PilotSocket_0": {
+          "expected": [
+            0,
+            -40,
+            -760
+          ],
+          "measured": [
+            0.0,
+            -39.99996,
+            -759.99999
+          ]
+        },
+        "EjectionSeat_Front": {
+          "expected": [
+            0,
+            -40,
+            -760
+          ],
+          "measured": [
+            0.0,
+            -39.99996,
+            -759.99999
+          ]
+        },
+        "Canopy": {
+          "expected": [
+            0,
+            -300,
+            -218
+          ],
+          "measured": [
+            0.0,
+            -299.99995,
+            -217.99993
+          ]
+        },
+        "OpticalSight_CombinerGlass": {
+          "expected": [
+            0,
+            681,
+            -51
+          ],
+          "measured": [
+            0.0,
+            681.0,
+            -51.00011
+          ]
+        }
+      },
+      "editor_import": {
+        "nodes": 224,
+        "missing": [],
+        "differences": [],
+        "motion": 114,
+        "keys": 14,
+        "max_error_cm": 7.366012152385866e-07,
+        "landmarks": {
+          "Canopy": [
+            139.050007,
+            -0.0,
+            196.000004
+          ],
+          "EjectionSeat_Front": [
+            165.050006,
+            -0.0,
+            141.799998
+          ],
+          "DesignEye_0": [
+            169.050002,
+            -0.0,
+            217.799997
+          ],
+          "OpticalSight_CombinerGlass": [
+            237.150002,
+            -0.0,
+            212.699986
+          ],
+          "PilotSocket_0": [
+            165.050006,
+            -0.0,
+            141.799998
+          ],
+          "Stabilator_L": [
+            -566.949987,
+            0.0,
+            145.000005
+          ],
+          "Stabilator_R": [
+            -566.949987,
+            0.0,
+            145.000005
+          ],
+          "Station_4": [
+            -54.000002,
+            0.0,
+            57.499999
+          ],
+          "Station_CL": [
+            -54.000002,
+            0.0,
+            83.999997
+          ],
+          "Station_3": [
+            -208.186889,
+            -240.499997,
+            82.499999
+          ],
+          "Station_Inbd_L": [
+            -208.186889,
+            -240.499997,
+            100.999999
+          ],
+          "Station_5": [
+            -208.186889,
+            240.499997,
+            82.499999
+          ],
+          "Station_Inbd_R": [
+            -208.186889,
+            240.499997,
+            100.999999
+          ],
+          "Station_2": [
+            -228.904295,
+            -313.499999,
+            87.499994
+          ],
+          "Station_Outbd_L": [
+            -228.904295,
+            -313.499999,
+            105.999994
+          ],
+          "Station_6": [
+            -228.904295,
+            313.499999,
+            87.499994
+          ],
+          "Station_Outbd_R": [
+            -228.904295,
+            313.499999,
+            105.999994
+          ],
+          "Station_1": [
+            -225.950003,
+            -413.600016,
+            133.000004
+          ],
+          "Station_Tip_L": [
+            -251.950002,
+            -406.400013,
+            133.000004
+          ],
+          "Station_7": [
+            -225.950003,
+            413.600016,
+            133.000004
+          ],
+          "Station_Tip_R": [
+            -251.950002,
+            406.400013,
+            133.000004
+          ]
+        }
+      }
+    },
+    "motion": {
+      "sha256": "3eac8e1b6191d1deb0a0afc08f4c5d9c74194ceb5220a59d562b39006797af03",
+      "tests": {
+        "fixed": 1,
+        "diverter_rays": 12000,
+        "canopy": 3071,
+        "auxiliary": 3528,
+        "seat": 5,
+        "brakes": 4746,
+        "hike": 3717,
+        "retract": 89183,
+        "extend": 89183,
+        "hinge_detail": 244,
+        "eased_hinges": 202,
+        "loaded": 406,
+        "surfaces": 69174,
+        "split": 306,
+        "petals": 100192,
+        "shrouds": 202,
+        "nozzle_rays": 361984
+      },
+      "contacts": {},
+      "sill_contact_deg": {
+        "L": [
+          0
+        ],
+        "R": [
+          0
+        ]
+      },
+      "stay_engagement_m": 0.04964165302415324,
+      "pin_error_m": 1.6858739404357614e-07,
+      "min_engagement_m": 0.0197356541713187,
+      "nose_bearing_min_contacts": {
+        "NoseDoor_Aft": 16,
+        "NoseDoor_Forward": 32
+      },
+      "station_frames": {
+        "Station_1": {
+          "rack": "Station_Tip_L",
+          "offset": [
+            -0.07200002670288086,
+            0.25999999046325684,
+            0.0
+          ],
+          "centre": [
+            -4.136000156402588,
+            -2.259500026702881,
+            1.3300000429153442
+          ],
+          "ground_m": 1.1093827486038208
+        },
+        "Station_2": {
+          "rack": "Station_Outbd_L",
+          "offset": [
+            0.0,
+            0.0,
+            -0.1850000023841858
+          ],
+          "centre": [
+            -3.134999990463257,
+            -2.2890429496765137,
+            0.8749999403953552
+          ],
+          "ground_m": 0.7317851185798645
+        },
+        "Station_3": {
+          "rack": "Station_Inbd_L",
+          "offset": [
+            0.0,
+            0.0,
+            -0.1850000023841858
+          ],
+          "centre": [
+            -2.4049999713897705,
+            -2.081868886947632,
+            0.824999988079071
+          ],
+          "ground_m": 0.6817851662635803
+        },
+        "Station_4": {
+          "rack": "Station_CL",
+          "offset": [
+            0.0,
+            0.0,
+            -0.26499998569488525
+          ],
+          "centre": [
+            0.0,
+            -0.5400000214576721,
+            0.574999988079071
+          ],
+          "ground_m": 0.3527701199054718
+        },
+        "Station_5": {
+          "rack": "Station_Inbd_R",
+          "offset": [
+            0.0,
+            0.0,
+            -0.1850000023841858
+          ],
+          "centre": [
+            2.4049999713897705,
+            -2.081868886947632,
+            0.824999988079071
+          ],
+          "ground_m": 0.6817851662635803
+        },
+        "Station_6": {
+          "rack": "Station_Outbd_R",
+          "offset": [
+            0.0,
+            0.0,
+            -0.1850000023841858
+          ],
+          "centre": [
+            3.134999990463257,
+            -2.2890429496765137,
+            0.8749999403953552
+          ],
+          "ground_m": 0.7317851185798645
+        },
+        "Station_7": {
+          "rack": "Station_Tip_R",
+          "offset": [
+            0.07200002670288086,
+            0.25999999046325684,
+            0.0
+          ],
+          "centre": [
+            4.136000156402588,
+            -2.259500026702881,
+            1.3300000429153442
+          ],
+          "ground_m": 1.1093827486038208
+        }
+      },
+      "stabilator_deg": {
+        "L": [
+          -0.0,
+          -8.5,
+          -17.0,
+          2.5,
+          5.0,
+          -0.0
+        ],
+        "R": [
+          -0.0,
+          -8.5,
+          -17.0,
+          2.5,
+          5.0,
+          -0.0
+        ]
+      },
+      "aperture_radius_m": {
+        "L": [
+          0.18279404938220978,
+          0.1986636519432068,
+          0.21451769769191742
+        ],
+        "R": [
+          0.21451769769191742,
+          0.19866366684436798,
+          0.18279404938220978
+        ]
+      },
+      "opposing_nozzle_gap_lower_bound_m": 0.008974403142929077,
+      "ground": {
+        "0": {
+          "stroke_m": 0.0,
+          "pitch": 0.0,
+          "rise_m": -0.0,
+          "gap_m": 0.0
+        },
+        "0.5": {
+          "stroke_m": 0.1651,
+          "pitch": 1.834038219111064,
+          "rise_m": 0.0659133481264026,
+          "gap_m": 5.907496714030458e-11
+        },
+        "1": {
+          "stroke_m": 0.3302,
+          "pitch": 3.6643256598497334,
+          "rise_m": 0.13162461851083865,
+          "gap_m": 9.628881025847136e-11
+        }
+      },
+      "ue_poses": {
+        "parked": {
+          "checked": 130,
+          "max_cm": 2.388982252348411e-05,
+          "worst": "Station_Outbd_R",
+          "gauges": false
+        },
+        "open": {
+          "checked": 130,
+          "max_cm": 2.388982252348411e-05,
+          "worst": "Station_Outbd_R",
+          "gauges": false
+        },
+        "hiked": {
+          "checked": 130,
+          "max_cm": 2.388982252348411e-05,
+          "worst": "Station_Outbd_R",
+          "gauges": false,
+          "stance": {
+            "stroke_m": 0.3302,
+            "pitch": 3.6643256598497334,
+            "rise_m": 0.13162461851083865,
+            "gap_m": 9.628881025847136e-11
+          }
+        },
+        "deploy": {
+          "checked": 130,
+          "max_cm": 2.7014974453914365e-05,
+          "worst": "Stabilator_L",
+          "gauges": false
+        },
+        "mid": {
+          "checked": 130,
+          "max_cm": 2.44679835062468e-05,
+          "worst": "J85_Feather_R_00",
+          "gauges": false
+        },
+        "doors": {
+          "checked": 130,
+          "max_cm": 2.388982252348411e-05,
+          "worst": "Station_Outbd_R",
+          "gauges": false
+        },
+        "stowed": {
+          "checked": 130,
+          "max_cm": 2.3894283732263282e-05,
+          "worst": "J85_Feather_R_01",
+          "gauges": false
+        },
+        "loaded": {
+          "checked": 130,
+          "max_cm": 3.135673698620003e-05,
+          "worst": "MainDoor_Strut_L",
+          "gauges": true
+        },
+        "unloaded": {
+          "checked": 130,
+          "max_cm": 3.135673698620003e-05,
+          "worst": "MainDoor_Strut_L",
+          "gauges": false
+        },
+        "reset": {
+          "checked": 130,
+          "max_cm": 3.135673698620003e-05,
+          "worst": "MainDoor_Strut_L",
+          "gauges": false
+        }
+      },
+      "aperture_sample": "Radial +X intercept at d=14.65 m, not a circular bore.",
+      "stations": "Gauge offsets and centres in Blender right, forward, up metres. Ground at z=0.",
+      "pin_error": "Brake rod endpoint to plate pin. Lengths in metres. Nose hike resets before retraction."
+    }
+  },
+  "limitations": "Single editor assembly. See production_review.json for limitations and independent retests.",
+  "recommendation": "Preserve the installation for P-12d. Recheck P-11s fit in P-11d and all LODs in P-12e."
+}

@@ -49,13 +49,13 @@ def describe(components):
                 gear={k: v for k, v in bounds.items() if k.startswith("LandingGear_")})
 
 
-def import_kit(key):
+def import_kit(key, source=None):
     manager = ue.InterchangeManager.get_interchange_manager_scripted()
     params = ue.ImportAssetParameters()
     params.is_automated = True
     pipeline = scene.lod0_stack(params)
     before = set(actors.get_all_level_actors())
-    src = manager.create_source_data(str(fixtures()[key]))
+    src = manager.create_source_data(str(source if source is not None else fixtures()[key]))
     assert manager.import_scene(f"/Game/P11/{token}_{mode}_{key}", src, params)
     del pipeline
     ue.AutomationLibrary.finish_loading_before_screenshot()
@@ -101,14 +101,18 @@ def ground():
     return plane, mid
 
 
-def initialize():
+def initialize(assembly=None):
     global cockpit, models, camera, lens, target, asphalt, lights, exterior, plane
-    cockpit = scene.audit(render_images=False)
-    report = json.loads((out / "editor.json").read_bytes())
-    assert not report["errors"], report["errors"][:3]
-    data["imports"]["p11"] = describe(cockpit)
-    models = meshes(cockpit)
-    exterior = import_kit("p12a") + import_kit("p12b")
+    if assembly is None:
+        cockpit = scene.audit(render_images=False)
+        report = json.loads((out / "editor.json").read_bytes())
+        assert not report["errors"], report["errors"][:3]
+        data["imports"]["p11"] = describe(cockpit)
+        models = meshes(cockpit)
+        exterior = import_kit("p12a") + import_kit("p12b")
+    else:
+        cockpit, models = {}, {}
+        exterior = import_kit("assembly", assembly)
     from ue_illumination import place
     air = place(scene, ue.SkyAtmosphere, ue.SkyAtmosphereComponent, ue.Vector(0, 0, -180000))
     air.set_editor_property("transform_mode", ue.SkyAtmosphereTransformMode.PLANET_TOP_AT_COMPONENT_TRANSFORM)
