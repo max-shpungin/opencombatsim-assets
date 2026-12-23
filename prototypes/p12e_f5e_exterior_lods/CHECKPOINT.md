@@ -20,7 +20,7 @@ Treat LOD0 as a finished AAA flight simulator exterior. Astra owns the creative 
 
 ## Where to resume
 
-**Recommended session** · Resume P-12e, LOD0 only · Persistent, High. Verify the approved master first and use the [gun deflector surround](V10_INSPECTION.md#fixed-panel-seam-quality) to judge fixed seams before applying the technique across the aircraft.
+**Choose Persistent** to resume P-12e for LOD0 only. Verify the approved master first and use the [gun deflector surround](V10_INSPECTION.md#fixed-panel-seam-quality) to judge fixed seams before applying the technique across the aircraft.
 
 - Repository `C:\Users\Max\Projects\ocs-assets`, branch `proto/p-12e`, current base `165800f618111e8a14a3c3490caeec1df175d112`. The preserved source commit `d4cf2ac0c6041a140795b609bdd0b7edf2c0a042` is already an ancestor. Stay on the matching branch. Protect uncommitted and ignored work.
 - Read [AGENTS](../../AGENTS.md), [art direction](../../ART_DIRECTION.md), [contracts](../../ASSET_CONTRACTS.md), [decisions](../../DECISIONS.md), [F-5 plan](../../F5_PLAN.md), [queue P-12e](../../queue.toml), prerequisite receipts, Track A replies B02/B04 and the assigned [pack](../../reference_docs/visual_refs/packs/f5e_f2_exterior_stores/). Review the [v10 decision](../p12d_exterior_refinement/v10-director-review/DECISION.md), [findings](../p12d_exterior_refinement/v10-director-review/FINDINGS.md) and [accepted views](../p12d_exterior_refinement/v10/_renders/review-00cfd15685/F5E-Director-v10/START-HERE.md).
