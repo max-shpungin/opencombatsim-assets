@@ -1,0 +1,583 @@
+{
+  "task_id": "P-12-audit",
+  "stage": "audit",
+  "inputs": {
+    "configuration": "1986 USAF F-5E shark nose, enlarged LEX, 01549 markings, clean rails and empty pylons. F-5F installation study only. P-06 supplies runtime behaviour only.",
+    "repo_base": "c7cdbed",
+    "prerequisite": "P-UE1 f041307669eb7470750cc2e164b370a2a97d69cc",
+    "track_a": {
+      "revision": "f6c1586eac5a31ac0654b9cead8df7f48b27ab064a454cbbc8a8d06de03b00cb",
+      "loader_sha256": "95db62b67af1fd53a47de240bfa60dcb4603802d1ba4848ba30fc00cbb479a65",
+      "asset_pin": "53dd1b443049ad836ad9759f762081ce953f742b",
+      "reply": "docs/TRACK_B_REPLIES.md B04 acknowledges P-11d adoption map. B02 stays open."
+    },
+    "sha256": {
+      "../pue1_ue5_inspection/evidence/side_neutral.png": "bdae0f731491666f8d34ad3e430658d2f391b1a8e2fcabd3717f5d95c9a2e3d6",
+      "../pue1_ue5_inspection/evidence/quarter_sun.png": "3df5a5257dfc9d939611dd8f0f94e5193f976c3f6857a7137682cd66b39a1150",
+      "../pue1_ue5_inspection/evidence/quarter_neutral.png": "05a818870fc4318c4918842e707d490673e23001dd3e1ae776f1b0b66c081274",
+      "../p11_f5f_rear_station_assembled_2seat/f5f_2seat.glb": "8a5af764269d8dbd1db22a9c2d42e30318c67389ef43a770401a93007789d23c",
+      "../p12a_f5e_hero_fuselage_empennage/f5e_hero_fuselage.glb": "4b6bcc561134f29d54e78f41ab0074a3854bfe47ece607f560ad6486e664999f",
+      "../p12b_f5e_hero_wings_gear_stores/f5e_hero_wings_gear_stores.glb": "abefde22e846407abd9a0815b306106e814c09d7a48beb45e5e0842e54871333",
+      "../p06_exterior_lod_terrain_patch/fighter_proxy_lod0.glb": "f03e7d3598d9bc98ccdb2c85a874cf1c0a21a96e076457be6467cb5a358f8e3d",
+      "../p06_exterior_lod_terrain_patch/fighter_proxy_lod1.glb": "590e6d4acec685b413ae3e05cc546236e92e4c91b5d5b313dedbfe486ef777d8",
+      "../p06_exterior_lod_terrain_patch/fighter_proxy_lod2.glb": "ef0abd6111ff2fc7b051f3901d745e836fbd8b0447033bf851d269ee9bfe2a40",
+      "../p06_exterior_lod_terrain_patch/fighter_proxy_lod3.glb": "c4a816242ccfabaf6d1193c58d29a2c9e15a525f8dde7cfa281bb9f5eb319785"
+    },
+    "study_only": {
+      "pack": "f5e_f2_exterior_stores",
+      "inspected": [
+        "SPEC_SHEET.toml",
+        "CONTROL_INVENTORY.md",
+        "01_manual_fig1_2_general_arrangement_300dpi.png",
+        "02_nasa_cr158936_p048_f5f_3view_300dpi.png",
+        "03_nasa_cr158936_p049_f5e_3view_300dpi.png",
+        "04_nasa_cr158936_p079_forebody_fineness_300dpi.png",
+        "05_affdl_tr78_94_p018_f5_planforms_300dpi.png",
+        "06_affdl_tr78_94_p083_shark_nose_sections_300dpi.png",
+        "07_photo_usmc_vmft401_f5n_flightline_pd.jpg",
+        "08_photo_usaf_527tftas_alconbury_f5e_pd.jpg",
+        "09_photo_usaf_f5f_2seat_stores_pd.jpg",
+        "10_photo_f5f_rollout_chute_pd.jpg",
+        "11_photo_f5e_m39_nose_cannon_troughs.jpg",
+        "12_photo_f5e_main_gear_belly_speedbrakes.jpg",
+        "13_photo_f5e_splitter_plate_lex_root.jpg",
+        "owner_01_f5e_3view_7station_stores.png",
+        "owner_02_f5e_scale_m39_gear_details_4k.png"
+      ],
+      "use": "01 and NASA 02–04 establish variants, arrangement and primary dimensions. 05–06 distinguish LEX and forebody sections. 08 supports markings and stance, 09–10 tandem context. 07 is an N, 10 a different operator, 11–13 walkarounds and owner drawings support construction only. Do not infer exact 1986 equipment or metric ratios from perspective."
+    }
+  },
+  "settings": {
+    "rerun": [
+      "python -B prototypes/p12audit_exterior_audit/inspect_exterior.py",
+      "python -B prototypes/p12audit_exterior_audit/measure.py --check",
+      "node prototypes/p12audit_exterior_audit/probe_motion.mjs --check"
+    ],
+    "environment": "UE 5.9.0-61469031+++UE5+Release-5.9 Windows 11 26H2 26300.10251, Ryzen 7 9800X3D, RTX 5090 driver 616.92. D3D12 SM5, offscreen Interchange ImportScene using the P-UE1 LOD0 pipeline. Node 26.13.1 CPU replay, NumPy 2.5.5.",
+    "acquisition": "Two clean editor runs. The first identified ambiguous occlusion and ground context. The second supplied all retained detail frames including the hull isolation, oblique lip and matched wing pair. No Blender rebuild. P-UE1 side and two quarter originals use the same input hashes.",
+    "render": "SceneCapture2D at native 1920×1080, 100%, manual bias +1 and toe 0.15, final LDR gamma 2.2. Five captures with synchronous readback per pose. No texture streaming or dynamic resolution.",
+    "camera": "See captures.json for measured poses, horizontal FOV, pixels per metre at target, visibility, commands, imported landmarks and hashes. 5 m eye-to-feature except front 52 m and plan 76 m. Both long views are perspective. P-UE1 baseline.json settings.other_poses gives scale views.",
+    "lights": "P-UE1 SkyAtmosphere. Right/forward/up directions to key (−460,320,840) 2.4 lux, fill (450,−850,330) 1.0 and bounce (−400,−350,−650) 0.55. Light factor 1 or 1.65 underneath. Ground z=0 through the three rear views, then −60 m for the wing, underside and tandem series. Four key cascades to 50 m.",
+    "controls": "Both kit roots at origin with +90° yaw. Static by default. Deflected and brakes use authored positive group endpoints, jack solution and rod extension. Racks uses retracted gear and closed door endpoints. Hull-hidden views isolate occlusion only. No live simulation. P-11 hidden except tandem. No F shell generated.",
+    "measurement_method": "measure.py samples the original indexed GLB triangles at pack stations, excluding the fin from crown. Axis-parallel two-sided probes through the two afterbodies, three paired wells and 64 brake holes. Contact within 0.1 mm of grade. Component-origin comparison at 0.001 cm. All values in measurements.json. These probes are local tests. They do not bound every surface."
+  },
+  "measurements": {
+    "components": {
+      "pitot_radome_forebody": {
+        "action": "preserve",
+        "receiving_slice": "P-12d",
+        "confidence": "high on profile, medium on chine",
+        "observed": "The upper run stays slim through the break at d 1.80. Width and height across d 1.00 are 239 and 200 mm, increasing to 590 and 480 mm at 1.80. Station residuals through 5.65 are within 4.55 mm in the sampled half-width, keel and crown.",
+        "risk": "The plan taper reads almost straight. Meeting width anchors does not establish the 50° local chine in 06.",
+        "retest": "Protect longitudinal anchors. Compare the leading shoulder in orthographic plan and oblique highlight against 06 and 07 before reshaping.",
+        "evidence": [
+          "evidence/nose.png",
+          "evidence/plan.png",
+          "evidence/front.png",
+          "../pue1_ue5_inspection/evidence/side_neutral.png"
+        ],
+        "study_views": [
+          "03",
+          "04",
+          "06",
+          "07",
+          "08"
+        ]
+      },
+      "M39_troughs_and_fittings": {
+        "action": "refine",
+        "receiving_slice": "P-12d",
+        "confidence": "medium",
+        "observed": "Two dark teardrops frame recessed muzzle faces. Strong scoops in the elevated view, slimmer at the side. The port vane and static port have physical bases.",
+        "risk": "11 shows more muzzle relief than the pack’s flush rule implies. Different fit and camera may account for this.",
+        "retest": "Match 11 down the deck and 13 at the side. Refine trough rims and shadow only where both support it. Keep recessed barrels and port vane. Verify underside probes against 01.",
+        "evidence": [
+          "evidence/guns.png",
+          "evidence/nose.png",
+          "evidence/ue5.png"
+        ],
+        "study_views": [
+          "01",
+          "11",
+          "13",
+          "owner_02"
+        ]
+      },
+      "E_bay_and_seat": {
+        "action": "replace locally",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "The opening is recessed, but RecessLiner fills an empty bay. There is no seat, coaming, occupant or installed cockpit in either kit.",
+        "risk": "The empty opening dominates 5 m inspection. A brighter sky cannot supply the missing silhouette.",
+        "retest": "Use liner=False with the fitted bay, seat, rear wall and shelf. Check the seat reference point, rim, coaming and sightline with the P-11s datums. Recheck with crew.",
+        "evidence": [
+          "evidence/ue5.png",
+          "evidence/plan.png",
+          "../pue1_ue5_inspection/evidence/quarter_sun.png"
+        ],
+        "study_views": [
+          "03",
+          "07",
+          "08",
+          "13"
+        ]
+      },
+      "E_glazing_bow_and_spine": {
+        "action": "refine",
+        "receiving_slice": "P-12c",
+        "confidence": "high for fit, medium for appearance",
+        "observed": "Optical BLEND alpha 0.235 spans d 4.310–6.295, width 0.890 and crown 2.490 m. The arch continues into a smooth spine. The skirt is weak beside 13. BOW_D 5.06 begins the bow band, the sampled crown at d 5.16 is 2.410.",
+        "risk": "Faint glass depends on background, transmission and the empty tub. A static shell cannot demonstrate hatch travel.",
+        "retest": "Keep the crown and gasket curve. Check installed skirt, metal thickness, coaming, hinge, travel and duplicate glazing before changing opacity. Compare P-UE1 lighting pair.",
+        "evidence": [
+          "evidence/ue5.png",
+          "evidence/front.png",
+          "../pue1_ue5_inspection/evidence/quarter_neutral.png",
+          "../pue1_ue5_inspection/evidence/quarter_sun.png"
+        ],
+        "study_views": [
+          "03",
+          "07",
+          "13"
+        ]
+      },
+      "F_forward_shell": {
+        "action": "replace locally",
+        "receiving_slice": "P-13",
+        "confidence": "high on dimensions, fit unverified",
+        "observed": "P-11 inserted at protected eyes overlaps the unchanged E deck at both ends. The stowed rear acrylic reaches dF 7.906274, 439.274 mm aft of 6.40 + 1.067. This is an envelope difference.",
+        "risk": "A stretched E opening runs through the instructor canopy. Its intersection depth cannot be read from the overlay.",
+        "retest": "Preserve both eyes. Loft the rising sill, bulkhead, paired bows and rear fairing to the actual P-11c boundaries. Verify both hatches and seals independently.",
+        "evidence": [
+          "evidence/tandem.png",
+          "evidence/ue5.png"
+        ],
+        "study_views": [
+          "01",
+          "02",
+          "04",
+          "09",
+          "10"
+        ]
+      },
+      "inlet_lips_and_LEX": {
+        "action": "refine",
+        "receiving_slice": "P-12d",
+        "confidence": "medium-high",
+        "observed": "Head-on D mouths are convincing. Obliquely the cheek is rounder and the LEX nose fuller than 13. Half-width d 6.10 is 741.4 mm against 700 nominal, falling within 0.1 mm of 880 at 6.40.",
+        "risk": "A global narrowing would lose the correct 1.76 m shoulder. The dark lower wedge may be the diverter return.",
+        "retest": "Match 13 from below, inspect both roots at grazing incidence and reconcile the local sweep, lip corners and wedge only. Retain shoulder and throat datums.",
+        "evidence": [
+          "evidence/front.png",
+          "evidence/plan.png",
+          "evidence/lip.png",
+          "evidence/ue5.png"
+        ],
+        "study_views": [
+          "03",
+          "05",
+          "07",
+          "13"
+        ]
+      },
+      "splitters_and_bleed": {
+        "action": "refine",
+        "receiving_slice": "P-12d",
+        "confidence": "high",
+        "observed": "A real stand-off plate, wedge and spacers frame a gap. bleed_panel in fuselage_empennage.py maps a quad to the punched pattern in paint.py.",
+        "risk": "The fore bleed field lacks the recessed geometry required by CONTROL_INVENTORY. It cannot supply parallax at the lip.",
+        "retest": "Cut the evidenced recess and its returns, keeping fine perforation relief where appropriate. Check grazing parallax on each side.",
+        "evidence": [
+          "evidence/lip.png",
+          "evidence/inlet.png"
+        ],
+        "study_views": [
+          "07",
+          "13"
+        ]
+      },
+      "ducts_and_compressors": {
+        "action": "preserve",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "Both mouths reveal stages in front view. Rays at |x| 0.568, height 1.497 first hit at d 7.8517, about 1.75 m behind the nominal splitter. The oblique shadow has true depth.",
+        "risk": "A dark lip angle alone could be mistaken for a blank.",
+        "retest": "Retain duct returns and compressor depth, test normal direction and daylight after fitting and one-sided conversion.",
+        "evidence": [
+          "evidence/inlet.png",
+          "evidence/lip.png",
+          "evidence/front.png"
+        ],
+        "study_views": [
+          "01",
+          "03",
+          "13"
+        ]
+      },
+      "waist_and_aft_keel": {
+        "action": "refine",
+        "receiving_slice": "P-12c",
+        "confidence": "high on deviation",
+        "observed": "Half-width reduces from 0.859 at d 7.20 to 0.650 at 13.0. The keel at 12.20 is 1.0826 m versus 1.160 nominal. aft_side explicitly lowers this section for root sweep.",
+        "risk": "The 77 mm deeper belly affects aft silhouette and tail clearance. The broad assembly tolerance cannot resolve a local discrepancy.",
+        "retest": "Keep the waist. Compare a fitted side overlay and swept stabilator envelope together before altering the lower turn. Check arresting hook and starter inlet provision against 01 items 26–27. Neither was positively identified in the lower view.",
+        "evidence": [
+          "evidence/plan.png",
+          "evidence/tail.png",
+          "evidence/racks.png",
+          "../pue1_ue5_inspection/evidence/side_neutral.png"
+        ],
+        "study_views": [
+          "01",
+          "03",
+          "08",
+          "owner_01",
+          "owner_02"
+        ]
+      },
+      "fin_rudder_and_chute": {
+        "action": "preserve",
+        "receiving_slice": "P-12d",
+        "confidence": "high",
+        "observed": "Straight descending trailing edge, distinct rudder joint and rounded chute cone. The top at 4.064 m has 643 mm of flat between rolled ends at d 12.705–13.348 versus nominal 700 mm.",
+        "risk": "Corner radii shorten the flat by 57 mm. Deployed chute and exact fuel vent fit remain unproven.",
+        "retest": "Keep the trapezoid and fillet. Check the cap against the side overlay, fuel vent, ±30° rudder clearance and chute interface.",
+        "evidence": [
+          "evidence/tail.png",
+          "../pue1_ue5_inspection/evidence/side_neutral.png"
+        ],
+        "study_views": [
+          "01",
+          "03",
+          "08",
+          "10"
+        ]
+      },
+      "stabilators": {
+        "action": "preserve",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "4.310 m actual span, pivot at d 13.010 and height 1.450, 210 mm below nozzle axes. The low set and root overlap read correctly.",
+        "risk": "The shared motion driver reverses signed pitch in the consumer. The preserved shape does not qualify the binding.",
+        "retest": "Keep the planform. Restore individually addressable surfaces, check root sweep, both signs and variant stops per TRACK_A.md.",
+        "evidence": [
+          "evidence/plan.png",
+          "evidence/tail.png",
+          "evidence/front.png"
+        ],
+        "study_views": [
+          "01",
+          "02",
+          "03",
+          "09"
+        ]
+      },
+      "wings_flaps_and_ailerons": {
+        "action": "refine",
+        "receiving_slice": "P-12d",
+        "confidence": "medium-high",
+        "observed": "Thin sweep and 4.00 mm rest flap-to-aileron spanwise separation on both sides. The starboard trailing edge splits visibly at +20° flap and −35° aileron. The inner cut and rail end expose plain edges.",
+        "risk": "Endpoint daylight does not certify hinge attachment or clearance.",
+        "retest": "Keep planform and pivots. Check underside pins, root ends and seals at intermediate roll and flap combinations. Preserve signed LE and TE rotation.",
+        "evidence": [
+          "evidence/plan.png",
+          "evidence/wing.png",
+          "evidence/deflected.png"
+        ],
+        "study_views": [
+          "01",
+          "03",
+          "05",
+          "owner_01"
+        ]
+      },
+      "auxiliary_intakes_and_lights": {
+        "action": "refine",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "Aft vanes have physical slats in a recessed cassette. The static Airframe batch also carries their pins and navigation light fairings.",
+        "risk": "The vanes have no separate motion driver. Visible lenses alone do not establish lit states.",
+        "retest": "Keep geometry, separate the necessary moving parts, establish the auxiliary-door schedule and recheck light placement under power.",
+        "evidence": [
+          "evidence/tail.png",
+          "evidence/wing.png",
+          "evidence/lip.png"
+        ],
+        "study_views": [
+          "01",
+          "08",
+          "12",
+          "13"
+        ]
+      },
+      "gear_stance_legs_and_wheels": {
+        "action": "preserve",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "All three tires touch grade. Each has 16 vertices within 0.1 mm. Main centers ±1.905 at d 9.400 and nose d 4.244 give the required 3.810 tread and 5.156 wheelbase.",
+        "risk": "The 52 m frontal view loses much of the ground shadow beyond the 50 m key cascade range. It is unreliable for contact. The nose hike lacks an independent driver.",
+        "retest": "Protect hubs, scissor links and contacts. Verify normal and hiked stance, compression and gear sweep in the fitted shell.",
+        "evidence": [
+          "evidence/nosegear.png",
+          "evidence/main.png",
+          "evidence/front.png",
+          "../pue1_ue5_inspection/evidence/side_neutral.png"
+        ],
+        "study_views": [
+          "02",
+          "03",
+          "07",
+          "08",
+          "12",
+          "owner_02"
+        ]
+      },
+      "gear_wells_and_doors": {
+        "action": "refine",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "The E skin crosses both nose and inboard main openings. P-12b supplies separate liners, angular cuffs and doors. Nose leaves together extend d 2.963–4.455, about 300 mm high when down. With Airframe hidden, lines and actuators emerge behind the skin. The angular lip remains.",
+        "risk": "Black wedges and broad lips survive on the lower view. The hanging rectangle is heavy against 08. Door angle, parked state and uncut skin confound finish.",
+        "retest": "Cut the actual skin, displace ventral aerials per VENTRAL and inspect the inboard wells. Retest the parked outline from 08 and relief from 12 before changing leaves. Sweep struts, cuffs and doors.",
+        "evidence": [
+          "evidence/main.png",
+          "evidence/nosegear.png",
+          "evidence/racks.png",
+          "evidence/wells.png"
+        ],
+        "study_views": [
+          "07",
+          "08",
+          "12",
+          "13",
+          "owner_02"
+        ]
+      },
+      "ventral_brakes": {
+        "action": "refine",
+        "receiving_slice": "P-12d",
+        "confidence": "high",
+        "observed": "32 actual bores per paddle pass center and 19 mm probes, all blocked at 30 mm. Triangular dark webs repeat near the holes. On each exported paddle four downward triangles have a corner normal more than 20° from the face, maximum 23.28°.",
+        "risk": "Source normals warrant investigation, though their precise contribution to the UE highlight is uncertain. The hull still closes both recesses.",
+        "retest": "P-12c must cut wells and solve jacks first. Inspect the deployed smooth web under grazing light, correct local shading, preserve through-bores. 12 does not prove hole count.",
+        "evidence": [
+          "evidence/brakes.png",
+          "evidence/main.png"
+        ],
+        "study_views": [
+          "01",
+          "12"
+        ]
+      },
+      "J85_shroud_and_blanks": {
+        "action": "replace locally",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "Two independent closures mask each core. Rear rays meet NozzleBlanks d 14.360538, Airframe d 14.282, then J85 d 13.849444. Hiding just the named sleeves restores petals but leaves black discs.",
+        "risk": "The temporary shroud face blocks the entire axial view. This is geometry, independent of exposure.",
+        "retest": "Build the hull with nozzle_blanks=False before installing the J85s. Verify visible liner, inner rings and collar closure at the matched rear camera without hiding anything.",
+        "evidence": [
+          "evidence/exhaust.png",
+          "evidence/uncapped.png",
+          "evidence/cores.png",
+          "evidence/tail.png"
+        ],
+        "study_views": [
+          "01",
+          "03",
+          "08"
+        ]
+      },
+      "J85_petals_and_cores": {
+        "action": "optimize",
+        "receiving_slice": "P-12e",
+        "confidence": "high",
+        "observed": "Two detailed cores and 32 leaves per engine exist. The 64 leaf primitives alone exceed the 55 primitive LOD0 budget.",
+        "risk": "A rigid merge would freeze the aperture. The isolation view removes other hull features and cannot pass installed fit.",
+        "retest": "Keep the rings and liner. P-12c must verify both apertures and captured bearings. Prove reduced draw grouping with preserved −7.5° travel, seams and independent engine state before LOD approval.",
+        "evidence": [
+          "evidence/cores.png",
+          "evidence/uncapped.png"
+        ],
+        "study_views": [
+          "01",
+          "08",
+          "owner_02"
+        ]
+      },
+      "seven_stations": {
+        "action": "refine",
+        "receiving_slice": "P-12c",
+        "confidence": "high",
+        "observed": "Two tip rails, four underwing racks and one centerline unit are present. The gear-up view separates each position. Tip origins sit on the outer edges.",
+        "risk": "All origins differ from P-06. Rail edge, store axis and station pivot are distinct. No loaded clearance was measured.",
+        "retest": "Keep bare placement as a starting point. Validate all local attachment frames, keying and loaded swept envelopes. Keep socket transforms invariant across production LODs.",
+        "evidence": [
+          "evidence/racks.png",
+          "evidence/front.png",
+          "evidence/plan.png"
+        ],
+        "study_views": [
+          "01",
+          "03",
+          "09",
+          "10",
+          "owner_01",
+          "owner_02"
+        ]
+      },
+      "markings_materials_and_LODs": {
+        "action": "optimize",
+        "receiving_slice": "P-12e",
+        "confidence": "high",
+        "observed": "49, 01549, rescue arrow, E triangle and asymmetric national markings read. Original 4K skin and wing maps, 2K equipment and cards use JPEG and PNG. Transfers repeats across files.",
+        "risk": "Faint glass, variation in gray and shadows depend on light. Opaque two-sided flags, material and primitive counts are export issues. No production LOD chain exists.",
+        "retest": "Retain layout and wear, recheck registration at racks, legibility and mips. Consolidate shared maps and materials, audit winding before culling, resolve B02. Test full LOD transitions including 50 m, 300 m and 2 km.",
+        "evidence": [
+          "evidence/ue5.png",
+          "evidence/nose.png",
+          "evidence/plan.png",
+          "evidence/tail.png",
+          "evidence/racks.png",
+          "../pue1_ue5_inspection/evidence/quarter_neutral.png",
+          "../pue1_ue5_inspection/evidence/quarter_sun.png"
+        ],
+        "study_views": [
+          "07",
+          "08",
+          "13"
+        ]
+      }
+    },
+    "interfaces": {
+      "identity": {
+        "p06": "All four P-06 files match assets/airframes, sibling assets.lock and the installed Track A copies byte for byte. All 22 node records are identical across levels. Keep all 14 ocs_part names, seven Station_* labels and rest reset behaviour. Airframe is the fixed mesh. No P-06 pilot socket.",
+        "p12": "110 named nodes including 106 mesh nodes. Local positions, parent links within each tree, unit scale and 96 ocs_motion strings agree in UE. Largest reported relative origin discrepancy <0.000001 cm. No explicit ocs_part tags. Import does not establish motion behaviour.",
+        "detail": "measurements.json interfaces maps every required name to original pivot, axis, signed range and actual kit driver. P-06 mirrors pivot_m, axis and degrees as JSON text alongside ocs_hinge and ocs_limits_deg. P-12 uses group, axis and ordered travel. Preserve translations and rest rotations once. Do not double-apply pivots to already-local vertices."
+      },
+      "frames": {
+        "coordinates": "Blender (right, forward, up) metres → glTF (right, up, aft). After UE root +90 yaw, glTF (x,y,z) maps to (−100z,100x,100y) cm. Swap Y/Z and negate quaternion vector part locally for the reflected basis. Check transformed endpoints as well as pivot locations.",
+        "distances": "d increases aft from the probe. glTF z = d − length/2. E probe at d=0, main d=9.400, nozzle end d=14.681. Distinguish ground origin from P-11 front-eye origin and from the seat reference point.",
+        "E": {
+          "length_m": 14.681,
+          "height_m": 4.064,
+          "rails_m": 8.128,
+          "main_tread_m": 3.81,
+          "wheelbase_m": 5.156,
+          "eye_gltf_m": [
+            0,
+            2.178,
+            -1.6905
+          ],
+          "PilotSocket_Front_gltf_m": [
+            0,
+            1.418,
+            -1.6505
+          ],
+          "target": "PilotSocket_0, retain legacy mapping explicitly. Front seat reference point is 40 mm aft and 760 mm below design eye."
+        },
+        "F": {
+          "length_m": 15.748,
+          "height_m": 4.02,
+          "wheelbase_m": 6.452,
+          "nose_d_m": 4.015,
+          "main_d_m": 10.467,
+          "eye_gltf_m": [
+            [
+              0,
+              2.178,
+              -2.224
+            ],
+            [
+              0,
+              2.308,
+              -0.794
+            ]
+          ],
+          "proposed_seat_origins_gltf_m": {
+            "PilotSocket_0": [
+              0,
+              1.418,
+              -2.184
+            ],
+            "PilotSocket_1": [
+              0,
+              1.548,
+              -0.754
+            ]
+          },
+          "basis": "P-11 shell and EjectionSeat_Front/Rear relative translations, proposed only. In the unchanged E aft frame, translate P-11 to forward 2.7575, up 2.178 m. Subtract 0.5335 m forward on F recenter. Preserve 1.430 aft and 0.130 up between eyes. Check both seat and crew anchors against P-11c.",
+          "shared": "Hold wing box, ducts, main gear, engines and low tail on the shared aft tooling. Add 1.067 to aft d, independently shift nose axle 1.296 forward relative to mains. Separate left gun only, fences, external tail ballast, tandem cutout and 44 mm lower fin per pack. Recheck ventral fit and station origins after recenter."
+        }
+      },
+      "stations": {
+        "names": [
+          "Station_Tip_L",
+          "Station_Outbd_L",
+          "Station_Inbd_L",
+          "Station_CL",
+          "Station_Inbd_R",
+          "Station_Outbd_R",
+          "Station_Tip_R"
+        ],
+        "finding": "Every origin changes. Inboard pivots move 1.015 m out, 0.546 m down and 0.180 m aft. Tip pivot |x|=4.064 m is 64 mm outside the nominal 4.000 m missile axis. This is an attachment-frame question. Do not offset a store without measuring its lug and rail.",
+        "test": "Compare named local frames and world axes with the manifest at all levels. Check mounted orientation, pair spacing, fin, wheel, door, brake and ground clearance at both ends and intermediate states. Seven bare mounts only here."
+      },
+      "articulation": {
+        "replay": "motion.json records the sibling loader’s CPU response to each file separately. All four fallback samples agree. Ordered travel and explicit-part paths differ. Compare real endpoints to the Rust F5AutoFlapDamperFcs stops before approval.",
+        "pitch": "P-06 leaves follow −17 and +5°. P-12a routes both through TailplanePivot [5,−20]. At −17° it returns +5°, at +5° it returns −5.882353°. Both leaf part keys are missing. Keep the shared hinge geometry, remove parent/child double driving and bind the signed E −17/+5 and F −20/+5 stops.",
+        "gear": "P-06 X +90 nose and opposite Z 87° mains are illustrative. P-12b X +94 nose, −Z mains L −107 / R +107. Gear also drives strut doors. Six NoseDoors records include inboard mains and trunnions. Retraction u=1−gearPosFrac. Consumer eases struts over 0.15–0.85, those doors close in last 0.15. No Doors group in kit. Recheck extension as well as retraction and hike.",
+        "wing": "Preserve slat negative local angle (−24), flap positive (+20), rudder ±30, left/right roll differential and physical stops. Roll +25 gives L +25, R −25 on proxy and +25, −35 on kit. Gear-up differential +16.25 gives +16.25, −22.75 on kit, beyond Rust +14, −18.5 stops. Verify actual per-side state and both configurations.",
+        "brakes": "Both use +48° at fraction 1. Rust model calculates 45° clean or 30° at stores_drag_index >=1.5. Fraction alone cannot select the physical endpoint. UE scripted 48° geometry diagnostic solves BrakeRod_L 64.591° total and glTF Z scale 1.533. CPU consumer applies 65.572° and scale 1. Preserve pin coincidence at all times.",
+        "other": "No current nozzle dispatch in applyExteriorArticulation. Stations are zero-travel mounts. The kit lacks independent canopy, auxiliary louvers and nose hike motion. Resolve source/runtime ownership before P-12e."
+      },
+      "tests": {
+        "retained": [
+          "ocs-sdk cockpit_gltf.rs harvested_f5_and_proxy_glbs_pass_contract checks geometry and Gate 1D for four files. Preserve tier and LOD gates, including validates_airframe_lod_monotonicity_and_rejects_non_monotonic.",
+          "tools/ci/ui_smoke_gate.mjs lines 1043–1146 at Track A revision in inputs checks selected part keys, rest and stowed gear quaternion components, negative LEF and positive brake motion. Synthetic door sequence exercises signed travel. No assertion of pitch despite the input. Actual nose +94° misses the 90° check. Left main passes a loose magnitude check.",
+          "modules/nato_tactical/src/nato_tactical_models.rs f5e_aileron_spring_stop_actuator_rates_roll_and_cadc_pitch_schedule sets physical expectations. Compare matched states and actual world transforms, including both roll directions and loaded brakes.",
+          "P-12b verification.py 101 petal poses, 51 gear steps and 17×9 flap/aileron pairs apply to a specially cut assembly. Rerun against P-12c and the actual export. Include swept roots, critical door transitions and attachment frames.",
+          "Keep flyable3d.js fallback order and shared-model reset. Its current 400/1500/5000 m selectors do not define UE screen sizes. Verify LOD0–3 on both sides of each transition in motion and repeat near and far samples on candidates."
+        ],
+        "run_here": "UE editor import, targeted poses, geometry probes, digest and CPU checks only. No full Track A smoke, Rust suite, historical Blender sweep or runtime adoption."
+      },
+      "accounting": {
+        "source_sum": {
+          "triangles": 132585,
+          "primitives": 140,
+          "materials": 23,
+          "image_entries": 12,
+          "opaque_double_sided": 16
+        },
+        "boundary": "Arithmetic sum of unmodified files before cuts, optimization or cockpit. 64 nozzle leaves alone exceed 55 primitives. Preserve all interfaces while meeting 150k/45k/15k/4k triangles, 55 through 8 primitives and 10 materials. Test external map bytes, sharing, +Y normals and packet size under B02. P-UE1 stock Interchange failed KTX2. Retain the current gates."
+      }
+    },
+    "priorities": {
+      "visible_impact_in_order": [
+        [
+          "P-12c",
+          "Fill the E cockpit and fit the canopy rim while protecting both variants’ eyes. Reserve the F rear opening for P-13."
+        ],
+        [
+          "P-12c",
+          "Eliminate the two exhaust closures and cut the hull for real wells. Recheck gear doors, broad cuffs, deployed brakes and centerline clearance."
+        ],
+        [
+          "P-12d",
+          "Resolve the inlet lip, bleed recess and LEX junction against the matched side and front studies."
+        ],
+        [
+          "P-12d",
+          "Retest brake shading, hinge end plates, M39 relief, aft keel and tail cap at the same 5 m cameras. Keep confirmed shapes."
+        ],
+        [
+          "P-12e / P-13",
+          "Verify stores, crew, markings, motion and LOD continuity with the fitted variants before P-11d."
+        ]
+      ],
+      "blocking_interfaces": "Start P-12c with the socket and signed-motion map. Resolve the pitch reversal, gear endpoint test and missing physical state with Gemini in parallel with fitting. Resolve primitive, single-sided material and B02 delivery limits before candidate validation. See TRACK_A.md."
+    }
+  },
+  "limitations": "An audit of unchanged source exports. Visibility toggles expose causes and do not count as repairs. No validated assembled aircraft, loaded stores, actual F shell, production LOD transitions, live motion, packaged or physical headset result.",
+  "recommendation": "Preserve the sectioned E master, stance, shared wing and detailed engine internals. Integrate through the source builders. Keep P-06 and P-11 pinned until P-11d."
+}
