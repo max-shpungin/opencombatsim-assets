@@ -293,7 +293,7 @@ FLANGE = FOOT+.018
 FORE_END = 3.90
 
 
-def forward(d,j):
+def forward(d,j,camber=0.):
     """Single field for both sides of the gun deck and swept sill patch.
     A quarter ellipse above a rolled shoulder has a vertical join tangent.
     Its depth at the screen is exactly run * rake, so the entire elliptical
@@ -310,7 +310,10 @@ def forward(d,j):
     depth = nose(BOW_D)-nose(foot)
     def drop(u):
         edge = BOW_D-(BOW_D-foot)*u
-        return (1-u)*(depth+.134*ease(0,1.16,edge-d))
+        # Roll the upper shoulder into the existing windscreen footprint.
+        # sin²(2 theta) preserves both end tangents and the centre profile.
+        roll = camber*ease(3.1,3.94,d)*ease(0,.275,edge-d)
+        return (1-u)*(depth+.134*ease(0,1.16,edge-d)) + roll*4*u*u*(1-u*u)
     shoulder = h-drop(0)
     if j<=LOW:
         u = j/LOW
@@ -354,9 +357,16 @@ def trough(d,j):
 
 def forebody(m,side):
     s = m.hull
+    camber = getattr(getattr(m,"assembly",None),"shoulder_camber",0.)
     gun = not m.frame.tandem or side<0
+    deck = getattr(getattr(m,"assembly",None),"gun_deck",None) if gun else None
     last = None
     ds = [r[0] for r in HULL[1:9]]+[1.85,1.86,1.885,2.31,2.38,2.43,2.48,2.50,2.515,2.535,2.555,2.57,2.62]
+    if deck:
+        # Preserve the old kits and their closed, stamped troughs on replay.
+        gun = False
+        ds = [d for d in ds if not deck.start <= d <= deck.end] + deck.stations
+        panel = []
     for d in sweep(sorted(ds),.145):
         row = []
         fine = gun and 1.8<=d<=2.62
@@ -365,11 +375,13 @@ def forebody(m,side):
             js[24:33] = [24+i/2 for i in range(17)]
         for j in js:
             at,k,e = trough(d,j) if gun else (d,j,0.)
-            x,z = forward(at,k)
+            x,z = forward(at,k,camber)
             row.append(s.pt(side*(x-.031*e),at,z-.054*e,fore_uv(at,k)))
         if fine and 1.85<=d<=2.57:
             liner = [(row[24+i][0],((3904-128*cos(pi*i/16))/4096,1-(160+1070*(d-1.85)/.72)/4096))
                      for i in range(17)]
+        if deck and deck.start <= d <= deck.end:
+            panel.append(row[deck.lo:deck.hi+1])
         if not last:
             # Return the elliptical apex under the round probe ferrule.
             socket = [s.pt(side*.017*sin(pi*j/(LOW+HIGH)),.59,
@@ -380,7 +392,10 @@ def forebody(m,side):
                 if d<=1.8:
                     return "Boot"
                 return SKIN
-            if fine and 1.85<d<=2.57:
+            if deck and deck.start < d <= deck.end:
+                s.bridge(last[:deck.lo+1],row[:deck.lo+1],SKIN,side<0)
+                s.bridge(last[deck.hi:],row[deck.hi:],SKIN,side<0)
+            elif fine and 1.85<d<=2.57:
                 s.bridge(last[:25],row[:25],SKIN,side<0)
                 s.bridge(previous_liner,liner,SKIN,side<0)
                 s.bridge(last[40:],row[40:],SKIN,side<0)
@@ -399,9 +414,12 @@ def forebody(m,side):
         if fine and 1.85<=d<=2.57:
             previous_liner = liner
         last = row
+    if deck:
+        deck.install(m, side, panel)
     if gun:
         x,z = forward(2.43,28)
-        centre = m.frame.point(side*(x-.020),2.43,z-.034)
+        dx,dz = getattr(getattr(m,"assembly",None),"muzzle_inset",(.020,.034))
+        centre = m.frame.point(side*(x-dx),2.43,z-dz)
         turn(m.trim,centre,(0,1,0),[(-.112,.024),(-.06,.031),(-.038,.030),(-.035,.027),
              (-.034,.022),(.018,.021),(.021,.022),(.025,.021),(.026,.018),(.026,.012),
              (.024,.010),(-.046,.010),(-.047,0)],24,
@@ -413,6 +431,7 @@ def forebody(m,side):
 def windscreen(m,side,last):
     """Intersect the same curved station field with the P-10a sill ellipse."""
     s,g = m.hull,m.panes
+    camber = getattr(getattr(m,"assembly",None),"shoulder_camber",0.)
     flip = side<0
     prev = last
     for i in range(1,15):
@@ -422,7 +441,7 @@ def windscreen(m,side,last):
             _,y = tub.footprint(sin(a),18)
             end = BOW_D-(y-tub.BOW)*.001
             d = mix(FORE_END,end,i/14)
-            x,z = forward(d,j)
+            x,z = forward(d,j,camber)
             row.append(s.pt(side*x,d,z,fore_uv(d,j)))
         if i==(8 if side<0 else 14):
             # Replace the panel cell above the yellow release placard.
@@ -770,7 +789,9 @@ def inlet(m,side):
             a = u*pi
             sn = max(0.,sin(a))**.68
             cs = cos(a)
-            station = 6.043+.049*cs+.32*sn**2.55+fwd
+            # Adjust the leading turn independently of the shoulder and throat.
+            power = getattr(getattr(m, "assembly", None), "lip_power", 2.55)
+            station = 6.043+.049*cs+.32*sn**power+fwd
             x = wall+(.88-wall)*scale*sn
             z = 1.495-.386*scale*mix(cs,1.5*cs-.5*cs**3,.37)
             # Match the exact facets of the receiving body at the splice.
@@ -1193,6 +1214,12 @@ def motion(obj,cid,group,axis,travel):
 
 
 def tailplanes(m):
+    formed = getattr(getattr(m,"assembly",None),"formed_edges",False)
+    def thickness(u,ratio,chord,k):
+        h = foil(u)*ratio*chord*.5
+        if formed and u>.88:
+            h += (.0013-foil(1)*ratio*chord*.5)*ease(.88,1,u)
+        return h*k
     pivot = m.frame.point(0,STAB_AXIS_D,STAB[0][3])
     group = empty("TailplanePivot",m.root,pivot)
     motion(group,"ext_all_movable_stabilators_lr","Pitch",[1,0,0],[5,-20])
@@ -1207,7 +1234,7 @@ def tailplanes(m):
                 u = (1+cos(pi*i/24))/2
                 d = mix(STAB[0][1],STAB[0][2],u)
                 x = sample(HULL[1:],d,2)+.004+.005*ease(12.27,12.75,d)+inset
-                h = (1 if i<=24 else -1)*foil(u)*STAB[0][4]*(STAB[0][2]-STAB[0][1])*.5*k
+                h = (1 if i<=24 else -1)*thickness(u,STAB[0][4],STAB[0][2]-STAB[0][1],k)
                 loop.append(s.pt(side*x,d,STAB[0][3]+h,
                                  ((2160+900*(d-12))/4096,1-(3990+390*(.75-x))/4096)))
             rows.append(loop)
@@ -1218,10 +1245,11 @@ def tailplanes(m):
                 a = pi*i/24
                 u = (1+cos(a))/2
                 d = mix(le,te,u)
-                height = (1 if i<=24 else -1)*foil(u)*th*(te-le)*.5*k
+                height = (1 if i<=24 else -1)*thickness(u,th,te-le,k)
                 loop.append(s.pt(side*x,d,z+height,((2160+900*(d-12))/4096,1-(3990-1040*v)/4096)))
             rows.append(loop)
-        s.strips(rows,SKIN,side>0,True,"Frame")
+        mat = (lambda j: "Frame" if j==48 else SKIN) if formed else SKIN
+        s.strips(rows,mat,side>0,True,"Frame")
         # Geometry is local to the common trunnion, not to a second pivot.
         obj = s.emit(pivot,group)
         obj.location = (0,0,0)
@@ -1240,7 +1268,7 @@ def vertical(m):
     hinge = RUDDER_AXIS_D
     gap = .003
     top = FIN[3][4]-(.044 if m.frame.tandem else 0)
-    divide = 3.49
+    divide = getattr(getattr(m,"assembly",None),"rudder_top",3.49)
     # Bring the root up through the crown on a shallow, increasing rake.
     # The two small rolls on the tip leave the central cap dead level.
     def edges(z):
@@ -1268,10 +1296,11 @@ def vertical(m):
 
     for sign in (-1,1):
         last = None
-        cap_z = [divide,divide+.006,3.60,3.755,top-.17,top-.16,
+        stations = [3.1,3.32,3.45]
+        cap_z = [divide,divide+.006]+[z for z in stations if z>divide]+[3.60,3.755,top-.17,top-.16,
                  top-.042,top-.024,top-.012,top-.005,top-.001,top]
         for z in [2.04,2.15,2.182,2.201,2.212,2.222,2.232,2.25,2.27,2.305,2.34,2.38,
-                  2.48,2.63,2.87,3.1,3.32,3.45]+cap_z:
+                  2.48,2.63,2.87]+[z for z in stations if z<divide]+cap_z:
             le,te = edges(z)
             end = edge_d(z)
             row = [skin_point(z,mix(le,end,(1-cos(pi*i/22))*.5),sign,1-.27*ease(top-.012,top,z))
@@ -1292,7 +1321,7 @@ def vertical(m):
             te = edges(z)[1]
             rows.append([skin_point(z,mix(edge_d(z),te,i/9),sign,1-.27*ease(top-.012,top,z))
                          for i in range(10)])
-        s.strips(rows,[SKIN]*5+["Ivory"]*(len(cap_z)-6),sign>0)
+        s.strips(rows,["Ivory" if z>top-.16 else SKIN for z in cap_z[1:]],sign>0)
         if sign<0:
             other = rows
         else:
@@ -1302,8 +1331,9 @@ def vertical(m):
     # Rolled rudder nose with a cylindrical hinge line and tapered trailing edge.
     rudder = Surface(m,"Rudder")
     rows = []
-    for z,k in [(2.099,.94),(2.104,.99),(2.16,1),(2.32,1),(2.65,1),(3.1,1),(3.35,1),
-                (divide-.018,1),(divide-.008,.99),(divide-gap,.94)]:
+    body = [(2.099,.94),(2.104,.99),(2.16,1),(2.32,1),(2.65,1)]
+    body.extend((z,1) for z in (3.1,3.35) if z<divide-.018)
+    for z,k in body+[(divide-.018,1),(divide-.008,.99),(divide-gap,.94)]:
         te = edges(z)[1]
         r = radius(z)*k
         outline = []
@@ -1321,13 +1351,13 @@ def vertical(m):
     motion(obj,"ext_rudder","Yaw",[0,1,0],[-30,30])
     # Concealed hinge line. A narrow flexible seal closes the daylight
     # behind the circular nose and the journal stays inside the envelope.
-    for z in (2.18,2.72,3.398):
+    for z in (2.18,2.72,divide-.092):
         turn(m.bearings,m.frame.point(0,hinge,z),(0,0,1),
              [(-.04,.011),(.04,.011)],12,"Titanium","Titanium")
     for sign in (-1,1):
         m.bearings.strips([[m.bearings.pt(sign*x,d,z) for x,d in
                           [(0,edge_d(z)-.004),(.009,hinge-radius(z)+.004)]]
-                          for z in (2.103,2.2,3.477)],"Seal",sign>0)
+                          for z in (2.103,2.2,divide-.013)],"Seal",sign>0)
     # A fixed, narrow rubbing strip over the chute closes the heel seam
     # under the centred rudder without entering the yaw envelope.
     m.trim.strips([[m.trim.pt(x,d,z+lift) for x,lift in
@@ -1335,6 +1365,8 @@ def vertical(m):
                    for d,z in [(hinge-.028,2.098),(hinge+.035,2.098),(13.32,2.094),
                                (13.45,2.090),(13.68,2.090),(13.92,2.090)]],"Seal",True,False,"Seal")
     # Separate rolled door seam, latch escutcheons and aft pressure cap.
+    if hasattr(getattr(m,"assembly",None),"chute"):
+        return m.assembly.chute(m)
     rows = []
     for q,r in [(-.84,.051),(-.72,.085),(-.53,.093),(-.28,.097),(-.02,.098),
                 (.017,.098),(.022,.093),(.030,.093),(.033,.098),(.183,.093),(.271,.079),

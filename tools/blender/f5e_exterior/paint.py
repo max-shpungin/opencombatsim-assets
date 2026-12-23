@@ -21,9 +21,13 @@ ART = {
     "intake": (974, 678, 1040, 150),
 }
 NUMBERS = ("49","01549","service")
+SERVICE_LABELS = ((1130,731,"OIL"),(2376,795,"LIFT"),(1525,2121,"DRAIN"),
+                  (2259,2183,"HYD"),(3090,2100,"HOT"))
+LABEL_ART = {name: (1560, 865+i*83, 440, 73)
+             for i,name in enumerate(("OIL","LIFT","DRAIN","HYD","HOT","FUEL"))}
 
 
-def transfers(out):
+def transfers(out, *, lettering=False):
     from PIL import Image, ImageDraw
     from ocs_mil_std.typography import MS33558_GLYPHS
     ink, red, gold = "#101927", "#ac2223", "#ffbc2f"
@@ -103,6 +107,15 @@ def transfers(out):
     for i,label in enumerate(("F-5E   01549","EMERGENCY CANOPY RELEASE","OPEN PANEL  PULL HANDLE","STAND CLEAR OF CANOPY")):
         letters("data",label,ink,(.02,.04+.25*i,.49 if not i else .98,.18+.25*i))
     letters("intake","DANGER   INTAKE",red)
+    if lettering:
+        # Spare space to the right of RESCUE, clear of the data placard.
+        for label, (u,v,width,height) in LABEL_ART.items():
+            cap = height*.76
+            for i,char in enumerate(label):
+                for path in MS33558_GLYPHS[char]:
+                    pen.line([((u+width/2+cap*(i-len(label)/2+.1+x/8))*scale,
+                               (v+height*.88-cap*y/8)*scale) for x,y in path],
+                             "#34404c",round(cap*.14*scale),joint="curve")
     save("Transfers.png")
 
 
@@ -160,7 +173,94 @@ def relief(out,height,density):
     im.save(out,optimize=True)
 
 
-def weather(out):
+def _gun_finish(grain):
+    """Front atlas gutter. Strip coordinates correspond to gun_deck.atlas().
+    Derive colour, roughness and shallow tooling marks from the same masks.
+    """
+    from PIL import Image
+    rng = np.random.default_rng(317)
+    tiles = []
+
+    def patch(y0,y1):
+        tile = np.s_[y0:y1,24:672]
+        y,x = np.mgrid[tile]
+        def field(w,h):
+            src = Image.fromarray(rng.normal(size=(h,w)).astype(np.float32))
+            return np.asarray(src.resize((x.shape[1],x.shape[0]),Image.Resampling.BICUBIC))
+        return tile,x,y,field(23,13)+.62*field(122,74)+.38*grain[tile]
+
+    def finish(value,ao,rough,metal,height,tint):
+        color = [value-3+tint,value+1,value+5-tint]
+        tiles.append((tile,color,[ao,rough,metal],height))
+
+    def band(a,width):
+        return np.exp(-(a/width)**2)
+
+    tile,x,y,g = patch(24,322)
+    # Worn blue-black tube. The machined face breaks into small catches of
+    # light at its two edges. Keep the transition to the bore fully dark.
+    phase = (x-48)*np.pi/300
+    face = np.clip((y-201)/9,0,1)
+    wear = np.clip(.53+.15*np.sin(phase*7)+.21*g,0,1)
+    roll = band(y-207,4)+band(y-250,3)
+    fade = np.clip((276-y)/21,0,1)
+    steel = (57+12*band(y-184,42)+g*3+face*(26+12*g)+68*wear*roll)
+    finish(4+fade*steel,6+fade*233,192-fade*(90+24*roll+6*g),
+           211+32*roll,.032*g*face+roll*.08,face*(5+4*g))
+
+    tile,x,y,g = patch(328,612)
+    # The unrolled liner follows 16/6/16/6 perimeter intervals.
+    u,v = (x-48)*44/600,(y-354)/202
+    joint = np.minimum.reduce([abs(u-n) for n in (0,16,22,38,44)])
+    corner = band(joint,.7)
+    roll = band(joint-.48,.09)+band(v-.11,.022)+band(v-.89,.025)
+    fold = band(joint-.35,.07)+band(v-.135,.023)
+    hollow = np.maximum(band(v,.16),band(v-1,.21))
+    lip = band(v-.04,.04)
+    d = np.hypot((joint-1.15)*13.6,(v-.205)*202)
+    marks = band(d-3.4,.9)
+    streak = np.exp(-3.5*v.clip(0,1))*np.sin(.36*x+g*.25)
+    finish(74+g*5-28*hollow-20*corner+37*roll-23*fold+21*lip-28*marks+5*streak,
+           206-90*corner-85*hollow-25*fold,160+10*g-44*roll-27*lip,
+           143+55*roll,.19*roll-.24*fold-.43*marks+.02*g,4*streak)
+
+    tile,x,y,g = patch(620,920)
+    # The two pressed cheeks share the same form but pick up different wear.
+    u,v = (x-np.where(x<346,191,501))/2210,(846-y)/1840
+    radial = np.hypot(u,v)
+    rim = band(radial-.0183,.00105)
+    ridge = band(radial-.0205,.00082)
+    flame = np.clip((.067-v)*14,0,1)
+    wear = np.clip(.69+g*.15+.09*np.sin(37*np.arctan2(v,u)),0,1)
+    panel = np.hypot((u+.006)/.015,(v-.059+.17*u)/.026)
+    pressed = np.clip((.97-panel)*6,0,1)
+    stripe = band(panel-1,.08)
+    finish(107+6*g-44*flame-23*pressed+wear*(74*rim+34*ridge)+26*stripe,
+           235-32*pressed-56*band(v-.107,.023),117+39*flame+8*g-52*rim,
+           205-55*flame+31*rim,.34*stripe+.1*ridge-.62*pressed+.032*g,
+           5*g*flame+11*band(radial-.024,.009))
+
+    tile,x,y,g = patch(928,1280)
+    # Curved doubler and hinge strap. Recessed heads with a glint on one side.
+    strap = x<170
+    dx = np.where(strap,x-104,abs(x-346)-112)
+    dy = abs(y-1112)-104
+    radius = np.hypot(dx,dy)
+    seat = band(radius-9,1.35)
+    head = np.clip((8-radius)*.68,0,1)
+    line = band(np.minimum(abs(dx),abs(dy)),1.25)*head
+    step = np.where(strap,abs(x-104)-19,np.maximum(abs(x-346)-128,abs(y-1112)-121))
+    fold = band(step,2)
+    stamp = band(step+4,1.7)
+    rub = np.clip(.72+.21*g,0,1)*fold
+    root = band((y-1112)-.18*(x-346)-4,25)+band((y-1112)-.18*(x-346)-86,24)
+    finish(102+g*6+48*rub-32*root-44*seat+35*head-60*line-19*stamp,
+           226-67*root-82*seat,135+7*g+20*root-34*head-44*rub,
+           174+41*head+39*rub,.2*fold-.24*stamp-.58*seat-.38*line+.25*head+.02*g,3+3*g)
+    return tiles
+
+
+def weather(out, *, lettering=False, gun_doors=False, livery=None, spine=None, detailing=None):
     from PIL import Image,ImageFilter
     from ocs_mil_std.pbr_bake import verify_normal_concavity
     verify_normal_concavity()
@@ -176,11 +276,24 @@ def weather(out):
             # The narrow forward barrel has nearly twice as many texels
             # per metre around the girth as it does along the station axis.
             ry = 2.85 if yy<1318 else 1.55
+            if spine and 3293<=xx<=3810 and yy<=318:
+                ry = 1.24  # Dorsal arch has its own girth scale.
+            under_sill = spine and 2100<xx<3030 and 390<yy<538
+            if under_sill:
+                ry = 2.04
+            # At each frame let the longitudinal row own the intersection.
+            # Consume the same wear samples even if a rivet is omitted.
+            omit = under_sill and x==u and 422<yy<463
             box = xx-1.55,yy-ry,xx+1.55,yy+ry
-            c.ellipse(box,44,outline=rng.randrange(211,254),width=.85)
-            r.arc(box,34,132,174,.65)
+            shade = rng.randrange(211,254)
+            if not omit:
+                c.ellipse(box,44,outline=shade,width=.85)
+                r.arc(box,34,132,174,.65)
             if rng.random()<.12:
-                o.line((xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4)),rng.randrange(40,130),2)
+                trail = (xx+2,yy,xx+rng.randrange(22,113),yy+rng.randrange(-3,4))
+                tone = rng.randrange(40,130)
+                if not omit:
+                    o.line(trail,tone,2)
 
     def seam(points):
         c.line(points,226,1)
@@ -188,6 +301,10 @@ def weather(out):
 
     def dzus(x,y,angle):
         aspect = 1.95 if y<1318 else 1.
+        if spine and y==454 and 2100<x<3030:
+            aspect = 1.32
+            if min(abs(x-frame) for frame in (2280,2660,2940))<12:
+                x -= 17
         ring = (x-3,y-3*aspect,x+3,y+3*aspect)
         c.ellipse(ring,outline=244,width=1)
         r.arc(ring,15,120,fill=185)
@@ -250,6 +367,8 @@ def weather(out):
         for x in xs[1:-1]:
             for y in range(a+208,a+380,42):
                 dzus(x+13,y,rng.random()*pi)
+    if spine:
+        spine(p,c,r,o)
     # Recessed inspection panel ahead of the static port.
     door(1783,638,74,86)
     for x in (1801,1838):
@@ -323,9 +442,9 @@ def weather(out):
         c.line((x-4,2733,x+4,2731),245,1.5)
     for y in (2711,2753):
         seam([(106,y),(2395,y)])
-    for x,y,text in [(1130,731,"OIL"),(2376,795,"LIFT"),(1525,2121,"DRAIN"),
-                     (2259,2183,"HYD"),(3090,2100,"HOT")]:
-        p.stencil(x,y,text,47,9)
+    for x,y,text in SERVICE_LABELS:
+        if not lettering:
+            p.stencil(x,y,text,47,9)
         p.line((x,y+14,x+48,y+14),68,1.5)
     # Rolled stainless gun trough, with a narrow row of flush fasteners.
     for canvas,value in [(p,128),(c,0),(o,0),(r,0)]:
@@ -336,6 +455,34 @@ def weather(out):
         for y in range(195,1220,74):
             c.ellipse((x-6,y-6,x+6,y+6),outline=242,width=3)
             r.ellipse((x-3,y-3,x+3,y+3),225)
+    if gun_doors:
+        # Keep the stock panel joint and access hatch off the moving skin.
+        for canvas, value in ((c,0),(o,0),(r,0)):
+            canvas.rectangle((942,185,1350,392),value)
+        panel = [(962,393),(962,184),(1339,184),(1339,342),
+                 (1092,374),(1092,393)]
+        p.polygon(panel,128)
+        # The fixed blast panel wraps around a notch for the door. Follow
+        # the sloping arc-length UVs rather than crossing the lip of the slot.
+        seam(panel)
+        for i,(x,y) in enumerate(((975,205),(975,245),(975,285),(975,326),(975,367),
+                                  (1007,195),(1055,193),(1104,207),(1104,354),
+                                  (1132,207),(1178,207),(1224,207),(1270,207),
+                                  (1314,207),(1328,245),(1328,294),(1316,329),
+                                  (1272,334),(1226,340),(1181,345),(1136,350))):
+            a = (i*1.97)%pi
+            c.ellipse((x-2.5,y-5,x+2.5,y+5),outline=205,width=.85)
+            r.arc((x-2,y-4,x+2,y+4),25,145,158)
+            for angle in (a,a+pi*.5):
+                dx,dy = 1.85*cos(angle),3.6*sin(angle)
+                c.line((x-dx,y-dy,x+dx,y+dy),248,1.2)
+        # Restrained rubbing behind the muzzle. Keep the door exterior painted.
+        for x,y,length in ((1102,291,43),(1165,321,81),(1245,236,55)):
+            for k in range(5):
+                o.ellipse((x+2*k,y-13+k,x+length-2*k,y+13-k),14+10*k)
+        for y in (225,339):
+            for x in (1001,1068):
+                c.ellipse((x-1.5,y-3,x+1.5,y+3),outline=147,width=.7)
     plate,cut,wear,oil = (mask.resolve() for mask in (p,c,r,o))
     # Correlated tonal wash, with elongated streaks along local airflow.
     noise = np.random.default_rng(49)
@@ -366,6 +513,8 @@ def weather(out):
                 t = min(1,max(0,(i-6)/72))
                 col = field[y:y+1310,x+sign*i]
                 col[:] = common*(1-t)+col*t
+    if detailing:
+        detailing.enamel(surface,groove,edge,stain)
     shade = surface + mottling + grain - 109*groove + 38*edge - 72*stain
     # Heat tint and trailing soot remain local to the liner UV island.
     liner = np.s_[143:1247,3768:4041]
@@ -374,6 +523,46 @@ def weather(out):
     hot = np.exp(-2*cross**2-((y-990)/295)**2)
     bore = (abs(cross)<1)&(y>179)&(y<1211)
     soot = np.clip(.47*bore+.59*hot+.016*np.sin(x*.24)*hot,0,1)
+    finishes = _gun_finish(grain) if gun_doors else []
+    if gun_doors:
+        # Replace the old stainless liner tile. The new pressed lip runs
+        # from painted skin into a shadowed heel with a smooth transition.
+        height_field = np.clip((y-243.5)/192,0,1)
+        fade = np.clip((1-np.hypot((x-3904)/110,(y-414)/240))/.28,0,1)
+        scuff = np.exp(-2.3*cross**2-((y-261)/67)**2)
+        debris = np.clip(.66+grain[liner]*.12+mottling[liner]*.09,0,1)
+        track = np.exp(-((abs(cross)-.46)/.23)**2-((y-316)/138)**2)
+        soot = np.maximum(np.clip(height_field*fade+.42*scuff*debris*fade+
+                          .38*track*debris*fade,0,1),
+                          (y>664).astype(float))
+        groove[liner] = 0
+        edge[liner] = 0
+        # In the same island, reserve two small tiles for the pan and inner
+        # face. Darken the returns and two mounting rows. Expose rubbed metal
+        # along the edges of the stamped sheet. No source imagery is used.
+        trim = np.s_[700:1228,3768:4041]
+        ty,tx = np.mgrid[700:1228,3768:4041]
+        leaf = ty>=960
+        u,v = (tx-3904)/110.,(ty-np.where(leaf,1096,828))/110.
+        margin = 1-np.maximum(abs(u),abs(v))
+        shadow = np.exp(-np.maximum(0,margin)*7)
+        bay_grain = mottling[trim]+grain[trim]*2
+        rub = np.exp(-((margin-.08)*45)**2)*leaf
+        deposit = np.exp(-3.6*(u-.24)**2-13*(abs(v-.03)-.43)**2)
+        # Local drain on the floor. Its precise position is illustrative.
+        drain = np.hypot(u+.56,(v+.72)*1.65)*(~leaf)+leaf
+        relief_band = np.exp(-((drain-.076)*61)**2)
+        recess = np.clip((.07-drain)*60,0,1)
+        # Pressed floor with a stepped return and shallow longitudinal beads.
+        pan = ~leaf
+        step = np.exp(-((margin-.114)*43)**2)*pan
+        beads = np.hypot((abs(u)-.59)*1.5,np.maximum(abs(v)-.39,0))
+        ridge = np.exp(-((beads-.086)*44)**2)*pan
+        recess += np.clip((.082-beads)*19,0,1)*.54*pan
+        rub += step+.67*ridge
+        groove[trim] = .55*rub+.7*relief_band+recess-.86*ridge
+        metal = (79+26*leaf+bay_grain+43*rub+59*relief_band-26*deposit
+                 -31*shadow)*(1-.88*recess)
     # Reserve a tile clear of all flying surfaces for the continuous
     # inlet throat. Fade direct colour, ambient and normal relief together.
     tile = np.s_[3460:4040,3568:4050]
@@ -387,6 +576,7 @@ def weather(out):
     collar = np.s_[2680:2784,2432:4079]
     patina = [(105,105,107),(114,99,83),(79,72,84),(57,65,79),(42,44,48)]
     colors = [np.interp(np.arange(104),[0,25,52,76,103],v)[:,None] for v in zip(*patina)]
+    patches = livery(grain,mottling,groove) if livery else []
     def save(name,channels,fmt):
         for i,ch in enumerate(channels):
             if name=="Alloy":
@@ -399,6 +589,20 @@ def weather(out):
                 ch[tile] = [44+206*falloff-51*groove[tile],182-72*lip-45*edge[tile],88+116*lip][i]
                 ch[collar] = [220-72*groove[collar],98+stain[collar]*36,201+edge[collar]*24][i]
                 ch[liner] = [ch[liner]-65*soot,78+98*soot-21*edge[liner],218-65*soot][i]
+            if gun_doors:
+                paint = [178,189,198][i]+mottling[liner]+grain[liner]
+                ch[liner] = (paint*(1-.985*soot) if name=="Alloy" else
+                             [249-237*soot,100+122*soot,76+176*soot][i])
+                ch[trim] = (metal*[.94,1.,1.06][i] if name=="Alloy" else
+                            [218-120*shadow-68*deposit-80*recess,
+                             154+29*deposit-30*rub+bay_grain,163+35*rub-78*deposit][i])
+                for rect,base,orm,tooling in finishes:
+                    ch[rect] = (base if name=="Alloy" else orm)[i]
+            if detailing:
+                detailing.inlet_finish(ch,name,i,tile,depth,shade,groove,edge,lip)
+            for rect,mask,base,orm,relief_delta in patches:
+                value = (base if name=="Alloy" else orm)[i]
+                ch[rect] += mask*(value-ch[rect])
         im = Image.fromarray(np.stack([np.clip(c,0,255).astype(np.uint8) for c in channels],axis=2))
         im.save(out/(name+fmt),quality=90 if name=='Alloy' else 86,optimize=True,subsampling=2)
     save("Alloy",[178+shade,189+shade,198+shade],".jpg")
@@ -408,6 +612,12 @@ def weather(out):
     save("ORM",[249-111*groove-43*stain,lacquer-33*edge+62*stain,
                 76+surface*1.5+edge*124-39*groove],".jpg")
     height = -.38*groove+.08*edge
+    for rect,base,orm,tooling in finishes:
+        height[rect] = tooling
+    for rect,mask,base,orm,relief_delta in patches:
+        if detailing and detailing.JACKET==rect:
+            height[rect] *= 1-mask
+        height[rect] += mask*relief_delta
     relief(out/"Normal.png",height,.72)
 
 

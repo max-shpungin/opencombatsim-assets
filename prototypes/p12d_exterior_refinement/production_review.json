@@ -1,0 +1,116 @@
+{
+  "task_id": "P-12d",
+  "decision": "accepted",
+  "passes": 2,
+  "result": "Accept the 1986 F-5E exterior source for P-12e. The matched comparisons show the inlet, canopy, service words, brakes, underside fittings and exhaust corrections. The P-12c installation and seven station frames survive the ten test poses. The working exports remain local.",
+  "ue_method": "UE 5.9.0-61469031 editor, offscreen D3D12, RTX 5090. Interchange and Python imported P-12c 3eac8e1b and P-12d 15b7a509 in separate sessions. The P-UE1 rig used 1920 × 1080 at 100% with texture streaming off and key multipliers of 1, 1.65 and 2.2. All 52 paired records match for lens, target, pose and light, including 45 at 5 m. See exterior_refinement.json for the settings, individual image hashes, installation tests and diagnostic image maps. The 23 retained UE frames include six original pairs in README.md.",
+  "independent_review": "Two fresh read-only reviewers compared separate frozen view sets against staged references. On pass one (4863f136) the forebody reviewer flagged a dark slab at the splitter, a broken-looking canopy heel, narrow rails, gun exposure, sight and rescue marking. The underside reviewer questioned the forward door bearings, thin well edges, flap split and apparently flat nozzle core. On pass two (d5b10085) the forebody reviewer accepted the revised splitter, moving frame and clear seat view against 07, 08, 11 and 13. The underside reviewer confirmed the three journals, brake and hinge but identified daylight through the nozzle at an oblique angle. After a focused correction in the second pass, 31 views including all seven forebody retest images and the bearing, land, pin, web and split views were byte-identical. The underside reviewer accepted the new 15b7a509 jetpipe, petals_deploy, petals_mid and petals_stowed views. The background no longer shows through the seals in these views.",
+  "integration_review": "A separate read-only reviewer inspected the assembly, GLB hierarchy, motion and UE results. The 224 inherited nodes retained their parents, extras and local transforms. Checks included the stationary tail parent, signed stabilator travel and reset, differential ailerons, gear and six sequenced doors, rod engagement, hook clearance and all seven mounts. The final retest reconciled 15b7a509 with the UE import, motion and pose records, 226 nodes, 114 moving nodes and 14 part tags. All 486 sampled nozzle cross-sections had complete angular coverage. The two banks retained at least 8.97 mm separation.",
+  "limitations": "Source and UE editor inspection only. Stowed hook and access fittings use estimated proportions. The small canopy hinge, sight housing, splitter borders and rescue graphic remain simplified. The assigned recessed guns take priority over apparent projection in perspective views. Small petal edge notches remain. Sampled travel and sightlines do not establish all possible combinations. No occupied cockpit approval, production store fit, live systems, packaged materials, runtime performance or physical headset result is claimed.",
+  "findings": [
+    {
+      "observation": "The leading inlet turn was too wide and the first splitter treatment read as a solid louver.",
+      "status": "accepted",
+      "evidence": "Compare before_lip, lip and starboard. The 6.10 m station error fell from +41.41 to +1.46 mm. The 6.40 m shoulder retains its 879.92 mm half-width. Twelve thousand probes meet the return. Each side now has two columns of five perforated recesses."
+    },
+    {
+      "observation": "The open canopy needed a continuous heel and stronger rails. The nose troughs had to keep the fitted gun rims recessed.",
+      "status": "accepted",
+      "evidence": "Compare before_open_sun, open_sun, bay_sun and grazing. The moving skirt and side rails clear the sweep apart from intended seal contact. The stay retains 49.64 mm engagement. Both rims remain at least 4.47 mm inside the deck. The protected eye, seat and sight remain in place."
+    },
+    {
+      "observation": "Mirrored service words and the blue cast over the seat reduced legibility.",
+      "status": "accepted",
+      "evidence": "Before_mark and mark show the starboard LIFT correction. All 230 lettering triangles have the intended UV orientation. Bay_sun and the open hood show the lighter glazing. Retain the local exhaust tint and restrained streaks seen in neutral and sun views."
+    },
+    {
+      "observation": "The unbroken keel needed the stowed emergency hook and closed starter door. The low tail, gear reach and well edges required opposite views.",
+      "status": "accepted",
+      "evidence": "Before_hook, hook, bearing and land show the new fixtures, the three door journals and the pressed edges. See SOURCES.md for the manual diagrams. The registered profile and swept tail root support retaining the deeper keel. The inherited gear schedule, well fittings and mounts clear the installation checks."
+    },
+    {
+      "observation": "Brake face shading pinched around the drillings. The flap break looked featureless from below.",
+      "status": "accepted",
+      "evidence": "Before_web, web, pin and split show the formed skin and original hinge. Maximum normal deviation dropped from 18.49° to 2.52°. Both webs have 32 open holes. The rod retains at least 19.73 mm engagement. The flap pin keeps 2 mm each side through 61 samples per surface."
+    },
+    {
+      "observation": "An oblique camera separated the deep core from real gaps in the one-sided exhaust plates.",
+      "status": "accepted",
+      "evidence": "Compare before_jetpipe and jetpipe, then all three petals views. Folded outer plates and inner return skins close the gaps without double-sided opaque materials. At 14.65 m the inner radii are 181.61, 197.48 and 213.33 mm. Independent engine travel and bank separation pass."
+    },
+    {
+      "observation": "The source excluding gauges has 173,171 triangles, 336 primitive uses and 24 materials, above the shipping LOD0 ceilings.",
+      "status": "deferred",
+      "required": false,
+      "impact": "This master cannot serve as the runtime exterior.",
+      "owner": "Track B · P-12e",
+      "next_action": "Remove the gauges, consolidate draws and maps, produce all four LODs and validate the seven station frames and independent nozzle groups at each level."
+    },
+    {
+      "observation": "A separate rebuild differed in 23 bytes across four tangent vectors. UE renamed the diagnostic Transfers texture to Transfers1.",
+      "status": "deferred",
+      "required": false,
+      "impact": "The rebuild has identical JSON, image maps and remaining binary data. The final production material bindings and tangent repeatability still need verification.",
+      "owner": "Track B · P-12e",
+      "next_action": "Repeat the final exports, check tangent stability and inspect the actual atlas bindings in UE before candidate acceptance."
+    }
+  ],
+  "ue_captures": [
+    "evidence/bay_sun.png",
+    "evidence/bearing.png",
+    "evidence/before_hook.png",
+    "evidence/before_jetpipe.png",
+    "evidence/before_lip.png",
+    "evidence/before_mark.png",
+    "evidence/before_open_sun.png",
+    "evidence/before_web.png",
+    "evidence/grazing.png",
+    "evidence/hook.png",
+    "evidence/jetpipe.png",
+    "evidence/land.png",
+    "evidence/lip.png",
+    "evidence/mark.png",
+    "evidence/open_sun.png",
+    "evidence/petals_deploy.png",
+    "evidence/petals_mid.png",
+    "evidence/petals_stowed.png",
+    "evidence/pin.png",
+    "evidence/split.png",
+    "evidence/starboard.png",
+    "evidence/ue5.png",
+    "evidence/web.png"
+  ],
+  "sha256": {
+    "evidence/bay_sun.png": "d6571abf3fc9189796f4a18e1811179e70aaf4ae6689067691b6f4b2849660ca",
+    "evidence/bearing.png": "75842b801f60d5c6179041379c172cdd4d3262c679b7a6466912d429a162b1d5",
+    "evidence/before_hook.png": "4e7e60bcef6e9a364b7b9e4e3de1427017bd6bd68086f9928e4caf8c3cc361ae",
+    "evidence/before_jetpipe.png": "e08ef993568fc263de1eba41c75de416729a8e2fee3209b43d881978fdfcc3a2",
+    "evidence/before_lip.png": "67be7cace75701aa74e632eb7a643c0a779898518f0200abfc42320ab080b97a",
+    "evidence/before_mark.png": "99a25b63abe6496e8826be8ed6ef1000568cc14f0123831d71a4a4d9df3ab76f",
+    "evidence/before_open_sun.png": "608ba03b82dc0018f0e4ccae4ef2a0dee74ab5f2b9a5551378d5ed865dc72aa6",
+    "evidence/before_web.png": "23fa09e42c95ba2cd2cb5d87541b4d93abd26b7a17965a8a1a85a63043137fb9",
+    "evidence/grazing.png": "fd44ce9d82c8876e6fb5259abcb2409449710f126225c8b6e29edc59e0ac836b",
+    "evidence/hook.png": "23aa150f4e44548c276563314a53a65da4207e0b48e7db201b2f25a5beba959f",
+    "evidence/jetpipe.png": "0574d2370db17b29697e543a64ec3220ee17ad126dcd5a14a9299f7ebeb987a6",
+    "evidence/land.png": "fb3f56b189f6d026941aeca6c5657a04bb5a22127dbd009e4cddc9b8e0945c1d",
+    "evidence/lip.png": "9052997bf320f7bbeeb3344c383ca1b89fc2177a309b13956550de5268f5bc95",
+    "evidence/mark.png": "7926d0d716d3e8377fcc68d83490d3fb3e8c9634039c4dbebd315c775e37e418",
+    "evidence/open_sun.png": "892d2ad204d7ad43e0d619748133b721f4b7428d9e8221ba9310a6a1b920e4cd",
+    "evidence/petals_deploy.png": "73bbc1633ed6e6db8254336d0ae15dfbec3ce443cbd51ac1d5634a0ae8d3d5cf",
+    "evidence/petals_mid.png": "4dc961de839ec6039dba3f5f08719e823fccc88514d4b4427fbe5aef51b33f30",
+    "evidence/petals_stowed.png": "948384238533c4baa6614c95661123a3ebf283f4408bd5b5e482e0b9bf84ed3d",
+    "evidence/pin.png": "19b1e3452561055f7350c3a5e109ba20d842e7d483dfc018413aaa7d132e8213",
+    "evidence/split.png": "4f3707becb2d1e027a7d3bea3cbb8e1161cf542c4f9c9aec4dc4f7ec066b8e17",
+    "evidence/starboard.png": "20982c3e316134352f14a10ce9f85c8a0f2c43faec82f78bee44ac1c4d3dcb99",
+    "evidence/ue5.png": "19208f524a4b9ff7c05bfe92b8074dbbdf343efe9bfe8b89185c986ceb564fc9",
+    "evidence/web.png": "1a4b2a6cadb36e8ada957871627d96e4697b29ac2818493905f44a976587dd37",
+    "README.md": "00b0ed8d8e3c90cb28500a90ce2e983df8ca8ce529279ef64c3e72c518c33d6f",
+    "SOURCES.md": "2eca42afadf4721d67c427108dfa520811c5ca2bee7cec05aec47877c7b01004",
+    "exterior_refinement.json": "ed55beb706da7387edd779f698ec96cafe03ed3687c3a3e818f1063c590961b1",
+    "_renders/F5E.glb": "15b7a50980a7a3538b78be80788bc6041886d9c8568ede8f9994360325a7fea6",
+    "_renders/reproduce/F5E.glb": "dbbb6de5fe2ea98e9b92667aef46791f0b4a25aa4b4bc5c791416632fe199fae",
+    "_renders/before/F5E.glb": "3eac8e1b6191d1deb0a0afc08f4c5d9c74194ceb5220a59d562b39006797af03",
+    "_renders/ue85c0fb54e/F5E.glb": "4863f1364f38985796ba961ddb9138c9d7f12cefb21ab4487b3ed60e1ddb020c",
+    "_renders/ueccc7d545f/F5E.glb": "d5b100859b4e3207586e80bc69264badff025dea008e29b7e9f7e1e4701d8420"
+  }
+}

@@ -168,7 +168,34 @@ def wrap(s,centre,axis,profile,n,rect,repeat=1):
         s.strips(rows,"Equipment")
 
 
-def nozzle(m,side,label):
+def close_feather(leaf, rows, centre, inner):
+    """Add the reverse skin and narrow folded edges for backface culling."""
+    # The outside plate already turns under at the exit. Carry that return
+    # forward over the darker inner seal without duplicating the rolled edge.
+    outer = rows if inner else rows[:4]
+    back = []
+    for row in outer:
+        strip = []
+        for idx,tex in row:
+            p = leaf.verts[idx]
+            radial = p-centre
+            radial.y = 0
+            strip.append(leaf.vertex(p+radial.normalized()*(.0008 if inner else -.0012),tex))
+        back.append(strip)
+    leaf.strips(back,"Equipment" if inner else "burnt",not inner)
+    if not inner:
+        leaf.bridge(back[-1],rows[-1],"burnt",True)
+    leaf.bridge(outer[0],back[0],"rim",not inner)
+    if inner:
+        leaf.bridge(outer[-1],back[-1],"rim",inner)
+    for k in (0,-1):
+        for a,b,c,d in zip(outer,outer[1:],back,back[1:]):
+            leaf.face([a[k],b[k],d[k],c[k]],"dark",inner^(k<0))
+        if not inner:
+            leaf.face([rows[3][k],rows[4][k],rows[5][k],rows[6][k],back[-1][k]],"rim",k<0)
+
+
+def nozzle(m,side,label,formed=False):
     centre = Vector(m.frame.point(side*NOZZLE_X,NOZZLE_D,NOZZLE_Z))
     s = Part(m,"J85"+label)
     def pt(a,l,r):
@@ -243,6 +270,8 @@ def nozzle(m,side,label):
                                uv(38+1960*(l-.075)/.306,12+124*(3 if inner else i%3)+60+56*k)))
                 rows.append(row)
             leaf.strips(rows,"Equipment",inner)
+            if formed:
+                close_feather(leaf,rows,centre,inner)
             if not inner:
                 leaf.rod(pt(a,.121,.211),pt(a,.206,.211),.006,"steel",6,.003)
                 leaf.rod(pt(a,.196,.207),pt(a,.196,.215),.005,"rim",8,caps=True)
@@ -296,19 +325,27 @@ def wing(m,side,label):
             assert hit is not None,(side,d,z+h)
             x = abs(hit.x)-(.003 if d<7.2 else .006)
         return s.pt(side*x,d,z+h,uv(*plan(x,d),4096))
-    def line(s,x,a,b,front_round,back_round,dense=False):
+    def line(s,x,a,b,front_round,back_round,dense=False,cap=1.):
         # Sample the rolled leading edge more finely than the flat chord.
         top,bot = [],[]
         fractions = [0,.002,.008,.025,.06,.125,.21,.31,.43,.57,.71,.84,.94,1]
         if dense:
             fractions = list(sweep(fractions,.036))
+        if m.hardware and front_round:
+            fractions[-1:-1] = [1-.013/(b-a),1-.002/(b-a)]
+            assert all(u<v for u,v in zip(fractions,fractions[1:]))
         for f in fractions:
             d = mix(a,b,f)
             h = height(x,d)
+            if m.hardware and front_round:
+                # Fold the thin edge around a narrow machined land. The
+                # original section remains unchanged ahead of the return.
+                h = mix(.0016 if f==1 else .00255,h,min(1.,(b-d)/.055))
+            h *= cap
             top.append(point(s,x,d,h))
             bot.append(point(s,x,d,-h))
         def arc(d,sign):
-            h = height(x,d)
+            h = height(x,d)*cap
             return [point(s,x,d+sign*h*sin(j*pi/10),sign*h*cos(j*pi/10)) for j in range(1,10)]
         return top+(arc(b,1) if back_round else [])+bot[::-1]+(arc(a,-1) if front_round else [])
 
@@ -358,9 +395,19 @@ def wing(m,side,label):
         le = group=="Slats"
         s = Part(m,key+label)
         rows = []
-        for x in sweep([lo,hi],.29):
-            rows.append(line(s,x,front(x) if le else TE,le_axis(x) if le else span(x,2),not le,le))
-        s.strips(rows,"Wing",side<0,True,"grey")
+        stations = [lo,lo+.003,lo+.008,hi-.008,hi-.003,hi] if m.hardware else [lo,hi]
+        for x in sweep(stations,.29):
+            cap = min(1.,.91+min(x-lo,hi-x)*14) if m.hardware else 1.
+            rows.append(line(s,x,front(x) if le else TE,le_axis(x) if le else span(x,2),not le,le,cap=cap))
+        if m.hardware:
+            # Avoid a collapsed UV triangle where upper and lower skins
+            # previously shared the same projected coordinates.
+            edge = len(rows[0])-1 if le else (len(rows[0])-9)//2-1
+            s.strips(rows,lambda j: "rim" if j==edge else "Wing",side<0,True)
+            for row,normal in ((rows[0],-side),(rows[-1],side)):
+                m.hardware.end_rib(s,row,normal,z)
+        else:
+            s.strips(rows,"Wing",side<0,True,"grey")
         pivot = m.frame.point(side*lo,le_axis(lo) if le else TE,z)
         s.rig(pivot,group,(1,-side*.516 if le else 0,0),travel,cid if side<0 else cid+"_right")
     # Conformal national insignia on opposite faces of opposite wings.
@@ -642,6 +689,9 @@ def brake(m,side,label):
           (8.87,1.179),(b,1.179)]],(side,0,0))
     z0 = base(x0,a)+.004
     pivot = pt(.45,a+.016,z0)
+    if m.hardware:
+        s = m.hardware.brake(m,side,label,base,pivot)
+        return brake_actuator(m,side,label,s,f,pt,base,pivot,(x0+x1)/2)
     hinge = Part(m,"BrakeBearing"+label)
     hinge.rod(pt(x0,a+.016,z0),pt(x1,a+.016,z0),.012,"steel",12)
     for x in (.32,.45,.59):
@@ -687,6 +737,10 @@ def brake(m,side,label):
         s.slab([pt(x,d,base(x,d)+h) for d,h in [(start,.007),(start,.024),(end-.03,.018),(end,.008)]],
                (side*.006,0,0),"grey","white")
     mid = (l+r)/2
+    brake_actuator(m,side,label,s,f,pt,base,pivot,mid)
+
+
+def brake_actuator(m,side,label,s,f,pt,base,pivot,mid):
     base_d,pin_d = 8.36,8.655
     pin_z = base(mid,pin_d)+.036
     for x in [mid-.009,mid+.009]:
@@ -761,6 +815,8 @@ def nose_bay(m):
             rim(s,[coord(j,0),coord(j+1,0),coord(j+1,1),coord(j,1)],.007,j==0,j==7)
         press(s,lambda u,v:pt(.285*(v-.5),mix(lo,hi,u),m.belly(.285*(v-.5),mix(lo,hi,u))-.003),
               5 if not i else 2,2,.030,.007)
+        if m.hardware:
+            m.hardware.nose_return(s,pt,m,lo,hi,w-.003)
         for d in ((a+.14,b-.51) if not i else (b-.12,)):
             hinge_arm(s,pt(-w+.006,d,1.005),pt(-.044,d,1.027),.042)
         s.rig(pt(-w+.006,lo,1.005),"NoseDoors",Y,[0,-91],rest=91)
@@ -792,7 +848,11 @@ def main_bay(m,side,label):
             outer = m.belly(x,dd) if x<ROOT else 1.33-height(x,dd)
             rows.append([s.pt(side*x,d,fair_z(x)),s.pt(side*x,mix(d,dd,.4),mix(fair_z(x),outer,.26)),
                          s.pt(side*x,dd,outer+.006)])
-        s.strips(rows,"grey",side*sg<0)
+        # On the revised surround, face the ramp out into the airstream.
+        if getattr(m.hardware,"well_return",None):
+            m.hardware.well_return(s,rows,side*sg>0)
+        else:
+            s.strips(rows,"grey",side*sg<0)
         for x in (.38,.64,.79,.99,1.24,1.52,1.69):
             former(s,pt(x,d,fair_z(x)+.022),pt(x,d,roof(x)),(0,sg,0),
                    holes=2 if x<.70 else 0)
@@ -857,6 +917,8 @@ def main_bay(m,side,label):
                 x = mix(knots[i],knots[i+1],t-i)
             return pt(x,MAIN_AXLE_D+(2*v-1)*edge(x),fair_z(x))
         press(door,panel,2 if inner else 5,3 if inner else 2,.034 if inner else .018,.006,tyre_relief=not inner)
+        if m.hardware:
+            m.hardware.main_return(door,pt,xx,edge,side,inner)
         if inner:
             for d in (9.301,9.499):
                 # Relieve the clevis knee where the tyre passes at 77% retraction.
@@ -873,8 +935,11 @@ def main_bay(m,side,label):
                  (0,0,.008),"grey")
     end.emit()
     cuff = Part(m,"TrunnionDoor"+label)
-    cuff.slab([pt(x,d,fair_z(x)) for x,d in [(1.605,9.235),(1.731,9.235),(1.731,9.565),(1.605,9.565)]],
-              (0,0,.006),"grey","steel")
+    if m.hardware:
+        m.hardware.cuff(cuff,pt,side)
+    else:
+        cuff.slab([pt(x,d,fair_z(x)) for x,d in [(1.605,9.235),(1.731,9.235),(1.731,9.565),(1.605,9.565)]],
+                  (0,0,.006),"grey","steel")
     cuff.rig(pt(1.731,9.4,fair_z(1.731)),"NoseDoors",Y,[0,side*112],rest=-side*112)
 
 
@@ -888,10 +953,11 @@ def wheel(s,hub,side,r):
     # Unwrap the two sidewalls by profile index rather than axial
     # distance so the raised lettering follows the changing shoulder.
     rows = []
+    n = 48 if s.model.hardware else 32
     for j,(x,y) in enumerate(tread):
         v = min(j,len(tread)-1-j,5)/5
-        rows.append([s.vertex(hub+r*Vector((side*x,y*cos(tau*k/32),side*y*sin(tau*k/32))),
-                              uv(23+1000*((32-k) if j>10 else k)/32,1785-40*v)) for k in range(33)])
+        rows.append([s.vertex(hub+r*Vector((side*x,y*cos(tau*k/n),side*y*sin(tau*k/n))),
+                              uv(23+1000*((n-k) if j>10 else k)/n,1785-40*v)) for k in range(n+1)])
     s.strips(rows,["Equipment" if i<5 or i>=16 else "tread" if (i-5)%3!=2 else "rubber"
                    for i in range(len(tread)-1)])
     rubber_end = len(s.verts)
@@ -899,21 +965,30 @@ def wheel(s,hub,side,r):
         axis = Vector((side*sign,0,0))
         def dish(profile,mats,n=24):
             turn(s,hub,axis,[(x*r,y*r) for x,y in profile],n,mats)
-        dish([(0,.506),(.228,.536),(.25,.522),(.247,.468),(.121,.442),(.108,.413)],
-             ["dark","aluminium","white","rim","white"])
+        if s.model.hardware:
+            s.model.hardware.rim(s,hub,axis,r,20 if sign<0 and r>.25 else 24)
+        else:
+            dish([(0,.506),(.228,.536),(.25,.522),(.247,.468),(.121,.442),(.108,.413)],
+                 ["dark","aluminium","white","rim","white"])
         if sign<0 and r>.25:
             # Alternating heat sinks, vent channels and floating friction
             # plates. Caliper bridges the exposed inboard edge of the pack.
-            dish([(.108,.413),(.133,.405),(.144,.371),(.160,.366),(.168,.383),
+            profile = [(.108,.413),(.133,.405),(.144,.371),(.160,.366),(.168,.383),
                   (.181,.383),(.188,.366),(.20,.366),(.209,.383),(.228,.382),
-                  (.232,.263),(.243,.245),(.244,.12),(.257,.10),(.258,0)],
-                 ["rim","dark","black","dark","steel","dark","black","dark",
-                  "steel","burnt","dark","rim","steel","seal"],20)
-            for j in range(20):
-                angle = tau*j/20
-                s.face([s.vertex(hub+r*(axis*.2318+Vector((0,cos(angle+a),sin(angle+a)))*b))
-                        for a,b in [(-.025,.298),(.026,.293),(.096,.35),(.047,.354)]],
-                       "black",side<0)
+                  (.232,.263),(.243,.245),(.244,.12),(.257,.10),(.258,0)]
+            mats = ["rim","dark","black","dark","steel","dark","black","dark",
+                    "steel","burnt","dark","rim","steel","seal"]
+            if s.model.hardware:
+                dish(profile[:10],mats[:9],20)
+                s.model.hardware.vents(s,hub,axis,r)
+                dish(profile[10:],mats[10:],20)
+            else:
+                dish(profile,mats,20)
+                for j in range(20):
+                    angle = tau*j/20
+                    s.face([s.vertex(hub+r*(axis*.2318+Vector((0,cos(angle+a),sin(angle+a)))*b))
+                            for a,b in [(-.025,.298),(.026,.293),(.096,.35),(.047,.354)]],
+                           "black",side<0)
             for j in (-1,0,1):
                 angle = pi+j*.43
                 radial = Vector((0,cos(angle),sin(angle)))
@@ -1059,6 +1134,10 @@ def leg(m,side=1,label="_Nose"):
         x = .023 if t>.7 else .030
         s.rod(loc(t,-.056,x),loc(t,-.018,.012),.009,"brass",8)
         s.rod(loc(t-.008,-.05,x),loc(t+.008,-.05,x),.009,"aluminium",8)
+    if m.hardware:
+        m.hardware.oleo(s,p,loc,axis,side,nose)
+        if not nose:
+            m.hardware.brace.build(s,pivot,side)
     if nose:
         for k in (-1,1):
             s.rod(loc(.071,.12,k*.068),loc(.325,.018,k*.021),.019,"rim",10,.013)
@@ -1163,6 +1242,9 @@ def station(m,side,label,inboard):
         d = mix(a,b,.45+sign*.205)
         for k in (-1,1):
             # Splayed brace with a locking nut, adjuster and swivel shoe.
+            if m.hardware:
+                m.hardware.shoe(s,pt,k,d,low)
+                continue
             s.slab([pt(k*u,d-.016,low+v) for u,v in
                     [(.041,.091),(.058,.084),(.108,.019),(.096,.004),(.042,.032)]],
                    (0,.032,0),"steel","rim")
@@ -1173,6 +1255,9 @@ def station(m,side,label,inboard):
                  ["seal","dark","steel","piston","rim","brass","rim","steel","dark"])
         # Captive paired hooks swing from cross pins inside the recess.
         d = mix(a,b,.45+sign*.143)
+        if m.hardware:
+            m.hardware.hook(s,pt,d,sign,low)
+            continue
         s.slab([pt(-.01,d+sign*u,low+v) for u,v in
                 [(-.014,.046),(.014,.046),(.013,-.011),(.001,-.026),
                  (-.026,-.026),(-.029,-.015),(-.009,-.009)]],(.020,0,0),"steel","dark")
@@ -1207,12 +1292,14 @@ class Installation:
         return hit.z
 
 
-def build_wings_gear_stores(map_dir,airframe=F5E,*,fuselage,parent=None,rebake=True,installed=False):
+def build_wings_gear_stores(map_dir,airframe=F5E,*,fuselage,parent=None,rebake=True,installed=False,
+                            formed_petals=False,hardware=None):
     assert not any(o.name=="NozzleBlanks" for o in fuselage.children)
     m = Installation(airframe,parent,materials(map_dir,rebake),fuselage)
     m.installed = installed
+    m.hardware = hardware
     for side,label in SIDES:
-        nozzle(m,side,label)
+        nozzle(m,side,label,formed_petals)
         wing(m,side,label)
         main_bay(m,side,label)
         leg(m,side,label)

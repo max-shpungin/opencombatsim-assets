@@ -1,0 +1,573 @@
+{
+  "file": "F-5E-1986-Exterior-Motion-v7.glb",
+  "sha256": "bd6f2ae6137b14648df8a7856c96df7accd62e73281a263c515be7cd5bdccc0f",
+  "base": "f4ac2f576f51f26e1c09d7a2c55bcda327cc8c54fc89fe6ca7ba8a9a3a9dddc8",
+  "frames": 1381,
+  "seconds": 46,
+  "fps": 30,
+  "nodes": 234,
+  "channels": 138,
+  "animated_nodes": [
+    "Aileron_L",
+    "Aileron_R",
+    "AoA_Port",
+    "Aux_L_0",
+    "Aux_L_1",
+    "Aux_L_2",
+    "Aux_L_3",
+    "Aux_L_4",
+    "Aux_L_5",
+    "Aux_L_6",
+    "Aux_L_7",
+    "Aux_R_0",
+    "Aux_R_1",
+    "Aux_R_2",
+    "Aux_R_3",
+    "Aux_R_4",
+    "Aux_R_5",
+    "Aux_R_6",
+    "Aux_R_7",
+    "BrakeJack_L",
+    "BrakeJack_R",
+    "BrakeRod_L",
+    "BrakeRod_R",
+    "Canopy",
+    "Compressor_L",
+    "Compressor_R",
+    "F5E_1986",
+    "GunGasDeflector_L",
+    "GunGasDeflector_R",
+    "Hook_arm",
+    "J85_Feather_L_00",
+    "J85_Feather_L_01",
+    "J85_Feather_L_02",
+    "J85_Feather_L_03",
+    "J85_Feather_L_04",
+    "J85_Feather_L_05",
+    "J85_Feather_L_06",
+    "J85_Feather_L_07",
+    "J85_Feather_L_08",
+    "J85_Feather_L_09",
+    "J85_Feather_L_10",
+    "J85_Feather_L_11",
+    "J85_Feather_L_12",
+    "J85_Feather_L_13",
+    "J85_Feather_L_14",
+    "J85_Feather_L_15",
+    "J85_Feather_L_16",
+    "J85_Feather_L_17",
+    "J85_Feather_L_18",
+    "J85_Feather_L_19",
+    "J85_Feather_L_20",
+    "J85_Feather_L_21",
+    "J85_Feather_L_22",
+    "J85_Feather_L_23",
+    "J85_Feather_L_24",
+    "J85_Feather_L_25",
+    "J85_Feather_L_26",
+    "J85_Feather_L_27",
+    "J85_Feather_L_28",
+    "J85_Feather_L_29",
+    "J85_Feather_L_30",
+    "J85_Feather_L_31",
+    "J85_Feather_R_00",
+    "J85_Feather_R_01",
+    "J85_Feather_R_02",
+    "J85_Feather_R_03",
+    "J85_Feather_R_04",
+    "J85_Feather_R_05",
+    "J85_Feather_R_06",
+    "J85_Feather_R_07",
+    "J85_Feather_R_08",
+    "J85_Feather_R_09",
+    "J85_Feather_R_10",
+    "J85_Feather_R_11",
+    "J85_Feather_R_12",
+    "J85_Feather_R_13",
+    "J85_Feather_R_14",
+    "J85_Feather_R_15",
+    "J85_Feather_R_16",
+    "J85_Feather_R_17",
+    "J85_Feather_R_18",
+    "J85_Feather_R_19",
+    "J85_Feather_R_20",
+    "J85_Feather_R_21",
+    "J85_Feather_R_22",
+    "J85_Feather_R_23",
+    "J85_Feather_R_24",
+    "J85_Feather_R_25",
+    "J85_Feather_R_26",
+    "J85_Feather_R_27",
+    "J85_Feather_R_28",
+    "J85_Feather_R_29",
+    "J85_Feather_R_30",
+    "J85_Feather_R_31",
+    "LandingGear_Main_L",
+    "LandingGear_Main_R",
+    "LandingGear_Nose",
+    "LeadingEdgeFlap_L",
+    "LeadingEdgeFlap_R",
+    "LowerSideBrace_L",
+    "LowerSideBrace_R",
+    "MainDoor_Inboard_L",
+    "MainDoor_Inboard_R",
+    "MainDoor_Strut_L",
+    "MainDoor_Strut_R",
+    "NoseDoor_Aft",
+    "NoseDoor_Forward",
+    "NoseRam",
+    "NoseSlider",
+    "NoseStage",
+    "Piston_L",
+    "Piston_R",
+    "Rudder",
+    "SpeedBrake_L",
+    "SpeedBrake_R",
+    "Stabilator_L",
+    "Stabilator_R",
+    "Starter_leaf",
+    "Stay_L",
+    "Stay_R",
+    "TrailingEdgeFlap_L",
+    "TrailingEdgeFlap_R",
+    "TrunnionDoor_L",
+    "TrunnionDoor_R",
+    "UpperSideBrace_L",
+    "UpperSideBrace_R",
+    "Wheel_Main_L",
+    "Wheel_Main_R",
+    "Wheel_Nose"
+  ],
+  "articulated": 113,
+  "full_joint_ranges_deg": {
+    "J85_Feather_L_00": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_L_26": [
+      -7.499998968935257,
+      0.0
+    ],
+    "J85_Feather_L_22": [
+      -7.499998968935257,
+      0.0
+    ],
+    "J85_Feather_L_02": [
+      -7.499999224168198,
+      0.0
+    ],
+    "J85_Feather_R_20": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_R_19": [
+      -7.499997631663141,
+      0.0
+    ],
+    "Aux_R_6": [
+      -31.999997249961893,
+      0.0
+    ],
+    "LeadingEdgeFlap_L": [
+      -23.99999610032972,
+      0.0
+    ],
+    "J85_Feather_R_24": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_L_12": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_R_08": [
+      -7.499998077420513,
+      0.0
+    ],
+    "MainDoor_Inboard_R": [
+      -78.00000826821075,
+      0.0
+    ],
+    "Aileron_L": [
+      -35.00000664955513,
+      24.9999936850045
+    ],
+    "J85_Feather_L_03": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_L_27": [
+      -7.499997631663141,
+      0.0
+    ],
+    "LeadingEdgeFlap_R": [
+      -23.99999610032972,
+      0.0
+    ],
+    "MainDoor_Strut_R": [
+      0.0,
+      107.00000682505816
+    ],
+    "J85_Feather_R_07": [
+      -7.499999609711477,
+      0.0
+    ],
+    "MainDoor_Strut_L": [
+      -106.99999480282187,
+      0.0
+    ],
+    "NoseDoor_Forward": [
+      -90.99999082262032,
+      0.0
+    ],
+    "J85_Feather_R_03": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_L_09": [
+      -7.499999609711477,
+      0.0
+    ],
+    "Stabilator_L": [
+      -16.999999077374454,
+      4.9999991414121485
+    ],
+    "J85_Feather_R_17": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_L_17": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_R_09": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_R_28": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_R_21": [
+      -7.499997631663141,
+      0.0
+    ],
+    "Aux_R_5": [
+      -31.999997249961893,
+      0.0
+    ],
+    "J85_Feather_R_05": [
+      -7.499997631663141,
+      0.0
+    ],
+    "Aux_R_7": [
+      -31.999997249961893,
+      0.0
+    ],
+    "Rudder": [
+      -30.00000755395724,
+      30.00000755395724
+    ],
+    "LandingGear_Nose": [
+      0.0,
+      93.99999915072574
+    ],
+    "J85_Feather_R_16": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_R_18": [
+      -7.499999224168198,
+      0.0
+    ],
+    "J85_Feather_R_26": [
+      -7.499998968935257,
+      0.0
+    ],
+    "J85_Feather_R_10": [
+      -7.499998968935257,
+      0.0
+    ],
+    "Aux_L_2": [
+      0.0,
+      31.999997249961893
+    ],
+    "J85_Feather_R_30": [
+      -7.499999224168198,
+      0.0
+    ],
+    "Aux_L_3": [
+      0.0,
+      31.999997249961893
+    ],
+    "J85_Feather_R_13": [
+      -7.499997631663141,
+      0.0
+    ],
+    "TrailingEdgeFlap_L": [
+      0.0,
+      19.999991880738904
+    ],
+    "J85_Feather_L_11": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_R_14": [
+      -7.499999224168198,
+      0.0
+    ],
+    "Aux_L_5": [
+      0.0,
+      31.999997249961893
+    ],
+    "GunGasDeflector_L": [
+      0.0,
+      78.00000993844408
+    ],
+    "J85_Feather_L_29": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_L_06": [
+      -7.499998968935257,
+      0.0
+    ],
+    "J85_Feather_R_23": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_L_05": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_L_24": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_L_16": [
+      -7.499998077420513,
+      0.0
+    ],
+    "GunGasDeflector_R": [
+      0.0,
+      78.00000993844408
+    ],
+    "Aux_L_1": [
+      0.0,
+      31.999997249961893
+    ],
+    "J85_Feather_L_25": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_R_00": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_R_06": [
+      -7.499998968935257,
+      0.0
+    ],
+    "Aux_L_4": [
+      0.0,
+      31.999997249961893
+    ],
+    "J85_Feather_R_11": [
+      -7.499997631663141,
+      0.0
+    ],
+    "Aileron_R": [
+      -35.00000664955513,
+      24.9999936850045
+    ],
+    "J85_Feather_L_19": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_L_08": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_L_13": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_L_28": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_R_29": [
+      -7.499997631663141,
+      0.0
+    ],
+    "LandingGear_Main_R": [
+      0.0,
+      107.00000924167568
+    ],
+    "Aux_R_3": [
+      -31.999997249961893,
+      0.0
+    ],
+    "Aux_L_0": [
+      0.0,
+      31.999997249961893
+    ],
+    "TrunnionDoor_R": [
+      0.0,
+      112.00000878115644
+    ],
+    "Stabilator_R": [
+      -16.999999077374454,
+      4.9999991414121485
+    ],
+    "J85_Feather_L_23": [
+      -7.499999609711477,
+      0.0
+    ],
+    "Aux_L_6": [
+      0.0,
+      31.999997249961893
+    ],
+    "Aux_R_0": [
+      -31.999997249961893,
+      0.0
+    ],
+    "J85_Feather_R_31": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_R_12": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_L_07": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_R_01": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_L_30": [
+      -7.499999224168198,
+      0.0
+    ],
+    "J85_Feather_R_02": [
+      -7.499999224168198,
+      0.0
+    ],
+    "J85_Feather_L_20": [
+      -7.499998077420513,
+      0.0
+    ],
+    "LandingGear_Main_L": [
+      -106.99999480282187,
+      0.0
+    ],
+    "J85_Feather_R_27": [
+      -7.499997631663141,
+      0.0
+    ],
+    "J85_Feather_L_14": [
+      -7.499999224168198,
+      0.0
+    ],
+    "Aux_R_1": [
+      -31.999997249961893,
+      0.0
+    ],
+    "SpeedBrake_R": [
+      0.0,
+      45.00000061084848
+    ],
+    "Aux_R_4": [
+      -31.999997249961893,
+      0.0
+    ],
+    "J85_Feather_L_18": [
+      -7.499999224168198,
+      0.0
+    ],
+    "NoseDoor_Aft": [
+      -90.99999082262032,
+      0.0
+    ],
+    "Aux_R_2": [
+      -31.999997249961893,
+      0.0
+    ],
+    "J85_Feather_L_21": [
+      -7.499997631663141,
+      0.0
+    ],
+    "Aux_L_7": [
+      0.0,
+      31.999997249961893
+    ],
+    "J85_Feather_R_25": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_R_04": [
+      -7.499998077420513,
+      0.0
+    ],
+    "J85_Feather_R_22": [
+      -7.499998968935257,
+      0.0
+    ],
+    "MainDoor_Inboard_L": [
+      0.0,
+      78.00000826821075
+    ],
+    "SpeedBrake_L": [
+      0.0,
+      45.00000061084848
+    ],
+    "J85_Feather_L_01": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_L_15": [
+      -7.499999609711477,
+      0.0
+    ],
+    "TrunnionDoor_L": [
+      -112.00000731573599,
+      0.0
+    ],
+    "J85_Feather_L_31": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_R_15": [
+      -7.499999609711477,
+      0.0
+    ],
+    "J85_Feather_L_10": [
+      -7.499998968935257,
+      0.0
+    ],
+    "Canopy": [
+      0.0,
+      38.00001107250248
+    ],
+    "TrailingEdgeFlap_R": [
+      0.0,
+      19.999991880738904
+    ],
+    "J85_Feather_L_04": [
+      -7.499998077420513,
+      0.0
+    ]
+  },
+  "peak_pin_error_m": {
+    "gear_knee": 3.5762786865234375e-07,
+    "gear_foot": 3.769728732309794e-07,
+    "brake_pin": 3.371747880871523e-07,
+    "stay_axis": 4.987634305407808e-07
+  },
+  "deployed_hook_ground_gap_m": -9.685754776000977e-08,
+  "loop_max_matrix_delta": 2.384185791015625e-07,
+  "blender": "5.3.1"
+}
