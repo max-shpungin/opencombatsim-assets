@@ -27,6 +27,7 @@ for _p in (str(THIS_DIR), str(BLENDER_TOOLS_DIR)):
 
 from ocs_mil_std.controls import VALID_OCS_SOUND_PROFILES
 from production import branch_for, check_family_candidates, check_review
+from rigid_skin import rigid_joint_geometry
 from start_next_task import main_ref
 from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
 
@@ -444,20 +445,24 @@ def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_
     if not primary_glb.is_file() or primary_glb.suffix.lower() != ".glb":
         return []
 
-    doc, _ = _parse_glb_chunks(primary_glb.read_bytes())
+    doc, bin_blob = _parse_glb_chunks(primary_glb.read_bytes())
+    joint_nodes = rigid_joint_geometry(doc, bin_blob)
     nodes = doc.get("nodes") or []
     meshes = doc.get("meshes") or []
     materials = doc.get("materials") or []
 
-    def node_has_geometry(n_idx: int, seen: set[int]) -> bool:
+    def node_has_geometry(n_idx: int, seen: set[int], *, articulated: bool = False) -> bool:
         if n_idx in seen or not (0 <= n_idx < len(nodes)):
             return False
         seen.add(n_idx)
+        if articulated and n_idx in joint_nodes:
+            return True
         nd = nodes[n_idx]
         m_idx = nd.get("mesh")
-        if isinstance(m_idx, int) and 0 <= m_idx < len(meshes) and (meshes[m_idx].get("primitives") or []):
+        if type(m_idx) is int and 0 <= m_idx < len(meshes) and (meshes[m_idx].get("primitives") or []):
             return True
-        return any(node_has_geometry(int(c), seen) for c in (nd.get("children") or []) if isinstance(c, int))
+        return any(node_has_geometry(c, seen, articulated=articulated)
+                   for c in (nd.get("children") or []) if type(c) is int)
 
     used_material_names: set[str] = set()
     for m in meshes:
@@ -470,12 +475,16 @@ def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_
 
     found_controls: dict[str, dict] = {}
     geometry_node_names: set[str] = set()
+    rigid_part_names: set[str] = set()
     sound_profile_errors: list[str] = []
     for idx, nd in enumerate(nodes):
         has_geom = node_has_geometry(idx, set())
         nname = nd.get("name")
-        if isinstance(nname, str) and nname and has_geom:
-            geometry_node_names.add(nname)
+        if isinstance(nname, str) and nname:
+            if has_geom:
+                geometry_node_names.add(nname)
+            elif joint_nodes and node_has_geometry(idx, set(), articulated=True):
+                rigid_part_names.add(nname)
         extras = nd.get("extras") or {}
         if isinstance(extras, dict):
             sprof = extras.get("ocs_sound_profile")
@@ -560,7 +569,8 @@ def audit_spec_sheet_completeness(repo: Path, task: dict, task_dir: Path, allow_
                 req_nodes.extend([str(x) for x in rn_multi if isinstance(x, str) and x])
 
             for req_node in req_nodes:
-                if req_node not in geometry_node_names:
+                rigid_part = tier == "articulated_structural" and req_node in rigid_part_names
+                if req_node not in geometry_node_names and not rigid_part:
                     errors.append(
                         f"[{pid}/SPEC_SHEET.toml] Missing required geometry-backed sub-part node `{req_node}` (`{cid}`) in {primary_glb.name} "
                         "(controls/features in SPEC_SHEET.toml must never be omitted, left as zero-mesh empties, or collapsed into blank caps)"

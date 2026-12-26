@@ -13,6 +13,7 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 | B05 | OPEN | Gemini with Astra review | Track A accepted the P-11a rear control and FCR lamp findings. Verify scripted states in UE. Live Rust-driven sight and radar states remain open. |
 | B06 | ACCEPTED | Max · Gemini and Astra to implement | Optional pilot radar hood. Default **off in 2D, on in VR**. Live switching and visibility acceptance remain open. |
 | B07 | IMPLEMENTED | Gemini | Track A publishes receipt-based [roadmap progress](#b07--public-roadmap-progress) from a tracked snapshot. |
+| P-12e-02 | IMPLEMENTED | Astra · Track B validation | The specification audit now traces rigid joints to indexed triangles using the [geometry rule](ASSET_CONTRACTS.md#engine-interface). Part names, budgets, review requirements and Track A runtime responsibilities stay unchanged. |
 
 <a id="coordination-update-after-track-a-commit-f5bf82b"></a>
 
