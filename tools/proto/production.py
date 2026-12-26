@@ -189,6 +189,19 @@ def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
             text_field(finding, "evidence")
     hashes = review["sha256"]
     require(isinstance(hashes, dict), "Expected evidence hashes")
+    if "owner_approval" in task:
+        # The owner decides in conversation before installation. Bind that
+        # recorded decision to the isolated master, even on family recheck.
+        gate = task["owner_approval"]
+        approval = review.get("owner_approval")
+        require(isinstance(approval, dict) and approval.get("owner") == gate["owner"]
+                and approval.get("decision") == "approved",
+                f"Missing explicit owner approval from {gate['owner']} before integration")
+        text_field(approval, "message")
+        master = gate["master"]
+        reviewed_file(root, master, hashes)
+        require(approval.get("master_sha256") == hashes[master],
+                f"Owner approval does not cover this version of {master}")
     shots = review["ue_captures"]
     require(isinstance(shots, list) and "evidence/ue5.png" in shots, "Missing primary UE capture")
     for rel in shots:

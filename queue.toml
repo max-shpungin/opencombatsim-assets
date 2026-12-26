@@ -313,6 +313,40 @@ deliverables = ["F-5F f5f_2seat.glb, generators and manifest, fresh UE compariso
 acceptance_criteria = ["Compare both grips with all six local owner photos and exploded drawing. Check control travel and preserve every existing binding. Inspect both eyes against P-11 limitations.", "Check the pilot compass-light lever against power and label direction. Retest powered radio digits with unfamiliar settings. Confirm all protected IDs and display states, then repeat B06."]
 
 [[tasks]]
+id = "f5f-b8-grip-rebuild"
+phase = 1
+title = "F-5F OTTO B-8 grip rebuild with Max's approval before installation"
+dir = "prototypes/f5f_b8_grip_rebuild"
+profile = "signature"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+stage = "candidate"
+seat_count = 2
+required_display_materials = ["OCS_HUD", "OCS_RADAR_SCOPE", "OCS_RADAR_REPEATER"]
+max_passes = 4
+depends_on_proto = ["f5f-cockpit-polish"]
+decisions = ["B01", "B02", "B05", "B06"]
+requires_asset_manifest = true
+requires_review_packet = true
+requires_ue5 = true
+ue5_scope = "interchange_python_only"
+inventory = ["F-5F tandem cockpit"]
+ref_packs = ["f5e_f2_full_cockpit_2seat"]
+owner_study = "prototypes/p11_f5f_rear_station_assembled_2seat/_renders/owner_refs/abaec65/otto-b8"
+owner_approval = { owner = "Max", master = "b8_grip.glb" }
+summary = "Max rejected the P-11c grip. Build one isolated OTTO B-8 grip from scratch. Stop for Max's explicit visual approval before integrating it into either cockpit. Preserve every other P-11c correction."
+signature = "New grip body, finger grooves, curved spine, palm shelf, head, trim hat, trigger, buttons, switch housings and textured inserts. Keep the approved fabric boot, base, shaft, pivot and installation unchanged."
+deliverables = [
+    "First present the standalone b8_grip.glb, reproducible source and matched close-ups to Max. Leave CHECKPOINT.md and wait for approval.",
+    "After approval, deliver the updated f5f_2seat.glb in this task's directory with manifest, generators, both seated UE views, control checks, approval record and locked packet.",
+]
+acceptance_criteria = [
+    "Study all six OTTO photos and 11-00751 Diagram.pdf. Start a new cage or sculpt above the joint. Do not reshape or reuse the rejected grip meshes. Retain the F-2 control functions and binding contract.",
+    "Compare the isolated master from both sides, the trigger three-quarter, thumb and palm angles. Show Max the matched views and identify the frozen master by SHA-256. No installation, downstream reuse or receipt until Max explicitly approves this version. Independent review cannot substitute for Max's decision.",
+    "Only after approval, install that master at both F-5F stations. Check eye views, steering-button access, travel, thigh clearance and the unchanged mounting hardware. Preserve all 456 bindings, 59 needles, displays and lighting. Repeat B05 and B06, independent art and integration review, and all hero cockpit gates.",
+]
+
+[[tasks]]
 id = "f5e-cockpit"
 legacy_id = "P-11s"
 phase = 1
@@ -325,7 +359,7 @@ stage = "candidate"
 seat_count = 1
 required_display_materials = ["OCS_HUD", "OCS_RADAR_SCOPE"]
 max_passes = 4
-depends_on_proto = ["f5f-cockpit-polish", "f5e-front-panel-kit", "f5e-front-consoles-kit", "f5e-tub-canopy-kit", "f5e-stick-boot-kit", "f5e-ejection-seat-kit"]
+depends_on_proto = ["f5f-b8-grip-rebuild", "f5e-front-panel-kit", "f5e-front-consoles-kit", "f5e-tub-canopy-kit", "f5e-stick-boot-kit", "f5e-ejection-seat-kit"]
 decisions = ["B01", "B02", "B05", "B06"]
 requires_asset_manifest = true
 requires_review_packet = true
@@ -335,7 +369,7 @@ inventory = ["F-5E single-seat cockpit"]
 ref_packs = ["f5e_f2_full_cockpit_2seat"]
 spec_control_ids = ["optical_sight_combiner_asg31", "sight_mode_selector", "drag_chute_handle", "arresting_hook_btn", "front_throttle_l", "front_throttle_r", "gear_handle", "flap_thumb_switch", "master_arm_sw", "batt_master_sw", "uhf_function_knob", "canopy_lever", "front_cockpit_tub_and_canopy", "front_stick_pitch_roll", "front_ejection_seat"]
 enforce_spec_displays = true
-summary = "Derive the 1986 F-5E front cockpit from audited P-08 to P-11c work. Reuse proven hardware and validate E-specific fittings and the aft closure."
+summary = "Derive the 1986 F-5E cockpit from the audited front station. Use Max's approved master from f5f-b8-grip-rebuild for the grip. Retain the approved boot and validate E-specific fittings and the aft closure."
 signature = "Single-seat canopy, rear shelf, sight and scope, instrument layout, seat and sill. Confirm visible differences against E plates."
 deliverables = ["Validated f5e_single.glb, manifest and shared generators, UE evidence and locked packet."]
 acceptance_criteria = ["Compare the complete applicable front inventory to P-11a. No rear-only controls or second-seat geometry. Confirm one seat and a single sight and scope.", "Verify B05 visuals and B06 monitor visibility for the E separately. Confirm the audited P-12c installation datums at family review."]
@@ -427,7 +461,7 @@ asset_class = "airframe"
 quality_tier = "hero_airframe"
 stage = "candidate"
 max_passes = 3
-depends_on_proto = ["f5e-exterior", "f5f-cockpit-polish"]
+depends_on_proto = ["f5e-exterior", "f5f-b8-grip-rebuild"]
 decisions = ["B02", "B04"]
 requires_asset_manifest = true
 requires_review_packet = true
@@ -436,7 +470,7 @@ ue5_scope = "interchange_python_only"
 inventory = ["F-5F"]
 ref_packs = ["f5e_f2_exterior_stores"]
 reference_plan = "Use the F-5E pack for shared kit only. Use F-5F manual plates, P-11 station datums and the NASA F-5F study for the changed geometry."
-summary = "Build the lengthened twin-canopy shark-nose F-5F forward fuselage with PilotSocket_0/1 reusing the approved f5e-exterior wings, tail, gear, and KTX2 skin kit, sourcing any passive canopy cockpit insert from the remodeled OTTO B-8 grip in f5f-cockpit-polish."
+summary = "Build the lengthened twin-canopy shark-nose F-5F forward fuselage with PilotSocket_0/1 reusing the approved f5e-exterior wings, tail, gear, and KTX2 skin kit. Source any passive grip insert from the approved f5f-b8-grip-rebuild master."
 signature = "Confirm length delta and two-seat datums from F-5F sources. Distinguish the nose, canopy bows, gear and shared surfaces beside the F-5E."
 deliverables = ["f5f_exterior_lod{0..3}.glb (<=150k/45k/15k/4k tris, <=55..8 prims, <=10 mats, KTX2)", "UE family lineup and review_packet.html alongside P-12e F-5E + headless UE 5.9 inspection"]
 acceptance_criteria = ["ocs-runner check-asset passes hero_airframe budgets with twin-seat canopy silhouette matching exact length delta", "Inspect each member against sources and the category views in ART_DIRECTION. Confirm the named signature features and all required states in UE.", "Check both PilotSockets, scale lineup, gear motion and canopy fit in UE."]
@@ -452,7 +486,7 @@ asset_class = "prop"
 quality_tier = "ue5_inspection"
 stage = "acceptance"
 max_passes = 2
-depends_on_proto = ["f5f-cockpit-polish", "f5e-cockpit", "f5e-exterior", "f5f-exterior"]
+depends_on_proto = ["f5f-b8-grip-rebuild", "f5e-cockpit", "f5e-exterior", "f5f-exterior"]
 decisions = ["B01", "B02", "B05", "B06"]
 requires_asset_manifest = false
 requires_review_packet = false
@@ -464,7 +498,7 @@ ref_packs = ["f5e_f2_full_cockpit_2seat", "f5e_f2_exterior_stores"]
 summary = "Review the exact two cockpit and two exterior candidates together. Verify both aircraft in UE and hand off a hash-indexed candidate list for W5-1."
 signature = "All three seated positions, inside/outside canopy continuity, crew fit, motion, day/night lighting, monitor scan and exterior transitions."
 deliverables = ["family_acceptance.json, original UE evidence and independent assessment per F5_PLAN.md."]
-acceptance_criteria = ["Recheck the four candidate manifests and hashes (`f5e-cockpit`, `f5e-exterior`, `f5f-cockpit-polish`, `f5f-exterior`). Reject mixed revisions, mandatory open findings, or a failed default hood-off 2D monitor view.", "Inspect external through-the-canopy continuity on both aircraft; if `f5e-exterior`'s passive `StationView_Grip` insert visibly conflicts with the remodeled OTTO B-8 grip from `f5f-cockpit-polish` / `f5e-cockpit`, record whether a localized passive-insert refresh is needed before W5-1 without altering outer airframe geometry or 4K skin maps.", "Give an independent verdict for each variant and record remaining live Rust, packaged, and physical VR checks separately. No asset pin change."]
+acceptance_criteria = ["Recheck the four candidate manifests and hashes (`f5e-cockpit`, `f5e-exterior`, `f5f-b8-grip-rebuild`, `f5f-exterior`). Reject mixed revisions, mandatory open findings, or a failed default hood-off 2D monitor view.", "Inspect external through-the-canopy continuity on both aircraft. If the passive F-5E grip insert visibly conflicts with the approved B-8 master, record whether a localized refresh is needed before W5-1 without altering outer airframe geometry or 4K skin maps.", "Give an independent verdict for each variant and record remaining live Rust, packaged, and physical VR checks separately. No asset pin change."]
 
 [[tasks]]
 id = "ue5-fulda-scenery-slice"
@@ -497,7 +531,7 @@ profile = "experiment"
 asset_class = "prop"
 quality_tier = "ue5_vr_shootout"
 max_passes = 3
-depends_on_proto = ["f5f-cockpit-polish", "f5e-exterior", "ue5-fulda-scenery-slice"]
+depends_on_proto = ["f5f-b8-grip-rebuild", "f5e-exterior", "ue5-fulda-scenery-slice"]
 requires_asset_manifest = false
 requires_review_packet = false
 requires_ue5 = true
@@ -518,7 +552,7 @@ profile = "experiment"
 asset_class = "prop"
 quality_tier = "ue5_runtime_gltf"
 max_passes = 3
-depends_on_proto = ["f5f-cockpit-polish", "f5e-exterior", "ue5-vr-renderer-shootout"]
+depends_on_proto = ["f5f-b8-grip-rebuild", "f5e-exterior", "ue5-vr-renderer-shootout"]
 requires_asset_manifest = false
 requires_review_packet = false
 requires_ue5 = true

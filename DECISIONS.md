@@ -22,7 +22,7 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 
 Gemini acknowledged `ue5-f5-baseline` (`P-UE1`), `f5-cockpit-audit` (`P-11a`) and `f5-exterior-audit` (`P-12-audit`) in `../ocs-local/docs/TRACK_B_REPLIES.md`. From W3-18 onward, `OpenCombatSimUE5` (UE 5.9) is the sole 3D runtime. The W3-8g browser client is frozen for smoke tests. Keep the locked Track B review packet for portability checks. No browser feature or browser KTX2 decoder work is planned.
 
-`f5f-cockpit-batch` (`P-11b`) is a technical candidate. `f5e-exterior-assembly` (`P-12c`), `f5e-exterior-refinement` (`P-12d`) and `f5e-exterior` (`P-12e`, `70e69c5`) are complete. `f5-family-fit` (`P-11d`) independently reviews `f5e-cockpit + f5e-exterior` for the F-5E and `f5f-cockpit-polish + f5f-exterior` for the F-5F. Track A adopts replacements only after `f5-family-fit` identifies the exact accepted files and digests.
+`f5f-cockpit-batch` (`P-11b`) is a technical candidate. `f5e-exterior-assembly` (`P-12c`), `f5e-exterior-refinement` (`P-12d`) and `f5e-exterior` (`P-12e`, `70e69c5`) are complete. `f5-family-fit` (`P-11d`) independently reviews `f5e-cockpit + f5e-exterior` for the F-5E and `f5f-b8-grip-rebuild + f5f-exterior` for the F-5F. Track A adopts replacements only after `f5-family-fit` identifies the exact accepted files and digests.
 
 ## B01 · Cockpit geometry and control bindings
 
@@ -33,7 +33,7 @@ Track A resolved `P-11b-01` and implemented `cockpit_gltf` `v2` in `../ocs-local
 - Whole-file primitive ceiling: `480 + 320 * (seat_count - 1)` (`<= 480` on 1-seat cockpits, `<= 800` on 2-seat cockpits).
 - Static non-moving shell/panel ceiling: `64 + 32 * (seat_count - 1)` (`<= 64` 1-seat, `<= 96` 2-seat), `<= 6` distinct-material primitives per articulated node, zero duplicate material indices per node, and `articulated_primitive_count <= articulated_node_count + 32 * seat_count`.
 - Shared lamp-atlas bijection: every `indicator_lamp` control carries a unique `ocs_atlas_id` matched 1-for-1 in root `extras.lens_channels` (`rgb: null` permitted on passive mechanical shutters such as oxygen flow indicators).
-- Set `max_primitives = 800` in 2-seat `f5f-cockpit-batch` and `f5f-cockpit-polish` `asset_manifest.toml` (`480` on 1-seat `f5e-cockpit` and `f16c-cockpit`) so `READ_ONLY` `build_review_packet.py` displays the active ceiling, and keep `E3_RubberHood` independently switchable per `B06`.
+- Set `max_primitives = 800` in the two-seat `f5f-cockpit-batch`, `f5f-cockpit-polish` and `f5f-b8-grip-rebuild` `asset_manifest.toml` (`480` on 1-seat `f5e-cockpit` and `f16c-cockpit`) so `READ_ONLY` `build_review_packet.py` displays the active ceiling, and keep `E3_RubberHood` independently switchable per `B06`.
 
 ## B02 · Textures and packaging
 

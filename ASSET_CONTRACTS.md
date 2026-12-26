@@ -32,6 +32,7 @@ All paths below are relative to the selected task directory. Keep only a small r
 |---|---|
 | task_id, passes, decision | Queue ID, integer within the cap, and `accepted` for completion |
 | independent_review | Reviewer role, frozen views inspected, actual criticism and disposition or retest |
+| owner_approval | Only for tasks with this queue field. Stop before integration and wait for the named owner's explicit approval. Record `owner`, `decision` (`approved`), `message` (the owner's confirmation) and `master_sha256` for the isolated file presented. Include that file in `sha256`. A changed master requires renewed approval. |
 | integration_review | Separate review of bindings, import and runtime limitations, mandatory for hero work |
 | ue_method, limitations | How to reproduce the UE run and what remains unproven |
 | ue_captures, sha256 | List of PNG paths and a dictionary mapping relative paths to candidate digests |

@@ -53,7 +53,7 @@ class TestProduction(unittest.TestCase):
         queue = tomllib.loads((repo / "queue.toml").read_text(encoding="utf-8"))
         self.assertEqual(queue_errors(queue), [])
         tasks = {task["id"]: task for task in queue["tasks"]}
-        self.assertEqual(len(tasks), 94)
+        self.assertEqual(len(tasks), 95)
         for tid in tasks:
             self.assertFalse(tid.upper().startswith("P-"), f"Unmigrated P-number slug: {tid}")
         self.assertEqual(branch_for(tasks["f5e-exterior-assembly"]), "proto/p-12c-production")
@@ -67,9 +67,18 @@ class TestProduction(unittest.TestCase):
             for followup in ("f5f-cockpit-batch", "f5e-exterior-assembly"):
                 self.assertIn(audit, tasks[followup]["depends_on_proto"])
         self.assertNotIn("f5f-cockpit-batch", tasks["f5e-exterior-assembly"]["depends_on_proto"])
-        candidates = {"f5e-cockpit", "f5f-cockpit-polish", "f5e-exterior", "f5f-exterior"}
+        rebuild = "f5f-b8-grip-rebuild"
+        self.assertEqual(tasks[rebuild]["depends_on_proto"], ["f5f-cockpit-polish"])
+        self.assertEqual(tasks[rebuild]["owner_approval"], {"owner": "Max", "master": "b8_grip.glb"})
+        self.assertEqual(tasks[rebuild]["profile"], "signature")
+        self.assertEqual(list(tasks).index(rebuild) + 1, list(tasks).index("f5e-cockpit"))
+        for consumer in ("f5e-cockpit", "f5f-exterior"):
+            self.assertIn(rebuild, tasks[consumer]["depends_on_proto"])
+        candidates = {"f5e-cockpit", rebuild, "f5e-exterior", "f5f-exterior"}
         self.assertEqual(set(tasks["f5-family-fit"]["depends_on_proto"]), candidates)
-        self.assertEqual({tid for tid, t in tasks.items() if t.get("stage") == "candidate"}, candidates)
+        # Keep the historical P-11c receipt valid as the rebuild's input.
+        self.assertEqual({tid for tid, t in tasks.items() if t.get("stage") == "candidate"},
+                         candidates | {"f5f-cockpit-polish"})
         for followup in ("ue5-fulda-scenery-slice", "f16c-exterior", "aircrew-nato-pact"):
             self.assertIn("f5-family-fit", tasks[followup]["depends_on_proto"])
         tasks["f5f-cockpit-batch"]["depends_on_proto"].append("f5f-cockpit-batch")
@@ -140,6 +149,30 @@ class TestProduction(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "display materials"):
             inspect(2, displays[:-1])
         self.assertTrue(inspect(2, displays)[1])
+
+        task["owner_approval"] = dict(owner="Max", master="grip.glb")
+        master = root / "grip.glb"
+        master.write_bytes(b"isolated")
+        review["sha256"]["grip.glb"] = digest(master.read_bytes())
+
+        def check_approval():
+            (root / "production_review.json").write_text(json.dumps(review), encoding="utf-8")
+            return inspect(2, displays)
+
+        with self.assertRaisesRegex(ValueError, "explicit owner approval"):
+            check_approval()
+        approval = review["owner_approval"] = dict(owner="Max", decision="rejected",
+                                                  message="Fixture", master_sha256=digest(b"isolated"))
+        with self.assertRaisesRegex(ValueError, "explicit owner approval"):
+            check_approval()
+        approval["decision"] = "approved"
+        self.assertTrue(check_approval()[1])
+        master.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "stale review digest"):
+            check_approval()
+        review["sha256"]["grip.glb"] = digest(master.read_bytes())
+        with self.assertRaisesRegex(ValueError, "does not cover"):
+            check_approval()
 
     def test_review_requires_frozen_member_evidence(self):
         root = self.root
