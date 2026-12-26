@@ -96,6 +96,10 @@ def queue_errors(queue: dict) -> list[str]:
         limit = 4 if tier == "hero_cockpit" else 3
         if not 1 <= task.get("max_passes", 0) <= limit:
             errors.append(f"{tid}: invalid pass limit")
+        if "pass_review_owner" in task:
+            owner = task["pass_review_owner"]
+            if not is_asset or not isinstance(owner, str) or not owner.strip():
+                errors.append(f"{tid}: pass approvals require an asset and a named owner")
         if is_asset:
             members = task.get("inventory", [])
             if not members or len(set(members)) != len(members):
@@ -159,6 +163,30 @@ def check_manifest(root, rel, task, hashes):
         require(glb.suffix.lower() == ".glb", f"Expected GLB for {filename}")
         reviewed_file(root, glb.relative_to(root.resolve()).as_posix(), hashes)
     return path
+
+
+def check_pass_approvals(root: Path, task: dict, review: dict) -> None:
+    """Check recorded decisions against the retained UE views and final primary asset."""
+    owner = task["pass_review_owner"]
+    approvals = review.get("pass_approvals")
+    count = task["max_passes"]
+    require(review["passes"] == count and isinstance(approvals, list) and len(approvals) == count,
+            f"Expected {count} pass approvals from {owner}")
+    for number, approval in enumerate(approvals, 1):
+        require(isinstance(approval, dict) and type(approval.get("pass")) is int
+                and approval["pass"] == number and approval.get("owner") == owner
+                and approval.get("decision") == "approved", f"Missing approval from {owner} for pass {number}")
+        text_field(approval, "message")
+        require(re.fullmatch(r"[0-9a-f]{64}", text_field(approval, "candidate_sha256")),
+                f"Invalid candidate digest for pass {number}")
+        views = approval.get("ue_captures")
+        require(isinstance(views, dict) and views and all(
+            rel in review["ue_captures"] and review["sha256"][rel] == digest for rel, digest in views.items()
+        ), f"Missing or stale approved UE views for pass {number}")
+    manifest = tomllib.loads((root / "asset_manifest.toml").read_text(encoding="utf-8"))
+    primary = local_file(root, manifest["primary_file"]).relative_to(root.resolve()).as_posix()
+    require(approvals[-1]["candidate_sha256"] == review["sha256"][primary],
+            f"Final pass approval does not cover this version of {primary}")
 
 
 def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
@@ -246,13 +274,20 @@ def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
     require((root / "asset_manifest.toml").resolve() in manifests, "Missing primary manifest")
     require(set(manifests) == {p.resolve() for p in root.rglob("asset_manifest.toml") if "_renders" not in p.parts},
             "Unreviewed variant manifest")
+    if "pass_review_owner" in task:
+        check_pass_approvals(root, task, review)
     return review, manifests
 
 
 def check_family_candidates(repo: Path, queue: dict, task: dict) -> None:
     """Recheck each merged asset against the review in its own completed receipt."""
     tasks = {item["id"]: item for item in queue["tasks"]}
-    for tid in task["depends_on_proto"]:
+    # Retain the original master approval check when a refined assembly
+    # supersedes its input in the four-member family map.
+    candidates = list(task["depends_on_proto"])
+    masters = {dep for tid in candidates for dep in tasks[tid].get("depends_on_proto", [])
+               if "owner_approval" in tasks[dep]}
+    for tid in candidates + sorted(masters.difference(candidates)):
         candidate = tasks[tid]
         root = repo / candidate["dir"]
         receipt = json.loads(local_file(root, "RECEIPT.json").read_text(encoding="utf-8"))

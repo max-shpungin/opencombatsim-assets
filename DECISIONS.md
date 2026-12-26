@@ -22,7 +22,9 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 
 Gemini acknowledged `ue5-f5-baseline` (`P-UE1`), `f5-cockpit-audit` (`P-11a`) and `f5-exterior-audit` (`P-12-audit`) in `../ocs-local/docs/TRACK_B_REPLIES.md`. From W3-18 onward, `OpenCombatSimUE5` (UE 5.9) is the sole 3D runtime. The W3-8g browser client is frozen for smoke tests. Keep the locked Track B review packet for portability checks. No browser feature or browser KTX2 decoder work is planned.
 
-`f5f-cockpit-batch` (`P-11b`) is a technical candidate. `f5e-exterior-assembly` (`P-12c`), `f5e-exterior-refinement` (`P-12d`) and `f5e-exterior` (`P-12e`, `70e69c5`) are complete. `f5-family-fit` (`P-11d`) independently reviews `f5e-cockpit + f5e-exterior` for the F-5E and `f5f-b8-grip-rebuild + f5f-exterior` for the F-5F. Track A adopts replacements only after `f5-family-fit` identifies the exact accepted files and digests.
+`f5f-cockpit-batch` (`P-11b`) is a technical candidate. `f5e-exterior-assembly` (`P-12c`), `f5e-exterior-refinement` (`P-12d`) and `f5e-exterior` (`P-12e`, `70e69c5`) are complete.
+
+**Max's Track B refinement decision.** Keep the approved B-8 master and the installed baseline at `2b10824`. Require Max's visual approval after each of the [four F-5F passes](F5_PLAN.md#f-5f-hero-cockpit-refinement) before advancing. The refined cockpit supplies the shared F-5E front station, the F-5F passive interior reference and the UE renderer and packaged loading tests. `f5-family-fit` (`P-11d`) independently reviews `f5e-cockpit + f5e-exterior` for the F-5E and `f5f-cockpit-hero-refinement + f5f-exterior` for the F-5F. Track A adopts replacements only after `f5-family-fit` identifies the exact accepted files and digests.
 
 ## B01 · Cockpit geometry and control bindings
 
@@ -33,7 +35,7 @@ Track A resolved `P-11b-01` and implemented `cockpit_gltf` `v2` in `../ocs-local
 - Whole-file primitive ceiling: `480 + 320 * (seat_count - 1)` (`<= 480` on 1-seat cockpits, `<= 800` on 2-seat cockpits).
 - Static non-moving shell/panel ceiling: `64 + 32 * (seat_count - 1)` (`<= 64` 1-seat, `<= 96` 2-seat), `<= 6` distinct-material primitives per articulated node, zero duplicate material indices per node, and `articulated_primitive_count <= articulated_node_count + 32 * seat_count`.
 - Shared lamp-atlas bijection: every `indicator_lamp` control carries a unique `ocs_atlas_id` matched 1-for-1 in root `extras.lens_channels` (`rgb: null` permitted on passive mechanical shutters such as oxygen flow indicators).
-- Set `max_primitives = 800` in the two-seat `f5f-cockpit-batch`, `f5f-cockpit-polish` and `f5f-b8-grip-rebuild` `asset_manifest.toml` (`480` on 1-seat `f5e-cockpit` and `f16c-cockpit`) so `READ_ONLY` `build_review_packet.py` displays the active ceiling, and keep `E3_RubberHood` independently switchable per `B06`.
+- Set `max_primitives = 800` in every two-seat F-5F `asset_manifest.toml`, including `f5f-cockpit-hero-refinement` (`480` on 1-seat `f5e-cockpit` and `f16c-cockpit`) so `READ_ONLY` `build_review_packet.py` displays the active ceiling, and keep `E3_RubberHood` independently switchable per `B06`.
 
 ## B02 · Textures and packaging
 
@@ -63,7 +65,7 @@ Max requires one continuous normal flight view. The player must be able to glanc
 
 Track A owns the single-camera rig, controls, collimation and picking in W3-18, then F-5 seat calibration in W5-1. Support adjustable field of view and seated eye offset, free look, zoom, recenter and optional head tracking. Keep aircraft state and displayed information identical across modes. `ue5-f5-baseline` measured the following in UE 5.9.
 
-- **F-5F instructor** passed with eye offset `[0, 0.085, 0]` m, pitch −16° and 74° horizontal FOV at 16:9. Keep this preset provisional until `f5-family-fit` repeats the test with occupied seats and powered lighting.
+- **F-5F instructor** passed the baseline scan with eye offset `[0, 0.085, 0]` m, pitch −16° and 74° horizontal FOV at 16:9. A later review found partial MASTER lettering obstruction. Compare +70 and +85 mm in `f5f-cockpit-hero-refinement`. Keep the preset provisional until `f5-family-fit` repeats the test with occupied seats and powered lighting.
 - **F-5F pilot** failed with the hood fitted. `E3_RubberHood` hides 11.67 mm (14.23%) of the radar centerline. Even at the aft limit, the eye must be 82.56 mm lower to clear the hood than the sight ring allows. Retain this comparison and test the hood-off monitor default on each aircraft independently.
 - **F-5E pilot** requires a separate test on `f5e-cockpit`.
 

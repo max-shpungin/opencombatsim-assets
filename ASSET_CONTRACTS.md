@@ -33,6 +33,7 @@ All paths below are relative to the selected task directory. Keep only a small r
 | task_id, passes, decision | Queue ID, integer within the cap, and `accepted` for completion |
 | independent_review | Reviewer role, frozen views inspected, actual criticism and disposition or retest |
 | owner_approval | Only for tasks with this queue field. Stop before integration and wait for the named owner's explicit approval. Record `owner`, `decision` (`approved`), `message` (the owner's confirmation) and `master_sha256` for the isolated file presented. Include that file in `sha256`. A changed master requires renewed approval. |
+| pass_approvals | For tasks with `pass_review_owner`, stop after every pass and wait for that person's explicit approval of the frozen views. Record one entry per pass in order through `max_passes`, with integer `pass` starting at 1, `owner`, `decision` (`approved`), `message` (the actual confirmation), `candidate_sha256` (GLB shown) and `ue_captures` (map from presented UE PNG paths to their SHA-256 digests). Include those paths in the top-level `ue_captures` list and `sha256` map. Retain the approved views. Only the last GLB must ship and its digest must match the primary manifest file. Re-present a changed checkpoint for approval. |
 | integration_review | Separate review of bindings, import and runtime limitations, mandatory for hero work |
 | ue_method, limitations | How to reproduce the UE run and what remains unproven |
 | ue_captures, sha256 | List of PNG paths and a dictionary mapping relative paths to candidate digests |

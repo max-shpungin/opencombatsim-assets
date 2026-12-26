@@ -95,7 +95,7 @@ for (const [keys, axis, sign] of [["WS", 2, -1], ["AD", 0, -1], ["QE", 3, 1],
         queue = tomllib.loads((repo / "queue.toml").read_text(encoding="utf-8"))
         self.assertEqual(queue_errors(queue), [])
         tasks = {task["id"]: task for task in queue["tasks"]}
-        self.assertEqual(len(tasks), 95)
+        self.assertEqual(len(tasks), 96)
         for tid in tasks:
             self.assertFalse(tid.upper().startswith("P-"), f"Unmigrated P-number slug: {tid}")
         self.assertEqual(branch_for(tasks["f5e-exterior-assembly"]), "proto/p-12c-production")
@@ -113,14 +113,21 @@ for (const [keys, axis, sign] of [["WS", 2, -1], ["AD", 0, -1], ["QE", 3, 1],
         self.assertEqual(tasks[rebuild]["depends_on_proto"], ["f5f-cockpit-polish"])
         self.assertEqual(tasks[rebuild]["owner_approval"], {"owner": "Max", "master": "b8_grip.glb"})
         self.assertEqual(tasks[rebuild]["profile"], "signature")
-        self.assertEqual(list(tasks).index(rebuild) + 1, list(tasks).index("f5e-cockpit"))
-        for consumer in ("f5e-cockpit", "f5f-exterior"):
-            self.assertIn(rebuild, tasks[consumer]["depends_on_proto"])
-        candidates = {"f5e-cockpit", rebuild, "f5e-exterior", "f5f-exterior"}
+        refined = "f5f-cockpit-hero-refinement"
+        self.assertEqual(tasks[refined]["depends_on_proto"], [rebuild])
+        self.assertEqual(tasks[refined]["pass_review_owner"], "Max")
+        self.assertEqual(tasks[refined]["max_passes"], 4)
+        for field in ("profile", "seat_count", "quality_tier", "required_display_materials"):
+            self.assertEqual(tasks[refined][field], tasks[rebuild][field])
+        start_index = list(tasks).index(rebuild)
+        self.assertEqual(list(tasks)[start_index:start_index + 3], [rebuild, refined, "f5e-cockpit"])
+        for consumer in ("f5e-cockpit", "f5f-exterior", "ue5-vr-renderer-shootout", "ue5-packaged-ktx2-loader"):
+            self.assertIn(refined, tasks[consumer]["depends_on_proto"])
+        candidates = {"f5e-cockpit", refined, "f5e-exterior", "f5f-exterior"}
         self.assertEqual(set(tasks["f5-family-fit"]["depends_on_proto"]), candidates)
-        # Keep the historical P-11c receipt valid as the rebuild's input.
+        # Preserve the historical receipts without selecting them for family delivery.
         self.assertEqual({tid for tid, t in tasks.items() if t.get("stage") == "candidate"},
-                         candidates | {"f5f-cockpit-polish"})
+                         candidates | {"f5f-cockpit-polish", rebuild})
         for followup in ("ue5-fulda-scenery-slice", "f16c-exterior", "aircrew-nato-pact"):
             self.assertIn("f5-family-fit", tasks[followup]["depends_on_proto"])
         tasks["f5f-cockpit-batch"]["depends_on_proto"].append("f5f-cockpit-batch")
@@ -215,6 +222,55 @@ for (const [keys, axis, sign] of [["WS", 2, -1], ["AD", 0, -1], ["QE", 3, 1],
         review["sha256"]["grip.glb"] = digest(master.read_bytes())
         with self.assertRaisesRegex(ValueError, "does not cover"):
             check_approval()
+
+    def test_owner_review_after_each_pass(self):
+        root = self.root
+        task = dict(id="P-Test", max_passes=4, requires_asset_manifest=True, quality_tier="hero_cockpit",
+                    asset_class="cockpit", inventory=["tandem"], pass_review_owner="Max", stage="candidate",
+                    dir=".", depends_on_proto=["grip"])
+        review = sample_record(root)
+        review.update(checks={k: "Fixture" for k in FIDELITY}, integration_review="Fixture",
+                      members={"tandem": dict(observation="Fixture", manifests=["asset_manifest.toml"])})
+        (root / "SOURCES.md").write_text("Fixture", encoding="utf-8")
+        (root / "asset_manifest.toml").write_text(
+            'asset_class="cockpit"\nquality_tier="hero_cockpit"\nprimary_file="tandem.glb"\n', encoding="utf-8")
+        (root / "tandem.glb").write_bytes(b"final")
+        review["sha256"]["tandem.glb"] = digest(b"final")
+
+        def inspect():
+            (root / "production_review.json").write_text(json.dumps(review), encoding="utf-8")
+            return check_review(root, task)
+
+        with self.assertRaisesRegex(ValueError, "4 pass approvals"):
+            inspect()
+        review["passes"] = 4
+        approvals = review["pass_approvals"] = []
+        for number in range(1, 5):
+            shot = f"evidence/pass{number}.png"
+            Image.linear_gradient("L").rotate(10 * number).save(root / shot)
+            review["ue_captures"].append(shot)
+            review["sha256"][shot] = digest((root / shot).read_bytes())
+            approvals.append({"pass": number, "owner": "Max", "decision": "approved", "message": "Fixture",
+                              "candidate_sha256": digest(b"final" if number == 4 else bytes([number])),
+                              "ue_captures": {shot: review["sha256"][shot]}})
+        self.assertTrue(inspect()[1])
+        for field, bad in (("pass", 1), ("owner", "Other"), ("decision", "pending"), ("message", " "),
+                           ("candidate_sha256", "invalid"), ("ue_captures", {}),
+                           ("ue_captures", {"evidence/pass2.png": digest(b"old")})):
+            with self.subTest(field=field), patch.dict(approvals[1], {field: bad}), self.assertRaises(ValueError):
+                inspect()
+        (root / "tandem.glb").write_bytes(b"revised")
+        review["sha256"]["tandem.glb"] = digest(b"revised")
+        with self.assertRaisesRegex(ValueError, "Final pass approval"):
+            inspect()
+        approvals[-1]["candidate_sha256"] = digest(b"revised")
+        inspect()
+        receipt = dict(task_id=task["id"], status="completed", delivery_stage="candidate",
+                       production_review=review, manifest_validated=True)
+        (root / "RECEIPT.json").write_text(json.dumps(receipt), encoding="utf-8")
+        grip = dict(id="grip", dir="grip", owner_approval={"owner": "Max", "master": "grip.glb"})
+        with self.assertRaisesRegex(ValueError, "RECEIPT.json"):
+            check_family_candidates(root, {"tasks": [task, grip]}, {"depends_on_proto": ["P-Test"]})
 
     def test_review_requires_frozen_member_evidence(self):
         root = self.root
