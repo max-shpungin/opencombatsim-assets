@@ -1,3 +1,10 @@
 approved-lod0/APPROVAL.json -text
 *.glb binary
 *.ktx2 binary
+lods/inspection.json.gz binary
+lods/*.toml text eol=lf
+asset_manifest.toml text eol=lf
+review_packet.html -text
+evidence/*.png binary
+evidence/inspection.json text eol=lf
+evidence/flaps.json text eol=lf

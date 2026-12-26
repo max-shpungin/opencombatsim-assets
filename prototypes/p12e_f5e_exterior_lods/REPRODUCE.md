@@ -1,81 +1,76 @@
-# Reproducing the personal review
+# Reproduce the four F-5E exterior levels
 
-This is a LOD0 checkpoint for P-12e. The GLB, map inventory and evidence already exist. All commands below start at the root of the matching ocs-assets production checkout on `proto/p-12e`. They do not install an aircraft, finalize a task or generate another LOD.
+Run these commands from the root of the assets checkout on the P-12e pass 3 checkpoint on Windows. Stop on any error. [Max’s approved GLB and maps](approved-lod0/APPROVAL.json) are the only source of aircraft geometry and material images. The task root holds the candidate. [P-12e-02](TRACK_A.md) blocks a receipt. Builds and fresh editor runs stay under `_renders/pass3`. The initial [production instructions](LOD_PRODUCTION.md) describe the state before pass 3.
 
-## Environment used
+## Dependencies
 
-- Windows x64, CPython 3.12.10 without optimization, NumPy 2.5.5 and Pillow 13.0.0. The task-local ignored `_renders/deps` directory supplies SciPy 1.18.1, ispc_texcomp 1.0.1, imageio-ffmpeg 0.8.2 and meshoptimizer 0.2.30a0. Use the same versions to compare hashes. The v10 source, its dependencies, the accepted three GLBs and the local P-12c envelopes must be available.
-- Blender 5.3.1 on PATH with `ktx.dll` in its blender.shared directory. The optional KTX_BIN environment variable identifies that directory if it is elsewhere. LLVM clang++ 23.1.7 builds the local C++17 reduction library. The review strips use the Windows Segoe UI and Consolas font families.
-- The sibling release build of ocs-runner, the UE 5.9 editor resolved by `tools/proto/ue5_env.py`, and the local OCSParity project with its established render and inspection controls. The recorded editor is 5.9.0-61469031. Use the same light, exposure and view lists to compare. Tiny stochastic image differences are possible on a rerun. Reruns get new directory names.
+- Blender 5.3.1 with NumPy 2.3.4. The reducer runs in Python with NumPy and needs no compiler. The standalone replay used CPython 3.12.10 with NumPy 2.5.5.
+- Python 3.12 with NumPy, Pillow 13.0.0 and SciPy 1.18.1 for testing. The optional reels use imageio-ffmpeg 0.8.2 with libass and libx264, the contact sheets use PowerShell 7 and System.Drawing. Both use Segoe UI and Consolas. Existing local packages in `_renders/deps` are also recognized.
+- The sibling release `ocs-runner.exe`, the repo’s P-06, P-12c and P-12d helpers, the OCSParity project and UE 5.9 resolved by the environment probe. Captures used Windows 11, D3D12, Ryzen 7 9800X3D and GeForce RTX 5090. The two primary runs used a fresh 5.9.0-61469031 editor process each, with texture streaming and dynamic resolution disabled. Run one editor at a time.
 
-## Protect the packet and reproduce one level
+## Geometry and installed checks
 
 ```powershell
 $p = 'prototypes/p12e_f5e_exterior_lods'
-$l = "$p/lod0"
-$a = "$p/_renders/l0r2"
-python -B prototypes/p12d_exterior_refinement/v10/verify10.py
-python -B "$l/produce.py" --fits
-..\ocs-local\target\release\ocs-runner.exe check-asset --manifest "$p/asset_manifest.toml" --json
+$w = "$p/_renders/pass3"
+python -B "$p/lods/approved.py" --check "$p"
+python -B "$p/lods/approved.py" --stage
+blender -b --factory-startup --python-exit-code 1 -P "$p/lods/build.py"
+blender -b --factory-startup --python-exit-code 1 -P "$p/lods/build.py" -- --installed
+python -B "$p/lods/maps.py"
+python -B "$p/lods/gauges.py"
+python -B "$p/lods/validate.py" --installed
+python -B "$p/lods/linkages.py" --installed
+blender -b --factory-startup --python-exit-code 1 -P "$p/lods/sweep.py" -- --levels 3210 --installed
+..\ocs-local\target\release\ocs-runner.exe check-asset --manifest "$p/asset_manifest.toml" --json | Set-Content -Encoding utf8 "$w/installed-sdk.json"
 ```
 
-The build checks the approved packet digests, regenerates clean source layers, reduces geometry, applies the approved configuration and paint, transfers the instruments, allocates materials and writes BC mip chains. Then it audits the exported data and invokes the SDK on the scratch manifest. With `--fits`, it also runs the Blender import, gauge, mount and collision checks. `--check-only --fits` rechecks an existing scratch build. Use the recorded original versions. A pre-existing scratch build is working data and can be replaced by those commands. Keep a separate copy of any changes first.
+`approved.py` checks the signed record before reading the 21 approved files. It refuses to replace a partial working set. `build.py` generates the three levels independently, with protected shape and UV boundaries, local quadric collapses, sampled mechanical sections, grouped rigid weights and cache-local opaque indices. The second invocation rebuilds in isolation and compares every installed GLB, the maps and manifest. It does not recreate or optimize the master. The installed files, the source archive and the batch axes must remain in place.
 
-The working destination is `_renders/l0r2/scratch_lod0`. Compare its runtime GLB, manifest and twenty map digests with `production_review.json`. Do not copy a changed result over the reviewed files. The original working build and independent clean source replay agreed on the 24 aircraft files including both inspection controls. The SDK warning concerns a 149,977 triangle count. It omits external texture dimensions and BC memory from the budget estimate. Inspect the measured mip inventory in `export-check.json`.
+`maps.py` checks the entire mip index and physical payload for every shared image. Its temporary PNG controls use the approved top mip, with positive Z restored from BC5 XY. The binary geometry, indices, skin, materials, texture references by index and scene hierarchy are compared to the shipping inputs in `editor.py`. UE generates its own control mips. The native runs go directly to the installed KTX2-referencing files.
 
-The archived identity is `_renders/l0r2/review-65940f9f5030-43f2772f36/snapshot.json`. Its digest is `5aed5a247069f03748c03234cc644be4c561375bc2c647085b01a29d5a26dd5b`. There are 48 source, product and test records in that snapshot and 765 primary UE image hashes. The frozen snapshot lives in the ignored working area. Its reference directory and hashes must stay intact. The production tree holds the actual manifest, GLB, maps, reproducible sources and a small set of original UE images. The runtime ZIP supplies the same runtime files. Extract it with the maps folder beside the GLB.
+The original inspected pose clip and P-12c working assembly are local reference inputs for validation only. For other checkouts, [testdata.py](lods/testdata.py) reads the retained [numeric fixture](lods/inspection.json.gz). This is compressed JSON of the 987 timed tracks, referenced float arrays, seven clearance volumes and provenance. It has no aircraft geometry, textures or review imagery. The source material has the same CC BY-SA 4.0 notice as the aircraft. All track keys and values were compared against the inspection file. Rebuilding the gauge GLB from the numeric input reproduced its exact SHA-256. When available, a present but altered source fails its identity check. Run `python -B "$p/lods/testdata.py"` only to compare the data to the original local files.
 
-## Rebuild the UE comparisons
-
-Use the run list below to recover the view groups. Each command emits a new `ue…/detail` directory with a run record, engine log and original PNGs. The trailing `apronlight` is a lighting option. The aliases below index the local review. Record fresh directory IDs for a rerun. The direct probe intentionally produces an import report without PNGs.
+## UE 5.9 editor
 
 ```powershell
-python -B "$l/run49.py" v10 orbit joints travel fans details build close apronlight  # B  ueba08928f83
-python -B "$l/run49.py" v10 backdrops  # BB  ue5c2fbbd1b4
-python -B "$l/run49.py" v10 fit  # BF  ue43e3bd9e83
-python -B "$l/run49.py" v10 signals surround  # BS  ueb9c3b45d5f
-python -B "$l/run49.py" v10 radome shark nosecheck  # Bsh  ue02ce166785
-python -B "$l/run49.py" v10 photos w44 mouth outline  # B7  ue37865d871d
-python -B "$l/run49.py" v10 glints rotorholds apronlight  # BM  uea2c0f70f03
-python -B "$l/run49.py" v10 rotorwalks apronlight  # BW  uec792477a15
-python -B "$l/run49.py" v10 receivers distance apronlight  # BR  ue755ca3b1d7
-python -B "$l/run49.py" v10 retest apronlight  # BR2  ue9333a75418
-python -B "$l/run49.py" v10 reversal apronlight  # XR  ue30c38a7d02
-python -B "$l/run49.py" batch portrait reversal suncheck apronlight  # HR  uedfe171b309
-python -B "$l/run49.py" batch joints backdrops orbit signals travel fit fans details build close apronlight surround buffers switch mouth w44 photos outline shark approach radome nosecheck receivers retest distance  # H  uea74ea6479f
-python -B "$l/run49.py" direct probe  # Hstock  ue2eeb2d70d3
-python -B "$l/run49.py" batch fixtures switches apronlight  # Hfit  ue86bbfd2a69
-python -B "$l/run49.py" raw signals fit  # Hraw  ue78e1cf49c4
-python -B "$l/run49.py" power signals lampsweep apronlight  # Hpower  uee65cd59f66
-python -B "$l/run49.py" batch glints rotorholds rotorwalks apronlight  # HM  ue378fb489c1
-python -B "$l/run49.py" batch airshow rigging apronlight  # HA  ue364f4fdc1b
-python -B "$l/run49.py" batch turns apronlight  # HT  ue3d13088bf3
+python -B tools/proto/ue5_env.py
+python -B "$p/lods/ue.py" native shading travel lineup orbit ranges compare articulation matched crossings --installed
+python -B "$p/lods/ue.py" decoded travel lineup orbit ranges compare articulation matched crossings packet --installed
+python -B "$p/lods/ue.py" decoded retest mechanical --installed --portable
+python -B "$p/lods/assess.py"
 ```
 
-The fresh master runs import the approved parked GLB and use the accepted exterior or ground motion as appropriate. The direct probe imports the actual KTX2-referencing GLB. It produced 54 material slots and no external textures. The remaining UE runs import `Bound.glb`, a parked control with the same geometry, skin, indices, transforms and assignments. The 20 images are PNGs decoded from the exported BC top mips. The conversion preserves 11,677,348 bytes of geometry data. No image treatment from the old rejected candidate enters the comparison.
+Each process writes a fresh folder and a run index under `$w`. The portable run explicitly replays the retained samples. The 107 test states per level read back angles from imported component or bone transforms, three tire weights, both stabilators and their fixed parent, and all seven attachment frames. Interchange supplies the meshes. The script poses a transient poseable mesh and swaps visibility of the separate imports at the manifest thresholds. This measures editor behavior. It does not exercise a packaged loader or a headset.
 
-The normal controls add the existing inspection glass and mirror materials and run the named motion on the imported assembly. The raw control removes the visual overrides. The powered demonstration adds transient test lighting and colors sampled from the lens maps. The fit run uses external clearance gauges for the seven station frames. The inspection GLB contains the same decoded maps, a 118 s inspection, a 16 s ground turn and a 1 s parked reset, each with all 329 channels for deterministic switching. Only the first two are source motions. No claim of native game playback or automatic metadata resolution follows from the editor.
+- [Camera definitions](lods/itinerary.py) use right, forward and up in metres. The overhead row order is 0/1 then 2/3. The walkaround uses 13 five-metre feature targets. The range pairs use one clean broadside and one three-quarter view with seven gauges at 50, 300 and 2,000 metres.
+- [Capture settings](lods/exterior_cameras.py) use the OCSParity sky and floor, four shadow cascades and a second directional fill. Each frame records lens, aim, eye, illumination, signed pose inputs, actual selection and digest. The crossings use the daylight rig, intensity factor 1.76, 1920 × 1080, 100% resolution and 60° horizontal FOV. Five settled captures precede each export.
+- The parked sphere is centred at (0, −0.1144, 2.032) m, radius 8.536072 m. For these 16:9 captures the UE screen size is `radius × (16/9) / (distance × tan(HFOV/2))`. Use the common centre even when the gear moves. The outer 20.5% on both sides of each distance is covered in 48 samples each way. Switches occur between samples 23 and 24, without forcing a level.
+- Pairs held at the threshold use the identical camera, pose and lights on either side. [Projection tests](lods/projection.py) integrate the front-face footprint of the airframe alone on a 4×4, 8×8 or 16×16 subpixel grid. The overlap is intersection over union. The RGB comparison uses the actual captured pixels over the union, including any occluding gauges. The motion statistic compares a central 900 × 560 crop against neighbouring steps. It includes camera travel and animation, so it cannot distinguish their effects by itself.
+- The [measurement record](evidence/inspection.json) includes exact source and frame hashes, the signed ranges, geometry and decoded material checks, full collision summaries, lenses, matched pairs and stored evidence. Full sweeps are local. Editor image hashes bind this run and can change with drivers or fresh rasterization. Rebuilds should reproduce the model bytes.
 
-## Verify captures and encode the five films
+## Flap evidence
 
-The original alias table is `lod0/ue_runs.json`. For an independent rerun, create a working copy under the ignored tree with the new IDs, then pass its path to the proof script. Do not point new images at the old film records.
+Run this focused diagnostic after the installed checks. It inspects the installed GLBs and writes only under `$w`. No governance tool is modified.
 
 ```powershell
-$ids = Get-Content -Raw "$l/ue_runs.json" | ConvertFrom-Json
-$sample = [guid]::NewGuid().ToString('N')
-$proof = "$a/check-$sample"
-$movies = "$a/films-$sample"
-python -B "$l/proof49.py" "$l/ue_runs.json" $proof
-python -B "$l/temporal49.py" $ids.BM 6
-python -B "$l/temporal49.py" $ids.HM 6
-python -B "$l/screening49.py" 01-Airframe $movies "airshow,$($ids.HA)"
-python -B "$l/screening49.py" 02-Mechanisms $movies "rigging,$($ids.HA)"
-python -B "$l/screening49.py" 03-Turn-and-lights $movies "turns,$($ids.HT)" "lampsweep,$($ids.Hpower)"
-python -B "$l/screening49.py" 04-Surface-comparison $movies "glints,$($ids.HM),$($ids.BM)"
-python -B "$l/screening49.py" 05-Intake-comparison $movies "rotorholds,$($ids.HM),$($ids.BM)" "rotorwalks,$($ids.HM),$($ids.BW)"
+python -B "$p/lods/ue.py" native flaps --installed --portable
+python -B "$p/lods/flaps.py"
+& "$p/lods/plates.ps1" -Flaps
 ```
 
-The proof checks source hashes, PNG sets and dimensions, matching camera and pose fields, UE assembly readbacks, reset images, mount visibility and contact results. The temporal check projects the 28-blade ring at each frame, including the aircraft’s rise and pitch, and follows its repeating angular pattern in the six fixed 6° runs. Judge slow motion and walking views separately. The encoder checks both inputs for each pair, uses all original frames in order and decodes each finished file at 24 fps. It leaves the full-resolution UE source frames in place. Reference always appears on the left in split views. The review PDF and its original PNG archive include a page index for the 33 initial screenshots and separate evidence for Max’s later configuration direction.
+[flaps.py](lods/flaps.py) follows the primitive indices, skin joint slots and normalized vertex weights independently of part metadata. It measures each nondegenerate panel’s maximum movement about the stored hinge using the inverse bind matrix. The UE test fixes all other controls at inspection time 22 s, records both sides of both edges at 1920 × 1080 and 42° HFOV, and commands neutral, full travel and reset. Each camera stays fixed for its three samples. Every angle comes from UE bone readback. The frame count of pixels with any RGB channel change above 15 compares deployment and reset to neutral. Minor raster variation remains after reset.
 
-Stop at Max’s personal review. The next pass remains reserved. No adoption, lower levels, transitions, final portability run or receipt are part of these instructions.
+The [retained diagnostic](evidence/flaps.json) includes hashes for every image and the four direct GLBs. Contact sheets are in `$w/review/Flaps-LOD*.png`. It documents why the approved GLB fails the repository’s mesh-or-child check. The ordinary dry run remains the completion test.
 
+## Handoff media and packet
+
+```powershell
+& "$p/lods/plates.ps1"
+python -B "$p/lods/reel.py"
+python -B tools/asset_review/build_review_packet.py --manifest "$p/asset_manifest.toml" --require-ue5 --ue5-shot "$p/evidence/ue5.png" --out "$w/review_packet.html"
+```
+
+The first two commands write contact sheets and silent 24 fps replays to `$w/review`. Playback resamples inspection time. The angular readouts come from UE. Full-size crops in the comparison sheets preserve the native pixel grid. Enlargements are identified on the sheets.
+
+The packet command above leaves the delivered packet alone. For the original freeze the output argument was `--out "$p/review_packet.html"`. [freeze.py](lods/freeze.py) checked the installed files and raw UE images before `--retain` copied eleven original PNGs to evidence. It refuses to replace a different retained capture. [record.py](lods/record.py) bound that exact freeze and packet to `$w/inspection.json`, copied to `evidence/inspection.json` for review. Keep the approved record, retained images and receipt intact during subsequent comparisons.

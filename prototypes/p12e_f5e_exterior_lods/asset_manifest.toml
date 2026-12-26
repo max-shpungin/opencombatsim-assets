@@ -1,12 +1,12 @@
-# Max's personal review, LOD0 only. No transitions or lower levels have been submitted.
 asset_id = "f5e_exterior"
 asset_class = "airframe"
 quality_tier = "hero_airframe"
 display_name = "F-5E Tiger II / 1986 IHQ / Shark Nose"
 primary_file = "f5e_exterior_lod0.glb"
-generator_script = "lod0/produce.py"
+generator_script = "lods/build.py"
 license = "CC BY-SA 4.0"
 seat_count = 1
+lod_screen_sizes = [1.0, 0.57, 0.205, 0.066]
 max_triangles = 150000
 max_primitives = 55
 max_materials = 10
@@ -26,3 +26,21 @@ required_node_names = [
   "Station_3", "Station_4", "Station_5", "Station_6", "Station_7",
   "Compressor_L", "Compressor_R", "J85_Feather_L_00", "J85_Feather_R_00"
 ]
+
+[[lods]]
+level = 1
+file = "f5e_exterior_lod1.glb"
+max_triangles = 45000
+screen_size = 0.57
+
+[[lods]]
+level = 2
+file = "f5e_exterior_lod2.glb"
+max_triangles = 15000
+screen_size = 0.205
+
+[[lods]]
+level = 3
+file = "f5e_exterior_lod3.glb"
+max_triangles = 4000
+screen_size = 0.066

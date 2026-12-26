@@ -1,4 +1,23 @@
-# P-12e | Max’s configuration decision and LOD0 review hold
+# P-12e · Track A handoff
+
+**P-12e-01 is accepted.** Track A owns `exterior_markings` v1 and live part resolution in W3-18a and W5-1. See the replies in `../ocs-local/docs/TRACK_B_REPLIES.md`. This four-level candidate is for review. The adoption decision and `assets.lock` remain with Gemini.
+
+## P-12e-02 · OPEN · Required specification check with joint-driven parts
+
+**Affected slice and owner.** P-12e, pass 3 of 3. Track B needs a separate governance decision on main with Gemini confirming how the loader identifies joint-backed controls. No limit or part-name change is requested.
+
+**Observed.** The SDK passes. The unchanged [finisher](../../tools/proto/finish_task.py) exits 4 during `audit_spec_sheet_completeness` on Max’s exact approved primary `bcccc792e9e4`. Its geometry test follows only a node's mesh and children. The [pack](../../tools/proto/ref_specs/f5e_f2_exterior_stores/SPEC_SHEET.toml) requires `LeadingEdgeFlap_L`, `LeadingEdgeFlap_R`, `TrailingEdgeFlap_L` and `TrailingEdgeFlap_R`. Each is a leaf joint in skin 0, driving mesh 1 on `Batch_joint`. These are the only four errors. All node and slot indices below are zero-based.
+
+| Joint pair | Nodes | Joint slots | Triangles per side, LOD0 / 1 / 2 / 3 | UE stop | Furthest vertex |
+| --- | --- | --- | --- | ---: | ---: |
+| Leading edge | 268, 269 | 158, 159 | 740 / 302 / 116 / 28 | −24° | 149.24 mm |
+| Trailing edge | 366, 367 | 232, 233 | 696 / 286 / 112 / 26 | +20° | 216.80 mm |
+
+[Raw index and UE measurements](evidence/flaps.json) trace positive weights through the actual referenced vertices without using range labels. Every counted triangle has nonzero area and full joint weight on all three vertices. [Leading rest](evidence/le_L_0_rest.png) · [deflected](evidence/le_L_0_down.png) · [trailing rest](evidence/te_R_0_rest.png) · [deflected](evidence/te_R_0_down.png). See [the focused reproduction](REPRODUCE.md#flap-evidence) for reset and both sides at every level.
+
+**Impact.** No completion receipt, dependent claim or adoption. Remeshing the approved primary changes its digest and requires a new decision from Max.
+
+**Decision requested.** Confirm rigid skin joints as a supported way to bind these parts. I recommend validating actual indexed, positive-weight surface area on a mesh using the matching skin, alongside the existing mesh and child cases. Preserve rejection of empty nodes, unused joints, unreferenced vertices, zero weights, degenerate triangles and invalid skin or index references. Keep the approved GLB, original pack, all thresholds and required names fixed. Handle this as a general contract decision outside this production branch. Re-run the full finisher after reconciliation.
 
 ## 1986 single-seat IHQ F-5E Tiger II, shark nose
 
@@ -8,38 +27,50 @@
 
 The current selection is a generic period receiver-equipped aircraft. A matched pair of teardrop forward covers, aft fairings and fin slots is shown. This is an exterior installation choice. Receiver applicability varied. The drawing does not prove one electronics fit for every IHQ airframe. See [the source register](SOURCES.md). OCS-F5-003 governs the B29/W44 family interpretation. The fitted outline is a visual reconstruction from the drawings and photographs.
 
-**P-13 reference only.** The two-seat F-5F with shark nose is **50 ft 11 in / 15.519 m** at three decimals (15.5194 m). Keep the two-seat references and their station layout separate. No F-5F delivery here.
+## What the loader must resolve
 
-## Track A follow-up
+There are 16 distinct `ocs_part` keys in **every** GLB. They comprise exactly the P-06 names plus the two gun gas deflectors. The packet reports 15 `ocs_control_id` values, a different set that includes the seven-station interface. Parse the node extras before Interchange or any flattening. Resolve named components **and** joint transforms for the current level. Use the same signed state for the incoming level before making it visible.
 
-- Reconcile the nominal dimensions and configuration in `SPEC_SHEET.toml` and `DECISIONS.md` separately on main. Neither is edited in this task. Preserve the existing aircraft origin, flight-model stations and mounting frames. The RFU origin of the design eye is (0, 1.690500, 2.178000) m. The pilot socket is (0, 1.650500, 1.418000) m.
-- Under B02, account for 20 external maps and 251 mip levels. The full BC7/BC5 block payload is 324,709,568 bytes. KTX2 containers total 324,719,632 bytes. The current SDK returned zero for external texture dimensions and memory. Use the independent inventory alongside the SDK. This is a single LOD0 result. No change to any budget, gate or lock is implied.
-- The direct UE 5.9 Interchange probe of `65940f9f5030` built the scene and all 54 slots but returned **zero bound textures**. The comparison control loaded 20 decoded top mips with the identical geometry, skin and material assignments. Ordinary captures apply only the existing inspection glass and mirror controls. The raw run removes those. The separate powered demonstration uses the candidate’s actual lens samples and a temporary illumination setup. Live lamp, motion, morph, station and material resolution still require Track A integration. Native compressed binding, mip choice, shared accounting and packaged loading remain open for B02 / P-16.
-- The GLB keeps all 16 `ocs_part` interfaces, including the 14 prior P-06 parts and two gas deflectors. Only nine appeared as UE component metadata. Three landing-gear and four flap names resolve as bones. Verify the production resolver against both forms before adoption. All 382 v10 node transforms and original extras survived the reduction.
-- The long-term question of per-aircraft identity below remains a separate runtime design matter. No matching P-12e-01 reply was present in the local Track B replies at inspection. The old 527th default below no longer applies to this review.
+| Interface | LOD0 | LOD1–3 |
+| --- | --- | --- |
+| Rudder, both stabilators, both ailerons, both brakes, both gun deflectors | Nine tagged UE components | Nine named bones |
+| Nose and main gear, both pairs of flaps | Seven named bones | Seven named bones |
+| Tire deflection | Three independent `Airborne` morphs | Same targets |
+| Fixed suspension points | Seven named pylon or rail meshes and their child markers | The zero-travel meshes share fixed draws. The seven child transforms remain present. |
 
-## Stop for personal review
+Interchange component user data exposes 9 / 0 / 0 / 0 tags. All 384 source nodes resolve through the combined hierarchy. Seven stations can be positioned independently of render batching. Traverse by name and hierarchy, never by mesh ordinal or an assumed material slot index. One indexed rigid skin per aircraft has 240 / 252 / 252 / 252 joints. The trajectory test used rigid weights, 103 signed channels, three morph weights, real socket reads and a fixed `TailplanePivot`. Use one aperture fraction per engine for its 32 leaves. Keep the loaded brake limit at 30° and the clean stop at 45°.
 
-Current runtime SHA-256 is `65940f9f5030dfb1a8b8b3c326d4dbd4b39e007a787e2d6757722c8d6fc8b2d2`. The [review record](production_review.json) binds the external maps. Await Max’s explicit decision against those exact files. No lower levels, transition tests, adoption, completion receipt or governance changes are authorized by this handoff.
+### Placement in metres
 
----
+Positions are right, forward, up relative to `F5E_1986`. Convert to the exercise basis as UE centimetres (forward, right, up) × 100. [Full precision, transforms and weights](evidence/inspection.json) are tied to the GLB hashes.
 
-## Earlier request retained as history
+| Marker | Right | Forward | Up |
+| --- | ---: | ---: | ---: |
+| PilotSocket_0 | 0 | 1.650500 | 1.418000 |
+| DesignEye_0 | 0 | 1.690500 | 2.178000 |
+| Station_1 / 7 | −4.136 / +4.136 | −2.259500 | 1.330000 |
+| Station_2 / 6 | −3.135 / +3.135 | −2.289043 | 0.875000 |
+| Station_3 / 5 | −2.405 / +2.405 | −2.081869 | 0.825000 |
+| Station_4 | 0 | −0.540000 | 0.575000 |
 
-# P-12e-01 · OPEN · Gemini · Individual aircraft markings
+The amber P-12c gauges cover all seven stations. Test actual stores, release paths and live ISM attachment in the integrating application. Each tip adapter reaches 15 mm into its rail. LOD3 seats the adapter 2 mm inside the outline of the open wing skins. It represents a visual joint. Do not use the reduced model as a solid collision or engineering model.
 
-**Decision requested before the P-12e decal layout is frozen.** Can Track B preserve replaceable markings through ordinary glTF decal geometry and documented regions of the 2K artwork, with Aircraft 49 as the default? Please flag any binding or layout requirement that would force a different export. Track A owns the runtime interface and its implementation schedule.
+## Shared skin and identity
 
-## Why this matters
+`Markings` uses the separate `IHQ_Transfers` BLEND primitive and [F5E_Markings_Color.ktx2](maps/F5E_Markings_Color.ktx2), image 18. The eight patches retain these UV bounds through LOD3. Coordinates are pixel edges measured from the top left on a 2048 × 2048 page. Divide by 2048 for `TEXCOORD_0`.
 
-Max wants aircraft of the same type to carry different identities without duplicating the aircraft mesh or the shared 4K skin. In [accepted v10](../p12d_exterior_refinement/v10-director-review/DECISION.md) (`00cfd15685`), the `Markings` and `WingTransfers_L/R` meshes use artwork separate from the skin. The [art generator](../../tools/blender/f5e_exterior/paint.py) explicitly draws 49 and repeats 01549 on the tail and the emergency release placard. Changing just the large digits would leave conflicting identities.
+| Functional patch | Port x | Starboard x | Both y |
+| --- | ---: | ---: | ---: |
+| Ejection seat warning | 60–964 | 1084–1988 | 40–832 |
+| Pull panel | 289–735 | 1313–1759 | 871–1348 |
+| Emergency canopy release | 110–914 | 1134–1938 | 1387–1713 |
+| Rescue arrow | 48–976 | 1072–2000 | 1763–1981 |
 
-In `ocs-local` at `01b6f05`, `data/catalogs/aircraft.toml` lists F-5E liveries and `crates/ocs-mrm/src/logistics.rs` generates a unique roster key in `tail_number`. That key includes base, type, year and sequence. It is unsuitable as literal painted text. The catalogue and roster alone do not demonstrate per-aircraft rendering in UE.
+These are occupied regions. The approved neutral fallback has no separate operator, tail number or serial geometry. The obsolete Aircraft 49 layout does not describe these bytes. Preserve these markings and the common weathered surfaces when adding the runtime identity layer. Track A will keep leading zeros, synchronize the serial on tail and placard, and verify two independently identified aircraft through switches and reload. Record the extra draws and texture cost before adoption.
 
-## Proposed split
+## B02 and runtime limits
 
-- **Track B, P-12e.** Keep the 527th TFTAS Aircraft 49 finish for Max’s review. Separate the operator artwork and replaceable identity fields from the underlying weathered skin. Document where the fields appear on each side and at each LOD where visible. Keep wear in register without leaving the old number visible after a swap. Retain current budgets and the [F-5 milestone](../../F5_PLAN.md). No additional livery pack is requested.
-- **Track A, later integration.** Map a persistent aircraft identity to an operator scheme, display number and serial. Keep leading zeros and use the same serial wherever repeated. Select markings per aircraft without modifying the shared material for its neighbors. Define the fallback for missing overrides and when the binding will be tested.
-- **Joint verification when implemented.** Show two F-5Es together in UE 5.9 with different numbers and corresponding serials. Change one, check the other, then verify both through LOD changes and a reload. Confirm the shared mesh and skin stay shared. Record any extra draw and texture costs under B02.
-
-Please reply under `P-12e-01` in `ocs-local/docs/TRACK_B_REPLIES.md` with the decision, interface version if applicable and target milestone. Until then P-12e can retain the existing decal contract. This question changes no budget, validator, pin or approval gate.
+- The stock 5.9 editor reported 80 unsupported KTX2 references across four native imports and bound zero maps. The SDK reports zero external texture dimensions and bytes. The decoded Interchange controls bind 20 / 20 / 20 / 8 textures, with sRGB colors, linear ORM and normal compression with green inversion for glTF +Y. UE regenerates its editor mips from the decoded top images.
+- Read the actual KTX2 headers. The 20 shared files total 324,719,632 bytes including their headers. All 251 BC mip levels total 324,709,568 bytes. Charge shared content once by digest. This is the complete block payload. Streamed residency and packaged size require Track A measurement.
+- The editor selected separate imports on a common parked sphere. Test the live selector, streaming, hysteresis, pose transfer, per-instance identity and native texture loader together in W3-18a / W5-1. No packaged, VR, flight-model or physical training acceptance follows from this run.
+- Reconcile nominal variant dimensions and the historical configuration in the specification and decisions separately. No other repository or governance files changed here.

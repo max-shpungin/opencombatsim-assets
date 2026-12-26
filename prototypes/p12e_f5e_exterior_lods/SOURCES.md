@@ -1,10 +1,18 @@
-# F-5E exterior | Sources for Max’s LOD0 review
+# F-5E exterior · source register
 
-## Controlling evidence
+## Pass 3 authority
 
-Max directed a fresh start from the three accepted [P-12d v10 inputs](../p12d_exterior_refinement/v10-director-review/DECISION.md). The parked aircraft supplies the mesh and appearance. The 118 s exterior inspection and 16 s turn supply motion. File identities are in [the checkpoint](CHECKPOINT.md) and `production_review.json`. The rejected P-12e exports supply no geometry, maps or approvals. The [33-image inspection](V10_INSPECTION.md) governs the detail pass. Earlier v8 screenshots are excluded.
+Max approved the single-seat 1986 IHQ exterior on 26 December 2026. [APPROVAL.json](approved-lod0/APPROVAL.json) in commit `b2b672a728ce216ad6eb19f6eefb3e4e45b6eff5` fixes LOD0 `bcccc792e9e4` and the 20 external maps. The three reductions read that GLB directly. Current geometry, dimensions, material images, controls, mounting frames and the printed markings all derive from it. Every original and installed map digest appears in [the review](production_review.json). No study image or rejected reduction supplies geometry or texels.
 
-Max subsequently selected a **1986 IHQ F-5E Tiger II with shark nose, enlarged LEX and technical markings only**. This overrides the original request to preserve the numbered Aggressor finish. The final rim direction concerns the cross-section where the two surfaces meet. The plan remains round. Max indicated the nose looked good and identified the missing fairing on both cheeks. That is local shape feedback. Whole-candidate approval remains pending.
+| Local source | Application |
+| --- | --- |
+| [P-12d receipt](../p12d_exterior_refinement/RECEIPT.json), [v10 decision](../p12d_exterior_refinement/v10-director-review/DECISION.md), [station and shape inspection](V10_INSPECTION.md) | Lineage of Max’s approved master. The configuration is the shark nose with reduced pitot, enlarged LEX, receiver fairings and neutral gray functional markings. |
+| [P-06 proxy](../p06_exterior_lod_terrain_patch/fighter_proxy_lod0.glb), Track A B04, P-12-audit-01/02 and P-12d-01 | Compare the fourteen legacy part keys. Retain the two additional gun deflectors, independent stabilators, gear, brake limits, grouped nozzles and the numbered station order. The proxy supplies names only. |
+| Reviewed pose file `e4a7e8e26809` identified in the approval | Three test sequences for inspection travel, ground turn and parked reset. The retained [numeric fixture](lods/inspection.json.gz) contains channel arrays and the seven gauges. The test motion adds no clips to any runtime file. |
+| [P-12c fixtures](../p12c_f5e_hero_exterior/fixtures.py) and [assembly record](../p12c_f5e_hero_exterior/exterior_assembly.json) | The seven amber gauge meshes in the same fixture provide the removable station envelopes. Their regenerated test GLB is `7db7d101dd28`. No other P-12c shape enters this pass. |
+| [Track A integration notes](TRACK_A.md), P-12e-01, B02 | Identity and material binding, shared BC block accounting and the distinction between direct imports and decoded controls. |
+
+The evidence below documents the art direction inherited from LOD0. Max’s choice of a period IHQ exterior supersedes the numbered Aggressor scheme. The current register carries forward the physical context of the original references.
 
 ## Reference register
 

@@ -1,0 +1,1858 @@
+{
+  "issue": "P-12e-02",
+  "inspection_sha256": "30f27fa354c7d457e6de3cb6a784774ad25f433fe406db8dd24a1e48c69e3c51",
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "native_run_sha256": "93f3b8ba3f85fe26123a326988a7848b9fb06091df0d13d03d9451cd323beddd",
+  "levels": [
+    {
+      "lod": 0,
+      "glb": "bcccc792e9e4beb71995d1f67865e1993bc6da77beae174bf28d2688feb85343",
+      "joints": {
+        "LeadingEdgeFlap_L": {
+          "node": 268,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 158,
+          "triangles": 740,
+          "primitives": [
+            {
+              "primitive": 0,
+              "triangles": 195,
+              "referenced_rows": 131,
+              "indexed_area_m2": 0.8340077698922026
+            },
+            {
+              "primitive": 1,
+              "triangles": 173,
+              "referenced_rows": 110,
+              "indexed_area_m2": 0.7798534661707295
+            },
+            {
+              "primitive": 2,
+              "triangles": 372,
+              "referenced_rows": 708,
+              "indexed_area_m2": 0.04719249237924682
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "LeadingEdgeFlap_R": {
+          "node": 269,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 159,
+          "triangles": 740,
+          "primitives": [
+            {
+              "primitive": 0,
+              "triangles": 194,
+              "referenced_rows": 130,
+              "indexed_area_m2": 0.8340215501548551
+            },
+            {
+              "primitive": 1,
+              "triangles": 172,
+              "referenced_rows": 112,
+              "indexed_area_m2": 0.779838846834139
+            },
+            {
+              "primitive": 2,
+              "triangles": 374,
+              "referenced_rows": 711,
+              "indexed_area_m2": 0.04714390738434256
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "TrailingEdgeFlap_L": {
+          "node": 366,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 232,
+          "triangles": 696,
+          "primitives": [
+            {
+              "primitive": 0,
+              "triangles": 173,
+              "referenced_rows": 120,
+              "indexed_area_m2": 0.9844634329660455
+            },
+            {
+              "primitive": 1,
+              "triangles": 139,
+              "referenced_rows": 94,
+              "indexed_area_m2": 0.9555543714401948
+            },
+            {
+              "primitive": 2,
+              "triangles": 384,
+              "referenced_rows": 728,
+              "indexed_area_m2": 0.044339249635381085
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        },
+        "TrailingEdgeFlap_R": {
+          "node": 367,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 233,
+          "triangles": 696,
+          "primitives": [
+            {
+              "primitive": 0,
+              "triangles": 165,
+              "referenced_rows": 116,
+              "indexed_area_m2": 0.9844422172614609
+            },
+            {
+              "primitive": 1,
+              "triangles": 149,
+              "referenced_rows": 99,
+              "indexed_area_m2": 0.9555711388086959
+            },
+            {
+              "primitive": 2,
+              "triangles": 382,
+              "referenced_rows": 726,
+              "indexed_area_m2": 0.0443156163381757
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        }
+      }
+    },
+    {
+      "lod": 1,
+      "glb": "01a2b63700a668f8cfd35678e4867b281e9ac1e85eba7bb556cdd32195db0c9f",
+      "joints": {
+        "LeadingEdgeFlap_L": {
+          "node": 268,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 158,
+          "triangles": 302,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 127,
+              "referenced_rows": 84,
+              "indexed_area_m2": 0.8338321333513061
+            },
+            {
+              "primitive": 2,
+              "triangles": 108,
+              "referenced_rows": 65,
+              "indexed_area_m2": 0.7793953251157503
+            },
+            {
+              "primitive": 3,
+              "triangles": 67,
+              "referenced_rows": 131,
+              "indexed_area_m2": 0.04183262404169673
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "LeadingEdgeFlap_R": {
+          "node": 269,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 159,
+          "triangles": 302,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 130,
+              "referenced_rows": 85,
+              "indexed_area_m2": 0.8335516308430182
+            },
+            {
+              "primitive": 2,
+              "triangles": 105,
+              "referenced_rows": 67,
+              "indexed_area_m2": 0.7796000338788481
+            },
+            {
+              "primitive": 3,
+              "triangles": 67,
+              "referenced_rows": 125,
+              "indexed_area_m2": 0.04180306067774691
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "TrailingEdgeFlap_L": {
+          "node": 366,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 232,
+          "triangles": 286,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 115,
+              "referenced_rows": 79,
+              "indexed_area_m2": 0.9844423248594751
+            },
+            {
+              "primitive": 2,
+              "triangles": 89,
+              "referenced_rows": 57,
+              "indexed_area_m2": 0.9555834430337354
+            },
+            {
+              "primitive": 3,
+              "triangles": 82,
+              "referenced_rows": 162,
+              "indexed_area_m2": 0.042012835959993555
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        },
+        "TrailingEdgeFlap_R": {
+          "node": 367,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 233,
+          "triangles": 286,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 112,
+              "referenced_rows": 77,
+              "indexed_area_m2": 0.9844737184020635
+            },
+            {
+              "primitive": 2,
+              "triangles": 90,
+              "referenced_rows": 57,
+              "indexed_area_m2": 0.9555418543560487
+            },
+            {
+              "primitive": 3,
+              "triangles": 84,
+              "referenced_rows": 165,
+              "indexed_area_m2": 0.042000383913227475
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        }
+      }
+    },
+    {
+      "lod": 2,
+      "glb": "83ee366313be12e4fe92dfa9b188301ed704e2c5e797a163aa796ba816bfa316",
+      "joints": {
+        "LeadingEdgeFlap_L": {
+          "node": 268,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 158,
+          "triangles": 116,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 47,
+              "referenced_rows": 37,
+              "indexed_area_m2": 0.8284879806440298
+            },
+            {
+              "primitive": 2,
+              "triangles": 41,
+              "referenced_rows": 28,
+              "indexed_area_m2": 0.7773575441135534
+            },
+            {
+              "primitive": 3,
+              "triangles": 28,
+              "referenced_rows": 52,
+              "indexed_area_m2": 0.03977337970817311
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "LeadingEdgeFlap_R": {
+          "node": 269,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 159,
+          "triangles": 116,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 50,
+              "referenced_rows": 38,
+              "indexed_area_m2": 0.8294639118654974
+            },
+            {
+              "primitive": 2,
+              "triangles": 42,
+              "referenced_rows": 30,
+              "indexed_area_m2": 0.7771073308074008
+            },
+            {
+              "primitive": 3,
+              "triangles": 24,
+              "referenced_rows": 46,
+              "indexed_area_m2": 0.040235441628793236
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "TrailingEdgeFlap_L": {
+          "node": 366,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 232,
+          "triangles": 112,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 48,
+              "referenced_rows": 37,
+              "indexed_area_m2": 0.9829194953930264
+            },
+            {
+              "primitive": 2,
+              "triangles": 33,
+              "referenced_rows": 23,
+              "indexed_area_m2": 0.9537900903875661
+            },
+            {
+              "primitive": 3,
+              "triangles": 31,
+              "referenced_rows": 64,
+              "indexed_area_m2": 0.041087216670760075
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        },
+        "TrailingEdgeFlap_R": {
+          "node": 367,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 233,
+          "triangles": 112,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 44,
+              "referenced_rows": 35,
+              "indexed_area_m2": 0.9822260329580615
+            },
+            {
+              "primitive": 2,
+              "triangles": 40,
+              "referenced_rows": 27,
+              "indexed_area_m2": 0.9546447528401413
+            },
+            {
+              "primitive": 3,
+              "triangles": 28,
+              "referenced_rows": 64,
+              "indexed_area_m2": 0.04097537016508981
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        }
+      }
+    },
+    {
+      "lod": 3,
+      "glb": "47f1c7bebaf9243d8b25308d0e0236254524a4fbbf1f7df6e0511a8f024c0213",
+      "joints": {
+        "LeadingEdgeFlap_L": {
+          "node": 268,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 158,
+          "triangles": 28,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 28,
+              "referenced_rows": 38,
+              "indexed_area_m2": 1.6033273983654721
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "LeadingEdgeFlap_R": {
+          "node": 269,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 159,
+          "triangles": 28,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 28,
+              "referenced_rows": 38,
+              "indexed_area_m2": 1.6105923338277175
+            }
+          ],
+          "max_travel_mm": 149.24177,
+          "native_range_deg": [
+            -23.999998,
+            0.0
+          ],
+          "decoded_range_deg": [
+            -23.999998,
+            0.0
+          ]
+        },
+        "TrailingEdgeFlap_L": {
+          "node": 366,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 232,
+          "triangles": 26,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 26,
+              "referenced_rows": 33,
+              "indexed_area_m2": 1.9602971932787072
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        },
+        "TrailingEdgeFlap_R": {
+          "node": 367,
+          "mesh": 1,
+          "skin": 0,
+          "joint_slot": 233,
+          "triangles": 26,
+          "primitives": [
+            {
+              "primitive": 1,
+              "triangles": 26,
+              "referenced_rows": 36,
+              "indexed_area_m2": 1.9623085929917374
+            }
+          ],
+          "max_travel_mm": 216.80032,
+          "native_range_deg": [
+            0.0,
+            19.999994
+          ],
+          "decoded_range_deg": [
+            0.0,
+            19.999994
+          ]
+        }
+      }
+    }
+  ],
+  "frames": {
+    "le_L_0_rest": {
+      "sha256": "c61ada340924936546eda8d66b95e56f011a02909b1aacbeb47b22e7fd5ced9b",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_L_0_down": {
+      "sha256": "1a042f0e83e6b87a4c778ae64102425c83f6889eb3ed49dd3c8c0e88d6f16b7c",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 69797
+    },
+    "le_L_0_reset": {
+      "sha256": "bd3ba45440ce7d83214f653cf01090b7822ad8fb68234de5a58427e096428066",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 202
+    },
+    "le_R_0_rest": {
+      "sha256": "81d882426304cdd4967fa7c980f956879edc8e6c6172c6edc25f9c1e670b4f97",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_R_0_down": {
+      "sha256": "22ece7172ed02553e659914bc3795f55fd0a15a64f92b4fc099a67cde7746b10",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 86474
+    },
+    "le_R_0_reset": {
+      "sha256": "808697a0a7491d3143bf017c1cdd2dc1ef50173b872ac635e35bbbf8b6e9c4b2",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 69
+    },
+    "te_L_0_rest": {
+      "sha256": "26b48396dae2daaa91d9fd0522f7994dc3df28f994d158f0f593b64ad789c5e5",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_L_0_down": {
+      "sha256": "54e272f35802423874865f9736d4e1454e376841262ef8a6951c3554979a87f7",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 97887
+    },
+    "te_L_0_reset": {
+      "sha256": "540b386200d92f4ea11aabdd4ae85ab8fd9db7c9750ef884ff96398bed504a07",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 378
+    },
+    "te_R_0_rest": {
+      "sha256": "efe5d9e53ba0172b05e2225b7da60986f07b64b8fecad3b06d4f1729f46d0068",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_R_0_down": {
+      "sha256": "4cd3b6b23e48bf98a4afbf20a1d1607320b532f450fa27c437561343a929835c",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 70367
+    },
+    "te_R_0_reset": {
+      "sha256": "0beeaeafa7cc642c31c3bd6fcb4d6eb3a61021c936d159bf6059e0d07912d567",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 315
+    },
+    "le_L_1_rest": {
+      "sha256": "49f4e457c00b20248b913b5376d52c6a8df1d15de7df83c188a721341097e066",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_L_1_down": {
+      "sha256": "f0be77a1deb00e416a831a98955fe07218ad60840fd1f113bdecb75d8f47bb85",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 70907
+    },
+    "le_L_1_reset": {
+      "sha256": "06d99aca7ae636907aebb89b7b2f8e9ab6829f4d71f6c2332daab704fd84f3d9",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 218
+    },
+    "le_R_1_rest": {
+      "sha256": "c62768224b79c3fb98c02da9bd0ae44bfd5b360690a929d1409697ac7be636b8",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_R_1_down": {
+      "sha256": "e2d0c1c5956ee9c1e8dba31b42c4c5c893d52bc89e20ca35044a2df8acfaf88d",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 83433
+    },
+    "le_R_1_reset": {
+      "sha256": "255235d78bccb81ae2f407166d4e3590a69d863c505396276cbbbdadce8e863b",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 63
+    },
+    "te_L_1_rest": {
+      "sha256": "f6339a3271947b2cd3129fb311ad213132fdd959bdfee51e23475ce3926bf668",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_L_1_down": {
+      "sha256": "357c2b78ca071fb0ffa21a7672b0adc41960f161a2f1c4367c4a037c0edb6a55",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 92761
+    },
+    "te_L_1_reset": {
+      "sha256": "c6f05be75683829809ddf2640bf5f5e12444b972052643a67782f61fbd7369f0",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 402
+    },
+    "te_R_1_rest": {
+      "sha256": "b464f02c1d56972a7e5aae2e766c22ccb6ea8304da26f051834624f5bdc10f29",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_R_1_down": {
+      "sha256": "29a377e61a9bc1352e81b3f6c4c2bcd338ce8599517ad99953215f0de8d114c4",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 65795
+    },
+    "te_R_1_reset": {
+      "sha256": "b5746b176ccc1bad980be25ac925ec660c74bc60cd642275de6379c4a8f24782",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 296
+    },
+    "le_L_2_rest": {
+      "sha256": "42e7df86b6ca390a5014cae57f597ef4139e4a8c743310b95850fd164f1d6a4b",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_L_2_down": {
+      "sha256": "6c1557b978bf63a807bc4f0c3b6c189ee8439b6fd9bdcdcedd11eab4dd4e80b8",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 78270
+    },
+    "le_L_2_reset": {
+      "sha256": "f0f710a575d83e804829d270a83002a3cc2e38c2b8db95f3ef957db3a1a8187d",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 269
+    },
+    "le_R_2_rest": {
+      "sha256": "3833bd1be8cf13f7751a49a5722a063f74c6a41c9799eaa6f9e778173cc22bdf",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_R_2_down": {
+      "sha256": "23c4d88ca810a89e982ccc7ae6635f38720e47f7e328288f017d348bd34fd9b0",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 74083
+    },
+    "le_R_2_reset": {
+      "sha256": "7bd58f94d6653fc15f9bfc6d97d070d6130140ee882fd8865586c84d3c024dde",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 56
+    },
+    "te_L_2_rest": {
+      "sha256": "c4f48838ca3b247ffb2d5e58a6ecf2f21d3e6a0ffba702744dcef9c3146653be",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_L_2_down": {
+      "sha256": "8e99ee1354d7ab006e36f9d1f36091bee9aa42e47a1ebf15c209dc995d37a5f5",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 68960
+    },
+    "te_L_2_reset": {
+      "sha256": "509880f9ac6904af64a46194be5add503ed044503b8458e751a47cc34cc9fba7",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 422
+    },
+    "te_R_2_rest": {
+      "sha256": "929135c4541f3d82280d39a13d06b8ebc9565de2e9197f8d5b41777f59d6ee64",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_R_2_down": {
+      "sha256": "ddeaaf5365bf90f3a5324bc04c2400fe7f2f5c6f69a44743473e60b75c9a76e2",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 45366
+    },
+    "te_R_2_reset": {
+      "sha256": "467956f592ef85db872dbbec2f0959213e5c51ff82a70c128ee647215fefc926",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 319
+    },
+    "le_L_3_rest": {
+      "sha256": "c506f588894bf86673bee8e1aa63189b1a99055387ff87bdda7160fa64c2f574",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_L_3_down": {
+      "sha256": "ccf44a4214e2058a59690c5857d4b31437545e85540b83f2ffe6367863ee5122",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 69946
+    },
+    "le_L_3_reset": {
+      "sha256": "391db9a6a52c7cbec641a6fa9ce52b4b1c600f490da2ce666506886d422c7b08",
+      "camera": {
+        "eye_rfu_mm": [
+          -5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": 138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 309
+    },
+    "le_R_3_rest": {
+      "sha256": "984ab337a4fcca8cfdee1c6930c74bfdf47e0728bddcb5b0da563780ed287641",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "le_R_3_down": {
+      "sha256": "02daf3edab4d9886824b3e893a9d43bdab63fa752d881b4d46f08aaed2088701",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 71763
+    },
+    "le_R_3_reset": {
+      "sha256": "1d0db81e96f4e3f51f2198753f18e2ff724017ede71d0167f129a2daa79832f1",
+      "camera": {
+        "eye_rfu_mm": [
+          5618.934799114204,
+          2037.7053323491143,
+          2281.4345463812433
+        ],
+        "pitch": -12.164287445579408,
+        "yaw": -138.01278750418336,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 118
+    },
+    "te_L_3_rest": {
+      "sha256": "c7a2b399185da6ee63c131ad8fdd29ada635f891f62ba7d33f3f771370a7c381",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_L_3_down": {
+      "sha256": "a3f470a4a8fd383d9245deeeb38e2cfa7e5d8f10ae915a3183e5ff966dcaf568",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 32867
+    },
+    "te_L_3_reset": {
+      "sha256": "937d389457712305112e25ed3c01ee94ef2dd90a273f1662d0b231d2b4371343",
+      "camera": {
+        "eye_rfu_mm": [
+          -4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": 39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 431
+    },
+    "te_R_3_rest": {
+      "sha256": "a1310fd69e615a62c5084955f0573d64b6bb13350faa9d602f500bbde8e1b752",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 0
+    },
+    "te_R_3_down": {
+      "sha256": "b4f2f8345dcbf36a59a279a96332ac860fecdb97bd58e970bc26128c4ef588db",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": -23.999999,
+        "LeadingEdgeFlap_R": -23.999999,
+        "TrailingEdgeFlap_L": 20.000001,
+        "TrailingEdgeFlap_R": 20.000001
+      },
+      "pixels_any_rgb_delta_gt_15": 46138
+    },
+    "te_R_3_reset": {
+      "sha256": "eee3fd23c8c339a461b16de7739aa2dda6092cdfa68960664e58a751dc41842c",
+      "camera": {
+        "eye_rfu_mm": [
+          4643.417311262752,
+          -6279.4184473045225,
+          1999.060427353085
+        ],
+        "pitch": -10.46323966307624,
+        "yaw": -39.69267315066882,
+        "hfov": 42.0,
+        "light": 1.76,
+        "key_direction": [
+          -460,
+          320,
+          840
+        ],
+        "t": 22.0
+      },
+      "measured_degrees": {
+        "LeadingEdgeFlap_L": 0.0,
+        "LeadingEdgeFlap_R": 0.0,
+        "TrailingEdgeFlap_L": 0.0,
+        "TrailingEdgeFlap_R": 0.0
+      },
+      "pixels_any_rgb_delta_gt_15": 275
+    }
+  }
+}
