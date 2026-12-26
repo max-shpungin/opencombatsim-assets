@@ -1,10 +1,10 @@
 # Which Astra session should I use?
 
-Ask **“What should I run next?”** in the current chat. Astra previews the next slice without claiming it, checks for unfinished work, and gives you one line with the mode, effort and reason. You can then start a fresh session and say **“Start the next Track B slice.”** For existing work say **“Resume P-…”**. No technical prompt or standing approval is needed.
+Ask **“What should I run next?”** in the current chat. Astra previews the next slice without claiming it, checks for unfinished work, and gives you one line with the mode, effort and reason. You can then start a fresh session and say **“Start the next Track B slice.”** For existing work say **“Resume `<task-slug>`”** (e.g. **“Resume `f5f-cockpit-batch`”**). No technical prompt or standing approval is needed.
 
 ## Instructions for Astra
 
-Use `python tools/proto/start_next_task.py --dry-run --no-fetch --advice` for the local recommendation. Identify outstanding work on the current branch first. For a specific slice append `--id P-…`. At the end of each completed slice preview the next one and include its recommendation in the handoff. Mention where a dependency or pending decision affects selection. On resume check the last checkpoint and choose effort for the remaining problem. Do not restart a cleanly progressing slice solely to change a setting.
+Use `python tools/proto/start_next_task.py --dry-run --no-fetch --advice` for the local recommendation. Identify outstanding work on the current branch first. For a specific slice append `--id <task-slug>`. At the end of each completed slice preview the next one and include its recommendation in the handoff. Mention where a dependency or pending decision affects selection. On resume check the last checkpoint and choose effort for the remaining problem. Do not restart a cleanly progressing slice solely to change a setting.
 
 The queue's work profile supplies a default. Session duration and reasoning effort are separate choices. The labels below are preferences when available in Max's interface. The launcher recommends settings. It cannot change model settings, inspect remaining credits or guarantee token costs.
 

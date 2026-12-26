@@ -19,7 +19,8 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 from sync_visual_refs import verify_pack_on_disk
-from production import PROFILES, branch_for, queue_errors
+from production import PROFILES, accepted_task_ids, branch_for, matches_task_id, queue_errors
+from scratch_hygiene import scan_repo_renders
 from ue5_env import resolve_ue5_root
 
 
@@ -59,7 +60,7 @@ def completed_receipt(repo: Path, ref: str, task: dict) -> bool:
     except json.JSONDecodeError:
         return False
     return (isinstance(data, dict) and data.get("status") == "completed"
-            and str(data.get("task_id")).casefold() == task["id"].casefold()
+            and str(data.get("task_id")).casefold() in accepted_task_ids(task)
             and ("stage" not in task or data.get("delivery_stage") == task["stage"])
             and isinstance(data.get("production_review"), dict)
             and data["production_review"].get("decision") == "accepted")
@@ -279,19 +280,19 @@ def main() -> int:
 
     selected = None
     if args.task_id:
-        want = args.task_id.strip().upper()
+        want = args.task_id.strip()
         for entry in statuses:
-            if entry["id"].upper() == want:
+            if matches_task_id(entry["task"], want):
                 if entry["state"] not in ("ready", "resume"):
                     print(
-                        f"ERROR: Requested task {want} is not ready (state={entry['state']}: {entry['reason']})",
+                        f"ERROR: Requested task {entry['id']} is not ready (state={entry['state']}: {entry['reason']})",
                         file=sys.stderr,
                     )
                     return 3
                 selected = entry
                 break
         if selected is None:
-            print(f"ERROR: Unknown task ID `{args.task_id}` in prototypes/queue.toml", file=sys.stderr)
+            print(f"ERROR: Unknown task ID `{args.task_id}` in queue.toml", file=sys.stderr)
             return 3
     else:
         current = run_git(repo, ["branch", "--show-current"]).stdout.strip()
@@ -388,6 +389,11 @@ def main() -> int:
         if ref_pack_ids and task.get("requires_asset_manifest")
         else None
     )
+    exterior_check_cmd = (
+        f"python tools/proto/verify_exterior.py --manifest {task['dir']}/asset_manifest.toml"
+        if task.get("requires_asset_manifest") and task.get("asset_class") == "airframe"
+        else None
+    )
     review_cmd = None
     if task.get("requires_review_packet"):
         review_cmd = (
@@ -395,14 +401,17 @@ def main() -> int:
             f"--require-ue5 --ue5-shot {task['dir']}/evidence/ue5.png --out {task['dir']}/review_packet.html"
         )
     finish_cmd = f"python tools/proto/finish_task.py --id {task['id']} --summary \"<plain-English summary>\""
+    scratch_report = scan_repo_renders(repo)
 
     brief = {
         "status": "RESUME" if resume else ("DRY_RUN" if args.dry_run else "CLAIMED"),
         "advice": advice,
         "contract": task,
         "guides": ["ART_DIRECTION.md", "ASSET_CONTRACTS.md", "SESSION_GUIDE.md", "DECISIONS.md"]
-                  + (["F5_PLAN.md"] if task.get("stage") else []),
+                  + (["F5_PLAN.md"] if task.get("stage") else [])
+                  + (["EXTERIOR_PLAYBOOK.md"] if task.get("asset_class") == "airframe" else []),
         "id": task["id"],
+        "legacy_id": task.get("legacy_id"),
         "title": task["title"],
         "branch": branch,
         "base_ref": base_ref,
@@ -418,11 +427,18 @@ def main() -> int:
         "deliverables": task.get("deliverables", []),
         "acceptance_criteria": task.get("acceptance_criteria", []),
         "ref_compare_cmd": ref_compare_cmd,
+        "exterior_check_cmd": exterior_check_cmd,
         "validation_cmd": validation_cmd,
         "review_cmd": review_cmd,
         "finish_cmd": finish_cmd,
+        "scratch_renders": scratch_report,
         "queue_overview": [
-            {"id": e["id"], "state": e["state"], "reason": e["reason"]}
+            {
+                "id": e["id"],
+                "legacy_id": e["task"].get("legacy_id"),
+                "state": e["state"],
+                "reason": e["reason"],
+            }
             for e in statuses
         ],
     }
@@ -471,11 +487,16 @@ def main() -> int:
             print(f"  - {c}")
         if ref_compare_cmd:
             print(f"Self-Check: {ref_compare_cmd}")
+        if exterior_check_cmd:
+            print(f"Ext-Check:  {exterior_check_cmd}")
         if validation_cmd:
             print(f"Validate:   {validation_cmd}")
         if review_cmd:
             print(f"Portability: {review_cmd}")
         print(f"Finish:     {finish_cmd}")
+        if scratch_report["over_budget"]:
+            over_s = ", ".join(f"{e['dir']} ({e['gib']} GiB)" for e in scratch_report["over_budget"])
+            print(f"WARNING:    Scratch `_renders/` exceeds {scratch_report['budget_gib_per_task']} GiB budget: {over_s}")
         print("Queue Status:")
         for e in statuses:
             marker = ">>" if e["id"] == task["id"] else "  "

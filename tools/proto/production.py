@@ -32,12 +32,34 @@ def branch_for(task: dict) -> str:
     return task.get("branch", "proto/" + task["id"].lower())
 
 
+def accepted_task_ids(task: dict) -> set[str]:
+    """Return casefolded primary slug + optional historical `legacy_id` so prior receipts remain valid."""
+    ids = {str(task["id"]).casefold()}
+    legacy = task.get("legacy_id")
+    if isinstance(legacy, str) and legacy.strip():
+        ids.add(legacy.strip().casefold())
+    return ids
+
+
+def matches_task_id(task: dict, query: str) -> bool:
+    return query.strip().casefold() in accepted_task_ids(task)
+
+
 def queue_errors(queue: dict) -> list[str]:
     """Require dependencies to precede their consumers. This also rules out cycles."""
     errors = []
-    seen, branches, dirs = set(), set(), set()
+    seen, seen_legacy, branches, dirs = set(), set(), set(), set()
     for task in queue["tasks"]:
         tid = task["id"]
+        if tid in seen or tid.casefold() in seen_legacy:
+            errors.append(f"{tid}: duplicate task id")
+        legacy = task.get("legacy_id")
+        if legacy is not None:
+            if not isinstance(legacy, str) or not legacy.strip() or legacy.casefold() in seen_legacy or legacy in seen:
+                errors.append(f"{tid}: invalid or duplicate legacy_id {legacy!r}")
+            else:
+                seen_legacy.add(legacy.casefold())
+        seen_legacy.add(tid.casefold())
         branch = branch_for(task)
         if branch in branches or not re.fullmatch(r"proto/[a-z0-9-]+", branch):
             errors.append(f"{tid}: duplicate or unsafe branch {branch}")
@@ -144,7 +166,8 @@ def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
     from PIL import Image
 
     review = json.loads(local_file(root, "production_review.json").read_text(encoding="utf-8"))
-    require(isinstance(review, dict) and review.get("task_id") == task["id"], "Review task mismatch")
+    require(isinstance(review, dict) and str(review.get("task_id", "")).casefold() in accepted_task_ids(task),
+            "Review task mismatch")
     require(review.get("decision") == "accepted", "Candidate has not been accepted")
     passes = review.get("passes")
     require(type(passes) is int and 1 <= passes <= task["max_passes"], "Invalid review pass count")
@@ -221,7 +244,8 @@ def check_family_candidates(repo: Path, queue: dict, task: dict) -> None:
         root = repo / candidate["dir"]
         receipt = json.loads(local_file(root, "RECEIPT.json").read_text(encoding="utf-8"))
         require(candidate.get("stage") == receipt.get("delivery_stage") == "candidate"
-                and receipt.get("task_id") == tid and receipt.get("status") == "completed"
+                and str(receipt.get("task_id", "")).casefold() in accepted_task_ids(candidate)
+                and receipt.get("status") == "completed"
                 and receipt.get("manifest_validated") is True, f"{tid}: expected a validated candidate")
         review, manifests = check_review(root, candidate)
         require(manifests and review == receipt.get("production_review"), f"{tid}: candidate review changed")

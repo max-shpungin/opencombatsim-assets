@@ -22,9 +22,11 @@ from unittest.mock import patch
 from PIL import Image
 
 import finish_task
+import scratch_hygiene
 import start_next_task as start
+import verify_exterior
 from ocs_mil_std import ASSET_COPYRIGHT
-from production import FIDELITY, branch_for, check_family_candidates, check_review, queue_errors
+from production import FIDELITY, branch_for, check_family_candidates, check_review, matches_task_id, queue_errors
 
 
 def digest(data):
@@ -51,19 +53,26 @@ class TestProduction(unittest.TestCase):
         queue = tomllib.loads((repo / "queue.toml").read_text(encoding="utf-8"))
         self.assertEqual(queue_errors(queue), [])
         tasks = {task["id"]: task for task in queue["tasks"]}
-        self.assertEqual(branch_for(tasks["P-12c"]), "proto/p-12c-production")
-        self.assertIn("P-UE1", tasks["P-11b"]["depends_on_proto"])
-        for audit in ("P-11a", "P-12-audit"):
-            self.assertEqual(tasks[audit]["depends_on_proto"], ["P-UE1"])
-            for followup in ("P-11b", "P-12c"):
+        self.assertEqual(len(tasks), 94)
+        for tid in tasks:
+            self.assertFalse(tid.upper().startswith("P-"), f"Unmigrated P-number slug: {tid}")
+        self.assertEqual(branch_for(tasks["f5e-exterior-assembly"]), "proto/p-12c-production")
+        self.assertEqual(branch_for(tasks["f5f-cockpit-batch"]), "proto/p-11b")
+        self.assertEqual(branch_for(tasks["f5f-cockpit-polish"]), "proto/f5f-cockpit-polish")
+        self.assertTrue(matches_task_id(tasks["f5e-exterior"], "f5e-exterior"))
+        self.assertTrue(matches_task_id(tasks["f5e-exterior"], "P-12e"))
+        self.assertIn("ue5-f5-baseline", tasks["f5f-cockpit-batch"]["depends_on_proto"])
+        for audit in ("f5-cockpit-audit", "f5-exterior-audit"):
+            self.assertEqual(tasks[audit]["depends_on_proto"], ["ue5-f5-baseline"])
+            for followup in ("f5f-cockpit-batch", "f5e-exterior-assembly"):
                 self.assertIn(audit, tasks[followup]["depends_on_proto"])
-        self.assertNotIn("P-11b", tasks["P-12c"]["depends_on_proto"])
-        candidates = {"P-11s", "P-11c", "P-12e", "P-13"}
-        self.assertEqual(set(tasks["P-11d"]["depends_on_proto"]), candidates)
+        self.assertNotIn("f5f-cockpit-batch", tasks["f5e-exterior-assembly"]["depends_on_proto"])
+        candidates = {"f5e-cockpit", "f5f-cockpit-polish", "f5e-exterior", "f5f-exterior"}
+        self.assertEqual(set(tasks["f5-family-fit"]["depends_on_proto"]), candidates)
         self.assertEqual({tid for tid, t in tasks.items() if t.get("stage") == "candidate"}, candidates)
-        for followup in ("P-14", "P-20", "P-43a"):
-            self.assertIn("P-11d", tasks[followup]["depends_on_proto"])
-        tasks["P-11b"]["depends_on_proto"].append("P-11b")
+        for followup in ("ue5-fulda-scenery-slice", "f16c-exterior", "aircrew-nato-pact"):
+            self.assertIn("f5-family-fit", tasks[followup]["depends_on_proto"])
+        tasks["f5f-cockpit-batch"]["depends_on_proto"].append("f5f-cockpit-batch")
         self.assertTrue(queue_errors(queue))
 
     def test_measurement_and_acceptance_are_distinct(self):
@@ -445,6 +454,135 @@ class TestRigidGeometry(unittest.TestCase):
         doc["nodes"][3]["skin"] = 1
         self.assert_missing(doc, data)
         self.assert_missing(doc, b"")
+
+
+class TestExteriorPreflightAndScratchHygiene(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+
+    @staticmethod
+    def _make_glb(doc: dict, bin_blob: bytes) -> bytes:
+        jbytes = json.dumps(doc, separators=(",", ":")).encode("utf-8")
+        jpad = (4 - (len(jbytes) % 4)) % 4
+        jbytes += b" " * jpad
+        bpad = (4 - (len(bin_blob) % 4)) % 4
+        bbytes = bin_blob + (b"\x00" * bpad)
+        total = 12 + 8 + len(jbytes) + 8 + len(bbytes)
+        return (
+            struct.pack("<4sII", b"glTF", 2, total)
+            + struct.pack("<II", len(jbytes), 0x4E4F534A)
+            + jbytes
+            + struct.pack("<II", len(bbytes), 0x004E4942)
+            + bbytes
+        )
+
+    @staticmethod
+    def _make_ktx2(vk_format: int = 146, width: int = 64, height: int = 64, levels: int = 4) -> bytes:
+        hdr = verify_exterior.KTX2_MAGIC + struct.pack("<9I", vk_format, 1, width, height, 0, 0, 1, levels, 0)
+        return hdr + (b"\x00" * 64)
+
+    def _build_airframe_fixture(self, *, bone_parent_tire: bool = False) -> Path:
+        (self.root / "maps").mkdir(parents=True, exist_ok=True)
+        (self.root / "maps/skin.ktx2").write_bytes(self._make_ktx2())
+        (self.root / "gen.py").write_text("# generator\n", encoding="utf-8")
+
+        for lvl, tri_cnt in ((0, 4), (1, 2)):
+            verts = struct.pack("<9f", 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0)
+            uvs = struct.pack("<6f", 0.0, 0.0, 1.0, 0.0, 0.0, 1.0)
+            idxs = struct.pack(f"<{tri_cnt * 3}H", *([0, 1, 2] * tri_cnt))
+            blob = verts + uvs + idxs
+            nodes = [
+                {"name": "Root", "children": [1, 2, 3, 4]},
+                {"name": "PilotSocket_0"},
+                {"name": "Station_1"},
+                {"name": "GearBone", "translation": [0.0, -1.5, 0.2], "children": [5] if bone_parent_tire else []},
+                {"name": "Body", "mesh": 0, "skin": 0},
+                {"name": "Tire", "mesh": 0},
+            ]
+            if not bone_parent_tire:
+                nodes[0]["children"].append(5)
+            doc = {
+                "asset": {"version": "2.0", "copyright": ASSET_COPYRIGHT},
+                "scene": 0,
+                "scenes": [{"nodes": [0]}],
+                "nodes": nodes,
+                "skins": [{"joints": [3]}],
+                "images": [{"uri": "maps/skin.ktx2"}],
+                "meshes": [{
+                    "name": "AirframeMesh",
+                    "primitives": [{
+                        "attributes": {"POSITION": 0, "TEXCOORD_0": 1},
+                        "indices": 2,
+                        "mode": 4,
+                    }],
+                }],
+                "bufferViews": [
+                    {"buffer": 0, "byteOffset": 0, "byteLength": len(verts)},
+                    {"buffer": 0, "byteOffset": len(verts), "byteLength": len(uvs)},
+                    {"buffer": 0, "byteOffset": len(verts) + len(uvs), "byteLength": len(idxs)},
+                ],
+                "accessors": [
+                    {"bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3", "min": [0, 0, 0], "max": [1, 1, 0]},
+                    {"bufferView": 1, "componentType": 5126, "count": 3, "type": "VEC2"},
+                    {"bufferView": 2, "componentType": 5123, "count": tri_cnt * 3, "type": "SCALAR"},
+                ],
+                "buffers": [{"byteLength": len(blob)}],
+            }
+            (self.root / f"lod{lvl}.glb").write_bytes(self._make_glb(doc, blob))
+
+        manifest = self.root / "asset_manifest.toml"
+        manifest.write_text(
+            'asset_id = "test_jet"\n'
+            'asset_class = "airframe"\n'
+            'quality_tier = "fleet_airframe"\n'
+            'primary_file = "lod0.glb"\n'
+            'generator_script = "gen.py"\n'
+            'max_texture_dim = 4096\n'
+            '[[lods]]\nlevel = 1\nfile = "lod1.glb"\n',
+            encoding="utf-8",
+        )
+        return manifest
+
+    def test_verify_exterior_catches_bone_parent_and_generator_gaps(self):
+        manifest = self._build_airframe_fixture(bone_parent_tire=False)
+        ok_res = verify_exterior.verify_exterior_manifest(manifest, repo_root=self.root)
+        self.assertTrue(ok_res["ok"], ok_res["errors"])
+        self.assertEqual(ok_res["summary"]["unique_external_ktx2_count"], 1)
+        self.assertGreater(ok_res["summary"]["external_ktx2_bcn_vram_mib"], 0.0)
+
+        bad_bone = self._build_airframe_fixture(bone_parent_tire=True)
+        res_bone = verify_exterior.verify_exterior_manifest(bad_bone, repo_root=self.root)
+        self.assertFalse(res_bone["ok"])
+        self.assertTrue(any("EXT-02" in e for e in res_bone["errors"]))
+
+        (self.root / "gen.py").unlink()
+        res_gen = verify_exterior.verify_exterior_manifest(manifest, repo_root=self.root)
+        self.assertFalse(res_gen["ok"])
+        self.assertTrue(any("EXT-01" in e for e in res_gen["errors"]))
+
+    def test_scratch_hygiene_prunes_media_and_protects_refs_and_scripts(self):
+        renders = self.root / "prototypes/f5f_exterior/_renders"
+        (renders / "pass1").mkdir(parents=True)
+        (renders / "owner_refs").mkdir(parents=True)
+        (renders / "preserve").mkdir(parents=True)
+        (renders / "pass1/frame_0001.png").write_bytes(b"x" * 4096)
+        (renders / "pass1/sweep.mp4").write_bytes(b"y" * 8192)
+        (renders / "pass1/helper.py").write_text("# keep\n", encoding="utf-8")
+        (renders / "owner_refs/photo.png").write_bytes(b"z" * 2048)
+        (renders / "preserve/master.glb").write_bytes(b"w" * 2048)
+
+        scan = scratch_hygiene.scan_repo_renders(self.root, warn_gib=0.000001)
+        self.assertEqual(len(scan["over_budget"]), 1)
+
+        stats = scratch_hygiene.prune_completed_task_renders(self.root / "prototypes/f5f_exterior")
+        self.assertEqual(stats["deleted_files"], 2)
+        self.assertFalse((renders / "pass1/frame_0001.png").exists())
+        self.assertFalse((renders / "pass1/sweep.mp4").exists())
+        self.assertTrue((renders / "pass1/helper.py").is_file())
+        self.assertTrue((renders / "owner_refs/photo.png").is_file())
+        self.assertTrue((renders / "preserve/master.glb").is_file())
 
 
 if __name__ == "__main__":

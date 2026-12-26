@@ -26,10 +26,12 @@ for _p in (str(THIS_DIR), str(BLENDER_TOOLS_DIR)):
         sys.path.insert(0, _p)
 
 from ocs_mil_std.controls import VALID_OCS_SOUND_PROFILES
-from production import branch_for, check_family_candidates, check_review
+from production import branch_for, check_family_candidates, check_review, matches_task_id
 from rigid_skin import rigid_joint_geometry
+from scratch_hygiene import prune_completed_task_renders
 from start_next_task import main_ref
 from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
+from verify_exterior import verify_exterior_manifest
 
 try:
     from PIL import Image
@@ -96,6 +98,7 @@ READ_ONLY_EXACT = {
     "README.md",
     "queue.toml",
     "prototypes/queue.toml",
+    "EXTERIOR_PLAYBOOK.md",
     "docs/ASSET_PROTOTYPE_QUEUE.md",
     "docs/HANDOFF.md",
     "docs/ROADMAP_WAVES.md",
@@ -593,6 +596,7 @@ def main() -> int:
     parser.add_argument("--notes", default="", help="Optional plain-English owner review notes or findings")
     parser.add_argument("--repo", type=Path, default=None, help="Repository/worktree root (defaults to git toplevel)")
     parser.add_argument("--push", action="store_true", help="Push the proto/<id> branch to origin after committing")
+    parser.add_argument("--keep-renders", action="store_true", help="Skip automatic `_renders/` scratch pruning after receipt commit")
     parser.add_argument("--dry-run", action="store_true", help="Validate without writing receipt or committing")
     args = parser.parse_args()
 
@@ -603,7 +607,7 @@ def main() -> int:
         return 2
     repo = Path(top.stdout.strip())
 
-    tid = args.task_id.strip().upper()
+    tid_query = args.task_id.strip()
     current_branch = run_git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
     if current_branch == "main":
         print("ERROR: Refusing to commit prototype work directly on `main`.", file=sys.stderr)
@@ -621,9 +625,9 @@ def main() -> int:
         print("ERROR: Missing queue.toml (or prototypes/queue.toml)", file=sys.stderr)
         return 2
     queue = tomllib.loads(queue_path.read_text(encoding="utf-8"))
-    task = next((t for t in queue.get("tasks", []) if t["id"].upper() == tid), None)
+    task = next((t for t in queue.get("tasks", []) if matches_task_id(t, tid_query)), None)
     if task is None:
-        print(f"ERROR: Task `{tid}` not found in {queue_path.name}", file=sys.stderr)
+        print(f"ERROR: Task `{tid_query}` not found in {queue_path.name}", file=sys.stderr)
         return 2
 
     tid = task["id"]
@@ -711,6 +715,16 @@ def main() -> int:
         if spec_errors:
             print(f"ERROR: {member} failed specification checks:\n" + "\n".join(spec_errors), file=sys.stderr)
             return 4
+        if task.get("asset_class") == "airframe":
+            ext_res = verify_exterior_manifest(manifest_path, repo_root=repo)
+            if not ext_res["ok"]:
+                print(
+                    f"ERROR: {member} failed exterior pre-flight checks:\n" + "\n".join(ext_res["errors"]),
+                    file=sys.stderr,
+                )
+                return 4
+            if isinstance(validator_output.get(member), dict):
+                validator_output[member]["exterior_preflight"] = ext_res["summary"]
     manifest_validated = bool(manifests)
 
     # 3. Verify review_packet.html when required
@@ -824,6 +838,13 @@ def main() -> int:
     print(f"  Receipt: {task['dir']}/RECEIPT.json & {task['dir']}/RECEIPT.md")
     if review_bytes is not None:
         print(f"  Review:  {task['dir']}/review_packet.html ({review_bytes / 1024:.1f} KB)")
+    if not args.keep_renders:
+        prune_stats = prune_completed_task_renders(task_dir)
+        if prune_stats["deleted_files"] > 0:
+            print(
+                f"  Scratch: pruned {prune_stats['deleted_files']} transient `_renders/` file(s) "
+                f"({prune_stats['reclaimed_gib']} GiB reclaimed; {prune_stats['remaining_gib']} GiB protected)"
+            )
     return 0
 
 
