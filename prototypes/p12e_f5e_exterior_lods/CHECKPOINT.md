@@ -1,6 +1,8 @@
 # P-12e · F-5E exterior · Pass 3 of 3
 
-**26 December 2026 UTC · `proto/p-12e` · Candidate ready for Max’s review.** The four levels passed the UE 5.9 editor art and integration review. **The slice is open.** The required completion check rejects the approved master’s four joint-driven flaps. There is no receipt. Keep this branch and the exact candidate together.
+**26 December 2026 UTC · `proto/p-12e` · Max approved the four-level F-5E exterior.** The [approval record](APPROVAL.json) identifies the four GLBs, 20 shared maps and transition settings at `6e063f5ba59ffa70de0401178c60b7748c37bc3e`. It also records the exact Blender inspection, two UE videos and 14 comparison images in the review folder. No further visual decision is pending on these bytes.
+
+**The slice is open.** The required completion check rejects the approved master’s four joint-driven flaps. There is no receipt or runtime adoption.
 
 [Local review guide](_renders/pass3/review/Review.md) · [Transitions](_renders/pass3/review/Transitions.mp4) · [Articulation](_renders/pass3/review/Articulation.mp4) · [Overhead lineup](evidence/lineup.png) · [Reproduction](REPRODUCE.md) · [Review and hashes](production_review.json)
 
@@ -8,7 +10,7 @@
 
 **[P-12e-02](TRACK_A.md) is open.** The ordinary finisher exits 4. Its specification audit follows meshes and their children. The four named flap nodes on Max’s approved LOD0 drive indexed triangles via skin 0 on `Batch_joint`. Each leading flap owns 740 triangles and each trailing flap owns 696. [Native UE views](_renders/pass3/review/Flaps-LOD0.png) and [measurements](evidence/flaps.json) confirm −24° leading, +20° trailing and 0° on reset at all four levels. The integration reviewer independently reproduced both the geometry counts and the four errors.
 
-Keep the existing master, required names, gates and packet unchanged. Resolve support for weighted joint geometry in a separate governance session. After that decision, resume **P-12e · Persistent, High** on this branch. Recheck the approved inputs, verify the reviewed files and re-run the ordinary dry run. Only a genuine pass permits the normal local finisher. No further modeling pass, Track A pin, merge, push, adoption or P-13 is part of this checkpoint.
+Preserve all four approved levels and their maps. Track A already plans to resolve the flap bones in W3-18a under P-12e-01. Reconcile the repository’s geometry check separately on main. After that decision, resume **P-12e · Persistent, High** on this branch. Check the [approved set](APPROVAL.json) and repeat the normal dry run. Only a genuine pass permits the local finisher. No additional modeling pass, pin, merge, push or P-13 is authorized by this record.
 
 ```powershell
 $p = 'prototypes/p12e_f5e_exterior_lods'
@@ -33,11 +35,11 @@ The [manifest](asset_manifest.toml) and all four GLBs share [20 approved maps](m
 - At 1920 × 1080, 60° horizontal FOV and 100% render scale, the inspection script selected among four imports using the manifest and the same parked bounds. All three changes occurred once each way on each import path. The minimum projected overlap across seven matched views was 99.12%, 98.87% and 96.33%. [Full measurements](evidence/inspection.json) include five-metre inspection and 50, 300 and 2,000 m views.
 - Both import paths returned 107 poses per level. The seven amber P-12c volumes are clearance gauges. Separate Blender sweeps found no contact in 7,668,245 selected part-pair tests. Actual stores, weapon release, a live loader, packaged performance and headset behavior remain untested.
 - B02 remains open. Native UE Interchange bound no external KTX2 maps. Decoded controls use identical geometry and approved top mips with Unreal-generated lower mips. All 251 stored mips were verified independently. Shared compressed texture payload is 324,709,568 bytes. Track A owns external binding, accounting, part resolution and individual markings under [P-12e-01](TRACK_A.md).
-- The [locked packet](review_packet.html) contains all four exact GLBs and one 768 × 432 editor frame. Its 20,823,809 bytes leave 147,711 under the 20 MiB limit. Full-size captures remain separate. Packet contents and the unmodified reference firewall passed independent checks after the finisher stopped at the flap check.
+- The [locked packet](review_packet.html) contains the correct files and fits the 20 MiB cap with 147,711 bytes spare. It stops on a folding gear brace before drawing the aircraft. [B02](TRACK_A.md#b02-and-runtime-limits) records the failure. The approval refers to the Blender and UE review set.
 
 ## LOD0 approval and history
 
-Max approved the [1986 IHQ single-seat F-5E LOD0 and maps](approved-lod0/APPROVAL.json) in `b2b672a728ce216ad6eb19f6eefb3e4e45b6eff5`. His explicit instruction to begin pass 3 superseded the earlier pause. The approval applies only to those 21 files. The [prior checkpoint](_renders/pass3/pre-install/CHECKPOINT.md), [frozen review](_renders/l0r7/panels60/verified/CHECKPOINT.md) and [sources](SOURCES.md) preserve the history.
+Max first approved [LOD0 and the maps](approved-lod0/APPROVAL.json) at `b2b672a728ce216ad6eb19f6eefb3e4e45b6eff5`. His instruction to begin pass 3 superseded the earlier pause. The [four-level approval](APPROVAL.json) extends that decision without changing the original record or its 21 files. The [prior checkpoint](_renders/pass3/pre-install/CHECKPOINT.md), [frozen review](_renders/l0r7/panels60/verified/CHECKPOINT.md) and [sources](SOURCES.md) preserve the history.
 
 | Approved identity or evidence | SHA-256 |
 | --- | --- |

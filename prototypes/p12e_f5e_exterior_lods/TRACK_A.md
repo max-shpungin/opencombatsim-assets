@@ -1,10 +1,10 @@
 # P-12e · Track A handoff
 
-**P-12e-01 is accepted.** Track A owns `exterior_markings` v1 and live part resolution in W3-18a and W5-1. See the replies in `../ocs-local/docs/TRACK_B_REPLIES.md`. This four-level candidate is for review. The adoption decision and `assets.lock` remain with Gemini.
+**Max approved the [four-level F-5E exterior](APPROVAL.json) on 26 December 2026 UTC.** P-12e-01 is accepted. Track A owns `exterior_markings` v1 and live part resolution in W3-18a and W5-1. See the replies in `../ocs-local/docs/TRACK_B_REPLIES.md`. The adoption decision and `assets.lock` remain with Gemini.
 
 ## P-12e-02 · OPEN · Required specification check with joint-driven parts
 
-**Affected slice and owner.** P-12e, pass 3 of 3. Track B needs a separate governance decision on main with Gemini confirming how the loader identifies joint-backed controls. No limit or part-name change is requested.
+**Affected slice and owner.** P-12e, pass 3 of 3. Gemini’s P-12e-01 reply already identifies the three gear and four flap parts as bone-driven on LOD0. The open issue concerns the separate repository specification check. No limit or part-name change is requested.
 
 **Observed.** The SDK passes. The unchanged [finisher](../../tools/proto/finish_task.py) exits 4 during `audit_spec_sheet_completeness` on Max’s exact approved primary `bcccc792e9e4`. Its geometry test follows only a node's mesh and children. The [pack](../../tools/proto/ref_specs/f5e_f2_exterior_stores/SPEC_SHEET.toml) requires `LeadingEdgeFlap_L`, `LeadingEdgeFlap_R`, `TrailingEdgeFlap_L` and `TrailingEdgeFlap_R`. Each is a leaf joint in skin 0, driving mesh 1 on `Batch_joint`. These are the only four errors. All node and slot indices below are zero-based.
 
@@ -17,7 +17,7 @@
 
 **Impact.** No completion receipt, dependent claim or adoption. Remeshing the approved primary changes its digest and requires a new decision from Max.
 
-**Decision requested.** Confirm rigid skin joints as a supported way to bind these parts. I recommend validating actual indexed, positive-weight surface area on a mesh using the matching skin, alongside the existing mesh and child cases. Preserve rejection of empty nodes, unused joints, unreferenced vertices, zero weights, degenerate triangles and invalid skin or index references. Keep the approved GLB, original pack, all thresholds and required names fixed. Handle this as a general contract decision outside this production branch. Re-run the full finisher after reconciliation.
+**Decision requested.** Reconcile the repository check with the joint-driven parts identified in P-12e-01. Verify indexed, positive-weight surface area on a mesh using the matching skin, alongside the existing mesh and child cases. Preserve rejection of empty nodes, unused joints, unreferenced vertices, zero weights, degenerate triangles and invalid skin or index references. Keep the approved files, original pack, thresholds and required names fixed. Handle this as a general contract decision on main outside this production branch. Re-run the full finisher after reconciliation.
 
 ## 1986 single-seat IHQ F-5E Tiger II, shark nose
 
@@ -69,6 +69,8 @@ The amber P-12c gauges cover all seven stations. Test actual stores, release pat
 These are occupied regions. The approved neutral fallback has no separate operator, tail number or serial geometry. The obsolete Aircraft 49 layout does not describe these bytes. Preserve these markings and the common weathered surfaces when adding the runtime identity layer. Track A will keep leading zeros, synchronize the serial on tail and placard, and verify two independently identified aircraft through switches and reload. Record the extra draws and texture cost before adoption.
 
 ## B02 and runtime limits
+
+- The locked HTML packet `cb0d8f27c325` passes size and payload checks but fails to display the aircraft. Replaying its transform function against each embedded GLB reproduced a read of missing `travel[1]` on `LowerSideBrace_L`. The brace uses a two-link solver. This stops initialization before the first draw. The Blender and UE review set is identified in [APPROVAL.json](APPROVAL.json). The packet and builder remain unchanged.
 
 - The stock 5.9 editor reported 80 unsupported KTX2 references across four native imports and bound zero maps. The SDK reports zero external texture dimensions and bytes. The decoded Interchange controls bind 20 / 20 / 20 / 8 textures, with sRGB colors, linear ORM and normal compression with green inversion for glTF +Y. UE regenerates its editor mips from the decoded top images.
 - Read the actual KTX2 headers. The 20 shared files total 324,719,632 bytes including their headers. All 251 BC mip levels total 324,709,568 bytes. Charge shared content once by digest. This is the complete block payload. Streamed residency and packaged size require Track A measurement.

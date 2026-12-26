@@ -1,0 +1,78 @@
+{
+  "task_id": "P-12e",
+  "branch": "proto/p-12e",
+  "asset": "1986 IHQ F-5E Tiger II single-seat exterior",
+  "pass_number": 3,
+  "decision": "approved",
+  "approved_by": "Max",
+  "recorded_utc": "2026-12-26T04:30:21+00:00",
+  "owner_reply": "approved",
+  "scope": "Visual approval of the reviewed F-5E exterior across LOD0 through LOD3 with the shared 20 maps and the transitions as presented.",
+  "limits": "The required repository check remains open under P-12e-02. This approval grants no waiver, runtime adoption, release, merge or pin change.",
+  "candidate_commit": "6e063f5ba59ffa70de0401178c60b7748c37bc3e",
+  "reviewed_freeze_sha256": "bcf6d63dce7d7e5fd8549e4a721d7a8e5019e3ee4993ae3211ffe4d00d8dfdd0",
+  "prior_lod0_approval": {
+    "path": "approved-lod0/APPROVAL.json",
+    "sha256": "91a31f6414039247dbd2e5e0cbebd3c1851e8a6aecb954206c16036b875accd4"
+  },
+  "lod_screen_sizes": [
+    1.0,
+    0.57,
+    0.205,
+    0.066
+  ],
+  "sha256": {
+    "f5e_exterior_lod0.glb": "bcccc792e9e4beb71995d1f67865e1993bc6da77beae174bf28d2688feb85343",
+    "f5e_exterior_lod1.glb": "01a2b63700a668f8cfd35678e4867b281e9ac1e85eba7bb556cdd32195db0c9f",
+    "f5e_exterior_lod2.glb": "83ee366313be12e4fe92dfa9b188301ed704e2c5e797a163aa796ba816bfa316",
+    "f5e_exterior_lod3.glb": "47f1c7bebaf9243d8b25308d0e0236254524a4fbbf1f7df6e0511a8f024c0213",
+    "maps/F5E_Cabin_Color.ktx2": "29689a91c649a8db22a9e35a2b30a51f343aaf472248385e43f7ae86c5b9fb17",
+    "maps/F5E_Cabin_Normal.ktx2": "6748aae580aa3f52212ab9e2065078f0f5842d5a6263eaebd985629298d42062",
+    "maps/F5E_Cabin_ORM.ktx2": "0e891e64c233182344986a78fd3116e8beb31382915bd48ccf1218ff884700a5",
+    "maps/F5E_Gear_Color.ktx2": "57dec7ec2fd24f347973f44576ac1aff5ef31953f02b3d4d16b3f1082b36d06e",
+    "maps/F5E_Gear_Normal.ktx2": "4466c7af6ddb39fe662d43d912f92606a3844a0dedbd182a80a96307db73dc53",
+    "maps/F5E_Gear_ORM.ktx2": "132189897dd1f9a645b8c22f294be7673551789a062227d5a74af10a4b80d0fd",
+    "maps/F5E_Lower_Color.ktx2": "e157ea34577b9d7def3fca844ddbcf35cd50640ab382c7aa31c8141172c45236",
+    "maps/F5E_Lower_Normal.ktx2": "5126528ec3b4f162f71db14514a1187fdf94aa2f0dde491e34d2b7fe6406fa5b",
+    "maps/F5E_Lower_ORM.ktx2": "c5117ac191f31a7349eea4b5a54ce06c5f9b38e02234c43c22f20afe1aac1d99",
+    "maps/F5E_Markings_Color.ktx2": "2d2733ec3f107253af9672d9dde80dd34bc0fa542920532c4791ef57707ba19f",
+    "maps/F5E_Optics_Color.ktx2": "8a5da08fd5e1a5ec1448e0bd3c74e374fa15ce9a9c917adbdab24b54cbad86c5",
+    "maps/F5E_Port_Color.ktx2": "c8ce8d532492484912ea840f71462c3c414ba0742c84b3d5dfb0c524089cd4e5",
+    "maps/F5E_Port_Normal.ktx2": "b60cb049cee842b018efc6a12c2701cf771b69bc2a65c62afd2fed301ecf76b5",
+    "maps/F5E_Port_ORM.ktx2": "56d174df479cf9b561a2f3bbc2940be3dde8c37c45e1f9fe1161aa035b6f424d",
+    "maps/F5E_Starboard_Color.ktx2": "7d1ce9cc9648ecf6e43beec7c98f1d2427fefbe115ed744678f73e0d12917e73",
+    "maps/F5E_Starboard_Normal.ktx2": "b93e2a40a2093602469fee78506a80d291850447c329bd460177c397fe1a93e7",
+    "maps/F5E_Starboard_ORM.ktx2": "bcf09838755e15287df401c1d8d77fd863213b24284986f95734c14ab599b831",
+    "maps/F5E_Upper_Color.ktx2": "af20ac4f62c065c426288f25decfa3f6be1684e90fc990ac13763a2fdcfcd087",
+    "maps/F5E_Upper_Normal.ktx2": "de8e0c7a49a17091d02b50cc3136d9f08f80f93fbbb0c1a6f6f85b38597342e9",
+    "maps/F5E_Upper_ORM.ktx2": "506d8948707f5fbcb64fcf45648f8d7b93ed2ea767cbb72561505f44614a63f2",
+    "asset_manifest.toml": "94e567a431536c9bf68cf79229160b0ee5f3299441ef34228e880b04890686c8"
+  },
+  "evidence_sha256": {
+    "evidence/inspection.json": "30f27fa354c7d457e6de3cb6a784774ad25f433fe406db8dd24a1e48c69e3c51",
+    "evidence/flaps.json": "3270ac526eb3ca0a913d8b6990361602405191d705ab8a500f9132a0daac39c3"
+  },
+  "presentation": {
+    "folder": "F-5E P-12e Review",
+    "description": "Self-contained animated Blender inspection, two UE editor replays and fourteen comparison images. Presentation copies are separate from the runtime files.",
+    "sha256": {
+      "F-5E - All four levels.blend": "17d449c0dc50a98375367c6e695050d804393f6000fa0a29bb7085daf136708f",
+      "01 - Transitions.mp4": "2c194d89f7ba4e32022804863087a2d44dbd637c47990c0d1e65b11e5d3e7d83",
+      "02 - Articulation.mp4": "ebe5ef9980178c6975f19faf2455416500c6753a6b189175a16eedb25b50930c",
+      "03 - Matched airframes.png": "b5fe2107eae4a41620ec87d490b1bbf8eb4dc51e0afc484d9b7fedf3e9a45dc6",
+      "04 - Changes at distance.png": "b1878731e4bbb67ec3f5f3389f349a06adf7f4227dc681fc2eccf8d55e374da1",
+      "05 - At display size.png": "b954a036c07146de5503cbc5cd045ea726870c18c68148f949e0bdd24608a1a2",
+      "06 - Clean and fitted.png": "65ee62ed09bde6c093cb7cae0cc7c8f88f150ab48e2fd33e92f638ad367e617f",
+      "07 - Five metres.png": "9dddb40f5bf7ed3c052bae031562c95234cb6350472e1ff4b5d55ed4dc8c109b",
+      "08 - Control travel.png": "bcd654eda91c979e617ae773e477cc69ef33a593e68c859f145c097153642f64",
+      "09 - Station clearance.png": "982df2f5ea487ab4e088a2a6c04b040a5b725291f95100de91ba656c156fd03b",
+      "10 - Wing and belly.png": "a737be1d64f9c8e1364f3050ffc687158cd243f6033668f4b46226a6a025f72e",
+      "11 - Nose and intake.png": "41acab779d3417c6f02c6c26f5eee4f5c94fd868fa2fdcd8aea77fcc877c2a5f",
+      "12 - Flaps LOD0.png": "b5ab8988f9c435d2f6814ad33c0b6dee579ebe13337f81ac681484dbcfcd9e35",
+      "13 - Flaps LOD1.png": "70ec625cc6db12d9fedc0d7b461c9fa6330b721aacb3204f885647a0b1bd8d07",
+      "14 - Flaps LOD2.png": "2a5785220cba42df30d716821cc856212176c516494c578a0613bace489ca1c3",
+      "15 - Flaps LOD3.png": "fb354f5871267f523095d91fc7ffc2b76ab051cf87f3abc832dfe9987da0391f",
+      "16 - Plan view.png": "7f6b0b6184cb96beb7a936f985bd4500a110c6a02697a1101b464a907bb98253"
+    }
+  }
+}
