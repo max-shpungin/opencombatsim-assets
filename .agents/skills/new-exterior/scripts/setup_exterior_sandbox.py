@@ -103,6 +103,41 @@ def lookup_catalog_context(assets_repo: Path, slug: str) -> dict:
     return result
 
 
+def discover_study_packs(assets_repo: Path, slug: str) -> list[dict]:
+    """Find any pre-staged clean-room study packs under reference_docs/visual_refs/ matching `slug`."""
+    tokens = [t for t in re.split(r"[-_]+", slug) if t]
+    vroot = assets_repo / "reference_docs" / "visual_refs"
+    found: list[dict] = []
+    if not vroot.is_dir():
+        return found
+
+    for kind, sub in (("owner_study", vroot / "owner_study"), ("official_pack", vroot / "packs")):
+        if not sub.is_dir():
+            continue
+        for child in sorted(sub.iterdir()):
+            if not child.is_dir():
+                continue
+            cname = child.name.lower().replace("-", "").replace("_", "")
+            if not all(tok.replace("-", "").replace("_", "") in cname for tok in tokens):
+                continue
+            views_dir = child / "views"
+            view_cnt = (
+                sum(1 for f in views_dir.iterdir() if f.is_file())
+                if views_dir.is_dir()
+                else sum(1 for f in child.iterdir() if f.is_file() and f.suffix.lower() in {".png", ".jpg", ".jpeg"})
+            )
+            found.append({
+                "kind": kind,
+                "pack_dir": str(child),
+                "rel_from_repo": f"reference_docs/visual_refs/{sub.name}/{child.name}",
+                "spec_sheet": str(child / "SPEC_SHEET.toml") if (child / "SPEC_SHEET.toml").is_file() else None,
+                "sources_md": str(child / "SOURCES.md") if (child / "SOURCES.md").is_file() else None,
+                "provenance_json": str(child / "PROVENANCE.json") if (child / "PROVENANCE.json").is_file() else None,
+                "view_count": view_cnt,
+            })
+    return found
+
+
 def ensure_junction(link_path: Path, target_path: Path) -> str:
     if link_path.exists():
         return "exists"
@@ -137,6 +172,7 @@ def main() -> int:
     owner_refs_rel = f"{task_rel}/_renders/owner_refs"
     core_repo = assets_repo.parent / "ocs-local"
     context = lookup_catalog_context(assets_repo, slug)
+    study_packs = discover_study_packs(assets_repo, slug)
 
     status = "dry_run"
     junction_status = "skipped"
@@ -182,6 +218,7 @@ def main() -> int:
         ],
         "cleanup_cmd": f"git -C \"{assets_repo}\" worktree remove --force \"{worktree_dir}\"",
         "ue5": ue5_info,
+        "study_packs": study_packs,
         "catalog_context": context,
     }
     print(json.dumps(payload, indent=2))

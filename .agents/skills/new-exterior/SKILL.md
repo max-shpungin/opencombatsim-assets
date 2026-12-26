@@ -12,7 +12,7 @@ Start any new aircraft or rotorcraft exterior cleanly by collecting missing para
 ## Step 1: Quiet Context Lookup (Before Asking Questions)
 
 Inspect the repository silently before prompting the user:
-1. If the user already named an aircraft (e.g., `$new-exterior mig 21` or `new exterior F-4E`), search `queue.toml` and `../ocs-local/data/catalogs/aircraft.toml` (when present) for matching platform specs (`platform_id`, `display_name`, `hardpoint_stations`, `seat_count`, `quality_tier`, `ref_packs`, `default_liveries`).
+1. If the user already named an aircraft (e.g., `$new-exterior mig 21` or `new exterior F-4E`), search `queue.toml`, `../ocs-local/data/catalogs/aircraft.toml` (when present), and `.gitignore`d `reference_docs/visual_refs/{packs,owner_study}/` for matching platform specs and any pre-built clean-room study pack (`SPEC_SHEET.toml`, `SOURCES.md`, `PROVENANCE.json`, `views/`).
 2. Check whether the current working directory is already on a `sandbox/*` branch or on `main`.
 
 ## Step 2: Interactive Parameter Wizard (One Batched Turn)
@@ -28,9 +28,9 @@ Ask **only** for parameters the user has not already supplied. Use `request_user
 3. **Workspace mode**:
    - `Isolated sandbox run (Recommended for off-queue tests)` — spins up or reuses a sibling git worktree on `sandbox/<slug>` off `main` with `reference_docs` linked, leaving `main` and any active queue branch untouched; skips `start_next_task.py` and `finish_task.py`.
    - `Production queue slice` — claims the matching `queue.toml` entry via `start_next_task.py` (only valid when all prerequisites are completed).
-4. **Finish & optional study photos**:
+4. **Finish & study references**:
    - `Neutral tactical finish + replaceable markings (Recommended)` vs `Specific squadron/historical finish`
-   - Let the user optionally supply a folder path of personal study photos/3-views or choose `Pause briefly after folder creation so I can drop photos into _renders/owner_refs/`.
+   - If a matching clean-room study pack already exists in `reference_docs/visual_refs/owner_study/<slug>_exterior/` (populated by `$gather-exterior-refs`), note its view count and use it automatically; otherwise offer to either build from local manuals/online study, run `$gather-exterior-refs` first, or pause after folder creation so the user can drop photos into `_renders/owner_refs/`.
 
 ## Step 3: Automated Workspace Setup
 

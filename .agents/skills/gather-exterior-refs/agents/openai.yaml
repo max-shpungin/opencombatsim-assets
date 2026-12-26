@@ -1,0 +1,7 @@
+interface:
+  display_name: "Gather Exterior Refs"
+  short_description: "Gather clean-room exterior reference packs for airframes"
+  default_prompt: "Use $gather-exterior-refs to research and build a clean-room reference folder for an aircraft exterior."
+
+policy:
+  allow_implicit_invocation: true
