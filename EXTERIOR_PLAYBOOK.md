@@ -20,7 +20,7 @@ Astra owns modeling methods, surfacing choices, and visual direction. This playb
 
 ### Pass 1 — Budget-Native Neutral Clay, Orthographic 3-Views & Kinematics
 - **Prove Proportions in Neutral Material Inside the Target `LOD0` Ceiling**:
-  - Validate silhouette, cross-section transitions, intake/exhaust depths, canopy-to-sill seating, and negative spaces in neutral gray clay **at or inside the `LOD0` triangle ceiling** (`<= 150k` `hero_airframe`, `<= 75k` `fleet_airframe` / `fleet_rotorcraft`) **before** painting `4K` panel seams, rivets, or wear.
+  - Validate silhouette, cross-section transitions, intake/exhaust depths, canopy-to-sill seating, and negative spaces in neutral gray clay **at or inside the `LOD0` triangle ceiling** (`<= 150k` across `hero_airframe`, `fleet_airframe`, and `fleet_rotorcraft` — remember budget is a ceiling, never a target; `fleet_*` retains strict `<= 30k / 6k / 900` `LOD1–LOD3`, `<= 30..3` prims, and `<= 6` materials) **before** painting `4K` panel seams, rivets, or wear.
   - Check **orthographic top, side, and front views** against manual 3-views alongside perspective photographs. Perspective photos alone can mask sweep errors, LEX break offsets, tip-rail overhang errors, and reversed intake-lip stagger until late review.
 - **Protect Circular Fittings & Edge Flows Directly (Avoid `4x` Master Quadric Collapse)**:
   - Author round navigation lamps, pitot/AoA probes, wheel rims, gun muzzles, and nozzle petals directly at target segment counts (or lock their perimeter rings). Never rely on unconstrained post-hoc quadric decimation from an oversized (`400k–600k` tri) master, which crushes circular fittings into jagged polygons and buries flush fasteners under chorded skin.

@@ -36,7 +36,7 @@ All non-hero exteriors omit *clickable `40 cm` cockpit interiors*, **never** clo
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | **1** | `hero_cockpit` | `<= 250k` (`1`-tier) | `<= 480` (`1`-seat) / `<= 800` (`2`-seat); `<= 64 / 96` static | `<= 24` | `4K/2K` `KTX2` (`BC7`/`BC5`); **1 shared emissive lamp/caution atlas** (`B01`); `OCS_CANOPY_GLASS` fore-to-aft airflow UVs. |
 | **2** | `hero_airframe` | `<= 150k / 45k / 15k / 4k` | `<= 55 / 8` | `<= 10` | `4K` mirrored weathered skin + `2K` decal cards (`KTX2`), decimated cockpit bay, `PilotSocket_*`, `ISM` store sockets. |
-| **3** | `fleet_airframe` / `fleet_rotorcraft` | `<= 75k` (`50–65k` fighters) / `18k / 5k / 900` | `<= 30 / 3` | `<= 6` | Shared family sub-kits + `KTX2`; tinted clear canopy + pilot/seat silhouette; `ocs_part` gear & `RotorBlurDisc`. |
+| **3** | `fleet_airframe` / `fleet_rotorcraft` | `<= 150k / 30k / 6k / 900` *(hero-grade `LOD0` ceiling; strict fleet `LOD1–LOD3`)* | `<= 30 / 3` | `<= 6` | Shared family sub-kits + `KTX2`; tinted clear canopy + pilot/seat silhouette; `ocs_part` gear & `RotorBlurDisc`. |
 | **4** | `fleet_ground` / `sam_iads` | `<= 25k` (`35k` TELs) / `6k / 1.8k / 350` | `<= 16 / 2` | `<= 4` | Shared NATO/Pact hulls/wheels/dishes (`KTX2`); `turret_az_el_rad` pivots + scorch/thermal custom-data states. |
 | **5** | `structure_military` | `<= 35k / 5k / 1.2k / 300` | `<= 12 / 2` | `<= 4` | Shared concrete/steel `4K` `KTX2` atlas; paired `Intact` + `Destroyed` meshes & animated `QRA` shelter doors. |
 | **6** | `structure_civilian_kit` | `<= 20k / 5k / 1.5k / 150` | `<= 8 / 2` | `<= 3` | Modular Central German VFR landmarks + `3` shared `4K` German roof/facade trim atlases. |

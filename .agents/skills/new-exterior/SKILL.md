@@ -22,9 +22,9 @@ Ask **only** for parameters the user has not already supplied. Use `request_user
 1. **Aircraft & exact variant/era** *(skip if already unambiguous from the user's message)*:
    - Offer the matching `aircraft.toml` / `queue.toml` variant first (e.g. `1986 MiG-21bis (Fishbed-N)`), plus an open choice for any custom variant or non-OCS aircraft.
 2. **Budget tier**:
-   - `fleet_airframe` *(Recommended for AI/fleet jets — `<= 75k / 18k / 5k / 900` tris, `<= 30..3` prims, `<= 6` mats)*
+   - `fleet_airframe` *(Recommended for AI/fleet jets — `<= 150k / 30k / 6k / 900` tris, `<= 30..3` prims, `<= 6` mats)*
    - `hero_airframe` *(`<= 150k / 45k / 15k / 4k` tris, `<= 55..8` prims, `<= 10` mats)*
-   - `fleet_rotorcraft` *(Helicopters — `<= 75k / 18k / 5k / 900` tris)*
+   - `fleet_rotorcraft` *(Helicopters — `<= 150k / 30k / 6k / 900` tris, `<= 30..3` prims, `<= 6` mats)*
 3. **Workspace mode**:
    - `Isolated sandbox run (Recommended for off-queue tests)` — spins up or reuses a sibling git worktree on `sandbox/<slug>` off `main` with `reference_docs` linked, leaving `main` and any active queue branch untouched; skips `start_next_task.py` and `finish_task.py`.
    - `Production queue slice` — claims the matching `queue.toml` entry via `start_next_task.py` (only valid when all prerequisites are completed).
