@@ -53,6 +53,10 @@ Use these ten checks alongside the performance limits in AGENTS. The review reco
 
 For exterior LOD assets also sample 50 m, 300 m and 2 km. Document FOV, resolution, projected size and camera pose so comparisons can be repeated. Use screen size to judge actual transitions. For families inspect a common-scale lineup plus the differences for every member.
 
+## Review packet delivery
+
+Save Max's review packets under `G:\My Drive\Game Stuff\OCS` in the matching aircraft and component folder, such as `F-5F Cockpit`. Link the delivered file in the handoff. For visual comparisons, use a compact side-by-side PDF named by aircraft and pass. Keep the technical checkpoint and required evidence in the task directory.
+
 ## Review packet camera controls
 
 Every 3D review packet, including sandbox and intermediate reviews, must show the F-5F two-seat camera guide in the viewport and use the same bindings. Use the [shared packet builder](tools/asset_review/build_review_packet.py). Before handoff, check that the guide is visible and the camera responds in the 3D view.
