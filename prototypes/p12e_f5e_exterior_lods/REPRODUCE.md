@@ -1,6 +1,6 @@
 # Reproduce the four F-5E exterior levels
 
-Run these commands from the root of the assets checkout on the P-12e pass 3 checkpoint on Windows. Stop on any error. [Max’s approved GLB and maps](approved-lod0/APPROVAL.json) are the only source of aircraft geometry and material images. The task root holds the candidate. [P-12e-02](TRACK_A.md) blocks a receipt. Builds and fresh editor runs stay under `_renders/pass3`. The initial [production instructions](LOD_PRODUCTION.md) describe the state before pass 3.
+Run these commands from the root of the assets checkout on the P-12e pass 3 branch on Windows. Stop on any error. [Max’s approved GLB and maps](approved-lod0/APPROVAL.json) are the only source of aircraft geometry and material images. The task root holds the candidate. Use [the separate validation checkout](#repository-validation) for P-12e-02. Builds and fresh editor runs stay under `_renders/pass3`. The initial [production instructions](LOD_PRODUCTION.md) describe the state before pass 3.
 
 ## Dependencies
 
@@ -61,7 +61,27 @@ python -B "$p/lods/flaps.py"
 
 [flaps.py](lods/flaps.py) follows the primitive indices, skin joint slots and normalized vertex weights independently of part metadata. It measures each nondegenerate panel’s maximum movement about the stored hinge using the inverse bind matrix. The UE test fixes all other controls at inspection time 22 s, records both sides of both edges at 1920 × 1080 and 42° HFOV, and commands neutral, full travel and reset. Each camera stays fixed for its three samples. Every angle comes from UE bone readback. The frame count of pixels with any RGB channel change above 15 compares deployment and reset to neutral. Minor raster variation remains after reset.
 
-The [retained diagnostic](evidence/flaps.json) includes hashes for every image and the four direct GLBs. Contact sheets are in `$w/review/Flaps-LOD*.png`. It documents why the approved GLB fails the repository’s mesh-or-child check. The ordinary dry run remains the completion test.
+The [retained diagnostic](evidence/flaps.json) includes hashes for every image and the four direct GLBs. Contact sheets are in `$w/review/Flaps-LOD*.png`. It documents why the original mesh-or-child check missed the joint-driven panels.
+
+## Repository validation
+
+The approval checkpoint `fbc4266` predates [P-12e-02](TRACK_A.md). Keep the approved task checkout on `proto/p-12e`. Run the standard finisher from a separate checkout of local `main` at `f097e517e15d4bab28248b528a97084cfc51b6c2`. The `--repo` option points all task, queue, SDK and evidence checks at the production checkout. The original check there reproduces the four false negatives. No branch merge is needed.
+
+```powershell
+python -B "$p/lods/approved.py" --check "$p"
+if ($LASTEXITCODE) { throw 'Check the approval record and installed bytes' }
+$rules = Join-Path ([IO.Path]::GetTempPath()) ("ocs-validation-" + [guid]::NewGuid().ToString('N'))
+git worktree add --detach "$rules" f097e517e15d4bab28248b528a97084cfc51b6c2
+if ($LASTEXITCODE) { throw 'Check the separate validation revision' }
+try {
+    python -B "$rules/tools/proto/finish_task.py" --repo . --id P-12e --summary "Verify the approved four-level exterior and its UE editor evidence" --dry-run
+    if ($LASTEXITCODE) { throw 'Inspect the validation errors' }
+} finally {
+    git worktree remove "$rules"
+}
+```
+
+Use the dry run for replay. The [local receipt](RECEIPT.json) records the original completion run, its SDK results and the exact checker revision in the owner notes.
 
 ## Handoff media and packet
 

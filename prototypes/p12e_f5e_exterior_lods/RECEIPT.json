@@ -1,0 +1,3030 @@
+{
+  "schema_version": 2,
+  "production_review": {
+    "task_id": "P-12e",
+    "passes": 3,
+    "decision": "accepted",
+    "scope": "UE 5.9 editor art and integration review of the 1986 IHQ F-5E exterior, four separate levels and seven clearance gauges under interchange_python_only. Max approved the four-level exterior and its 20 shared maps. Track A decides runtime adoption.",
+    "independent_review": "Two fresh read-only visual reviews of freeze 1e847ed95d15 and focused retests on bcf6d63dce7d. Shape reviewer used pack 06/08/13 and the approved aircraft sheet against quarter0, walk_lip, lineup, match1_slot/rake, match2_side, match3_side and gate1_in. The enlarged plan exposed the missing LOD3 rail tongue and the profile showed a short-looking LOD2 probe. The corrected lineup, adapter_R_0/3, adapter_L_3, verify_plan_2/3, match2_side_1/2, verify_probe_1/2 and splitter_0/1 resolved both. The grille loses some contrast. The lower/aft reviewer used pack 12, owner_01 and the approved seams against walk_gear/aft/join/wells, brake301, splitL1, match1_fit/brake, match2_split, match3_fit and gate2_out. Less hub, bay and hinge detail is visible. verify_bay_0/1, verify_rear_1/2 and adapter_L_1/2/3 confirmed stance, two separate nozzle mouths and both attached rails at the intended sizes. Both passed the corrected editor scope.",
+    "integration_review": "Separate read-only hero integration review checked all four GLBs, packet payloads, archive and installed maps, 251 mips, inverse binds, weights, signed stops and reset, comparison camera selection, all 44 clearance records, original native and decoded frame hashes and sample transition views. The reviewer confirmed the corrected station sections, probe-only Fittings change, revised lineup, joint resolution and restored numerical test inputs on freeze bcf6d63dce7d. Passed for editor integration. The LOD3 tongue overlaps the open wing envelope by 2 mm and is clear of the skins. Only the first three levels have physical wing seating. Component-only lookups would lose every reduced-level part key. External KTX2 loading and accounting remain with Track A. A focused retest independently decoded direct joint weights on each indexed corner. Per side, the leading flap has 740/302/116/28 nondegenerate faces and the trailing flap has 696/286/112/26. The reviewer checked the three states each of le_L_0, te_R_0, le_R_3 and te_L_3. The geometry moves and returns to rest. The forced LOD3 close views show coarse hinge gaps. The original specification audit missed all four joint-driven panels on LOD0. A separate P-12e-02 integration retest verified the approved primary against the corrected checker, including mixed primitive order, bind matrix counts and invalid transforms. Interactive and static checks retained their scope.",
+    "ue_method": "REPRODUCE.md and evidence/inspection.json record the signed cameras and measurements. UE 5.9.0-61469031 OCSParity offscreen D3D12, Windows 11, Ryzen 7 9800X3D and RTX 5090. Imported the installed GLBs directly and ran a separate geometry-identical decoded-map control. The editor drove visible components, named bones and three tire morphs. At 1920 \u00d7 1080, 60\u00b0 HFOV and 100% render scale, the inspection script used the parked LOD0 sphere and manifest cutoffs to select among the four imports. Each main run includes 21 matched pairs, six continuous 48-sample sweeps, two lineups, 13 five-metre targets, six range views and 107 readback poses per level. A further 18 retest stills and 864 motion frames use the verified portable sample data. A separate native run at 42\u00b0 horizontal FOV keeps other controls fixed for 48 flap frames. The retained le_ and te_ images and native_loaded1.png use native import. The other evidence PNGs use decoded maps.",
+    "limitations": "Editor only. No packaged selector, streaming, physical VR, measured frame rate or live simulation binding. Amber geometry is P-12c clearance equipment. Real stores and release paths require separate tests. The 20 shared map identifiers are present in every file. Stock native import bound zero. Decoded controls bound 20/20/20/8 and used UE-generated mips. The packet contains all four GLBs and a 768 \u00d7 432 capture. The locked browser packet stops at the first two-link gear brace before drawing the model. Max's approval covers the Blender and UE review set. Lower levels deliberately simplify cockpit internals, fasteners, tire hubs, undercarriage and aft highlights. LOD3 uses open wing skins and visually nested adapter tongues. Its silhouette is judged at the distance switch.",
+    "checks": {
+      "dimensions": "All four parked envelopes measure 14.4526 \u00d7 8.128 \u00d7 4.064 m. The GLB rest hierarchy, pilot socket, eye and all seven suspension frames match the approved master. Actual UE marker offsets and imported static section bounds agree after axis conversion and metres-to-centimetres scaling.",
+      "silhouette": "The tapered probe, chined radome, single canopy, recessed intake, LEX, waist, sweep, tip rails and both engine exits remain identifiable. The enlarged overhead plan found a missing rail connection. The corrected plan and direct adapter views show both sides joined. The 128 m probe retest reaches the same profile pixel on both levels.",
+      "construction": "The parked orbit shows the thin intake leading rim and separate splitter, panel junctions, fairing transitions, open wells and paired aft receivers. Narrow sleeves retain moving rods. At full magnification the last level has more angular rail ends and a simpler opening around each intake. The 398 m views keep the exterior outline.",
+      "completeness": "All four levels retain all 384 nodes, 366 named geometry parts, 14 P-06 keys plus both gun deflectors, six gear doors, auxiliary leaves, 64 nozzle feathers, three tires, one pilot socket, the design eye and seven numbered stations. Functional markings only. The seven test volumes are external.",
+      "motion": "Each level passed 107 UE states per import path covering 103 signed channels and three morphs. Nose 94\u00b0, mains \u2212107\u00b0/+107\u00b0, stabilators \u221217\u00b0 to +5\u00b0 with fixed parent, both ailerons, flaps, rudder, deflectors, canopy, nozzles and six doors return to rest. The loaded brake stop is 30\u00b0 and clean stop 45\u00b0. Blender sampled 79,300 states across 7,668,245 selected part pairs without a contact. The separate flap retest measured \u221224\u00b0 leading and +20\u00b0 trailing, with both sides back at 0\u00b0.",
+      "materials": "The daylight and fill views separate gray painted metal, dark rims and tires, reflective clear canopy, metallic nozzle lips and recessed intakes. Decoded import verifies sRGB base colors, linear ORM and normal-map compression with green inversion. Port red, starboard green and fin red are sampled directly from the actual face UVs. The editor supplies no scripted replacement colors.",
+      "texture": "All twenty KTX2 maps are byte-identical to the approval. Eight UV regions of the 2K functional decal geometry remain distinct. No zero geometric or UV area survives. The upper, lower, side, gear and cabin sheets have complete BC chains. 324,719,632 container bytes and 324,709,568 block bytes are each charged once for all four levels.",
+      "authenticity": "The neutral single-seat IHQ fit uses the short probe, enlarged LEX and receiver fairings in the approved configuration. Assigned sources and service context are in SOURCES.md. Functional rescue and ejection markings retain handedness. Individual identity and fleet-wide electronics applicability are outside this example.",
+      "transitions": "Every threshold changed levels once per direction in both runs. At 46.11/128.22/398.25 m, minimum airframe footprint intersection over union across seven matched angles was 99.12/98.87/96.33 percent. The strongest visible losses are hub and grille detail close to the first change and canopy and fin highlights at the last. No disruptive shading, station, decal or control jump was observed. 50/300/2,000 m broadside samples span about 482/80/12 pixels.",
+      "presentation": "The correctly ordered overhead lineup shows LOD0/1 above LOD2/3. Clean and fitted views, mid-cycle doors, 5 m orbit, signed mechanism playback and threshold sweeps are reproducible. Eleven original editor PNGs and four further native flap captures are retained. The larger local plate and video set has labeled crops, forced levels and decoded-map controls."
+    },
+    "members": {
+      "F-5E": {
+        "manifests": [
+          "asset_manifest.toml"
+        ],
+        "observation": "One 1986 IHQ single-seater. The physical nose, canopy, inlet, belly and gear are visible in the close orbit. The overhead lineup and both directions of each threshold verify the same aircraft in the four runtime files."
+      }
+    },
+    "findings": [
+      {
+        "observation": "The first reduction freeze showed daylight at the LOD3 rail roots. The LOD1/2 tongues had collapsed too thin, and the LOD2 probe lost four apparent pixels against the ground.",
+        "status": "accepted",
+        "evidence": "Both rail shoulders are protected. The outer adapter overlaps the rail by 15 mm, with 2 mm behind the wing outline. Direct wing seating is limited to LOD0\u20132. The LOD3 case nests between open skins. The side retest and right and left plan views passed. See evidence/lineup.png and evidence/inspection.json."
+      },
+      {
+        "observation": "The SDK warns about triangle headroom at LOD0, LOD2 and LOD3.",
+        "status": "accepted",
+        "evidence": "149,982, 14,485 and 3,986 triangles remain under 150,000, 15,000 and 4,000. Retain the signed master, probe and adapter fits. LOD1 uses 39,038 of 45,000. Actual UE sections are 54/18/15/8."
+      },
+      {
+        "observation": "The packet has 147,711 bytes of headroom.",
+        "status": "accepted",
+        "evidence": "The unmodified builder emitted 20,823,809 bytes including the four matching runtime payloads and the original 347,698-byte evidence/ue5.png. Full-size evidence is separate."
+      },
+      {
+        "observation": "P-12e-02 concerned four flaps whose geometry belongs to a shared mesh and moves through joints. The original specification check reported them as empty.",
+        "status": "accepted",
+        "evidence": "The Track B checker at f097e517e15d4bab28248b528a97084cfc51b6c2 traces indexed, rigidly weighted triangles for articulated parts. It passed the full primary specification and found all four flaps at each level. Each of 16 isolated in-memory removals lost credit for exactly the affected flap. See evidence/flaps.json for measured area, UE travel and reset."
+      },
+      {
+        "observation": "B02 remains open for native map binding and SDK external texture accounting.",
+        "status": "deferred",
+        "required": false,
+        "impact": "Direct Interchange logged 80 unsupported references. SDK external dimension and memory fields are zero. Native material performance and streaming are unverified.",
+        "owner": "Gemini, Track A",
+        "next_action": "Verify native BC7/BC5 loading, +Y conversion, shared residency and SDK accounting with the final digests in W3-18a and W5-1."
+      },
+      {
+        "observation": "The accepted P-12e-01 runtime interface needs per-level resolution, live store attachment and persistent identity.",
+        "status": "deferred",
+        "required": false,
+        "impact": "Component metadata exposes only nine tagged parts on LOD0 and none on the reductions. The editor harness resolved all sixteen through raw metadata and named transforms. ISM placement of actual weapons and individual identities remain untested.",
+        "owner": "Track A with Track B visual retest",
+        "next_action": "Resolve components and bones from each GLB, replay a loaded handoff with live commands, then test distinct identities and serials through level changes and reload as described in TRACK_A.md."
+      }
+    ],
+    "reviewed_freeze": "bcf6d63dce7d7e5fd8549e4a721d7a8e5019e3ee4993ae3211ffe4d00d8dfdd0",
+    "ue_captures": [
+      "evidence/native_loaded1.png",
+      "evidence/ue5.png",
+      "evidence/lineup.png",
+      "evidence/walk_lip.png",
+      "evidence/walk_gear.png",
+      "evidence/match1_slot_0.png",
+      "evidence/match1_slot_1.png",
+      "evidence/gate2_out_23.png",
+      "evidence/gate2_out_24.png",
+      "evidence/gate3_in_23.png",
+      "evidence/gate3_in_24.png",
+      "evidence/le_L_0_rest.png",
+      "evidence/le_L_0_down.png",
+      "evidence/te_R_0_rest.png",
+      "evidence/te_R_0_down.png"
+    ],
+    "sha256": {
+      "APPROVAL.json": "2b5e1cddaa66ceba39d5b0286251b3e59567db17206911b9d2140393bec058a6",
+      "f5e_exterior_lod0.glb": "bcccc792e9e4beb71995d1f67865e1993bc6da77beae174bf28d2688feb85343",
+      "maps/F5E_Cabin_Color.ktx2": "29689a91c649a8db22a9e35a2b30a51f343aaf472248385e43f7ae86c5b9fb17",
+      "maps/F5E_Cabin_Normal.ktx2": "6748aae580aa3f52212ab9e2065078f0f5842d5a6263eaebd985629298d42062",
+      "maps/F5E_Cabin_ORM.ktx2": "0e891e64c233182344986a78fd3116e8beb31382915bd48ccf1218ff884700a5",
+      "maps/F5E_Gear_Color.ktx2": "57dec7ec2fd24f347973f44576ac1aff5ef31953f02b3d4d16b3f1082b36d06e",
+      "maps/F5E_Gear_Normal.ktx2": "4466c7af6ddb39fe662d43d912f92606a3844a0dedbd182a80a96307db73dc53",
+      "maps/F5E_Gear_ORM.ktx2": "132189897dd1f9a645b8c22f294be7673551789a062227d5a74af10a4b80d0fd",
+      "maps/F5E_Lower_Color.ktx2": "e157ea34577b9d7def3fca844ddbcf35cd50640ab382c7aa31c8141172c45236",
+      "maps/F5E_Lower_Normal.ktx2": "5126528ec3b4f162f71db14514a1187fdf94aa2f0dde491e34d2b7fe6406fa5b",
+      "maps/F5E_Lower_ORM.ktx2": "c5117ac191f31a7349eea4b5a54ce06c5f9b38e02234c43c22f20afe1aac1d99",
+      "maps/F5E_Markings_Color.ktx2": "2d2733ec3f107253af9672d9dde80dd34bc0fa542920532c4791ef57707ba19f",
+      "maps/F5E_Optics_Color.ktx2": "8a5da08fd5e1a5ec1448e0bd3c74e374fa15ce9a9c917adbdab24b54cbad86c5",
+      "maps/F5E_Port_Color.ktx2": "c8ce8d532492484912ea840f71462c3c414ba0742c84b3d5dfb0c524089cd4e5",
+      "maps/F5E_Port_Normal.ktx2": "b60cb049cee842b018efc6a12c2701cf771b69bc2a65c62afd2fed301ecf76b5",
+      "maps/F5E_Port_ORM.ktx2": "56d174df479cf9b561a2f3bbc2940be3dde8c37c45e1f9fe1161aa035b6f424d",
+      "maps/F5E_Starboard_Color.ktx2": "7d1ce9cc9648ecf6e43beec7c98f1d2427fefbe115ed744678f73e0d12917e73",
+      "maps/F5E_Starboard_Normal.ktx2": "b93e2a40a2093602469fee78506a80d291850447c329bd460177c397fe1a93e7",
+      "maps/F5E_Starboard_ORM.ktx2": "bcf09838755e15287df401c1d8d77fd863213b24284986f95734c14ab599b831",
+      "maps/F5E_Upper_Color.ktx2": "af20ac4f62c065c426288f25decfa3f6be1684e90fc990ac13763a2fdcfcd087",
+      "maps/F5E_Upper_Normal.ktx2": "de8e0c7a49a17091d02b50cc3136d9f08f80f93fbbb0c1a6f6f85b38597342e9",
+      "maps/F5E_Upper_ORM.ktx2": "506d8948707f5fbcb64fcf45648f8d7b93ed2ea767cbb72561505f44614a63f2",
+      "approved-lod0/f5e_exterior_lod0.glb": "bcccc792e9e4beb71995d1f67865e1993bc6da77beae174bf28d2688feb85343",
+      "approved-lod0/maps/F5E_Cabin_Color.ktx2": "29689a91c649a8db22a9e35a2b30a51f343aaf472248385e43f7ae86c5b9fb17",
+      "approved-lod0/maps/F5E_Cabin_Normal.ktx2": "6748aae580aa3f52212ab9e2065078f0f5842d5a6263eaebd985629298d42062",
+      "approved-lod0/maps/F5E_Cabin_ORM.ktx2": "0e891e64c233182344986a78fd3116e8beb31382915bd48ccf1218ff884700a5",
+      "approved-lod0/maps/F5E_Gear_Color.ktx2": "57dec7ec2fd24f347973f44576ac1aff5ef31953f02b3d4d16b3f1082b36d06e",
+      "approved-lod0/maps/F5E_Gear_Normal.ktx2": "4466c7af6ddb39fe662d43d912f92606a3844a0dedbd182a80a96307db73dc53",
+      "approved-lod0/maps/F5E_Gear_ORM.ktx2": "132189897dd1f9a645b8c22f294be7673551789a062227d5a74af10a4b80d0fd",
+      "approved-lod0/maps/F5E_Lower_Color.ktx2": "e157ea34577b9d7def3fca844ddbcf35cd50640ab382c7aa31c8141172c45236",
+      "approved-lod0/maps/F5E_Lower_Normal.ktx2": "5126528ec3b4f162f71db14514a1187fdf94aa2f0dde491e34d2b7fe6406fa5b",
+      "approved-lod0/maps/F5E_Lower_ORM.ktx2": "c5117ac191f31a7349eea4b5a54ce06c5f9b38e02234c43c22f20afe1aac1d99",
+      "approved-lod0/maps/F5E_Markings_Color.ktx2": "2d2733ec3f107253af9672d9dde80dd34bc0fa542920532c4791ef57707ba19f",
+      "approved-lod0/maps/F5E_Optics_Color.ktx2": "8a5da08fd5e1a5ec1448e0bd3c74e374fa15ce9a9c917adbdab24b54cbad86c5",
+      "approved-lod0/maps/F5E_Port_Color.ktx2": "c8ce8d532492484912ea840f71462c3c414ba0742c84b3d5dfb0c524089cd4e5",
+      "approved-lod0/maps/F5E_Port_Normal.ktx2": "b60cb049cee842b018efc6a12c2701cf771b69bc2a65c62afd2fed301ecf76b5",
+      "approved-lod0/maps/F5E_Port_ORM.ktx2": "56d174df479cf9b561a2f3bbc2940be3dde8c37c45e1f9fe1161aa035b6f424d",
+      "approved-lod0/maps/F5E_Starboard_Color.ktx2": "7d1ce9cc9648ecf6e43beec7c98f1d2427fefbe115ed744678f73e0d12917e73",
+      "approved-lod0/maps/F5E_Starboard_Normal.ktx2": "b93e2a40a2093602469fee78506a80d291850447c329bd460177c397fe1a93e7",
+      "approved-lod0/maps/F5E_Starboard_ORM.ktx2": "bcf09838755e15287df401c1d8d77fd863213b24284986f95734c14ab599b831",
+      "approved-lod0/maps/F5E_Upper_Color.ktx2": "af20ac4f62c065c426288f25decfa3f6be1684e90fc990ac13763a2fdcfcd087",
+      "approved-lod0/maps/F5E_Upper_Normal.ktx2": "de8e0c7a49a17091d02b50cc3136d9f08f80f93fbbb0c1a6f6f85b38597342e9",
+      "approved-lod0/maps/F5E_Upper_ORM.ktx2": "506d8948707f5fbcb64fcf45648f8d7b93ed2ea767cbb72561505f44614a63f2",
+      "asset_manifest.toml": "94e567a431536c9bf68cf79229160b0ee5f3299441ef34228e880b04890686c8",
+      "approved-lod0/APPROVAL.json": "91a31f6414039247dbd2e5e0cbebd3c1851e8a6aecb954206c16036b875accd4",
+      "f5e_exterior_lod1.glb": "01a2b63700a668f8cfd35678e4867b281e9ac1e85eba7bb556cdd32195db0c9f",
+      "f5e_exterior_lod2.glb": "83ee366313be12e4fe92dfa9b188301ed704e2c5e797a163aa796ba816bfa316",
+      "f5e_exterior_lod3.glb": "47f1c7bebaf9243d8b25308d0e0236254524a4fbbf1f7df6e0511a8f024c0213",
+      "evidence/native_loaded1.png": "a2e77d138c8dab8c446b39f04319db28a4915c8f96c573ddeb55c83bd4609b79",
+      "evidence/ue5.png": "7fb011eda1102a88f1e88ca42e98c0b1df3af3965aa02935b3f85aa2a4c84ab0",
+      "evidence/lineup.png": "7f6b0b6184cb96beb7a936f985bd4500a110c6a02697a1101b464a907bb98253",
+      "evidence/walk_lip.png": "aac334fa500f153d3964c5023dbab3d1ebfd26974cd2097b797019ccd5d8f4ed",
+      "evidence/walk_gear.png": "484dbc270ab3cf5a3d2ba14baf80a78554e47ef09e8c03317e92a2bbf3f8375d",
+      "evidence/match1_slot_0.png": "0dd0d8aee2343cd33a337066a07675e0b8bbfbeb369909d81c67ba1089cedf38",
+      "evidence/match1_slot_1.png": "91ee51d774065723ab283b4044d49d2fa079d71b7ca4b1b7cefedd863aee448a",
+      "evidence/gate2_out_23.png": "5768eabe4e99c84868d32bf73ff976d44ee51f250be61a026fc8c475d15c35ac",
+      "evidence/gate2_out_24.png": "83116bcab3ccb71f5fa791edfb9afd2eee6d497db6b933c9f90e00a1408cfcd6",
+      "evidence/gate3_in_23.png": "4bfe889895c0d8c0906d3a55069dcf4f2ff9bf3fc6d85a276a4f87fc85a8f6a6",
+      "evidence/gate3_in_24.png": "bf984338ec0d6c4e198b9edf2cab89c5e78af6b742fcf5334760c7f51e155908",
+      "evidence/flaps.json": "3270ac526eb3ca0a913d8b6990361602405191d705ab8a500f9132a0daac39c3",
+      "evidence/le_L_0_rest.png": "c61ada340924936546eda8d66b95e56f011a02909b1aacbeb47b22e7fd5ced9b",
+      "evidence/le_L_0_down.png": "1a042f0e83e6b87a4c778ae64102425c83f6889eb3ed49dd3c8c0e88d6f16b7c",
+      "evidence/te_R_0_rest.png": "efe5d9e53ba0172b05e2225b7da60986f07b64b8fecad3b06d4f1729f46d0068",
+      "evidence/te_R_0_down.png": "4cd3b6b23e48bf98a4afbf20a1d1607320b532f450fa27c437561343a929835c",
+      "lods/inspection.json.gz": "1cb20fe984668be493d44907aa1e967e36a1df70217962d560260a78c49ddc88",
+      "review_packet.html": "cb0d8f27c3252e3fb669ed51284ad63aeb91afa201ba00df9e7888ce64bbbeff",
+      "evidence/inspection.json": "30f27fa354c7d457e6de3cb6a784774ad25f433fe406db8dd24a1e48c69e3c51"
+    }
+  },
+  "delivery_stage": "candidate",
+  "task_id": "P-12e",
+  "title": "F-5E Tiger II Single-Seat Hero Exterior (LOD0..3)",
+  "asset_class": "airframe",
+  "branch": "proto/p-12e",
+  "base_main_sha": "e0e683485c31dcc3fd0feaa2e00153ac2783b119",
+  "completed_utc": "2026-12-26T04:47:08+00:00",
+  "status": "completed",
+  "manifest_validated": true,
+  "review_packet_path": "prototypes/p12e_f5e_exterior_lods/review_packet.html",
+  "review_packet_bytes": 20823809,
+  "summary": "Max approved the four F-5E exterior levels. LOD1 through LOD3 use 39,038, 14,485 and 3,986 triangles. The original LOD0 and all 20 maps are byte-identical. UE 5.9 editor checks covered articulation, seven station clearance gauges and all three transitions in both directions.",
+  "owner_notes": "P-12e-02 resolved by the separate Track B checker at f097e517e15d4bab28248b528a97084cfc51b6c2. The HTML packet fits the size limit but stalls on a landing gear brace. Use the approved Blender and UE review files. B02 remains open for native KTX2 loading and accounting. Actual stores, release, packaged performance and headset use remain unverified. No runtime adoption.",
+  "validator_summary": {
+    "asset_manifest.toml": {
+      "asset_id": "f5e_exterior",
+      "asset_class": "airframe",
+      "quality_tier": "hero_airframe",
+      "display_name": "F-5E Tiger II / 1986 IHQ / Shark Nose",
+      "primary_file": "f5e_exterior_lod0.glb",
+      "file_bytes": 11811448,
+      "copyright_ok": true,
+      "gltf": {
+        "displays": {},
+        "controls": {
+          "ext_ailerons_lr": {
+            "node_name": "Aileron_L",
+            "control_id": "ext_ailerons_lr",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 60.0,
+            "detents": null
+          },
+          "ext_ailerons_lr_right": {
+            "node_name": "Aileron_R",
+            "control_id": "ext_ailerons_lr_right",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 60.0,
+            "detents": null
+          },
+          "ext_all_movable_stabilators_lr": {
+            "node_name": "Stabilator_L",
+            "control_id": "ext_all_movable_stabilators_lr",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 22.0,
+            "detents": null
+          },
+          "ext_all_movable_stabilators_lr_right": {
+            "node_name": "Stabilator_R",
+            "control_id": "ext_all_movable_stabilators_lr_right",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 22.0,
+            "detents": null
+          },
+          "ext_leading_edge_flaps_lr": {
+            "node_name": "LeadingEdgeFlap_L",
+            "control_id": "ext_leading_edge_flaps_lr",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 24.0,
+            "detents": null
+          },
+          "ext_leading_edge_flaps_lr_right": {
+            "node_name": "LeadingEdgeFlap_R",
+            "control_id": "ext_leading_edge_flaps_lr_right",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 24.0,
+            "detents": null
+          },
+          "ext_main_gear_l": {
+            "node_name": "LandingGear_Main_L",
+            "control_id": "ext_main_gear_l",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "z",
+            "range_deg": 107.0,
+            "detents": null
+          },
+          "ext_main_gear_r": {
+            "node_name": "LandingGear_Main_R",
+            "control_id": "ext_main_gear_r",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "z",
+            "range_deg": 107.0,
+            "detents": null
+          },
+          "ext_rudder": {
+            "node_name": "Rudder",
+            "control_id": "ext_rudder",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "y",
+            "range_deg": 60.0,
+            "detents": null
+          },
+          "ext_seven_hardpoint_stations": {
+            "node_name": "Station_Tip_L",
+            "control_id": "ext_seven_hardpoint_stations",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 0.0,
+            "detents": null
+          },
+          "ext_speedbrake_l": {
+            "node_name": "SpeedBrake_L",
+            "control_id": "ext_speedbrake_l",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 45.0,
+            "detents": null
+          },
+          "ext_speedbrake_r": {
+            "node_name": "SpeedBrake_R",
+            "control_id": "ext_speedbrake_r",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 45.0,
+            "detents": null
+          },
+          "ext_trailing_edge_flaps_lr": {
+            "node_name": "TrailingEdgeFlap_L",
+            "control_id": "ext_trailing_edge_flaps_lr",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 20.0,
+            "detents": null
+          },
+          "ext_trailing_edge_flaps_lr_right": {
+            "node_name": "TrailingEdgeFlap_R",
+            "control_id": "ext_trailing_edge_flaps_lr_right",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 20.0,
+            "detents": null
+          },
+          "ext_tricycle_gear_and_speedbrakes": {
+            "node_name": "LandingGear_Nose",
+            "control_id": "ext_tricycle_gear_and_speedbrakes",
+            "control_kind": "axis_lever",
+            "seat_id": 0,
+            "axis": "x",
+            "range_deg": 94.0,
+            "detents": null
+          }
+        },
+        "parts": [
+          {
+            "name": "Canopy",
+            "translation": [
+              0.0,
+              1.96,
+              -1.3905001
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 4158
+          },
+          {
+            "name": "Canopy",
+            "translation": [
+              0.0,
+              1.96,
+              -1.3905001
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lens",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 1,
+            "triangle_count": 260
+          },
+          {
+            "name": "Canopy",
+            "translation": [
+              0.0,
+              1.96,
+              -1.3905001
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              0.095,
+              0.204,
+              0.231,
+              0.196
+            ],
+            "material_name": "OCS_CANOPY_GLASS",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 2,
+            "triangle_count": 1364
+          },
+          {
+            "name": "Canopy",
+            "translation": [
+              0.0,
+              1.96,
+              -1.3905001
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Reflectors",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 3,
+            "triangle_count": 128
+          },
+          {
+            "name": "Chute_Link",
+            "translation": [
+              0.0,
+              2.008,
+              6.3985
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 32
+          },
+          {
+            "name": "GunGasDeflector_L",
+            "translation": [
+              -0.3148,
+              1.4724234,
+              -4.9745
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Port",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 362
+          },
+          {
+            "name": "GunGasDeflector_L",
+            "translation": [
+              -0.3148,
+              1.4724234,
+              -4.9745
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 1,
+            "triangle_count": 449
+          },
+          {
+            "name": "GunGasDeflector_L",
+            "translation": [
+              -0.3148,
+              1.4724234,
+              -4.9745
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 2,
+            "triangle_count": 104
+          },
+          {
+            "name": "GunGasDeflector_R",
+            "translation": [
+              0.3148,
+              1.4724234,
+              -4.9745
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Port",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 390
+          },
+          {
+            "name": "GunGasDeflector_R",
+            "translation": [
+              0.3148,
+              1.4724234,
+              -4.9745
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 1,
+            "triangle_count": 421
+          },
+          {
+            "name": "GunGasDeflector_R",
+            "translation": [
+              0.3148,
+              1.4724234,
+              -4.9745
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 2,
+            "triangle_count": 99
+          },
+          {
+            "name": "Rudder",
+            "translation": [
+              0.0,
+              2.099,
+              5.8295
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Port",
+            "control_id": "ext_rudder",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 423
+          },
+          {
+            "name": "Rudder",
+            "translation": [
+              0.0,
+              2.099,
+              5.8295
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": "ext_rudder",
+            "seat_id": 0,
+            "primitive_index": 1,
+            "triangle_count": 47
+          },
+          {
+            "name": "Stabilator_L",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Port",
+            "control_id": "ext_all_movable_stabilators_lr",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 440
+          },
+          {
+            "name": "Stabilator_L",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": "ext_all_movable_stabilators_lr",
+            "seat_id": 0,
+            "primitive_index": 1,
+            "triangle_count": 56
+          },
+          {
+            "name": "Stabilator_L",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": "ext_all_movable_stabilators_lr",
+            "seat_id": 0,
+            "primitive_index": 2,
+            "triangle_count": 76
+          },
+          {
+            "name": "Stabilator_R",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Port",
+            "control_id": "ext_all_movable_stabilators_lr_right",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 439
+          },
+          {
+            "name": "Stabilator_R",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": "ext_all_movable_stabilators_lr_right",
+            "seat_id": 0,
+            "primitive_index": 1,
+            "triangle_count": 57
+          },
+          {
+            "name": "Stabilator_R",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": "ext_all_movable_stabilators_lr_right",
+            "seat_id": 0,
+            "primitive_index": 2,
+            "triangle_count": 76
+          },
+          {
+            "name": "Aileron_L",
+            "translation": [
+              -2.552,
+              1.33,
+              2.6795
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Upper",
+            "control_id": "ext_ailerons_lr",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 172
+          },
+          {
+            "name": "Aileron_L",
+            "translation": [
+              -2.552,
+              1.33,
+              2.6795
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": "ext_ailerons_lr",
+            "seat_id": 0,
+            "primitive_index": 1,
+            "triangle_count": 148
+          },
+          {
+            "name": "Aileron_L",
+            "translation": [
+              -2.552,
+              1.33,
+              2.6795
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": "ext_ailerons_lr",
+            "seat_id": 0,
+            "primitive_index": 2,
+            "triangle_count": 376
+          },
+          {
+            "name": "Aileron_R",
+            "translation": [
+              2.552,
+              1.33,
+              2.6795
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Upper",
+            "control_id": "ext_ailerons_lr_right",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 166
+          },
+          {
+            "name": "Aileron_R",
+            "translation": [
+              2.552,
+              1.33,
+              2.6795
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": "ext_ailerons_lr_right",
+            "seat_id": 0,
+            "primitive_index": 1,
+            "triangle_count": 150
+          },
+          {
+            "name": "Aileron_R",
+            "translation": [
+              2.552,
+              1.33,
+              2.6795
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": "ext_ailerons_lr_right",
+            "seat_id": 0,
+            "primitive_index": 2,
+            "triangle_count": 380
+          },
+          {
+            "name": "Carcass_Main_L",
+            "translation": [
+              -0.29499996,
+              -0.957,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 2208
+          },
+          {
+            "name": "Carcass_Main_R",
+            "translation": [
+              0.29499996,
+              -0.957,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 2208
+          },
+          {
+            "name": "Carcass_Nose",
+            "translation": [
+              0.0,
+              -1.0059999,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 2208
+          },
+          {
+            "name": "SpeedBrake_L",
+            "translation": [
+              -0.45,
+              1.0417634,
+              0.8925
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": "ext_speedbrake_l",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 1203
+          },
+          {
+            "name": "SpeedBrake_R",
+            "translation": [
+              0.45,
+              1.0417634,
+              0.8925
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": "ext_speedbrake_r",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 1163
+          },
+          {
+            "name": "Station_CL",
+            "translation": [
+              0.0,
+              0.84,
+              0.54
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 653
+          },
+          {
+            "name": "Station_Inbd_L",
+            "translation": [
+              -2.405,
+              1.01,
+              2.081869
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 656
+          },
+          {
+            "name": "Station_Inbd_R",
+            "translation": [
+              2.405,
+              1.01,
+              2.081869
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 656
+          },
+          {
+            "name": "Station_Outbd_L",
+            "translation": [
+              -3.135,
+              1.06,
+              2.289043
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 652
+          },
+          {
+            "name": "Station_Outbd_R",
+            "translation": [
+              3.135,
+              1.06,
+              2.289043
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 652
+          },
+          {
+            "name": "Station_Tip_L",
+            "translation": [
+              -4.064,
+              1.33,
+              2.5195
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": "ext_seven_hardpoint_stations",
+            "seat_id": 0,
+            "primitive_index": 0,
+            "triangle_count": 136
+          },
+          {
+            "name": "Station_Tip_L",
+            "translation": [
+              -4.064,
+              1.33,
+              2.5195
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": "ext_seven_hardpoint_stations",
+            "seat_id": 0,
+            "primitive_index": 1,
+            "triangle_count": 436
+          },
+          {
+            "name": "Station_Tip_R",
+            "translation": [
+              4.064,
+              1.33,
+              2.5195
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 136
+          },
+          {
+            "name": "Station_Tip_R",
+            "translation": [
+              4.064,
+              1.33,
+              2.5195
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 1,
+            "triangle_count": 436
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Port",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 10501
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Starboard",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 1,
+            "triangle_count": 7920
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Upper",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 2,
+            "triangle_count": 1241
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 3,
+            "triangle_count": 34887
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 4,
+            "triangle_count": 14720
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Cockpit",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 5,
+            "triangle_count": 5304
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Transfers",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 6,
+            "triangle_count": 87
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lens",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 7,
+            "triangle_count": 1024
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              0.095,
+              0.204,
+              0.231,
+              0.196
+            ],
+            "material_name": "OCS_CANOPY_GLASS",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 8,
+            "triangle_count": 1712
+          },
+          {
+            "name": "Shell_fixed",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Reflectors",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 9,
+            "triangle_count": 1344
+          },
+          {
+            "name": "Batch_joint",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Upper",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 0,
+            "triangle_count": 727
+          },
+          {
+            "name": "Batch_joint",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lower_And_Fittings",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 1,
+            "triangle_count": 18387
+          },
+          {
+            "name": "Batch_joint",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Gear",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 2,
+            "triangle_count": 26844
+          },
+          {
+            "name": "Batch_joint",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Lens",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 3,
+            "triangle_count": 892
+          },
+          {
+            "name": "Batch_joint",
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "color_rgba": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "material_name": "IHQ_Reflectors",
+            "control_id": null,
+            "seat_id": null,
+            "primitive_index": 4,
+            "triangle_count": 216
+          }
+        ],
+        "copyright": "Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets). Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/, provided AS-IS without warranties per Section 5).",
+        "total_triangles": 149982,
+        "primitive_count": 54,
+        "static_node_count": 12,
+        "static_primitive_count": 33,
+        "articulated_node_count": 11,
+        "articulated_primitive_count": 21,
+        "max_articulated_node_primitives": 3,
+        "duplicate_material_nodes": [],
+        "material_count": 10,
+        "texture_count": 20,
+        "max_texture_dim": 0,
+        "estimated_bc7_vram_bytes": 0,
+        "estimated_bc5_vram_bytes": 0,
+        "estimated_bcn_vram_bytes": 0,
+        "opaque_double_sided_materials": [],
+        "lamp_material_names": [],
+        "lamp_channel_count": 0,
+        "has_root_lens_channels": false,
+        "lens_channels": {},
+        "node_atlas_ids": {},
+        "unaddressed_indicator_lamps": [],
+        "lamp_atlas_errors": [],
+        "has_canopy_glass_material": true,
+        "node_names": [
+          "AftDeck",
+          "Airframe",
+          "AoA_Port",
+          "Aux_L_0",
+          "Aux_L_1",
+          "Aux_L_2",
+          "Aux_L_3",
+          "Aux_L_4",
+          "Aux_L_5",
+          "Aux_L_6",
+          "Aux_L_7",
+          "Aux_R_0",
+          "Aux_R_1",
+          "Aux_R_2",
+          "Aux_R_3",
+          "Aux_R_4",
+          "Aux_R_5",
+          "Aux_R_6",
+          "Aux_R_7",
+          "AuxBearing_L",
+          "AuxBearing_R",
+          "Bearings",
+          "Blade_Aerial",
+          "Blade_Aerial_001",
+          "Blade_Aerial_002",
+          "Mirror_L",
+          "Mirror_R",
+          "Canopy",
+          "Chute_Anchor",
+          "Chute_Bay",
+          "Chute_Latch_L",
+          "Chute_Latch_R",
+          "Chute_Lid",
+          "Chute_Link",
+          "Chute_Pilot",
+          "Compressor_L",
+          "Compressor_R",
+          "Deck_Link_L",
+          "Deck_Link_R",
+          "firing_trigger_l_Front",
+          "ejection_handgrip_l_Front",
+          "firing_trigger_r_Front",
+          "ejection_handgrip_r_Front",
+          "seat_adjust_Front",
+          "shoulder_harness_lock_Front",
+          "EjectionSeat_Front",
+          "Glareshield_Front",
+          "Shell_Front",
+          "StationView_ConsolesInk",
+          "StationView_ConsolesRelief",
+          "StationView_E3Casting",
+          "StationView_E3Ink",
+          "StationView_E3Relief",
+          "StationView_GripInk",
+          "DesignEye_0",
+          "Diverter_L",
+          "Diverter_R",
+          "Duct_L",
+          "Duct_R",
+          "Fittings",
+          "Fittings_Hook",
+          "Fittings_StarterDoor",
+          "Glazing",
+          "GunGasDeflector_L",
+          "GunGasDeflector_R",
+          "Hood_Link_L",
+          "Hood_Link_R",
+          "Hook_arm",
+          "Hook_latch",
+          "Light_Bay_L",
+          "Light_Bay_R",
+          "Light_Form_L",
+          "Light_Form_R",
+          "Light_Landing_L",
+          "Light_Landing_R",
+          "Light_White_L",
+          "Light_White_R",
+          "Light_Wing_L",
+          "Light_Wing_R",
+          "Markings",
+          "OpticalSight_CombinerGlass",
+          "PilotSocket_0",
+          "Piston_L",
+          "Piston_R",
+          "PressureBay",
+          "Purge_Exhaust_L",
+          "Purge_Exhaust_R",
+          "Purge_Intake_L",
+          "Purge_Intake_R",
+          "PurgeBox_Exhaust_L",
+          "PurgeBox_Exhaust_R",
+          "PurgeBox_Intake_L",
+          "PurgeBox_Intake_R",
+          "Rudder",
+          "SillSeal_L",
+          "SillSeal_R",
+          "StandbyCompass",
+          "Starter_leaf",
+          "Stay_L",
+          "Stay_R",
+          "Stabilator_L",
+          "Stabilator_R",
+          "TailplanePivot",
+          "VerticalFin",
+          "TigerII",
+          "Aileron_L",
+          "Aileron_R",
+          "BrakeBearing_L",
+          "BrakeBearing_R",
+          "BrakeJack_L",
+          "BrakeJack_R",
+          "BrakeRod_L",
+          "BrakeRod_R",
+          "BrakeWell_L",
+          "BrakeWell_R",
+          "CuffBearing_L",
+          "CuffBearing_R",
+          "FixedCuff",
+          "FixedCuff_001",
+          "FixedCuff_002",
+          "FixedCuff_003",
+          "FixedCuff_004",
+          "FixedCuff_005",
+          "FixedCuff_006",
+          "FixedCuff_007",
+          "FixedCuff_008",
+          "FixedCuff_009",
+          "FixedCuff_010",
+          "FixedCuff_011",
+          "FixedCuff_012",
+          "FixedCuff_013",
+          "FixedCuff_014",
+          "FixedCuff_015",
+          "FixedCuff_016",
+          "FixedCuff_017",
+          "FixedCuff_018",
+          "FixedCuff_019",
+          "FixedCuff_020",
+          "FixedCuff_021",
+          "FixedCuff_022",
+          "FixedCuff_023",
+          "FixedCuff_024",
+          "FixedCuff_025",
+          "FixedCuff_026",
+          "FixedCuff_027",
+          "InboardBearing_L",
+          "InboardBearing_R",
+          "J85_Feather_L_00",
+          "J85_Feather_L_01",
+          "J85_Feather_L_02",
+          "J85_Feather_L_03",
+          "J85_Feather_L_04",
+          "J85_Feather_L_05",
+          "J85_Feather_L_06",
+          "J85_Feather_L_07",
+          "J85_Feather_L_08",
+          "J85_Feather_L_09",
+          "J85_Feather_L_10",
+          "J85_Feather_L_11",
+          "J85_Feather_L_12",
+          "J85_Feather_L_13",
+          "J85_Feather_L_14",
+          "J85_Feather_L_15",
+          "J85_Feather_L_16",
+          "J85_Feather_L_17",
+          "J85_Feather_L_18",
+          "J85_Feather_L_19",
+          "J85_Feather_L_20",
+          "J85_Feather_L_21",
+          "J85_Feather_L_22",
+          "J85_Feather_L_23",
+          "J85_Feather_L_24",
+          "J85_Feather_L_25",
+          "J85_Feather_L_26",
+          "J85_Feather_L_27",
+          "J85_Feather_L_28",
+          "J85_Feather_L_29",
+          "J85_Feather_L_30",
+          "J85_Feather_L_31",
+          "J85_Feather_R_00",
+          "J85_Feather_R_01",
+          "J85_Feather_R_02",
+          "J85_Feather_R_03",
+          "J85_Feather_R_04",
+          "J85_Feather_R_05",
+          "J85_Feather_R_06",
+          "J85_Feather_R_07",
+          "J85_Feather_R_08",
+          "J85_Feather_R_09",
+          "J85_Feather_R_10",
+          "J85_Feather_R_11",
+          "J85_Feather_R_12",
+          "J85_Feather_R_13",
+          "J85_Feather_R_14",
+          "J85_Feather_R_15",
+          "J85_Feather_R_16",
+          "J85_Feather_R_17",
+          "J85_Feather_R_18",
+          "J85_Feather_R_19",
+          "J85_Feather_R_20",
+          "J85_Feather_R_21",
+          "J85_Feather_R_22",
+          "J85_Feather_R_23",
+          "J85_Feather_R_24",
+          "J85_Feather_R_25",
+          "J85_Feather_R_26",
+          "J85_Feather_R_27",
+          "J85_Feather_R_28",
+          "J85_Feather_R_29",
+          "J85_Feather_R_30",
+          "J85_Feather_R_31",
+          "J85_L",
+          "J85_R",
+          "JackBearing_L",
+          "JackBearing_R",
+          "Flex_Main_L_00",
+          "Flex_Main_L_01",
+          "Flex_Main_L_02",
+          "Flex_Main_L_03",
+          "Flex_Main_L_04",
+          "Flex_Main_L_05",
+          "Flex_Main_L_06",
+          "Flex_Main_L_07",
+          "Flex_Main_L_08",
+          "Flex_Main_L_09",
+          "ScissorFoot_Main_L",
+          "ScissorTop_Main_L",
+          "BrakeBridge_Main_L",
+          "Carcass_Main_L",
+          "Wheel_Main_L",
+          "Stroke_Main_L",
+          "LandingGear_Main_L",
+          "Flex_Main_R_00",
+          "Flex_Main_R_01",
+          "Flex_Main_R_02",
+          "Flex_Main_R_03",
+          "Flex_Main_R_04",
+          "Flex_Main_R_05",
+          "Flex_Main_R_06",
+          "Flex_Main_R_07",
+          "Flex_Main_R_08",
+          "Flex_Main_R_09",
+          "ScissorFoot_Main_R",
+          "ScissorTop_Main_R",
+          "BrakeBridge_Main_R",
+          "Carcass_Main_R",
+          "Wheel_Main_R",
+          "Stroke_Main_R",
+          "LandingGear_Main_R",
+          "NoseRam",
+          "Flex_Nose_00",
+          "Flex_Nose_01",
+          "Flex_Nose_02",
+          "Flex_Nose_03",
+          "Flex_Nose_04",
+          "Flex_Nose_05",
+          "Flex_Nose_06",
+          "Flex_Nose_07",
+          "Flex_Nose_08",
+          "Flex_Nose_09",
+          "ScissorFoot_Nose",
+          "ScissorTop_Nose",
+          "Carcass_Nose",
+          "Wheel_Nose",
+          "Stroke_Nose",
+          "NoseSlider",
+          "NoseStage",
+          "LandingGear_Nose",
+          "LeadingEdgeFlap_L",
+          "LeadingEdgeFlap_R",
+          "LowerSideBrace_L",
+          "LowerSideBrace_R",
+          "MainBearing_L",
+          "MainBearing_R",
+          "MainDoor_Inboard_L",
+          "MainDoor_Inboard_R",
+          "MainDoor_Strut_L",
+          "MainDoor_Strut_R",
+          "MainWell_L",
+          "MainWell_R",
+          "NoseBearing",
+          "NoseDoor_Aft",
+          "NoseDoor_Forward",
+          "NoseWell",
+          "PetalJack_L_00",
+          "PetalJack_L_02",
+          "PetalJack_L_04",
+          "PetalJack_L_06",
+          "PetalJack_L_08",
+          "PetalJack_L_10",
+          "PetalJack_L_12",
+          "PetalJack_L_14",
+          "PetalJack_L_16",
+          "PetalJack_L_18",
+          "PetalJack_L_20",
+          "PetalJack_L_22",
+          "PetalJack_L_24",
+          "PetalJack_L_26",
+          "PetalJack_L_28",
+          "PetalJack_L_30",
+          "PetalJack_R_00",
+          "PetalJack_R_02",
+          "PetalJack_R_04",
+          "PetalJack_R_06",
+          "PetalJack_R_08",
+          "PetalJack_R_10",
+          "PetalJack_R_12",
+          "PetalJack_R_14",
+          "PetalJack_R_16",
+          "PetalJack_R_18",
+          "PetalJack_R_20",
+          "PetalJack_R_22",
+          "PetalJack_R_24",
+          "PetalJack_R_26",
+          "PetalJack_R_28",
+          "PetalJack_R_30",
+          "PetalRod_L_00",
+          "PetalRod_L_02",
+          "PetalRod_L_04",
+          "PetalRod_L_06",
+          "PetalRod_L_08",
+          "PetalRod_L_10",
+          "PetalRod_L_12",
+          "PetalRod_L_14",
+          "PetalRod_L_16",
+          "PetalRod_L_18",
+          "PetalRod_L_20",
+          "PetalRod_L_22",
+          "PetalRod_L_24",
+          "PetalRod_L_26",
+          "PetalRod_L_28",
+          "PetalRod_L_30",
+          "PetalRod_R_00",
+          "PetalRod_R_02",
+          "PetalRod_R_04",
+          "PetalRod_R_06",
+          "PetalRod_R_08",
+          "PetalRod_R_10",
+          "PetalRod_R_12",
+          "PetalRod_R_14",
+          "PetalRod_R_16",
+          "PetalRod_R_18",
+          "PetalRod_R_20",
+          "PetalRod_R_22",
+          "PetalRod_R_24",
+          "PetalRod_R_26",
+          "PetalRod_R_28",
+          "PetalRod_R_30",
+          "SideBraceMount_L",
+          "SideBraceMount_R",
+          "SpeedBrake_L",
+          "SpeedBrake_R",
+          "Station_4",
+          "Station_CL",
+          "Station_3",
+          "Station_Inbd_L",
+          "Station_5",
+          "Station_Inbd_R",
+          "Station_2",
+          "Station_Outbd_L",
+          "Station_6",
+          "Station_Outbd_R",
+          "Station_1",
+          "Station_Tip_L",
+          "Station_7",
+          "Station_Tip_R",
+          "TrailingEdgeFlap_L",
+          "TrailingEdgeFlap_R",
+          "TrunnionCuff_L",
+          "TrunnionCuff_R",
+          "TrunnionDoor_L",
+          "TrunnionDoor_R",
+          "UpperSideBrace_L",
+          "UpperSideBrace_R",
+          "WingBearing_L",
+          "WingBearing_R",
+          "WingBox_L",
+          "WingBox_R",
+          "WingTransfers_L",
+          "WingTransfers_R",
+          "WingsGearStores",
+          "F5E_1986",
+          "Shell_fixed",
+          "Batch_joint"
+        ]
+      },
+      "estimated_bcn_vram_bytes": 0,
+      "lod_screen_sizes": [
+        1.0,
+        0.57,
+        0.205,
+        0.066
+      ],
+      "lod_reports": [
+        {
+          "level": 1,
+          "file": "f5e_exterior_lod1.glb",
+          "file_bytes": 2127428,
+          "total_triangles": 39038,
+          "primitive_count": 18,
+          "material_count": 10,
+          "texture_count": 20,
+          "max_texture_dim": 0,
+          "estimated_bcn_vram_bytes": 0,
+          "screen_size": 0.57,
+          "copyright_ok": true
+        },
+        {
+          "level": 2,
+          "file": "f5e_exterior_lod2.glb",
+          "file_bytes": 889948,
+          "total_triangles": 14485,
+          "primitive_count": 15,
+          "material_count": 10,
+          "texture_count": 20,
+          "max_texture_dim": 0,
+          "estimated_bcn_vram_bytes": 0,
+          "screen_size": 0.205,
+          "copyright_ok": true
+        },
+        {
+          "level": 3,
+          "file": "f5e_exterior_lod3.glb",
+          "file_bytes": 366772,
+          "total_triangles": 3986,
+          "primitive_count": 8,
+          "material_count": 10,
+          "texture_count": 20,
+          "max_texture_dim": 0,
+          "estimated_bcn_vram_bytes": 0,
+          "screen_size": 0.066,
+          "copyright_ok": true
+        }
+      ],
+      "foley": null,
+      "warnings": [
+        "90% triangle headroom warning: f5e_exterior_lod0.glb uses 149982/150000 triangles (100.0%)",
+        "90% triangle headroom warning: f5e_exterior_lod2.glb uses 14485/15000 triangles (96.6%)",
+        "90% triangle headroom warning: f5e_exterior_lod3.glb uses 3986/4000 triangles (99.7%)"
+      ]
+    }
+  },
+  "touched_files": [
+    "prototypes/p11a_cockpit_audit/README.md",
+    "prototypes/p11a_cockpit_audit/RECEIPT.json",
+    "prototypes/p11a_cockpit_audit/RECEIPT.md",
+    "prototypes/p11a_cockpit_audit/TRACK_A.md",
+    "prototypes/p11a_cockpit_audit/cockpit_audit.json",
+    "prototypes/p11a_cockpit_audit/evidence/aft_hood.png",
+    "prototypes/p11a_cockpit_audit/evidence/b8_hand.png",
+    "prototypes/p11a_cockpit_audit/evidence/b8_port.png",
+    "prototypes/p11a_cockpit_audit/evidence/camera_head.png",
+    "prototypes/p11a_cockpit_audit/evidence/engines.png",
+    "prototypes/p11a_cockpit_audit/evidence/headbox.png",
+    "prototypes/p11a_cockpit_audit/evidence/hero.png",
+    "prototypes/p11a_cockpit_audit/evidence/mag_card.png",
+    "prototypes/p11a_cockpit_audit/evidence/rear_b8_reverse.png",
+    "prototypes/p11a_cockpit_audit/evidence/seat.png",
+    "prototypes/p11a_cockpit_audit/evidence/seat_load.png",
+    "prototypes/p11a_cockpit_audit/evidence/ue5.png",
+    "prototypes/p11a_cockpit_audit/inspect_details.py",
+    "prototypes/p11a_cockpit_audit/inventory.py",
+    "prototypes/p11a_cockpit_audit/production_review.json",
+    "prototypes/p11a_cockpit_audit/protected.json",
+    "prototypes/p12audit_exterior_audit/README.md",
+    "prototypes/p12audit_exterior_audit/RECEIPT.json",
+    "prototypes/p12audit_exterior_audit/RECEIPT.md",
+    "prototypes/p12audit_exterior_audit/TRACK_A.md",
+    "prototypes/p12audit_exterior_audit/captures.json",
+    "prototypes/p12audit_exterior_audit/evidence/brakes.png",
+    "prototypes/p12audit_exterior_audit/evidence/cores.png",
+    "prototypes/p12audit_exterior_audit/evidence/deflected.png",
+    "prototypes/p12audit_exterior_audit/evidence/exhaust.png",
+    "prototypes/p12audit_exterior_audit/evidence/front.png",
+    "prototypes/p12audit_exterior_audit/evidence/guns.png",
+    "prototypes/p12audit_exterior_audit/evidence/inlet.png",
+    "prototypes/p12audit_exterior_audit/evidence/lip.png",
+    "prototypes/p12audit_exterior_audit/evidence/main.png",
+    "prototypes/p12audit_exterior_audit/evidence/nose.png",
+    "prototypes/p12audit_exterior_audit/evidence/nosegear.png",
+    "prototypes/p12audit_exterior_audit/evidence/plan.png",
+    "prototypes/p12audit_exterior_audit/evidence/racks.png",
+    "prototypes/p12audit_exterior_audit/evidence/tail.png",
+    "prototypes/p12audit_exterior_audit/evidence/tandem.png",
+    "prototypes/p12audit_exterior_audit/evidence/ue5.png",
+    "prototypes/p12audit_exterior_audit/evidence/uncapped.png",
+    "prototypes/p12audit_exterior_audit/evidence/wells.png",
+    "prototypes/p12audit_exterior_audit/evidence/wing.png",
+    "prototypes/p12audit_exterior_audit/exterior_audit.json",
+    "prototypes/p12audit_exterior_audit/inspect_exterior.py",
+    "prototypes/p12audit_exterior_audit/measure.py",
+    "prototypes/p12audit_exterior_audit/measurements.json",
+    "prototypes/p12audit_exterior_audit/motion.json",
+    "prototypes/p12audit_exterior_audit/probe_motion.mjs",
+    "prototypes/p12audit_exterior_audit/production_review.json",
+    "prototypes/p12c_f5e_hero_exterior/.gitattributes",
+    "prototypes/p12c_f5e_hero_exterior/README.md",
+    "prototypes/p12c_f5e_hero_exterior/RECEIPT.json",
+    "prototypes/p12c_f5e_hero_exterior/RECEIPT.md",
+    "prototypes/p12c_f5e_hero_exterior/SOURCES.md",
+    "prototypes/p12c_f5e_hero_exterior/evidence/aperture.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/brakes.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/loaded.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/nosegear.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/open.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/pitch.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/racks.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/return_closed.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/side.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/splitter.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/transit.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/ue5.png",
+    "prototypes/p12c_f5e_hero_exterior/evidence/unloaded.png",
+    "prototypes/p12c_f5e_hero_exterior/exterior_assembly.json",
+    "prototypes/p12c_f5e_hero_exterior/fixtures.py",
+    "prototypes/p12c_f5e_hero_exterior/generate.py",
+    "prototypes/p12c_f5e_hero_exterior/inspect_ue.py",
+    "prototypes/p12c_f5e_hero_exterior/installation.py",
+    "prototypes/p12c_f5e_hero_exterior/ortho.py",
+    "prototypes/p12c_f5e_hero_exterior/production_review.json",
+    "prototypes/p12c_f5e_hero_exterior/repeat.py",
+    "prototypes/p12c_f5e_hero_exterior/report.py",
+    "prototypes/p12c_f5e_hero_exterior/rigging.py",
+    "prototypes/p12c_f5e_hero_exterior/sweep.py",
+    "prototypes/p12d_exterior_refinement/.gitattributes",
+    "prototypes/p12d_exterior_refinement/CHECKPOINT.md",
+    "prototypes/p12d_exterior_refinement/README.md",
+    "prototypes/p12d_exterior_refinement/RECEIPT.json",
+    "prototypes/p12d_exterior_refinement/RECEIPT.md",
+    "prototypes/p12d_exterior_refinement/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/TRACK_A.md",
+    "prototypes/p12d_exterior_refinement/canopy/README.md",
+    "prototypes/p12d_exterior_refinement/canopy/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/canopy/build.py",
+    "prototypes/p12d_exterior_refinement/canopy/evidence.py",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/apron.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/clean.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/glance.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/head_on.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/heel.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/nose_match.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/open_frame.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/open_profile.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/rear_frame.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/shoulder.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/v4_head_on.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/v4_rear_frame.png",
+    "prototypes/p12d_exterior_refinement/canopy/evidence/v4_shoulder.png",
+    "prototypes/p12d_exterior_refinement/canopy/joins.py",
+    "prototypes/p12d_exterior_refinement/canopy/review.json",
+    "prototypes/p12d_exterior_refinement/canopy/views.py",
+    "prototypes/p12d_exterior_refinement/closure/README.md",
+    "prototypes/p12d_exterior_refinement/closure/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/closure/build.py",
+    "prototypes/p12d_exterior_refinement/closure/contours.py",
+    "prototypes/p12d_exterior_refinement/closure/director/DECISION.md",
+    "prototypes/p12d_exterior_refinement/closure/director/README.md",
+    "prototypes/p12d_exterior_refinement/closure/director/SECOND-PASS.md",
+    "prototypes/p12d_exterior_refinement/closure/director/START-HERE.md",
+    "prototypes/p12d_exterior_refinement/closure/director/boards.ps1",
+    "prototypes/p12d_exterior_refinement/closure/director/manifest.json",
+    "prototypes/p12d_exterior_refinement/closure/director/motion_review.json",
+    "prototypes/p12d_exterior_refinement/closure/director/package.py",
+    "prototypes/p12d_exterior_refinement/closure/director_views.py",
+    "prototypes/p12d_exterior_refinement/closure/doors.py",
+    "prototypes/p12d_exterior_refinement/closure/evidence/bay_aft.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/bay_front.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/cap.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/cap_side.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/cases.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/direct.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/gear.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/inlets.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/installation.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/intake.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/intake_axis.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/jaw.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/joint.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/lands.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/lift.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/liner.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/pipes_skin.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/racks.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/rim.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/seal_left.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/seal_right.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/shoe.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/shoulder.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/swing.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/throat.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/ue5.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_bay_aft.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_cap.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_intake_axis.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_jaw.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_liner.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_pipes_skin.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_seal_left.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/v6_vanes.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/vanes.png",
+    "prototypes/p12d_exterior_refinement/closure/evidence/vents.png",
+    "prototypes/p12d_exterior_refinement/closure/forging.py",
+    "prototypes/p12d_exterior_refinement/closure/metal.py",
+    "prototypes/p12d_exterior_refinement/closure/motion_review.py",
+    "prototypes/p12d_exterior_refinement/closure/motion_stills.py",
+    "prototypes/p12d_exterior_refinement/closure/moving_mesh.py",
+    "prototypes/p12d_exterior_refinement/closure/report_v7.py",
+    "prototypes/p12d_exterior_refinement/closure/review.json",
+    "prototypes/p12d_exterior_refinement/closure/verify_motion.py",
+    "prototypes/p12d_exterior_refinement/closure/views.py",
+    "prototypes/p12d_exterior_refinement/deflectors/README.md",
+    "prototypes/p12d_exterior_refinement/deflectors/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/deflectors/build.py",
+    "prototypes/p12d_exterior_refinement/deflectors/check.py",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/deck_raised.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/grazing_closed.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/grazing_raised.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/inside_closed.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/inside_half.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/inside_raised.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/plan_raised.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/quarter_closed.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/quarter_half.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/quarter_raised.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/rim_closed.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/side_closed.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/ue5.png",
+    "prototypes/p12d_exterior_refinement/deflectors/evidence/well_raised.png",
+    "prototypes/p12d_exterior_refinement/deflectors/gun_deck.py",
+    "prototypes/p12d_exterior_refinement/deflectors/playback.py",
+    "prototypes/p12d_exterior_refinement/deflectors/review.json",
+    "prototypes/p12d_exterior_refinement/deflectors/review_glb.py",
+    "prototypes/p12d_exterior_refinement/deflectors/views.py",
+    "prototypes/p12d_exterior_refinement/evidence/bay_sun.png",
+    "prototypes/p12d_exterior_refinement/evidence/bearing.png",
+    "prototypes/p12d_exterior_refinement/evidence/before_hook.png",
+    "prototypes/p12d_exterior_refinement/evidence/before_jetpipe.png",
+    "prototypes/p12d_exterior_refinement/evidence/before_lip.png",
+    "prototypes/p12d_exterior_refinement/evidence/before_mark.png",
+    "prototypes/p12d_exterior_refinement/evidence/before_open_sun.png",
+    "prototypes/p12d_exterior_refinement/evidence/before_web.png",
+    "prototypes/p12d_exterior_refinement/evidence/grazing.png",
+    "prototypes/p12d_exterior_refinement/evidence/hook.png",
+    "prototypes/p12d_exterior_refinement/evidence/jetpipe.png",
+    "prototypes/p12d_exterior_refinement/evidence/land.png",
+    "prototypes/p12d_exterior_refinement/evidence/lip.png",
+    "prototypes/p12d_exterior_refinement/evidence/mark.png",
+    "prototypes/p12d_exterior_refinement/evidence/open_sun.png",
+    "prototypes/p12d_exterior_refinement/evidence/petals_deploy.png",
+    "prototypes/p12d_exterior_refinement/evidence/petals_mid.png",
+    "prototypes/p12d_exterior_refinement/evidence/petals_stowed.png",
+    "prototypes/p12d_exterior_refinement/evidence/pin.png",
+    "prototypes/p12d_exterior_refinement/evidence/split.png",
+    "prototypes/p12d_exterior_refinement/evidence/starboard.png",
+    "prototypes/p12d_exterior_refinement/evidence/ue5.png",
+    "prototypes/p12d_exterior_refinement/evidence/web.png",
+    "prototypes/p12d_exterior_refinement/exterior_refinement.json",
+    "prototypes/p12d_exterior_refinement/finish.py",
+    "prototypes/p12d_exterior_refinement/inspect_ue.py",
+    "prototypes/p12d_exterior_refinement/installation_tests.py",
+    "prototypes/p12d_exterior_refinement/master.py",
+    "prototypes/p12d_exterior_refinement/measure_refinements.py",
+    "prototypes/p12d_exterior_refinement/pigment.py",
+    "prototypes/p12d_exterior_refinement/production_review.json",
+    "prototypes/p12d_exterior_refinement/underside/README.md",
+    "prototypes/p12d_exterior_refinement/underside/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/underside/brace.py",
+    "prototypes/p12d_exterior_refinement/underside/build.py",
+    "prototypes/p12d_exterior_refinement/underside/contact.py",
+    "prototypes/p12d_exterior_refinement/underside/evidence/aileron.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/bearing.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/bend.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/brake_open.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/edges.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/elbow.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/gear.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/hub.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/jack.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/joint.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/main_detail.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/neutral_edge.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/nose_detail.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/paddle.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/panels.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/rack.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/racks.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/seam.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/shoes.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/stabilator.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/stance.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/tail_edge.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/v5_bearing.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/v5_brake_open.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/v5_joint.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/v5_main_detail.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/v5_seam.png",
+    "prototypes/p12d_exterior_refinement/underside/evidence/v5_shoes.png",
+    "prototypes/p12d_exterior_refinement/underside/hardware.py",
+    "prototypes/p12d_exterior_refinement/underside/laps.py",
+    "prototypes/p12d_exterior_refinement/underside/report_v6.py",
+    "prototypes/p12d_exterior_refinement/underside/review.json",
+    "prototypes/p12d_exterior_refinement/underside/trim.py",
+    "prototypes/p12d_exterior_refinement/underside/views.py",
+    "prototypes/p12d_exterior_refinement/v10-director-review/01-FIRST-LOOK.md",
+    "prototypes/p12d_exterior_refinement/v10-director-review/02-NEUTRAL-ASSESSMENT.md",
+    "prototypes/p12d_exterior_refinement/v10-director-review/DECISION.md",
+    "prototypes/p12d_exterior_refinement/v10-director-review/EVIDENCE.md",
+    "prototypes/p12d_exterior_refinement/v10-director-review/FINDINGS.md",
+    "prototypes/p12d_exterior_refinement/v10-director-review/light-audit.json",
+    "prototypes/p12d_exterior_refinement/v10-director-review/motion-audit.json",
+    "prototypes/p12d_exterior_refinement/v10-director-review/output/pdf/F5E-49-v10-acceptance.pdf",
+    "prototypes/p12d_exterior_refinement/v10-director-review/source-audit.json",
+    "prototypes/p12d_exterior_refinement/v10/CHECKPOINT.md",
+    "prototypes/p12d_exterior_refinement/v10/PANELS.md",
+    "prototypes/p12d_exterior_refinement/v10/QA.md",
+    "prototypes/p12d_exterior_refinement/v10/README.md",
+    "prototypes/p12d_exterior_refinement/v10/SECOND-LOOK.md",
+    "prototypes/p12d_exterior_refinement/v10/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/v10/START-HERE.md",
+    "prototypes/p12d_exterior_refinement/v10/angles10.py",
+    "prototypes/p12d_exterior_refinement/v10/bank10.py",
+    "prototypes/p12d_exterior_refinement/v10/base10.py",
+    "prototypes/p12d_exterior_refinement/v10/brakes10.py",
+    "prototypes/p12d_exterior_refinement/v10/chute10.py",
+    "prototypes/p12d_exterior_refinement/v10/compare10.py",
+    "prototypes/p12d_exterior_refinement/v10/faces10.py",
+    "prototypes/p12d_exterior_refinement/v10/films10.py",
+    "prototypes/p12d_exterior_refinement/v10/fit10.py",
+    "prototypes/p12d_exterior_refinement/v10/forge10.py",
+    "prototypes/p12d_exterior_refinement/v10/inspect10.py",
+    "prototypes/p12d_exterior_refinement/v10/integrity10.py",
+    "prototypes/p12d_exterior_refinement/v10/paths10.py",
+    "prototypes/p12d_exterior_refinement/v10/production_review.json",
+    "prototypes/p12d_exterior_refinement/v10/projection10.py",
+    "prototypes/p12d_exterior_refinement/v10/proof10.py",
+    "prototypes/p12d_exterior_refinement/v10/ray10.py",
+    "prototypes/p12d_exterior_refinement/v10/record10.py",
+    "prototypes/p12d_exterior_refinement/v10/release10.py",
+    "prototypes/p12d_exterior_refinement/v10/replay10.py",
+    "prototypes/p12d_exterior_refinement/v10/roll10.py",
+    "prototypes/p12d_exterior_refinement/v10/screen10.py",
+    "prototypes/p12d_exterior_refinement/v10/skin10.py",
+    "prototypes/p12d_exterior_refinement/v10/sweep10.py",
+    "prototypes/p12d_exterior_refinement/v10/trim10.py",
+    "prototypes/p12d_exterior_refinement/v10/trunks10.py",
+    "prototypes/p12d_exterior_refinement/v10/ue10.py",
+    "prototypes/p12d_exterior_refinement/v10/verify10.py",
+    "prototypes/p12d_exterior_refinement/v8/DISPOSITION.md",
+    "prototypes/p12d_exterior_refinement/v8/GROUND-RESPONSE.md",
+    "prototypes/p12d_exterior_refinement/v8/README.md",
+    "prototypes/p12d_exterior_refinement/v8/REVIEW-RECORD.json",
+    "prototypes/p12d_exterior_refinement/v8/SINGLE-SEAT.md",
+    "prototypes/p12d_exterior_refinement/v8/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/v8/TECHNICAL.md.in",
+    "prototypes/p12d_exterior_refinement/v8/access.py",
+    "prototypes/p12d_exterior_refinement/v8/additional.py",
+    "prototypes/p12d_exterior_refinement/v8/aerial.py",
+    "prototypes/p12d_exterior_refinement/v8/aerial_check.py",
+    "prototypes/p12d_exterior_refinement/v8/aerial_drawing.py",
+    "prototypes/p12d_exterior_refinement/v8/afterbody.py",
+    "prototypes/p12d_exterior_refinement/v8/aircraft.py",
+    "prototypes/p12d_exterior_refinement/v8/aperture.py",
+    "prototypes/p12d_exterior_refinement/v8/arrestor.py",
+    "prototypes/p12d_exterior_refinement/v8/audit.py",
+    "prototypes/p12d_exterior_refinement/v8/basis.py",
+    "prototypes/p12d_exterior_refinement/v8/bearings.py",
+    "prototypes/p12d_exterior_refinement/v8/board.py",
+    "prototypes/p12d_exterior_refinement/v8/bow_glass.py",
+    "prototypes/p12d_exterior_refinement/v8/build.py",
+    "prototypes/p12d_exterior_refinement/v8/cameras.py",
+    "prototypes/p12d_exterior_refinement/v8/canopy_replay.py",
+    "prototypes/p12d_exterior_refinement/v8/chapters.py",
+    "prototypes/p12d_exterior_refinement/v8/cinema.py",
+    "prototypes/p12d_exterior_refinement/v8/clearance.py",
+    "prototypes/p12d_exterior_refinement/v8/close.py",
+    "prototypes/p12d_exterior_refinement/v8/coatings.py",
+    "prototypes/p12d_exterior_refinement/v8/contact.py",
+    "prototypes/p12d_exterior_refinement/v8/corners.py",
+    "prototypes/p12d_exterior_refinement/v8/crosscheck.py",
+    "prototypes/p12d_exterior_refinement/v8/custody.py",
+    "prototypes/p12d_exterior_refinement/v8/decelerator.py",
+    "prototypes/p12d_exterior_refinement/v8/deformation.py",
+    "prototypes/p12d_exterior_refinement/v8/develop.py",
+    "prototypes/p12d_exterior_refinement/v8/differences.py",
+    "prototypes/p12d_exterior_refinement/v8/door_stock.py",
+    "prototypes/p12d_exterior_refinement/v8/drawings.py",
+    "prototypes/p12d_exterior_refinement/v8/drive_check.py",
+    "prototypes/p12d_exterior_refinement/v8/edge_light.py",
+    "prototypes/p12d_exterior_refinement/v8/edges.py",
+    "prototypes/p12d_exterior_refinement/v8/edit_movie.py",
+    "prototypes/p12d_exterior_refinement/v8/editor.py",
+    "prototypes/p12d_exterior_refinement/v8/endpoints.py",
+    "prototypes/p12d_exterior_refinement/v8/events.py",
+    "prototypes/p12d_exterior_refinement/v8/fit.py",
+    "prototypes/p12d_exterior_refinement/v8/footage.py",
+    "prototypes/p12d_exterior_refinement/v8/footprint.py",
+    "prototypes/p12d_exterior_refinement/v8/formation.py",
+    "prototypes/p12d_exterior_refinement/v8/gear_doors.py",
+    "prototypes/p12d_exterior_refinement/v8/glazing_study.py",
+    "prototypes/p12d_exterior_refinement/v8/grid.py",
+    "prototypes/p12d_exterior_refinement/v8/hood_links.py",
+    "prototypes/p12d_exterior_refinement/v8/hook_action.py",
+    "prototypes/p12d_exterior_refinement/v8/hook_check.py",
+    "prototypes/p12d_exterior_refinement/v8/hot_section.py",
+    "prototypes/p12d_exterior_refinement/v8/identity.py",
+    "prototypes/p12d_exterior_refinement/v8/indexing.py",
+    "prototypes/p12d_exterior_refinement/v8/induction.py",
+    "prototypes/p12d_exterior_refinement/v8/interlock.py",
+    "prototypes/p12d_exterior_refinement/v8/inventory.py",
+    "prototypes/p12d_exterior_refinement/v8/islands.py",
+    "prototypes/p12d_exterior_refinement/v8/lamps.py",
+    "prototypes/p12d_exterior_refinement/v8/light_editor.py",
+    "prototypes/p12d_exterior_refinement/v8/lights_check.py",
+    "prototypes/p12d_exterior_refinement/v8/machining.py",
+    "prototypes/p12d_exterior_refinement/v8/marking_check.py",
+    "prototypes/p12d_exterior_refinement/v8/motion.py",
+    "prototypes/p12d_exterior_refinement/v8/movie_checks.py",
+    "prototypes/p12d_exterior_refinement/v8/optics.py",
+    "prototypes/p12d_exterior_refinement/v8/overview.py",
+    "prototypes/p12d_exterior_refinement/v8/owner_views.py",
+    "prototypes/p12d_exterior_refinement/v8/pack.py",
+    "prototypes/p12d_exterior_refinement/v8/patina.py",
+    "prototypes/p12d_exterior_refinement/v8/pigment.py",
+    "prototypes/p12d_exterior_refinement/v8/plates.py",
+    "prototypes/p12d_exterior_refinement/v8/precision.py",
+    "prototypes/p12d_exterior_refinement/v8/qualify.py",
+    "prototypes/p12d_exterior_refinement/v8/reader.py",
+    "prototypes/p12d_exterior_refinement/v8/rear_reference.py",
+    "prototypes/p12d_exterior_refinement/v8/records.py",
+    "prototypes/p12d_exterior_refinement/v8/regenerate.py",
+    "prototypes/p12d_exterior_refinement/v8/registration.py",
+    "prototypes/p12d_exterior_refinement/v8/replay.py",
+    "prototypes/p12d_exterior_refinement/v8/response.py",
+    "prototypes/p12d_exterior_refinement/v8/review/MOVEMENT.md",
+    "prototypes/p12d_exterior_refinement/v8/review/REVIEW.md",
+    "prototypes/p12d_exterior_refinement/v8/review/SECOND-PASS.md",
+    "prototypes/p12d_exterior_refinement/v8/review/START-HERE.md",
+    "prototypes/p12d_exterior_refinement/v8/rolling.py",
+    "prototypes/p12d_exterior_refinement/v8/screen_test.py",
+    "prototypes/p12d_exterior_refinement/v8/sections.py",
+    "prototypes/p12d_exterior_refinement/v8/shop.py",
+    "prototypes/p12d_exterior_refinement/v8/stage.py",
+    "prototypes/p12d_exterior_refinement/v8/station.py",
+    "prototypes/p12d_exterior_refinement/v8/stills.py",
+    "prototypes/p12d_exterior_refinement/v8/stops.py",
+    "prototypes/p12d_exterior_refinement/v8/surfaces.py",
+    "prototypes/p12d_exterior_refinement/v8/suspension.py",
+    "prototypes/p12d_exterior_refinement/v8/taxi.py",
+    "prototypes/p12d_exterior_refinement/v8/technical.py",
+    "prototypes/p12d_exterior_refinement/v8/temporal.py",
+    "prototypes/p12d_exterior_refinement/v8/timed_editor.py",
+    "prototypes/p12d_exterior_refinement/v8/timing_check.py",
+    "prototypes/p12d_exterior_refinement/v8/turn_editor.py",
+    "prototypes/p12d_exterior_refinement/v8/undercarriage.py",
+    "prototypes/p12d_exterior_refinement/v8/variants.py",
+    "prototypes/p12d_exterior_refinement/v8/verify.py",
+    "prototypes/p12d_exterior_refinement/v8/well_skin.py",
+    "prototypes/p12d_exterior_refinement/v9/DISPOSITION.md",
+    "prototypes/p12d_exterior_refinement/v9/README.md",
+    "prototypes/p12d_exterior_refinement/v9/angles.py",
+    "prototypes/p12d_exterior_refinement/v9/capture.json",
+    "prototypes/p12d_exterior_refinement/v9/fit9.py",
+    "prototypes/p12d_exterior_refinement/v9/fixed.py",
+    "prototypes/p12d_exterior_refinement/v9/forge.py",
+    "prototypes/p12d_exterior_refinement/v9/inspect9.py",
+    "prototypes/p12d_exterior_refinement/v9/integrity.py",
+    "prototypes/p12d_exterior_refinement/v9/lacquer.py",
+    "prototypes/p12d_exterior_refinement/v9/pack9.py",
+    "prototypes/p12d_exterior_refinement/v9/paths9.py",
+    "prototypes/p12d_exterior_refinement/v9/production/CHECKS.md",
+    "prototypes/p12d_exterior_refinement/v9/production/COMPARISONS.md",
+    "prototypes/p12d_exterior_refinement/v9/projection.py",
+    "prototypes/p12d_exterior_refinement/v9/protect.py",
+    "prototypes/p12d_exterior_refinement/v9/replay.py",
+    "prototypes/p12d_exterior_refinement/v9/review/REVIEW.md",
+    "prototypes/p12d_exterior_refinement/v9/review/SECOND-PASS.md",
+    "prototypes/p12d_exterior_refinement/v9/review/START-HERE.md",
+    "prototypes/p12d_exterior_refinement/v9/screen.py",
+    "prototypes/p12d_exterior_refinement/v9/seats9.py",
+    "prototypes/p12d_exterior_refinement/v9/sidebyside.py",
+    "prototypes/p12d_exterior_refinement/v9/tests9.py",
+    "prototypes/p12d_exterior_refinement/v9/trim.py",
+    "prototypes/p12d_exterior_refinement/v9/trunks.py",
+    "prototypes/p12d_exterior_refinement/v9/ue9.py",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/README.md",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/SOURCES.md",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/build.py",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/detail.py",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence.py",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/alcone.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/fin_detail.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/fixed_deploy.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/fixed_parked.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/glance.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/nose_raised.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/open_ramp.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/pipes.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/rear.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/tail_match.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/tub.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/ue5.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/v3_alcone.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/v3_glance.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/v3_pipes.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/v3_tub.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/evidence/windshield.png",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/review.json",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/scheme.py",
+    "prototypes/p12d_exterior_refinement/whole_aircraft/views.py",
+    "prototypes/p12e_f5e_exterior_lods/.gitattributes",
+    "prototypes/p12e_f5e_exterior_lods/APPROVAL.json",
+    "prototypes/p12e_f5e_exterior_lods/CHECKPOINT.md",
+    "prototypes/p12e_f5e_exterior_lods/LOD0_CORRECTION_HANDOFF.md",
+    "prototypes/p12e_f5e_exterior_lods/LOD0_GEOMETRY.md",
+    "prototypes/p12e_f5e_exterior_lods/LOD0_REVIEW.md",
+    "prototypes/p12e_f5e_exterior_lods/LOD_PRODUCTION.md",
+    "prototypes/p12e_f5e_exterior_lods/RECEIPT.json",
+    "prototypes/p12e_f5e_exterior_lods/RECEIPT.md",
+    "prototypes/p12e_f5e_exterior_lods/REPRODUCE.md",
+    "prototypes/p12e_f5e_exterior_lods/SOURCES.md",
+    "prototypes/p12e_f5e_exterior_lods/TRACK_A.md",
+    "prototypes/p12e_f5e_exterior_lods/V10_INSPECTION.md",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/APPROVAL.json",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/f5e_exterior_lod0.glb",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Cabin_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Cabin_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Cabin_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Gear_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Gear_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Gear_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Lower_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Lower_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Lower_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Markings_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Optics_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Port_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Port_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Port_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Starboard_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Starboard_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Starboard_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Upper_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Upper_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/approved-lod0/maps/F5E_Upper_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/asset_manifest.toml",
+    "prototypes/p12e_f5e_exterior_lods/evidence/flaps.json",
+    "prototypes/p12e_f5e_exterior_lods/evidence/gate2_out_23.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/gate2_out_24.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/gate3_in_23.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/gate3_in_24.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/inspection.json",
+    "prototypes/p12e_f5e_exterior_lods/evidence/le_L_0_down.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/le_L_0_rest.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/lineup.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/match1_slot_0.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/match1_slot_1.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/native_loaded1.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/te_R_0_down.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/te_R_0_rest.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/ue5.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/walk_gear.png",
+    "prototypes/p12e_f5e_exterior_lods/evidence/walk_lip.png",
+    "prototypes/p12e_f5e_exterior_lods/f5e_exterior_lod0.glb",
+    "prototypes/p12e_f5e_exterior_lods/f5e_exterior_lod1.glb",
+    "prototypes/p12e_f5e_exterior_lods/f5e_exterior_lod2.glb",
+    "prototypes/p12e_f5e_exterior_lods/f5e_exterior_lod3.glb",
+    "prototypes/p12e_f5e_exterior_lods/lods/approved.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/assess.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/build.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/decimate.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/detail.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/distance.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/editor.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/export.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/exterior_cameras.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/flaps.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/freeze.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/gauges.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/geometry.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/inserts.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/inspection.json.gz",
+    "prototypes/p12e_f5e_exterior_lods/lods/inspection.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/itinerary.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/linkages.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/locality.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/maps.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/mechanisms.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/outline.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/plates.ps1",
+    "prototypes/p12e_f5e_exterior_lods/lods/projection.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/readback.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/record.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/reel.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/rigging.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/runtime.toml",
+    "prototypes/p12e_f5e_exterior_lods/lods/sections.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/simplify.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/states.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/sweep.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/testdata.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/ue.py",
+    "prototypes/p12e_f5e_exterior_lods/lods/validate.py",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Cabin_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Cabin_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Cabin_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Gear_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Gear_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Gear_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Lower_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Lower_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Lower_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Markings_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Optics_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Port_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Port_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Port_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Starboard_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Starboard_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Starboard_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Upper_Color.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Upper_Normal.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/maps/F5E_Upper_ORM.ktx2",
+    "prototypes/p12e_f5e_exterior_lods/production_review.json",
+    "prototypes/p12e_f5e_exterior_lods/review_packet.html",
+    "prototypes/pue1_ue5_inspection/RECEIPT.json",
+    "prototypes/pue1_ue5_inspection/RECEIPT.md",
+    "prototypes/pue1_ue5_inspection/TRACK_A.md",
+    "prototypes/pue1_ue5_inspection/baseline.json",
+    "prototypes/pue1_ue5_inspection/evidence/dark0.png",
+    "prototypes/pue1_ue5_inspection/evidence/day0_2560.png",
+    "prototypes/pue1_ue5_inspection/evidence/day0_3440.png",
+    "prototypes/pue1_ue5_inspection/evidence/day0_limit.png",
+    "prototypes/pue1_ue5_inspection/evidence/night0_1920.png",
+    "prototypes/pue1_ue5_inspection/evidence/night0_2560.png",
+    "prototypes/pue1_ue5_inspection/evidence/night0_3440.png",
+    "prototypes/pue1_ue5_inspection/evidence/quarter_neutral.png",
+    "prototypes/pue1_ue5_inspection/evidence/quarter_sun.png",
+    "prototypes/pue1_ue5_inspection/evidence/s0_console_fixed.png",
+    "prototypes/pue1_ue5_inspection/evidence/s1_console_fixed.png",
+    "prototypes/pue1_ue5_inspection/evidence/s1_normal_culled.png",
+    "prototypes/pue1_ue5_inspection/evidence/s1_normal_fixed.png",
+    "prototypes/pue1_ue5_inspection/evidence/side_neutral.png",
+    "prototypes/pue1_ue5_inspection/evidence/static0.png",
+    "prototypes/pue1_ue5_inspection/evidence/static1.png",
+    "prototypes/pue1_ue5_inspection/evidence/station_A_1920.png",
+    "prototypes/pue1_ue5_inspection/evidence/station_A_2560.png",
+    "prototypes/pue1_ue5_inspection/evidence/station_A_3440.png",
+    "prototypes/pue1_ue5_inspection/evidence/station_B_1920.png",
+    "prototypes/pue1_ue5_inspection/evidence/station_B_2560.png",
+    "prototypes/pue1_ue5_inspection/evidence/station_B_3440.png",
+    "prototypes/pue1_ue5_inspection/evidence/station_C_1920.png",
+    "prototypes/pue1_ue5_inspection/evidence/track0.png",
+    "prototypes/pue1_ue5_inspection/evidence/ue5.png",
+    "prototypes/pue1_ue5_inspection/production_review.json",
+    "prototypes/ue5_harness/inspect_f5.py",
+    "prototypes/ue5_harness/inspection_displays.py",
+    "prototypes/ue5_harness/inspection_editor.py",
+    "prototypes/ue5_harness/inspection_maps.py",
+    "prototypes/ue5_harness/reduce_f5.py",
+    "tools/blender/f5e_exterior/fuselage_empennage.py",
+    "tools/blender/f5e_exterior/paint.py",
+    "tools/blender/f5e_exterior/wing_paint.py",
+    "tools/blender/f5e_exterior/wings_gear_stores.py"
+  ]
+}

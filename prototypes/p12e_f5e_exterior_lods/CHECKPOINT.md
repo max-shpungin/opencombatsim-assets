@@ -2,21 +2,17 @@
 
 **26 December 2026 UTC · `proto/p-12e` · Max approved the four-level F-5E exterior.** The [approval record](APPROVAL.json) identifies the four GLBs, 20 shared maps and transition settings at `6e063f5ba59ffa70de0401178c60b7748c37bc3e`. It also records the exact Blender inspection, two UE videos and 14 comparison images in the review folder. No further visual decision is pending on these bytes.
 
-**The slice is open.** The required completion check rejects the approved master’s four joint-driven flaps. There is no receipt or runtime adoption.
+**The required flap check is resolved.** The [local receipt](RECEIPT.json) is the record of candidate completion. The locked HTML viewer still stalls on a gear brace. Use the approved Blender and UE media for review. Runtime adoption remains with Track A.
 
 [Local review guide](_renders/pass3/review/Review.md) · [Transitions](_renders/pass3/review/Transitions.mp4) · [Articulation](_renders/pass3/review/Articulation.mp4) · [Overhead lineup](evidence/lineup.png) · [Reproduction](REPRODUCE.md) · [Review and hashes](production_review.json)
 
-## Required next action
+## Validation and handoff
 
-**[P-12e-02](TRACK_A.md) is open.** The ordinary finisher exits 4. Its specification audit follows meshes and their children. The four named flap nodes on Max’s approved LOD0 drive indexed triangles via skin 0 on `Batch_joint`. Each leading flap owns 740 triangles and each trailing flap owns 696. [Native UE views](_renders/pass3/review/Flaps-LOD0.png) and [measurements](evidence/flaps.json) confirm −24° leading, +20° trailing and 0° on reset at all four levels. The integration reviewer independently reproduced both the geometry counts and the four errors.
+The checker at the approval checkpoint `fbc4266` reported the four flap nodes as empty. Each drives real triangles in a shared mesh through a joint. At LOD0 each leading flap owns 740 triangles and each trailing flap owns 696. [Native UE views](_renders/pass3/review/Flaps-LOD0.png) and [measurements](evidence/flaps.json) confirm −24° leading, +20° trailing and 0° on reset at all four levels.
 
-Preserve all four approved levels and their maps. Track A already plans to resolve the flap bones in W3-18a under P-12e-01. Reconcile the repository’s geometry check separately on main. After that decision, resume **P-12e · Persistent, High** on this branch. Check the [approved set](APPROVAL.json) and repeat the normal dry run. Only a genuine pass permits the local finisher. No additional modeling pass, pin, merge, push or P-13 is authorized by this record.
+[Through P-12e-02](TRACK_A.md), the assets repository now verifies these joints against the actual indexed triangles. The separately committed checker on `main` at `f097e517e15d4bab28248b528a97084cfc51b6c2` passed 15 tests and independent integration retest. Reassigning each of the four flaps at each level in memory removed credit for exactly that flap. Both approval records, the geometry, all maps, the manifest and the frozen evidence remain intact. See the [validation replay](REPRODUCE.md#repository-validation).
 
-```powershell
-$p = 'prototypes/p12e_f5e_exterior_lods'
-python -B "$p/lods/approved.py" --check "$p"
-python -B tools/proto/finish_task.py --id P-12e --summary "Built the three F-5E exterior levels from approved LOD0 bcccc792e9e4 and retained all twenty maps. UE 5.9 editor tests verified the moving controls, seven clearance gauges and both directions of each switch. Native KTX2 integration remains with Track A under B02." --dry-run
-```
+This is an editor-reviewed candidate for the joint family review. P-12e-01 covers live part resolution and identity. B02 covers native texture loading and accounting. Both remain with Track A. No adoption, pin changes or new task are implied.
 
 ## Reviewed files
 
