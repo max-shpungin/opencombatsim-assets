@@ -1,3 +1,45 @@
+# P-12e · LOD0 approved · Track B paused
+
+**Max approved the 1986 IHQ F-5E exterior LOD0 `bcccc792e9e4` on 26 December 2026 UTC. Stop here.** Max explicitly directed that no further Track B work begin. Pass 3, LOD1–3, transitions, completion, integration and adoption remain on hold.
+
+The [approval record](approved-lod0/APPROVAL.json) identifies the exact [runtime GLB](approved-lod0/f5e_exterior_lod0.glb) and [20 external KTX2 maps](approved-lod0/maps/). Keep this read-only set together. The older GLB and maps at the task root belong to `65940f9f5030` and must stay separate.
+
+| Approved identity or evidence | SHA-256 |
+| --- | --- |
+| LOD0 runtime GLB | `bcccc792e9e4beb71995d1f67865e1993bc6da77beae174bf28d2688feb85343` |
+| [Standalone inspection GLB](_renders/exports/F-5E-1986-IHQ-LOD0-bcccc792e9e4-Inspection.glb), verified against Max’s BMS copy | `e4a7e8e2680981f6f9bd6db67d970247a36d936d7c5672e07a649ea06270da32` |
+| [Frozen source and review snapshot](_renders/l0r7/panels60/verified/snapshot.json) · 813 entries | `201dfc5d3d0eb9bdaec314456e921d215bfeffbf42e8e96b2725f3fc711d2a11` |
+| Approval record | `91a31f6414039247dbd2e5e0cbebd3c1851e8a6aecb954206c16036b875accd4` |
+
+The [review files](_renders/l0r7/panels60/NEXT.md) and [reproduction notes](_renders/l0r7/panels60/verified/CHECKPOINT.md) are preserved as presented. This decision supersedes their pending status and all earlier instructions below. It applies to LOD0 only. P-12e remains incomplete.
+
+---
+
+## Historical review hold for `65940f9f5030` (superseded)
+
+**Stop here.** The replacement candidate is complete for personal inspection only. Max has not approved this LOD0. No lower levels, transitions, receipt, pin, branch integration or adoption. Preserve these bytes. Only an explicit request from Max for a correction authorizes a revised LOD0, which needs a separate snapshot and review. Approval must identify this exact GLB and twenty maps before the reserved pass may begin.
+
+## Current configuration and files
+
+- 1986 IHQ F-5E Tiger II, single seat. Short probe, rounded shark-nose plan and fine chine, enlarged LEX, revised inlet lips and paired warning receiver covers. Technical stencils on tactical gray. Max superseded the old USAF 527th and 49 finish for this cycle. The F-5F photographs and dimensions stay with P-13. [Sources and scope](SOURCES.md) · [Track A](TRACK_A.md).
+- [Runtime LOD0](f5e_exterior_lod0.glb) · `65940f9f5030dfb1a8b8b3c326d4dbd4b39e007a787e2d6757722c8d6fc8b2d2`. Keep [all 20 external maps](maps/) with it. [Production review](production_review.json) binds the manifest, GLBs, map checksums, six original evidence images and the review decision. [Reproduction](REPRODUCE.md) identifies the remaining local studies and how to repeat them.
+- [Animated inspection GLB](_renders/l0r2/review-65940f9f5030-43f2772f36/F-5E-1986-IHQ-LOD0-Inspection.glb) · `43f2772f3666fd664562dbe263dbc174a4886463c3d5c1fad0f90541ec3a90ad`. It embeds PNGs decoded from the compressed top mips. It contains exterior inspection, ground turn and parked reset tracks. [Snapshot register](_renders/l0r2/review-65940f9f5030-43f2772f36/snapshot.json) · `5aed5a247069f03748c03234cc644be4c561375bc2c647085b01a29d5a26dd5b`. These ignored files are preserved locally.
+- [Representative frame](evidence/ue5.png) · [Receiver](evidence/cheek_quarter_L15.png) · [Inlet](evidence/j3052_intake.png) · [Raw port](evidence/cell_intake_L_off.png) · [Raw starboard](evidence/cell_intake_R_off.png) · [Seven gauges](evidence/loads_gear.png). The [original inspection](V10_INSPECTION.md) lists Max’s 33 images. The [review plan](LOD0_REVIEW.md) remains historical context.
+
+## Passes and outstanding checks
+
+The rejected attempt remains closed. The directed restart used pass 1 for the protected baseline and defect studies and pass 2 for finishing, retest and capture. Pass 3 remains reserved. Local modeling iterations and retests belong to the finishing pass. The review exports reproduce from v10 without the earlier rejected reduction.
+
+1. **Await Max.** The nose received local positive feedback. That does not approve the complete candidate. Copy Max’s eventual decision against exact file identities. Retain the prior review if a change is requested.
+2. **B02 is open.** Direct UE 5.9 imports the runtime scene with 54 slots but binds zero of its 20 external KTX2 maps. The independent inventory counts 251 mip levels and 324,709,568 BC bytes. The SDK currently estimates zero bytes. The visual comparison uses the decoded control. Native loading, mip and memory handling, live motion, lamp states and component versus bone resolution need Track A work before integration.
+3. **Do not infer broader coverage.** The seven mounted test objects are clearance envelopes. Live store combinations, flight, packaged performance, headset appearance, cross-LOD handoffs and the locked packet are outside this review. The current production decision is deliberately pending.
+
+---
+
+## Historical handoff before the directed restart
+
+The original text below preserves the rejected attempt and v10 source record. Its numbered finish, old pass status and next-session instructions are superseded by the review hold above.
+
 # P-12e · Rejected attempt and fresh-session handoff
 
 **Max rejected all four P-12e levels on 23 December 2026. No LOD0 has approval.** The first attempt reached pass 3 of 3 and ends here, incomplete. Max directed a fresh start from the accepted P-12d v10. No replacement has been built and no completion receipt issued.

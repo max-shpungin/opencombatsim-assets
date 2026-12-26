@@ -1,0 +1,45 @@
+{
+  "task_id": "P-12e",
+  "branch": "proto/p-12e",
+  "asset": "1986 IHQ F-5E Tiger II single-seat exterior",
+  "lod": 0,
+  "decision": "approved",
+  "approved_by": "Max",
+  "recorded_utc": "2026-12-26T00:04:30+00:00",
+  "scope": "Visual approval of this exact LOD0 and its 20 KTX2 maps.",
+  "track_b": "Paused by Max. No further work authorized.",
+  "runtime": "f5e_exterior_lod0.glb",
+  "sha256": {
+    "f5e_exterior_lod0.glb": "bcccc792e9e4beb71995d1f67865e1993bc6da77beae174bf28d2688feb85343",
+    "maps/F5E_Cabin_Color.ktx2": "29689a91c649a8db22a9e35a2b30a51f343aaf472248385e43f7ae86c5b9fb17",
+    "maps/F5E_Cabin_Normal.ktx2": "6748aae580aa3f52212ab9e2065078f0f5842d5a6263eaebd985629298d42062",
+    "maps/F5E_Cabin_ORM.ktx2": "0e891e64c233182344986a78fd3116e8beb31382915bd48ccf1218ff884700a5",
+    "maps/F5E_Gear_Color.ktx2": "57dec7ec2fd24f347973f44576ac1aff5ef31953f02b3d4d16b3f1082b36d06e",
+    "maps/F5E_Gear_Normal.ktx2": "4466c7af6ddb39fe662d43d912f92606a3844a0dedbd182a80a96307db73dc53",
+    "maps/F5E_Gear_ORM.ktx2": "132189897dd1f9a645b8c22f294be7673551789a062227d5a74af10a4b80d0fd",
+    "maps/F5E_Lower_Color.ktx2": "e157ea34577b9d7def3fca844ddbcf35cd50640ab382c7aa31c8141172c45236",
+    "maps/F5E_Lower_Normal.ktx2": "5126528ec3b4f162f71db14514a1187fdf94aa2f0dde491e34d2b7fe6406fa5b",
+    "maps/F5E_Lower_ORM.ktx2": "c5117ac191f31a7349eea4b5a54ce06c5f9b38e02234c43c22f20afe1aac1d99",
+    "maps/F5E_Markings_Color.ktx2": "2d2733ec3f107253af9672d9dde80dd34bc0fa542920532c4791ef57707ba19f",
+    "maps/F5E_Optics_Color.ktx2": "8a5da08fd5e1a5ec1448e0bd3c74e374fa15ce9a9c917adbdab24b54cbad86c5",
+    "maps/F5E_Port_Color.ktx2": "c8ce8d532492484912ea840f71462c3c414ba0742c84b3d5dfb0c524089cd4e5",
+    "maps/F5E_Port_Normal.ktx2": "b60cb049cee842b018efc6a12c2701cf771b69bc2a65c62afd2fed301ecf76b5",
+    "maps/F5E_Port_ORM.ktx2": "56d174df479cf9b561a2f3bbc2940be3dde8c37c45e1f9fe1161aa035b6f424d",
+    "maps/F5E_Starboard_Color.ktx2": "7d1ce9cc9648ecf6e43beec7c98f1d2427fefbe115ed744678f73e0d12917e73",
+    "maps/F5E_Starboard_Normal.ktx2": "b93e2a40a2093602469fee78506a80d291850447c329bd460177c397fe1a93e7",
+    "maps/F5E_Starboard_ORM.ktx2": "bcf09838755e15287df401c1d8d77fd863213b24284986f95734c14ab599b831",
+    "maps/F5E_Upper_Color.ktx2": "af20ac4f62c065c426288f25decfa3f6be1684e90fc990ac13763a2fdcfcd087",
+    "maps/F5E_Upper_Normal.ktx2": "de8e0c7a49a17091d02b50cc3136d9f08f80f93fbbb0c1a6f6f85b38597342e9",
+    "maps/F5E_Upper_ORM.ktx2": "506d8948707f5fbcb64fcf45648f8d7b93ed2ea767cbb72561505f44614a63f2"
+  },
+  "reviewed_inspection": {
+    "task_relative_path": "_renders/exports/F-5E-1986-IHQ-LOD0-bcccc792e9e4-Inspection.glb",
+    "bytes": 122645816,
+    "sha256": "e4a7e8e2680981f6f9bd6db67d970247a36d936d7c5672e07a649ea06270da32"
+  },
+  "frozen_review": {
+    "task_relative_path": "_renders/l0r7/panels60/verified/snapshot.json",
+    "sha256": "201dfc5d3d0eb9bdaec314456e921d215bfeffbf42e8e96b2725f3fc711d2a11",
+    "files": 813
+  }
+}
