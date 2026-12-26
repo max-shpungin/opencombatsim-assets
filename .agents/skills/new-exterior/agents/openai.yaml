@@ -1,0 +1,7 @@
+interface:
+  display_name: "New Exterior"
+  short_description: "Interactive wizard to launch a new aircraft exterior build"
+  default_prompt: "Use $new-exterior to walk me through starting a new aircraft exterior model."
+
+policy:
+  allow_implicit_invocation: true
