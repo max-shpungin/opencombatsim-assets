@@ -109,7 +109,7 @@ def main() -> int:
             if tok not in lc_txt:
                 errors.append(f"[License] LICENSE-CODE missing `{tok}`")
 
-    for tool_root in (repo / "tools/proto", repo / "tools/asset_review"):
+    for tool_root in (repo / "tools/proto", repo / "tools/asset_review", repo / ".agents/skills"):
         if tool_root.is_dir():
             for sp in sorted(tool_root.rglob("*.py")):
                 hdr = "\n".join(sp.read_text(encoding="utf-8", errors="ignore").splitlines()[:15])
@@ -336,7 +336,7 @@ def main() -> int:
             errors.append(f"[Harness] test_dual_frustum.mjs failed: {(res.stderr or res.stdout).strip()}")
 
     import py_compile
-    for py_root in (repo / "tools/blender", repo / "tools/proto", repo / "tools/asset_review"):
+    for py_root in (repo / "tools/blender", repo / "tools/proto", repo / "tools/asset_review", repo / ".agents/skills"):
         if py_root.is_dir():
             for py_f in sorted(py_root.rglob("*.py")):
                 try:
@@ -355,6 +355,33 @@ def main() -> int:
         res = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, 'tools/proto'); import ue5_env"], cwd=repo, capture_output=True, text=True)
         if res.returncode != 0:
             errors.append(f"[Pipeline] ue5_env.py import smoke failed: {(res.stderr or res.stdout).strip()}")
+
+    # 7. B08 exterior_project schema & fixtures validation
+    b08_schema = repo / "tools/proto/schemas/exterior_project.schema.json"
+    b08_fixtures = repo / "tools/proto/schemas/fixtures"
+    if b08_schema.is_file():
+        try:
+            raw_schema = b08_schema.read_text(encoding="utf-8")
+            if REF_LEAK_RE.search(raw_schema):
+                errors.append("[B08] exterior_project.schema.json leaks local reference_docs/ path")
+            sdoc = json.loads(raw_schema)
+            if sdoc.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+                errors.append("[B08] exterior_project.schema.json unexpected $schema URI")
+        except Exception as exc:
+            errors.append(f"[B08] exterior_project.schema.json parse failed: {exc}")
+        if b08_fixtures.is_dir():
+            from exterior_project import validate_project_document
+            for fix_p in sorted(b08_fixtures.glob("*.json")):
+                try:
+                    raw_fix = fix_p.read_text(encoding="utf-8")
+                    if REF_LEAK_RE.search(raw_fix):
+                        errors.append(f"[B08] fixture {fix_p.relative_to(repo)} leaks local reference_docs/ path")
+                    fdoc = json.loads(raw_fix)
+                    ferrs = validate_project_document(fdoc)
+                    for fe in ferrs:
+                        errors.append(f"[B08] fixture {fix_p.relative_to(repo)}: {fe}")
+                except Exception as exc:
+                    errors.append(f"[B08] fixture {fix_p.relative_to(repo)} failed: {exc}")
 
     if errors:
         print(f"OPENCOMBATSIM-ASSETS CHECK FAILED ({len(errors)} error(s)):", file=sys.stderr)

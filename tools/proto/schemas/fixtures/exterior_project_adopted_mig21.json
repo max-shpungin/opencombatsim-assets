@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "interface_version": "b08.exterior_project.v1",
+  "project_id": "mig21-exterior-sandbox",
+  "slug": "mig21",
+  "variant": "1986 MiG-21bis (Type 75)",
+  "quality_tier": "fleet_airframe",
+  "workspace_mode": "sandbox",
+  "workflow_mode": "directed_production",
+  "project_status": "awaiting_plan_approval",
+  "state_revision": 1,
+  "writer_authority": {
+    "initialized_by": "exterior-director",
+    "sole_writer": "exterior-director",
+    "last_writer": "exterior-director",
+    "last_written_at": "2026-12-26T20:15:00Z"
+  },
+  "queue_task_id": "mig21-fishbed-exterior",
+  "branch": "sandbox/mig21-exterior",
+  "task_dir": "prototypes/sandbox_mig21_exterior",
+  "finish_mode": "neutral_tactical_replaceable_markings",
+  "study_pack": {
+    "pack_id": "mig21bis_exterior",
+    "pack_kind": "owner_study",
+    "pack_rel": "owner_study/mig21bis_exterior",
+    "view_count": 18,
+    "has_spec_sheet": true,
+    "has_sources_md": true,
+    "has_provenance_json": true,
+    "provenance_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "created_at": "2026-12-26T20:15:00Z",
+  "updated_at": "2026-12-26T20:15:00Z",
+  "baseline": {
+    "adopted_from_existing": true,
+    "adopted_at": "2026-12-26T20:15:00Z",
+    "git_commit": "a6b4365",
+    "working_tree_clean": true,
+    "manifest": "asset_manifest.toml",
+    "production_review": "production_review.json",
+    "checkpoint_md": "CHECKPOINT.md",
+    "sources_md": "SOURCES.md",
+    "recorded_passes": 3,
+    "verified_hash_count": 8,
+    "hash_mismatches": [],
+    "candidate_sha256": {
+      "Fishbed_Color.ktx2": "5fc09364a48b3f6c258913c68cd7fa6a1db9a2c6aae2a7a6bab1e24d8f3e245a",
+      "Fishbed_Normal.ktx2": "e90fa884bde17c31e22248715a8d6b6bbeb0cd4a188d453d5df99345c3663de5",
+      "Fishbed_ORM.ktx2": "bad3cf54a8a767d17ca4151831ae01f9f73a36f541f8cb0a098b9c32a51825a2",
+      "Identity_Color.ktx2": "cb559b3fe7d890308054370b88db30144e95e4848add1b912b75be3a80c566e1",
+      "mig21bis_lod0.glb": "a424f81325de7b346ce8ed850574d86cca2fc7a4f67baa408cc4d6718bddcbda",
+      "mig21bis_lod1.glb": "979a907884629e3070c6fa8b1cd4afda73e2d6edf308ed059e5dbad4c4288359",
+      "mig21bis_lod2.glb": "334513f92e511f48bc1871bfe6b166ba01cad5858260f3cea301fe697fea73ff",
+      "mig21bis_lod3.glb": "53d3104be30d68a33d911ff64b110ea340e63500563f2b21b6422588b7aab93a"
+    }
+  },
+  "plan_approval": {
+    "required": true,
+    "status": "pending",
+    "owner": "Max",
+    "current_plan_sha256": "e4a52bd44bb46c38dd8671af92fcba5c22150e411b8fd144ea02fffcda08a746",
+    "approved_plan_sha256": null,
+    "message": null,
+    "decided_at": null
+  },
+  "recovery": {
+    "active_slice_id": "cockpit-reconstruction-periscope",
+    "last_good_commit": "a6b4365",
+    "active_worker": null,
+    "interrupted_runs": [],
+    "resume_hint": "Present proposed slice plan to Max for digest-bound plan approval before launching the first isolated worker."
+  },
+  "slices": [
+    {
+      "slice_id": "cockpit-reconstruction-periscope",
+      "title": "MiG-21bis visible cockpit bay, KM-1M seat & canopy periscope reconstruction",
+      "slice_kind": "sub_assembly",
+      "quality_tier": "fleet_airframe",
+      "depends_on": [],
+      "promotion_target": null,
+      "status": "pending",
+      "stale_reason": null,
+      "requires_independent_review": true,
+      "requires_integration_review": false,
+      "requires_owner_approval": true,
+      "execution_limits": {
+        "max_passes": 3,
+        "completed_passes": 0,
+        "max_revision_attempts": 3,
+        "revision_attempts": 0
+      },
+      "worker_policy": {
+        "isolated_worker": true,
+        "recommended_profile": "signature",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "last_execution": null
+      },
+      "reviewer_policy": {
+        "isolated_reviewer": true,
+        "recommended_profile": "focused",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "last_execution": null
+      },
+      "input_digests": {
+        "baseline": {},
+        "upstream_slices": {},
+        "external_inputs": {}
+      },
+      "artifacts": {
+        "manifest": null,
+        "candidate_sha256": {},
+        "ue_captures": [],
+        "independent_review_ref": null,
+        "review_packet": null,
+        "preview_export_id": null
+      },
+      "independent_review": {
+        "status": "not_started",
+        "reviewer_isolated": true,
+        "reviewed_sha256": {},
+        "summary": null,
+        "reviewed_at": null
+      },
+      "integration_review": null,
+      "owner_approval": {
+        "status": "pending",
+        "owner": "Max",
+        "approved_sha256": {},
+        "message": null,
+        "decided_at": null
+      },
+      "revisions": []
+    },
+    {
+      "slice_id": "warsaw-pact-pilot",
+      "title": "Reusable Warsaw Pact seated jet pilot candidate (ZSh-5 / KM-34)",
+      "slice_kind": "shared_kit_candidate",
+      "quality_tier": "crew_infantry",
+      "depends_on": [],
+      "promotion_target": "aircrew-nato-pact",
+      "status": "pending",
+      "stale_reason": null,
+      "requires_independent_review": true,
+      "requires_integration_review": false,
+      "requires_owner_approval": true,
+      "execution_limits": {
+        "max_passes": 3,
+        "completed_passes": 0,
+        "max_revision_attempts": 3,
+        "revision_attempts": 0
+      },
+      "worker_policy": {
+        "isolated_worker": true,
+        "recommended_profile": "signature",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "xhigh",
+        "last_execution": null
+      },
+      "reviewer_policy": {
+        "isolated_reviewer": true,
+        "recommended_profile": "focused",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "last_execution": null
+      },
+      "input_digests": {
+        "baseline": {},
+        "upstream_slices": {},
+        "external_inputs": {}
+      },
+      "artifacts": {
+        "manifest": null,
+        "candidate_sha256": {},
+        "ue_captures": [],
+        "independent_review_ref": null,
+        "review_packet": null,
+        "preview_export_id": null
+      },
+      "independent_review": {
+        "status": "not_started",
+        "reviewer_isolated": true,
+        "reviewed_sha256": {},
+        "summary": null,
+        "reviewed_at": null
+      },
+      "integration_review": null,
+      "owner_approval": {
+        "status": "pending",
+        "owner": "Max",
+        "approved_sha256": {},
+        "message": null,
+        "decided_at": null
+      },
+      "revisions": []
+    },
+    {
+      "slice_id": "occupied-aircraft-integration",
+      "title": "Occupied MiG-21bis exterior integration, fit clearances & UE 5.9 check",
+      "slice_kind": "integration",
+      "quality_tier": "fleet_airframe",
+      "depends_on": [
+        "cockpit-reconstruction-periscope",
+        "warsaw-pact-pilot"
+      ],
+      "promotion_target": null,
+      "status": "pending",
+      "stale_reason": null,
+      "requires_independent_review": true,
+      "requires_integration_review": true,
+      "requires_owner_approval": true,
+      "execution_limits": {
+        "max_passes": 3,
+        "completed_passes": 0,
+        "max_revision_attempts": 3,
+        "revision_attempts": 0
+      },
+      "worker_policy": {
+        "isolated_worker": true,
+        "recommended_profile": "focused",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "last_execution": null
+      },
+      "reviewer_policy": {
+        "isolated_reviewer": true,
+        "recommended_profile": "focused",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "last_execution": null
+      },
+      "input_digests": {
+        "baseline": {},
+        "upstream_slices": {},
+        "external_inputs": {}
+      },
+      "artifacts": {
+        "manifest": null,
+        "candidate_sha256": {},
+        "ue_captures": [],
+        "independent_review_ref": null,
+        "review_packet": null,
+        "preview_export_id": null
+      },
+      "independent_review": {
+        "status": "not_started",
+        "reviewer_isolated": true,
+        "reviewed_sha256": {},
+        "summary": null,
+        "reviewed_at": null
+      },
+      "integration_review": {
+        "status": "not_started",
+        "reviewer_isolated": true,
+        "reviewed_sha256": {},
+        "summary": null,
+        "reviewed_at": null
+      },
+      "owner_approval": {
+        "status": "pending",
+        "owner": "Max",
+        "approved_sha256": {},
+        "message": null,
+        "decided_at": null
+      },
+      "revisions": []
+    },
+    {
+      "slice_id": "animation-exports-final-qa",
+      "title": "LOD1-LOD3 sync, standalone animated preview GLB, verify_exterior & final QA",
+      "slice_kind": "finalization",
+      "quality_tier": "fleet_airframe",
+      "depends_on": [
+        "occupied-aircraft-integration"
+      ],
+      "promotion_target": null,
+      "status": "pending",
+      "stale_reason": null,
+      "requires_independent_review": true,
+      "requires_integration_review": false,
+      "requires_owner_approval": true,
+      "execution_limits": {
+        "max_passes": 3,
+        "completed_passes": 0,
+        "max_revision_attempts": 2,
+        "revision_attempts": 0
+      },
+      "worker_policy": {
+        "isolated_worker": true,
+        "recommended_profile": "focused",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "last_execution": null
+      },
+      "reviewer_policy": {
+        "isolated_reviewer": true,
+        "recommended_profile": "focused",
+        "model": "gpt-6.3-astra",
+        "reasoning_effort": "high",
+        "last_execution": null
+      },
+      "input_digests": {
+        "baseline": {},
+        "upstream_slices": {},
+        "external_inputs": {}
+      },
+      "artifacts": {
+        "manifest": null,
+        "candidate_sha256": {},
+        "ue_captures": [],
+        "independent_review_ref": null,
+        "review_packet": null,
+        "preview_export_id": "mig21bis-final-preview"
+      },
+      "independent_review": {
+        "status": "not_started",
+        "reviewer_isolated": true,
+        "reviewed_sha256": {},
+        "summary": null,
+        "reviewed_at": null
+      },
+      "integration_review": null,
+      "owner_approval": {
+        "status": "pending",
+        "owner": "Max",
+        "approved_sha256": {},
+        "message": null,
+        "decided_at": null
+      },
+      "revisions": []
+    }
+  ],
+  "preview_exports": [
+    {
+      "export_id": "mig21bis-final-preview",
+      "slice_id": "animation-exports-final-qa",
+      "path": "_renders/preview/mig21bis_preview.glb",
+      "non_shipping": true,
+      "freshness_status": "not_exported",
+      "stale_reasons": [],
+      "preview_sha256": null,
+      "bytes": 0,
+      "copyright_verified": false,
+      "source_lod0_sha256": null,
+      "source_texture_sha256": {},
+      "component_input_sha256": {},
+      "animation_def_sha256": {},
+      "export_config": {
+        "texture_format": "png",
+        "max_texture_dim": 2048,
+        "include_animations": true,
+        "animations": [
+          "gear_cycle",
+          "control_surfaces",
+          "canopy_open",
+          "shock_cone",
+          "speedbrakes"
+        ],
+        "config_sha256": "0b3cf9b1e2d08d525622cbb1923b9f3e3b5475dedd6a9a686edf50809f3d9291"
+      },
+      "exported_at": null
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-26T20:15:00Z",
+      "state_revision": 1,
+      "actor": "exterior-director",
+      "event": "project_adopted",
+      "slice_id": null,
+      "note": "Non-destructively adopted existing baseline commit a6b4365 (8 verified hashes)."
+    }
+  ]
+}

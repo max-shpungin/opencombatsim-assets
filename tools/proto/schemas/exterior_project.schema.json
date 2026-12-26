@@ -1,0 +1,780 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/max-shpungin/opencombatsim-assets/schemas/exterior_project.schema.json",
+  "title": "OpenCombatSim Track B Exterior Project State (B08 v1)",
+  "description": "Shared, versioned orchestration state for supervised multi-slice aircraft and rotorcraft exterior builds. Complementary to asset_manifest.toml, production_review.json, RECEIPT.json, and CHECKPOINT.md (never duplicates authoritative validator or review payloads). SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "interface_version",
+    "project_id",
+    "slug",
+    "variant",
+    "quality_tier",
+    "workspace_mode",
+    "workflow_mode",
+    "project_status",
+    "state_revision",
+    "writer_authority",
+    "queue_task_id",
+    "branch",
+    "task_dir",
+    "finish_mode",
+    "study_pack",
+    "created_at",
+    "updated_at",
+    "baseline",
+    "plan_approval",
+    "recovery",
+    "slices",
+    "preview_exports",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "interface_version": {
+      "const": "b08.exterior_project.v1"
+    },
+    "project_id": {
+      "$ref": "#/$defs/slug_id"
+    },
+    "slug": {
+      "$ref": "#/$defs/slug_id"
+    },
+    "variant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality_tier": {
+      "$ref": "#/$defs/exterior_tier"
+    },
+    "workspace_mode": {
+      "type": "string",
+      "enum": ["sandbox", "production_queue"]
+    },
+    "workflow_mode": {
+      "type": "string",
+      "enum": ["directed_production", "staged", "autonomous"]
+    },
+    "project_status": {
+      "type": "string",
+      "enum": [
+        "initialized",
+        "awaiting_plan_approval",
+        "in_progress",
+        "awaiting_owner_approval",
+        "blocked",
+        "completed",
+        "aborted"
+      ]
+    },
+    "state_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "writer_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initialized_by", "sole_writer", "last_writer", "last_written_at"],
+      "properties": {
+        "initialized_by": {
+          "type": "string",
+          "enum": ["new-exterior", "setup_exterior_sandbox", "exterior-director"]
+        },
+        "sole_writer": {
+          "type": "string",
+          "enum": ["exterior-director", "new-exterior"]
+        },
+        "last_writer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_written_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        }
+      }
+    },
+    "queue_task_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_dir": {
+      "$ref": "#/$defs/rel_posix_path"
+    },
+    "finish_mode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "study_pack": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/study_pack_ref" }
+      ]
+    },
+    "created_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "baseline": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/baseline_snapshot" }
+      ]
+    },
+    "plan_approval": {
+      "$ref": "#/$defs/plan_approval"
+    },
+    "recovery": {
+      "$ref": "#/$defs/recovery_state"
+    },
+    "slices": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/slice_record" }
+    },
+    "preview_exports": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/preview_export" }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/event_record" }
+    },
+    "director_meta": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "slug_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256_map": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/sha256_hex" },
+      "propertyNames": { "$ref": "#/$defs/rel_posix_path" }
+    },
+    "rel_posix_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "preview_rel_path": {
+      "type": "string",
+      "pattern": "^_renders/preview/(?!.*\\\\)(?!.*\\.\\.).+\\.glb$"
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$"
+    },
+    "exterior_tier": {
+      "type": "string",
+      "enum": ["hero_airframe", "fleet_airframe", "fleet_rotorcraft"]
+    },
+    "slice_tier": {
+      "type": "string",
+      "enum": [
+        "hero_cockpit",
+        "hero_airframe",
+        "fleet_airframe",
+        "fleet_rotorcraft",
+        "crew_infantry",
+        "ordnance_prop"
+      ]
+    },
+    "session_profile": {
+      "type": "string",
+      "enum": ["routine", "focused", "signature", "batch", "experiment"]
+    },
+    "reasoning_effort": {
+      "type": ["string", "null"],
+      "enum": ["low", "medium", "high", "xhigh", "max", "ultra", null]
+    },
+    "study_pack_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pack_id",
+        "pack_kind",
+        "pack_rel",
+        "view_count",
+        "has_spec_sheet",
+        "has_sources_md",
+        "has_provenance_json",
+        "provenance_sha256"
+      ],
+      "properties": {
+        "pack_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "pack_kind": {
+          "type": "string",
+          "enum": ["owner_study", "official_pack"]
+        },
+        "pack_rel": {
+          "type": "string",
+          "pattern": "^(?:owner_study|packs)/[a-z0-9][a-z0-9_-]*$"
+        },
+        "view_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "has_spec_sheet": { "type": "boolean" },
+        "has_sources_md": { "type": "boolean" },
+        "has_provenance_json": { "type": "boolean" },
+        "provenance_sha256": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/sha256_hex" }
+          ]
+        }
+      }
+    },
+    "baseline_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adopted_from_existing",
+        "adopted_at",
+        "git_commit",
+        "working_tree_clean",
+        "manifest",
+        "production_review",
+        "checkpoint_md",
+        "sources_md",
+        "recorded_passes",
+        "verified_hash_count",
+        "hash_mismatches",
+        "candidate_sha256"
+      ],
+      "properties": {
+        "adopted_from_existing": { "type": "boolean" },
+        "adopted_at": { "$ref": "#/$defs/utc_timestamp" },
+        "git_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "working_tree_clean": { "type": "boolean" },
+        "manifest": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rel_posix_path" }]
+        },
+        "production_review": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rel_posix_path" }]
+        },
+        "checkpoint_md": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rel_posix_path" }]
+        },
+        "sources_md": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rel_posix_path" }]
+        },
+        "recorded_passes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_hash_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hash_mismatches": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "candidate_sha256": { "$ref": "#/$defs/sha256_map" }
+      }
+    },
+    "plan_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "status",
+        "owner",
+        "current_plan_sha256",
+        "approved_plan_sha256",
+        "message",
+        "decided_at"
+      ],
+      "properties": {
+        "required": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "stale", "rejected"]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "current_plan_sha256": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha256_hex" }]
+        },
+        "approved_plan_sha256": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha256_hex" }]
+        },
+        "message": { "type": ["string", "null"] },
+        "decided_at": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/utc_timestamp" }]
+        }
+      }
+    },
+    "worker_lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worker_id",
+        "role",
+        "slice_id",
+        "status",
+        "started_at",
+        "expected_state_revision",
+        "requested_model",
+        "requested_reasoning_effort",
+        "actual_model",
+        "actual_reasoning_effort",
+        "substitution_approved_by"
+      ],
+      "properties": {
+        "worker_id": { "type": "string", "minLength": 1 },
+        "role": {
+          "type": "string",
+          "enum": ["slice_worker", "independent_reviewer", "integration_reviewer"]
+        },
+        "slice_id": { "$ref": "#/$defs/slug_id" },
+        "status": {
+          "type": "string",
+          "enum": ["running", "interrupted", "completed", "aborted"]
+        },
+        "started_at": { "$ref": "#/$defs/utc_timestamp" },
+        "ended_at": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/utc_timestamp" }]
+        },
+        "expected_state_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requested_model": { "type": ["string", "null"] },
+        "requested_reasoning_effort": { "$ref": "#/$defs/reasoning_effort" },
+        "actual_model": { "type": ["string", "null"] },
+        "actual_reasoning_effort": { "$ref": "#/$defs/reasoning_effort" },
+        "substitution_approved_by": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "recovery_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active_slice_id",
+        "last_good_commit",
+        "active_worker",
+        "interrupted_runs",
+        "resume_hint"
+      ],
+      "properties": {
+        "active_slice_id": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/slug_id" }]
+        },
+        "last_good_commit": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }
+          ]
+        },
+        "active_worker": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/worker_lease" }]
+        },
+        "interrupted_runs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/worker_lease" }
+        },
+        "resume_hint": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "execution_telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested_model",
+        "requested_reasoning_effort",
+        "actual_model",
+        "actual_reasoning_effort",
+        "substituted",
+        "substitution_note",
+        "recorded_at"
+      ],
+      "properties": {
+        "requested_model": { "type": ["string", "null"] },
+        "requested_reasoning_effort": { "$ref": "#/$defs/reasoning_effort" },
+        "actual_model": { "type": ["string", "null"] },
+        "actual_reasoning_effort": { "$ref": "#/$defs/reasoning_effort" },
+        "substituted": { "type": "boolean" },
+        "substitution_note": { "type": ["string", "null"] },
+        "recorded_at": { "$ref": "#/$defs/utc_timestamp" }
+      }
+    },
+    "worker_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isolated_worker",
+        "recommended_profile",
+        "model",
+        "reasoning_effort",
+        "last_execution"
+      ],
+      "properties": {
+        "isolated_worker": { "type": "boolean" },
+        "recommended_profile": { "$ref": "#/$defs/session_profile" },
+        "model": { "type": ["string", "null"], "minLength": 1 },
+        "reasoning_effort": { "$ref": "#/$defs/reasoning_effort" },
+        "last_execution": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/execution_telemetry" }]
+        }
+      }
+    },
+    "reviewer_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isolated_reviewer",
+        "recommended_profile",
+        "model",
+        "reasoning_effort",
+        "last_execution"
+      ],
+      "properties": {
+        "isolated_reviewer": { "type": "boolean" },
+        "recommended_profile": { "$ref": "#/$defs/session_profile" },
+        "model": { "type": ["string", "null"], "minLength": 1 },
+        "reasoning_effort": { "$ref": "#/$defs/reasoning_effort" },
+        "last_execution": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/execution_telemetry" }]
+        }
+      }
+    },
+    "execution_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_passes",
+        "completed_passes",
+        "max_revision_attempts",
+        "revision_attempts"
+      ],
+      "properties": {
+        "max_passes": { "type": "integer", "minimum": 1 },
+        "completed_passes": { "type": "integer", "minimum": 0 },
+        "max_revision_attempts": { "type": "integer", "minimum": 0 },
+        "revision_attempts": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "review_gate_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewer_isolated",
+        "reviewed_sha256",
+        "summary",
+        "reviewed_at"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "passed", "changes_requested", "stale"]
+        },
+        "reviewer_isolated": { "type": "boolean" },
+        "reviewed_sha256": { "$ref": "#/$defs/sha256_map" },
+        "summary": { "type": ["string", "null"] },
+        "reviewed_at": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/utc_timestamp" }]
+        }
+      }
+    },
+    "owner_approval_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "owner",
+        "approved_sha256",
+        "message",
+        "decided_at"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "revision_requested", "stale"]
+        },
+        "owner": { "type": "string", "minLength": 1 },
+        "approved_sha256": { "$ref": "#/$defs/sha256_map" },
+        "message": { "type": ["string", "null"] },
+        "decided_at": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/utc_timestamp" }]
+        }
+      }
+    },
+    "revision_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_index",
+        "requested_by",
+        "requested_at",
+        "feedback",
+        "prior_candidate_sha256",
+        "prior_completed_passes"
+      ],
+      "properties": {
+        "revision_index": { "type": "integer", "minimum": 1 },
+        "requested_by": {
+          "type": "string",
+          "enum": ["Max", "independent_reviewer", "integration_reviewer"]
+        },
+        "requested_at": { "$ref": "#/$defs/utc_timestamp" },
+        "feedback": { "type": "string", "minLength": 1 },
+        "prior_candidate_sha256": { "$ref": "#/$defs/sha256_map" },
+        "prior_completed_passes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "slice_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slice_id",
+        "title",
+        "slice_kind",
+        "quality_tier",
+        "depends_on",
+        "promotion_target",
+        "status",
+        "stale_reason",
+        "requires_independent_review",
+        "requires_integration_review",
+        "requires_owner_approval",
+        "execution_limits",
+        "worker_policy",
+        "reviewer_policy",
+        "input_digests",
+        "artifacts",
+        "independent_review",
+        "integration_review",
+        "owner_approval",
+        "revisions"
+      ],
+      "properties": {
+        "slice_id": { "$ref": "#/$defs/slug_id" },
+        "title": { "type": "string", "minLength": 1 },
+        "slice_kind": {
+          "type": "string",
+          "enum": [
+            "airframe_pass",
+            "sub_assembly",
+            "shared_kit_candidate",
+            "integration",
+            "adaptation",
+            "finalization"
+          ]
+        },
+        "quality_tier": { "$ref": "#/$defs/slice_tier" },
+        "depends_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug_id" }
+        },
+        "promotion_target": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in_progress",
+            "awaiting_independent_review",
+            "awaiting_owner_approval",
+            "approved",
+            "revision_requested",
+            "stale",
+            "blocked",
+            "skipped"
+          ]
+        },
+        "stale_reason": { "type": ["string", "null"] },
+        "requires_independent_review": { "type": "boolean" },
+        "requires_integration_review": { "type": "boolean" },
+        "requires_owner_approval": { "type": "boolean" },
+        "execution_limits": { "$ref": "#/$defs/execution_limits" },
+        "worker_policy": { "$ref": "#/$defs/worker_policy" },
+        "reviewer_policy": { "$ref": "#/$defs/reviewer_policy" },
+        "input_digests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["baseline", "upstream_slices", "external_inputs"],
+          "properties": {
+            "baseline": { "$ref": "#/$defs/sha256_map" },
+            "upstream_slices": {
+              "type": "object",
+              "propertyNames": { "$ref": "#/$defs/slug_id" },
+              "additionalProperties": { "$ref": "#/$defs/sha256_map" }
+            },
+            "external_inputs": { "$ref": "#/$defs/sha256_map" }
+          }
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifest",
+            "candidate_sha256",
+            "ue_captures",
+            "independent_review_ref",
+            "review_packet",
+            "preview_export_id"
+          ],
+          "properties": {
+            "manifest": {
+              "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rel_posix_path" }]
+            },
+            "candidate_sha256": { "$ref": "#/$defs/sha256_map" },
+            "ue_captures": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/rel_posix_path" }
+            },
+            "independent_review_ref": {
+              "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rel_posix_path" }]
+            },
+            "review_packet": {
+              "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rel_posix_path" }]
+            },
+            "preview_export_id": {
+              "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/slug_id" }]
+            }
+          }
+        },
+        "independent_review": { "$ref": "#/$defs/review_gate_state" },
+        "integration_review": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/review_gate_state" }]
+        },
+        "owner_approval": { "$ref": "#/$defs/owner_approval_state" },
+        "revisions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/revision_entry" }
+        },
+        "director_meta": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "preview_export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "export_id",
+        "slice_id",
+        "path",
+        "non_shipping",
+        "freshness_status",
+        "stale_reasons",
+        "preview_sha256",
+        "bytes",
+        "copyright_verified",
+        "source_lod0_sha256",
+        "source_texture_sha256",
+        "component_input_sha256",
+        "animation_def_sha256",
+        "export_config",
+        "exported_at"
+      ],
+      "properties": {
+        "export_id": { "$ref": "#/$defs/slug_id" },
+        "slice_id": { "$ref": "#/$defs/slug_id" },
+        "path": { "$ref": "#/$defs/preview_rel_path" },
+        "non_shipping": { "const": true },
+        "freshness_status": {
+          "type": "string",
+          "enum": ["not_exported", "fresh", "stale"]
+        },
+        "stale_reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "preview_sha256": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha256_hex" }]
+        },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "copyright_verified": { "type": "boolean" },
+        "source_lod0_sha256": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha256_hex" }]
+        },
+        "source_texture_sha256": { "$ref": "#/$defs/sha256_map" },
+        "component_input_sha256": { "$ref": "#/$defs/sha256_map" },
+        "animation_def_sha256": { "$ref": "#/$defs/sha256_map" },
+        "export_config": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "texture_format",
+            "max_texture_dim",
+            "include_animations",
+            "animations",
+            "config_sha256"
+          ],
+          "properties": {
+            "texture_format": {
+              "type": "string",
+              "enum": ["png", "webp"]
+            },
+            "max_texture_dim": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 2048
+            },
+            "include_animations": { "type": "boolean" },
+            "animations": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "config_sha256": { "$ref": "#/$defs/sha256_hex" }
+          }
+        },
+        "exported_at": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/utc_timestamp" }]
+        }
+      }
+    },
+    "event_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "state_revision", "actor", "event", "slice_id", "note"],
+      "properties": {
+        "at": { "$ref": "#/$defs/utc_timestamp" },
+        "state_revision": { "type": "integer", "minimum": 1 },
+        "actor": { "type": "string", "minLength": 1 },
+        "event": { "type": "string", "minLength": 1 },
+        "slice_id": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/slug_id" }]
+        },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
