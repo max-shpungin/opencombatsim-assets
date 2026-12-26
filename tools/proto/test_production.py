@@ -11,6 +11,7 @@ from itertools import product
 import json
 import os
 from pathlib import Path
+import runpy
 import struct
 import subprocess
 import sys
@@ -47,6 +48,47 @@ class TestProduction(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
+
+    def test_review_packet_camera_controls(self):
+        builder = Path(__file__).resolve().parents[1] / "asset_review/build_review_packet.py"
+        page = runpy.run_path(str(builder))["build_html"]({"title": "Camera test"})
+        guide = page.split('<div class="viewport-help">', 1)[1].split("</div>", 1)[0]
+        for binding in ("WASD", "Q/E", "C/V", "Z/X", "Shift/Alt"):
+            self.assertIn(binding, guide)
+
+        # Run the generated keyboard handlers and frame loop with a level camera facing -Z.
+        navigation = page[page.index("const FLY_KEYS"):page.index("function lightingParams(")]
+        loop = page[page.index("function loop(now)"):page.index("function defaultControlValue(")]
+        script = """
+const assert = require("node:assert/strict");
+const handlers = {};
+const window = { addEventListener(type, fn) { handlers[type] = fn; } };
+const document = { addEventListener() {} }, dialog = { open: false };
+const activeScene = () => ({ radius: 2 });
+const requestAnimationFrame = () => {};
+let state, draws;
+function drawFrame() { draws++; }
+""" + navigation + loop + """
+function press(key, modifiers = {}) {
+    state = { target: [0, 0, 0], orbitDist: 1, orbitPitch: 0, orbitYaw: 0 };
+    draws = 0;
+    const event = { code: "Key" + key, preventDefault() {}, ...modifiers };
+    handlers.keydown(event);
+    loop(lastLoopMs + 20);
+    handlers.keyup(event);
+    loop(lastLoopMs + 20);
+    assert.equal(draws, 1, key + " should move only while held");
+    return [...state.target, state.orbitYaw, state.orbitPitch];
+}
+for (const [keys, axis, sign] of [["WS", 2, -1], ["AD", 0, -1], ["QE", 3, 1],
+                                  ["CV", 4, -1], ["ZX", 1, 1]]) {
+    assert.equal(Math.sign(press(keys[0])[axis]), sign, keys[0]);
+    assert.equal(Math.sign(press(keys[1])[axis]), -sign, keys[1]);
+    const speed = mods => Math.abs(press(keys[0], mods)[axis]);
+    assert.ok(speed({shiftKey: true}) > speed() && speed() > speed({altKey: true}), keys);
+}
+"""
+        subprocess.run(["node", "-"], input=script, text=True, encoding="utf-8", check=True)
 
     def test_queue(self):
         repo = Path(__file__).resolve().parents[2]

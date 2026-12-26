@@ -53,6 +53,19 @@ Use these ten checks alongside the performance limits in AGENTS. The review reco
 
 For exterior LOD assets also sample 50 m, 300 m and 2 km. Document FOV, resolution, projected size and camera pose so comparisons can be repeated. Use screen size to judge actual transitions. For families inspect a common-scale lineup plus the differences for every member.
 
+## Review packet camera controls
+
+Every 3D review packet, including sandbox and intermediate reviews, must show the F-5F two-seat camera guide in the viewport and use the same bindings. Use the [shared packet builder](tools/asset_review/build_review_packet.py). Before handoff, check that the guide is visible and the camera responds in the 3D view.
+
+| Keys | Camera movement |
+|---|---|
+| W / S | Fly forward / backward |
+| A / D | Strafe left / right |
+| Q / E | Turn left / right |
+| C / V | Look up / down |
+| Z / X | Move vertically up / down |
+| Hold Shift / Alt | Faster / slower movement and turns |
+
 ## Monitor and VR acceptance
 
 The same 3D cockpit must support monitor flight without a headset or head tracker. Check monitor and VR separately. In one uncropped normal flight frame at native display size, verify that a player can read the radar picture and scale, see the sight, scan primary flight instruments and critical warnings, and maintain a useful forward view of the horizon or runway and surrounding cockpit. Apply this to equipment fitted at each seat. A wide FOV that makes the instruments illegible fails. Needing a camera move, zoom, lean or overlay for that scan also fails. Free look and close inspection remain appropriate for secondary controls and fine print.
