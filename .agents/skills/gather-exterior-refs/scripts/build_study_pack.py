@@ -22,11 +22,14 @@ import re
 import shutil
 import subprocess
 import sys
+import time
+import tomllib
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 USER_AGENT = (
     "OpenCombatSimCleanRoomRefGatherer/1.0 "
@@ -255,11 +258,21 @@ def search_wikimedia_commons(query: str, limit: int = 20) -> list[dict]:
 def fetch_url_bytes(url: str) -> bytes:
     check_url_clean_room(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=40) as resp:
-        data = resp.read()
-    if len(data) < 256:
-        raise ValueError(f"Downloaded payload too small ({len(data)} B) from {url}")
-    return data
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                data = resp.read()
+            if len(data) < 256:
+                raise ValueError(f"Downloaded payload too small ({len(data)} B) from {url}")
+            time.sleep(0.4)
+            return data
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < 3:
+                wait = int(exc.headers.get("Retry-After") or (8 * (attempt + 1)))
+                time.sleep(wait)
+                continue
+            raise
+    raise RuntimeError(f"Failed to download {url} after retries")
 
 
 def _toml_val(v) -> str:
@@ -289,7 +302,9 @@ def build_pack(spec_path: Path, explicit_repo: Path | None) -> dict:
     target_airframe = str(spec["target_airframe"]).strip()
     target_variant = str(spec["target_variant"]).strip()
     era = str(spec.get("era", "1986")).strip()
-    quality_tier = str(spec.get("quality_tier", "fleet_airframe")).strip()
+    reference_standard = str(spec.get("reference_standard") or "hero_reference").strip()
+    # Downstream modeling tier (hero vs fleet) is decided in Codex/queue.toml, not here.
+    legacy_tier = str(spec.get("quality_tier") or "").strip()
 
     views_spec = list(spec.get("views") or [])
     if not views_spec:
@@ -430,7 +445,7 @@ def build_pack(spec_path: Path, explicit_repo: Path | None) -> dict:
         f"target_airframe = {_toml_val(target_airframe)}",
         f"target_variant = {_toml_val(target_variant)}",
         f"era = {_toml_val(era)}",
-        f"quality_tier = {_toml_val(quality_tier)}",
+        f"reference_standard = {_toml_val(reference_standard)}",
         'authoring_frame = "blender_metric_z_up_y_fwd"',
         "",
         "[dimensions]",
@@ -448,7 +463,7 @@ def build_pack(spec_path: Path, explicit_repo: Path | None) -> dict:
         f"# {target_airframe} ({target_variant}) — Clean-Room Exterior Study Register",
         "",
         f"- **Pack directory (`.gitignore`d)**: `reference_docs/visual_refs/owner_study/{pack_name}/`",
-        f"- **Era / Target tier**: `{era}` · `{quality_tier}`",
+        f"- **Era / Reference standard**: `{era}` · `{reference_standard}` *(downstream modeling tier — hero vs. fleet — is chosen in Codex)*",
         "- **Clean-room rule**: All files below are strictly for visual/dimensional study. Never bake reference photo pixels, manual artwork, or external geometry into `.glb`, `.ktx2`, or `review_packet.html` (`finish_task.py` enforces SHA-256 + dHash checks across `owner_study/`).",
         "",
         "## Visual Views",
@@ -483,7 +498,8 @@ def build_pack(spec_path: Path, explicit_repo: Path | None) -> dict:
         "target_airframe": target_airframe,
         "target_variant": target_variant,
         "era": era,
-        "quality_tier": quality_tier,
+        "reference_standard": reference_standard,
+        **({"quality_tier": legacy_tier} if legacy_tier else {}),
         "built_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "study_only_clean_room": True,
         "views": provenance_views,
@@ -548,6 +564,203 @@ def verify_pack(pack_dir: Path, explicit_repo: Path | None) -> dict:
     }
 
 
+ANGLE_BUCKETS: dict[str, tuple[str, ...]] = {
+    "ortho_3view": ("ortho", "3view", "3_view", "drawing", "blueprint", "general arrangement"),
+    "profile_port": ("profile_port", "port_profile", "port broadside", "port side", "inflight_afterburner", "port_panels"),
+    "profile_starboard": ("profile_starboard", "starboard_profile", "starboard broadside", "starboard side", "inflight_swept"),
+    "front_nose_intake": ("front", "nose", "intake", "radome", "pitot", "chin"),
+    "canopy_spine": ("canopy", "spine", "windscreen", "cockpit", "greenhouse"),
+    "top_planform": ("top_planform", "dorsal planform", "top view", "dorsal top"),
+    "belly_weapons": ("belly", "underside", "ventral", "cannon", "gun", "gsh", "pylon", "ordnance", "stores"),
+    "gear_wells": ("gear", "wheel", "strut", "undercarriage", "skid"),
+    "tail_nozzle": ("tail", "nozzle", "exhaust", "afterburner", "fin", "stabilator", "tail_rotor", "rear_elev", "rear3q"),
+}
+
+SPEC_CORE_GROUPS: dict[str, tuple[str, ...]] = {
+    "length": ("length",),
+    "span_or_rotor": ("wingspan", "span", "rotor_diameter"),
+    "height": ("height",),
+    "area": ("wing_area", "disc_area"),
+    "sweep_or_airfoil": ("sweep", "airfoil", "anhedral", "blade"),
+    "wheelbase": ("wheelbase",),
+    "track": ("track",),
+    "tires": ("tire", "wheel"),
+    "engine": ("engine_type", "engine_count"),
+    "armament_stations": ("hardpoint", "cannon", "gun", "armament"),
+}
+
+
+def evaluate_pack(pack_dir: Path, explicit_repo: Path | None) -> dict:
+    """Compute a deterministic quantitative quality scorecard (/10.0) directly from disk artifacts."""
+    pack_dir = pack_dir.resolve()
+    ver = verify_pack(pack_dir, explicit_repo)
+
+    views_dir = pack_dir / "views"
+    prov = json.loads((pack_dir / "PROVENANCE.json").read_text(encoding="utf-8")) if (pack_dir / "PROVENANCE.json").is_file() else {}
+    spec = tomllib.loads((pack_dir / "SPEC_SHEET.toml").read_text(encoding="utf-8")) if (pack_dir / "SPEC_SHEET.toml").is_file() else {}
+    views = prov.get("views") or []
+
+    disk_files = sorted(p.name for p in views_dir.iterdir() if p.is_file()) if views_dir.is_dir() else []
+    prov_files = sorted(Path(str(v.get("rel_path") or "")).name for v in views)
+    orphan_files = sorted(set(disk_files) ^ set(prov_files))
+    integrity_ok = bool(ver.get("ok")) and len(orphan_files) == 0
+
+    # 1. Angle coverage (9 buckets, weight 3.0)
+    covered_buckets: dict[str, list[str]] = {k: [] for k in ANGLE_BUCKETS}
+    for v in views:
+        hay = f"{v.get('angle', '')} {v.get('caption', '')}".lower()
+        vid = str(v.get("view_id") or "")
+        for bname, keys in ANGLE_BUCKETS.items():
+            if any(tok in hay for tok in keys):
+                covered_buckets[bname].append(vid)
+    missing_buckets = [k for k, vids in covered_buckets.items() if not vids]
+    angle_score = round((len(ANGLE_BUCKETS) - len(missing_buckets)) / float(len(ANGLE_BUCKETS)) * 10.0, 2)
+
+    # 2. Variant purity (weight 2.0)
+    total_n = len(views)
+    primary_n = sum(1 for v in views if v.get("variant_role") == "primary_exact_variant")
+    secondary_views = [v for v in views if v.get("variant_role") != "primary_exact_variant"]
+    undocumented_secondary = [
+        v.get("view_id") for v in secondary_views
+        if len(str(v.get("limits") or "").strip()) < 40
+    ]
+    primary_ratio = (primary_n / float(total_n)) if total_n else 0.0
+    if total_n == 0:
+        purity_score = 0.0
+    else:
+        base_purity = primary_ratio * 10.0
+        purity_score = round(max(0.0, base_purity - 1.5 * len(undocumented_secondary)), 2)
+
+    # 3. Resolution & sharpness (weight 2.0)
+    long_sides: list[int] = []
+    short_sides: list[int] = []
+    edge_scores: list[tuple[str, str, int, int, float]] = []
+    color_views = 0
+    operational_views = 0
+
+    for v in views:
+        fp = pack_dir / str(v.get("rel_path") or "")
+        if not fp.is_file():
+            continue
+        with Image.open(fp) as im:
+            w, h = im.size
+            long_sides.append(max(w, h))
+            short_sides.append(min(w, h))
+            g = im.convert("L")
+            g.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
+            edges = g.filter(ImageFilter.FIND_EDGES)
+            epx = list(edges.get_flattened_data()) if hasattr(edges, "get_flattened_data") else list(edges.getdata())
+            mean_edge = round(sum(epx) / float(len(epx)), 2)
+            edge_scores.append((str(v.get("view_id")), str(v.get("angle")), w, h, mean_edge))
+
+            rgb = im.convert("RGB")
+            rgb.thumbnail((256, 256), Image.Resampling.BILINEAR)
+            rpx = list(rgb.get_flattened_data()) if hasattr(rgb, "get_flattened_data") else list(rgb.getdata())
+            sat = sum((max(r, gr, b) - min(r, gr, b)) / 255.0 for r, gr, b in rpx) / float(len(rpx))
+            if sat >= 0.03:
+                color_views += 1
+
+        ang = str(v.get("angle") or "").lower()
+        cap = str(v.get("caption") or "").lower()
+        if v.get("license_tier") == "US_FEDERAL_PD_17USC105" or any(
+            tok in ang for tok in ("operational", "inflight", "in_flight", "landing", "afterburner")
+        ) or any(
+            tok in cap for tok in ("in-flight", "in flight", "on runway", "flown-in", "on final approach", "moments after shutdown", "in full afterburner")
+        ):
+            operational_views += 1
+
+    if long_sides:
+        sorted_long = sorted(long_sides)
+        median_long = sorted_long[len(sorted_long) // 2]
+        med_pts = min(max((median_long - 1000.0) / 2000.0, 0.0), 1.0) * 4.0
+        hi_res_ratio = sum(1 for x in long_sides if x >= 2000) / float(len(long_sides))
+        short_ok_ratio = sum(1 for x in short_sides if x >= 750) / float(len(short_sides))
+        sharp_ratio = sum(1 for e in edge_scores if e[4] >= 6.0) / float(len(edge_scores))
+        res_sharp_score = round(med_pts + hi_res_ratio * 3.0 + short_ok_ratio * 1.5 + sharp_ratio * 1.5, 2)
+    else:
+        median_long = 0
+        hi_res_ratio = 0.0
+        res_sharp_score = 0.0
+
+    # 4. View depth, color & operational diversity (weight 1.5)
+    depth_pts = min(total_n / 16.0, 1.0) * 5.0
+    color_ratio = (color_views / float(total_n)) if total_n else 0.0
+    color_pts = min(color_ratio / 0.75, 1.0) * 2.5
+    op_pts = 2.5 if operational_views >= 2 else (1.5 if operational_views == 1 else 0.0)
+    diversity_score = round(depth_pts + color_pts + op_pts, 2)
+
+    # 5. Spec-sheet completeness (weight 1.5)
+    dims = spec.get("dimensions") or {}
+    feats = spec.get("signature_features") or {}
+    dim_keys_lower = [k.lower() for k in dims.keys()]
+    covered_spec = [g for g, toks in SPEC_CORE_GROUPS.items() if any(any(t in dk for t in toks) for dk in dim_keys_lower)]
+    missing_spec = [g for g in SPEC_CORE_GROUPS if g not in covered_spec]
+    source_cited = sum(1 for dk in dim_keys_lower if dk.endswith("_source"))
+    spec_group_pts = (len(covered_spec) / float(len(SPEC_CORE_GROUPS))) * 6.5
+    feat_pts = min(len(feats) / 6.0, 1.0) * 2.0
+    cite_pts = min(source_cited / 4.0, 1.0) * 1.5
+    spec_score = round(spec_group_pts + feat_pts + cite_pts, 2)
+
+    weighted_overall = round(
+        (angle_score * 0.30)
+        + (purity_score * 0.20)
+        + (res_sharp_score * 0.20)
+        + (diversity_score * 0.15)
+        + (spec_score * 0.15),
+        2,
+    )
+    if not integrity_ok:
+        weighted_overall = 0.0
+
+    low_res_views = [
+        {"view_id": e[0], "angle": e[1], "width_px": e[2], "height_px": e[3], "edge_energy": e[4]}
+        for e in sorted(edge_scores, key=lambda x: max(x[2], x[3]))
+        if max(e[2], e[3]) < 2000 or e[4] < 6.0
+    ]
+
+    return {
+        "pack_dir": str(pack_dir),
+        "integrity_gate": {
+            "passed": integrity_ok,
+            "verify_errors": ver.get("errors") or [],
+            "orphan_view_files": orphan_files,
+        },
+        "overall_quantitative_score": weighted_overall,
+        "ready_threshold_met": integrity_ok and weighted_overall >= 8.5 and len(missing_buckets) == 0,
+        "subscores_out_of_10": {
+            "angle_coverage_w30": angle_score,
+            "variant_purity_w20": purity_score,
+            "resolution_sharpness_w20": res_sharp_score,
+            "depth_color_operational_w15": diversity_score,
+            "spec_sheet_completeness_w15": spec_score,
+        },
+        "metrics": {
+            "view_count": total_n,
+            "primary_exact_variant_count": primary_n,
+            "secondary_family_context_count": len(secondary_views),
+            "color_view_count": color_views,
+            "operational_view_count": operational_views,
+            "median_long_side_px": median_long,
+            "hi_res_ge_2000px_ratio": round(hi_res_ratio, 3),
+            "spec_dimension_keys": len(dims),
+            "spec_signature_features": len(feats),
+            "spec_source_citations": source_cited,
+        },
+        "gaps": {
+            "missing_angle_buckets": missing_buckets,
+            "missing_spec_groups": missing_spec,
+            "undocumented_secondary_views": undocumented_secondary,
+            "lower_res_or_soft_views": low_res_views,
+        },
+        "visual_audit_required": [
+            "Confirm air intakes / rotor heads / engine bays are uncovered in at least one close-up (not FOD-plugged in every front view)",
+            "Confirm signature movable/variant states are visible (e.g. wing sweep detents, folding fins, open/closed canopy, flaps/airbrakes)",
+            "Confirm extremities (pitot booms, wingtips, tail tips) are uncropped and free of watermarks or occluding clutter",
+            "Confirm variant-defining geometry visually on pixels (never trust archive filenames alone)",
+        ],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Clean-room exterior reference pack searcher & builder.")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -564,6 +777,10 @@ def main() -> int:
     p_ver.add_argument("--pack-dir", type=Path, required=True, help="Path to study pack directory")
     p_ver.add_argument("--repo", type=Path, default=None, help="Optional repo root for gitignore check")
 
+    p_eval = sub.add_parser("evaluate", help="Compute deterministic quantitative quality scorecard (/10.0) on a built study pack")
+    p_eval.add_argument("--pack-dir", type=Path, required=True, help="Path to study pack directory")
+    p_eval.add_argument("--repo", type=Path, default=None, help="Optional repo root for gitignore check")
+
     args = parser.parse_args()
     if args.cmd == "search-commons":
         hits = search_wikimedia_commons(args.query, limit=args.limit)
@@ -577,6 +794,10 @@ def main() -> int:
         res = verify_pack(args.pack_dir, args.repo)
         print(json.dumps(res, indent=2))
         return 0 if res["ok"] else 1
+    if args.cmd == "evaluate":
+        res = evaluate_pack(args.pack_dir, args.repo)
+        print(json.dumps(res, indent=2))
+        return 0 if res["integrity_gate"]["passed"] else 1
     return 2
 
 
