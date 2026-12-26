@@ -13,6 +13,7 @@ Max owns creative direction and consequential tradeoffs. Gemini owns the runtime
 | B05 | OPEN | Gemini with Astra review | Track A accepted the `f5-cockpit-audit` rear control and FCR lamp findings. Verify scripted states in UE. Live Rust-driven sight and radar states remain open. |
 | B06 | ACCEPTED | Max · Gemini and Astra to implement | Optional pilot radar hood (`E3_RubberHood`). Default **off in 2D, on in VR**. Live switching and visibility acceptance remain open. |
 | B07 | IMPLEMENTED | Gemini | Track A publishes receipt-based [roadmap progress](#b07--public-roadmap-progress) from a tracked snapshot. |
+| B08 | OPEN | Gemini + Astra | Supervised multi-slice exterior production contract (`b08.exterior_project.v1` JSON Schema, fixtures, `exterior_project.py`, discovery-based `setup_exterior_sandbox.py`, `$new-exterior` `Directed Production` option, supervisor/worker governance split, and non-shipping standalone preview GLB rules). Awaits Astra `$exterior-director` implementation and E2E sandbox verification before switching default cadence. |
 | P-12e-01 | ACCEPTED | Gemini | Approves replaceable individual aircraft markings via ordinary glTF decal geometry + documented 2K UV regions without duplicating the shared mesh or 4K skin (default neutral tactical gray per Max's `f5e-exterior` approval). |
 | P-12e-02 | IMPLEMENTED | Astra · Track B validation | The specification audit now traces rigid joints to indexed triangles using the [geometry rule](ASSET_CONTRACTS.md#engine-interface). Part names, budgets, review requirements and Track A runtime responsibilities stay unchanged. |
 
@@ -70,6 +71,20 @@ Track A owns the single-camera rig, controls, collimation and picking in W3-18, 
 ## B07 · Public roadmap progress
 
 Track A replaced the fixed list on the [public roadmap](https://max-shpungin.github.io/opencombatsim/roadmap.html) in `6ad30e1`. When Gemini generates the roadmap with the sibling assets repo present, `tools/ci/render_roadmap_html.mjs` refreshes `tools/ci/track_b_progress_snapshot.json` from the launcher, local branch receipts and `assets.lock`. CI checks the tracked snapshot. A new local receipt appears publicly at the next Track A regeneration and publication. For current progress use `python tools/proto/start_next_task.py --dry-run --no-fetch --json` and inspect `queue_overview`.
+
+## B08 · Supervised multi-slice exterior production (`b08.exterior_project.v1`)
+
+**State**: `OPEN` · **Owners**: Gemini (launcher `$new-exterior`, `$gather-exterior-refs`, workspace initializer, `b08.exterior_project.v1` JSON Schema/fixtures/validator, Track A contracts) and Astra (`$exterior-director`, Codex model/effort selection, isolated worker/reviewer delegation, visual QA, revisions, delivery coordination). Max owns creative direction, plan approval, and slice approvals.
+
+- **Shared State Contract (`<task_dir>/exterior_project.json`, `schema_version = 1`)**: Defined in `tools/proto/schemas/exterior_project.schema.json` with stdlib validator/helpers in `tools/proto/exterior_project.py` and fixtures in `tools/proto/schemas/fixtures/`. Complementary to `asset_manifest.toml`, `production_review.json`, `RECEIPT.json`, and `CHECKPOINT.md` (references relative paths and SHA-256 digests without duplicating authoritative validator or review payloads).
+- **Six Ratified Orchestration Refinements**:
+  1. Explicit worker and reviewer `model` + `reasoning_effort` policies with `SESSION_GUIDE.md` profiles retained as defaults; requested vs. observable actual execution settings recorded and unavailable substitutions surfaced before applying.
+  2. Separate cumulative `execution_limits` (`max_passes` / `completed_passes` vs. `max_revision_attempts` / `revision_attempts`) preserved across fresh workers and recovery—spawning a new worker never resets pass budgets.
+  3. Dependency-aware `input_digests` (`baseline`, `upstream_slices`, `external_inputs`) and automatic `stale` invalidation propagation across downstream slices and reviews when an upstream approved output changes, while preserving unrelated approved slices.
+  4. Full preview freshness binding to `source_lod0_sha256`, `source_texture_sha256`, `component_input_sha256`, `animation_def_sha256`, `export_config.config_sha256`, and `preview_sha256`.
+  5. Single-writer supervisor ownership: after initialization, `$exterior-director` is the sole writer of `exterior_project.json` using atomic writes, monotonic `state_revision`, and interrupted-worker lease detection/recovery.
+  6. Explicit `project_status` and digest-bound `plan_approval` (`approved_plan_sha256`) before modeling begins.
+- **Discovery, Modes & Non-Shipping Preview Boundary**: Study packs resolve strictly through discovery (`mig21` -> `owner_study/mig21bis_exterior`). `$new-exterior` offers `Directed Production` alongside `Staged checkpoints` (retained as default until `$exterior-director` passes an E2E sandbox test) and `One-shot autonomous`. Standalone textured + animated preview GLBs live strictly in one overwritten gitignored path (`_renders/preview/<slug>_preview.glb`, `non_shipping = true`, `<= 2K` embedded PNG/WebP, `CC BY-SA 4.0` copyright embedded); UE 5.9 remains visual authority and the locked `<= 20 MiB` `review_packet.html` remains mandatory. All existing budgets, licensing, independent review, and Track A `assets.lock` adoption gates remain unchanged.
 
 ## How agents exchange information
 
