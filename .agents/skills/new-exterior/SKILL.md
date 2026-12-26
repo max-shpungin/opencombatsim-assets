@@ -40,16 +40,16 @@ Ask **only** for parameters the user has not already supplied. Use `request_user
 ## Step 3: Automated Workspace & State Setup
 
 - **For an isolated sandbox run** (authorized directly by the user's wizard response):
-  Run the bundled helper from the `ocs-assets` repo root:
+  Run the bundled `scripts/setup_exterior_sandbox.py` located beside this `SKILL.md` (always pass `--repo C:\Users\Max\Projects\ocs-assets` when invoked outside `ocs-assets` or inside an older sandbox worktree so you never execute a stale pre-B08 copy):
   - For **`Directed Production`** (initializes `exterior_project.json` with `sole_writer = "exterior-director"`):
     ```powershell
-    python ".agents/skills/new-exterior/scripts/setup_exterior_sandbox.py" --slug <aircraft_slug> --tier <quality_tier> --mode directed_production --variant "<variant>" --init-project
+    python "<skill_dir>/scripts/setup_exterior_sandbox.py" --repo "C:\Users\Max\Projects\ocs-assets" --slug <aircraft_slug> --tier <quality_tier> --mode directed_production --variant "<variant>" --init-project
     ```
   - For **`Staged checkpoints`** *(default)* or **`One-shot autonomous`** (omit `--init-project` so single-agent runs use `CHECKPOINT.md` cleanly and remain eligible for future non-destructive `--adopt-existing` adoption by `$exterior-director`):
     ```powershell
-    python ".agents/skills/new-exterior/scripts/setup_exterior_sandbox.py" --slug <aircraft_slug> --tier <quality_tier> --mode <staged|autonomous>
+    python "<skill_dir>/scripts/setup_exterior_sandbox.py" --repo "C:\Users\Max\Projects\ocs-assets" --slug <aircraft_slug> --tier <quality_tier> --mode <staged|autonomous>
     ```
-  *(Pass `--adopt-existing --mode directed_production` when adopting an existing sandbox checkpoint non-destructively; pass `--repo C:\Users\Max\Projects\ocs-assets` if invoked outside `ocs-assets`.)*
+  *(Pass `--adopt-existing --mode directed_production` when adopting an existing sandbox checkpoint non-destructively.)*
   - Work strictly inside the returned sandbox worktree (`prototypes/sandbox_<slug>_exterior/`).
   - Never modify `main`, active `proto/*` branches, production queue files, `tools/proto/**`, `tools/asset_review/**`, or Track A pins (`assets.lock`).
   - Never overwrite an existing `exterior_project.json` (`setup_exterior_sandbox.py` preserves existing state automatically so `$exterior-director` remains sole writer after initialization).

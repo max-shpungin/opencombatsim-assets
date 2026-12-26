@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors
 """Project identity, read-only adoption and proposals for B08."""
 
+import copy
 import json
 import os
 from pathlib import Path
@@ -16,8 +17,23 @@ from evidence import require, local
 WRITER = "exterior-director"
 MODEL = "gpt-6.3-astra"
 EFFORT = {"routine": "medium", "focused": "high", "signature": "xhigh", "experiment": "xhigh", "batch": "high"}
+ALLOWED_POLICY_ROLES = frozenset({"worker_policy", "reviewer_policy"})
+ALLOWED_POLICY_FIELDS = frozenset({"model", "reasoning_effort", "recommended_profile"})
 TOOLS = Path(ep.__file__).resolve().parent
-LAUNCHER = TOOLS.parents[1] / ".agents/skills/new-exterior/scripts/setup_exterior_sandbox.py"
+
+
+def _resolve_launcher() -> Path:
+    candidates = [
+        TOOLS.parents[1] / ".agents/skills/new-exterior/scripts/setup_exterior_sandbox.py",
+        Path(__file__).resolve().parents[2] / "new-exterior/scripts/setup_exterior_sandbox.py",
+    ]
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    return candidates[0]
+
+
+LAUNCHER = _resolve_launcher()
 
 
 def git(root, *args):
@@ -27,7 +43,16 @@ def git(root, *args):
 def queue_row(root, task_id):
     rows = tomllib.loads((root / "queue.toml").read_text(encoding="utf-8"))["tasks"]
     row = next((r for r in rows if r["id"] == task_id), None)
-    require(row and row["asset_class"] == "airframe", "Expected a claimed airframe queue ID")
+    require(
+        row
+        and row.get("asset_class") == "airframe"
+        and row.get("status") != "done"
+        and row.get("requires_asset_manifest") is not False
+        and isinstance(row.get("max_passes"), int)
+        and not isinstance(row.get("max_passes"), bool)
+        and row["max_passes"] >= 1,
+        "Expected an active airframe queue ID with asset manifest and max_passes >= 1",
+    )
     return row
 
 
@@ -88,7 +113,8 @@ def initialize(task, data):
     if review.exists():
         for name in json.loads(review.read_text(encoding="utf-8"))["sha256"]:
             local(task, name)
-    args = [sys.executable, "-B", str(LAUNCHER), "--repo", str(TOOLS.parents[1]), "--slug", slug,
+    launcher = _resolve_launcher()
+    args = [sys.executable, "-B", str(launcher), "--repo", str(TOOLS.parents[1]), "--slug", slug,
             "--tier", manifest["quality_tier"], "--existing-worktree", str(root),
             "--mode", "directed_production", "--adopt-existing", "--dry-run"]
     for key in ("variant", "finish_mode"):
@@ -108,7 +134,7 @@ def fixture(name):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def propose(doc, data):
+def propose(doc, data, *, queue_max_passes=None):
     require(all(s["status"] == "pending" and not s["revisions"] and not s["execution_limits"]["completed_passes"]
                 for s in doc["slices"]), "Cannot replace an executed plan")
     adopted = data.get("preset") == "mig21"
@@ -128,15 +154,38 @@ def propose(doc, data):
         slices[0]["title"] = "Remove stand-in pilot and rebuild visible cockpit bay, KM-1M seat and canopy periscope"
     else:
         require(not doc["baseline"] or data.get("scope"), "Describe the new scope for an existing airframe")
-        slices[0]["title"] = data.get("scope", "Lock variant, clay silhouette, orthographic views and kinematics")
+        if doc["workspace_mode"] == "production_queue" and queue_max_passes == 2:
+            # Collapse 3-pass layout into 2 bounded slices so max_passes=2 queue tasks never deadlock.
+            first, last = slices[0], slices[-1]
+            first["slice_id"] = "pass1-silhouette-and-surfacing"
+            first["title"] = data.get("scope", "Lock variant, clay silhouette, kinematics and surfaced LOD0 in UE 5.9")
+            last["slice_id"] = "pass2-lods-and-final-qa"
+            last["depends_on"] = [first["slice_id"]]
+            slices = [first, last]
+            preview["slice_id"] = last["slice_id"]
+        else:
+            slices[0]["title"] = data.get("scope", "Lock variant, clay silhouette, orthographic views and kinematics")
         for sl in slices:
             sl["quality_tier"] = doc["quality_tier"]
+        if doc["workspace_mode"] == "production_queue" and queue_max_passes is not None:
+            per_slice_cap = 1 if queue_max_passes == 2 else queue_max_passes
+            for sl in slices:
+                sl["execution_limits"]["max_passes"] = min(sl["execution_limits"]["max_passes"], per_slice_cap)
         if doc["quality_tier"] == "hero_airframe":
             slices[-1]["requires_integration_review"] = True
-            slices[-1]["integration_review"] = slices[-1]["independent_review"].copy()
+            slices[-1]["integration_review"] = copy.deepcopy(slices[-1]["independent_review"])
     old = {s["slice_id"]: s for s in doc["slices"]}
     options = data.get("policies", {})
+    require(isinstance(options, dict), "policies must be an object keyed by slice_id")
     require(set(options) <= {s["slice_id"] for s in slices}, "Unknown policy slice")
+    for sid, slice_opts in options.items():
+        require(isinstance(slice_opts, dict), f"policies[{sid!r}] must be an object")
+        bad_roles = set(slice_opts) - ALLOWED_POLICY_ROLES
+        require(not bad_roles, f"Unknown policy role keys for {sid}: {sorted(bad_roles)}")
+        for rkey, overrides in slice_opts.items():
+            require(isinstance(overrides, dict), f"policies[{sid!r}][{rkey!r}] must be an object")
+            bad_fields = set(overrides) - ALLOWED_POLICY_FIELDS
+            require(not bad_fields, f"Unknown policy fields for {sid}.{rkey}: {sorted(bad_fields)}")
     for sl in slices:
         sid = sl["slice_id"]
         if "director_meta" in old.get(sid, {}):
@@ -145,6 +194,7 @@ def propose(doc, data):
             policy = sl[key]
             overrides = options.get(sid, {}).get(key, {})
             profile = overrides.get("recommended_profile", policy["recommended_profile"])
+            require(profile in EFFORT, f"Unknown session profile: {profile!r}")
             policy.update(model=overrides.get("model", MODEL), recommended_profile=profile,
                           reasoning_effort=overrides.get("reasoning_effort", EFFORT[profile]))
     cfg = preview["export_config"]

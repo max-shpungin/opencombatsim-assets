@@ -1,11 +1,11 @@
 # Supervisor commands
 
-Run the script from the B08 repository checkout with Python 3.12. Pass the actual task directory, which can be in an older worktree. Use UTF-8 JSON on stdin or a file via `--data <file>`. Pillow is needed for the standalone GLB check.
+Invoke the `scripts/director.py` bundled beside `SKILL.md` with Python 3.12 (pass `--repo C:\Users\Max\Projects\ocs-assets` when invoking from outside `ocs-assets` or from an older sandbox worktree). Pass the actual task directory via `--task`. Use UTF-8 JSON on stdin or a file via `--data <file>`. Pillow is needed for the standalone GLB check.
 
 ```powershell
-$d = '.agents/skills/exterior-director/scripts/director.py'
-$t = '../ocs-assets-sandbox-mig21/prototypes/sandbox_mig21_exterior'
-'{"slug":"mig21","preset":"mig21"}' | python -B $d propose --task $t --data -
+$d = '<skill_dir>/scripts/director.py'
+$t = 'C:\Users\Max\Projects\ocs-assets-sandbox-mig21\prototypes\sandbox_mig21_exterior'
+'{"slug":"mig21","preset":"mig21"}' | python -B $d propose --repo 'C:\Users\Max\Projects\ocs-assets' --task $t --data -
 ```
 
 This exercises discovery, baseline hashing, real project identity and the proposed DAG in memory. No task, junction, state or worker is created. For existing state use `python -B $d status --task $t`. Inspect the returned `disk_revision`, `next`, policy, active lease and digests. A simulation's `revision` is prospective. To persist one authorized action append `--apply N` where N is the exact revision read from disk, or 0 only for new state. Re-read after changes. The script never dispatches agents or synthesizes human decisions.

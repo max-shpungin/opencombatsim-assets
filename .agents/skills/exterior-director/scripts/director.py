@@ -5,19 +5,74 @@
 import argparse
 import copy
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 
 SCRIPTS = Path(__file__).resolve().parent
-REPO = SCRIPTS.parents[3]
-if not (REPO / "tools/proto/exterior_project.py").is_file():
-    REPO = Path.cwd()
-sys.path[:0] = [str(SCRIPTS), str(REPO / "tools/proto")]
 
-import exterior_project as ep
-from evidence import freeze, hashes, refresh, require
-from plans import WRITER, check, initialize, propose, queue_row, workspace
+
+def _git_common_parent(path: Path) -> Path | None:
+    cand = path if path.is_dir() else path.parent
+    if not cand.exists():
+        return None
+    proc = subprocess.run(
+        ["git", "--no-optional-locks", "rev-parse", "--git-common-dir"],
+        cwd=cand,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return None
+    common = (cand / proc.stdout.strip()).resolve()
+    return common.parent if common.name == ".git" else None
+
+
+def _peek_cli_path(flag: str) -> Path | None:
+    for idx, arg in enumerate(sys.argv[1:]):
+        if arg == flag and idx + 2 < len(sys.argv):
+            return Path(sys.argv[idx + 2])
+        if arg.startswith(flag + "="):
+            return Path(arg.split("=", 1)[1])
+    return None
+
+
+def resolve_repo(explicit_repo: Path | None = None, task: Path | None = None) -> Path:
+    candidates: list[Path] = []
+    if explicit_repo is not None:
+        candidates.append(explicit_repo)
+    env_repo = os.environ.get("OCS_ASSETS_REPO")
+    if env_repo:
+        candidates.append(Path(env_repo))
+    if len(SCRIPTS.parents) >= 4:
+        candidates.append(SCRIPTS.parents[3])
+    cwd = Path.cwd()
+    candidates.append(cwd)
+    for base in (task, cwd):
+        if base is not None:
+            common_parent = _git_common_parent(base)
+            if common_parent is not None:
+                candidates.append(common_parent)
+    candidates.append(Path.home() / "Projects" / "ocs-assets")
+
+    for cand in candidates:
+        if cand and (cand / "tools" / "proto" / "exterior_project.py").is_file():
+            return cand.resolve()
+    raise FileNotFoundError(
+        "Could not locate `ocs-assets` checkout containing `tools/proto/exterior_project.py`; pass `--repo <path>` or set `OCS_ASSETS_REPO`."
+    )
+
+
+REPO = resolve_repo(_peek_cli_path("--repo"), _peek_cli_path("--task"))
+for _p in (str(REPO / "tools" / "proto"), str(SCRIPTS)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import exterior_project as ep  # noqa: E402
+from evidence import freeze, hashes, refresh, require  # noqa: E402
+from plans import WRITER, check, initialize, propose, queue_row, workspace  # noqa: E402
 
 WORK = "slice_worker"
 VISUAL = "independent_reviewer"
@@ -34,11 +89,26 @@ def message(data):
 
 
 def policy(sl, role):
+    require(role in ep.WORKER_ROLES, f"Unknown role: {role!r}")
     return sl["worker_policy" if role == WORK else "reviewer_policy"]
 
 
 def candidate_id(sl):
     return ep.canonical_json_sha256(sl["artifacts"]["candidate_sha256"])
+
+
+def queue_passes_exhausted(task, doc):
+    if doc["workspace_mode"] != "production_queue":
+        return False
+    row = queue_row(workspace(task)[0], doc["queue_task_id"])
+    return sum(s["execution_limits"]["completed_passes"] for s in doc["slices"]) >= row["max_passes"]
+
+
+def owned_preview(doc, sl):
+    peid = sl["artifacts"].get("preview_export_id")
+    if not peid:
+        return None
+    return next((p for p in doc["preview_exports"] if p["export_id"] == peid), None)
 
 
 def next_step(task, doc):
@@ -55,21 +125,19 @@ def next_step(task, doc):
         state = sl["status"]
         if state in {"approved", "skipped"}:
             continue
-        if not all(by_id[d]["status"] == "approved" for d in sl["depends_on"]):
+        if not all(by_id[d]["status"] in {"approved", "skipped"} for d in sl["depends_on"]):
             continue
         if state == "awaiting_owner_approval":
             return "approve", sid
         if state == "awaiting_independent_review":
-            return (FIT if sl["independent_review"]["status"] == "passed" else VISUAL), sid
+            if sl["independent_review"]["status"] == "passed" and sl["requires_integration_review"]:
+                return FIT, sid
+            return VISUAL, sid
         limits = sl["execution_limits"]
-        if state == "blocked" or limits["completed_passes"] >= limits["max_passes"]:
+        if state == "blocked" or limits["completed_passes"] >= limits["max_passes"] or queue_passes_exhausted(task, doc):
             return "blocked", sid
-        if doc["workspace_mode"] == "production_queue":
-            row = queue_row(workspace(task)[0], doc["queue_task_id"])
-            if sum(x["execution_limits"]["completed_passes"] for x in by_id.values()) >= row["max_passes"]:
-                return "blocked", sid
         return WORK, sid
-    if all(s["status"] == "approved" for s in by_id.values()):
+    if all(s["status"] in {"approved", "skipped"} for s in by_id.values()):
         return "completed", None
     return "blocked", None
 
@@ -116,7 +184,8 @@ def start(task, doc, sl, data, action):
         require(all(recorded.get(k) == v for k, v in base.items()), "Baseline has changed")
         inputs.update(baseline=base, external_inputs=hashes(task, data.get("external", list(inputs["external_inputs"]))),
                       upstream_slices={s["slice_id"]: s["artifacts"]["candidate_sha256"].copy()
-                                       for s in doc["slices"] if s["slice_id"] in sl["depends_on"]})
+                                       for s in doc["slices"]
+                                       if s["slice_id"] in sl["depends_on"] and s["status"] == "approved"})
         sl.update(status="in_progress", stale_reason=None)
         for key in GATES.values():
             if sl[key]:
@@ -151,18 +220,42 @@ def close_lease(doc, sl, data, lease):
     doc["recovery"]["active_worker"] = None
 
 
-def revise(sl, actor, text):
+def revise(task, doc, sl, actor, text):
     caps = sl["execution_limits"]
+    now = ep.utc_now_iso()
     index = len(sl["revisions"]) + 1
-    sl["revisions"].append(dict(revision_index=index, requested_by=actor, requested_at=ep.utc_now_iso(),
+    sl["revisions"].append(dict(revision_index=index, requested_by=actor, requested_at=now,
                                 feedback=text, prior_candidate_sha256=sl["artifacts"]["candidate_sha256"].copy(),
                                 prior_completed_passes=caps["completed_passes"]))
-    if caps["revision_attempts"] >= caps["max_revision_attempts"] or caps["completed_passes"] >= caps["max_passes"]:
+    if (caps["revision_attempts"] >= caps["max_revision_attempts"]
+            or caps["completed_passes"] >= caps["max_passes"]
+            or queue_passes_exhausted(task, doc)):
         sl["status"] = "blocked"
     else:
         caps["revision_attempts"] += 1
         sl["status"] = "revision_requested"
-    sl["owner_approval"].update(status="revision_requested", approved_sha256={}, message=text, decided_at=ep.utc_now_iso())
+    if actor == "Max":
+        sl["owner_approval"].update(status="revision_requested", approved_sha256={}, message=text, decided_at=now)
+    else:
+        sl["owner_approval"].update(status="pending", approved_sha256={}, message=None, decided_at=None)
+
+
+def _restore_worker_slice_status(task, doc, sl):
+    caps = sl["execution_limits"]
+    if caps["completed_passes"] >= caps["max_passes"] or queue_passes_exhausted(task, doc):
+        sl["status"] = "blocked"
+    elif sl.get("stale_reason"):
+        sl["status"] = "stale"
+    elif sl["revisions"]:
+        sl["status"] = "revision_requested"
+    else:
+        sl["status"] = "pending"
+
+
+def _queue_max_passes(task, doc):
+    if doc["workspace_mode"] != "production_queue":
+        return None
+    return queue_row(workspace(task)[0], doc["queue_task_id"])["max_passes"]
 
 
 def transition(task, doc, cmd, data):
@@ -179,6 +272,7 @@ def transition(task, doc, cmd, data):
         if cmd == "recover":
             if role == WORK:
                 charge(sl, data["passes"], 0)
+                _restore_worker_slice_status(task, doc, sl)
             else:
                 sl[GATES[role]]["status"] = "not_started"
             for key in ("actual_model", "actual_reasoning_effort"):
@@ -195,22 +289,22 @@ def transition(task, doc, cmd, data):
             verdict = data["verdict"]
             require(verdict in ("passed", "changes_requested"), "Expected passed or changes_requested")
             text = message(data)
+            if data.get("review_ref"):
+                hashes(task, [data["review_ref"]])
+                sl["artifacts"]["independent_review_ref"] = data["review_ref"]
             sl[GATES[role]].update(status=verdict, summary=text, reviewed_at=now,
                                    reviewed_sha256=sl["artifacts"]["candidate_sha256"].copy())
             if verdict == "changes_requested":
-                revise(sl, role, text)
+                revise(task, doc, sl, role, text)
             elif role == FIT or not sl["requires_integration_review"]:
-                if data.get("review_ref"):
-                    hashes(task, [data["review_ref"]])
-                    sl["artifacts"]["independent_review_ref"] = data["review_ref"]
                 sl["status"] = "awaiting_owner_approval"
         close_lease(doc, sl, data, lease)
     elif cmd == "propose":
-        propose(doc, data)
+        propose(doc, data, queue_max_passes=_queue_max_passes(task, doc))
     elif cmd == "policy":
         require(sl and sl["status"] != "approved", "Select an unfinished slice")
         pol = policy(sl, data["role"])
-        require(data["role"] in ep.WORKER_ROLES and data["model"] and data["reasoning_effort"], "Missing policy")
+        require(data["model"] and data["reasoning_effort"], "Missing policy")
         pol.update(model=data["model"], reasoning_effort=data["reasoning_effort"])
         doc["plan_approval"].update(status="stale", approved_plan_sha256=None, decided_at=None, message=None,
                                     current_plan_sha256=ep.compute_plan_sha256(doc))
@@ -225,11 +319,14 @@ def transition(task, doc, cmd, data):
         require(sl and (action == "approve" and sid == requested or cmd == "revise" and sl["status"] == "approved")
                 and data["candidate_id"] == candidate_id(sl), "Wrong candidate or pending review")
         if cmd == "approve":
+            pe = owned_preview(doc, sl)
+            if pe is not None:
+                require(pe["freshness_status"] == "fresh", "Cannot approve slice while owned preview is stale")
             sl["owner_approval"].update(status="approved", message=message(data), decided_at=now,
                                          approved_sha256=sl["artifacts"]["candidate_sha256"].copy())
             sl["status"] = "approved"
         else:
-            revise(sl, "Max", message(data))
+            revise(task, doc, sl, "Max", message(data))
     elif cmd != "sync":
         raise ValueError("No active lease")
     doc["state_revision"] += 1
@@ -257,13 +354,18 @@ def run(task, cmd="status", data=None, apply=None):
         if not ep.detect_interrupted_worker(live):
             schedule(task, live)
     elif create:
-        propose(live, data)
+        propose(live, data, queue_max_passes=_queue_max_passes(task, live))
         live["events"][0]["note"] += " Proposed directed plan."
         schedule(task, live)
     else:
         require(not dirty or cmd in ("sync", "recover"), "Changed bytes. Recover any active lease, then sync")
         live = transition(task, live, cmd, data)
         live = refresh(task, live)
+        if cmd in ("submit", "approve"):
+            sl_after = next((s for s in live["slices"] if s["slice_id"] == data.get("slice_id")), None)
+            pe_after = owned_preview(live, sl_after) if sl_after else None
+            if pe_after is not None:
+                require(pe_after["freshness_status"] == "fresh", "Owned preview became stale after refresh")
         schedule(task, live)
     check(task, live)
     if apply is not None:
@@ -276,6 +378,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=COMMANDS)
     parser.add_argument("--task", type=Path, required=True, help="Absolute or relative task directory")
+    parser.add_argument("--repo", type=Path, default=None, help="Optional path to ocs-assets repository")
     parser.add_argument("--data", type=Path, help="JSON action inputs. Use - for standard input")
     parser.add_argument("--apply", type=int, help="Persist only against this on-disk revision (0 for creation)")
     args = parser.parse_args()

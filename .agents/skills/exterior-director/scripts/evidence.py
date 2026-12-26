@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors
 """Bind the director's decisions to files, including the one scratch preview."""
 
+import base64
 from pathlib import PurePosixPath
 import json
 import struct
@@ -99,6 +100,10 @@ def freeze_preview(task, preview, info, candidates, manifest, sl):
     candidates[preview["path"]] = preview["preview_sha256"]
 
 
+def _is_renders_path(rel_path):
+    return "_renders" in PurePosixPath(rel_path).parts
+
+
 def freeze(task, doc, sl, data):
     art = sl["artifacts"]
     files = data["files"]
@@ -109,17 +114,32 @@ def freeze(task, doc, sl, data):
     if sl["slice_kind"] == "finalization":
         require(manifest and packet and shots, "Final handoff needs a manifest, UE captures and locked packet")
     if manifest:
-        primary = tomllib.loads(local(task, manifest).read_text(encoding="utf-8"))["primary_file"]
-        require(str(PurePosixPath(manifest).parent / primary) in files, "Missing manifest primary file")
+        mdoc = tomllib.loads(local(task, manifest).read_text(encoding="utf-8"))
+        mdir = PurePosixPath(manifest).parent
+        primary = str(mdir / mdoc["primary_file"])
+        require(primary in files, "Missing manifest primary file")
+        for lod_entry in mdoc.get("lods", []):
+            lod_rel = str(mdir / lod_entry["file"])
+            require(lod_rel in files, f"Missing manifest LOD file in candidate files: {lod_rel}")
     if packet:
         path = local(task, packet)
         require(path.stat().st_size <= 20 * 1024**2, "Review packet exceeds 20 MiB")
         html = path.read_text(encoding="utf-8")
+        require("<select" not in html.lower(), "Review packet must not use native <select> elements")
         guide = html.partition('class="viewport-help">')[2].partition("</div>")[0]
         require(all(k in guide for k in ("WASD", "Q/E", "C/V", "Z/X", "Shift/Alt"))
                 and "stepFreeFly(dt);" in html, "Rebuild with the locked F-5F camera controls")
+        if shots:
+            embedded = any(
+                "data:image/png;base64," + base64.b64encode(local(task, shot).read_bytes()).decode("ascii") in html
+                for shot in shots
+            )
+            require(embedded, "Rebuild the locked packet with one of this candidate's submitted UE captures")
     names = files + shots + [x for x in (packet, manifest) if x]
     require(not any(x.startswith("_renders/preview/") for x in names), "Declare scratch preview separately")
+    if sl["slice_kind"] == "finalization":
+        require(not any(_is_renders_path(x) for x in names),
+                "Finalization shipping files, UE captures, manifest and review packet must not reside under _renders/")
     candidates = hashes(task, names)
     if art["preview_export_id"]:
         preview = next(p for p in doc["preview_exports"] if p["export_id"] == art["preview_export_id"])

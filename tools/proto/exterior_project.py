@@ -1106,11 +1106,15 @@ def propagate_staleness(
         consumed_up = ind.get("upstream_slices") or {}
         for dep_id in sl.get("depends_on") or []:
             dep = by_id[dep_id]
+            recorded = consumed_up.get(dep_id) or {}
+            if dep["status"] == "skipped":
+                if recorded:
+                    reasons.append(f"upstream slice `{dep_id}` was `skipped` after its artifacts were consumed")
+                continue
             if dep["status"] != "approved":
                 reasons.append(f"upstream slice `{dep_id}` is `{dep['status']}`")
                 continue
             dep_cands = (dep.get("artifacts") or {}).get("candidate_sha256") or {}
-            recorded = consumed_up.get(dep_id) or {}
             for path_k, old_sha in recorded.items():
                 cur_sha = dep_cands.get(path_k)
                 if cur_sha != old_sha:
@@ -1170,11 +1174,12 @@ def propagate_staleness(
         # Cross-check LOD0 GLB against owner slice (or baseline) LOD0 artifact if present
         if owner_sl is not None and pe.get("source_lod0_sha256"):
             owner_cands = (owner_sl.get("artifacts") or {}).get("candidate_sha256") or {}
-            lod0_matches = [v for k, v in owner_cands.items() if k.lower().endswith("lod0.glb")]
-            if not lod0_matches:
-                lod0_matches = [v for k, v in baseline_hashes.items() if k.lower().endswith("lod0.glb")]
-            if len(lod0_matches) == 1 and lod0_matches[0] != pe["source_lod0_sha256"]:
-                p_reasons.append("source LOD0 GLB digest differs from current slice/baseline LOD0 artifact")
+            if pe["source_lod0_sha256"] not in owner_cands.values():
+                lod0_matches = [v for k, v in owner_cands.items() if k.lower().endswith("lod0.glb")]
+                if not lod0_matches:
+                    lod0_matches = [v for k, v in baseline_hashes.items() if k.lower().endswith("lod0.glb")]
+                if len(lod0_matches) == 1 and lod0_matches[0] != pe["source_lod0_sha256"]:
+                    p_reasons.append("source LOD0 GLB digest differs from current slice/baseline LOD0 artifact")
 
         for map_field, label in (
             ("source_texture_sha256", "external texture"),
