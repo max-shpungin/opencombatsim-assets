@@ -1,0 +1,28 @@
+# Max's personal review, LOD0 only. No transitions or lower levels have been submitted.
+asset_id = "f5e_exterior"
+asset_class = "airframe"
+quality_tier = "hero_airframe"
+display_name = "F-5E Tiger II / 1986 IHQ / Shark Nose"
+primary_file = "f5e_exterior_lod0.glb"
+generator_script = "lod0/produce.py"
+license = "CC BY-SA 4.0"
+seat_count = 1
+max_triangles = 150000
+max_primitives = 55
+max_materials = 10
+max_file_bytes = 20971520
+max_texture_dim = 4096
+max_textures = 20
+enforce_single_sided_opaque = true
+required_node_names = [
+  "F5E_1986", "Shell_fixed", "Batch_joint", "PilotSocket_0", "DesignEye_0", "Canopy",
+  "GunGasDeflector_L", "GunGasDeflector_R", "LeadingEdgeFlap_L", "LeadingEdgeFlap_R",
+  "TrailingEdgeFlap_L", "TrailingEdgeFlap_R", "Aileron_L", "Aileron_R", "Stabilator_L",
+  "Stabilator_R", "Rudder", "LandingGear_Nose", "LandingGear_Main_L", "LandingGear_Main_R",
+  "MainDoor_Inboard_L", "MainDoor_Inboard_R", "TrunnionDoor_L", "TrunnionDoor_R",
+  "NoseDoor_Forward", "NoseDoor_Aft", "SpeedBrake_L", "SpeedBrake_R", "BrakeRod_L", "BrakeRod_R",
+  "Station_Tip_L", "Station_Outbd_L", "Station_Inbd_L", "Station_CL",
+  "Station_Inbd_R", "Station_Outbd_R", "Station_Tip_R", "Station_1", "Station_2",
+  "Station_3", "Station_4", "Station_5", "Station_6", "Station_7",
+  "Compressor_L", "Compressor_R", "J85_Feather_L_00", "J85_Feather_R_00"
+]
