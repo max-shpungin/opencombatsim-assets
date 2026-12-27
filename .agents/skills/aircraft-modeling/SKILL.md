@@ -2,7 +2,7 @@
 name: aircraft-modeling
 description: Build or repair original cockpit and exterior geometry for OpenCombatSim in an assigned Track B slice. Use for shape, assembly fit, topology, installed detail and LOD construction.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Aircraft modeling
@@ -30,6 +30,7 @@ For both contexts, follow the assembly from parent to interface to attachment to
 - Seat collars on straight portions of a run. Clip the enclosed triangles at both sleeve planes and measure minimum cover against every actual flat. On tapered or stepped bodies check each overlapping interval. A concentric hex can break through an octagonal band even when diameters look right. Preserve a continuous core and exposed length if fittings separate. See the [sleeve checks](../../../tools/asset_quality/WORKFLOW.md#sleeves-and-bends).
 - Resolve holes, returns, wall thickness, pins and bearing surfaces where references show them. Separate stationary and moving leaves. Match the mounting plate and housing silhouette as well as the protrusion. Model the real termination instead of hiding a seam under another part.
 - Test both tangents at every closed spline join, including the last-to-first seam. Check adjacent chord lengths and direction changes relative to the design curvature. Project each trim loop around its parent. Use oriented edge incidence at shared boundaries, even at split UV seams.
+- For a continuous strip, match the last row to the first in position, slope and exported shading normals, including separately triangulated trim. Check the seam and its mip levels in a grazing highlight. Preserve intentional shoulders, differently formed faces, jambs and moving edges. Never smooth the entire assembly to hide a local step.
 - Triangulate concave caps inside the boundary. Inspect winding and corner normals on the exported triangles, including the ends of swept sections. A flat cap needs an appropriate surface mapping. A fan stretched across a rectangular plate can remain mathematically flat yet look folded under paint.
 
 ## Before handing off

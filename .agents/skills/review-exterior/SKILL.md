@@ -2,7 +2,7 @@
 name: review-exterior
 description: Independently inspect frozen OpenCombatSim aircraft or rotorcraft exteriors in UE views, grade intended geometry and finish, and retest known defects before owner delivery.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Independent exterior review
@@ -26,6 +26,8 @@ When a task lists [equipment locations and panel gaps](../../../tools/asset_qual
 The coordinator also runs a [fastener sweep](../../../tools/asset_quality/WORKFLOW.md#fastener-seats) over the opaque parked assembly. Investigate each lead and nearby copies on the actual substrate. Compare the number tested across builds. If a changed profile drops out, verify its continued presence and measure its seat separately. Keep the results for retest after blind inspection.
 
 The same report screens [overlapping fittings and bends](../../../tools/asset_quality/WORKFLOW.md#sleeves-and-bends). Preserve measured failures and test their neighbours. Where an overlap disappears, check which part now supports the fitting. Confirm complete band visibility around the axis and along the edge in painted and neutral views. An intermittent color change can indicate a corner breaking through a sleeve.
+
+After blind inspection, check [shading across seams](../../../tools/asset_quality/WORKFLOW.md#shading-across-seams) in both painted and neutral grazing views. Inspect full edges and isolated corner leads, each repeated part and the opposite side. Identify which edges continue the same surface and which separate distinct parts. Record the reason and supporting view for each group before closure.
 
 For [registered optics](../../../tools/asset_quality/WORKFLOW.md#optical-surfaces), supply the frozen camera index with `--register`. Check the recorded centers, lighting and crop. Recheck radial breaks on both sides under changed lighting. Keep numerical leads for the directed retest.
 

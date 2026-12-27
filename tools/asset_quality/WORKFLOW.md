@@ -143,6 +143,14 @@ The first limit screens for a step in 8-bit display luma across a ray. The secon
 
 The minimum span is the difference between the 95th and 5th percentiles in the sampled band. The earlier blank wing skin spanned less than 7 levels and the fitted optics spanned more than 34. This installation uses 16 as a conservative low-signal warning. A low span leaves the measurement inconclusive. A high one does not prove that the camera sees the intended part.
 
+## Shading across seams
+
+The exterior coordinator reuses the parked opaque triangles to check for breaks in vertex normals across nearly coplanar faces. The per-triangle normal check can miss a discontinuity where both triangles shade plausibly on their own. The edge check matches chart copies on a 0.001 mm grid, limits comparisons to two oppositely wound faces in one node and primitive, and reports triangle IDs and scene millimetres. Gaps, ambiguous edges, true creases, different primitives and separately moving parts require their own checks.
+
+Inspect `edges.suspects` after the blind review. A fold of at most 3 degrees with a normal jump above 8 degrees at both ends raises a flag. Also inspect `edges.isolated_corners` for a single jump above 8 degrees across a fold of at most 0.25 degrees. Those endpoints can belong to legitimate bevel terminations and are listed separately. Inspect the opposite side, adjacent strips and all repeated parts with a grazing highlight. Check the construction before making any smoothing change.
+
+Replay cases M21-037 and M21-038 against the MiG-21bis pass 10 export. Of 3,174 tested splits, full steps include one shroud lip, sixteen stabilator edges and ten edges between distinct windscreen faces. Corner leads include a nose join, two auxiliary openings and twenty-four individual nozzle petals. Retain the windscreen and petal boundaries as intentional controls. Record the geometry and the reason for each decision. A part name alone cannot exempt future occurrences.
+
 ## Event contract
 
 Use [defect.schema.json](defect.schema.json) for field names and enums. One line records a complete snapshot of **one case**. Group multiple observations of a single construction error together. Repeated fasteners, mirrors or multiple angles alone do not count as recurrences.

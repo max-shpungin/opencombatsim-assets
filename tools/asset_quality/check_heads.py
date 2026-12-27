@@ -19,9 +19,10 @@ sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "proto")]
 from check_routes import islands
 
 
-def inspect(model):
+def inspect(model, include_edges=False):
+    extra = ["--edge-normals"] if include_edges else []
     result = subprocess.run(["blender", "-b", "--factory-startup", "--disable-autoexec",
-                             "--python-exit-code", "2", "-P", str(HERE), "--", str(model.resolve())],
+                             "--python-exit-code", "2", "-P", str(HERE), "--", str(model.resolve()), *extra],
                             capture_output=True, text=True, errors="replace", timeout=180)
     rows = [s for s in result.stdout.splitlines() if s.startswith("OCS_HEADS ")]
     if result.returncode or len(rows) != 1:
@@ -132,6 +133,9 @@ if __name__ == "__main__":
     from scan_exterior_contacts import geometry, parse_glb
     model = Path(sys.argv[sys.argv.index("--")+1])
     source = hashlib.sha256(model.read_bytes()).hexdigest()
-    v, f, _, owners = geometry(*parse_glb(model))
+    v, f, normals, owners = geometry(*parse_glb(model))
     geometry_report = sweep(v*1000, f, owners, include_sleeves=True)
+    if "--edge-normals" in sys.argv[sys.argv.index("--")+2:]:
+        import check_edges
+        geometry_report["edges"] = check_edges.survey(v*1000, f, normals, owners)
     print("OCS_HEADS " + json.dumps(dict(glb_sha256=source, **geometry_report)))

@@ -78,11 +78,13 @@ def survey(task, stage=".", register=None):
     if configured and register:
         report = check_annulus.inspect_registered(folder, within(root, ring_file), index, fingerprint)
         optics = dict(configured=True, registered=True, **report)
-    heads = check_heads.inspect(model)
+    heads = check_heads.inspect(model, include_edges=True)
     if heads["glb_sha256"] != fingerprint:
         raise ValueError("Primary model changed during fastener sweep")
     sleeves = heads.pop("sleeves")
+    edges = heads.pop("edges")
     tools = [Path(__file__).resolve(), QUALITY / "check_heads.py", QUALITY / "check_sleeves.py",
+             QUALITY / "check_edges.py",
              QUALITY / "check_routes.py", QUALITY / "check_stations.py", QUALITY / "check_annulus.py",
              ROOT / "tools/proto/scan_exterior_contacts.py", ROOT / "tools/proto/rigid_skin.py",
              ROOT / "tools/proto/verify_exterior.py", QUALITY / "check_normals.py", QUALITY / "interface_checks.py",
@@ -92,7 +94,7 @@ def survey(task, stage=".", register=None):
     return dict(scope="Coordinator diagnostics only. No visual verdict or permission to deliver.",
                 asset=manifest["asset_id"], tier=manifest["quality_tier"], model=name,
                 model_sha256=fingerprint, register=register_info, normals=probe["counts"],
-                routes=routes, stations=stations, optics=optics, heads=heads, sleeves=sleeves,
+                routes=routes, stations=stations, optics=optics, heads=heads, sleeves=sleeves, edges=edges,
                 suspect_triangles=len(probe["flags"]), examples=probe["flags"][:5],
                 task_log_sha256=digest(log_file) if rows else None,
                 maintenance=defect_log.summarize(rows), after_blind=defect_log.brief(rows),
@@ -110,5 +112,5 @@ if __name__ == "__main__":
     except (KeyError, OSError, ValueError, TypeError, IndexError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
-    flagged = result["suspect_triangles"] or any(result[k]["flags"] for k in ("routes", "stations", "optics", "heads", "sleeves"))
+    flagged = result["suspect_triangles"] or any(result[k]["flags"] for k in ("routes", "stations", "optics", "heads", "sleeves", "edges"))
     raise SystemExit(int(bool(flagged)))
