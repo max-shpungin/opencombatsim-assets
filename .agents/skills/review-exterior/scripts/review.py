@@ -12,6 +12,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[4]
 QUALITY = ROOT / "tools" / "asset_quality"
 sys.path.insert(0, str(QUALITY))
+import check_heads
 import check_normals
 import check_routes
 import defect_log
@@ -63,14 +64,19 @@ def survey(task, stage=".", register=None):
         routes = dict(registered=True, **check_routes.inspect_registered(model, within(root, route_file)))
         if routes["glb_sha256"] != fingerprint:
             raise ValueError("Primary model changed during route inspection")
-    tools = [Path(__file__).resolve(), QUALITY / "check_routes.py", QUALITY / "check_normals.py", QUALITY / "interface_checks.py",
+    heads = check_heads.inspect(model)
+    if heads["glb_sha256"] != fingerprint:
+        raise ValueError("Primary model changed during fastener sweep")
+    tools = [Path(__file__).resolve(), QUALITY / "check_heads.py", QUALITY / "check_routes.py",
+             ROOT / "tools/proto/scan_exterior_contacts.py", ROOT / "tools/proto/rigid_skin.py",
+             ROOT / "tools/proto/verify_exterior.py", QUALITY / "check_normals.py", QUALITY / "interface_checks.py",
              QUALITY / "defect_log.py", QUALITY / "defect.schema.json", QUALITY / "WORKFLOW.md"]
     tools += [ROOT / ".agents" / "skills" / skill / "SKILL.md"
               for skill in ["aircraft-modeling", "aircraft-texturing", "review-exterior"]]
     return dict(scope="Coordinator diagnostics only. No visual verdict or permission to deliver.",
                 asset=manifest["asset_id"], tier=manifest["quality_tier"], model=name,
                 model_sha256=fingerprint, register=register_info, normals=probe["counts"],
-                routes=routes, suspect_triangles=len(probe["flags"]), examples=probe["flags"][:5],
+                routes=routes, heads=heads, suspect_triangles=len(probe["flags"]), examples=probe["flags"][:5],
                 task_log_sha256=digest(log_file) if rows else None,
                 maintenance=defect_log.summarize(rows), after_blind=defect_log.brief(rows),
                 tool_sha256={f.relative_to(ROOT).as_posix(): digest(f) for f in tools})
@@ -87,4 +93,5 @@ if __name__ == "__main__":
     except (KeyError, OSError, ValueError, TypeError, IndexError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
-    raise SystemExit(int(bool(result["suspect_triangles"] or result["routes"]["flags"])))
+    flagged = result["suspect_triangles"] or result["routes"]["flags"] or result["heads"]["flags"]
+    raise SystemExit(int(bool(flagged)))

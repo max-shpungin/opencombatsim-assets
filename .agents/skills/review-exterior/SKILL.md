@@ -2,7 +2,7 @@
 name: review-exterior
 description: Independently inspect frozen OpenCombatSim aircraft or rotorcraft exteriors in UE views, grade intended geometry and finish, and retest known defects before owner delivery.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Independent exterior review
@@ -21,6 +21,8 @@ The example selects the MiG-21 sandbox. Omit `--stage` when the manifest is at t
 
 The report checks [registered routes](../../../tools/asset_quality/WORKFLOW.md#routed-lines-and-terminals) when a task register exists. Compare the enrolled pairs and ends against the actual installation. An absent register means no automated route coverage. Preserve flags and lost registrations. Require specific native measurements or views for anything outside the detector's scope. Keep all of this out of the blind brief.
 
+The coordinator also runs a [fastener sweep](../../../tools/asset_quality/WORKFLOW.md#fastener-seats) over the opaque parked assembly. Investigate each lead and nearby copies on the actual substrate. Compare the number tested across builds. If a changed profile drops out, verify its continued presence and measure its seat separately. Keep the results for retest after blind inspection.
+
 Use `$inspect-unreal` for the engine captures and packet checks. Freeze the actual export, native maps, manifest, contact report, target camera register, current images, matched baseline pairs and digests. Run the official validators and [supplemental diagnostics](../../../tools/asset_quality/WORKFLOW.md). Resolve changed files, black or obscured targets, missing views and inconsistent camera records before assigning the reviewer. Keep issue histories and modeling arguments out of the blind brief.
 
 Supply the selected variant, fitted equipment, current decision scope, player distances, reference IDs, permitted evidence paths, camera IDs and hashes. Use a fresh read-only assignment under the active project or task rules. For oversize evidence divide by signature feature with an integrated check. Respect the separate integration reviewer where required.
@@ -32,6 +34,7 @@ Verify that the views show the assigned frozen build and that comparison pairs m
 Derive the area list from [exterior_review.py](../../../tools/proto/exterior_review.py) for the assigned tier and milestone. Use each required target and its distinct current crosscheck. Inspect at native resolution, including exposed reverse faces. Sweep beyond the named targets.
 
 - Follow the skin past roots, clearances, access openings and canopy. Look along both sills and along moving seams. Inspect each rod end, bracket, pin, latch and repeated fitting for contact and credible movement. Look at small housings and their supports in profile.
+- Sight along panel returns and fastener rows from both ends. Check crowns and rims against the skin at changes in curvature, bands and hinges. Look behind door covers and compare the mirrored hardware. An intersecting rim can leave the rest of a head completely unsupported.
 - Trace lines through every repeated clip and connector. Compare the occupied volume, routed ends and attachments of exposed bays. Check the back of doors, antenna bases, lights, wing tips and the underside of the tail. Compare wall thickness, transitions and side-specific fit against actual references.
 - Look along each line past its final collar and across the joint from both sides. Inspect from inside a recess facing out when the lip hides an endpoint. Follow every line in a bundle across adjacent ducts and rubber parts. A continuous highlight can mask a crossing in depth. Request an end-on view through the clips and a second angle along the support. Compare the equipment above and behind the visible fittings with the applicable variant.
 - Where finish is due, compare neutral, painted and changed-light views. Examine smooth plates for triangular shading, seals for interrupted runs, service text at its intended range, detachable identities and seams crossing hardware. Distinguish lighting, a texture fault and geometric interference. State confidence in the visible problem separately from confidence in its cause.

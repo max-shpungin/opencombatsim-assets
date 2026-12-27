@@ -2,7 +2,7 @@
 name: aircraft-modeling
 description: Build or repair original cockpit and exterior geometry for OpenCombatSim in an assigned Track B slice. Use for shape, assembly fit, topology, installed detail and LOD construction.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Aircraft modeling
@@ -24,6 +24,7 @@ For a cockpit, use the seat and eye datums, control inventory and panel landmark
 For both contexts, follow the assembly from parent to interface to attachment to free end.
 
 - Derive pins, tubes, brackets and bores from shared seat axes. Test both ends and each mirrored instance. Project endpoints into each support's local frame. Measure signed inset, centerline offset and radial envelope at both faces. A bar crossing a box can still protrude. Check the view down the joint. Identify what supports each hinge and which part moves.
+- Fit repeated fasteners to the final triangulated parent. Measure the signed seat at the centre and around the rim on every copy, including the last one near a trim band. Retain the expected count, inspect crown exposure and distinguish a real seat from incidental contact with trim. Use the [fastener sweep](../../../tools/asset_quality/WORKFLOW.md#fastener-seats) to find inherited gaps independently of your chosen landmarks.
 - Trace each exposed pipe from union to union. Include untouched runs, mirrored copies, neighbouring ducts and boots. List every intended seat and each crossing that should stay clear. Use the [route diagnostic](../../../tools/asset_quality/WORKFLOW.md#routed-lines-and-terminals) for rigid interfaces it can measure. Check centre and rim against the actual seat, including beyond the last clip. Measure clearance where routed parts pass each other, including steep crossings. Retain a clean adjacent run and a seated end as controls. For other designs document the direct fit check and any gap in coverage.
 - Resolve holes, returns, wall thickness, pins and bearing surfaces where references show them. Separate stationary and moving leaves. Match the mounting plate and housing silhouette as well as the protrusion. Model the real termination instead of hiding a seam under another part.
 - Test both tangents at every closed spline join, including the last-to-first seam. Check adjacent chord lengths and direction changes relative to the design curvature. Project each trim loop around its parent. Use oriented edge incidence at shared boundaries, even at split UV seams.

@@ -63,6 +63,16 @@ Replay the returned build, the corrected build and unaffected siblings. The MiG 
 
 The overlap test includes finite edge rays as a fallback. It cannot prove positive clearance, containment, coplanar contact or movement. End gaps measure distance from the centre and rim to a named surface. They cannot establish physical attachment. Use direct section and fit measurements for open bores, curved sockets, shared topology, separate primitives and moving parts. Record the undisputed control and re-register after a topology change. Treat an obscured contact as unresolved until an independent angle or native check settles it.
 
+## Fastener seats
+
+M21-028 and M21-029 exposed a gap in contact-only scans. On two successive exports, 20 spine heads sat clear of the skin, two touched a transverse hoop at the rim and two gear-cover screws floated. A separate brake-link pin engaged the centre despite the visible overhang. Keep it and transverse mounts as controls.
+
+The exterior coordinator runs [check_heads.py](check_heads.py) in Blender across the opaque rigid parked scene, including transformed nodes and material splits. The report lists tested counts by node, native GLB digest and leads with glTF scene positions in mm. Each signed list starts with the centre, followed by rim samples. A positive distance is air toward a nearby surface. Exit 1 includes these leads. Exit 2 indicates an incomplete diagnostic. The result never changes an acceptance gate.
+
+The sweep looks for separated components with two equal circular rings, at least five sides, radius between 1 and 40 mm and depth between 0.2 mm and 1.3 radii. Both directions are tested. Leads need a clear opposite centre, a surface within one radius, and over 0.05 mm of air beneath the centre and most rim samples. A detached lead has full air with no intersecting neighbour. A partial lead has a buried rim sample. The 0.05 mm screening distance is independent of any design tolerance.
+
+A hidden pin, a lateral stem or nearby trim can change the reading. Verify the intended support from both directions. Heads connected by shared vertices, irregular profiles, remote floating geometry, glass and moving poses are outside this sweep. A reduced test count can mean lost coverage. Check all siblings against their intended supports with registered centre and rim measurements, exposed height and matched grazing views. The MiG-21 task uses `exterior_quality/check_spine_seats.py` for all 22 stations even when their profiles change.
+
 ## Event contract
 
 Use [defect.schema.json](defect.schema.json) for field names and enums. One line records a complete snapshot of **one case**. Group multiple observations of a single construction error together. Repeated fasteners, mirrors or multiple angles alone do not count as recurrences.
