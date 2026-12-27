@@ -103,6 +103,15 @@ Use scene millimetres in glTF right, up, aft order. Select one projection axis (
 
 Choose bounds from identifiable reference relationships and verified datums. Record inferred thresholds as screening limits. No generic aircraft gap limit is implied. Preserve a known failure for each test and an unaffected control. Include every handed copy. Review a changed datum explicitly and rerun both versions. An absent register leaves the feature unmeasured. A hit on unrelated triangles can conceal an omission. Check the actual parent, profile, seating, color and quantity in UE even if the register is clear.
 
+For a single thick panel with through openings, add a count check to the same `stations` list and update `expected_checks`. Anchor a vertex on the panel, away from hinges. The radius may include several vertices of that same panel. A missing, ambiguous, open or inconsistently wound surface yields an inconclusive flag. This example uses one of the forward controls from M21-035.
+
+```json
+{"name": "forward_right_holes", "reference": "Pass 10 forward control, right",
+ "node": "SpeedBrake_R", "anchor_mm": [432, -421, -2321], "radius_mm": 9, "through_holes": 6}
+```
+
+The check welds normal and UV splits to the nearest micron, verifies each incident face ring and counts handles by Euler characteristic. Use it only where each handle represents one perforation. It ignores separate components such as hinge rings. A covered, misplaced or tiny bore can still produce the expected topology. Pair each opening with a `max_solid_mm` of zero through its center on the moving part and a separate `min_solid_mm` section on the expected backing, where applicable. Inspect rim depth, shape, actual visibility and alignment in UE. Keep inferred positions and counts explicit.
+
 ## Event contract
 
 Use [defect.schema.json](defect.schema.json) for field names and enums. One line records a complete snapshot of **one case**. Group multiple observations of a single construction error together. Repeated fasteners, mirrors or multiple angles alone do not count as recurrences.

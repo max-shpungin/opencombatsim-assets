@@ -73,6 +73,62 @@ def runs(intervals, start, end):
             longest[1]-longest[0] if longest else 0., longest)
 
 
+def panel_genus(faces, center, radius):
+    """Return handle count for one orientable closed panel located by a vertex.
+
+    Weld only micron-scale normal and UV splits. Each vertex must have
+    exactly one cyclic link. This also rejects shells touching at a point.
+    """
+    points, ix = np.unique(faces.reshape(-1, 3).round(3), axis=0, return_inverse=True)
+    seeds = set(np.flatnonzero(np.linalg.norm(points-center, axis=1) < radius))
+    if not seeds:
+        return None, "missing anchor"
+    links = {}
+    for a, b, c in ix.reshape(-1, 3).tolist():
+        for u, v, w in ((a, b, c), (b, c, a), (c, a, b)):
+            links.setdefault(u, []).append((v, w))
+    visited, todo, corners = set(), [next(iter(seeds))], 0
+    while todo:
+        u = todo.pop()
+        if u in visited:
+            continue
+        visited.add(u)
+        ring = dict(links[u])
+        n = len(ring)
+        if n < 3 or n != len(links[u]) or u in ring or set(ring) != set(ring.values()):
+            return None, "open edge, duplicate or winding fault"
+        start = v = next(iter(ring))
+        while v in ring:
+            todo.append(v)
+            v = ring.pop(v)
+        if v != start or ring:
+            return None, "disconnected vertex link"
+        corners += n
+    if seeds - visited:
+        return None, "ambiguous anchor"
+    # Each face has three corners and every edge has two incident faces.
+    chi = len(visited) - corners//2 + corners//3
+    if corners % 6 or chi % 2 or chi > 2:
+        return None, "invalid Euler characteristic"
+    return (2-chi)//2, None
+
+
+def panel_check(faces, owners, row):
+    if set(row) != {"name", "reference", "node", "anchor_mm", "radius_mm", "through_holes"}:
+        raise ValueError("Incomplete panel registration")
+    node, center = row["node"], np.asarray(row["anchor_mm"], dtype=float)
+    radius, expected = row["radius_mm"], row["through_holes"]
+    if (not isinstance(node, str) or not node.strip() or center.shape != (3,) or not np.isfinite(center).all()
+            or type(radius) not in (int, float) or not 0 < radius < float("inf")
+            or type(expected) is not int or expected < 0):
+        raise ValueError("Invalid panel registration")
+    panel = faces[[o[0] == node for o in owners]]
+    count, issue = panel_genus(panel, center, radius)
+    return dict(name=row["name"], reference=row["reference"], node=node,
+                expected_holes=expected, measured_handles=count, inconclusive=issue,
+                flag=count != expected, failed=["through_holes"] if count != expected else [])
+
+
 def measure(vertices, triangles, owners, config):
     """Input coordinates are glTF scene millimetres, right/up/aft."""
     if config["schema"] != "ocs.stations.v1" or not config["stations"]:
@@ -87,10 +143,14 @@ def measure(vertices, triangles, owners, config):
     checks, names = [], set()
     limits = {"min_solid_mm", "max_solid_mm", "max_clear_mm"}
     for row in config["stations"]:
-        name, ref, axis = row["name"], row["reference"], row["axis"]
+        name, ref = row["name"], row["reference"]
         if not isinstance(name, str) or not name.strip() or name in names or not isinstance(ref, str) or not ref.strip():
             raise ValueError("Need a unique station name and a reference")
         names.add(name)
+        if "through_holes" in row:
+            checks.append(panel_check(faces, owners, row))
+            continue
+        axis = row["axis"]
         low, high = np.asarray(row["low_mm"], dtype=float), np.asarray(row["high_mm"], dtype=float)
         if (type(axis) is not int or axis not in range(3) or low.shape != (3,) or high.shape != (3,)
                 or not np.isfinite([low, high]).all() or np.any(high <= low)):

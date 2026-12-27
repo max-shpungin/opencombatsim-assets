@@ -2,7 +2,7 @@
 name: review-exterior
 description: Independently inspect frozen OpenCombatSim aircraft or rotorcraft exteriors in UE views, grade intended geometry and finish, and retest known defects before owner delivery.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Independent exterior review
@@ -21,7 +21,7 @@ The example selects the MiG-21 sandbox. Omit `--stage` when the manifest is at t
 
 The report checks [registered routes](../../../tools/asset_quality/WORKFLOW.md#routed-lines-and-terminals) when a task register exists. Compare the enrolled pairs and ends against the actual installation. An absent register means no automated route coverage. Preserve flags and lost registrations. Require specific native measurements or views for anything outside the detector's scope. Keep all of this out of the blind brief.
 
-When a task lists [equipment locations and panel gaps](../../../tools/asset_quality/WORKFLOW.md#equipment-locations-and-panel-gaps), the report tests projected coverage on the opaque GLB. Inspect the count and sides enrolled, any loss of registration and all findings. An absent register gives no coverage. Withhold the inventory and measurements until after the blind review.
+When a task lists [equipment locations and panel gaps](../../../tools/asset_quality/WORKFLOW.md#equipment-locations-and-panel-gaps), the report tests projected coverage on the opaque GLB. For a closed perforated panel, pair the registered handle count with sections through individual openings and separate checks on any backing. Inspect the actual placement, depth and visibility. Inspect the count and sides enrolled, any loss of registration and all findings. An absent register gives no coverage. Withhold the inventory and measurements until after the blind review.
 
 The coordinator also runs a [fastener sweep](../../../tools/asset_quality/WORKFLOW.md#fastener-seats) over the opaque parked assembly. Investigate each lead and nearby copies on the actual substrate. Compare the number tested across builds. If a changed profile drops out, verify its continued presence and measure its seat separately. Keep the results for retest after blind inspection.
 
