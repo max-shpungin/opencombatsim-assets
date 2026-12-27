@@ -18,6 +18,12 @@ Max directs the product and the look. Gemini leads Track A architecture, campaig
 - **Scratch Disk Hygiene (`<= 3.0 GiB` Active `_renders/`)**: Reuse 1–2 overwritten scratch directories under `<task_dir>/_renders/`, delete raw 24-fps UE PNG frame sequences immediately after checking transitions, avoid duplicate uncompressed viewer `.glb`s or `.zip` archives, and never touch system, NVIDIA, Unreal install, or `..\ocs-local\target` caches (`finish_task.py` automatically prunes transient `_renders/` media on receipt commit while preserving `preserve/`, `owner_refs/`, `deps/`, and `.py` scripts).
 - **Production firewall on `proto/*`**. Write only the selected task directory, `prototypes/ue5_harness/**`, `tools/blender/**` and `assets/prototypes/**`. Shared changes must serve the claim. Everything else is read-only, including `tools/asset_review/**`, `prototypes/browser_harness/**`, `tools/proto/**`, governance, queue, `EXTERIOR_PLAYBOOK.md`, licenses, README, references and the sibling repo. Never alter a gate to pass a task. Handle governance on main separately. Never push, merge into main or change Track A pins without authorization.
 
+### Apply the aircraft skills at existing work steps
+
+On aircraft start, resume, revision and review, use the [Track B skill routing and maintenance steps](SESSION_GUIDE.md#aircraft-skills). The coordinator locates the project skills in `.agents/skills/`, reads the applicable instructions at each step and briefs workers on their own scope. For older linked tasks, use the main checkout's skills and shared diagnostics against the actual task path. Respect that task's contracts, pass history and write limits. Planning and status remain read-only.
+
+Use `prepare-cockpit` for cockpit preparation, the established exterior setup or director for exterior projects, `aircraft-modeling` for geometry, `aircraft-texturing` for surfacing and `inspect-unreal` for installed evidence. Use `review-cockpit` or `review-exterior` for the appropriate independent review. Keep prior findings away from the first blind inspection. The coordinator records defects, runs maintenance and handles routine retests internally. Preserve explicit pass approvals. No additional owner checklist is required.
+
 ## 2. Clean-Room & Licensing Firewall (Non-Negotiable)
 
 - **3D, Textures & Foley Audio (`CC BY-SA 4.0`)**: Every `.glb` MUST embed Gate 1D `asset.copyright`:

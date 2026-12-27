@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Inspection"
+  short_description: "Verify aircraft imports, evidence and delivery in UE"
+  default_prompt: "Use $inspect-unreal to verify the frozen candidate and its UE evidence, report missing coverage and check review files."

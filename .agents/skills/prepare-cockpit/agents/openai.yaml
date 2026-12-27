@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cockpit Preparation"
+  short_description: "Plan station coverage, protected controls and references"
+  default_prompt: "Use $prepare-cockpit to check the active cockpit brief, study pack, controls and open findings before authoring."

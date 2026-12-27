@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cockpit Review"
+  short_description: "Audit cockpit art, coverage and recurring defects"
+  default_prompt: "Use $review-cockpit to inspect the current cockpit across all stations, report holds and record lessons for the postmortem."

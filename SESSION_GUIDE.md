@@ -16,6 +16,31 @@ The queue's work profile supplies a default. Session duration and reasoning effo
 | batch | Persistent · High | Repeated variants or captures with an approved master, objective checks and a fixed list. |
 | experiment | Dedicated Astra · Extra High | Decide the methodology or interpret a consequential result. Use Persistent for a separate long measurement run only after the protocol is frozen. |
 
+## Aircraft skills
+
+The coordinator runs this workflow as part of the existing assignment. Max can keep using the ordinary start and resume requests. Read the project `SKILL.md` for each applicable role when reaching that step. Do not launch an exterior wizard during a resume, a status check or a queued claim that already has a brief. Loading a skill does not authorize a new task, file scope or approval.
+
+| Work step | Project skill and responsibility |
+| --- | --- |
+| Start or resume a cockpit | [prepare-cockpit](.agents/skills/prepare-cockpit/SKILL.md) recovers the exact variant, study views, controls, protected geometry, prior approval and station coverage. |
+| Set up or supervise an exterior | Keep [gather-exterior-refs](.agents/skills/gather-exterior-refs/SKILL.md), [new-exterior](.agents/skills/new-exterior/SKILL.md) and [exterior-director](.agents/skills/exterior-director/SKILL.md) within their established triggers. |
+| Build or correct aircraft art | Use [aircraft-modeling](.agents/skills/aircraft-modeling/SKILL.md) for construction and motion and [aircraft-texturing](.agents/skills/aircraft-texturing/SKILL.md) for UVs, surfaces and markings. Feed relevant historical retests to authors. |
+| Freeze and inspect | [inspect-unreal](.agents/skills/inspect-unreal/SKILL.md) covers UE import, player views, state changes and actual delivery files. Use the task's required validators and evidence format. |
+| Review and retest | Use [review-cockpit](.agents/skills/review-cockpit/SKILL.md) for stations or [review-exterior](.agents/skills/review-exterior/SKILL.md) for exterior assemblies. Keep separate hero integration review. Apply both scopes to family fit without starting new production tasks. |
+
+For an older linked worktree, locate the main checkout with `git worktree list`. Read skill files there even if the current chat's skill list predates them. Run shared read-only tools from that checkout with absolute paths to the active task. Use the active task worktree for its queue, evidence, generation, write limits and official checks. No checkout switch, copied skill or production merge is necessary. For audits and experiments only apply the relevant evidence and review steps. Keep the task-specific protocol.
+
+## Review maintenance
+
+The coordinator checks [the shared workflow](tools/asset_quality/WORKFLOW.md) on start or resume, after findings and before handoff. Run `python -B tools/proto/aircraft_workflow.py` from the skills checkout to discover logs across this repository's worktrees. Use the listed relevant paths with the shared `brief`, `append` and `maintenance` commands. Resolve conflicting histories before combining them. Do not count another task's unresolved item as a defect in the current model. Give independent reviewers only the frozen candidate, scope and studies until they return their blind findings.
+
+1. Record the build, first detector, observed defect, escape mechanism, evidence and retest in the task log. Keep causes that still need proof explicit. Check the new maintenance signals on append. Preserve previous events and first detection. Record versions of the skills actually used in the task checkpoint or review record.
+2. Reproduce a new miss, repeat or false alarm. Test a narrow change against the failing example, a valid control and relevant siblings. Use a prescribed independent view if the failure cannot be measured reliably. Keep unproven changes out of acceptance rules.
+3. On main, apply demonstrated routine improvements to the responsible skill or diagnostic, update its version and test the existing workflow. For a restricted branch, include the case ID, proposed change and paired tests in its existing checkpoint. At the next authorized main maintenance session, process these items with the shared findings. Never modify a gate to clear a submission. Keep a short trace of the motivating case IDs with changes.
+4. At handoff report genuine blockers, limits and required approval. Keep routine discovery, corrections and retests internal. Do not ask Max to operate the tools or schedule recurring audits. This workflow runs during project work. It installs no background service.
+
+## Session effort
+
 ### Escalate for a reason
 
 - Use the lowest sensible level for the next decision. Known rebuilds, checks, contact sheets and receipt work do not need premium reasoning. When a batch lacks an approved master, solve the first example in a focused session first. Do not repeat an uncertain artistic choice across a family.

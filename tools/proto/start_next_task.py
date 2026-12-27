@@ -18,6 +18,7 @@ THIS_DIR = Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
+import aircraft_workflow
 from sync_visual_refs import verify_pack_on_disk
 from production import PROFILES, accepted_task_ids, branch_for, matches_task_id, queue_errors
 from scratch_hygiene import scan_repo_renders
@@ -403,8 +404,11 @@ def main() -> int:
     finish_cmd = f"python tools/proto/finish_task.py --id {task['id']} --summary \"<plain-English summary>\""
     scratch_report = scan_repo_renders(repo)
 
+    skills = aircraft_workflow.skills_for(task)
     brief = {
         "status": "RESUME" if resume else ("DRY_RUN" if args.dry_run else "CLAIMED"),
+        "project_skills": skills,
+        "aircraft_history": aircraft_workflow.context(repo) if skills else None,
         "advice": advice,
         "contract": task,
         "guides": ["ART_DIRECTION.md", "ASSET_CONTRACTS.md", "SESSION_GUIDE.md", "DECISIONS.md"]
@@ -451,6 +455,13 @@ def main() -> int:
         print(f"Task:       {brief['id']} — {brief['title']}")
         print(f"Branch:     {brief['branch']} (from {base_ref} @ {base_sha})")
         print(f"Directory:  {brief['dir']}")
+        if skills:
+            print("Relevant steps in SESSION_GUIDE.md — " + ", ".join(skills))
+            history = brief["aircraft_history"]
+            for name, path in history.get("logs", {}).items():
+                print(f"Coordinator history for {name} — {path}")
+            for problem in history["errors"]:
+                print(f"Unverified review history — {problem}")
         print(advice)
         print(f"Contract:   {task['quality_tier']}, up to {task['max_passes']} passes")
         print(f"Signature:  {task['signature']}")
