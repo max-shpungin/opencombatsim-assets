@@ -2,7 +2,7 @@
 name: aircraft-texturing
 description: Create and verify original OpenCombatSim cockpit and exterior PBR surfaces, legible markings, material response and wear. Use for UVs, native KTX2 maps, decals, canopy glass and lighting-dependent defects.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Aircraft texturing
@@ -14,7 +14,8 @@ Work in the selected task against [ASSET_CONTRACTS.md](../../../ASSET_CONTRACTS.
 1. Confirm the final topology, tangent splits and material IDs. Inspect the same exported assembly in neutral clay and paint. Return shape and attachment failures to modeling before adjusting textures.
 2. Measure glyph height, stroke width, local texel density and padding in the decoded native maps. Inspect the target view at native resolution and the next relevant mip. Use a chart or detachable marking layer with enough space where main-skin mapping cannot resolve text. Protect handed text and symbols from mirroring.
 3. For planar plates, fit a single affine UV transform in the actual face plane and inspect residuals, texel-scale changes and derivatives across triangles. When an X or radial wedge appears, compare clay, base color, ambient occlusion, roughness, tangent normals and changing illumination. Check mip padding, bake coverage and light fittings separately. An evenly spaced circular UV ring on a long rectangular cap can distort a gradient. A flat normal map alone cannot exclude that fault.
-4. Project panel lines and stencil bounds onto the assembled surface. Trace closed contours, shared borders, clipped strokes and both ends of each run. Classify intended terminations against doors, chart edges and neighboring seams. Check both sides after compression and after any remesh. Check whether a nearby fitting cuts into an otherwise intact map.
+4. For annular optics, check closure of positions, UVs, shading normals and tangents across the wrap. Use a continuous projection where appropriate. Inspect the native compressed maps in Unreal. On unbroken bowls register a [near-normal seam check](../../../tools/asset_quality/WORKFLOW.md#optical-surfaces) and compare the unmodified failure, a corrected capture and an oblique light. Check the mounted counterpart.
+5. Project panel lines and stencil bounds onto the assembled surface. Trace closed contours, shared borders, clipped strokes and both ends of each run. Classify intended terminations against doors, chart edges and neighboring seams. Check both sides after compression and after any remesh. Check whether a nearby fitting cuts into an otherwise intact map.
 
 ## Match the environment
 

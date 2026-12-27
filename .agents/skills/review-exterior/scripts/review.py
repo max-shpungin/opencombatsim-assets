@@ -12,6 +12,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[4]
 QUALITY = ROOT / "tools" / "asset_quality"
 sys.path.insert(0, str(QUALITY))
+import check_annulus
 import check_heads
 import check_normals
 import check_routes
@@ -71,12 +72,18 @@ def survey(task, stage=".", register=None):
         stations = dict(registered=True, **check_stations.inspect_registered(model, within(root, station_file)))
         if stations["glb_sha256"] != fingerprint:
             raise ValueError("Primary model changed during station inspection")
+    ring_file = "exterior_quality/optic_checks.json"
+    configured = (root / ring_file).exists() or (root / ring_file).is_symlink()
+    optics = dict(configured=configured, registered=False, flags=None, checks=[])
+    if configured and register:
+        report = check_annulus.inspect_registered(folder, within(root, ring_file), index, fingerprint)
+        optics = dict(configured=True, registered=True, **report)
     heads = check_heads.inspect(model)
     if heads["glb_sha256"] != fingerprint:
         raise ValueError("Primary model changed during fastener sweep")
     sleeves = heads.pop("sleeves")
     tools = [Path(__file__).resolve(), QUALITY / "check_heads.py", QUALITY / "check_sleeves.py",
-             QUALITY / "check_routes.py", QUALITY / "check_stations.py",
+             QUALITY / "check_routes.py", QUALITY / "check_stations.py", QUALITY / "check_annulus.py",
              ROOT / "tools/proto/scan_exterior_contacts.py", ROOT / "tools/proto/rigid_skin.py",
              ROOT / "tools/proto/verify_exterior.py", QUALITY / "check_normals.py", QUALITY / "interface_checks.py",
              QUALITY / "defect_log.py", QUALITY / "defect.schema.json", QUALITY / "WORKFLOW.md"]
@@ -85,7 +92,7 @@ def survey(task, stage=".", register=None):
     return dict(scope="Coordinator diagnostics only. No visual verdict or permission to deliver.",
                 asset=manifest["asset_id"], tier=manifest["quality_tier"], model=name,
                 model_sha256=fingerprint, register=register_info, normals=probe["counts"],
-                routes=routes, stations=stations, heads=heads, sleeves=sleeves,
+                routes=routes, stations=stations, optics=optics, heads=heads, sleeves=sleeves,
                 suspect_triangles=len(probe["flags"]), examples=probe["flags"][:5],
                 task_log_sha256=digest(log_file) if rows else None,
                 maintenance=defect_log.summarize(rows), after_blind=defect_log.brief(rows),
@@ -103,5 +110,5 @@ if __name__ == "__main__":
     except (KeyError, OSError, ValueError, TypeError, IndexError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
-    flagged = result["suspect_triangles"] or any(result[k]["flags"] for k in ("routes", "stations", "heads", "sleeves"))
+    flagged = result["suspect_triangles"] or any(result[k]["flags"] for k in ("routes", "stations", "optics", "heads", "sleeves"))
     raise SystemExit(int(bool(flagged)))

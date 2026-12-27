@@ -112,6 +112,37 @@ For a single thick panel with through openings, add a count check to the same `s
 
 The check welds normal and UV splits to the nearest micron, verifies each incident face ring and counts handles by Euler characteristic. Use it only where each handle represents one perforation. It ignores separate components such as hinge rings. A covered, misplaced or tiny bore can still produce the expected topology. Pair each opening with a `max_solid_mm` of zero through its center on the moving part and a separate `min_solid_mm` section on the expected backing, where applicable. Inspect rim depth, shape, actual visibility and alignment in UE. Keep inferred positions and counts explicit.
 
+## Optical surfaces
+
+M21-036 exposed a radial color break on a reflector. The flat-plate check did not cover this annulus. Lower contrast left a narrow line. The repair used one continuous projection and continuous slopes across the bowl. Check closure in the GLB and inspect the decoded maps and their mip levels.
+
+Use [check_annulus.py](check_annulus.py) on a near-normal view of a continuous optical surface. Measure the real center in the original opaque PNG. Choose a band that avoids the central lamp, outer rim, screws, occluders and lettering. Compare each side and retain a known failure and a corrected control. The command below uses the 1600 by 900 MiG-21 port view. For a different target, calibrate the bounds and sensitivity against its own geometry and lighting.
+
+```powershell
+python -B tools/asset_quality/check_annulus.py "$stage\evidence\lower_window_l.png" --center 800 437 --radii 92 181 --limits 4 1 --min-span 16
+```
+
+For automatic checks, register both sides in `exterior_quality/optic_checks.json` at the task root. Include each row in `expected_checks`. This single-row example shows the fields. Match the frozen frame register, including the camera, model digest, surface mode and pose. Use the exterior coordinator with `--register inspection_inputs.json`. Without the capture index it reports no image check.
+
+```json
+{
+  "schema": "ocs.annulus.v1", "camera_register": "inspection.json", "expected_checks": 1,
+  "rings": [{
+    "name": "reflector_l", "capture": "evidence/lower_window_l.png",
+    "center_px": [800, 437], "radii_px": [92, 181], "limits_luma": [4, 1], "min_span_luma": 16,
+    "camera": {
+      "eye_cm": [138.87349, -167.54282, -155.37198], "aim_cm": [108.2, -146.9, -10.0],
+      "hfov": 18, "resolution": [1600, 900], "pose": "parked",
+      "lighting": "underwing", "surface": "decoded_native_maps"
+    }
+  }]
+}
+```
+
+The first limit screens for a step in 8-bit display luma across a ray. The second screens for a thin line at its center. Each measurement takes a signed median along the band, using samples 1.25 pixels to either side. Angles increase clockwise from the right. A coherent highlight or intentional spoke can trigger a lead, and a wrong center or faint seam can escape it. Inspect the image under alternate light, the opposite side and a player-width view before deciding. A numerical result alone cannot establish surface quality.
+
+The minimum span is the difference between the 95th and 5th percentiles in the sampled band. The earlier blank wing skin spanned less than 7 levels and the fitted optics spanned more than 34. This installation uses 16 as a conservative low-signal warning. A low span leaves the measurement inconclusive. A high one does not prove that the camera sees the intended part.
+
 ## Event contract
 
 Use [defect.schema.json](defect.schema.json) for field names and enums. One line records a complete snapshot of **one case**. Group multiple observations of a single construction error together. Repeated fasteners, mirrors or multiple angles alone do not count as recurrences.
