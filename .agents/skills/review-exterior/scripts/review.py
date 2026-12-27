@@ -15,6 +15,7 @@ sys.path.insert(0, str(QUALITY))
 import check_heads
 import check_normals
 import check_routes
+import check_stations
 import defect_log
 
 
@@ -64,12 +65,18 @@ def survey(task, stage=".", register=None):
         routes = dict(registered=True, **check_routes.inspect_registered(model, within(root, route_file)))
         if routes["glb_sha256"] != fingerprint:
             raise ValueError("Primary model changed during route inspection")
+    stations = dict(registered=False, flags=None, checks=[])
+    station_file = "exterior_quality/station_checks.json"
+    if (root / station_file).exists() or (root / station_file).is_symlink():
+        stations = dict(registered=True, **check_stations.inspect_registered(model, within(root, station_file)))
+        if stations["glb_sha256"] != fingerprint:
+            raise ValueError("Primary model changed during station inspection")
     heads = check_heads.inspect(model)
     if heads["glb_sha256"] != fingerprint:
         raise ValueError("Primary model changed during fastener sweep")
     sleeves = heads.pop("sleeves")
     tools = [Path(__file__).resolve(), QUALITY / "check_heads.py", QUALITY / "check_sleeves.py",
-             QUALITY / "check_routes.py",
+             QUALITY / "check_routes.py", QUALITY / "check_stations.py",
              ROOT / "tools/proto/scan_exterior_contacts.py", ROOT / "tools/proto/rigid_skin.py",
              ROOT / "tools/proto/verify_exterior.py", QUALITY / "check_normals.py", QUALITY / "interface_checks.py",
              QUALITY / "defect_log.py", QUALITY / "defect.schema.json", QUALITY / "WORKFLOW.md"]
@@ -78,7 +85,8 @@ def survey(task, stage=".", register=None):
     return dict(scope="Coordinator diagnostics only. No visual verdict or permission to deliver.",
                 asset=manifest["asset_id"], tier=manifest["quality_tier"], model=name,
                 model_sha256=fingerprint, register=register_info, normals=probe["counts"],
-                routes=routes, heads=heads, sleeves=sleeves, suspect_triangles=len(probe["flags"]), examples=probe["flags"][:5],
+                routes=routes, stations=stations, heads=heads, sleeves=sleeves,
+                suspect_triangles=len(probe["flags"]), examples=probe["flags"][:5],
                 task_log_sha256=digest(log_file) if rows else None,
                 maintenance=defect_log.summarize(rows), after_blind=defect_log.brief(rows),
                 tool_sha256={f.relative_to(ROOT).as_posix(): digest(f) for f in tools})
@@ -95,5 +103,5 @@ if __name__ == "__main__":
     except (KeyError, OSError, ValueError, TypeError, IndexError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))
-    flagged = result["suspect_triangles"] or any(result[k]["flags"] for k in ("routes", "heads", "sleeves"))
+    flagged = result["suspect_triangles"] or any(result[k]["flags"] for k in ("routes", "stations", "heads", "sleeves"))
     raise SystemExit(int(bool(flagged)))

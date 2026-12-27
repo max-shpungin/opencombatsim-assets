@@ -81,6 +81,28 @@ The exterior coordinator runs [check_sleeves.py](check_sleeves.py) on the same e
 
 The inference excludes many valid construction methods, including irregular or twisted profiles, large combined meshes, short overlaps and most partial enclosures. Separate the exposed and buried contacts. Require registered direct measurements and axial, outside and reverse evidence for suspect sleeves. A deliberate lock, washer or stepped edge may interrupt a band. Check actual configuration and keep its control. The MiG-21 sandbox retains `sleeve_fit.py` and the native section replay for this installation.
 
+## Equipment locations and panel gaps
+
+M21-033 and M21-034 passed close inspection of an existing lens and hinge while the surrounding assembly had missing fittings, a misplaced fence and a broad daylight slot. M21-035 surfaced when a panel in the background of two gear studies showed openings that the parked panel lacked. Start with a list derived from the studies, independent of what the generator creates. List counts, fixed or moving parent, relative order along each edge, and openings that should reveal a deeper layer. Use both flanks and a reverse view. A dark mark alone cannot establish a hole or its count.
+
+Use [check_stations.py](check_stations.py) through the exterior coordinator. Supply `exterior_quality/station_checks.json` under the task root for sites identifiable in the parked opaque GLB. The task supplies data only. This example checks an illustrative aft extension on a moving panel.
+
+```json
+{
+  "schema": "ocs.stations.v1",
+  "expected_checks": 1,
+  "stations": [
+    {"name": "right_extension", "reference": "Side and underside studies",
+     "nodes": ["Aileron_R"], "low_mm": [3350, -150, 2280],
+     "high_mm": [3580, -55, 2520], "axis": 2, "min_solid_mm": 65}
+  ]
+}
+```
+
+Use scene millimetres in glTF right, up, aft order. Select one projection axis (0, 1 or 2). The test clips actual triangles from the named node or rigid joint owners to the box. It unions those projected intervals. `min_solid_mm` requires a continuous occupied run, `max_solid_mm` limits the longest occupied run, and `max_clear_mm` limits the longest empty run including the ends. A zero maximum solid run can check a vacated location or an opening in one leaf alone. Inspect its backing separately. Do not include a background part that masks the void. Place thin sections across joints between supports and check that both adjacent skins remain in the box. A filled seam can satisfy the empty-run limit. Inspect its real profile and sweep.
+
+Choose bounds from identifiable reference relationships and verified datums. Record inferred thresholds as screening limits. No generic aircraft gap limit is implied. Preserve a known failure for each test and an unaffected control. Include every handed copy. Review a changed datum explicitly and rerun both versions. An absent register leaves the feature unmeasured. A hit on unrelated triangles can conceal an omission. Check the actual parent, profile, seating, color and quantity in UE even if the register is clear.
+
 ## Event contract
 
 Use [defect.schema.json](defect.schema.json) for field names and enums. One line records a complete snapshot of **one case**. Group multiple observations of a single construction error together. Repeated fasteners, mirrors or multiple angles alone do not count as recurrences.

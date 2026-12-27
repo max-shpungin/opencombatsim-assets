@@ -2,7 +2,7 @@
 name: aircraft-modeling
 description: Build or repair original cockpit and exterior geometry for OpenCombatSim in an assigned Track B slice. Use for shape, assembly fit, topology, installed detail and LOD construction.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Aircraft modeling
@@ -13,6 +13,7 @@ Use the authorized task, current datums, study index and budgets in [AGENTS.md](
 
 - Read the assigned correction and latest checkpoint. Run the [task history brief](../../../tools/asset_quality/WORKFLOW.md) for the relevant logs. Reuse the prevention tests for similar assemblies, including closed cases. Confirm which features, handedness and period equipment the evidence actually shows. Record inferences separately.
 - Map each high-risk feature to source controls, mating surfaces, draw budget, approved reference angles and at least one view that would expose a wrong fit. Match views before detailing. Compare silhouette and cross sections without paint at useful player distance. Preserve honest baseline frames.
+- Before looking at existing parts, record the visible equipment on each side from at least two study angles. Order lights, fences, hinges, projections and supports along edges. Compare panels behind the gear in open and closed views. Record the number, position and parent of openings as well as solid parts. Use [registered stations](../../../tools/asset_quality/WORKFLOW.md#equipment-locations-and-panel-gaps) to test missing geometry, former locations and open seams on the exported model. Retain a failing and a clean control. Confirm fit and movement separately.
 - Reserve the triangle and material cost of later fitted components. Reallocate invisible detail before simplifying a visible outline. Keep one source of truth for repeated parts and handed copies.
 
 ## Construct and prove fit

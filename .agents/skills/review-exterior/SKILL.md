@@ -2,7 +2,7 @@
 name: review-exterior
 description: Independently inspect frozen OpenCombatSim aircraft or rotorcraft exteriors in UE views, grade intended geometry and finish, and retest known defects before owner delivery.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Independent exterior review
@@ -21,6 +21,8 @@ The example selects the MiG-21 sandbox. Omit `--stage` when the manifest is at t
 
 The report checks [registered routes](../../../tools/asset_quality/WORKFLOW.md#routed-lines-and-terminals) when a task register exists. Compare the enrolled pairs and ends against the actual installation. An absent register means no automated route coverage. Preserve flags and lost registrations. Require specific native measurements or views for anything outside the detector's scope. Keep all of this out of the blind brief.
 
+When a task lists [equipment locations and panel gaps](../../../tools/asset_quality/WORKFLOW.md#equipment-locations-and-panel-gaps), the report tests projected coverage on the opaque GLB. Inspect the count and sides enrolled, any loss of registration and all findings. An absent register gives no coverage. Withhold the inventory and measurements until after the blind review.
+
 The coordinator also runs a [fastener sweep](../../../tools/asset_quality/WORKFLOW.md#fastener-seats) over the opaque parked assembly. Investigate each lead and nearby copies on the actual substrate. Compare the number tested across builds. If a changed profile drops out, verify its continued presence and measure its seat separately. Keep the results for retest after blind inspection.
 
 The same report screens [overlapping fittings and bends](../../../tools/asset_quality/WORKFLOW.md#sleeves-and-bends). Preserve measured failures and test their neighbours. Where an overlap disappears, check which part now supports the fitting. Confirm complete band visibility around the axis and along the edge in painted and neutral views. An intermittent color change can indicate a corner breaking through a sleeve.
@@ -35,6 +37,7 @@ Verify that the views show the assigned frozen build and that comparison pairs m
 
 Derive the area list from [exterior_review.py](../../../tools/proto/exterior_review.py) for the assigned tier and milestone. Use each required target and its distinct current crosscheck. Inspect at native resolution, including exposed reverse faces. Sweep beyond the named targets.
 
+- Start from the study, including the background of gear and service views. List what protrudes, where light passes through, and the order of fittings along the leading and trailing edges. Compare both sides to that inventory. Check the full run between hinges in low profile, from above and below. Verify the position of control breaks against planform and oblique photographs. Check both the visible leaf and recessed backing of a closed perforated panel.
 - Follow the skin past roots, clearances, access openings and canopy. Look along both sills and along moving seams. Inspect each rod end, bracket, pin, latch and repeated fitting for contact and credible movement. Look at small housings and their supports in profile.
 - Sight along panel returns and fastener rows from both ends. Check crowns and rims against the skin at changes in curvature, bands and hinges. Look behind door covers and compare the mirrored hardware. An intersecting rim can leave the rest of a head completely unsupported.
 - Trace lines through every repeated clip and connector. Compare the occupied volume, routed ends and attachments of exposed bays. Check the back of doors, antenna bases, lights, wing tips and the underside of the tail. Compare wall thickness, transitions and side-specific fit against actual references.
