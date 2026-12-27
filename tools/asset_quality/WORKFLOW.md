@@ -37,6 +37,32 @@ Use [interface_checks.py](interface_checks.py) in the task's checks on exported 
 
 The task replay for these last two examples is `exterior_quality/check_detail_fit.py` under the MiG-21 sandbox. Its geometry and thresholds apply only to that installation. The reusable skill guidance also carries the near-distance coverage, continuity and silhouette lessons from M21-001, M21-007 through M21-014 and M21-020.
 
+## Routed lines and terminals
+
+M21-022 through M21-024 exposed three gaps. A shallow contact scan missed a nearly perpendicular pipe crossing. A continuous highlight hid a roof line inside a duct. Four tube ends extended 35 mm past their unions. Check from both ends of each bay, including beside the clips and from inside looking out. Compare the upper recess and its equipment separately against the intended configuration (M21-025).
+
+The main exterior coordinator automatically runs [check_routes.py](check_routes.py) with Blender when the task contains `exterior_quality/route_checks.json`. Use the main [review command](../../.agents/skills/review-exterior/SKILL.md) before handoff. The task supplies data only. Store each version of the register with its report and model digest in the task evidence. Keep the working copy outside frozen stages. The report shows `registered=false` and null flags without this file. Exit 1 calls for investigation of normal or route flags. Exit 2 indicates an incomplete check, including a moved landmark or unavailable Blender. Neither code issues a production decision.
+
+Register landmarks in mesh-local glTF millimetres on **one indexed rigid primitive per group**. Select it by unique mesh name and material index. Each landmark is a vertex search sphere `[x, y, z, radius]` that must pick exactly one distinct connected component. The diagnostic rejoins coincident chart splits rounded to a micrometre. Give each component one label. List forbidden contacts in `separate`. List flat tube ends intended to meet a closed seat in `ends`. The unit axis points out of the terminal along the pipe. Supply the actual circular rim count, radius and centre, and justify the fit tolerance for that joint. Total all pairs and ends across groups in `expected_checks`. For example, this illustrative group compares a line with a boot and measures one end against a fitting.
+
+```json
+{
+  "schema": "ocs.routes.v1",
+  "expected_checks": 2,
+  "groups": [{
+    "mesh": "Fixed", "material": 0,
+    "landmarks_mm": {"line": [8,0,0,0.1], "boot": [18,9,20,0.1], "union": [13,0,0,0.1]},
+    "separate": [["line","boot"]],
+    "ends": [{"part":"line", "seat":"union", "axis":[0,0,-1],
+              "center_mm":[0,0,0], "radius_mm":8, "rim_count":8, "max_gap_mm":1}]
+  }]
+}
+```
+
+Replay the returned build, the corrected build and unaffected siblings. The MiG register covers two jack returns, six roof routes and four inboard ends. Passes 8 and 9 each produce four crossing flags and four seat flags. Four neighbouring routes stay clear. [Synthetic controls](test_routes.py) cover a perpendicular crossing, a clear run, a seat at 0.5 mm versus 35 mm and loss of registration.
+
+The overlap test includes finite edge rays as a fallback. It cannot prove positive clearance, containment, coplanar contact or movement. End gaps measure distance from the centre and rim to a named surface. They cannot establish physical attachment. Use direct section and fit measurements for open bores, curved sockets, shared topology, separate primitives and moving parts. Record the undisputed control and re-register after a topology change. Treat an obscured contact as unresolved until an independent angle or native check settles it.
+
 ## Event contract
 
 Use [defect.schema.json](defect.schema.json) for field names and enums. One line records a complete snapshot of **one case**. Group multiple observations of a single construction error together. Repeated fasteners, mirrors or multiple angles alone do not count as recurrences.
