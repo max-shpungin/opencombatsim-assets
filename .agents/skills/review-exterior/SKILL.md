@@ -2,7 +2,7 @@
 name: review-exterior
 description: Independently inspect frozen OpenCombatSim aircraft or rotorcraft exteriors in UE views, grade intended geometry and finish, and retest known defects before owner delivery.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Independent exterior review
@@ -20,6 +20,8 @@ python -B .agents/skills/review-exterior/scripts/review.py "$task" --stage slice
 The example selects the MiG-21 sandbox. Omit `--stage` when the manifest is at task root. Without a register the report checks the GLB and history only. Missing mandatory inspection evidence still holds the review. If the assembly has no manifest yet, use the appropriate milestone checks on its frozen evidence.
 
 The report checks [registered routes](../../../tools/asset_quality/WORKFLOW.md#routed-lines-and-terminals) when a task register exists. Compare the enrolled pairs and ends against the actual installation. An absent register means no automated route coverage. Preserve flags and lost registrations. Require specific native measurements or views for anything outside the detector's scope. Keep all of this out of the blind brief.
+
+For [section profiles](../../../tools/asset_quality/WORKFLOW.md#raised-details-and-edge-slopes), check that the two shoulders land on the intended support. Keep failed projections, absent ray hits and contaminated controls visible. After blind inspection, reconcile the measured rise and opposite-edge slopes with the views. Do not infer an opening from a dark patch.
 
 When a task lists [equipment locations and panel gaps](../../../tools/asset_quality/WORKFLOW.md#equipment-locations-and-panel-gaps), the report tests projected coverage on the opaque GLB. For a closed perforated panel, pair the registered handle count with sections through individual openings and separate checks on any backing. Inspect the actual placement, depth and visibility. Inspect the count and sides enrolled, any loss of registration and all findings. An absent register gives no coverage. Withhold the inventory and measurements until after the blind review.
 
@@ -41,6 +43,7 @@ Verify that the views show the assigned frozen build and that comparison pairs m
 
 Derive the area list from [exterior_review.py](../../../tools/proto/exterior_review.py) for the assigned tier and milestone. Use each required target and its distinct current crosscheck. Inspect at native resolution, including exposed reverse faces. Sweep beyond the named targets.
 
+- Identify the visible side and top or bottom from the features in each photo. Trace a continuous path between the assigned areas on each flank and along each silhouette, including tiny projections beyond lips. Compare all copies of repeated hardware for edge slopes, cover positions and spacing to the nearest mount. Inspect each aperture outline and compare the front and rear rows at corresponding angles.
 - Start from the study, including the background of gear and service views. List what protrudes, where light passes through, and the order of fittings along the leading and trailing edges. Compare both sides to that inventory. Check the full run between hinges in low profile, from above and below. Verify the position of control breaks against planform and oblique photographs. Check both the visible leaf and recessed backing of a closed perforated panel.
 - Follow the skin past roots, clearances, access openings and canopy. Look along both sills and along moving seams. Inspect each rod end, bracket, pin, latch and repeated fitting for contact and credible movement. Look at small housings and their supports in profile.
 - Sight along panel returns and fastener rows from both ends. Check crowns and rims against the skin at changes in curvature, bands and hinges. Look behind door covers and compare the mirrored hardware. An intersecting rim can leave the rest of a head completely unsupported.

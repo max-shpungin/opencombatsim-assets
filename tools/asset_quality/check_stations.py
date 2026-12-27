@@ -129,6 +129,106 @@ def panel_check(faces, owners, row):
                 flag=count != expected, failed=["through_holes"] if count != expected else [])
 
 
+def surface_profile(faces, row):
+    """Sample outermost triangle depth along a registered line of parallel rays.
+
+    Fit the two shoulders only, keeping the search band out of the datum.
+    For an edge comparison, use the two envelopes instead. Report depth
+    along the outward axis in parked millimetres.
+    """
+    required = {"name", "reference", "node", "low_mm", "high_mm", "axis", "profile_axis", "outward"}
+    rake = "min_rake_difference_mm" in row
+    required |= {"min_rake_difference_mm"} if rake else {"degree", "max_fit_error_mm"}
+    optional = set() if rake else {"min_rise_mm", "min_run_mm", "max_rise_mm"}
+    if not required <= row.keys() or set(row) - required - optional:
+        raise ValueError("Incomplete profile registration")
+    p, d = row["profile_axis"], row["axis"]
+    side, degree = row["outward"], row.get("degree", 1)
+    if (type(p) is not int or type(d) is not int or p == d or p not in range(3) or d not in range(3)
+            or type(side) is not int or side not in (-1, 1) or type(degree) is not int or degree not in (1, 2)):
+        raise ValueError("Invalid profile axes or degree")
+    fixed = 3-p-d
+    low, high = np.asarray(row["low_mm"], dtype=float), np.asarray(row["high_mm"], dtype=float)
+    check = "min_rise_mm" in row
+    if (low.shape != (3,) or high.shape != (3,) or not np.isfinite([low, high]).all()
+            or not low[p] < high[p] or not low[d] < high[d] or low[fixed] != high[fixed]
+            or check != ("min_run_mm" in row) or (not rake and not check and "max_rise_mm" not in row)
+            or any(type(row[k]) not in (float, int) or not 0 <= row[k] < float("inf")
+                   for k in optional | {"max_fit_error_mm", "min_rake_difference_mm"} if k in row)
+            or (check and (row["min_rise_mm"] <= 0 or row["min_run_mm"] <= 0
+                           or row["min_run_mm"] > .75*(high[p]-low[p])
+                           or row["min_rise_mm"] > row.get("max_rise_mm", float("inf"))))):
+        raise ValueError("Invalid profile bounds or thresholds")
+
+    # The first and last eighth are the supporting surface. Include the
+    # centre. Do not let a lone vertex stand in for a feature of finite size.
+    u = np.linspace(-1., 1., 257)
+    along = low[p] + (u+1)*.5*(high[p]-low[p])
+    depth = np.full(len(u), -np.inf)
+    opposite = np.full(len(u), -np.inf)
+    for face in faces:
+        a, b, c = face
+        ab, ac = b-a, c-a
+        denom = ab[p]*ac[fixed]-ac[p]*ab[fixed]
+        if abs(denom) < 1e-10:
+            continue
+        dp, df = along-a[p], low[fixed]-a[fixed]
+        beta = (dp*ac[fixed]-df*ac[p])/denom
+        gamma = (df*ab[p]-dp*ab[fixed])/denom
+        z = a[d]+beta*ab[d]+gamma*ac[d]
+        hit = ((beta >= -1e-8) & (gamma >= -1e-8) & (beta+gamma <= 1+1e-8)
+               & (z >= low[d]) & (z <= high[d]))
+        depth[hit] = np.maximum(depth[hit], side*z[hit])
+        if rake:
+            opposite[hit] = np.maximum(opposite[hit], -side*z[hit])
+    result = dict(name=row["name"], reference=row["reference"], node=row["node"],
+                  samples=len(u), hits=int(np.isfinite(depth).sum()), inconclusive=None)
+    if result["hits"] != len(u):
+        result.update(inconclusive="Profile does not have a continuous supporting surface",
+                      failed=["registration"], flag=True)
+        return result
+    if rake:
+        if np.any(depth + opposite < 1e-4):
+            result.update(inconclusive="Expected two end faces across the section",
+                          failed=["registration"], flag=True)
+            return result
+
+        # Measure how far each edge retreats between two heights. Compare
+        # the end bands to avoid assigning a whole edge to a lone corner.
+        def retreat(series):
+            return float(np.median(series[:9]) - np.median(series[-9:]))
+
+        near, far = retreat(depth), retreat(opposite)
+        miss = near-far < row["min_rake_difference_mm"]-1e-6
+        result.update(retreat_mm=round(near, 4), opposite_retreat_mm=round(far, 4),
+                      difference_mm=round(near-far, 4), flag=miss,
+                      failed=["rake_difference"] if miss else [])
+        return result
+    shoulder = np.abs(u) >= .75
+    fit = np.polynomial.polynomial.polyfit(u[shoulder], depth[shoulder], degree)
+    rise = depth - np.polynomial.polynomial.polyval(u, fit)
+    error = float(np.max(np.abs(rise[shoulder])))
+    result["fit_error_mm"] = round(error, 5)
+    if error > row["max_fit_error_mm"]+1e-6:
+        result.update(inconclusive="Check profile shoulders against the intended support",
+                      failed=["datum"], flag=True)
+        return result
+    peak = float(np.max(rise[~shoulder]))
+    bad = []
+    result.update(peak_mm=round(peak, 5), low_point_mm=round(float(np.min(rise[~shoulder])), 5))
+    if check:
+        inside = (rise >= row["min_rise_mm"]-1e-6) & ~shoulder
+        changes = np.flatnonzero(np.diff(np.r_[False, inside, False])).reshape(-1, 2)
+        run = max((along[end-1]-along[start] for start, end in changes), default=0.)
+        result["run_mm"] = round(float(run), 5)
+        if run < row["min_run_mm"]-1e-6:
+            bad.append("raised_run")
+    if "max_rise_mm" in row and peak > row["max_rise_mm"]+1e-6:
+        bad.append("max_rise_mm")
+    result.update(failed=bad, flag=bool(bad))
+    return result
+
+
 def measure(vertices, triangles, owners, config):
     """Input coordinates are glTF scene millimetres, right/up/aft."""
     if config["schema"] != "ocs.stations.v1" or not config["stations"]:
@@ -147,6 +247,17 @@ def measure(vertices, triangles, owners, config):
         if not isinstance(name, str) or not name.strip() or name in names or not isinstance(ref, str) or not ref.strip():
             raise ValueError("Need a unique station name and a reference")
         names.add(name)
+        if "profile_axis" in row:
+            node = row.get("node")
+            if not isinstance(node, str) or node not in known:
+                raise ValueError(f"Check node registration for {name}")
+            low, high = np.asarray(row["low_mm"], dtype=float), np.asarray(row["high_mm"], dtype=float)
+            if low.shape != (3,) or high.shape != (3,):
+                raise ValueError("Invalid profile bounds")
+            possible = np.flatnonzero((hi >= low).all(1) & (lo <= high).all(1))
+            selected = [faces[i] for i in possible if owners[i][0] == node]
+            checks.append(surface_profile(selected, row))
+            continue
         if "through_holes" in row:
             checks.append(panel_check(faces, owners, row))
             continue

@@ -112,6 +112,24 @@ For a single thick panel with through openings, add a count check to the same `s
 
 The check welds normal and UV splits to the nearest micron, verifies each incident face ring and counts handles by Euler characteristic. Use it only where each handle represents one perforation. It ignores separate components such as hinge rings. A covered, misplaced or tiny bore can still produce the expected topology. Pair each opening with a `max_solid_mm` of zero through its center on the moving part and a separate `min_solid_mm` section on the expected backing, where applicable. Inspect rim depth, shape, actual visibility and alignment in UE. Keep inferred positions and counts explicit.
 
+## Raised details and edge slopes
+
+A station can be occupied by plain skin even when the reference shows a missing strip or fitting. Inspect both flanks in the studies first. Establish which end points forward from aircraft landmarks, even if a filename describes a different view. Record a plain opposing side when the construction differs. On repeated parts, compare the profile, cover placement and distance to the first support before counting fasteners. A painted cover can obscure an opening.
+
+The same station register accepts a line of 257 parallel rays through one opaque node. Set the depth `axis`, the transverse `profile_axis`, and `outward` to +1 or -1 along depth. The third coordinate must be constant. The two ends of the band must bracket the detail on uninterrupted support. These example limits are local screening tolerances in mm, not dimensions taken from a drawing.
+
+```json
+{"name":"port_flank","reference":"side and rear quarter","node":"Shell_fixed",
+ "low_mm":[-640,-245,3700],"high_mm":[-305,-5,3700],"axis":0,"profile_axis":1,
+ "outward":-1,"degree":2,"max_fit_error_mm":1.5,"min_rise_mm":2,"min_run_mm":12}
+```
+
+For a raised strip, fit a straight or quadratic datum (`degree` 1 or 2) to the outer eighths of the line. Require a continuous raised run, or use `max_rise_mm` alone to check an intentionally plain control. Missing ray coverage or a poor shoulder fit is inconclusive. A short isolated peak cannot satisfy a wider run. Check the actual contact and visible finish in UE. Multiple surfaces in the ray path can contaminate the measurement.
+
+For a two-sided section replace degree, fit and rise limits with `min_rake_difference_mm`. The designated outer edge must retreat farther than the opposite edge by the stated margin as the profile coordinate increases. The test compares the median depth of the first and last nine rays at each edge. Use a central section clear of feet, rails and attachments. Confirm both faces by eye. A passing section gives no information about off-axis parts.
+
+Replay M21-039 through M21-041 on MiG-21bis passes 10 and 11. Four port sections lack a raised strip, both lower exhaust ends lack a projection and all four wing pylons have a plain forward cheek and reversed edge slopes. Keep the four plain starboard sections, the existing plates and their adjacent flat panels as controls. M21-042 is separate. For every hole pattern, compare the rim shape and any flat sectors through matched oblique views. A handle count and clear through-rays cannot establish the shape of the opening. Preserve evidence for intentional differences between rows.
+
 ## Optical surfaces
 
 M21-036 exposed a radial color break on a reflector. The flat-plate check did not cover this annulus. Lower contrast left a narrow line. The repair used one continuous projection and continuous slopes across the bowl. Check closure in the GLB and inspect the decoded maps and their mip levels.
