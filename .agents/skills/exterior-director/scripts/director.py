@@ -388,7 +388,11 @@ def main():
             raw = sys.stdin.buffer.read() if str(args.data) == "-" else args.data.read_bytes()
             data = json.loads(raw.decode("utf-8-sig"))
             require(isinstance(data, dict), "Expected a JSON object")
-        print(json.dumps(run(args.task, args.command, data, args.apply), indent=2))
+        result = run(args.task, args.command, data, args.apply)
+        if args.command == "status":
+            from aircraft_context import context
+            result["aircraft_workflow"] = context(REPO, args.task, result["queue_task_id"])
+        print(json.dumps(result, indent=2))
     except (ep.ExteriorProjectError, ValueError, KeyError, OSError, TypeError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
 
