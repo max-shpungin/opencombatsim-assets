@@ -2,7 +2,7 @@
 name: review-exterior
 description: Independently inspect frozen OpenCombatSim aircraft or rotorcraft exteriors in UE views, grade intended geometry and finish, and retest known defects before owner delivery.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Independent exterior review
@@ -22,6 +22,8 @@ The example selects the MiG-21 sandbox. Omit `--stage` when the manifest is at t
 The report checks [registered routes](../../../tools/asset_quality/WORKFLOW.md#routed-lines-and-terminals) when a task register exists. Compare the enrolled pairs and ends against the actual installation. An absent register means no automated route coverage. Preserve flags and lost registrations. Require specific native measurements or views for anything outside the detector's scope. Keep all of this out of the blind brief.
 
 The coordinator also runs a [fastener sweep](../../../tools/asset_quality/WORKFLOW.md#fastener-seats) over the opaque parked assembly. Investigate each lead and nearby copies on the actual substrate. Compare the number tested across builds. If a changed profile drops out, verify its continued presence and measure its seat separately. Keep the results for retest after blind inspection.
+
+The same report screens [overlapping fittings and bends](../../../tools/asset_quality/WORKFLOW.md#sleeves-and-bends). Preserve measured failures and test their neighbours. Where an overlap disappears, check which part now supports the fitting. Confirm complete band visibility around the axis and along the edge in painted and neutral views. An intermittent color change can indicate a corner breaking through a sleeve.
 
 Use `$inspect-unreal` for the engine captures and packet checks. Freeze the actual export, native maps, manifest, contact report, target camera register, current images, matched baseline pairs and digests. Run the official validators and [supplemental diagnostics](../../../tools/asset_quality/WORKFLOW.md). Resolve changed files, black or obscured targets, missing views and inconsistent camera records before assigning the reviewer. Keep issue histories and modeling arguments out of the blind brief.
 

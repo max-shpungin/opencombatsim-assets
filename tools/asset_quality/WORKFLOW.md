@@ -73,6 +73,14 @@ The sweep looks for separated components with two equal circular rings, at least
 
 A hidden pin, a lateral stem or nearby trim can change the reading. Verify the intended support from both directions. Heads connected by shared vertices, irregular profiles, remote floating geometry, glass and moving poses are outside this sweep. A reduced test count can mean lost coverage. Check all siblings against their intended supports with registered centre and rim measurements, exposed height and matched grazing views. The MiG-21 task uses `exterior_quality/check_spine_seats.py` for all 22 stations even when their profiles change.
 
+## Sleeves and bends
+
+M21-031 and M21-032 exposed two failures despite seated centre lines and clear route pairs. Some adjoining fittings cut through each other at the corners. Other nuts covered bends that pushed the enclosed tubes through their flats. The first integration replay preserves 12 alternating profiles and six bent joints. On the corrected build verify all original locations including the six separated pairs. Changing the length of a fitting can move it out of the short-head class. Confirm it is still present and supported.
+
+The exterior coordinator runs [check_sleeves.py](check_sleeves.py) on the same exported vertices. Review each flagged point in scene millimetres. The first screen samples near the ends and middle of overlapping, coaxial, circular ring profiles. It looks for corners on both polygons projecting more than 0.05 mm outside the other. The second clips nearby components that surround the axis at both ends of a simple straight sleeve. It looks for an internal surface breaking through a flat. The screening distances control numerical noise and triage only. Exit 1 includes these leads.
+
+The inference excludes many valid construction methods, including irregular or twisted profiles, large combined meshes, short overlaps and most partial enclosures. Separate the exposed and buried contacts. Require registered direct measurements and axial, outside and reverse evidence for suspect sleeves. A deliberate lock, washer or stepped edge may interrupt a band. Check actual configuration and keep its control. The MiG-21 sandbox retains `sleeve_fit.py` and the native section replay for this installation.
+
 ## Event contract
 
 Use [defect.schema.json](defect.schema.json) for field names and enums. One line records a complete snapshot of **one case**. Group multiple observations of a single construction error together. Repeated fasteners, mirrors or multiple angles alone do not count as recurrences.

@@ -67,7 +67,7 @@ def classify(gaps, reverse, radius, touching):
     return None
 
 
-def sweep(vertices, triangles, owners):
+def sweep(vertices, triangles, owners, *, include_sleeves=False):
     from mathutils.bvhtree import BVHTree
 
     def tree(faces):
@@ -120,8 +120,12 @@ def sweep(vertices, triangles, owners):
                                      depth_mm=round(depth, 4), radius_mm=round(radius, 4),
                                      center_and_rim_mm=gaps, opaque_target_faces=hits,
                                      touching=contact))
-    return dict(tested=sum(tested.values()), by_node=dict(tested), flags=len(suspects),
-                suspects=suspects)
+    result = dict(tested=sum(tested.values()), by_node=dict(tested), flags=len(suspects),
+                  suspects=suspects)
+    if include_sleeves:
+        import check_sleeves
+        result["sleeves"] = check_sleeves.survey(vertices, triangles, owners, labels)
+    return result
 
 
 if __name__ == "__main__":
@@ -129,4 +133,5 @@ if __name__ == "__main__":
     model = Path(sys.argv[sys.argv.index("--")+1])
     source = hashlib.sha256(model.read_bytes()).hexdigest()
     v, f, _, owners = geometry(*parse_glb(model))
-    print("OCS_HEADS " + json.dumps(dict(glb_sha256=source, **sweep(v*1000, f, owners))))
+    geometry_report = sweep(v*1000, f, owners, include_sleeves=True)
+    print("OCS_HEADS " + json.dumps(dict(glb_sha256=source, **geometry_report)))
