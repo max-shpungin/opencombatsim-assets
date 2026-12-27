@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aircraft Modeling"
+  short_description: "Build and check cockpit and exterior geometry"
+  default_prompt: "Use $aircraft-modeling. Model the assigned aircraft components and verify their fit."

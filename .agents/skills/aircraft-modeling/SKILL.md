@@ -1,0 +1,35 @@
+---
+name: aircraft-modeling
+description: Build or repair original cockpit and exterior geometry for OpenCombatSim in an assigned Track B slice. Use for shape, assembly fit, topology, installed detail and LOD construction.
+metadata:
+  version: "1.0.0"
+---
+
+# Aircraft modeling
+
+Use the authorized task, current datums, study index and budgets in [AGENTS.md](../../../AGENTS.md) and [ASSET_CONTRACTS.md](../../../ASSET_CONTRACTS.md). Preserve the active task, approved surfaces, sockets and animation axes. In directed work only the assigned worker authors the mesh. Setup and sequencing stay with the existing project workflow.
+
+## Before editing
+
+- Read the assigned correction and latest checkpoint. Run the [task history brief](../../../tools/asset_quality/WORKFLOW.md) for the relevant logs. Reuse the prevention tests for similar assemblies, including closed cases. Confirm which features, handedness and period equipment the evidence actually shows. Record inferences separately.
+- Map each high-risk feature to source controls, mating surfaces, draw budget, approved reference angles and at least one view that would expose a wrong fit. Match views before detailing. Compare silhouette and cross sections without paint at useful player distance. Preserve honest baseline frames.
+- Reserve the triangle and material cost of later fitted components. Reallocate invisible detail before simplifying a visible outline. Keep one source of truth for repeated parts and handed copies.
+
+## Construct and prove fit
+
+For an exterior, follow [EXTERIOR_PLAYBOOK.md](../../../EXTERIOR_PLAYBOOK.md). Match section shape, shoulder transitions and changes in tangent along the axis. Inspect top, belly and both flanks. Check pressings at wing height from both ends. Compare an opening with the oblique reference as well as the profile. A smooth surface can have the wrong shape. Prove clearance and separation around doors, control surfaces, gear and nozzles in the required poses.
+
+For a cockpit, use the seat and eye datums, control inventory and panel landmarks. Inspect from every design eye, normal lean and the specified close range. Keep glareshield, combiner, controls and instrument depths consistent with the sightlines. Check knob shafts against their collars, needle and glass separation, raised legends against bezels, guard and switch arcs, canopy seals and crew clearances. Preserve the actual interactive part IDs. A screenshot from one station cannot settle parallax in another.
+
+For both contexts, follow the assembly from parent to interface to attachment to free end.
+
+- Derive pins, tubes, brackets and bores from shared seat axes. Test both ends and each mirrored instance. Project endpoints into each support's local frame. Measure signed inset, centerline offset and radial envelope at both faces. A bar crossing a box can still protrude. Check the view down the joint. Identify what supports each hinge and which part moves.
+- Resolve holes, returns, wall thickness, pins and bearing surfaces where references show them. Separate stationary and moving leaves. Match the mounting plate and housing silhouette as well as the protrusion. Model the real termination instead of hiding a seam under another part.
+- Test both tangents at every closed spline join, including the last-to-first seam. Check adjacent chord lengths and direction changes relative to the design curvature. Project each trim loop around its parent. Use oriented edge incidence at shared boundaries, even at split UV seams.
+- Triangulate concave caps inside the boundary. Inspect winding and corner normals on the exported triangles, including the ends of swept sections. A flat cap needs an appropriate surface mapping. A fan stretched across a rectangular plate can remain mathematically flat yet look folded under paint.
+
+## Before handing off
+
+Run the existing task checks and the [exported normal diagnostic](../../../tools/asset_quality/check_normals.py) as described in the workflow. Investigate flags in Blender and the engine, including incidental inherited parts. Inspect matched clay, color and raking views via `$inspect-unreal` and give `$aircraft-texturing` the changed charts, seats and keep-out boundaries. If a changed layout invalidates a probe, preserve the failed original and project a new test from the export at the original tolerances. Recheck all repeated and adjacent parts on the integrated candidate.
+
+Report what changed, the input and output digests, any remaining uncertainty and concrete retest angles to the task owner. Pass new misses and false alarms to the log writer. Leave approval and independent review to their respective owners.

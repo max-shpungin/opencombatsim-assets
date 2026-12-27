@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Exterior"
+  short_description: "Independently grade a frozen aircraft exterior"
+  default_prompt: "Use $review-exterior. Review the complete frozen exterior and report any blockers."

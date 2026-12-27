@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aircraft Texturing"
+  short_description: "Create and verify aircraft surfaces and markings"
+  default_prompt: "Use $aircraft-texturing. Refine the assigned materials and validate them in UE."

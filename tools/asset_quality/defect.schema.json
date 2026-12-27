@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OCS aircraft defect event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "family",
+    "task",
+    "build",
+    "area",
+    "first_detector",
+    "evidence",
+    "finding",
+    "check",
+    "check_outcome",
+    "escape_reason",
+    "retest",
+    "state",
+    "skill_version"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "build": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "area": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "first_detector": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "finding": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "check": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "escape_reason": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "retest": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "skill_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "check_outcome": {
+      "enum": [
+        "missing",
+        "missed",
+        "caught",
+        "false_positive",
+        "inconclusive",
+        "passed"
+      ]
+    },
+    "state": {
+      "enum": [
+        "open",
+        "fixed",
+        "verified",
+        "reopened",
+        "unverified",
+        "deferred",
+        "dismissed"
+      ]
+    },
+    "schema": {
+      "const": "ocs.defect.v1"
+    },
+    "severity": {
+      "enum": [
+        "blocker",
+        "major",
+        "minor",
+        "question"
+      ]
+    },
+    "detector": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fix": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
