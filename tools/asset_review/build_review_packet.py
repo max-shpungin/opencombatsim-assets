@@ -261,6 +261,11 @@ def load_wav_clip(wav_path: Path) -> dict:
 def build_html(payload: dict) -> str:
     title_esc = html.escape(payload["title"])
     payload_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+    # The tandem F-2 convention predates explicit glTF axis tags. Other rigs
+    # keep the stock decoder, including their existing angular defaults.
+    ids = {c["control_id"] for c in payload.get("controls", [])}
+    f2 = {"drag_chute_twist", "cabin_air_azimuth", "tandem_canopy"} <= ids
+    motion = Path(__file__).with_name("f2_controls.js").read_text(encoding="utf-8") if f2 else ""
 
     page = f"""<!--
 SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
@@ -1375,6 +1380,8 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
     return scene;
   }}
 
+  {motion}
+
   function updateSceneWorldMatrices(scene) {{
     if (!scene) return;
     const visit = (idx, parentMat) => {{
@@ -1386,7 +1393,9 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
         let t = [...nd.translation];
         let q = [...nd.rotation];
         const cid = nd.extras?.ocs_control_id;
-        if (cid && Object.prototype.hasOwnProperty.call(state.controlValues, cid)) {{
+        if (scene.controls) {{
+          q = scene.controls.pose(nd, state.controlValues, t, q);
+        }} else if (cid && Object.prototype.hasOwnProperty.call(state.controlValues, cid)) {{
           const val = state.controlValues[cid];
           const kind = nd.extras.ocs_control_kind || "momentary";
           const axis = nd.extras.ocs_axis || "x";
@@ -1433,6 +1442,9 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
   // Load all embedded LODs + optional Family Lineup assets
   for (const lod of PAYLOAD.lods) {{
     state.scenes.push(buildGlSceneFromLod(lod));
+  }}
+  if (typeof f2Controls === "function") {{
+    for (const sc of state.scenes) sc.controls = f2Controls(sc.nodes);
   }}
   for (const item of (PAYLOAD.lineup || [])) {{
     const ls = buildGlSceneFromLod(item);
@@ -1781,12 +1793,25 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
         const head = document.createElement("div");
         head.className = "ctrl-head";
         const axisTxt = ctrl.axis ? `${{ctrl.axis.toUpperCase()}} ${{ctrl.range_deg ?? ""}}°` : "discrete";
-        head.innerHTML = `<span class="ctrl-id">${{ctrl.control_id}}</span><span class="ctrl-meta">${{ctrl.control_kind}} · ${{axisTxt}}</span>`;
+        const rig = activeScene()?.controls;
+        if (rig) {{
+          const name = document.createElement("span");
+          name.className = "ctrl-id";
+          name.textContent = ctrl.control_id;
+          const detail = document.createElement("span");
+          detail.className = "ctrl-meta";
+          detail.textContent = rig.description(ctrl.control_id);
+          head.append(name, detail);
+        }} else head.innerHTML = `<span class="ctrl-id">${{ctrl.control_id}}</span><span class="ctrl-meta">${{ctrl.control_kind}} · ${{axisTxt}}</span>`;
         row.appendChild(head);
 
         const selectControl = (val) => {{
           state.selectedControlId = ctrl.control_id;
-          state.controlValues[ctrl.control_id] = val;
+          if (rig) {{
+            rig.command(ctrl.control_id, val, state.controlValues);
+            val = state.controlValues[ctrl.control_id];
+            for (const item of host.querySelectorAll(".ctrl-row")) item.refresh?.();
+          }} else state.controlValues[ctrl.control_id] = val;
           updateSceneWorldMatrices(activeScene());
           document.querySelectorAll(".ctrl-row").forEach((r) => r.classList.toggle("selected", r.dataset.cid === ctrl.control_id));
           document.getElementById("hud-active-ctrl").textContent =
@@ -1794,7 +1819,9 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
           state.dirty = true;
         }};
 
-        if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") {{
+        if (rig) {{
+          rig.bind(row, ctrl.control_id, state.controlValues, selectControl);
+        }} else if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") {{
           const sl = document.createElement("input");
           sl.type = "range"; sl.min = "0"; sl.max = "100";
           sl.value = String(Math.round(state.controlValues[ctrl.control_id] * 100));
@@ -1862,6 +1889,7 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
     }}
   }}
   document.getElementById("btn-reset-controls").addEventListener("click", () => {{
+    activeScene()?.controls?.reset();
     for (const c of PAYLOAD.controls) {{
       state.controlValues[c.control_id] = defaultControlValue(c);
     }}
@@ -2269,13 +2297,15 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LESS);
 
-    // Subtle reference floor grid
-    gl.useProgram(gridProg);
-    gl.uniformMatrix4fv(gl.getUniformLocation(gridProg, "u_view"), false, view);
-    gl.uniformMatrix4fv(gl.getUniformLocation(gridProg, "u_proj"), false, proj);
-    gl.uniform4f(gl.getUniformLocation(gridProg, "u_col"), 0.14, 0.22, 0.28, 0.65);
-    gl.bindVertexArray(gridVao);
-    if (!tiger) gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
+    // Keep aircraft silhouettes clear at every LOD and camera angle.
+    if (PAYLOAD.asset_class !== "airframe" && !tiger) {{
+      gl.useProgram(gridProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(gridProg, "u_view"), false, view);
+      gl.uniformMatrix4fv(gl.getUniformLocation(gridProg, "u_proj"), false, proj);
+      gl.uniform4f(gl.getUniformLocation(gridProg, "u_col"), 0.14, 0.22, 0.28, 0.65);
+      gl.bindVertexArray(gridVao);
+      gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
+    }}
 
     const light = lightingParams();
     gl.useProgram(pbrProg);
@@ -2411,6 +2441,7 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
   }}
 
   function defaultControlValue(ctrl) {{
+    if (activeScene()?.controls) return activeScene().controls.initial(ctrl.control_id);
     if (ctrl.control_kind === "axis_lever" || ctrl.control_kind === "rotary") return 0.5;
     if (ctrl.control_kind === "toggle_3pos") return 1;
     return 0;
