@@ -32,13 +32,16 @@ Gemini acknowledged `ue5-f5-baseline` (`P-UE1`), `f5-cockpit-audit` (`P-11a`) an
 `ue5-f5-baseline` measured 247,711 triangles, 988 primitive uses and 185 materials in `f5f-cockpit-proto` (`P-11`). Coalesced `f5f-cockpit-batch` (`bfeadf5`) reduced materials from `185 -> 24`, total primitive uses from `988 -> 735` (`63` static primitives; `+1 = 64` when `E3_RubberHood` stays separately switchable per `B06`), and forward UE 5.9 `BasePass` draws from `358 -> 254` (`Pilot`) and `324 -> 218` (`Instructor`) while preserving all `456` bindings, `59` needles, and `918,320 / 918,320` first-hit picking chains. Blanket seat-tag culling remains rejected.
 
 Track A resolved `P-11b-01` and implemented `cockpit_gltf` `v2` in `../ocs-local/crates/ocs-sdk/src/cockpit_gltf.rs` (rebuilt in `ocs-runner.exe`):
-- Standard glTF 2.0 1-node-per-articulated-part transforms and per-component picking are retained (`<= 250,000` triangles, `<= 24` materials, `<= 32` textures, opaque `doubleSided = false`, 1 shared emissive lamp atlas).
+- Standard glTF 2.0 1-node-per-articulated-part transforms and per-component picking are retained (`<= 24` materials, `<= 32` textures, opaque `doubleSided = false`, 1 shared emissive lamp atlas).
+- On 2026-12-27 Max and Track A confirmed 400,000 triangles per complete `hero_cockpit` with integer `seat_count = 2`. All other hero cockpits retain 250,000. Explicit lower limits still apply. The warning starts strictly above 90% of the effective ceiling. Benchmark the finished F-5F against the preserved 250k export in both seats with a +0.50 ms median GPU frame time target per seat.
 - Whole-file primitive ceiling: `480 + 320 * (seat_count - 1)` (`<= 480` on 1-seat cockpits, `<= 800` on 2-seat cockpits).
 - Static non-moving shell/panel ceiling: `64 + 32 * (seat_count - 1)` (`<= 64` 1-seat, `<= 96` 2-seat), `<= 6` distinct-material primitives per articulated node, zero duplicate material indices per node, and `articulated_primitive_count <= articulated_node_count + 32 * seat_count`.
 - Shared lamp-atlas bijection: every `indicator_lamp` control carries a unique `ocs_atlas_id` matched 1-for-1 in root `extras.lens_channels` (`rgb: null` permitted on passive mechanical shutters such as oxygen flow indicators).
 - Set `max_primitives = 800` in every two-seat F-5F `asset_manifest.toml`, including `f5f-cockpit-hero-refinement` (`480` on 1-seat `f5e-cockpit` and `f16c-cockpit`) so `READ_ONLY` `build_review_packet.py` displays the active ceiling, and keep `E3_RubberHood` independently switchable per `B06`.
 
 ## B02 · Textures and packaging
+
+On 2026-12-27 Track A confirmed a 28 MiB locked HTML allowance only for `hero_cockpit` with integer `seat_count = 2`. Other packets retain 20 MiB. The primary GLB retains 20 MiB. Track A DVR exports retain 20 MB and historical pins stay unchanged.
 
 `ue5-f5-baseline` and `f5e-exterior` confirmed that stock UE 5.9 Interchange rejects `KHR_texture_basisu` and binds no external native BC7/BC5 KTX2 maps directly. Editor inspections may use labeled PNG controls to check geometry and material parameters. `ue5-packaged-ktx2-loader` (`P-16`) will verify packaged `fastgltf` KTX2 loading, mip levels, color and normal channels, and shared memory use. Cockpit and exterior slices proceed before `ue5-packaged-ktx2-loader`.
 

@@ -110,6 +110,15 @@ READ_ONLY_EXACT = {
 }
 
 MAX_REVIEW_PACKET_BYTES = 20 * 1024 * 1024
+DUAL_SEAT_COCKPIT_MAX_HTML_BYTES = 28 * 1024 * 1024
+
+
+def review_packet_limit(task: dict) -> int:
+    """Use the queue declaration independently of the packet's embedded data."""
+    seats = task.get("seat_count")
+    if task.get("quality_tier") == "hero_cockpit" and type(seats) is int and seats == 2:
+        return DUAL_SEAT_COCKPIT_MAX_HTML_BYTES
+    return MAX_REVIEW_PACKET_BYTES
 
 
 def run_git(repo: Path, args: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -760,9 +769,10 @@ def main() -> int:
             print(f"ERROR: Missing required review packet: {task['dir']}/review_packet.html", file=sys.stderr)
             return 3
         review_bytes = review_path.stat().st_size
-        if review_bytes > MAX_REVIEW_PACKET_BYTES:
+        limit = review_packet_limit(task)
+        if review_bytes > limit:
             print(
-                f"ERROR: {review_path} exceeds 20 MB ceiling ({review_bytes / (1024 * 1024):.2f} MB)",
+                f"ERROR: {review_path} exceeds {limit // 1024**2} MiB ceiling ({review_bytes / 1024**2:.2f} MiB)",
                 file=sys.stderr,
             )
             return 3

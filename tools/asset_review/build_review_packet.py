@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a self-contained offline strict-CSP visual review packet (review_packet.html <= 20 MB).
+"""Build a self-contained offline strict-CSP review packet (20 MiB, 28 MiB for two-seat hero cockpits).
 
 SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets).
 """
@@ -19,6 +19,7 @@ import tomllib
 from pathlib import Path
 
 MAX_HTML_BYTES = 20 * 1024 * 1024
+DUAL_SEAT_COCKPIT_MAX_HTML_BYTES = 28 * 1024 * 1024
 GATE_1D_TOKENS = (
     "Max Shpungin & OpenCombatSim Contributors",
     "CC BY-SA 4.0",
@@ -27,7 +28,7 @@ GATE_1D_TOKENS = (
 )
 
 QUALITY_TIER_BUDGETS = {
-    "hero_cockpit": {"lod_tris": [250_000], "lod_prims": [320], "max_mats": 24},
+    "hero_cockpit": {"lod_tris": [250_000], "lod_prims": [480], "max_mats": 24},
     "hero_airframe": {"lod_tris": [150_000, 45_000, 15_000, 4_000], "lod_prims": [55, 32, 16, 8], "max_mats": 10},
     "fleet_airframe": {"lod_tris": [75_000, 18_000, 5_000, 900], "lod_prims": [30, 16, 8, 3], "max_mats": 6},
     "fleet_rotorcraft": {"lod_tris": [75_000, 18_000, 5_000, 900], "lod_prims": [30, 16, 8, 3], "max_mats": 6},
@@ -40,6 +41,15 @@ QUALITY_TIER_BUDGETS = {
     "foliage_prop": {"lod_tris": [1_200, 400, 16], "lod_prims": [3, 2, 1], "max_mats": 2},
     "silhouette_proxy": {"lod_tris": [1_000, 250], "lod_prims": [2, 1], "max_mats": 1},
 }
+
+
+def packet_limits(quality_tier: str | None, seat_count: int | None) -> tuple[int, dict | None]:
+    """B01/B02. Only explicit tandem manifests get the higher defaults."""
+    if quality_tier == "hero_cockpit" and type(seat_count) is int and seat_count == 2:
+        return DUAL_SEAT_COCKPIT_MAX_HTML_BYTES, {
+            **QUALITY_TIER_BUDGETS["hero_cockpit"], "lod_tris": [400_000], "lod_prims": [800],
+        }
+    return MAX_HTML_BYTES, QUALITY_TIER_BUDGETS.get(quality_tier or "")
 
 
 def _image_dims_from_bytes(data: bytes) -> tuple[int, int] | None:
@@ -2440,7 +2450,7 @@ SPDX-License-Identifier: LGPL-3.0-only — Copyright (c) 2026 Max Shpungin & Ope
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate a self-contained offline strict-CSP visual review packet (review_packet.html <= 20 MB)."
+        description="Generate an offline strict-CSP review packet (20 MiB, 28 MiB for two-seat hero cockpits)."
     )
     parser.add_argument("--manifest", type=Path, default=None, help="Path to asset_manifest.toml")
     parser.add_argument("--glb", type=Path, default=None, help="Primary .glb path (optional if --manifest supplies it)")
@@ -2457,6 +2467,7 @@ def main() -> int:
     asset_id = "ocs_asset_review"
     asset_class = "cockpit"
     quality_tier = None
+    seat_count = None
     manifest_max_tris = None
     manifest_max_prims = None
     manifest_max_mats = None
@@ -2474,6 +2485,7 @@ def main() -> int:
         asset_id = raw_m.get("asset_id", asset_id)
         asset_class = raw_m.get("asset_class", asset_class)
         quality_tier = raw_m.get("quality_tier")
+        seat_count = raw_m.get("seat_count")
         manifest_max_tris = raw_m.get("max_triangles")
         manifest_max_prims = raw_m.get("max_primitives")
         manifest_max_mats = raw_m.get("max_materials")
@@ -2525,6 +2537,8 @@ def main() -> int:
     else:
         if not primary_glb.is_file():
             raise FileNotFoundError(f"Primary .glb not found: {primary_glb}")
+        if quality_tier == "hero_cockpit" and primary_glb.stat().st_size > 20 * 1024**2:
+            raise RuntimeError("Hero cockpit primary GLB exceeds 20 MiB ceiling")
         if not lod_entries:
             lod_entries.append((0, primary_glb))
         else:
@@ -2562,8 +2576,10 @@ def main() -> int:
                 "b64": base64.b64encode(lb).decode("ascii"),
             })
 
-    tier_cfg = QUALITY_TIER_BUDGETS.get(quality_tier or "")
+    max_html_bytes, tier_cfg = packet_limits(quality_tier, seat_count)
     max_tris_0 = manifest_max_tris or (tier_cfg["lod_tris"][0] if tier_cfg else None)
+    if quality_tier == "hero_cockpit":
+        max_tris_0 = min(max_tris_0, tier_cfg["lod_tris"][0])
     max_prims_0 = manifest_max_prims or (tier_cfg["lod_prims"][0] if tier_cfg else None)
     max_mats_0 = manifest_max_mats or (tier_cfg["max_mats"] if tier_cfg else None)
     prim_tris = int(primary_meta.get("triangle_count", 0))
@@ -2594,6 +2610,7 @@ def main() -> int:
         "asset_id": asset_id,
         "asset_class": asset_class,
         "quality_tier": quality_tier,
+        "seat_count": seat_count,
         "budget_scorecard": budget_scorecard,
         "title": args.title or display_name or default_title,
         "primary_file": primary_file_name,
@@ -2611,9 +2628,10 @@ def main() -> int:
 
     html_out = build_html(payload)
     out_bytes = html_out.encode("utf-8")
-    if len(out_bytes) > MAX_HTML_BYTES:
+    if len(out_bytes) > max_html_bytes:
         raise RuntimeError(
-            f"Generated review packet exceeds 20 MB ceiling ({len(out_bytes) / (1024 * 1024):.2f} MB)"
+            f"Generated review packet exceeds {max_html_bytes // 1024**2} MiB ceiling "
+            f"({len(out_bytes) / 1024**2:.2f} MiB)"
         )
     if "<select" in html_out.lower():
         raise RuntimeError("Generated HTML must not contain native <select> elements")

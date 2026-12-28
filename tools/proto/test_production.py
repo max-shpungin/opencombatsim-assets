@@ -49,6 +49,60 @@ class TestProduction(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
 
+    def test_seat_specific_packet_limits(self):
+        builder = Path(__file__).resolve().parents[1] / "asset_review/build_review_packet.py"
+        limits = runpy.run_path(str(builder))["packet_limits"]
+        for tier in ("hero_cockpit", "hero_airframe", None):
+            for count in (None, 0, 1, 2, 3, "2", 2.0, True):
+                with self.subTest(tier=tier, count=count):
+                    task = {"quality_tier": tier}
+                    if count is not None:
+                        task["seat_count"] = count
+                    dual = tier == "hero_cockpit" and type(count) is int and count == 2
+                    size, budget = limits(tier, count)
+                    self.assertEqual(size, (28 if dual else 20) * 1024**2)
+                    self.assertEqual(size, finish_task.review_packet_limit(task))
+                    if tier == "hero_cockpit":
+                        self.assertEqual(budget["lod_tris"], [400_000 if dual else 250_000])
+                        self.assertEqual(budget["lod_prims"], [800 if dual else 480])
+
+    def test_cockpit_packet_boundary_and_scorecard(self):
+        builder = Path(__file__).resolve().parents[1] / "asset_review/build_review_packet.py"
+        main = runpy.run_path(str(builder))["main"]
+        manifest, model, out = (self.root / f for f in ("asset_manifest.toml", "test.glb", "review.html"))
+        model.write_bytes(b"fixture")
+        argv = [str(builder), "--manifest", str(manifest), "--out", str(out)]
+        meta = dict(triangle_count=360_000, copyright="", copyright_ok=True, displays=[], controls=[])
+        payload = {}
+
+        def generate(size, settings):
+            manifest.write_text('primary_file = "test.glb"\nquality_tier = "hero_cockpit"\n' + settings)
+            def render(data):
+                payload.update(data)
+                return "x" * size
+            with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()), \
+                    patch.dict(main.__globals__, inspect_glb_header=lambda raw: meta, build_html=render):
+                self.assertEqual(main(), 0)
+            return payload["budget_scorecard"]
+
+        dual = "seat_count = 2\n"
+        for settings, mib in (("", 20), (dual, 28)):
+            generate(mib * 1024**2, settings)
+            self.assertEqual(out.stat().st_size, mib * 1024**2)
+            with self.assertRaisesRegex(RuntimeError, f"{mib} MiB ceiling"):
+                generate(mib * 1024**2 + 1, settings)
+        self.assertFalse(generate(1, dual)["headroom_warn"])
+        self.assertEqual(payload["seat_count"], 2)
+        meta["triangle_count"] += 1
+        self.assertTrue(generate(1, dual)["headroom_warn"])
+        self.assertTrue(generate(1, dual)["tris_ok"])
+        self.assertFalse(generate(1, dual + "max_triangles = 250000")["tris_ok"])
+        self.assertFalse(generate(1, "max_triangles = 400000")["tris_ok"])
+        with model.open("wb") as f:
+            f.truncate(20 * 1024**2 + 1)
+        with self.assertRaisesRegex(RuntimeError, "GLB exceeds 20 MiB"):
+            generate(1, dual)
+
     def test_review_packet_camera_controls(self):
         builder = Path(__file__).resolve().parents[1] / "asset_review/build_review_packet.py"
         page = runpy.run_path(str(builder))["build_html"]({"title": "Camera test"})
