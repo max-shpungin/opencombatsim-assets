@@ -307,11 +307,24 @@ def verify_exterior_manifest(
     lod_stats: dict[int, dict] = {}
     ktx2_by_sha: dict[str, dict] = {}
     referenced_ktx2_count = 0
+    planar_count = None
 
     for lvl, gp in sorted(lod_map.items()):
         doc, bin_blob = parse_glb(gp)
         st = _node_world_bounds_and_stats(doc, bin_blob)
         lod_stats[lvl] = st
+
+        if lvl == 0:
+            from inspect_exterior_geometry import scan_meshes
+
+            # A planar island may be a material split or a real plate. A reviewer checks the edge.
+            try:
+                planar_count = sum(1 for _ in scan_meshes(doc, bin_blob))
+            except (KeyError, IndexError, TypeError, ValueError, struct.error) as exc:
+                warnings.append(f"LOD0 planar inspection unavailable: {exc}. Inspect the source directly.")
+            if planar_count:
+                warnings.append(f"Inspect {planar_count} planar LOD0 islands for uncapped or flat parts. "
+                                f"Locate them with tools/proto/inspect_exterior_geometry.py {gp.name}")
 
         # EXT-02: Bone-parented standalone meshes
         if st["bone_parented_standalone_meshes"]:
@@ -378,6 +391,7 @@ def verify_exterior_manifest(
     dedup_disk_bytes = sum(m["disk_bytes"] for m in ktx2_by_sha.values())
     summary = {
         "asset_id": asset_id,
+        "lod0_planar_islands": planar_count,
         "lod_triangles": {f"LOD{l}": lod_stats[l]["triangles"] for l in levels_sorted},
         "lod_primitives": {f"LOD{l}": lod_stats[l]["primitives"] for l in levels_sorted},
         "pilot_sockets": lod0["pilot_sockets"],

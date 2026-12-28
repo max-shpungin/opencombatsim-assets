@@ -189,7 +189,7 @@ def check_pass_approvals(root: Path, task: dict, review: dict) -> None:
             f"Final pass approval does not cover this version of {primary}")
 
 
-def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
+def check_review(root: Path, task: dict, *, archived_review=None) -> tuple[dict, list[Path]]:
     """Reject incomplete sign-offs and stale candidates before issuing a success receipt."""
     from PIL import Image
 
@@ -274,6 +274,17 @@ def check_review(root: Path, task: dict) -> tuple[dict, list[Path]]:
     require((root / "asset_manifest.toml").resolve() in manifests, "Missing primary manifest")
     require(set(manifests) == {p.resolve() for p in root.rglob("asset_manifest.toml") if "_renders" not in p.parts},
             "Unreviewed variant manifest")
+    if task["asset_class"] == "airframe":
+        from exterior_review import TIERS, check_records
+
+        # An exact historical receipt may predate the construction review. New work never does.
+        historical = archived_review == review and "exterior_coverage" not in review
+        if task["quality_tier"] in TIERS and not historical:
+            models = []
+            for manifest in manifests:
+                primary = tomllib.loads(manifest.read_text(encoding="utf-8"))["primary_file"]
+                models.append((manifest.parent / primary).resolve().relative_to(root.resolve()).as_posix())
+            check_records(root, task["quality_tier"], review, models, mig21=task["id"] == "mig21-fishbed-exterior")
     if "pass_review_owner" in task:
         check_pass_approvals(root, task, review)
     return review, manifests
@@ -295,5 +306,5 @@ def check_family_candidates(repo: Path, queue: dict, task: dict) -> None:
                 and str(receipt.get("task_id", "")).casefold() in accepted_task_ids(candidate)
                 and receipt.get("status") == "completed"
                 and receipt.get("manifest_validated") is True, f"{tid}: expected a validated candidate")
-        review, manifests = check_review(root, candidate)
+        review, manifests = check_review(root, candidate, archived_review=receipt.get("production_review"))
         require(manifests and review == receipt.get("production_review"), f"{tid}: candidate review changed")

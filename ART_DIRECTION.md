@@ -84,6 +84,8 @@ Treat the optical gunsight and radar scope as equally important signature featur
 
 ## Independent review and decision
 
+For aircraft and rotorcraft, follow the [exterior construction review](EXTERIOR_PLAYBOOK.md#exterior-construction-review) before every owner handoff. Verify the entire aircraft, including inherited hardware. Inspect the unpainted silhouette, thickness, attachment and visible depth of each assembly before committing to surface work. Keep planned secondary details explicit at clay review. Block visible stand-ins at construction review.
+
 Freeze the exported candidate. Give a fresh reviewer the target configuration, references and a small named set of candidate images without the author's rationale or previous verdict. Ask which shapes or features give away the approximation, where, how confident they are and which view could disprove it. Then reveal prior findings, reconcile them and retest changed areas. For hero integration independently review the exact import, motion, bindings and evidence. A benchmark reviewer checks controls, methods, data and interpretation.
 
 Use **accepted**, **rejected**, **unresolved**, **deferred** or **unverified** per finding. A verified measurement can document a failure. Reject visibly incorrect signature shapes and functional errors. Unknowns that affect acceptance remain open. Defer only nonessential limitations outside the promised scope, with impact, owner and next action. Carry earlier limitations explicitly until superseded by evidence. A receipt is for the claimed scope only. Physical VR and training readiness require their own evidence.

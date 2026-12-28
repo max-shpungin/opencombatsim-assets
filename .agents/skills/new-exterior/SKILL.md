@@ -61,6 +61,8 @@ Ask **only** for parameters the user has not already supplied. Use `request_user
 
 Astra retains full creative ownership of modeling methods, surfacing, and visual direction. Read `ART_DIRECTION.md`, `ASSET_CONTRACTS.md`, and `EXTERIOR_PLAYBOOK.md` (3-pass milestone flow, variant lock before 4K maps, neutral clay & orthographic 3-views before surfacing, conformal UVs & normal-driven pressed metal, tracked generators outside `_renders/`, non-shipping `_renders/preview/<slug>_preview.glb` discipline, and `<= 3.0 GiB` `_renders/` scratch hygiene) without requiring further technical prompts from the user.
 
+Apply the **Exterior construction review** in the current assets checkout's `EXTERIOR_PLAYBOOK.md` to all three modes, including variants, rotorcraft and revisions. Use the current checkout's `tools/proto/inspect_exterior_geometry.py` on unpainted LOD0 before surfacing. Inspect all assemblies from two angles, including inherited parts and the underside. At clay review list secondary work with a concrete fix. Return exposed placeholders and unresolved joints before paint and recheck them in UE. Before staged and autonomous handoffs, obtain independent visual inspection and run `tools/proto/exterior_review.py` with the task evidence. Directed Production enforces the same coverage in the director. Preserve existing pass caps and review cadence.
+
 ### Mode A — Staged Checkpoints (Default until `$exterior-director` passes E2E sandbox verification)
 
 Execute strictly **one pass at a time**, updating `CHECKPOINT.md` with the completed pass and **stopping for user sign-off** between passes:

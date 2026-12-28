@@ -18,6 +18,7 @@ ASSET_COPYRIGHT = (
     "by-sa/4.0/, provided AS-IS without warranties per Section 5)."
 )
 
+REFINEMENT_ID = "exterior-refinement"
 PREVIEW_INPUTS = {"textures": "source_texture_sha256", "components": "component_input_sha256",
                   "animation_defs": "animation_def_sha256"}
 
@@ -104,6 +105,40 @@ def _is_renders_path(rel_path):
     return "_renders" in PurePosixPath(rel_path).parts
 
 
+def check_refinement_views(task, shots, candidates):
+    """Check two before/after pairs. The reviewer verifies camera and lighting matches."""
+    from PIL import Image
+
+    pairs = shots[:4]
+    require(len({candidates[path] for path in pairs}) == 4,
+            "Exterior refinement needs two distinct before/after UE capture pairs")
+    sizes = []
+    for name in pairs:
+        with Image.open(local(task, name)) as image:
+            require(image.format == "PNG", "Use PNG files for the exterior comparisons")
+            sizes.append(image.size)
+            image.verify()
+    require(sizes[0] == sizes[1] and sizes[2] == sizes[3],
+            "Match the resolution within each before/after UE pair")
+
+
+def exterior_summary(task, doc, sl, coverage, text):
+    from exterior_review import check_coverage
+    from exterior_preflight import primary
+
+    art = sl["artifacts"]
+    shots = art["ue_captures"]
+    refinement = sl["slice_id"] == REFINEMENT_ID
+    report = check_coverage(
+        task, sl["quality_tier"], coverage, shots, art["candidate_sha256"],
+        clay=sl["slice_id"] == "pass1-clay-silhouette",
+        mig21=doc["slug"] in ("mig21", "mig21bis"),
+        before=shots[:4:2] if refinement else (),
+        model=primary(task, art["candidate_sha256"], art["manifest"]),
+    )
+    return text + "\n" + report
+
+
 def freeze(task, doc, sl, data):
     art = sl["artifacts"]
     files = data["files"]
@@ -141,6 +176,8 @@ def freeze(task, doc, sl, data):
         require(not any(_is_renders_path(x) for x in names),
                 "Finalization shipping files, UE captures, manifest and review packet must not reside under _renders/")
     candidates = hashes(task, names)
+    if sl["slice_id"] == REFINEMENT_ID:
+        check_refinement_views(task, shots, candidates)
     if art["preview_export_id"]:
         preview = next(p for p in doc["preview_exports"] if p["export_id"] == art["preview_export_id"])
         freeze_preview(task, preview, data["preview"], candidates, manifest, sl)
@@ -150,6 +187,14 @@ def freeze(task, doc, sl, data):
         if other is not sl and other["status"] == "approved":
             for name, digest in other["artifacts"]["candidate_sha256"].items():
                 require(name not in candidates or candidates[name] == digest, "Upstream files must stay frozen")
+    # Stop a surfaced exterior before it can consume an independent inspection.
+    # The shared validation reads the same frozen evidence again on acceptance.
+    if sl["slice_kind"] in ("airframe_pass", "finalization") and sl["slice_id"] != "pass1-clay-silhouette":
+        from exterior_preflight import check_preflight, primary as primary_model
+
+        check_preflight(task, primary_model(task, candidates, manifest), sl["quality_tier"], shots, candidates,
+                        mig21=doc["slug"] in ("mig21", "mig21bis"),
+                        before=shots[:4:2] if sl["slice_id"] == REFINEMENT_ID else (), rerun=True)
     art.update(candidate_sha256=candidates, ue_captures=shots, manifest=manifest,
                review_packet=packet, independent_review_ref=None)
 

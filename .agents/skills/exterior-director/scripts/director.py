@@ -71,7 +71,7 @@ for _p in (str(REPO / "tools" / "proto"), str(SCRIPTS)):
         sys.path.insert(0, _p)
 
 import exterior_project as ep  # noqa: E402
-from evidence import freeze, hashes, refresh, require  # noqa: E402
+from evidence import exterior_summary, freeze, hashes, refresh, require  # noqa: E402
 from plans import WRITER, check, initialize, propose, queue_row, workspace  # noqa: E402
 
 WORK = "slice_worker"
@@ -79,7 +79,7 @@ VISUAL = "independent_reviewer"
 FIT = "integration_reviewer"
 GATES = {VISUAL: "independent_review", FIT: "integration_review"}
 COMMANDS = ("status", "propose", "approve-plan", "start", "submit", "review", "approve", "revise",
-            "recover", "sync", "policy")
+            "recover", "sync", "policy", "propose-rebuild", "handoff")
 
 
 def message(data):
@@ -182,7 +182,12 @@ def start(task, doc, sl, data, action):
         defaults = inputs["baseline"] or (recorded if sl is doc["slices"][0] else {})
         base = hashes(task, data.get("baseline", list(defaults)))
         require(all(recorded.get(k) == v for k, v in base.items()), "Baseline has changed")
-        inputs.update(baseline=base, external_inputs=hashes(task, data.get("external", list(inputs["external_inputs"]))),
+        external = hashes(task, data.get("external", list(inputs["external_inputs"])))
+        rebuild = sl.get("director_meta", {}).get("rebuild")
+        if rebuild:
+            expected = {**inputs["external_inputs"], **sl["revisions"][-1]["prior_candidate_sha256"]}
+            require(all(external.get(k) == v for k, v in expected.items()), "Keep every prior rebuild input")
+        inputs.update(baseline=base, external_inputs=external,
                       upstream_slices={s["slice_id"]: s["artifacts"]["candidate_sha256"].copy()
                                        for s in doc["slices"]
                                        if s["slice_id"] in sl["depends_on"] and s["status"] == "approved"})
@@ -258,6 +263,62 @@ def _queue_max_passes(task, doc):
     return queue_row(workspace(task)[0], doc["queue_task_id"])["max_passes"]
 
 
+def propose_rebuild(task, doc, sl, data):
+    """One bounded sandbox amendment after owner rejection. No queue exceptions."""
+    caps = sl["execution_limits"]
+    owner = sl["owner_approval"]
+    meta = sl.setdefault("director_meta", {})
+    prior = sl["artifacts"]["candidate_sha256"]
+    require(doc["workspace_mode"] == "sandbox" and sl["slice_kind"] == "airframe_pass"
+            and sl["status"] == "blocked" and owner["status"] == "revision_requested"
+            and sl["revisions"] and sl["revisions"][-1]["requested_by"] == "Max"
+            and caps["completed_passes"] == caps["max_passes"]
+            and caps["revision_attempts"] < caps["max_revision_attempts"] and "rebuild" not in meta,
+            "Only a rejected sandbox exterior with a remaining revision can be replanned once")
+    require(data["prior_plan_sha256"] == ep.compute_plan_sha256(doc) and prior
+            and data["candidate_id"] == candidate_id(sl) and hashes(task, prior) == prior,
+            "Rebuild requested for a different plan or candidate")
+    scopes = data["stages"]
+    require(isinstance(scopes, list) and 1 <= len(scopes) <= 3 and
+            all(isinstance(s, str) and s.strip() and " / " not in s for s in scopes),
+            "Specify one to three internal rebuild stages")
+    effort = data["reasoning_effort"]
+    require(effort in ep.REASONING_EFFORTS, "Choose an available worker effort")
+    meta["rebuild"] = dict(prior_plan=copy.deepcopy(doc["plan_approval"]), prior_title=sl["title"],
+                           prior_limits=caps.copy(), prior_policy=copy.deepcopy(sl["worker_policy"]),
+                           prior_owner=owner.copy(), prior_candidate=data["candidate_id"],
+                           stages=scopes, handoffs=[], request=message(data))
+    caps["max_passes"] += len(scopes)
+    caps["revision_attempts"] += 1
+    sl["worker_policy"]["reasoning_effort"] = effort
+    sl.update(title="Rebuild: " + " / ".join(scopes), status="revision_requested")
+    doc["plan_approval"].update(status="stale", current_plan_sha256=ep.compute_plan_sha256(doc),
+                                approved_plan_sha256=None, decided_at=None, message=None)
+
+
+def component_handoff(task, doc, sl, data, lease):
+    """Freeze internal work only. This cannot request review or grant approval."""
+    rebuild = sl.get("director_meta", {}).get("rebuild")
+    caps = sl["execution_limits"]
+    require(doc["workspace_mode"] == "sandbox" and rebuild and
+            sl["status"] == "in_progress" and lease["role"] == WORK and
+            caps["completed_passes"]+1 < caps["max_passes"] and data["passes"] == 1,
+            "Reserve the final pass for integrated submission")
+    files = data["files"]
+    require(isinstance(files, list) and any(f.endswith(".glb") for f in files)
+            and any(f.endswith(".py") for f in files) and any(f.endswith("/CHECKPOINT.md") for f in files),
+            "Handoff needs model, source and checkpoint")
+    inputs = sl["input_digests"]
+    protected = set(inputs["baseline"]) | set(inputs["external_inputs"]) | set(sl["artifacts"]["candidate_sha256"])
+    require(not protected.intersection(files), "Use a fresh component output directory")
+    frozen = hashes(task, files)
+    charge(sl, 1, 1)
+    inputs["external_inputs"].update(frozen)
+    rebuild["handoffs"].append(dict(worker_id=lease["worker_id"], completed_passes=caps["completed_passes"],
+                                    files=frozen, note=message(data)))
+    sl["status"] = "revision_requested"
+
+
 def transition(task, doc, cmd, data):
     action, sid = next_step(task, doc)
     lease = ep.detect_interrupted_worker(doc)
@@ -266,7 +327,7 @@ def transition(task, doc, cmd, data):
     sl = next((s for s in doc["slices"] if s["slice_id"] == requested), None)
     require(doc["project_status"] != "aborted", "Project aborted")
     if lease:
-        require(cmd in ("submit", "review", "recover") and requested == sid and lease["worker_id"] == data["worker_id"]
+        require(cmd in ("submit", "review", "recover", "handoff") and requested == sid and lease["worker_id"] == data["worker_id"]
                 and lease["expected_state_revision"] == doc["state_revision"], "Wrong or active worker lease")
         role = lease["role"]
         if cmd == "recover":
@@ -279,7 +340,12 @@ def transition(task, doc, cmd, data):
                 lease[key] = data.get(key)
             doc["recovery"]["active_worker"] = lease
             return ep.recover_interrupted_worker(doc, note=message(data))
-        if cmd == "submit":
+        if cmd == "handoff":
+            component_handoff(task, doc, sl, data, lease)
+        elif cmd == "submit":
+            if sl.get("director_meta", {}).get("rebuild"):
+                require(sl["execution_limits"]["completed_passes"]+1 == sl["execution_limits"]["max_passes"]
+                        and data["passes"] == 1, "Complete the internal rebuild before submitting")
             require(role == WORK and sl["status"] == "in_progress", "Only the current worker can submit")
             charge(sl, data["passes"], 1)
             freeze(task, doc, sl, data)
@@ -289,6 +355,8 @@ def transition(task, doc, cmd, data):
             verdict = data["verdict"]
             require(verdict in ("passed", "changes_requested"), "Expected passed or changes_requested")
             text = message(data)
+            if role == VISUAL and verdict == "passed" and sl["slice_kind"] in ("airframe_pass", "finalization"):
+                text = exterior_summary(task, doc, sl, data.get("coverage"), text)
             if data.get("review_ref"):
                 hashes(task, [data["review_ref"]])
                 sl["artifacts"]["independent_review_ref"] = data["review_ref"]
@@ -301,6 +369,9 @@ def transition(task, doc, cmd, data):
         close_lease(doc, sl, data, lease)
     elif cmd == "propose":
         propose(doc, data, queue_max_passes=_queue_max_passes(task, doc))
+    elif cmd == "propose-rebuild":
+        require(action == "blocked" and sl and requested == sid, "Select the blocked exterior")
+        propose_rebuild(task, doc, sl, data)
     elif cmd == "policy":
         require(sl and sl["status"] != "approved", "Select an unfinished slice")
         pol = policy(sl, data["role"])

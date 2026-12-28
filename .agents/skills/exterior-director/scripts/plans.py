@@ -12,7 +12,7 @@ import tomllib
 
 import exterior_project as ep
 from production import branch_for
-from evidence import require, local
+from evidence import REFINEMENT_ID, require, local
 
 WRITER = "exterior-director"
 MODEL = "gpt-6.3-astra"
@@ -151,7 +151,21 @@ def propose(doc, data, *, queue_max_passes=None):
         and not s["artifacts"]["candidate_sha256"] and not s["revisions"] for s in slices
     ), "The B08 fixture is no longer a pristine template")
     if adopted:
-        slices[0]["title"] = "Remove stand-in pilot and rebuild visible cockpit bay, KM-1M seat and canopy periscope"
+        # The shared B08 fixture still describes the original four-slice adoption.
+        # Extend only new proposals. Keep recorded plans and their approvals intact.
+        cockpit, pilot, integration, final = slices
+        exterior = copy.deepcopy(cockpit)
+        exterior.update(
+            slice_id=REFINEMENT_ID, slice_kind="airframe_pass",
+            title="Refine fuselage contours, fairings, scoops, panel joints and painted metal with matched UE before/after views",
+        )
+        cockpit.update(
+            title="Remove stand-in pilot and rebuild visible cockpit bay, KM-1M seat and canopy periscope",
+            depends_on=[REFINEMENT_ID],
+        )
+        # Installation consumes the approved shell directly as well as the bay and independent pilot.
+        integration["depends_on"] = [REFINEMENT_ID, cockpit["slice_id"], pilot["slice_id"]]
+        slices = [exterior, cockpit, pilot, integration, final]
     else:
         require(not doc["baseline"] or data.get("scope"), "Describe the new scope for an existing airframe")
         if doc["workspace_mode"] == "production_queue" and queue_max_passes == 2:

@@ -45,6 +45,7 @@ All paths below are relative to the selected task directory. Keep only a small r
 | result | Experiments only. Measured answer and implications for the project |
 | checks | Assets only. Map each of the ten ART_DIRECTION keys to a specific observation, or a justified explanation of inapplicability |
 | members | Assets only. Map each exact queue inventory label to an object with a manifests list and observation describing that member's visual evidence |
+| exterior_coverage | New aircraft and rotorcraft deliveries. Map each task-relative LOD0 GLB path to the [independent construction inspection](EXTERIOR_PLAYBOOK.md#exterior-construction-review) for that variant. Cite current views in ue_captures and sha256. |
 
 The recorded ID, evidence and findings flow into RECEIPT.json. A completed receipt authorizes dependent work in this repository. Gemini decides Track A adoption and pins the approved bytes in assets.lock. A task receipt never grants general shipping or training approval.
 

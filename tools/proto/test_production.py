@@ -734,6 +734,8 @@ class TestExteriorPreflightAndScratchHygiene(unittest.TestCase):
         manifest = self._build_airframe_fixture(bone_parent_tire=False)
         ok_res = verify_exterior.verify_exterior_manifest(manifest, repo_root=self.root)
         self.assertTrue(ok_res["ok"], ok_res["errors"])
+        self.assertGreater(ok_res["summary"]["lod0_planar_islands"], 0)
+        self.assertTrue(any("planar LOD0" in w for w in ok_res["warnings"]))
         self.assertEqual(ok_res["summary"]["unique_external_ktx2_count"], 1)
         self.assertGreater(ok_res["summary"]["external_ktx2_bcn_vram_mib"], 0.0)
 
