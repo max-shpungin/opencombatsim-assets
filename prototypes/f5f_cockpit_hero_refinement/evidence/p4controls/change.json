@@ -1,0 +1,55 @@
+{
+  "source_sha256": "078ffdf0a2c56b41ae3850d2a162f2452d7723142fdaa0b844520c77245953a0",
+  "input_sha256": "956f91f911da193254298173eb32adf1f111d3a2edf89f0192238ba58f248753",
+  "candidate_sha256": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "modified_buffer_views": [
+    1065,
+    1067
+  ],
+  "bytes": 20736268,
+  "instances": [
+    "CabinAirAzimuth_Front",
+    "CabinAirAzimuth_Rear"
+  ],
+  "reoriented_faces": [
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383
+  ],
+  "reversed_normals": [
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332
+  ],
+  "inconsistent_edges_per_sleeve": [
+    7,
+    0
+  ],
+  "position_uv_material_binding_changes": 0
+}

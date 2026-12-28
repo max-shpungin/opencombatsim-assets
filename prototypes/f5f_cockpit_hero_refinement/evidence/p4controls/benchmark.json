@@ -1,0 +1,629 @@
+{
+  "models": {
+    "A": "3781ebc0ecb48386d6fc1b0b4c5c137a75fe1e5bf12aefa3fc58ad86755e1cbd",
+    "B": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806"
+  },
+  "order": "ABBABAAB",
+  "metric": "UE 5.9 CSV GPUTime ms",
+  "condition": {
+    "dual_day_eye0": {
+      "seat": 0,
+      "eye_rfu_mm": [
+        0,
+        0,
+        0
+      ],
+      "offset_rfu_mm": [
+        0,
+        0,
+        0
+      ],
+      "pitch": -14,
+      "yaw": 0,
+      "hfov": 76.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "light": 1.0,
+      "state": "day",
+      "occupied": false,
+      "hood": false,
+      "mirrors": [
+        0,
+        1
+      ]
+    },
+    "dual_day_eye1": {
+      "seat": 1,
+      "eye_rfu_mm": [
+        0,
+        -1430,
+        130
+      ],
+      "offset_rfu_mm": [
+        0,
+        0,
+        0
+      ],
+      "pitch": -16,
+      "yaw": 0,
+      "hfov": 74.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "light": 1.0,
+      "state": "day",
+      "occupied": true,
+      "hood": false,
+      "mirrors": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "target_ms": 0.5,
+  "reduction": "Discard 16 at each end of 128. Median and nearest-rank p95 by arm. Pair consecutive launches and subtract A from B using per-launch medians.",
+  "runs": {
+    "00A": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "35f8390dc742bb0437aa49028e0d964604f56b8afbe2733c806ef70c3b6fbd7b",
+      "shots": {
+        "dual_day_eye0.png": "7b96d9899ec576c3f5573ec9267adea6a24c43f33946e6f25a5061bef3942030",
+        "dual_day_eye1.png": "379c3c73dbd9f46508d6dfa9d6931d9245c11848ded42224af66f73a10e9be89"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 39,
+        "median": 2557,
+        "p95": 2572,
+        "minimum": 2190,
+        "maximum": 2572
+      },
+      "temperature_C": {
+        "n": 39,
+        "median": 39,
+        "p95": 40,
+        "minimum": 37,
+        "maximum": 40
+      },
+      "power_states": [
+        "P0"
+      ]
+    },
+    "01B": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "33043d07a43899479d5818b0dcf9e26e4ecd3efb7a98c8c43f05a34ca6496f70",
+      "shots": {
+        "dual_day_eye0.png": "dc6c989a0786de3c147bf6ea0bf078315976e5267bf9bb0e546f1863e8e9eaeb",
+        "dual_day_eye1.png": "48a309ff8c47143100fe03304c530d98f5397bafee2933af8a9c274fb6819e77"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 33,
+        "median": 2565,
+        "p95": 2572,
+        "minimum": 2182,
+        "maximum": 2572
+      },
+      "temperature_C": {
+        "n": 33,
+        "median": 39,
+        "p95": 40,
+        "minimum": 38,
+        "maximum": 40
+      },
+      "power_states": [
+        "P0",
+        "P3"
+      ]
+    },
+    "02B": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "ce6e7398248d5a13b18db39566faf3313c8290cfb2d14e2b15a6623f79c9a446",
+      "shots": {
+        "dual_day_eye0.png": "bfc0f808351180d2267676e63690fbda32607ae9afac8b02fde4fce25b86b44b",
+        "dual_day_eye1.png": "fefddb65910ef0d9072539a43aed107c8a8fa5b5c488431984eac49bce227eb5"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 32,
+        "median": 2565.0,
+        "p95": 2572,
+        "minimum": 2557,
+        "maximum": 2572
+      },
+      "temperature_C": {
+        "n": 32,
+        "median": 39.0,
+        "p95": 40,
+        "minimum": 39,
+        "maximum": 40
+      },
+      "power_states": [
+        "P0"
+      ]
+    },
+    "03A": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "cc096402d5178fd94a34488d9c3394ae57b5e19b0f3c4fba6a34b28cf28059fa",
+      "shots": {
+        "dual_day_eye0.png": "95ff2ea09f0a873f4469c7d12682c0c67627a6200cc5ba86e2b51e6f0adda91c",
+        "dual_day_eye1.png": "badd233a38daba7079e1f233bd249825079c171f3cf8afa9d4a2a211a83e1998"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 33,
+        "median": 2565,
+        "p95": 2572,
+        "minimum": 2550,
+        "maximum": 2572
+      },
+      "temperature_C": {
+        "n": 33,
+        "median": 40,
+        "p95": 40,
+        "minimum": 39,
+        "maximum": 40
+      },
+      "power_states": [
+        "P0"
+      ]
+    },
+    "04B": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "eaae27be39882c624bc59d41da03251b30d1566ac15f113d6275e7f07b86393b",
+      "shots": {
+        "dual_day_eye0.png": "dc6c989a0786de3c147bf6ea0bf078315976e5267bf9bb0e546f1863e8e9eaeb",
+        "dual_day_eye1.png": "48a309ff8c47143100fe03304c530d98f5397bafee2933af8a9c274fb6819e77"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 35,
+        "median": 2565,
+        "p95": 2572,
+        "minimum": 2265,
+        "maximum": 2572
+      },
+      "temperature_C": {
+        "n": 35,
+        "median": 39,
+        "p95": 40,
+        "minimum": 38,
+        "maximum": 40
+      },
+      "power_states": [
+        "P0"
+      ]
+    },
+    "05A": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "fbc3c6f2f4c2c8e7cfac5a259b9f65c60196b6e431e71c4883930e814d2de847",
+      "shots": {
+        "dual_day_eye0.png": "7b96d9899ec576c3f5573ec9267adea6a24c43f33946e6f25a5061bef3942030",
+        "dual_day_eye1.png": "379c3c73dbd9f46508d6dfa9d6931d9245c11848ded42224af66f73a10e9be89"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 61,
+        "median": 2377,
+        "p95": 2572,
+        "minimum": 1995,
+        "maximum": 2572
+      },
+      "temperature_C": {
+        "n": 61,
+        "median": 38,
+        "p95": 39,
+        "minimum": 38,
+        "maximum": 40
+      },
+      "power_states": [
+        "P0",
+        "P3"
+      ]
+    },
+    "06A": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "cb777de02ae4a733b646a2b98c42a4cc66ea24eec584732bea6f75f015b9dd4c",
+      "shots": {
+        "dual_day_eye0.png": "95ff2ea09f0a873f4469c7d12682c0c67627a6200cc5ba86e2b51e6f0adda91c",
+        "dual_day_eye1.png": "badd233a38daba7079e1f233bd249825079c171f3cf8afa9d4a2a211a83e1998"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 34,
+        "median": 2565.0,
+        "p95": 2572,
+        "minimum": 2310,
+        "maximum": 2572
+      },
+      "temperature_C": {
+        "n": 34,
+        "median": 39.0,
+        "p95": 39,
+        "minimum": 38,
+        "maximum": 39
+      },
+      "power_states": [
+        "P0"
+      ]
+    },
+    "07B": {
+      "engine": "5.9.0-61469031+++UE5+Release-5.9",
+      "sha256": "15e08193d0a4c7d4515bef9c0aa087e3af9b60299443335a4e96a356f483f326",
+      "shots": {
+        "dual_day_eye0.png": "bfc0f808351180d2267676e63690fbda32607ae9afac8b02fde4fce25b86b44b",
+        "dual_day_eye1.png": "fefddb65910ef0d9072539a43aed107c8a8fa5b5c488431984eac49bce227eb5"
+      },
+      "device": "NVIDIA GeForce RTX 5090",
+      "driver": "616.92",
+      "sampled_clocks_MHz": {
+        "n": 36,
+        "median": 2565.0,
+        "p95": 2580,
+        "minimum": 2415,
+        "maximum": 2595
+      },
+      "temperature_C": {
+        "n": 36,
+        "median": 39.0,
+        "p95": 39,
+        "minimum": 38,
+        "maximum": 39
+      },
+      "power_states": [
+        "P0"
+      ]
+    }
+  },
+  "summary": {
+    "pilot_live": {
+      "stats": {
+        "A": {
+          "GPUTime": {
+            "n": 768,
+            "median": 2.01065,
+            "p95": 2.0427,
+            "minimum": 1.9751,
+            "maximum": 2.2843
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 8.3345,
+            "p95": 25.9444,
+            "minimum": 8.2225,
+            "maximum": 57.0661
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 2686.0,
+            "p95": 2686.0,
+            "minimum": 2686.0,
+            "maximum": 2686.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 2437392.0,
+            "p95": 2437392.0,
+            "minimum": 2437392.0,
+            "maximum": 2437392.0
+          }
+        },
+        "B": {
+          "GPUTime": {
+            "n": 768,
+            "median": 2.0979,
+            "p95": 2.1375,
+            "minimum": 2.0668,
+            "maximum": 2.3607
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 8.3337,
+            "p95": 8.3595,
+            "minimum": 8.2915,
+            "maximum": 8.8173
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 2686.0,
+            "p95": 2695.0,
+            "minimum": 2686.0,
+            "maximum": 2695.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 4457000.0,
+            "p95": 4457164.0,
+            "minimum": 4457000.0,
+            "maximum": 4457164.0
+          }
+        }
+      },
+      "launch_medians": {
+        "00A": 2.02375,
+        "01B": 2.1068499999999997,
+        "02B": 2.1111500000000003,
+        "03A": 2.00435,
+        "04B": 2.0934999999999997,
+        "05A": 2.01135,
+        "06A": 2.0037000000000003,
+        "07B": 2.09245
+      },
+      "pairs": [
+        0.0831,
+        0.1068,
+        0.08215,
+        0.08875
+      ],
+      "median_delta": 0.08725,
+      "p95_delta": 0.0948,
+      "margin": 0.41275,
+      "median_within_target": true
+    },
+    "pilot_fixed": {
+      "stats": {
+        "A": {
+          "GPUTime": {
+            "n": 768,
+            "median": 0.9867,
+            "p95": 1.0169,
+            "minimum": 0.964,
+            "maximum": 1.2901
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 8.3337,
+            "p95": 14.3825,
+            "minimum": 8.2759,
+            "maximum": 60.9868
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 1335.0,
+            "p95": 1335.0,
+            "minimum": 1335.0,
+            "maximum": 1335.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 618328.0,
+            "p95": 618328.0,
+            "minimum": 618328.0,
+            "maximum": 618328.0
+          }
+        },
+        "B": {
+          "GPUTime": {
+            "n": 768,
+            "median": 1.0134,
+            "p95": 1.0373,
+            "minimum": 0.9917,
+            "maximum": 1.2193
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 8.3335,
+            "p95": 8.336,
+            "minimum": 8.3207,
+            "maximum": 8.4336
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 1335.0,
+            "p95": 1335.0,
+            "minimum": 1335.0,
+            "maximum": 1335.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 1168098.0,
+            "p95": 1168098.0,
+            "minimum": 1168098.0,
+            "maximum": 1168098.0
+          }
+        }
+      },
+      "launch_medians": {
+        "00A": 0.9898,
+        "01B": 1.02515,
+        "02B": 1.0109499999999998,
+        "03A": 0.97945,
+        "04B": 1.0133,
+        "05A": 1.002,
+        "06A": 0.9842,
+        "07B": 1.0138500000000001
+      },
+      "pairs": [
+        0.03535,
+        0.0315,
+        0.0113,
+        0.02965
+      ],
+      "median_delta": 0.0267,
+      "p95_delta": 0.0204,
+      "margin": 0.4733,
+      "median_within_target": true
+    },
+    "instructor_live": {
+      "stats": {
+        "A": {
+          "GPUTime": {
+            "n": 768,
+            "median": 3.1024,
+            "p95": 3.1874,
+            "minimum": 3.0568,
+            "maximum": 3.311
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 9.21475,
+            "p95": 37.7431,
+            "minimum": 8.3305,
+            "maximum": 65.844
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 4126.0,
+            "p95": 4126.0,
+            "minimum": 4126.0,
+            "maximum": 4126.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 4163185.0,
+            "p95": 4163185.0,
+            "minimum": 4163185.0,
+            "maximum": 4163185.0
+          }
+        },
+        "B": {
+          "GPUTime": {
+            "n": 768,
+            "median": 3.27195,
+            "p95": 3.3446,
+            "minimum": 3.2223,
+            "maximum": 3.6737
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 9.34645,
+            "p95": 13.2052,
+            "minimum": 8.3268,
+            "maximum": 28.574
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 4126.0,
+            "p95": 4126.0,
+            "minimum": 4126.0,
+            "maximum": 4126.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 7549679.0,
+            "p95": 7549679.0,
+            "minimum": 7549679.0,
+            "maximum": 7549679.0
+          }
+        }
+      },
+      "launch_medians": {
+        "00A": 3.1055,
+        "01B": 3.2765500000000003,
+        "02B": 3.31365,
+        "03A": 3.0927,
+        "04B": 3.26905,
+        "05A": 3.1155999999999997,
+        "06A": 3.0997500000000002,
+        "07B": 3.2567500000000003
+      },
+      "pairs": [
+        0.17105,
+        0.22095,
+        0.15345,
+        0.157
+      ],
+      "median_delta": 0.16955,
+      "p95_delta": 0.1572,
+      "margin": 0.33045,
+      "median_within_target": true
+    },
+    "instructor_fixed": {
+      "stats": {
+        "A": {
+          "GPUTime": {
+            "n": 768,
+            "median": 1.04365,
+            "p95": 1.0597,
+            "minimum": 1.0228,
+            "maximum": 1.0831
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 8.3336,
+            "p95": 9.4622,
+            "minimum": 8.3211,
+            "maximum": 34.7301
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 1661.0,
+            "p95": 1670.0,
+            "minimum": 1661.0,
+            "maximum": 1670.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 1020785.0,
+            "p95": 1020949.0,
+            "minimum": 1020785.0,
+            "maximum": 1020949.0
+          }
+        },
+        "B": {
+          "GPUTime": {
+            "n": 768,
+            "median": 1.0923,
+            "p95": 1.1063,
+            "minimum": 1.0718,
+            "maximum": 1.1203
+          },
+          "FrameTime": {
+            "n": 768,
+            "median": 8.3335,
+            "p95": 8.3348,
+            "minimum": 8.321,
+            "maximum": 10.6917
+          },
+          "RHI/DrawCalls": {
+            "n": 768,
+            "median": 1661.0,
+            "p95": 1661.0,
+            "minimum": 1661.0,
+            "maximum": 1670.0
+          },
+          "RHI/PrimitivesDrawn": {
+            "n": 768,
+            "median": 1829614.0,
+            "p95": 1829614.0,
+            "minimum": 1829614.0,
+            "maximum": 1829778.0
+          }
+        }
+      },
+      "launch_medians": {
+        "00A": 1.0469499999999998,
+        "01B": 1.09395,
+        "02B": 1.0930499999999999,
+        "03A": 1.0392,
+        "04B": 1.0934499999999998,
+        "05A": 1.0515500000000002,
+        "06A": 1.0389499999999998,
+        "07B": 1.0887
+      },
+      "pairs": [
+        0.047,
+        0.05385,
+        0.0419,
+        0.04975
+      ],
+      "median_delta": 0.04865,
+      "p95_delta": 0.0466,
+      "margin": 0.45135,
+      "median_within_target": true
+    }
+  },
+  "frames_sha256": "21d02a840e0ffadb5212def971dbb72087acd061e4bb9c6fba2cce1b72067821"
+}

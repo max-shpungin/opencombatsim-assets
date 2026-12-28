@@ -1,0 +1,2323 @@
+{
+  "candidate": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "packet": "21bfe38515801bd2f9f534c5fe9d17c7056b269a94443855c85e55f73be8fe2f",
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "bindings": 456,
+  "samples": 1810,
+  "measurements": 4985,
+  "peak_mm": 0.00016514932265345266,
+  "peak_basis": 7.935333251607446e-7,
+  "failed": [],
+  "compare": {
+    "datum": {
+      "commands": 1,
+      "peak_mm": 0.00004852991357399389,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "zero_return": {
+      "commands": 1,
+      "peak_mm": 0.00004852991357399389,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "capture_home": {
+      "commands": 1,
+      "peak_mm": 0.00004852991357399389,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "capture_first": {
+      "commands": 1,
+      "peak_mm": 0.00004852991357399389,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "capture_second": {
+      "commands": 1,
+      "peak_mm": 0.00004852991357399389,
+      "peak_basis": 6.168441772924638e-7
+    },
+    "capture_third": {
+      "commands": 1,
+      "peak_mm": 0.000049668483445745905,
+      "peak_basis": 7.935333251607446e-7
+    },
+    "accelerometer_reset": {
+      "commands": 5,
+      "peak_mm": 0.000028793128492571946,
+      "peak_basis": 0
+    },
+    "adi_fast_erect_btn": {
+      "commands": 5,
+      "peak_mm": 0.00003222356860725768,
+      "peak_basis": 0
+    },
+    "adi_pitch_trim_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000051025631765109924,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "airspeed_index_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005143340365956042,
+      "peak_basis": 5.068969726185202e-7
+    },
+    "ale40_chaff_knob": {
+      "commands": 4,
+      "peak_mm": 0.000005244111940790138,
+      "peak_basis": 4.3788528447663566e-7
+    },
+    "ale40_flare_knob": {
+      "commands": 3,
+      "peak_mm": 0.000004569574319353657,
+      "peak_basis": 2.309150696211404e-7
+    },
+    "alternate_gear_handle": {
+      "commands": 5,
+      "peak_mm": 0.0000056398224056998835,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "altimeter_baro_knob": {
+      "commands": 5,
+      "peak_mm": 0.000006255863377936288,
+      "peak_basis": 4.2496109009526606e-7
+    },
+    "altimeter_mode_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000034794997385087775,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "anti_g_test_btn": {
+      "commands": 5,
+      "peak_mm": 0.000030077715373719003,
+      "peak_basis": 0
+    },
+    "aoa_fast_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000034970625923759325,
+      "peak_basis": 0
+    },
+    "aoa_manuv_sw": {
+      "commands": 3,
+      "peak_mm": 0.000005338359463560706,
+      "peak_basis": 4.861478805559538e-7
+    },
+    "aoa_onspeed_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000035113148071392156,
+      "peak_basis": 0
+    },
+    "aoa_slow_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000034869085761454608,
+      "peak_basis": 0
+    },
+    "armt_interval_sw": {
+      "commands": 3,
+      "peak_mm": 0.00000494267590754377,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "armt_light_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004427084331708674,
+      "peak_basis": 6.291618347420425e-7
+    },
+    "armt_pos_1_sw": {
+      "commands": 2,
+      "peak_mm": 0.000005149223972678565,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "armt_pos_2_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000024536951429682894,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "armt_pos_3_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004478542579901557,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "armt_pos_4_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000032294574392070128,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "armt_pos_5_sw": {
+      "commands": 2,
+      "peak_mm": 0.000003837027330276696,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "armt_pos_6_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004517612874366078,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "armt_pos_7_sw": {
+      "commands": 2,
+      "peak_mm": 0.000005242855783142439,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "arresting_hook_btn": {
+      "commands": 5,
+      "peak_mm": 0.000026126593140759453,
+      "peak_basis": 0
+    },
+    "batt_master_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004622325266941832,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "bombs_arm_lateral_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000054707941482513525,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "bombs_arm_sw": {
+      "commands": 4,
+      "peak_mm": 0.0000054707941482513525,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "cabin_air_azimuth": {
+      "commands": 5,
+      "peak_mm": 0.000006298342076076001,
+      "peak_basis": 5.420112609844097e-7
+    },
+    "cabin_air_flow": {
+      "commands": 5,
+      "peak_mm": 0.000006298342076076001,
+      "peak_basis": 5.696859359805018e-7
+    },
+    "cabin_air_tilt": {
+      "commands": 5,
+      "peak_mm": 0.000006298342076076001,
+      "peak_basis": 5.868797302577278e-7
+    },
+    "cabin_press_guard": {
+      "commands": 5,
+      "peak_mm": 0.000001363727206832981,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "cabin_press_ram_dump_sw": {
+      "commands": 3,
+      "peak_mm": 0.000004649695716667059,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "cabin_temp_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005258199295099362,
+      "peak_basis": 6.291618347420425e-7
+    },
+    "cabin_temp_sw": {
+      "commands": 4,
+      "peak_mm": 0.000003601231524893107,
+      "peak_basis": 4.849739074774817e-7
+    },
+    "cabin_temp_trim_sw": {
+      "commands": 3,
+      "peak_mm": 0.000003601231524893107,
+      "peak_basis": 4.849739074774817e-7
+    },
+    "canopy_air_vane": {
+      "commands": 5,
+      "peak_mm": 0.0000056971551105794166,
+      "peak_basis": 7.873344420872286e-7
+    },
+    "canopy_breaker_pin": {
+      "commands": 5,
+      "peak_mm": 0.00005576501830862783,
+      "peak_basis": 0
+    },
+    "canopy_defog_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005305024437780366,
+      "peak_basis": 6.291618347420425e-7
+    },
+    "canopy_jettison_handle": {
+      "commands": 5,
+      "peak_mm": 0.000024096071772323596,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "canopy_lever": {
+      "commands": 2,
+      "peak_mm": 0.000005201020153630319,
+      "peak_basis": 2.309150696211404e-7
+    },
+    "caution_lamp_cabin": {
+      "commands": 2,
+      "peak_mm": 0.0000050671389652714655,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_canopy": {
+      "commands": 2,
+      "peak_mm": 0.000005719992516829076,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_dc_bus": {
+      "commands": 2,
+      "peak_mm": 0.000004283253206688432,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_dir_gyro": {
+      "commands": 2,
+      "peak_mm": 0.0000049904336657767836,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_flaps": {
+      "commands": 2,
+      "peak_mm": 0.000004801205109600691,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_fuel": {
+      "commands": 2,
+      "peak_mm": 0.000004999942262358657,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_hyd_1": {
+      "commands": 2,
+      "peak_mm": 0.0000022146230789464776,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_hyd_2": {
+      "commands": 2,
+      "peak_mm": 0.0000025995024619847747,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_ice": {
+      "commands": 2,
+      "peak_mm": 0.000005132210236661076,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_l_fuel": {
+      "commands": 2,
+      "peak_mm": 0.000005065876750063762,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_l_gen": {
+      "commands": 2,
+      "peak_mm": 0.000005660551185717558,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_l_inlet": {
+      "commands": 2,
+      "peak_mm": 0.00000420354414347638,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_l_oil": {
+      "commands": 2,
+      "peak_mm": 0.00000257253235461708,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_oxy_low": {
+      "commands": 2,
+      "peak_mm": 0.000005181918592083702,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_pitch": {
+      "commands": 2,
+      "peak_mm": 0.000004871144133661819,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_r_fuel": {
+      "commands": 2,
+      "peak_mm": 0.000005245566214899884,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_r_gen": {
+      "commands": 2,
+      "peak_mm": 0.0000058219152685513185,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_r_inlet": {
+      "commands": 2,
+      "peak_mm": 0.000004418443281769848,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_r_oil": {
+      "commands": 2,
+      "peak_mm": 0.0000029104605105746107,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_test_btn": {
+      "commands": 2,
+      "peak_mm": 0.0000032663392635585553,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "caution_lamp_trim": {
+      "commands": 2,
+      "peak_mm": 0.000002362420379241287,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "caution_lamp_yaw": {
+      "commands": 2,
+      "peak_mm": 0.0000027008142072352672,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "chaff_flare_release_button": {
+      "commands": 5,
+      "peak_mm": 0.000021496638869786493,
+      "peak_basis": 2.6670074460000137e-7
+    },
+    "clock_aux_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005525581263958795,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "clock_set_knob": {
+      "commands": 5,
+      "peak_mm": 0.000006487622987161102,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "comm_antenna_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000048184755096520744,
+      "peak_basis": 4.29992675798907e-7
+    },
+    "compass_light_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004311517624910573,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "compass_mode_sw": {
+      "commands": 3,
+      "peak_mm": 0.000005593468539792139,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "crossfeed_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000016604316197948719,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "drag_chute_handle": {
+      "commands": 5,
+      "peak_mm": 0.00004660389013821987,
+      "peak_basis": 0
+    },
+    "drag_chute_release": {
+      "commands": 5,
+      "peak_mm": 0.00007787911945168119,
+      "peak_basis": 2.220446049250313e-16
+    },
+    "drag_chute_twist": {
+      "commands": 5,
+      "peak_mm": 0.00004660389013821987,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "emer_all_jett_btn": {
+      "commands": 5,
+      "peak_mm": 0.000026491680982740278,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "engine_heat_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000020567598395641625,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "engine_start_l_btn": {
+      "commands": 5,
+      "peak_mm": 0.000026799501436007878,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "engine_start_r_btn": {
+      "commands": 5,
+      "peak_mm": 0.000026565254284906093,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "ext_fuel_center_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000030571512354844105,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "ext_fuel_pylons_sw": {
+      "commands": 2,
+      "peak_mm": 0.000005198212807673815,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "external_stores_knob": {
+      "commands": 4,
+      "peak_mm": 0.000003848158856081682,
+      "peak_basis": 5.614891052108106e-7
+    },
+    "fcr_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000005790060967381807,
+      "peak_basis": 0
+    },
+    "fire_warning_l_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000024536805422907994,
+      "peak_basis": 0
+    },
+    "fire_warning_r_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000002263904674247955,
+      "peak_basis": 0
+    },
+    "flap_lever": {
+      "commands": 3,
+      "peak_mm": 0.0000041074134734006685,
+      "peak_basis": 4.3788528447663566e-7
+    },
+    "flap_position_indicator": {
+      "commands": 5,
+      "peak_mm": 0.000004581341848508167,
+      "peak_basis": 4.599876404220993e-7
+    },
+    "flap_thumb_switch": {
+      "commands": 3,
+      "peak_mm": 0.000016823375353959507,
+      "peak_basis": 0
+    },
+    "flare_jettison_guard": {
+      "commands": 5,
+      "peak_mm": 0.000005331922454504726,
+      "peak_basis": 4.2978668213233817e-7
+    },
+    "flare_jettison_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004593117580368239,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "front_anti_g_dust_cap": {
+      "commands": 5,
+      "peak_mm": 0.0000029723049432411644,
+      "peak_basis": 4.935026168828571e-7
+    },
+    "front_canopy_clamshell": {
+      "commands": 5,
+      "peak_mm": 0.00003360991996469487,
+      "peak_basis": 5.028343200708107e-7
+    },
+    "front_ejection_handgrip_l": {
+      "commands": 5,
+      "peak_mm": 0.00000819003014283886,
+      "peak_basis": 5.11692047067136e-7
+    },
+    "front_ejection_handgrip_r": {
+      "commands": 5,
+      "peak_mm": 0.00000819003014283886,
+      "peak_basis": 5.11692047067136e-7
+    },
+    "front_finger_lift_l": {
+      "commands": 5,
+      "peak_mm": 0.000003138605259104613,
+      "peak_basis": 3.8353729248097324e-7
+    },
+    "front_finger_lift_r": {
+      "commands": 5,
+      "peak_mm": 0.0000032695267746068336,
+      "peak_basis": 3.8353729248097324e-7
+    },
+    "front_firing_trigger_l": {
+      "commands": 5,
+      "peak_mm": 0.000016165968806194514,
+      "peak_basis": 4.932861328299509e-7
+    },
+    "front_firing_trigger_r": {
+      "commands": 5,
+      "peak_mm": 0.000016165968806194514,
+      "peak_basis": 4.932861328299509e-7
+    },
+    "front_hbu_release": {
+      "commands": 5,
+      "peak_mm": 0.000026281854279063513,
+      "peak_basis": 4.482078552747737e-7
+    },
+    "front_hbu_squeeze": {
+      "commands": 5,
+      "peak_mm": 0.000017461191115242543,
+      "peak_basis": 0
+    },
+    "front_nosewheel_steering": {
+      "commands": 5,
+      "peak_mm": 0.00004052332027100476,
+      "peak_basis": 0
+    },
+    "front_pitch_damper_cutoff": {
+      "commands": 5,
+      "peak_mm": 0.000004163400347686739,
+      "peak_basis": 4.895973205742976e-7
+    },
+    "front_radar_search": {
+      "commands": 3,
+      "peak_mm": 0.000009673078277522758,
+      "peak_basis": 6.235122684827843e-8
+    },
+    "front_rudder_pedal_l": {
+      "commands": 5,
+      "peak_mm": 0.000006988377349949595,
+      "peak_basis": 3.5842704770860934e-7
+    },
+    "front_rudder_pedal_r": {
+      "commands": 5,
+      "peak_mm": 0.000006988377349949595,
+      "peak_basis": 3.5842704770860934e-7
+    },
+    "front_seat_adjust": {
+      "commands": 3,
+      "peak_mm": 0.000010143943514106926,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "front_shoulder_harness_lock": {
+      "commands": 2,
+      "peak_mm": 0.000010800466943364322,
+      "peak_basis": 4.2970657343488483e-7
+    },
+    "front_stick_pitch_roll": {
+      "commands": 5,
+      "peak_mm": 0.0000034091593373651213,
+      "peak_basis": 2.485356330877986e-7
+    },
+    "front_stick_roll": {
+      "commands": 5,
+      "peak_mm": 0.0000034091593373651213,
+      "peak_basis": 4.643769264262021e-7
+    },
+    "front_stick_trigger": {
+      "commands": 3,
+      "peak_mm": 0.00001429263239661749,
+      "peak_basis": 4.706206321730688e-7
+    },
+    "front_throttle_l": {
+      "commands": 5,
+      "peak_mm": 0.000010038735394681507,
+      "peak_basis": 3.985977172771271e-7
+    },
+    "front_throttle_r": {
+      "commands": 5,
+      "peak_mm": 0.000010080435044273789,
+      "peak_basis": 3.985977172771271e-7
+    },
+    "front_toe_brake_l": {
+      "commands": 5,
+      "peak_mm": 0.000006398007002166041,
+      "peak_basis": 4.935026168828571e-7
+    },
+    "front_toe_brake_r": {
+      "commands": 5,
+      "peak_mm": 0.000006398007002166041,
+      "peak_basis": 4.935026168828571e-7
+    },
+    "front_trim_pitch": {
+      "commands": 5,
+      "peak_mm": 0.000006734531686485691,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "front_trim_roll": {
+      "commands": 5,
+      "peak_mm": 0.000006734531686485691,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "front_weapon_release": {
+      "commands": 5,
+      "peak_mm": 0.000026638102263308747,
+      "peak_basis": 0
+    },
+    "fuel_auto_balance_pull_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002992478006137194,
+      "peak_basis": 1.1920928955078125e-7
+    },
+    "fuel_auto_balance_sw": {
+      "commands": 3,
+      "peak_mm": 0.000006355219398681335,
+      "peak_basis": 4.289360046594304e-7
+    },
+    "fuel_boost_l_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004882733809745011,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "fuel_boost_r_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004346237177674708,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "fuel_oxygen_gauge_test_btn": {
+      "commands": 2,
+      "peak_mm": 0.000004991057944995383,
+      "peak_basis": 4.431738853394318e-7
+    },
+    "fuel_oxygen_test_sw": {
+      "commands": 3,
+      "peak_mm": 0.000004991057944995383,
+      "peak_basis": 4.431738853394318e-7
+    },
+    "fuel_shutoff_l_guard": {
+      "commands": 5,
+      "peak_mm": 0.0000023282132087249082,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "fuel_shutoff_l_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004041529319061416,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "fuel_shutoff_r_guard": {
+      "commands": 5,
+      "peak_mm": 0.000002622253773647685,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "fuel_shutoff_r_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004217771608914052,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "gear_down_lamp_l": {
+      "commands": 2,
+      "peak_mm": 0.000005337916106979953,
+      "peak_basis": 0
+    },
+    "gear_down_lamp_n": {
+      "commands": 2,
+      "peak_mm": 0.0000016690520380874666,
+      "peak_basis": 0
+    },
+    "gear_down_lamp_r": {
+      "commands": 2,
+      "peak_mm": 0.000003853690158746663,
+      "peak_basis": 0
+    },
+    "gear_down_test_l": {
+      "commands": 5,
+      "peak_mm": 0.000029330956716885353,
+      "peak_basis": 0
+    },
+    "gear_down_test_n": {
+      "commands": 5,
+      "peak_mm": 0.00002888939958303894,
+      "peak_basis": 0
+    },
+    "gear_down_test_r": {
+      "commands": 5,
+      "peak_mm": 0.000029097467267827058,
+      "peak_basis": 0
+    },
+    "gear_downlock_override": {
+      "commands": 5,
+      "peak_mm": 0.000030915741632099053,
+      "peak_basis": 0
+    },
+    "gear_flap_warning_silence": {
+      "commands": 5,
+      "peak_mm": 0.00003064100326735192,
+      "peak_basis": 0
+    },
+    "gear_handle": {
+      "commands": 2,
+      "peak_mm": 0.000004037910471713589,
+      "peak_basis": 3.766593933418605e-7
+    },
+    "gear_warning_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003435307269234185,
+      "peak_basis": 3.985595703470679e-7
+    },
+    "generator_l_sw": {
+      "commands": 3,
+      "peak_mm": 0.000003517223774308824,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "generator_r_sw": {
+      "commands": 3,
+      "peak_mm": 0.000004222321657391778,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "hsi_crs_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005496078178191229,
+      "peak_basis": 4.7253608703723415e-7
+    },
+    "hsi_hdg_knob": {
+      "commands": 5,
+      "peak_mm": 0.000006815415051369364,
+      "peak_basis": 4.643769264262021e-7
+    },
+    "iff_c_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000064905203056298006,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "iff_code_pull_btn": {
+      "commands": 5,
+      "peak_mm": 0.00003098930541683287,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "iff_digit_wheel_1": {
+      "commands": 8,
+      "peak_mm": 0.000003924227722829508,
+      "peak_basis": 5.289802551544653e-7
+    },
+    "iff_digit_wheel_2": {
+      "commands": 8,
+      "peak_mm": 0.0000027750446556677038,
+      "peak_basis": 5.250625609853898e-7
+    },
+    "iff_digit_wheel_3": {
+      "commands": 8,
+      "peak_mm": 0.0000025437519377377154,
+      "peak_basis": 5.250625609853898e-7
+    },
+    "iff_digit_wheel_4": {
+      "commands": 8,
+      "peak_mm": 0.000003288883387224642,
+      "peak_basis": 5.289802551544653e-7
+    },
+    "iff_digit_wheel_5": {
+      "commands": 8,
+      "peak_mm": 0.000004670388722946404,
+      "peak_basis": 5.289802551544653e-7
+    },
+    "iff_digit_wheel_6": {
+      "commands": 8,
+      "peak_mm": 0.00000491760152207731,
+      "peak_basis": 5.289802551544653e-7
+    },
+    "iff_ident_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000015726551167805752,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "iff_m1_sw": {
+      "commands": 3,
+      "peak_mm": 0.000005551294645338879,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "iff_m2_sw": {
+      "commands": 3,
+      "peak_mm": 0.000005130764388647486,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "iff_m3_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000055080793542166356,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "iff_master_pull_btn": {
+      "commands": 5,
+      "peak_mm": 0.000030865484446025555,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "iff_mode_4_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000018183803301193548,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "iff_mon_sw": {
+      "commands": 3,
+      "peak_mm": 0.000005256027123335229,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "iff_reply_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000031256493157877,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "iff_selector_1": {
+      "commands": 4,
+      "peak_mm": 0.00000580594608094544,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "iff_selector_2": {
+      "commands": 5,
+      "peak_mm": 0.000005103928855787856,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "iff_selector_3": {
+      "commands": 5,
+      "peak_mm": 0.000005103928855787856,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "iff_test_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000004408953362012463,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "iff_test_sw": {
+      "commands": 3,
+      "peak_mm": 0.000005176152838992175,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "intercom_sw": {
+      "commands": 2,
+      "peak_mm": 0.000021388043953214904,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "intercom_volume_knob": {
+      "commands": 5,
+      "peak_mm": 0.000021388043953214904,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "landing_taxi_light_sw": {
+      "commands": 2,
+      "peak_mm": 0.000003561773533101759,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "lighting_beacon_sw": {
+      "commands": 2,
+      "peak_mm": 0.000003990012096877171,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "lighting_console_knob": {
+      "commands": 5,
+      "peak_mm": 0.000006591745138038427,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "lighting_eng_instr_knob": {
+      "commands": 5,
+      "peak_mm": 0.000006801401216289034,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "lighting_flood_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004320367570048153,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "lighting_flt_instr_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004391297560622609,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "lighting_formation_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000071338884577692655,
+      "peak_basis": 4.69811439501866e-7
+    },
+    "lighting_interior_sw": {
+      "commands": 3,
+      "peak_mm": 0.000003258840682873054,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "lighting_nav_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004890480578520448,
+      "peak_basis": 4.69811439501866e-7
+    },
+    "lighting_warning_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000032663392635585553,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "master_arm_guard": {
+      "commands": 5,
+      "peak_mm": 0.0000040416688976893755,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "master_arm_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000016523294539175093,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "master_caution_btn": {
+      "commands": 5,
+      "peak_mm": 0.00003050462760660051,
+      "peak_basis": 0
+    },
+    "microphone_button": {
+      "commands": 5,
+      "peak_mm": 0.000018617222167470515,
+      "peak_basis": 0
+    },
+    "missile_uncage_switch": {
+      "commands": 5,
+      "peak_mm": 0.00001693247235370153,
+      "peak_basis": 0
+    },
+    "missile_volume_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000032850717487000457,
+      "peak_basis": 6.291618347420425e-7
+    },
+    "nav_mode_knob": {
+      "commands": 2,
+      "peak_mm": 0.000004979508006345444,
+      "peak_basis": 4.6328353880964457e-7
+    },
+    "nose_strut_sw": {
+      "commands": 2,
+      "peak_mm": 0.000006224377657368116,
+      "peak_basis": 4.861478805559538e-7
+    },
+    "oxygen_diluter_lever": {
+      "commands": 2,
+      "peak_mm": 0.0000059138104877776,
+      "peak_basis": 4.327163696249414e-7
+    },
+    "oxygen_emergency_lever": {
+      "commands": 3,
+      "peak_mm": 0.000006177284660870977,
+      "peak_basis": 4.804658889634439e-7
+    },
+    "oxygen_flow_indicator": {
+      "commands": 2,
+      "peak_mm": 0.000004658968238317035,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "oxygen_supply_lever": {
+      "commands": 2,
+      "peak_mm": 0.0000059138104877776,
+      "peak_basis": 4.327163696249414e-7
+    },
+    "panel_bit_test_sw": {
+      "commands": 3,
+      "peak_mm": 0.000004420156995272806,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "panel_light_knob": {
+      "commands": 5,
+      "peak_mm": 0.000024743402711473252,
+      "peak_basis": 0
+    },
+    "pitch_damper_sw": {
+      "commands": 2,
+      "peak_mm": 0.000005442244953901785,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "pitot_heat_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004518872701552343,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "radar_acq_btn": {
+      "commands": 5,
+      "peak_mm": 0.000012425182706035157,
+      "peak_basis": 0
+    },
+    "radar_bright_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000034327011206298423,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "radar_cursor_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000035045263694409335,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "radar_elev_wheel": {
+      "commands": 5,
+      "peak_mm": 0.0000039987185643864236,
+      "peak_basis": 2.309150696211404e-7
+    },
+    "radar_ex_g_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000042813277128376145,
+      "peak_basis": 0
+    },
+    "radar_fail_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000030380858802536705,
+      "peak_basis": 0
+    },
+    "radar_in_range_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000018578916438872282,
+      "peak_basis": 0
+    },
+    "radar_lock_on_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003694310133381995,
+      "peak_basis": 0
+    },
+    "radar_mode_knob": {
+      "commands": 4,
+      "peak_mm": 0.0000060605346819989,
+      "peak_basis": 4.3788528447663566e-7
+    },
+    "radar_pers_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005214333398034602,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "radar_pitch_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000051965064276523245,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "radar_range_knob": {
+      "commands": 4,
+      "peak_mm": 0.000004968334722505894,
+      "peak_basis": 4.3788528447663566e-7
+    },
+    "radar_scale_10_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003861759775006641,
+      "peak_basis": 0
+    },
+    "radar_scale_20_lamp": {
+      "commands": 2,
+      "peak_mm": 8.86159652065692e-7,
+      "peak_basis": 0
+    },
+    "radar_scale_40_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000025191848872947466,
+      "peak_basis": 0
+    },
+    "radar_scale_5_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000030942595799069645,
+      "peak_basis": 0
+    },
+    "radar_scale_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000035056256468265106,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "radar_tdc_slew_az": {
+      "commands": 5,
+      "peak_mm": 0.0000039214078127789995,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "radar_tdc_slew_cap": {
+      "commands": 5,
+      "peak_mm": 0.000004657912843808068,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "radar_video_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005117641027691667,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_accelerometer_reset": {
+      "commands": 5,
+      "peak_mm": 0.00002641048540794478,
+      "peak_basis": 0
+    },
+    "rear_adi_pitch_trim_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000010716272761132063,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_airspeed_index_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000018321440674833505,
+      "peak_basis": 5.068969726185202e-7
+    },
+    "rear_altimeter_baro_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004875498263245321,
+      "peak_basis": 4.2496109009526606e-7
+    },
+    "rear_altimeter_mode_sw": {
+      "commands": 3,
+      "peak_mm": 0.000004951413097539098,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "rear_anti_g_dust_cap": {
+      "commands": 5,
+      "peak_mm": 0.000004337612294483325,
+      "peak_basis": 4.935026168828571e-7
+    },
+    "rear_anti_g_test_btn": {
+      "commands": 5,
+      "peak_mm": 0.000011169371434769705,
+      "peak_basis": 0
+    },
+    "rear_aoa_fast_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000005127534794614728,
+      "peak_basis": 0
+    },
+    "rear_aoa_manuv_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000046103608026271515,
+      "peak_basis": 4.861478805559538e-7
+    },
+    "rear_aoa_onspeed_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000004270295966113022,
+      "peak_basis": 0
+    },
+    "rear_aoa_slow_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000035959965522063243,
+      "peak_basis": 0
+    },
+    "rear_arresting_hook_btn": {
+      "commands": 5,
+      "peak_mm": 0.000028703536654384762,
+      "peak_basis": 0
+    },
+    "rear_att_hdg_power_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000052365370382271205,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "rear_aux_inlet_test_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000031664602213583857,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "rear_cabin_air_azimuth": {
+      "commands": 5,
+      "peak_mm": 0.000005027076174315103,
+      "peak_basis": 5.420112609844097e-7
+    },
+    "rear_cabin_air_flow": {
+      "commands": 5,
+      "peak_mm": 0.000005027076174315103,
+      "peak_basis": 5.696859359805018e-7
+    },
+    "rear_cabin_air_tilt": {
+      "commands": 5,
+      "peak_mm": 0.000005027076174315103,
+      "peak_basis": 5.868797302577278e-7
+    },
+    "rear_camera_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003942455623762103,
+      "peak_basis": 0
+    },
+    "rear_canopy_air_vane": {
+      "commands": 5,
+      "peak_mm": 0.000005034400645115357,
+      "peak_basis": 7.873344420872286e-7
+    },
+    "rear_canopy_breaker_pin": {
+      "commands": 5,
+      "peak_mm": 0.00008251741309269885,
+      "peak_basis": 0
+    },
+    "rear_canopy_clamshell": {
+      "commands": 5,
+      "peak_mm": 0.00016514932265345266,
+      "peak_basis": 5.496444701602599e-7
+    },
+    "rear_canopy_jettison": {
+      "commands": 5,
+      "peak_mm": 0.000026131286997193634,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_canopy_lever": {
+      "commands": 2,
+      "peak_mm": 0.000005616559878581821,
+      "peak_basis": 2.309150696211404e-7
+    },
+    "rear_caution_lamp_cabin": {
+      "commands": 2,
+      "peak_mm": 0.0000041119535983791245,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_canopy": {
+      "commands": 2,
+      "peak_mm": 0.000001244507460061065,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_dc_bus": {
+      "commands": 2,
+      "peak_mm": 0.0000030042769028921998,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_dir_gyro": {
+      "commands": 2,
+      "peak_mm": 0.000003078907896634079,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_flaps": {
+      "commands": 2,
+      "peak_mm": 0.0000027616690909472044,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_fuel": {
+      "commands": 2,
+      "peak_mm": 0.0000040288568761834745,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_hyd_1": {
+      "commands": 2,
+      "peak_mm": 0.000005114102224368036,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_hyd_2": {
+      "commands": 2,
+      "peak_mm": 0.000005292154497872168,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_ice": {
+      "commands": 2,
+      "peak_mm": 0.0000015068785403975276,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_l_fuel": {
+      "commands": 2,
+      "peak_mm": 0.0000012626196058427148,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_l_gen": {
+      "commands": 2,
+      "peak_mm": 9.339829504308273e-7,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_l_inlet": {
+      "commands": 2,
+      "peak_mm": 0.0000028894990989442054,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_l_oil": {
+      "commands": 2,
+      "peak_mm": 0.00000639641805531257,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_oxy_low": {
+      "commands": 2,
+      "peak_mm": 0.000004252592785211558,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_pitch": {
+      "commands": 2,
+      "peak_mm": 0.000002881543134215646,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_r_fuel": {
+      "commands": 2,
+      "peak_mm": 0.0000018566275709255586,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_r_gen": {
+      "commands": 2,
+      "peak_mm": 0.0000016508124726200737,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_r_inlet": {
+      "commands": 2,
+      "peak_mm": 0.000003194066798121465,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_r_oil": {
+      "commands": 2,
+      "peak_mm": 0.000006539649960540027,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_test_btn": {
+      "commands": 2,
+      "peak_mm": 0.0000059840028189427575,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "rear_caution_lamp_trim": {
+      "commands": 2,
+      "peak_mm": 0.00000517981816550912,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_caution_lamp_yaw": {
+      "commands": 2,
+      "peak_mm": 0.000006449080446449773,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_chaff_flare_release_button": {
+      "commands": 5,
+      "peak_mm": 0.000059954396241133806,
+      "peak_basis": 2.6670074460000137e-7
+    },
+    "rear_clock_aux_knob": {
+      "commands": 5,
+      "peak_mm": 0.000003586552174212747,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_clock_set_knob": {
+      "commands": 5,
+      "peak_mm": 0.000003612491662597926,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_comm_nav_override_guard": {
+      "commands": 5,
+      "peak_mm": 0.000005981760196488586,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "rear_comm_nav_override_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004930795587175915,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "rear_compass_direct_gyro_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000007499480451183843,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_drag_chute_handle": {
+      "commands": 5,
+      "peak_mm": 0.00004422382455245809,
+      "peak_basis": 0
+    },
+    "rear_drag_chute_release": {
+      "commands": 5,
+      "peak_mm": 0.000075467122769891,
+      "peak_basis": 2.220446049250313e-16
+    },
+    "rear_drag_chute_twist": {
+      "commands": 5,
+      "peak_mm": 0.00004422382455245809,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_ejection_handgrip_l": {
+      "commands": 5,
+      "peak_mm": 0.0000055452383044403766,
+      "peak_basis": 5.11692047067136e-7
+    },
+    "rear_ejection_handgrip_r": {
+      "commands": 5,
+      "peak_mm": 0.0000055452383044403766,
+      "peak_basis": 5.11692047067136e-7
+    },
+    "rear_ejection_sequence": {
+      "commands": 3,
+      "peak_mm": 0.000005731926879316499,
+      "peak_basis": 4.4548988342718587e-7
+    },
+    "rear_ejection_sequence_pull_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002236213064571943,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_emer_all_jett_btn": {
+      "commands": 5,
+      "peak_mm": 0.00003407247096914421,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_engine_start_l_btn": {
+      "commands": 5,
+      "peak_mm": 0.00003424050612373047,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_engine_start_r_btn": {
+      "commands": 5,
+      "peak_mm": 0.00003426909491416342,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_fcr_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000052811362540089546,
+      "peak_basis": 0
+    },
+    "rear_fcs_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000029369751082968413,
+      "peak_basis": 0
+    },
+    "rear_finger_lift_l": {
+      "commands": 5,
+      "peak_mm": 0.000003138605259104613,
+      "peak_basis": 3.8353729248097324e-7
+    },
+    "rear_finger_lift_r": {
+      "commands": 5,
+      "peak_mm": 0.0000032695267746068336,
+      "peak_basis": 3.8353729248097324e-7
+    },
+    "rear_fire_l_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003862554061112245,
+      "peak_basis": 0
+    },
+    "rear_fire_r_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003874248024723592,
+      "peak_basis": 0
+    },
+    "rear_firing_trigger_l": {
+      "commands": 5,
+      "peak_mm": 0.00005642533298757128,
+      "peak_basis": 4.932861328299509e-7
+    },
+    "rear_firing_trigger_r": {
+      "commands": 5,
+      "peak_mm": 0.00005642533298757128,
+      "peak_basis": 4.932861328299509e-7
+    },
+    "rear_flap_lever": {
+      "commands": 3,
+      "peak_mm": 0.000004350872069079656,
+      "peak_basis": 4.3788528447663566e-7
+    },
+    "rear_flap_position_indicator": {
+      "commands": 5,
+      "peak_mm": 0.000006114292948235876,
+      "peak_basis": 4.599876404220993e-7
+    },
+    "rear_flap_thumb_switch": {
+      "commands": 3,
+      "peak_mm": 0.000022780305671875986,
+      "peak_basis": 0
+    },
+    "rear_fuel_shutoff_l_guard": {
+      "commands": 5,
+      "peak_mm": 0.000005503191658653693,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "rear_fuel_shutoff_l_sw": {
+      "commands": 2,
+      "peak_mm": 0.000004043581320766755,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "rear_fuel_shutoff_r_guard": {
+      "commands": 5,
+      "peak_mm": 0.000005511405690430752,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "rear_fuel_shutoff_r_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000040547532785967015,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "rear_fuel_warning_0": {
+      "commands": 2,
+      "peak_mm": 0.000005451724708316028,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_fuel_warning_1": {
+      "commands": 2,
+      "peak_mm": 0.000006364934151507281,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_fuel_warning_2": {
+      "commands": 2,
+      "peak_mm": 0.000006054154111304813,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_fuel_warning_3": {
+      "commands": 2,
+      "peak_mm": 0.000006595978473188684,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_fuel_warning_4": {
+      "commands": 2,
+      "peak_mm": 0.000007368718781208085,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_fuel_warning_5": {
+      "commands": 2,
+      "peak_mm": 0.000007102000543997025,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_fuel_warning_6": {
+      "commands": 2,
+      "peak_mm": 0.000006210921475575952,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "rear_gear_down_lamp_l": {
+      "commands": 2,
+      "peak_mm": 0.000003585187840059173,
+      "peak_basis": 0
+    },
+    "rear_gear_down_lamp_n": {
+      "commands": 2,
+      "peak_mm": 0.000004763894074147706,
+      "peak_basis": 0
+    },
+    "rear_gear_down_lamp_r": {
+      "commands": 2,
+      "peak_mm": 0.00000392767634840125,
+      "peak_basis": 0
+    },
+    "rear_gear_down_test_l": {
+      "commands": 5,
+      "peak_mm": 0.000026601307734473495,
+      "peak_basis": 0
+    },
+    "rear_gear_down_test_n": {
+      "commands": 5,
+      "peak_mm": 0.000026785643320356345,
+      "peak_basis": 0
+    },
+    "rear_gear_down_test_r": {
+      "commands": 5,
+      "peak_mm": 0.000026649627442676224,
+      "peak_basis": 0
+    },
+    "rear_gear_downlock_override": {
+      "commands": 5,
+      "peak_mm": 0.000028092195235282803,
+      "peak_basis": 0
+    },
+    "rear_gear_flap_warning_silence": {
+      "commands": 5,
+      "peak_mm": 0.000027947143397671503,
+      "peak_basis": 0
+    },
+    "rear_gear_handle": {
+      "commands": 2,
+      "peak_mm": 0.000004584897848359479,
+      "peak_basis": 3.766593933418605e-7
+    },
+    "rear_gear_warning_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000004689432499030321,
+      "peak_basis": 3.985595703470679e-7
+    },
+    "rear_hbu_release": {
+      "commands": 5,
+      "peak_mm": 0.00005419489417971903,
+      "peak_basis": 4.482078552747737e-7
+    },
+    "rear_hbu_squeeze": {
+      "commands": 5,
+      "peak_mm": 0.000021899454795837588,
+      "peak_basis": 0
+    },
+    "rear_hsi_crs_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000016970544804545408,
+      "peak_basis": 4.7253608703723415e-7
+    },
+    "rear_hsi_hdg_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000023844809754361503,
+      "peak_basis": 4.643769264262021e-7
+    },
+    "rear_iff_ant_test_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000039820721762483766,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "rear_intercom_sw": {
+      "commands": 2,
+      "peak_mm": 0.000014812449295642767,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_intercom_volume_knob": {
+      "commands": 5,
+      "peak_mm": 0.000014812449295642767,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_lighting_beacon_sw": {
+      "commands": 2,
+      "peak_mm": 0.000003990012096877171,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "rear_lighting_console_knob": {
+      "commands": 5,
+      "peak_mm": 0.000006374868986081337,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "rear_lighting_eng_instr_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005876186166988714,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "rear_lighting_flood_knob": {
+      "commands": 5,
+      "peak_mm": 0.00000487207987045953,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "rear_lighting_flt_instr_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005395314135984237,
+      "peak_basis": 4.847126006957136e-7
+    },
+    "rear_lighting_formation_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000071338884577692655,
+      "peak_basis": 4.69811439501866e-7
+    },
+    "rear_lighting_interior_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000033881997560453256,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "rear_lighting_nav_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004890480578520448,
+      "peak_basis": 4.69811439501866e-7
+    },
+    "rear_lighting_warning_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000059840028189427575,
+      "peak_basis": 4.945373535125697e-7
+    },
+    "rear_manual_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000005637490168648075,
+      "peak_basis": 0
+    },
+    "rear_master_caution_btn": {
+      "commands": 5,
+      "peak_mm": 0.000025336494393550563,
+      "peak_basis": 0
+    },
+    "rear_microphone_button": {
+      "commands": 5,
+      "peak_mm": 0.000019347673929700497,
+      "peak_basis": 0
+    },
+    "rear_missile_select_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000041380308662797275,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "rear_missile_uncage_switch": {
+      "commands": 5,
+      "peak_mm": 0.00001648385651402966,
+      "peak_basis": 0
+    },
+    "rear_mode_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003073515844425748,
+      "peak_basis": 0
+    },
+    "rear_nav_mode_knob": {
+      "commands": 2,
+      "peak_mm": 0.000004372193754455711,
+      "peak_basis": 4.6328353880964457e-7
+    },
+    "rear_nosewheel_steering": {
+      "commands": 5,
+      "peak_mm": 0.00004852991357399389,
+      "peak_basis": 0
+    },
+    "rear_oxygen_diluter_lever": {
+      "commands": 2,
+      "peak_mm": 0.00000649186161586252,
+      "peak_basis": 4.327163696249414e-7
+    },
+    "rear_oxygen_emergency_lever": {
+      "commands": 3,
+      "peak_mm": 0.000004915924513402538,
+      "peak_basis": 4.804658889634439e-7
+    },
+    "rear_oxygen_flow_indicator": {
+      "commands": 2,
+      "peak_mm": 0.000004321399523845407,
+      "peak_basis": 3.117475509684109e-7
+    },
+    "rear_oxygen_supply_lever": {
+      "commands": 2,
+      "peak_mm": 0.00000649186161586252,
+      "peak_basis": 4.327163696249414e-7
+    },
+    "rear_pitch_damper_cutoff": {
+      "commands": 5,
+      "peak_mm": 0.000005132085888786369,
+      "peak_basis": 4.895973205742976e-7
+    },
+    "rear_radar_acq_btn": {
+      "commands": 5,
+      "peak_mm": 0.000012487540898255362,
+      "peak_basis": 0
+    },
+    "rear_radar_bright_knob": {
+      "commands": 5,
+      "peak_mm": 0.000007088939051047913,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_radar_cursor_knob": {
+      "commands": 5,
+      "peak_mm": 0.00000584308806254178,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_radar_elev_wheel": {
+      "commands": 5,
+      "peak_mm": 0.0000042525747452129576,
+      "peak_basis": 2.309150696211404e-7
+    },
+    "rear_radar_ex_g_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000003923880244854152,
+      "peak_basis": 0
+    },
+    "rear_radar_fail_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000037610367296022305,
+      "peak_basis": 0
+    },
+    "rear_radar_in_range_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000005067402605308834,
+      "peak_basis": 0
+    },
+    "rear_radar_lock_on_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000037643806902238225,
+      "peak_basis": 0
+    },
+    "rear_radar_mode_knob": {
+      "commands": 4,
+      "peak_mm": 0.000003898882169161467,
+      "peak_basis": 4.3788528447663566e-7
+    },
+    "rear_radar_pers_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005124135615455745,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_radar_pitch_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005235535512290017,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_radar_range_knob": {
+      "commands": 4,
+      "peak_mm": 0.000004954321008661658,
+      "peak_basis": 4.3788528447663566e-7
+    },
+    "rear_radar_recon_override_guard": {
+      "commands": 5,
+      "peak_mm": 0.000004266115871362373,
+      "peak_basis": 4.893913269077288e-7
+    },
+    "rear_radar_recon_override_sw": {
+      "commands": 2,
+      "peak_mm": 0.000002594423770726022,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "rear_radar_scale_10_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000045494230012239495,
+      "peak_basis": 0
+    },
+    "rear_radar_scale_20_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000006227987938181369,
+      "peak_basis": 0
+    },
+    "rear_radar_scale_40_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000004339309761622321,
+      "peak_basis": 0
+    },
+    "rear_radar_scale_5_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000042101851141749055,
+      "peak_basis": 0
+    },
+    "rear_radar_scale_knob": {
+      "commands": 5,
+      "peak_mm": 0.00000428523731474835,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_radar_search": {
+      "commands": 3,
+      "peak_mm": 0.000006879368919879907,
+      "peak_basis": 6.235122684827843e-8
+    },
+    "rear_radar_tdc_slew_az": {
+      "commands": 5,
+      "peak_mm": 0.000003440335216218026,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "rear_radar_tdc_slew_cap": {
+      "commands": 5,
+      "peak_mm": 0.000003584719381490707,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "rear_radar_video_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000035955104812451876,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_rudder_pedal_adjust": {
+      "commands": 5,
+      "peak_mm": 0.00002754598769621169,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_rudder_pedal_l": {
+      "commands": 5,
+      "peak_mm": 0.000005742372991079685,
+      "peak_basis": 3.5842704770860934e-7
+    },
+    "rear_rudder_pedal_r": {
+      "commands": 5,
+      "peak_mm": 0.000005742372991079685,
+      "peak_basis": 3.5842704770860934e-7
+    },
+    "rear_seat_adjust": {
+      "commands": 3,
+      "peak_mm": 0.000003829108879850008,
+      "peak_basis": 3.0972671510864913e-7
+    },
+    "rear_shoulder_harness_lock": {
+      "commands": 2,
+      "peak_mm": 0.0000030815392075398227,
+      "peak_basis": 4.2970657343488483e-7
+    },
+    "rear_sight_cage_button": {
+      "commands": 5,
+      "peak_mm": 0.0000597889306171756,
+      "peak_basis": 0
+    },
+    "rear_speed_brake_switch": {
+      "commands": 3,
+      "peak_mm": 0.000004458725429280865,
+      "peak_basis": 4.643769264262021e-7
+    },
+    "rear_stby_adi_cage_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000035683503093930077,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_stby_adi_pull_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002354430674884723,
+      "peak_basis": 0
+    },
+    "rear_stick_pitch_roll": {
+      "commands": 5,
+      "peak_mm": 0.000003410212895388495,
+      "peak_basis": 2.485356330877986e-7
+    },
+    "rear_stick_roll": {
+      "commands": 5,
+      "peak_mm": 0.000003410212895388495,
+      "peak_basis": 4.643769264262021e-7
+    },
+    "rear_stick_trigger": {
+      "commands": 3,
+      "peak_mm": 0.000033299042663343243,
+      "peak_basis": 4.706206321730688e-7
+    },
+    "rear_tacan_band_sw": {
+      "commands": 2,
+      "peak_mm": 0.000014805171676082717,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_tacan_channel_tens": {
+      "commands": 13,
+      "peak_mm": 0.000004213481878702189,
+      "peak_basis": 5.245208740123353e-7
+    },
+    "rear_tacan_channel_units": {
+      "commands": 10,
+      "peak_mm": 0.0000038155265997178034,
+      "peak_basis": 5.245208740123353e-7
+    },
+    "rear_tacan_mode_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000028013593614359105,
+      "peak_basis": 3.882408141642202e-7
+    },
+    "rear_tacan_test_btn": {
+      "commands": 5,
+      "peak_mm": 0.00003227733343805751,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_tacan_test_lamp": {
+      "commands": 2,
+      "peak_mm": 0.000006217248795222718,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_tacan_volume_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000030154928222945555,
+      "peak_basis": 4.780616760236001e-7
+    },
+    "rear_throttle_l": {
+      "commands": 5,
+      "peak_mm": 0.000010038735394681507,
+      "peak_basis": 3.985977172771271e-7
+    },
+    "rear_throttle_r": {
+      "commands": 5,
+      "peak_mm": 0.000010080435044273789,
+      "peak_basis": 3.985977172771271e-7
+    },
+    "rear_toe_brake_l": {
+      "commands": 5,
+      "peak_mm": 0.000005834154529470262,
+      "peak_basis": 4.935026168828571e-7
+    },
+    "rear_toe_brake_r": {
+      "commands": 5,
+      "peak_mm": 0.000005834154529470262,
+      "peak_basis": 4.935026168828571e-7
+    },
+    "rear_trim_pitch": {
+      "commands": 5,
+      "peak_mm": 0.00003830148929116439,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "rear_trim_roll": {
+      "commands": 5,
+      "peak_mm": 0.00003830148929116439,
+      "peak_basis": 4.587819576254426e-7
+    },
+    "rear_uhf_channel_knob": {
+      "commands": 20,
+      "peak_mm": 0.0000047351341395400666,
+      "peak_basis": 5.629577636834249e-7
+    },
+    "rear_uhf_freq_mode_knob": {
+      "commands": 3,
+      "peak_mm": 0.000005894205139294511,
+      "peak_basis": 4.6039104462103353e-7
+    },
+    "rear_uhf_function_knob": {
+      "commands": 4,
+      "peak_mm": 0.000004070630523556217,
+      "peak_basis": 4.4548988342718587e-7
+    },
+    "rear_uhf_preset_chart_guard": {
+      "commands": 5,
+      "peak_mm": 0.0000033717124741825436,
+      "peak_basis": 3.968429564960019e-7
+    },
+    "rear_uhf_preset_set_btn": {
+      "commands": 5,
+      "peak_mm": 0.000028702383392278964,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_uhf_squelch_sw": {
+      "commands": 2,
+      "peak_mm": 0.000003696635723205929,
+      "peak_basis": 3.4737777709903384e-7
+    },
+    "rear_uhf_tone_btn": {
+      "commands": 5,
+      "peak_mm": 0.000027637827496739415,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rear_uhf_tuning_1_knob": {
+      "commands": 2,
+      "peak_mm": 0.000005561013850971896,
+      "peak_basis": 4.938125610642885e-7
+    },
+    "rear_uhf_tuning_2_knob": {
+      "commands": 10,
+      "peak_mm": 0.000005044131232800124,
+      "peak_basis": 5.245208740123353e-7
+    },
+    "rear_uhf_tuning_3_knob": {
+      "commands": 10,
+      "peak_mm": 0.000005007794963929155,
+      "peak_basis": 5.199069976757897e-7
+    },
+    "rear_uhf_tuning_4_knob": {
+      "commands": 10,
+      "peak_mm": 0.000005079990435516352,
+      "peak_basis": 5.199069976757897e-7
+    },
+    "rear_uhf_tuning_5_knob": {
+      "commands": 4,
+      "peak_mm": 0.000005910358370955935,
+      "peak_basis": 4.938125610642885e-7
+    },
+    "rear_uhf_volume_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004235517203131491,
+      "peak_basis": 4.798855185502576e-7
+    },
+    "rear_utility_light_btn": {
+      "commands": 5,
+      "peak_mm": 0.000045615698487310894,
+      "peak_basis": 0
+    },
+    "rear_utility_light_intensity": {
+      "commands": 5,
+      "peak_mm": 0.0000025896635959829205,
+      "peak_basis": 4.503479004158706e-7
+    },
+    "rear_utility_light_lens": {
+      "commands": 4,
+      "peak_mm": 0.0000044302594848362025,
+      "peak_basis": 1.570797936167878e-10
+    },
+    "rear_utility_light_tilt": {
+      "commands": 5,
+      "peak_mm": 0.000005429140766935231,
+      "peak_basis": 3.2119750981163264e-7
+    },
+    "rear_video_trim": {
+      "commands": 5,
+      "peak_mm": 0.0000017968562566796468,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rear_weapon_release": {
+      "commands": 5,
+      "peak_mm": 0.0000247237728528973,
+      "peak_basis": 0
+    },
+    "rudder_pedal_adjust": {
+      "commands": 5,
+      "peak_mm": 0.00003227978996888462,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "rudder_trim_knob": {
+      "commands": 11,
+      "peak_mm": 0.0000030306623190152532,
+      "peak_basis": 3.882408141642202e-7
+    },
+    "rwr_audio_knob": {
+      "commands": 5,
+      "peak_mm": 0.000006179992813825488,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rwr_dim_knob": {
+      "commands": 5,
+      "peak_mm": 0.000005202249883747337,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rwr_handoff_btn": {
+      "commands": 5,
+      "peak_mm": 0.000025745977869323044,
+      "peak_basis": 0
+    },
+    "rwr_int_knob": {
+      "commands": 5,
+      "peak_mm": 0.000003919488804703161,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "rwr_launch_btn": {
+      "commands": 5,
+      "peak_mm": 0.000025441647699423205,
+      "peak_basis": 0
+    },
+    "rwr_low_alt_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002579802901543376,
+      "peak_basis": 0
+    },
+    "rwr_mode_btn": {
+      "commands": 5,
+      "peak_mm": 0.000025456657541717433,
+      "peak_basis": 0
+    },
+    "rwr_pwr_btn": {
+      "commands": 5,
+      "peak_mm": 0.000025778190773538913,
+      "peak_basis": 0
+    },
+    "rwr_search_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002546826901917253,
+      "peak_basis": 0
+    },
+    "rwr_sep_btn": {
+      "commands": 5,
+      "peak_mm": 0.000025421531349180583,
+      "peak_basis": 0
+    },
+    "rwr_sys_test_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002544817371264092,
+      "peak_basis": 0
+    },
+    "rwr_t_btn": {
+      "commands": 5,
+      "peak_mm": 0.000025436553061924168,
+      "peak_basis": 0
+    },
+    "rwr_unknown_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002572609948910788,
+      "peak_basis": 0
+    },
+    "select_jett_btn": {
+      "commands": 5,
+      "peak_mm": 0.000026418895126993236,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "select_jett_pull_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002937192163353499,
+      "peak_basis": 1.3435885648505064e-7
+    },
+    "select_jett_sw": {
+      "commands": 3,
+      "peak_mm": 0.0000027579217411690948,
+      "peak_basis": 3.9913368227173507e-7
+    },
+    "sight_cage_button": {
+      "commands": 5,
+      "peak_mm": 0.000017678648070801134,
+      "peak_basis": 0
+    },
+    "sight_camera_f_stop": {
+      "commands": 4,
+      "peak_mm": 0.000005058131025349091,
+      "peak_basis": 4.643769264262021e-7
+    },
+    "sight_camera_fps": {
+      "commands": 2,
+      "peak_mm": 0.000005165316351751009,
+      "peak_basis": 3.5842704770860934e-7
+    },
+    "sight_camera_load_lock": {
+      "commands": 5,
+      "peak_mm": 0.000005502461118823741,
+      "peak_basis": 0
+    },
+    "sight_camera_overrun": {
+      "commands": 4,
+      "peak_mm": 0.000002451798885158513,
+      "peak_basis": 2.220446049250313e-16
+    },
+    "sight_camera_test": {
+      "commands": 5,
+      "peak_mm": 0.000008325373434897731,
+      "peak_basis": 0
+    },
+    "sight_mode_selector": {
+      "commands": 5,
+      "peak_mm": 0.0000053283187796161,
+      "peak_basis": 3.882408141642202e-7
+    },
+    "sight_panel_light_btn": {
+      "commands": 5,
+      "peak_mm": 0.000024743402711473252,
+      "peak_basis": 0
+    },
+    "sight_reticle_depr_knob": {
+      "commands": 5,
+      "peak_mm": 0.000003571309792230565,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "sight_reticle_int_knob": {
+      "commands": 5,
+      "peak_mm": 0.0000036053882716688055,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "speed_brake_switch": {
+      "commands": 3,
+      "peak_mm": 0.000003969931284540951,
+      "peak_basis": 4.643769264262021e-7
+    },
+    "stby_adi_cage_knob": {
+      "commands": 5,
+      "peak_mm": 0.00000707122186587871,
+      "peak_basis": 4.957962036478136e-7
+    },
+    "stby_adi_pull_btn": {
+      "commands": 5,
+      "peak_mm": 0.00002465338104092542,
+      "peak_basis": 0
+    },
+    "tacan_band_sw": {
+      "commands": 2,
+      "peak_mm": 0.00002022776093477643,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "tacan_channel_tens": {
+      "commands": 13,
+      "peak_mm": 0.000004166638218960848,
+      "peak_basis": 5.245208740123353e-7
+    },
+    "tacan_channel_units": {
+      "commands": 10,
+      "peak_mm": 0.000003763733218322947,
+      "peak_basis": 5.245208740123353e-7
+    },
+    "tacan_mode_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004420627301606798,
+      "peak_basis": 3.882408141642202e-7
+    },
+    "tacan_test_btn": {
+      "commands": 5,
+      "peak_mm": 0.00004078437813990603,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "tacan_test_lamp": {
+      "commands": 2,
+      "peak_mm": 0.0000042319848403441795,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "tacan_volume_knob": {
+      "commands": 5,
+      "peak_mm": 0.00000602156284942831,
+      "peak_basis": 4.780616760236001e-7
+    },
+    "tandem_canopy": {
+      "commands": 5,
+      "peak_mm": 0.00016514932265345266,
+      "peak_basis": 5.496444701602599e-7
+    },
+    "transfer_comm_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000022830265560682816,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "transfer_nav_sw": {
+      "commands": 2,
+      "peak_mm": 0.000005269558119474225,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "transfer_radar_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000037968830036950556,
+      "peak_basis": 4.79636192318722e-7
+    },
+    "uhf_channel_knob": {
+      "commands": 20,
+      "peak_mm": 0.000004936557794943055,
+      "peak_basis": 5.629577636834249e-7
+    },
+    "uhf_freq_mode_knob": {
+      "commands": 3,
+      "peak_mm": 0.000003902697121496217,
+      "peak_basis": 4.6039104462103353e-7
+    },
+    "uhf_function_knob": {
+      "commands": 4,
+      "peak_mm": 0.000005410290714339581,
+      "peak_basis": 4.4548988342718587e-7
+    },
+    "uhf_preset_chart_guard": {
+      "commands": 5,
+      "peak_mm": 0.000004060733822107004,
+      "peak_basis": 3.968429564960019e-7
+    },
+    "uhf_preset_set_btn": {
+      "commands": 5,
+      "peak_mm": 0.000029893302765775744,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "uhf_squelch_sw": {
+      "commands": 2,
+      "peak_mm": 0.000005324976656187253,
+      "peak_basis": 3.4737777709903384e-7
+    },
+    "uhf_tone_btn": {
+      "commands": 5,
+      "peak_mm": 0.0000315659331558379,
+      "peak_basis": 3.3235168461764886e-7
+    },
+    "uhf_tuning_1_knob": {
+      "commands": 2,
+      "peak_mm": 0.0000027358808199155998,
+      "peak_basis": 4.938125610642885e-7
+    },
+    "uhf_tuning_2_knob": {
+      "commands": 10,
+      "peak_mm": 0.0000014154252731212942,
+      "peak_basis": 5.245208740123353e-7
+    },
+    "uhf_tuning_3_knob": {
+      "commands": 10,
+      "peak_mm": 0.0000012799137513266214,
+      "peak_basis": 5.199069976757897e-7
+    },
+    "uhf_tuning_4_knob": {
+      "commands": 10,
+      "peak_mm": 0.0000015383340453290377,
+      "peak_basis": 5.199069976757897e-7
+    },
+    "uhf_tuning_5_knob": {
+      "commands": 4,
+      "peak_mm": 0.0000033900597167615914,
+      "peak_basis": 4.938125610642885e-7
+    },
+    "uhf_volume_knob": {
+      "commands": 5,
+      "peak_mm": 0.000004628191060926285,
+      "peak_basis": 4.798855185502576e-7
+    },
+    "utility_light_btn": {
+      "commands": 5,
+      "peak_mm": 0.000013085027535867496,
+      "peak_basis": 0
+    },
+    "utility_light_intensity": {
+      "commands": 5,
+      "peak_mm": 0.0000032158024714976763,
+      "peak_basis": 4.503479004158706e-7
+    },
+    "utility_light_lens": {
+      "commands": 4,
+      "peak_mm": 0.000004634180836911743,
+      "peak_basis": 1.570797936167878e-10
+    },
+    "utility_light_tilt": {
+      "commands": 5,
+      "peak_mm": 0.000005618303915405504,
+      "peak_basis": 3.2119750981163264e-7
+    },
+    "yaw_damper_sw": {
+      "commands": 2,
+      "peak_mm": 0.0000046069966934299995,
+      "peak_basis": 3.0972671510864913e-7
+    }
+  }
+}

@@ -1,0 +1,1394 @@
+{
+  "sha256": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "triangles": 399977,
+  "controls": {
+    "cabin_press_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "cabin_press_ram_dump_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.20861506462097168,
+      "max_gap_mm": 0.32945382595062256
+    },
+    "cabin_press_ram_dump_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "rear_comm_nav_override_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "rear_comm_nav_override_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.20862621068954468,
+      "max_gap_mm": 0.3294925093650818
+    },
+    "rear_comm_nav_override_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "flare_jettison_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "flare_jettison_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.20861822366714478,
+      "max_gap_mm": 0.3294541835784912
+    },
+    "flare_jettison_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "fuel_shutoff_l_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "fuel_shutoff_l_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.20860737562179565,
+      "max_gap_mm": 0.3294503688812256
+    },
+    "fuel_shutoff_l_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "rear_fuel_shutoff_l_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "rear_fuel_shutoff_l_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.2085391879081726,
+      "max_gap_mm": 0.32947051525115967
+    },
+    "rear_fuel_shutoff_l_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "fuel_shutoff_r_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "fuel_shutoff_r_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.20860737562179565,
+      "max_gap_mm": 0.3294503688812256
+    },
+    "fuel_shutoff_r_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "rear_fuel_shutoff_r_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "rear_fuel_shutoff_r_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.2085391879081726,
+      "max_gap_mm": 0.3294704556465149
+    },
+    "rear_fuel_shutoff_r_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "master_arm_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "master_arm_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.20861512422561646,
+      "max_gap_mm": 0.3294790983200073
+    },
+    "master_arm_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "rear_radar_recon_override_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "rear_radar_recon_override_sw",
+      "combinations": 3710,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.20862627029418945,
+      "max_gap_mm": 0.329492449760437
+    },
+    "rear_radar_recon_override_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 35,
+      "fixed_hits": 0
+    },
+    "rear_uhf_preset_chart_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "rear_uhf_preset_set_btn",
+      "combinations": 2014,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.10925185680389404,
+      "max_gap_mm": 0.21168553829193115
+    },
+    "rear_uhf_preset_set_btn": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        -1.8,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_poses": 19,
+      "fixed_hits": 0
+    },
+    "uhf_preset_chart_guard": {
+      "positions": 106,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -105.0
+      ],
+      "operator": "uhf_preset_set_btn",
+      "combinations": 2014,
+      "fixed_poses": 106,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.10925674438476562,
+      "max_gap_mm": 0.21167469024658203
+    },
+    "uhf_preset_set_btn": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        -1.8,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_poses": 19,
+      "fixed_hits": 0
+    },
+    "fuel_auto_balance_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        -17.0,
+        17.0
+      ],
+      "fixed_poses": 910,
+      "fixed_hits": 0,
+      "combinations": 910
+    },
+    "fuel_auto_balance_pull_btn": {
+      "positions": 26,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_poses": 26,
+      "fixed_hits": 0
+    },
+    "select_jett_sw": {
+      "positions": 35,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        17.0,
+        -17.0
+      ],
+      "fixed_poses": 910,
+      "fixed_hits": 0,
+      "combinations": 910
+    },
+    "select_jett_pull_btn": {
+      "positions": 26,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_poses": 26,
+      "fixed_hits": 0
+    },
+    "arresting_hook_btn": {
+      "positions": 41,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        0.0,
+        -4.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_poses": 41,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.4881138801574707,
+      "max_gap_mm": 0.4899311065673828
+    },
+    "front_throttle_l": {
+      "positions": 59,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        29.0,
+        -29.0
+      ],
+      "min_gap_mm": 0.3083462715148926,
+      "max_gap_mm": 0.6165060997009277,
+      "radial_samples": 11328,
+      "sibling_pairs": 399
+    },
+    "missile_uncage_switch": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        1.8,
+        0.0,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_gap_mm": 0.31392478942871094,
+      "max_gap_mm": 0.3812737464904785,
+      "parent": "front_throttle_l",
+      "combinations": 1121
+    },
+    "front_finger_lift_l": {
+      "positions": 21,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        20.0
+      ],
+      "min_gap_mm": 0.2688295841217041,
+      "max_gap_mm": 0.4633355140686035,
+      "radial_samples": 4032,
+      "parent": "front_throttle_l",
+      "combinations": 1239
+    },
+    "front_throttle_r": {
+      "positions": 59,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        29.0,
+        -29.0
+      ],
+      "min_gap_mm": 0.3083457946777344,
+      "max_gap_mm": 0.6165063381195068,
+      "radial_samples": 11328,
+      "sibling_pairs": 6805
+    },
+    "microphone_button": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -1.8,
+        0.0,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_gap_mm": 0.25954198837280273,
+      "max_gap_mm": 0.4855775833129883,
+      "parent": "front_throttle_r",
+      "combinations": 1121
+    },
+    "speed_brake_switch": {
+      "positions": 25,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "y",
+      "angle_deg": [
+        -6.0,
+        6.0
+      ],
+      "min_gap_mm": 0.40999555587768555,
+      "max_gap_mm": 0.410003662109375,
+      "side_probes": 100,
+      "floor_probes": 25,
+      "floor_mm": [
+        1.790008783340454,
+        1.8839125633239746
+      ],
+      "retention_mm": 1.9260962200164795,
+      "parent": "front_throttle_r",
+      "combinations": 1475
+    },
+    "flap_thumb_switch": {
+      "positions": 25,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -0.0,
+        -2.408661240373987,
+        -8.4
+      ],
+      "start_mm": [
+        0.0,
+        1.2043306201869934,
+        4.2
+      ],
+      "min_gap_mm": 0.15998125076293945,
+      "max_gap_mm": 0.19002342224121094,
+      "side_probes": 200,
+      "floor_probes": 50,
+      "floor_mm": [
+        0.08001697063446045,
+        0.08001714944839478
+      ],
+      "retention_mm": 0.5800008339607539,
+      "parent": "front_throttle_r",
+      "combinations": 1475
+    },
+    "sight_cage_button": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        0.0,
+        1.8
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_gap_mm": 0.3600149154663086,
+      "max_gap_mm": 0.3600165843963623,
+      "side_probes": 152,
+      "floor_probes": 38,
+      "floor_mm": [
+        0.2763674259185791,
+        2.076355457305908
+      ],
+      "retention_mm": 4.410000000656874,
+      "parent": "front_throttle_r",
+      "combinations": 1121
+    },
+    "chaff_flare_release_button": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -1.8,
+        0.0,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bore_sides": 22,
+      "lower_bound_mm": 0.2715998329801561,
+      "stop_gap_mm": 0.30999998893291414,
+      "min_gap_mm": 0.2790231704711914,
+      "max_gap_mm": 0.45381927490234375,
+      "parent": "front_throttle_r",
+      "combinations": 1121
+    },
+    "front_finger_lift_r": {
+      "positions": 21,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        20.0
+      ],
+      "min_gap_mm": 0.2688298225402832,
+      "max_gap_mm": 0.4633355140686035,
+      "radial_samples": 4032,
+      "parent": "front_throttle_r",
+      "combinations": 1239
+    },
+    "front_rudder_pedal_l": {
+      "positions": 33,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        16.0,
+        -16.0
+      ],
+      "radial_samples": 6336,
+      "min_gap_mm": 0.3031482696533203,
+      "max_gap_mm": 0.5517301559448242,
+      "combinations": 462,
+      "advance_mm": 21.499716250974416,
+      "min_land_mm": 9.099999999999994
+    },
+    "front_toe_brake_l": {
+      "positions": 14,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -13.0
+      ],
+      "radial_samples": 2688,
+      "min_gap_mm": 0.4491090774536133,
+      "max_gap_mm": 0.6200246810913086,
+      "combinations": 462,
+      "advance_mm": 32.78015733859672,
+      "end_play_mm": 0.550001859664917,
+      "min_land_mm": 148.0
+    },
+    "front_rudder_pedal_r": {
+      "positions": 33,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        16.0,
+        -16.0
+      ],
+      "radial_samples": 6336,
+      "min_gap_mm": 0.3031482696533203,
+      "max_gap_mm": 0.5517301559448242,
+      "combinations": 462,
+      "advance_mm": 21.499716250974416,
+      "min_land_mm": 9.100000000000023
+    },
+    "front_toe_brake_r": {
+      "positions": 14,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -13.0
+      ],
+      "radial_samples": 2688,
+      "min_gap_mm": 0.4491090774536133,
+      "max_gap_mm": 0.6200242042541504,
+      "combinations": 462,
+      "advance_mm": 32.78015733859672,
+      "end_play_mm": 0.550001859664917,
+      "min_land_mm": 148.0
+    },
+    "front_stick_pitch_roll": {
+      "positions": 23,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        -11.0,
+        11.0
+      ],
+      "combinations": 575,
+      "seal_mm": 17.600002270622294,
+      "min_seated_contacts": 85,
+      "seal_contacts": 57654
+    },
+    "front_stick_roll": {
+      "positions": 25,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "z",
+      "angle_deg": [
+        12.0,
+        -12.0
+      ],
+      "combinations": 575,
+      "seal_mm": 17.600002270622294,
+      "min_seated_contacts": 85,
+      "seal_contacts": 57654
+    },
+    "front_trim_pitch": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        -7.0,
+        7.0
+      ],
+      "contact_points": 37128,
+      "min_seated_points": 128,
+      "local_poses": 289,
+      "reach_mm": 6.854471475318968,
+      "combinations": 166175
+    },
+    "front_trim_roll": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "z",
+      "angle_deg": [
+        7.0,
+        -7.0
+      ],
+      "contact_points": 37128,
+      "min_seated_points": 128,
+      "local_poses": 289,
+      "reach_mm": 6.854471475318968,
+      "combinations": 166175
+    },
+    "front_stick_trigger": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -8.0
+      ],
+      "contact_points": 1156,
+      "min_seated_points": 68,
+      "local_poses": 17,
+      "reach_mm": 5.219437741864159,
+      "combinations": 9775
+    },
+    "front_radar_search": {
+      "positions": 27,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        -13.0,
+        13.0
+      ],
+      "contact_points": 1344,
+      "min_seated_points": 48,
+      "local_poses": 27,
+      "reach_mm": 1.3582748795423238,
+      "combinations": 15525
+    },
+    "front_pitch_damper_cutoff": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        6.0
+      ],
+      "contact_points": 1768,
+      "min_seated_points": 104,
+      "local_poses": 17,
+      "reach_mm": 4.642473132829633,
+      "combinations": 9775
+    },
+    "front_weapon_release": {
+      "positions": 27,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        -2.6,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_points": 5304,
+      "min_seated_points": 192,
+      "local_poses": 27,
+      "reach_mm": 5.574818538388879,
+      "combinations": 15525
+    },
+    "front_nosewheel_steering": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -0.8101215273443363,
+        0.075011252531883,
+        1.2601890425356341
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_points": 3296,
+      "min_seated_points": 192,
+      "local_poses": 17,
+      "reach_mm": 4.352626484937157,
+      "combinations": 9775
+    },
+    "utility_light_tilt": {
+      "positions": 47,
+      "measured": 0,
+      "min_gap_mm": 0.40266895294189453,
+      "max_gap_mm": 0.6380457878112793,
+      "radial_samples": 6768
+    },
+    "utility_light_intensity": {
+      "positions": 251,
+      "measured": 0,
+      "min_gap_mm": 0.34938740730285645,
+      "max_gap_mm": 0.6690249443054199,
+      "radial_samples": 36144,
+      "clear_full_envelope_at_angles": 47
+    },
+    "utility_light_lens": {
+      "positions": 271,
+      "measured": 0,
+      "min_gap_mm": 0.5324115753173828,
+      "max_gap_mm": 0.7470502853393555,
+      "radial_samples": 39024,
+      "clear_full_envelope_at_angles": 47
+    },
+    "utility_light_btn": {
+      "positions": 21,
+      "measured": 0,
+      "min_gap_mm": 0.44146728515625,
+      "max_gap_mm": 0.44671010971069336,
+      "radial_samples": 3024,
+      "min_dimmer_gap_mm": 0.41506267594137825,
+      "clear_full_envelope_at_angles": 47
+    },
+    "canopy_breaker_pin": {
+      "positions": 121,
+      "measured": 0,
+      "min_gap_mm": 0.6127581596374512,
+      "max_gap_mm": 0.6528282165527344,
+      "radial_samples": 17424,
+      "butt_engagement_mm": 2.5999996811151505,
+      "lid_pairs": 5082
+    },
+    "rear_arresting_hook_btn": {
+      "positions": 41,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        0.0,
+        -4.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_poses": 41,
+      "fixed_hits": 0,
+      "min_gap_mm": 0.48812246322631836,
+      "max_gap_mm": 0.48991870880126953
+    },
+    "rear_throttle_l": {
+      "positions": 59,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        29.0,
+        -29.0
+      ],
+      "min_gap_mm": 0.3083202838897705,
+      "max_gap_mm": 0.6165375709533691,
+      "radial_samples": 11328,
+      "sibling_pairs": 0
+    },
+    "rear_missile_uncage_switch": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        1.8,
+        0.0,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_gap_mm": 0.3139381408691406,
+      "max_gap_mm": 0.3812737464904785,
+      "parent": "rear_throttle_l",
+      "combinations": 1121
+    },
+    "rear_throttle_r": {
+      "positions": 59,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        29.0,
+        -29.0
+      ],
+      "min_gap_mm": 0.3083207607269287,
+      "max_gap_mm": 0.6165378093719482,
+      "radial_samples": 11328,
+      "sibling_pairs": 4558
+    },
+    "rear_microphone_button": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -1.8,
+        0.0,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_gap_mm": 0.25951337814331055,
+      "max_gap_mm": 0.4856123924255371,
+      "parent": "rear_throttle_r",
+      "combinations": 1121
+    },
+    "rear_speed_brake_switch": {
+      "positions": 25,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "y",
+      "angle_deg": [
+        -6.0,
+        6.0
+      ],
+      "min_gap_mm": 0.4099998474121094,
+      "max_gap_mm": 0.4100046157836914,
+      "side_probes": 100,
+      "floor_probes": 25,
+      "floor_mm": [
+        1.790008783340454,
+        1.8839143514633179
+      ],
+      "retention_mm": 1.9260943126678467,
+      "parent": "rear_throttle_r",
+      "combinations": 1475
+    },
+    "rear_flap_thumb_switch": {
+      "positions": 25,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -0.0,
+        -2.408661240373987,
+        -8.4
+      ],
+      "start_mm": [
+        0.0,
+        1.2043306201869934,
+        4.2
+      ],
+      "min_gap_mm": 0.15997767448425293,
+      "max_gap_mm": 0.19003725051879883,
+      "side_probes": 200,
+      "floor_probes": 50,
+      "floor_mm": [
+        0.08001703023910522,
+        0.08001714944839478
+      ],
+      "retention_mm": 0.5800008339607401,
+      "parent": "rear_throttle_r",
+      "combinations": 1475
+    },
+    "rear_sight_cage_button": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        0.0,
+        1.8
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_gap_mm": 0.3600153923034668,
+      "max_gap_mm": 0.3600163459777832,
+      "side_probes": 152,
+      "floor_probes": 38,
+      "floor_mm": [
+        0.2763676643371582,
+        2.076355457305908
+      ],
+      "retention_mm": 4.410000000656874,
+      "parent": "rear_throttle_r",
+      "combinations": 1121
+    },
+    "rear_chaff_flare_release_button": {
+      "positions": 19,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -1.8,
+        0.0,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bore_sides": 22,
+      "lower_bound_mm": 0.2715998329801561,
+      "stop_gap_mm": 0.3099999889328551,
+      "min_gap_mm": 0.2790231704711914,
+      "max_gap_mm": 0.45381927490234375,
+      "parent": "rear_throttle_r",
+      "combinations": 1121
+    },
+    "rear_rudder_pedal_l": {
+      "positions": 33,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        16.0,
+        -16.0
+      ],
+      "radial_samples": 6336,
+      "min_gap_mm": 0.30315589904785156,
+      "max_gap_mm": 0.5516762733459473,
+      "combinations": 462,
+      "advance_mm": 21.499716250974416,
+      "min_land_mm": 9.099999999999994
+    },
+    "rear_toe_brake_l": {
+      "positions": 14,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -13.0
+      ],
+      "radial_samples": 2688,
+      "min_gap_mm": 0.4491090774536133,
+      "max_gap_mm": 0.6200237274169922,
+      "combinations": 462,
+      "advance_mm": 32.78015733859661,
+      "end_play_mm": 0.550001859664917,
+      "min_land_mm": 148.0
+    },
+    "rear_rudder_pedal_r": {
+      "positions": 33,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        16.0,
+        -16.0
+      ],
+      "radial_samples": 6336,
+      "min_gap_mm": 0.30315494537353516,
+      "max_gap_mm": 0.5516753196716309,
+      "combinations": 462,
+      "advance_mm": 21.499716250974416,
+      "min_land_mm": 9.100000000000023
+    },
+    "rear_toe_brake_r": {
+      "positions": 14,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -13.0
+      ],
+      "radial_samples": 2688,
+      "min_gap_mm": 0.4491090774536133,
+      "max_gap_mm": 0.620023250579834,
+      "combinations": 462,
+      "advance_mm": 32.78015733859661,
+      "end_play_mm": 0.550001859664917,
+      "min_land_mm": 148.0
+    },
+    "rear_stick_pitch_roll": {
+      "positions": 23,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        -11.0,
+        11.0
+      ],
+      "combinations": 575,
+      "seal_mm": 17.600002270622436,
+      "min_seated_contacts": 85,
+      "seal_contacts": 57654
+    },
+    "rear_stick_roll": {
+      "positions": 25,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "z",
+      "angle_deg": [
+        12.0,
+        -12.0
+      ],
+      "combinations": 575,
+      "seal_mm": 17.600002270622436,
+      "min_seated_contacts": 85,
+      "seal_contacts": 57654
+    },
+    "rear_trim_pitch": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        -7.0,
+        7.0
+      ],
+      "contact_points": 37128,
+      "min_seated_points": 128,
+      "local_poses": 289,
+      "reach_mm": 6.854471475318996,
+      "combinations": 166175
+    },
+    "rear_trim_roll": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "z",
+      "angle_deg": [
+        7.0,
+        -7.0
+      ],
+      "contact_points": 37128,
+      "min_seated_points": 128,
+      "local_poses": 289,
+      "reach_mm": 6.854471475318996,
+      "combinations": 166175
+    },
+    "rear_stick_trigger": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        -8.0
+      ],
+      "contact_points": 1156,
+      "min_seated_points": 68,
+      "local_poses": 17,
+      "reach_mm": 5.219437741864159,
+      "combinations": 9775
+    },
+    "rear_radar_search": {
+      "positions": 27,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        -13.0,
+        13.0
+      ],
+      "contact_points": 1344,
+      "min_seated_points": 48,
+      "local_poses": 27,
+      "reach_mm": 1.3582748795424244,
+      "combinations": 15525
+    },
+    "rear_pitch_damper_cutoff": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "axis": "x",
+      "angle_deg": [
+        0.0,
+        6.0
+      ],
+      "contact_points": 1768,
+      "min_seated_points": 104,
+      "local_poses": 17,
+      "reach_mm": 4.642473133116607,
+      "combinations": 9775
+    },
+    "rear_weapon_release": {
+      "positions": 27,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        0.0,
+        -2.6,
+        0.0
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_points": 5304,
+      "min_seated_points": 192,
+      "local_poses": 27,
+      "reach_mm": 5.574818538388879,
+      "combinations": 15525
+    },
+    "rear_nosewheel_steering": {
+      "positions": 17,
+      "measured": 0,
+      "max_error": 0.0,
+      "local_mm": [
+        -0.8101215273443363,
+        0.075011252531883,
+        1.2601890425356341
+      ],
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact_points": 3296,
+      "min_seated_points": 192,
+      "local_poses": 17,
+      "reach_mm": 4.352626484937147,
+      "combinations": 9775
+    },
+    "rear_utility_light_tilt": {
+      "positions": 47,
+      "measured": 0,
+      "min_gap_mm": 0.4026050567626953,
+      "max_gap_mm": 0.6380705833435059,
+      "radial_samples": 6768
+    },
+    "rear_utility_light_intensity": {
+      "positions": 251,
+      "measured": 0,
+      "min_gap_mm": 0.34938478469848633,
+      "max_gap_mm": 0.6690084934234619,
+      "radial_samples": 36144,
+      "clear_full_envelope_at_angles": 47
+    },
+    "rear_utility_light_lens": {
+      "positions": 271,
+      "measured": 0,
+      "min_gap_mm": 0.5324134826660156,
+      "max_gap_mm": 0.7470340728759766,
+      "radial_samples": 39024,
+      "clear_full_envelope_at_angles": 47
+    },
+    "rear_utility_light_btn": {
+      "positions": 21,
+      "measured": 0,
+      "min_gap_mm": 0.44146728515625,
+      "max_gap_mm": 0.44671010971069336,
+      "radial_samples": 3024,
+      "min_dimmer_gap_mm": 0.41506267594137825,
+      "clear_full_envelope_at_angles": 47
+    },
+    "rear_canopy_breaker_pin": {
+      "positions": 121,
+      "measured": 0,
+      "min_gap_mm": 0.6127731800079346,
+      "max_gap_mm": 0.6528334617614746,
+      "radial_samples": 17424,
+      "butt_engagement_mm": 2.5999996811151505,
+      "lid_pairs": 5082
+    },
+    "canopy_lever": {
+      "positions": 46,
+      "measured": 0,
+      "throw_aft_mm": 65.2413605789261,
+      "minimum_step_mm": 1.0225645320542185,
+      "min_gap_mm": 0.35872650146484375,
+      "max_gap_mm": 0.5533123016357422,
+      "radial_samples": 6624,
+      "correction_cards": 2,
+      "position_rays": 3724
+    },
+    "rear_canopy_lever": {
+      "positions": 46,
+      "measured": 0,
+      "throw_aft_mm": 55.28620184906208,
+      "minimum_step_mm": 0.8121958344020186,
+      "min_gap_mm": 0.35869503021240234,
+      "max_gap_mm": 0.553368091583252,
+      "radial_samples": 6624,
+      "correction_cards": 2,
+      "position_rays": 3724
+    }
+  },
+  "checks": {
+    "cabin_press_guard": {},
+    "rear_comm_nav_override_guard": {},
+    "flare_jettison_guard": {},
+    "fuel_shutoff_l_guard": {},
+    "rear_fuel_shutoff_l_guard": {},
+    "fuel_shutoff_r_guard": {},
+    "rear_fuel_shutoff_r_guard": {},
+    "master_arm_guard": {},
+    "rear_radar_recon_override_guard": {},
+    "rear_uhf_preset_chart_guard": {},
+    "uhf_preset_chart_guard": {},
+    "fuel_auto_balance_sw": {},
+    "select_jett_sw": {},
+    "front_hook": {},
+    "front_power": {
+      "left_right_min_axial_mm": 5.499976687133312
+    },
+    "front_pedals_l": {},
+    "front_pedals_r": {},
+    "front_stick": {},
+    "front_lamp": {},
+    "front_breaker_pin": {},
+    "rear_hook": {},
+    "rear_power": {
+      "left_right_min_axial_mm": 5.499976687133312
+    },
+    "rear_pedals_l": {},
+    "rear_pedals_r": {},
+    "rear_stick": {},
+    "rear_lamp": {},
+    "rear_breaker_pin": {},
+    "canopy": {
+      "angles_deg": [
+        0.0,
+        0.02,
+        0.1,
+        0.5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "links": [
+        "TandemCanopy_Clamshell",
+        "InstructorCanopy_Balance",
+        "InstructorCanopy_Frame",
+        "PilotCanopy_Balance",
+        "PilotCanopy_Frame",
+        "PilotCanopy_Stay"
+      ],
+      "closure_contacts": {
+        "PilotCanopy_Frame": 329,
+        "InstructorCanopy_Frame": 202
+      },
+      "handle_link_pairs": 23184,
+      "independent_lid_pairs": 1764
+    },
+    "front_canopy_handle": {},
+    "rear_canopy_handle": {}
+  },
+  "conflicts": {},
+  "method": "Sampled P11 GLB geometry in mm. No measured runtime transforms.",
+  "scope": "Surroundings at rest unless paired. P11 stick bearings and boot, closed canopy touch only."
+}

@@ -1,0 +1,10 @@
+{
+  "sha256": "21bfe38515801bd2f9f534c5fe9d17c7056b269a94443855c85e55f73be8fe2f",
+  "bytes": 29093162,
+  "format": "png",
+  "parity_frame": "ctrl_survey_monitor0",
+  "source_png_sha256": "1f7f45320aea1ef213cc4cbd3113ca47de24584d5e8307043c9978234c5fd5c8",
+  "parity_sha256": "e7f4f111dab5ebd9df7ba54f4fb83fa84586adbd802054a81348e7fc8e79d98e",
+  "builder": "ce3628ac08b9c99dee4f2093b7b27d908fa3d73588ed164d31aaf2e18f62f2f8",
+  "rig": "9439002071743b6ac350f24b1230fce2958c74bf01a86292548162f0be8cdd51"
+}

@@ -1,0 +1,75 @@
+{
+  "candidate": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "checks": {
+    "cabin_air_azimuth": {
+      "positions": 181,
+      "measured": 0,
+      "min_play_mm": 0.41102349758148193,
+      "capture_mm": 0.2642854725860886,
+      "free_envelope_mm": 3.2521288760914686,
+      "release_poses": 37,
+      "collet_rays": 3552,
+      "min_collet_gap_mm": 0.3160631060600281,
+      "full_extension_seated_mm": 5.75
+    },
+    "cabin_air_tilt": {
+      "positions": 41,
+      "measured": 0,
+      "min_clearance_mm": 0.34535774761079097,
+      "capture_mm": 0.48022672749053896
+    },
+    "cabin_air_flow": {
+      "positions": 91,
+      "measured": 0,
+      "min_play_mm": 0.5870578289031982,
+      "rim_clearance_mm": 1.0519868968317176,
+      "closed": 0,
+      "open": 720,
+      "cross_section_rays": 131040,
+      "shutter_gap_mm": 0.5700290883773249
+    },
+    "canopy_air_vane": {
+      "positions": 181,
+      "measured": 0,
+      "min_gap_mm": 0.7446296215057373,
+      "max_gap_mm": 0.9448431730270386,
+      "seat": "PilotCanopy_Frame",
+      "capture_mm": 0.3467029220614002
+    },
+    "rear_cabin_air_azimuth": {
+      "positions": 181,
+      "measured": 0,
+      "min_play_mm": 0.41103947162628174,
+      "capture_mm": 0.26425996179813893,
+      "free_envelope_mm": 3.252142017961475,
+      "release_poses": 37,
+      "collet_rays": 3552,
+      "min_collet_gap_mm": 0.3160649538040161,
+      "full_extension_seated_mm": 5.75
+    },
+    "rear_cabin_air_tilt": {
+      "positions": 41,
+      "measured": 0,
+      "min_clearance_mm": 0.34535011821629524,
+      "capture_mm": 0.4802280395652758
+    },
+    "rear_cabin_air_flow": {
+      "positions": 91,
+      "measured": 0,
+      "min_play_mm": 0.5870578289031982,
+      "rim_clearance_mm": 1.0519868968317176,
+      "closed": 0,
+      "open": 720,
+      "cross_section_rays": 131040,
+      "shutter_gap_mm": 0.5700290883773249
+    },
+    "rear_canopy_air_vane": {
+      "positions": 181,
+      "measured": 0,
+      "min_gap_mm": 0.7445560693740845,
+      "max_gap_mm": 0.9448169469833374,
+      "seat": "InstructorCanopy_Frame",
+      "capture_mm": 0.3467043683300979
+    }
+  }
+}

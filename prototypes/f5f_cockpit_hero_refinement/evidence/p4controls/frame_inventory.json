@@ -1,0 +1,29 @@
+{
+  "candidate": "f5f_2seat.glb",
+  "sha256": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "record_decision": "hold",
+  "registered_frames": 1102,
+  "checked_frames": 432,
+  "scope": "indexed candidate frames only",
+  "unique_cameras_by_seat": {
+    "0": 108,
+    "1": 108
+  },
+  "distinct_eye_positions": {
+    "0": 104,
+    "1": 104
+  },
+  "missing_indexed_seats": [],
+  "identical_views_to_investigate": [
+    [
+      "evidence/control/study_day_monitor0.png",
+      "evidence/control/fillet_day_monitor0.png",
+      "evidence/control/probe_day_monitor0.png"
+    ],
+    [
+      "evidence/control/probe_dg_scope400.png",
+      "evidence/control/probe_lc2_scope400.png"
+    ]
+  ],
+  "limits": "File and pose evidence only. Verify import, visibility, motion and art independently."
+}

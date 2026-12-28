@@ -1,0 +1,24 @@
+# Preserve the SHA-256 of the pass index on Windows checkouts.
+*.json text eol=lf
+*.py text eol=lf
+*.rs text eol=lf
+*.md text eol=lf
+*.png binary
+*.glb binary
+# Keep all captured bytes unchanged across Git checkouts.
+review_packet.html -text
+acceptance_review.json -text
+control_review.json -text
+heelplates_review.json -text
+satin_review.json -text
+evidence/**/*.pdf binary
+evidence/**/*.json -text
+evidence/**/*.csv -text
+evidence/**/*.txt -text
+evidence/**/*.log -text
+evidence/**/*.sha256 -text
+
+asset_manifest.toml text eol=lf
+*.mjs text eol=lf
+*.npz binary
+installation_review.json -text

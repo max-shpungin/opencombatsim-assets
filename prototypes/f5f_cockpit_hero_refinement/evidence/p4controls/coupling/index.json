@@ -1,0 +1,1091 @@
+{
+  "model": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "images": {
+    "land_bench_manifold0": "3037d0b3cabeca7401128012c14559a352256d3da11e401c65159c05a447ec04",
+    "land_bench_gasBlock0": "3c0fec98e62320074784ec7c83a3082e7985f892e1a89292fc9d9c74a230b809",
+    "land_bench_seatLine0": "74c9cfac169772390c4a6cdeec188dc0a6c09af60ee7f4840b2e4dde4960a012",
+    "land_bench_returnBend0": "e44428b392467e1a14bd351e2a1cd02199dcdda730eaf6a9b426396ffa610b21",
+    "land_bench_sideLand0": "4d01ca1dc4d846e9054722af179d4c5e353e52a179a5b8b8d73a5263cbbc9e01",
+    "land_bench_manifold1": "14f777174f035956e6230c9b091c3b26809f79a72164296b10ca1da22d7b4734",
+    "land_bench_gasBlock1": "ab18090cf6fc0ad5a2f4003344151ac00239691a52563cb88f5947895f1ff850",
+    "land_bench_seatLine1": "6a4029619f39663f993b6c731e09aba2855955efe4e45bca86c605a73516513e",
+    "land_bench_returnBend1": "004b3c253ed8be1b2252a31ace64fa51cc753e2b4710d38beba696a11004d7ee",
+    "land_bench_sideLand1": "c7323c14b9e357e1814ef8ee9d23697be8345dd0d89ebf997381d01206fddd02"
+  },
+  "capture": {
+    "engine": "5.9.0-61469031+++UE5+Release-5.9",
+    "frames": {
+      "land_bench_manifold0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -333,
+          -368,
+          -60
+        ],
+        "offset_rfu_mm": [
+          -333,
+          -368,
+          -60
+        ],
+        "pitch": -28.711477071143573,
+        "yaw": 39.84144821939397,
+        "hfov": 36.12326,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": false,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_gasBlock0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -312,
+          -327,
+          -275
+        ],
+        "offset_rfu_mm": [
+          -312,
+          -327,
+          -275
+        ],
+        "pitch": 14.889408262136437,
+        "yaw": 41.88656125194279,
+        "hfov": 39.36748,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": false,
+        "hood": false,
+        "mirrors": [
+          1
+        ]
+      },
+      "land_bench_seatLine0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -305,
+          -297,
+          -146
+        ],
+        "offset_rfu_mm": [
+          -305,
+          -297,
+          -146
+        ],
+        "pitch": -16.582269222085436,
+        "yaw": 52.32190828697371,
+        "hfov": 28.17454,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": false,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_returnBend0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -337,
+          -118,
+          -118
+        ],
+        "offset_rfu_mm": [
+          -337,
+          -118,
+          -118
+        ],
+        "pitch": -20.80868635665197,
+        "yaw": 127.27817419986904,
+        "hfov": 26.60913,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": false,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_sideLand0": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -344,
+          -210,
+          -178
+        ],
+        "offset_rfu_mm": [
+          -344,
+          -210,
+          -178
+        ],
+        "pitch": 0.810190168948079,
+        "yaw": 94.46084825851656,
+        "hfov": 32.12201,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": false,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_manifold1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -333,
+          -1798,
+          70
+        ],
+        "offset_rfu_mm": [
+          -333,
+          -368,
+          -60
+        ],
+        "pitch": -28.711477071143573,
+        "yaw": 39.84144821939397,
+        "hfov": 36.12326,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": true,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_gasBlock1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -340,
+          -1670,
+          -201
+        ],
+        "offset_rfu_mm": [
+          -340,
+          -240,
+          -331
+        ],
+        "pitch": 22.6532146250694,
+        "yaw": 65.332608771966,
+        "hfov": 42.65386,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": true,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_seatLine1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -305,
+          -1727,
+          -16
+        ],
+        "offset_rfu_mm": [
+          -305,
+          -297,
+          -146
+        ],
+        "pitch": -16.582269222085436,
+        "yaw": 52.32190828697371,
+        "hfov": 28.17454,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": true,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_returnBend1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -337,
+          -1548,
+          12
+        ],
+        "offset_rfu_mm": [
+          -337,
+          -118,
+          -118
+        ],
+        "pitch": -20.80868635665197,
+        "yaw": 127.27817419986904,
+        "hfov": 26.60913,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": true,
+        "hood": false,
+        "mirrors": []
+      },
+      "land_bench_sideLand1": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -344,
+          -1640,
+          -48
+        ],
+        "offset_rfu_mm": [
+          -344,
+          -210,
+          -178
+        ],
+        "pitch": 0.810190168948079,
+        "yaw": 94.46084825851656,
+        "hfov": 32.12201,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0,
+        "state": "bench",
+        "occupied": true,
+        "hood": false,
+        "mirrors": []
+      }
+    },
+    "imports": {
+      "p11": {
+        "meshes": 667,
+        "bounds_cm": [
+          -228.569907,
+          -46.250004,
+          -87.600006,
+          135.800003,
+          46.250004,
+          34.200003
+        ],
+        "gear": {}
+      }
+    },
+    "costs": {},
+    "index_lights": 10,
+    "run": "51c0684909c7b72e",
+    "states": {
+      "bench": {
+        "name": "bench",
+        "power": true,
+        "mode": "MSL",
+        "scale": 10,
+        "ambient": 1.0,
+        "levels": {
+          "flight": 0.0,
+          "engine": 0.0,
+          "console": 0.0,
+          "sight": 0.0,
+          "compass": 0.0
+        },
+        "intensity": 1.0,
+        "lamp_power": 1.65,
+        "lamps": [
+          "aoa_onspeed_lamp",
+          "caution_lamp_l_oil",
+          "fcr_lamp",
+          "fire_warning_l_lamp",
+          "master_caution_btn",
+          "radar_scale_10_lamp",
+          "rear_aoa_onspeed_lamp",
+          "rear_caution_lamp_l_oil",
+          "rear_fcs_lamp",
+          "rear_fire_l_lamp",
+          "rear_master_caution_btn",
+          "rear_radar_scale_10_lamp"
+        ],
+        "values": {
+          "airspeed_kt": 332,
+          "mach": 0.58,
+          "rpm_left_pct": 72.3,
+          "rpm_right_pct": 73.5,
+          "egt_left_c": 490,
+          "egt_right_c": 502,
+          "flow_left_pph": 1150,
+          "flow_right_pph": 1210,
+          "reticle_mils": 0,
+          "camera_film_ft": 23,
+          "no_film": 0,
+          "altitude_ft": 8340,
+          "cabin_ft": 4100,
+          "vertical_fpm": 0,
+          "pitch_deg": 0,
+          "standby_pitch_deg": 0,
+          "distance_nm": 47,
+          "course_deviation": 0,
+          "alpha_off": 0,
+          "attitude_off": 0,
+          "pneumatic": 0,
+          "standby_attitude_off": 0,
+          "hsi_off": 0,
+          "hsi_range_flag": 0,
+          "intake_doors": 0
+        },
+        "controls": {
+          "sight_mode_selector": 0.25,
+          "sight_reticle_depr_knob": 0.0,
+          "sight_reticle_int_knob": 1.0,
+          "batt_master_sw": 1.0,
+          "generator_l_sw": 1.0,
+          "generator_r_sw": 1.0,
+          "armt_light_knob": 0.0,
+          "compass_light_sw": 0.0,
+          "lighting_console_knob": 0.0,
+          "lighting_flt_instr_knob": 0.0,
+          "lighting_eng_instr_knob": 0.0,
+          "lighting_flood_knob": 0.0,
+          "radar_mode_knob": 0.6667,
+          "radar_range_knob": 0.3333,
+          "radar_bright_knob": 1.0,
+          "radar_scale_knob": 1.0,
+          "rear_lighting_console_knob": 0.0,
+          "rear_lighting_flt_instr_knob": 0.0,
+          "rear_lighting_eng_instr_knob": 0.0,
+          "rear_lighting_flood_knob": 0.0,
+          "rear_radar_mode_knob": 0.6667,
+          "rear_radar_range_knob": 0.3333,
+          "rear_radar_bright_knob": 1.0,
+          "rear_radar_scale_knob": 1.0,
+          "front_throttle_l": 0.5,
+          "front_throttle_r": 0.5,
+          "rear_throttle_l": 0.5,
+          "rear_throttle_r": 0.5
+        },
+        "source": [
+          -0.52,
+          -0.62,
+          0.59
+        ],
+        "fill": [
+          0.74,
+          -0.42,
+          0.56
+        ],
+        "fuel_guards": {
+          "fuel_shutoff_l_guard": {
+            "opening": -0.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "fuel_shutoff_l_guard_001": {
+            "opening": -0.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "fuel_shutoff_r_guard": {
+            "opening": -0.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "fuel_shutoff_r_guard_001": {
+            "opening": -0.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          }
+        },
+        "flap_drum": {
+          "flap_position_indicator": {
+            "angle": 0.0,
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "Rear_flap_position_indicator": {
+            "angle": 0.0,
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "aux_angles": {
+          "flare_jettison_guard": {
+            "total_deg": 0.0,
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "flare_jettison_sw": {
+            "total_deg": 0.0,
+            "axis": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "comm_nav_override_guard": {
+            "total_deg": 90.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "comm_nav_override_sw": {
+            "total_deg": 90.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "radar_recon_override_guard": {
+            "total_deg": 90.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          },
+          "radar_recon_override_sw": {
+            "total_deg": 90.0,
+            "axis": [
+              -1.0,
+              0.0,
+              -0.0
+            ]
+          }
+        },
+        "pedal_delta_mm": {
+          "rudder_pedal_adjust": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_rudder_pedal_adjust": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "starter_delta_mm": {
+          "engine_start_l_btn": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine_start_r_btn": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine_start_l_btn_001": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine_start_r_btn_001": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "press_delta_mm": {
+          "gear_downlock_override": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ArrestingHook_Plunger": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_gear_downlock_override": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_ArrestingHook_Plunger": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "motion": {
+          "Rear_Dial_Airspeed_Mach": [
+            -13.83,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_Airspeed_Window": [
+            -6.63,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_AlphaPower": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_Altitude_0": [
+            -0.0,
+            -0.02929688,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_Altitude_1": [
+            -0.0,
+            0.17578125,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_Altitude_2": [
+            -0.0,
+            -0.05859375,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_Attitude_Ball": [
+            -0.0,
+            0.00380859,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_AttitudePower": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_AuxDoors": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_HSI_CDI": [
+            -0.0,
+            0.0,
+            -2.4446451,
+            0.12811842
+          ],
+          "Rear_Dial_HSI_off": [
+            -0.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "Rear_Dial_HSI_range_flag": [
+            -0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "Rear_Dial_MILES_0": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_MILES_1": [
+            -0.0,
+            0.02929688,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_MILES_2": [
+            -0.0,
+            0.08789062,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_Pneumatic": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_Standby_Ball": [
+            -0.0,
+            0.00380859,
+            0.0,
+            0.0
+          ],
+          "Rear_Dial_StandbyPower": [
+            -0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "Rear_Needle_Airspeed_0": [
+            -6.63,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_Altimeter_0": [
+            1512.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_EGT_L_0": [
+            55.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_EGT_R_0": [
+            56.07,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_FuelFlow_0": [
+            18.74666667,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_FuelFlow_1": [
+            24.82666667,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_RPM_L_0": [
+            51.531,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_RPM_L_units": [
+            694.8,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_RPM_R_0": [
+            49.662,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_RPM_R_units": [
+            669.6,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rear_Needle_VSI_0": [
+            13.12,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Airspeed_Mach": [
+            -13.83,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Airspeed_Window": [
+            -6.63,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_AlphaPower": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Altitude_0": [
+            -0.0,
+            -0.02929688,
+            0.0,
+            0.0
+          ],
+          "Dial_Altitude_1": [
+            -0.0,
+            0.17578125,
+            0.0,
+            0.0
+          ],
+          "Dial_Altitude_2": [
+            -0.0,
+            -0.05859375,
+            0.0,
+            0.0
+          ],
+          "Dial_Attitude_Ball": [
+            -0.0,
+            0.00380859,
+            0.0,
+            0.0
+          ],
+          "Dial_AttitudePower": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_AuxDoors": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Camera": [
+            -0.0,
+            -0.04248047,
+            -0.0,
+            11.42
+          ],
+          "Dial_Film_0": [
+            -0.0,
+            0.05859375,
+            0.0,
+            0.0
+          ],
+          "Dial_Film_1": [
+            -0.0,
+            0.08789062,
+            0.0,
+            0.0
+          ],
+          "Dial_HSI_CDI": [
+            -0.0,
+            0.0,
+            -2.4446451,
+            0.12811842
+          ],
+          "Dial_HSI_off": [
+            -0.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "Dial_HSI_range_flag": [
+            -0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "Dial_MILES_0": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_MILES_1": [
+            -0.0,
+            0.02929688,
+            0.0,
+            0.0
+          ],
+          "Dial_MILES_2": [
+            -0.0,
+            0.08789062,
+            0.0,
+            0.0
+          ],
+          "Dial_Pneumatic": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Reticle_0": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Reticle_1": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Reticle_2": [
+            -0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Dial_Standby_Ball": [
+            -0.0,
+            0.00380859,
+            0.0,
+            0.0
+          ],
+          "Dial_StandbyPower": [
+            -0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "Needle_Airspeed_0": [
+            -6.63,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_Altimeter_0": [
+            1512.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_Cabin_0": [
+            16.592,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_EGT_L_0": [
+            55.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_EGT_R_0": [
+            56.07,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_FuelFlow_0": [
+            18.74666667,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_FuelFlow_1": [
+            24.82666667,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_RPM_L_0": [
+            51.531,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_RPM_L_units": [
+            694.8,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_RPM_R_0": [
+            49.662,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_RPM_R_units": [
+            669.6,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Needle_VSI_0": [
+            13.12,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "light_intensities": [
+          3.8499999046325684,
+          2.6500000953674316,
+          4.150000095367432
+        ]
+      }
+    },
+    "sun": [
+      -0.52,
+      -0.62,
+      0.59
+    ],
+    "exposure": {
+      "auto_exposure_bias": 1.0,
+      "film_toe": 0.15000000596046448
+    },
+    "materials": {
+      "glass": 13,
+      "lamps": 110,
+      "lightplates": 209,
+      "scroll": 82
+    },
+    "front_envelope_rfu_mm": [
+      [
+        "shell",
+        [
+          0,
+          -45,
+          11
+        ],
+        [
+          218,
+          194,
+          230
+        ]
+      ],
+      [
+        "trim",
+        [
+          0,
+          8,
+          23
+        ],
+        [
+          213,
+          126,
+          145
+        ]
+      ],
+      [
+        "trim",
+        [
+          0,
+          -35,
+          -102
+        ],
+        [
+          151,
+          144,
+          168
+        ]
+      ],
+      [
+        "suit",
+        [
+          0,
+          -29,
+          -368
+        ],
+        [
+          377,
+          241,
+          497
+        ]
+      ],
+      [
+        "trim",
+        [
+          -101,
+          -44,
+          -15
+        ],
+        [
+          40,
+          122,
+          139
+        ]
+      ],
+      [
+        "suit",
+        [
+          -137,
+          -37,
+          -214
+        ],
+        [
+          194,
+          177,
+          177
+        ]
+      ],
+      [
+        "suit",
+        [
+          -194,
+          -2,
+          -337
+        ],
+        [
+          128,
+          147,
+          302
+        ]
+      ],
+      [
+        "trim",
+        [
+          101,
+          -44,
+          -15
+        ],
+        [
+          40,
+          122,
+          139
+        ]
+      ],
+      [
+        "suit",
+        [
+          137,
+          -37,
+          -214
+        ],
+        [
+          194,
+          177,
+          177
+        ]
+      ],
+      [
+        "suit",
+        [
+          194,
+          -2,
+          -337
+        ],
+        [
+          128,
+          147,
+          302
+        ]
+      ]
+    ],
+    "light": 1.0
+  }
+}

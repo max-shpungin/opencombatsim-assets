@@ -1,0 +1,21 @@
+{
+  "pass": 3,
+  "owner": "Max",
+  "decision": "approved",
+  "message": "approved",
+  "candidate_sha256": "078ffdf0a2c56b41ae3850d2a162f2452d7723142fdaa0b844520c77245953a0",
+  "ue_captures": {
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_sideFill_jointL0.png": "623533b44a483ef82d9dd0e11ddca55facc71d741d83466df03d6c2bea97727c",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_jointR1.png": "092c5b76d2391faee945fd297273af9140dcf012130f48e9dbd897ed0964aea2",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_turnL0.png": "d6298574f8a5f26f57d4e5258043bc0c846f5adc848a89d719ed72c5f09e6c92",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_turnR0.png": "851e07aeb25a0a44f4cddd14dc36eceb9bcb83d9544cfd3cbe4fb1aa091d3e40",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_sideFill_rimL1.png": "277c81a24291038a95475c5fa1bbbb32ab00f35da8eebe0c4bb2901b03283256",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_rimR0.png": "6e860d3ccd76188111d7ed0413af20c0421a8f0663c8885019e00fa20887ec6c",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_sideFill_sillL1.png": "1d0460b07c3bc89e1980e1533fc81e18f3cb000330bcc65749186869b21e6e53",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_sillR1.png": "5f70dab324a521147260ad476499d8839aeb07d792fa8d9dce1f918bfbb62291",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_aboveL0.png": "9597b0a34bcb365d6809c489043928b176531d65f9f9336a3da9603b36598a5c",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_aboveR1.png": "42f1b371caef8e853a5f0997143143eb07512071a92c78997fe1cb1c7e8eb6dd",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_sweepL1.png": "f8a021a519908c221f0a26aca7a8ad54ab5c0e1ce9d3a0e993958054aa4d2e89",
+    "evidence/fitting/fillet/078ffdf0a2c5/fillet_bench_sweepR0.png": "0f8f87de6c80986db66c02a5188df1ebe7577d6cddd4516117a6b01045bbeab7"
+  }
+}

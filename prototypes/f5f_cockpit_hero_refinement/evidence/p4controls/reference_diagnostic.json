@@ -1,0 +1,358 @@
+{
+  "candidate": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "tool": "5624abfc8b19b184e912ee11e31571904aa6fe34b919de7533928c36ab5ba407",
+  "ref_count": 1712,
+  "unique": 7182,
+  "paths": 11165,
+  "signals": [
+    {
+      "sha256": "77a7757c4f0fc9bfe393861233dceb9ad9611c1f28598151da631cd4f87107e6",
+      "files": [
+        "prototypes/f5f_b8_grip_rebuild/evidence/blade.png"
+      ],
+      "kind": "similarity",
+      "region": "full",
+      "reference": "owner_study/il78_exterior/views/17_belly_planform_dual_wing_hoses_aar.jpg",
+      "reference_sha256": "2dd5f39495ab2f4d10b2b609384a601c48e98a224ae230c571f386723928a252",
+      "region_dhash": "e0e0f0f0f0e0e0e0",
+      "reference_dhash": "f0e0f0f0f0e8f0f0",
+      "distance": 4
+    },
+    {
+      "sha256": "4ccdf56ce64c5a87af957f1a0f278f4f845981ef9d5bdd4abbcc457ebea92ae9",
+      "files": [
+        "prototypes/f5f_b8_grip_rebuild/evidence/palm.png"
+      ],
+      "kind": "similarity",
+      "region": "full",
+      "reference": "owner_study/il78_exterior/views/17_belly_planform_dual_wing_hoses_aar.jpg",
+      "reference_sha256": "2dd5f39495ab2f4d10b2b609384a601c48e98a224ae230c571f386723928a252",
+      "region_dhash": "f0f0f0f0f0e0e0e0",
+      "reference_dhash": "f0e0f0f0f0e8f0f0",
+      "distance": 4
+    },
+    {
+      "sha256": "1c04e17b0130d591a6f3473dffe20ebd5c49f8a8e8d34527ca04e4c05cd3085c",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/acceptance/study_bench_shoulder0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/control/study_bench_shoulder0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/heelplates/study_bench_shoulder0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/p4/views/078ffdf0a2c5/p4_bench_shoulder0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/p4controls/views/81293e778f22/p4_bench_shoulder0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/p4fix/views/348f774cd3f3/p4_bench_shoulder0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/p4satin/views/956f91f911da/p4_bench_shoulder0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/satin/study_bench_shoulder0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "30307070703030f0",
+      "reference_dhash": "3030707070707070",
+      "distance": 3
+    },
+    {
+      "sha256": "c872a6e60cb90fe30c28031b103ec30de9f333f288f5e00ce77941beb5ee42a9",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fidelity/datum_bench_gasBlock1.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/scenery_civilian_traffic/views/17_rail_dr_doppelstock_ddr_double_decker_train_patina.jpg",
+      "reference_sha256": "984be465d34f91c7227315b032b2d728498dbfc63a6b1717a81ed95d5a27d304",
+      "region_dhash": "3c3c3c3c3c3c3c38",
+      "reference_dhash": "3d3c3c3c7c3c3c3c",
+      "distance": 3
+    },
+    {
+      "sha256": "9cec9d6085bea150cfc541b48a9ee19a3bb4466659a0ff9787c68bdaf27959ea",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fidelity/datum_bench_scopeBack1.png"
+      ],
+      "kind": "similarity",
+      "region": "tile_unboxed_4x2[0,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "3030707070707030",
+      "reference_dhash": "3030707070707070",
+      "distance": 1
+    },
+    {
+      "sha256": "db815f62e9ab0d0a8fe24b521f0e9e9df1faffa9e0e072bedc98b5c52aaf43b2",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fidelity/datum_inboard_leftMid0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[0,0]",
+      "reference": "owner_study/scenery_civilian_traffic/views/17_rail_dr_doppelstock_ddr_double_decker_train_patina.jpg",
+      "reference_sha256": "984be465d34f91c7227315b032b2d728498dbfc63a6b1717a81ed95d5a27d304",
+      "region_dhash": "1c3c3c3c3c3c3c3c",
+      "reference_dhash": "3d3c3c3c7c3c3c3c",
+      "distance": 3
+    },
+    {
+      "sha256": "692d0b88fde8cfa80bf83786b80c480857a3d2cf2cf6f067624d0f9614cce163",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/hatches6/covers4_sideFill_lumbarInstalled0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[0,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "3830707170707070",
+      "reference_dhash": "3030707070707070",
+      "distance": 2
+    },
+    {
+      "sha256": "d332e23c488d8e577b039ca231b83afa3a222997fe789aa0baf40911d2fe03cc",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/5078b80771be/owner12_bench_upperPostL0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/a4480de824ec/owner12_bench_upperPostL0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/fe0c40e89813/owner12_bench_upperPostL0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,2]",
+      "reference": "owner_study/mig23ml_exterior/views/18_nozzle_afterburner_detail.jpg",
+      "reference_sha256": "5219046c6a07d61716636259650f724f0e99b0c2ab65e1fb051a9e4b962e9fd2",
+      "region_dhash": "e0e0e0e0e0e0e0f0",
+      "reference_dhash": "f0e0e0e0f0e0f0f0",
+      "distance": 3
+    },
+    {
+      "sha256": "4b467137e6387b8c1eb796c4a4f7ef8ab2204a079ad705a7416ecc66e05c1b22",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/5078b80771be/owner12_bench_wire0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/a4480de824ec/owner12_bench_wire0.png",
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/fe0c40e89813/owner12_bench_wire0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_2x2[0,1]",
+      "reference": "owner_study/structures_command_logistics/views/08_gci_bunker_kunersdorf_airlock_blast_door.jpg",
+      "reference_sha256": "d5d5f0728925cbc530b2a9cf012e291ff68a5ae8b77a70d3e223dff9741d835f",
+      "region_dhash": "f9f9f1f1f1f1f1f3",
+      "reference_dhash": "f9f1f1f1f1f1f1f0",
+      "distance": 3
+    },
+    {
+      "sha256": "b813790b47045ac31d2e6994982d6b85b480c031e035480cd60e2149b0ef67e7",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/b9e0638fd02b/owner12_sideFill_formed1.png"
+      ],
+      "kind": "similarity",
+      "region": "tile_unboxed_4x2[0,3]",
+      "reference": "owner_study/f16a_blk15_exterior/views/19_gear_wells_hahn_takeoff_retract.jpg",
+      "reference_sha256": "232aad0b5f8fa8ac06f48f2949629472f13f65a05c9883fd32e56285b15196c2",
+      "region_dhash": "f8f8f8f0f0f0f0f0",
+      "reference_dhash": "f8f8e8f0f8f8f0f0",
+      "distance": 3
+    },
+    {
+      "sha256": "dbf486cd2b81157e18281d7f5eaaaa83740a1fb8795f2d536a456b13fa3ca4d8",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/c66a07407b4f/owner12_bench_backL0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,2]",
+      "reference": "owner_study/mig23ml_exterior/views/18_nozzle_afterburner_detail.jpg",
+      "reference_sha256": "5219046c6a07d61716636259650f724f0e99b0c2ab65e1fb051a9e4b962e9fd2",
+      "region_dhash": "e0e0e0f0f0f0f0f0",
+      "reference_dhash": "f0e0e0e0f0e0f0f0",
+      "distance": 3
+    },
+    {
+      "sha256": "6c887e4b39ffbfea2a5392a3e1dc851d6ca931b85593dcb8ead1d1f2a300bed9",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/c66a07407b4f/owner12_bench_lowerLip0.png"
+      ],
+      "kind": "similarity",
+      "region": "tile_unboxed_2x2[0,1]",
+      "reference": "owner_study/mig23ml_exterior/views/18_nozzle_afterburner_detail.jpg",
+      "reference_sha256": "5219046c6a07d61716636259650f724f0e99b0c2ab65e1fb051a9e4b962e9fd2",
+      "region_dhash": "e0e0e0e0e0f0f0f0",
+      "reference_dhash": "f0e0e0e0f0e0f0f0",
+      "distance": 3
+    },
+    {
+      "sha256": "fd33d32360e75cccd089e84018c5ea655182b78253afb1c3539fff4b0dc1f624",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/c66a07407b4f/owner12_bench_lowerLip1.png"
+      ],
+      "kind": "similarity",
+      "region": "tile_unboxed_2x2[0,1]",
+      "reference": "owner_study/mig23ml_exterior/views/18_nozzle_afterburner_detail.jpg",
+      "reference_sha256": "5219046c6a07d61716636259650f724f0e99b0c2ab65e1fb051a9e4b962e9fd2",
+      "region_dhash": "e0e0e0e0e0f0f0f0",
+      "reference_dhash": "f0e0e0e0f0e0f0f0",
+      "distance": 3
+    },
+    {
+      "sha256": "3f4687f2382a620a29d8392b7c13e106e98dbb6191aca9d8d4bd883acc180ae5",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/c66a07407b4f/owner12_bench_reach0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[0,0]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "3870707030707070",
+      "reference_dhash": "3030707070707070",
+      "distance": 3
+    },
+    {
+      "sha256": "5438e6d595958f28d75f3d8e312fcd84d31858dd26a81c8bcc4395ff892508b8",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/c66a07407b4f/owner12_bench_upperPostL0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,2]",
+      "reference": "owner_study/mig23ml_exterior/views/18_nozzle_afterburner_detail.jpg",
+      "reference_sha256": "5219046c6a07d61716636259650f724f0e99b0c2ab65e1fb051a9e4b962e9fd2",
+      "region_dhash": "e0e0e0e0e0e0e0f0",
+      "reference_dhash": "f0e0e0e0f0e0f0f0",
+      "distance": 3
+    },
+    {
+      "sha256": "6b6da53f375b6cddc7c17feaf2e1843d917014910bb80f05ec6f287cad1f5ae5",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/owner12/c66a07407b4f/owner12_sideFill_shelfLeft1.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/mig23ml_exterior/views/18_nozzle_afterburner_detail.jpg",
+      "reference_sha256": "5219046c6a07d61716636259650f724f0e99b0c2ab65e1fb051a9e4b962e9fd2",
+      "region_dhash": "e0e0e0e0f0f0f0f0",
+      "reference_dhash": "f0e0e0e0f0e0f0f0",
+      "distance": 2
+    },
+    {
+      "sha256": "3c8dc4e6bda086c145012e0379a00e44f74e5f33f2d29a0991243da6268510ad",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/trial13/fit5_bench_shoulder0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "30307070703030f0",
+      "reference_dhash": "3030707070707070",
+      "distance": 3
+    },
+    {
+      "sha256": "46117bf848df3cdf3417c6917bc128e44e16253eb78ed29299bfbbf6f304c845",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/trial16/fit5_bench_shoulder0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "30307070703030f0",
+      "reference_dhash": "3030707070707070",
+      "distance": 3
+    },
+    {
+      "sha256": "626b0827933297907988677ac37f9e4c44cc3dd78e488b282a638c64509a08de",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/trial16/seams_bench_scopeBack1.png"
+      ],
+      "kind": "similarity",
+      "region": "tile_unboxed_4x2[0,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "3030707070707131",
+      "reference_dhash": "3030707070707070",
+      "distance": 3
+    },
+    {
+      "sha256": "1d0a5d1716b046050c6644109495902be218d33e400205c4b1479c6c95c43fc1",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/fitting/wells/374663cabec3/wells_bench_topL0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,3]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/05-thumb-side.png",
+      "reference_sha256": "951d84994c4ae407dd0d34d9d28dbac2661714c85606bf62775ba058a0a1ab52",
+      "region_dhash": "6060607070703030",
+      "reference_dhash": "7060e07070707030",
+      "distance": 3
+    },
+    {
+      "sha256": "f38357ba76d5bc2cdbfbb7560f5727d96b8934e9bdcfc8052d6dfd5275e63447",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/installation/fit4_bench_shoulder0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "30307070703030f0",
+      "reference_dhash": "3030707070707070",
+      "distance": 3
+    },
+    {
+      "sha256": "6a75102b6e2bcac051efab62f1e974e6abd347ab627f015d8f65d135299a3764",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/installation/fit5_bench_shoulder0.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "3030707070303070",
+      "reference_dhash": "3030707070707070",
+      "distance": 2
+    },
+    {
+      "sha256": "044c01d782eaf659bddb74c1647cfaba157d11c66a32e27b7bcaca4baf71306f",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/installation/fit5_bench_shoulder1.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_4x2[1,1]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "3030707070303070",
+      "reference_dhash": "3030707070707070",
+      "distance": 2
+    },
+    {
+      "sha256": "3411eb496adfbf9632f16c9e5ab26077cdc3b9d97d9ce1edadee1fcf91fb435b",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/p3/p3_bench_corner1.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_2x2[1,0]",
+      "reference": "owner_study/il78_exterior/views/17_belly_planform_dual_wing_hoses_aar.jpg",
+      "reference_sha256": "2dd5f39495ab2f4d10b2b609384a601c48e98a224ae230c571f386723928a252",
+      "region_dhash": "f0f0f0f0f0f0f0f0",
+      "reference_dhash": "f0e0f0f0f0e8f0f0",
+      "distance": 3
+    },
+    {
+      "sha256": "acf1612172d4125506ad83a8b9123f4c17acd9bb09777e615d5b6b8c202ef5da",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/p3/prior_bench_corner1.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_2x2[1,0]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/05-thumb-side.png",
+      "reference_sha256": "951d84994c4ae407dd0d34d9d28dbac2661714c85606bf62775ba058a0a1ab52",
+      "region_dhash": "6060607070707070",
+      "reference_dhash": "7060e07070707030",
+      "distance": 3
+    },
+    {
+      "sha256": "fb5ec6418b7448ece838d518b1a9c63d6e8a125bb94c0b9a2e39f7afd4502c63",
+      "files": [
+        "prototypes/f5f_cockpit_hero_refinement/evidence/p3/r1_bench_corner1.png"
+      ],
+      "kind": "similarity",
+      "region": "grid_2x2[0,0]",
+      "reference": "owner_study/p11_otto_b8_follow_up/abaec65/otto-b8/06-palm-side.png",
+      "reference_sha256": "5bd0eb2d8d69ee1304ffe1f00a35d1a779f226f7806cd4b6064bcce75189c2d7",
+      "region_dhash": "3830347070707070",
+      "reference_dhash": "3030707070707070",
+      "distance": 3
+    }
+  ]
+}

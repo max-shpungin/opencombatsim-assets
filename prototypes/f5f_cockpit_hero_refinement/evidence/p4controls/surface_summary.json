@@ -1,0 +1,96 @@
+{
+  "candidate_sha256": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "index_sha256": "13d9411d4497332249cd2e39bc16ee9e605fd189584fe827ecfa7051c1deb307",
+  "frames": 432,
+  "rays_per_origin": 60000,
+  "origins": [
+    "eye",
+    "eyeL",
+    "eyeR",
+    "leanL",
+    "leanR"
+  ],
+  "triangles": 399977,
+  "primitives": 736,
+  "stations": {
+    "pilot": {
+      "unique_cameras": 108,
+      "all": {
+        "hits": 140781,
+        "mapped": 139688,
+        "unmapped": 1093,
+        "coarse": 16196,
+        "stretched": 20584,
+        "reused": 76682,
+        "hard_turn": 20832,
+        "facet": 39383,
+        "outside_cones": 2994,
+        "no_close_cone": 17517
+      },
+      "within_400mm": {
+        "hits": 38069,
+        "mapped": 38069,
+        "unmapped": 0,
+        "coarse": 199,
+        "stretched": 1555,
+        "reused": 15422,
+        "hard_turn": 2952,
+        "facet": 13262,
+        "outside_cones": 294,
+        "no_close_cone": 739
+      },
+      "bindings": {
+        "mesh_nodes": 251,
+        "outside_all": 0,
+        "outside_500mm": 1,
+        "single_500mm": 31,
+        "missing_close_targets": {
+          "TandemCanopy_Clamshell": {
+            "cones": 6,
+            "legend": "",
+            "centre_rfu_mm": [
+              0.0,
+              -1789.2,
+              -98.1
+            ]
+          }
+        }
+      }
+    },
+    "instructor": {
+      "unique_cameras": 108,
+      "all": {
+        "hits": 134368,
+        "mapped": 133349,
+        "unmapped": 1019,
+        "coarse": 17211,
+        "stretched": 18797,
+        "reused": 70497,
+        "hard_turn": 18233,
+        "facet": 38730,
+        "outside_cones": 2709,
+        "no_close_cone": 17109
+      },
+      "within_400mm": {
+        "hits": 38290,
+        "mapped": 38290,
+        "unmapped": 0,
+        "coarse": 645,
+        "stretched": 1261,
+        "reused": 15555,
+        "hard_turn": 2931,
+        "facet": 13337,
+        "outside_cones": 313,
+        "no_close_cone": 760
+      },
+      "bindings": {
+        "mesh_nodes": 174,
+        "outside_all": 0,
+        "outside_500mm": 0,
+        "single_500mm": 18,
+        "missing_close_targets": {}
+      }
+    }
+  },
+  "targets_sha256": "93a5ca87c1d28ca64134d290e20ded3cf3d528ee7fa95c265686104acf5cfe34"
+}

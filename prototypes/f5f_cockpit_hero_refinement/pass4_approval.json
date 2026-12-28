@@ -1,0 +1,44 @@
+{
+  "pass": 4,
+  "owner": "Max",
+  "decision": "approved",
+  "message": "approved, finalize the cockpit",
+  "candidate_sha256": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "ue_captures": {
+    "evidence/p4controls/ue/ctrl_home_index0.png": "2f333979035c33610300d3fe1442806151dc6c78e2d60b901b209d44d38f6b1e",
+    "evidence/p4controls/ue/ctrl_first_index0.png": "4110b28cfe3a61ce44d1def7a958bc713987d38d63374a0f4c8c09f2423fa876",
+    "evidence/p4controls/ue/ctrl_home_chute0.png": "74cc214a8988ae172617fb297df28e9bb7ef3472b4ac075c7bb3a955e99d8663",
+    "evidence/p4controls/ue/ctrl_first_chute0.png": "b4e0ac09877b5cc8a96e990eed818478c0e8b77898c8bea43358aea1bf0e89df",
+    "evidence/p4controls/ue/ctrl_third_vent0.png": "2b8d31f6c81d434a734ce6a3b51520ca429053dbcedb1f438b1da84fa3077e34",
+    "evidence/p4controls/ue/ctrl_second_switch0.png": "0385d0f7cbcd29aabbd9a6d37646dc984a6585141071383df55a7d9529386577",
+    "evidence/p4controls/ue/ctrl_second_press0.png": "9c06f04ae931aed692b4e696fb1e7851acba42c30b5802f874488319b408e2b0",
+    "evidence/p4controls/ue/ctrl_survey_monitor0.png": "1f7f45320aea1ef213cc4cbd3113ca47de24584d5e8307043c9978234c5fd5c8",
+    "evidence/p4controls/views/81293e778f22/p4_day_monitor0.png": "dca3e6f498f7a20358cf1100f7cf73b28bbe07889eca176e9b4335d995303ed8",
+    "evidence/p4controls/contact/heeltest_bench_both0.png": "47ac50d10f7466b8f70f58a57faad5c5c738cc374e75fd0dc24c2f97465944fa",
+    "evidence/p4controls/ue/ctrl_home_index1.png": "ff9254ca8b37caad66de661cda74acf88d5b4b326b970d38b26b1647b71f2868",
+    "evidence/p4controls/ue/ctrl_first_index1.png": "00c22b38ff664e50498bff208b57758cb9a99f03e4ebd16ddd03ad8ab5d66c9d",
+    "evidence/p4controls/ue/ctrl_home_chute1.png": "5f7955e3c782ed8da2a75c2e298aae155cf37f6dacd0d822a860a46aa35c307d",
+    "evidence/p4controls/ue/ctrl_first_chute1.png": "d58e493f97d877e688610863b5cacc2436e08ae5a66c7849d2761cb12ff3b75c",
+    "evidence/p4controls/ue/ctrl_third_vent1.png": "cf23bfdc5735f7ae4be0a77d0ef977ca0ffb48fe3d5411dc8a57aa1ba0e72d29",
+    "evidence/p4controls/ue/ctrl_second_switch1.png": "2ddfb4cc23d91b3c04908a07177160d5d388444772d4d4d8a8295ef6dc8957f1",
+    "evidence/p4controls/ue/ctrl_second_press1.png": "69c0482fb042c7d431863337b5c083440b602a17d5496a99d15289c661fbf72c",
+    "evidence/p4controls/ue/ctrl_survey_monitor1.png": "39b47b76740cbac74386e630f558fdf8fe6b52fe74f7d426170ea5307bd48564",
+    "evidence/p4controls/views/81293e778f22/p4_day_monitor1.png": "99a36231c0d5e649cd45457ccd51b34152f816ab31c89e0235b8a84ea76c77e7",
+    "evidence/p4controls/contact/heeltest_bench_both1.png": "01e18e40d6501fe244ff48d1b1c172f5a8ae4a8d0161c174e7d25649e1d183b5"
+  },
+  "supersedes": "078ffdf0a2c56b41ae3850d2a162f2452d7723142fdaa0b844520c77245953a0",
+  "delivery": {
+    "F-5F-Pass-4-Control-Motion.glb": {
+      "sha256": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+      "bytes": 20736268
+    },
+    "F-5F-Pass-4-Control-Motion.html": {
+      "sha256": "21bfe38515801bd2f9f534c5fe9d17c7056b269a94443855c85e55f73be8fe2f",
+      "bytes": 29093162
+    },
+    "F-5F-Pass-4-Control-Motion.pdf": {
+      "sha256": "f3649bd36eb2f2db84d351d801a98ce9da9c2721480d277cac93e04f11209c5a",
+      "bytes": 76554609
+    }
+  }
+}

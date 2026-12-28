@@ -1,0 +1,471 @@
+{
+  "candidate_sha256": "81293e778f22d80de4fc0602309ed83dec3d21df990a0b5f8ec786b4c56de806",
+  "owner_reference_manifest_sha256": "5e7990af8285f5c5ca40488b2fde4989e40d17731bd35b99ee339ea5d97890a8",
+  "families": {
+    "contact": {
+      "images": [
+        9
+      ],
+      "pilot": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 26 and 29, return 09. Clean heel plate finish.",
+        "construction": "The raised edge turns around each insert. The fasteners land outside both margins.",
+        "finish": "Satin gray paint has faint broad changes in tone. The horseshoe scuffs are absent.",
+        "neighbor_check": "Cables, pedal cheeks and dark toe pans stay clear of both landing surfaces.",
+        "views": [
+          "heeltest_bench_both0",
+          "supp_sidelight_heel0",
+          "supp_sidelight_foot0",
+          "heeltest_sidelight_cross0",
+          "heeltest_shadowOff_foot0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 26 and 29, return 09. Clean heel plate finish.",
+        "construction": "The two shallow inserts have rounded ends and separate fastener rows.",
+        "finish": "Soft diffuse variation persists under side light without repeated chips or footprints.",
+        "neighbor_check": "The rail returns and lower pockets remain visually distinct from the heel plates.",
+        "views": [
+          "heeltest_bench_both1",
+          "supp_sidelight_heel1",
+          "supp_sidelight_foot1",
+          "heeltest_sidelight_cross1",
+          "heeltest_shadowOff_foot1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "seat_connections": {
+      "images": [
+        7,
+        23,
+        24
+      ],
+      "pilot": {
+        "reviewer": "control_cabin",
+        "reference": "Owner 32, 33, 35, manual 23 Fig 1-70 and returns 07, 23, 24",
+        "construction": "Two clips connect the ribbed hose to screwed rail pads. The drogue feed seats at both ends. The supplemental land_bench_returnBend0, land_bench_sideLand0 and land_bench_manifold0 views confirm both legs enter distinct hex fittings seated on the gas block.",
+        "finish": "The knurled coupling and brass band seat against the diamond bracket.",
+        "neighbor_check": "Brass and gray lines enter backed collars clear of the NORTHROP plate. The satin bend clears the neighboring feed and hose.",
+        "views": [
+          "study_bench_shoulder0",
+          "study_bench_rearface0",
+          "study_bench_back0",
+          "study_bench_webRear0",
+          "supp_bench_railAft0",
+          "supp_bench_antiG0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_cabin",
+        "reference": "Owner 32, 33, 35, manual 23 Fig 1-70 and returns 07, 23, 24",
+        "construction": "The two rear tubes turn into collars with supported hex seats.",
+        "finish": "The hose ribs and coupling grain separate from the rear switch bank.",
+        "neighbor_check": "The data plate and edge strip stay clear. The pilot-only feed is absent here, consistent with Fig 1-70.",
+        "views": [
+          "study_bench_shoulder1",
+          "study_bench_rearface1",
+          "study_bench_back1",
+          "study_bench_webRear1",
+          "supp_bench_railAft1",
+          "supp_bench_antiG1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "seats": {
+      "images": [
+        19,
+        20
+      ],
+      "pilot": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 31, 32, 34, 35, manual 23 Fig 1-70 and returns 19, 20",
+        "construction": "A continuous welt surrounds paired compression marks. Webbing folds around the rollers at different heights.",
+        "finish": "Four flush screws seat the rounded red DROGUE GUN plate against a fitted side strip.",
+        "neighbor_check": "The right lap turn near the release is abrupt. Angled daylight resolves the crease and shows both hip handles clear of the release and hose.",
+        "views": [
+          "study_bench_crownPad0",
+          "study_bench_back0",
+          "study_bench_web0",
+          "study_bench_shoulder0",
+          "study_bench_buckleDetail0",
+          "study_day_stick400"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 31, 32, 34, 35, manual 23 Fig 1-70 and returns 19, 20",
+        "construction": "The shoulder straps emerge through separate slots, bow independently and meet the buckle.",
+        "finish": "The crown has crossed impressions at lower left and a longer lumbar crease. Four fasteners secure the rolled red cover.",
+        "neighbor_check": "Angled views resolve the belt contact. The stowed handles and rear linkage remain clear.",
+        "views": [
+          "study_bench_crownPad1",
+          "study_bench_back1",
+          "study_bench_web1",
+          "study_bench_shoulder1",
+          "study_bench_buckleDetail1",
+          "study_day_stick401"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "unprompted": {
+      "images": [],
+      "pilot": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 26, 28, 29, 32 and 35",
+        "construction": "The stitched zipper and fastened skirt follow the notch in the cushion.",
+        "finish": "The checkering, ringed trim hat and red switches remain distinct. Raking daylight resolves folds at the buckle.",
+        "neighbor_check": "The grip stays clear of the hose coupling and striped handle.",
+        "views": [
+          "supp_bench_grip0",
+          "study_day_stick400",
+          "supp_sidelight_leftHip0",
+          "supp_sidelight_rightHip0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 26, 28, 29, 32 and 35",
+        "construction": "The reverse view separates the trigger from its housing. The canvas boot clears the pad and belt.",
+        "finish": "A highlight picks out the collar of the thumb switch against the matte grip.",
+        "neighbor_check": "Upper webbing falls into shadow, but the turn at the adjuster and clearance beside the harness lock remain legible.",
+        "views": [
+          "supp_bench_grip1",
+          "study_day_stick401",
+          "supp_sidelight_leftHip1",
+          "supp_sidelight_rightHip1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "arches": {
+      "images": [
+        2,
+        11
+      ],
+      "pilot": {
+        "reviewer": "control_station",
+        "reference": "Returns 02 and 11, owner studies 27 and 03",
+        "construction": "A formed lip sits under the correction cards.",
+        "finish": "The gray return carries a continuous highlight.",
+        "neighbor_check": "The lamp recess and pedal aperture clear the switches.",
+        "views": [
+          "study_bench_arch0",
+          "study_bench_archRim0",
+          "study_bench_knee0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_station",
+        "reference": "Returns 02 and 11, owner studies 27 and 03",
+        "construction": "A rounded return frames the shorter aperture.",
+        "finish": "The outer edge stands out against the dark recess.",
+        "neighbor_check": "The lower post clears the pedal and override panel.",
+        "views": [
+          "study_bench_arch1",
+          "study_bench_archRim1",
+          "study_bench_knee1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "canopies": {
+      "images": [
+        6,
+        17,
+        18,
+        21,
+        22
+      ],
+      "pilot": {
+        "reviewer": "control_station",
+        "reference": "Full cockpit 13, 14 and 22, returns 06, 17, 18, 21 and 22",
+        "construction": "The compass shelf, nut and screw seat against the bow.",
+        "finish": "The metal finish and layered seal remain distinct.",
+        "neighbor_check": "The stay washer and pin remain seated on the tabs at the sampled angles.",
+        "views": [
+          "study_bench_frame0",
+          "study_bench_pin0",
+          "study_closed_portStay0",
+          "study_raised_knuckle0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_station",
+        "reference": "Full cockpit 13, 14 and 22, returns 06, 17, 18, 21 and 22",
+        "construction": "The grab bar lands on two pads and the actuator passes through a trimmed deck slot.",
+        "finish": "The polished stem contrasts with the satin bar.",
+        "neighbor_check": "The upper pin stays seated clear of the adjacent seal.",
+        "views": [
+          "study_bench_frame1",
+          "supp_bench_aftPivot1",
+          "study_mid_portStay1",
+          "study_raised_knuckle1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "walls": {
+      "images": [
+        8,
+        10,
+        25,
+        27,
+        28
+      ],
+      "pilot": {
+        "reviewer": "control_station",
+        "reference": "Owner 30, full cockpit 17, returns 08, 10, 25, 27 and 28",
+        "construction": "The fastened panels turn under the sill. The stepped housing retains the grille.",
+        "finish": "Dark steps at the outlet contrast with the gray panel even at high tilt.",
+        "neighbor_check": "The honeycomb clears the jettison and balance controls. See ctrl_second_ventHigh0.",
+        "views": [
+          "study_bench_cabR0",
+          "edge_raised_under0",
+          "fillet_sideFill_rimR0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_station",
+        "reference": "Owner 30, full cockpit 17, returns 08, 10, 25, 27 and 28",
+        "construction": "The tilted grille remains seated within the outer housing.",
+        "finish": "A highlight follows the rim throughout tilt in ctrl_third_ventHigh1.",
+        "neighbor_check": "The panel strip and caution lever remain distinct beside the outlet.",
+        "views": [
+          "study_bench_cabR1",
+          "fillet_sideFill_jointL1",
+          "fillet_sideFill_rimR1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "trim": {
+      "images": [
+        26
+      ],
+      "pilot": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 03, 09 and 27, return 26.",
+        "construction": "The padded trim hooks under the camera and closes at each end.",
+        "finish": "Fine grain continues over the lip. The stipple below the left brow vanishes with shadows off.",
+        "neighbor_check": "The corner lands above the rail screws and clears FLAPS.",
+        "views": [
+          "study_bench_postL0",
+          "study_bench_postR0",
+          "probe_rake_padCheck0",
+          "study_day_leanL0",
+          "study_day_leanR0",
+          "fillet_bench_jointR0",
+          "edge_shadowOff_eye0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_cabin",
+        "reference": "Owner studies 03, 09 and 27, return 26.",
+        "construction": "Rounded returns and the separate trim base stay seated from the design eye, both pupils and ordinary leans.",
+        "finish": "The top lip has visible grain and the base is darker.",
+        "neighbor_check": "FIRE, the indexer and DRAG CHUTE are clear. A small gap at the adjoining upright appears in the far-forward pad diagnostic only. See rail_probe.json.",
+        "views": [
+          "study_bench_postL1",
+          "study_bench_postR1",
+          "probe_day_padCheck1",
+          "probe_rake_padCheck1",
+          "study_day_eye1",
+          "study_day_eyeL1",
+          "study_day_eyeR1",
+          "study_day_leanL1",
+          "study_day_leanR1",
+          "fillet_bench_jointL1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "throttles": {
+      "images": [
+        1
+      ],
+      "pilot": {
+        "reviewer": "control_cabin",
+        "reference": "Manual 12 Fig 1-31, owner studies 05 and 06, return 01",
+        "construction": "The fluted cap seats in a stepped boss. Pivot cheeks support both finger lifts.",
+        "finish": "Both rounded shells read as warm ivory. The black speed brake and thumb pad separate from their dark plate.",
+        "neighbor_check": "The MIC stencil is clear from below. OFF, IDLE, MIL and MAX remain legible beside the lid.",
+        "views": [
+          "study_bench_throttle0",
+          "study_bench_throttleDetail0",
+          "study_bench_paddles0",
+          "supp_sidelight_hand0",
+          "study_day_port400",
+          "study_night_port400"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_cabin",
+        "reference": "Manual 12 Fig 1-31, owner studies 05 and 06, return 01",
+        "construction": "The narrow cuffs seat in curved tracks. The plain instructor stems omit pilot lifts.",
+        "finish": "Matched ivory grips, turned end button and continuous guide lips.",
+        "neighbor_check": "The flap lever stays clear of the lid. AUTO and UP flank the blank center and MIC remains legible.",
+        "views": [
+          "study_bench_throttle1",
+          "study_bench_throttleDetail1",
+          "study_bench_paddles1",
+          "supp_sidelight_hand1",
+          "study_day_port401",
+          "study_night_port401"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "console_edges": {
+      "images": [
+        3,
+        4,
+        5
+      ],
+      "pilot": {
+        "reviewer": "control_station",
+        "reference": "Full cockpit 19, owner 30, returns 03 to 05",
+        "construction": "The fuel and oxygen box has layered lid and seated screws.",
+        "finish": "The metal edge stays visible at the lug on the sill.",
+        "neighbor_check": "The enclosure clears the IFF controls.",
+        "views": [
+          "study_bench_switchFoot0",
+          "supp_bench_transfer0",
+          "supp_bench_trim0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_station",
+        "reference": "Full cockpit 19, owner 30, returns 03 to 05",
+        "construction": "The dimming plate meets the map case and strap.",
+        "finish": "The bright screw line reads cleanly against the matte face.",
+        "neighbor_check": "The anti-G test plate and pitch controls stay clear of the hose.",
+        "views": [
+          "study_bench_switchFoot1",
+          "supp_bench_transfer1",
+          "supp_bench_trim1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "guards": {
+      "images": [
+        12
+      ],
+      "pilot": {
+        "reviewer": "control_station",
+        "reference": "Owner 17, full cockpit 04, 08 and 17, return 12",
+        "construction": "Fuel covers hinge open to expose the levers in ctrl_first_switchSide0 and ctrl_second_switch0.",
+        "finish": "The guards curve around the red HOOK button, retaining their stripes.",
+        "neighbor_check": "The neighboring lamp and dial remain clear.",
+        "views": [
+          "study_bench_hook0",
+          "study_bench_gearSide0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_station",
+        "reference": "Owner 17, full cockpit 04, 08 and 17, return 12",
+        "construction": "The fuel cover pivots clear of the lever in ctrl_first_switchSide1. Override covers sit apart from the jettison control.",
+        "finish": "Bright stripes define the edges of the black guards.",
+        "neighbor_check": "FLAPS and HOOK remain clear of the gear wheel and altimeter.",
+        "views": [
+          "study_bench_gear1",
+          "study_bench_gearSide1",
+          "supp_bench_override1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    },
+    "sight": {
+      "images": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "pilot": {
+        "reviewer": "control_station",
+        "reference": "Full cockpit 03, 04, 13, 14, owner 03 and 09, returns 13 to 16",
+        "construction": "The aperture, film counter and lock are distinct parts.",
+        "finish": "Light wear defines edges of the dark housing.",
+        "neighbor_check": "The glass stays and side-mounted indexer clear the pad and clock.",
+        "views": [
+          "study_bench_camera0",
+          "study_bench_slot0",
+          "study_bench_postL0",
+          "supp_bench_indexer0"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      },
+      "instructor": {
+        "reviewer": "control_station",
+        "reference": "Full cockpit 03, 04, 13, 14, owner 03 and 09, returns 13 to 16",
+        "construction": "The rear indexer mounts on a low bracket with two screws.",
+        "finish": "The matte hood makes the green ring distinct.",
+        "neighbor_check": "The three cells remain visible against the forward seat.",
+        "views": [
+          "study_day_wide1",
+          "study_day_leanL1",
+          "study_bench_camera1",
+          "supp_bench_indexer1"
+        ],
+        "art": "accepted",
+        "defects": "accepted"
+      }
+    }
+  },
+  "integration": {
+    "reviewer": "control_whole",
+    "decision": "accepted",
+    "targets_sha256": "93a5ca87c1d28ca64134d290e20ded3cf3d528ee7fa95c265686104acf5cfe34",
+    "observations": "The six UE imports and 432 indexed views preserve station-specific binding, lighting and display placement. Both vent surrounds stay closed through the high-tilt sweep. Guard lips have distinct wear and mounted hinges. Neutral paint repeats on hardware and rails. Crown pad folds differ by seat. Outside-cone samples within 400 mm fall behind the eyes at the seat tops. The unmapped surfaces are mirror faces. The second editor run reproduced all 1,810 commands and 469 component returns. All picks remain reachable in the sampled poses. At +85 mm the instructor proxy clips the canopy and part of MASTER. The +50 mm monitor is clear. Steering requires a lean for a direct view and 18 of 36 extreme stick cases contact surrogate thighs. No live-input or VR finding."
+  },
+  "missing_close_views": {
+    "pilot": {
+      "TandemCanopy_Clamshell": {
+        "reviewer": "control_whole",
+        "basis": "shared_geometry",
+        "evidence": "The tandem canopy driver carries 1,070 rear link triangles, 1,772 mm from the pilot eye at the nearest vertex. It parents InstructorCanopy_Balance and InstructorCanopy_Frame. The two mounts are visible in supp_bench_aftPivot1 and supp_bench_portPivot1 at a minimum distance of 205 mm. Study the pin, slot and deck in study_closed_portStay1, study_mid_portStay1 and study_raised_portStay1. PilotCanopy_Balance carries the separate front links."
+      }
+    },
+    "instructor": {}
+  }
+}
