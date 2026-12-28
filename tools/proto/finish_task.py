@@ -30,7 +30,8 @@ from production import branch_for, check_family_candidates, check_review, matche
 from rigid_skin import rigid_joint_geometry
 from scratch_hygiene import prune_completed_task_renders
 from start_next_task import main_ref
-from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, dhash_hamming, verify_pack_on_disk
+from sync_visual_refs import IMAGE_EXTS, compute_dhash_and_luma_std, verify_pack_on_disk
+import reference_scan
 from verify_exterior import verify_exterior_manifest
 
 try:
@@ -245,7 +246,7 @@ def _trim_uniform_letterbox(tile_im):
     tw, th = gray.size
     if tw < 48 or th < 48:
         return None
-    px = list(gray.get_flattened_data()) if hasattr(gray, "get_flattened_data") else list(gray.getdata())
+    px = gray.tobytes()  # 8-bit L, one byte per pixel
     # Skip 1px border outline drawn around tiles
     inset = 2
     col_active = []
@@ -287,6 +288,73 @@ def _iter_contact_sheet_subregions(im) -> list[tuple[str, object]]:
     return regions
 
 
+def _comparison_sample(vault: Path, entry: dict) -> bytes | None:
+    """Use only the locked bytes. If unavailable, retain the original near-hash rejection."""
+    rel = entry.get("local_rel_path")
+    if not rel or Image is None:
+        return None
+    path = (vault / rel).resolve()
+    if not path.is_relative_to(vault.resolve()) or not path.is_file():
+        return None
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != str(entry.get("sha256", "")).lower():
+        return None
+    with Image.open(io.BytesIO(raw)) as image:
+        return reference_scan.sample(image)
+
+
+def _scan_reference_blob(digest, blob, references):
+    exact, photos = references
+    if b"OCS_REF_COMPARISON_SHEET" in blob:
+        return "embeds a reference comparison contact sheet (OCS_REF_COMPARISON_SHEET)"
+    if digest in exact:
+        return f"embeds verbatim bytes of visual_refs item `{exact[digest]}` (SHA-256={digest[:16]}...)"
+    if Image is None or not photos:
+        return ""
+    # Pillow cannot decode GPU block-compressed KTX2. Its exact bytes and
+    # reference markers have still been checked above.
+    if blob.startswith(b"\xabKTX 20\xbb\r\n\x1a\n"):
+        return ""
+    with Image.open(io.BytesIO(blob)) as image:
+        if str(image.info.get("OCS_REF_COMPARISON_SHEET", "")) == "1":
+            return "carries OCS_REF_COMPARISON_SHEET=1 metadata"
+        for tag, region in [("full", image), *_iter_contact_sheet_subregions(image)]:
+            dh, std = compute_dhash_and_luma_std(region)
+            if not _is_informative_dhash(dh, std):
+                continue
+            code, thumb = int(dh, 16), None
+            radius = 4 if tag == "full" else 3
+            for sid, source_code, source in photos:
+                distance = (source_code ^ code).bit_count()
+                # Also catch re-encodes just outside the original radius.
+                if distance > 8:
+                    continue
+                if thumb is None:
+                    thumb = reference_scan.sample(region)
+                if reference_scan.confirm(thumb, source, near_hash=distance <= radius):
+                    return (f"({tag}) perceptually matches reference photograph `{sid}` "
+                            f"(dHash distance={distance}). Never bake reference imagery into output.")
+    return ""
+
+
+def _reference_blobs(repo, files):
+    """Yield embedded and loose images in order without retaining the whole branch."""
+    for fp in sorted(files):
+        low = fp.name.lower()
+        try:
+            label = fp.relative_to(repo).as_posix()
+        except ValueError:
+            label = fp.name
+        if low.endswith(".glb"):
+            yield from _extract_glb_embedded_images(fp)
+        elif low.endswith((".html", ".htm")):
+            html = fp.read_text(encoding="utf-8", errors="ignore")
+            for idx, m in enumerate(re.finditer(r"data:image/[A-Za-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)", html)):
+                yield f"{label}#data_uri[{idx}]", base64.b64decode(m.group(1), validate=True)
+        elif low.endswith(LOOSE_IMAGE_EXTS):
+            yield label, fp.read_bytes()
+
+
 def audit_zero_reference_photo_leak(
     repo: Path,
     task_dir: Path,
@@ -311,13 +379,14 @@ def audit_zero_reference_photo_leak(
             return violations
 
     ref_sha_map: dict[str, str] = {}
-    ref_photo_dhashes: list[tuple[str, str]] = []
-    seen_dhash_keys: set[tuple[str, str]] = set()
+    ref_photo_dhashes: list[tuple[str, int, bytes | None]] = []
+    seen_dhash_keys = set()
 
-    def _register_dhash(sid: str, dh: str, std: float) -> None:
-        if _is_informative_dhash(dh, std) and (sid, dh) not in seen_dhash_keys:
-            seen_dhash_keys.add((sid, dh))
-            ref_photo_dhashes.append((sid, dh))
+    def _register_dhash(sid: str, dh: str, std: float, sample: bytes | None) -> None:
+        key = (sid, dh, sample)
+        if _is_informative_dhash(dh, std) and key not in seen_dhash_keys:
+            seen_dhash_keys.add(key)
+            ref_photo_dhashes.append((sid, int(dh, 16), sample))
 
     if lock_path.is_file():
         try:
@@ -334,7 +403,11 @@ def audit_zero_reference_photo_leak(
                 dh = entry.get("dhash_hex")
                 std = float(entry.get("luma_std", 0.0))
                 if isinstance(dh, str):
-                    _register_dhash(sid, dh, std)
+                    try:
+                        sample = _comparison_sample(lock_path.parent, entry)
+                    except (OSError, ValueError) as exc:
+                        return [f"Cannot decode locked reference {sid} ({exc})"]
+                    _register_dhash(sid, dh, std, sample)
 
     # Unconditionally hash all local .gitignore'd owner_study images on disk (fail closed across all tasks).
     study_roots = [repo / "reference_docs" / "visual_refs" / "owner_study"]
@@ -362,7 +435,7 @@ def audit_zero_reference_photo_leak(
                 try:
                     with Image.open(io.BytesIO(raw_o)) as oim:
                         odh, ostd = compute_dhash_and_luma_std(oim)
-                        _register_dhash(rel_id, odh, ostd)
+                        _register_dhash(rel_id, odh, ostd, reference_scan.sample(oim))
                 except Exception as exc:
                     return [f"Failed to decode local `owner_study` image `{rel_id}` for dHash firewall ({exc}); failing closed."]
 
@@ -376,64 +449,16 @@ def audit_zero_reference_photo_leak(
         if p.is_file() and "_renders" not in p.parts:
             scan_files.add(p)
 
-    candidate_blobs: list[tuple[str, bytes]] = []
-    for fp in sorted(scan_files):
-        low = fp.name.lower()
-        try:
-            rel_label = fp.relative_to(repo.resolve()).as_posix()
-        except ValueError:
-            rel_label = fp.name
-        if low.endswith(".glb"):
-            candidate_blobs.extend(_extract_glb_embedded_images(fp))
-        elif low.endswith((".html", ".htm")):
-            html_txt = fp.read_text(encoding="utf-8", errors="ignore")
-            for idx, m in enumerate(re.finditer(r"data:image/[A-Za-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)", html_txt)):
-                try:
-                    candidate_blobs.append((f"{rel_label}#data_uri[{idx}]", base64.b64decode(m.group(1))))
-                except Exception:
-                    pass
-        elif low.endswith(LOOSE_IMAGE_EXTS):
-            candidate_blobs.append((rel_label, fp.read_bytes()))
-
-    for label, blob in candidate_blobs:
-        if b"OCS_REF_COMPARISON_SHEET" in blob:
-            violations.append(
-                f"{label} embeds a side-by-side reference comparison contact sheet (`OCS_REF_COMPARISON_SHEET`); "
-                "comparison sheets belong strictly inside `.gitignore`d `prototypes/<id>/_renders/`."
-            )
-            continue
-        digest = hashlib.sha256(blob).hexdigest()
-        if digest in ref_sha_map:
-            violations.append(
-                f"{label} embeds verbatim bytes of visual_refs item `{ref_sha_map[digest]}` (SHA-256={digest[:16]}...)"
-            )
-            continue
-        if Image is not None and ref_photo_dhashes:
-            try:
-                with Image.open(io.BytesIO(blob)) as im:
-                    if str(im.info.get("OCS_REF_COMPARISON_SHEET", "")) == "1":
-                        violations.append(f"{label} carries `OCS_REF_COMPARISON_SHEET=1` metadata.")
-                        continue
-                    probes = [("full", im), *_iter_contact_sheet_subregions(im)]
-                    matched = False
-                    for probe_tag, sub_im in probes:
-                        dh, std = compute_dhash_and_luma_std(sub_im)
-                        if not _is_informative_dhash(dh, std):
-                            continue
-                        for rsid, rdh in ref_photo_dhashes:
-                            dist = dhash_hamming(dh, rdh)
-                            if dist <= 3 or (probe_tag == "full" and dist <= 4):
-                                violations.append(
-                                    f"{label} ({probe_tag}) perceptually matches reference photograph `{rsid}` "
-                                    f"(dHash distance={dist}); reference imagery is strictly for visual/dimensional study "
-                                    "and must NEVER be baked into textures or review packets."
-                                )
-                                matched = True
-                                break
-                        if matched:
-                            break
-            except Exception:
-                pass
+    if ref_photo_dhashes and Image is None:
+        return ["Pillow is required to compare the locked reference photographs."]
+    try:
+        blobs = _reference_blobs(repo.resolve(), scan_files)
+        for label, issue in reference_scan.scan_unique(
+            blobs, _scan_reference_blob, (ref_sha_map, ref_photo_dhashes)
+        ):
+            violations.append(f"{label} {issue}")
+    except Exception as exc:
+        violations.append(f"Reference scan could not complete. Refusing delivery ({exc}).")
     return violations
 
 
