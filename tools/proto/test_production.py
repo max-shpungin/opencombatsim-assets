@@ -377,6 +377,37 @@ for (const [keys, axis, sign] of [["WS", 2, -1], ["AD", 0, -1], ["QE", 3, 1],
             self.assertEqual(tool.main(), code, out.getvalue())
         return out.getvalue()
 
+    def test_handoffs_task_limits_output_and_requires_read_only_mode(self):
+        self.git("init", "-b", "main")
+        (self.root / "queue.toml").write_text("tasks=[]", encoding="utf-8")
+        (self.root / "DECISIONS.md").write_text("Ledger", encoding="utf-8")
+        statuses = []
+        for slug, legacy in (("test-one", "P-1"), ("test-two", "P-2")):
+            directory = "prototypes/" + slug.replace("-", "_")
+            (self.root / directory).mkdir(parents=True)
+            (self.root / directory / "TRACK_A.md").write_text(slug, encoding="utf-8")
+            statuses.append(dict(task=dict(id=slug, legacy_id=legacy, dir=directory), existing=[]))
+        self.git("add", "queue.toml", "DECISIONS.md", "prototypes")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-m", "Fixture")
+        with patch.object(start, "evaluate_queue", return_value=(statuses, {})):
+            args = ("--handoffs", "--json")
+            notes = json.loads(self.call(start, *args))
+            self.assertEqual([n["text"] for n in notes], ["Ledger", "test-one", "test-two"])
+            for query in ("test-one", "p-1", "test_one", "prototypes/test_one", "unknown"):
+                with self.subTest(query=query):
+                    result = json.loads(self.call(start, *args, "--handoffs-task", query))
+                    self.assertEqual(result, [] if query == "unknown" else [notes[1]])
+            linked = self.root / "linked"
+            self.git("worktree", "add", "-b", "proto/test-one", str(linked))
+            statuses[0]["existing"] = ["refs/heads/proto/test-one"]
+            (linked / "prototypes/test_one/TRACK_A.md").write_text("Pending", encoding="utf-8")
+            result = json.loads(self.call(start, *args, "--handoffs-task", "P-1"))
+            self.assertEqual([n["text"] for n in result], ["test-one", "Pending"])
+        with self.assertRaises(SystemExit) as error:
+            self.call(start, "--handoffs-task", "test-one")
+        self.assertEqual(error.exception.code, 2)
+
     @unittest.skipUnless(sys.platform == "win32", "Windows redirected CLI output")
     def test_redirected_handoff_preserves_unicode(self):
         self.git("init", "-b", "main")

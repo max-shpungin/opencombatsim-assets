@@ -187,24 +187,40 @@ def merge_prereq_branches(repo: Path, prereqs: list[dict]) -> list[str]:
     return merged
 
 
-def handoffs(repo: Path, base: str, statuses: list[dict]) -> list[dict]:
+def handoffs(repo: Path, base: str, statuses: list[dict], task_id: str | None = None) -> list[dict]:
     """Collect task-local notes from each owner branch, including unmerged work."""
     notes = []
-    ledger = run_git(repo, ["show", f"{base}:DECISIONS.md"], False)
-    if ledger.returncode == 0:
-        notes.append({"source": f"{base}:DECISIONS.md", "text": ledger.stdout})
-    replies = repo.parent / "ocs-local" / "docs" / "TRACK_B_REPLIES.md"
-    if replies.is_file():
-        notes.append({"source": str(replies), "text": replies.read_text(encoding="utf-8")})
+    if task_id is None:
+        ledger = run_git(repo, ["show", f"{base}:DECISIONS.md"], False)
+        if ledger.returncode == 0:
+            notes.append({"source": f"{base}:DECISIONS.md", "text": ledger.stdout})
+        replies = repo.parent / "ocs-local" / "docs" / "TRACK_B_REPLIES.md"
+        if replies.is_file():
+            notes.append({"source": str(replies), "text": replies.read_text(encoding="utf-8")})
+    else:
+        query = task_id.strip().replace("\\", "/").rstrip("/").casefold()
+        statuses = [entry for entry in statuses
+                    if matches_task_id(entry["task"], query)
+                    or query in (entry["task"]["dir"].casefold(), Path(entry["task"]["dir"]).name.casefold())]
     files = set(run_git(repo, ["ls-tree", "-r", "--name-only", base, "prototypes"]).stdout.splitlines())
     for entry in statuses:
         name = entry["task"]["dir"] + "/TRACK_A.md"
         seen = set()
-        local = repo / name
-        if local.is_file():
-            body = local.read_text(encoding="utf-8").strip()
-            seen.add(body)
-            notes.append({"source": name, "text": body})
+        copies = [(name, repo / name)]
+        # A pending question may exist only in the task owner's linked worktree.
+        if task_id is not None:
+            for ref in entry["existing"]:
+                if ref.startswith("refs/heads/"):
+                    root = run_git(repo, ["for-each-ref", "--format=%(worktreepath)", ref]).stdout.strip()
+                    if root and Path(root) != repo:
+                        path = Path(root) / name
+                        copies.append((str(path), path))
+        for source, local in copies:
+            if local.is_file():
+                body = local.read_text(encoding="utf-8").strip()
+                if body not in seen:
+                    seen.add(body)
+                    notes.append({"source": source, "text": body})
         for ref in entry["existing"] + ([base] if name in files else []):
             result = run_git(repo, ["show", f"{ref}:{name}"], False)
             body = result.stdout.strip()
@@ -228,7 +244,11 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON only")
     parser.add_argument("--advice", action="store_true", help="Read-only local session recommendation")
     parser.add_argument("--handoffs", action="store_true", help="Read local Track A/B decisions and questions")
+    parser.add_argument("--handoffs-task", metavar="SLUG-OR-LEGACY-ID",
+                        help="With --handoffs, show only this task's TRACK_A.md notes")
     args = parser.parse_args()
+    if args.handoffs_task is not None and not args.handoffs:
+        parser.error("--handoffs-task requires --handoffs")
     if args.advice or args.handoffs:
         args.dry_run = args.no_fetch = True
     if not args.dry_run and (args.local_queue or args.skip_ref_check or args.allow_dirty):
@@ -271,7 +291,7 @@ def main() -> int:
         return 2
     statuses, _ = evaluate_queue(repo, base_ref, queue)
     if args.handoffs:
-        notes = handoffs(repo, base_ref, statuses)
+        notes = handoffs(repo, base_ref, statuses, args.handoffs_task)
         if args.json:
             print(json.dumps(notes, indent=2))
         else:
