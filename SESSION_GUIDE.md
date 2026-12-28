@@ -39,6 +39,13 @@ The coordinator checks [the shared workflow](tools/asset_quality/WORKFLOW.md) on
 3. On main, apply demonstrated routine improvements to the responsible skill or diagnostic, update its version and test the existing workflow. For a restricted branch, include the case ID, proposed change and paired tests in its existing checkpoint. At the next authorized main maintenance session, process these items with the shared findings. Never modify a gate to clear a submission. Keep a short trace of the motivating case IDs with changes.
 4. At handoff report genuine blockers, limits and required approval. Keep routine discovery, corrections and retests internal. Do not ask Max to operate the tools or schedule recurring audits. This workflow runs during project work. It installs no background service.
 
+## Publishing an approved delivery
+
+1. Confirm Max authorized publication of the exact accepted candidate. Keep unapproved, WIP, checkpoint-only and `sandbox/*` branches local unless Max explicitly authorizes an exception. The finisher commits locally only. Never push development history or merge a delivery into main.
+2. In a clean isolated checkout create the queue's `proto/<slug>` at current main. Copy an explicit list of approved assets, manifests, locked packet, reproducible source, SOURCES, review and compact final evidence. Preserve approved bytes, all required approval views and limitations. Keep superseded passes, render sweeps, revision directories, private studies and files >= 50 MiB out of GitHub. Record retained evidence in the review digest map. Keep any task-specific rebuild inputs under the task directory.
+3. Run the normal finisher dry run and local receipt commit, then `python tools/proto/verify_assets_repo.py`. Check the new receipt inventories and compare asset hashes to the approved originals. Run `python tools/proto/check_publication.py --id <slug> --commit HEAD` on the final commit. It checks the single parent, scope, receipt, evidence and size. Inspect the file list and total size manually. Automated checks cannot grant Director approval.
+4. Verify origin/main matches the reported base. Push only the checked SHA to the named destination with `git push --no-follow-tags origin <checked-sha>:refs/heads/proto/<slug>`. Stop on divergence. Never force an update without separate authorization. Verify remote hashes and local receipt discovery with `python tools/proto/start_next_task.py --dry-run --no-fetch --json`. Keep active dependent worktrees intact.
+
 ## Session effort
 
 ### Escalate for a reason

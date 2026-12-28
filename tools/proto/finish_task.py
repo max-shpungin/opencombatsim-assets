@@ -629,7 +629,7 @@ def main() -> int:
     parser.add_argument("--summary", required=True, help="Concise plain-English completion summary")
     parser.add_argument("--notes", default="", help="Optional plain-English owner review notes or findings")
     parser.add_argument("--repo", type=Path, default=None, help="Repository/worktree root (defaults to git toplevel)")
-    parser.add_argument("--push", action="store_true", help="Push the proto/<id> branch to origin after committing")
+    # Publication is a separate approved squash. Never push a development branch here.
     parser.add_argument("--keep-renders", action="store_true", help="Skip automatic `_renders/` scratch pruning after receipt commit")
     parser.add_argument("--dry-run", action="store_true", help="Validate without writing receipt or committing")
     args = parser.parse_args()
@@ -863,12 +863,6 @@ def main() -> int:
         return 5
 
     commit_sha = run_git(repo, ["rev-parse", "--short", "HEAD"]).stdout.strip()
-    if args.push:
-        push_proc = run_git(repo, ["push", "-u", "origin", current_branch], check=False)
-        if push_proc.returncode != 0:
-            print(f"ERROR: git push failed:\n{push_proc.stderr}", file=sys.stderr)
-            return 5
-
     print(f"COMPLETED {tid} on `{current_branch}` @ {commit_sha}")
     print(f"  Receipt: {task['dir']}/RECEIPT.json & {task['dir']}/RECEIPT.md")
     if review_bytes is not None:
