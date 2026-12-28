@@ -41,8 +41,15 @@ def _correlation(a, b):
     return abs(ab) / math.sqrt(aa * bb)
 
 
+def _vertical_detail(pixels):
+    # Remove the shared horizontal profile already measured by dHash. Scale
+    # by SIDE so roundoff cannot create structure in a constant column.
+    totals = [sum(pixels[i::SIDE]) for i in range(SIDE)]
+    return [v * SIDE - totals[i % SIDE] for i, v in enumerate(pixels)]
+
+
 def confirm(probe: bytes, source: bytes | None, *, near_hash: bool) -> bool:
-    """Keep ambiguous near hits. Only reject a collision when both signals disagree.
+    """Keep ambiguous near hits. Require independent evidence for broad gradients.
 
     The wider search outside the old radius requires strong corroboration.
     An unavailable or flat secondary sample cannot clear a near hit.
@@ -53,10 +60,18 @@ def confirm(probe: bytes, source: bytes | None, *, near_hash: bool) -> bool:
         raise ValueError("Invalid reference sample size")
     luma = _correlation(probe, source)
     edges = _correlation(_edges(probe), _edges(source))
-    if near_hash:
-        return (luma is None or edges is None or luma >= 0.85 or edges >= 0.50
-                or sum(abs(x - y) for x, y in zip(probe, source)) <= 12 * len(probe))
-    return (luma is not None and luma >= 0.97) or (edges is not None and edges >= 0.90)
+    if luma is None or edges is None:
+        return near_hash
+    if luma >= 0.97 or edges >= 0.90:
+        return True
+    if not near_hash:
+        return False
+    if edges >= 0.50 or sum(abs(x - y) for x, y in zip(probe, source)) <= 12 * len(probe):
+        return True
+    if luma < 0.85:
+        return False
+    vertical = _correlation(_vertical_detail(probe), _vertical_detail(source))
+    return vertical is None or vertical >= 0.50
 
 
 def scan_unique(blobs, inspect, references, *, workers=None):

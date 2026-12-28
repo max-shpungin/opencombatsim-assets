@@ -118,6 +118,25 @@ class ReferenceScan(unittest.TestCase):
         a.resize((144, 128)).save(self.root / "leak.png")
         self.assertIn("leak.png", self.audit()[0])
 
+    def test_shared_horizontal_lighting_is_not_independent_corroboration(self):
+        # Same bright side strips. One surface is shaded, the other checkered.
+        source = Image.new("L", (256, 256))
+        panel = source.copy()
+        profile = [135 if x < 80 or x > 208 else 0 for x in range(256)]
+        source.putdata([30 + base + (y // 32) * 4 for y in range(256) for base in profile])
+        panel.putdata([70 + base + (40 if (x // 16 + y // 16) % 2 else -40)
+                       for y in range(256) for x, base in enumerate(profile)])
+        h1, h2 = [int(gate.compute_dhash_and_luma_std(im)[0], 16) for im in (source, panel)]
+        self.assertLessEqual((h1 ^ h2).bit_count(), 4)
+        a, b = map(reference_scan.sample, (source, panel))
+        self.assertGreater(reference_scan._correlation(a, b), 0.85)
+        source.save(self.path)
+        panel.save(self.root / "unrelated.png")
+        source.resize((192, 192)).save(self.root / "copy.jpg", quality=63)
+        result = self.audit()
+        self.assertEqual(len(result), 1, result)
+        self.assertIn("copy.jpg", result[0])
+
     def test_locked_photo_and_missing_or_modified_source(self):
         path = self.vault / "locked.png"
         self.path.rename(path)
