@@ -20,9 +20,9 @@ Max directs the product and the look. Gemini leads Track A architecture, campaig
 
 ### B10 · Cross-track T3 Code relay
 
-Follow [the handoff protocol](DECISIONS.md#how-agents-exchange-information). Write the decision request in `<task_dir>/TRACK_A.md` or, on `main`, `DECISIONS.md`. In T3 Code with both lanes attached, use `delegate_task` for Track A (`antigravity` / `gemini-4-neon`). Omit local `target.projectId`. Name `C:\Users\Max\Projects\ocs-local` as the only writable repo and `C:\Users\Max\Projects\ocs-assets` as read-only in `task`. Outside T3 use `python tools/proto/start_next_task.py --handoffs`.
+Follow [the handoff protocol](DECISIONS.md#how-agents-exchange-information). Write the decision request in `<task_dir>/TRACK_A.md` or, on `main`, `DECISIONS.md`. In T3 Code with both lanes attached, use `delegate_task` for Track A (`antigravity` / default model `gemini-4-neon`). Omit local `target.projectId`. Resolve sibling paths to local checkout or worktree paths at runtime and pass them in `task`. Name `../ocs-local` as the only writable repo and `../ocs-assets` as read-only in `task`. Outside T3 use `python tools/proto/start_next_task.py --handoffs`.
 
-Incoming Track B requests (`codex` / `gpt-6.3-astra`) keep Track A read-only and respect the production firewall. Check `git status -sb` and `git branch --show-current` before writing. Return advice only on conflicting edits, Track B governance outside clean `main`, or `director_gate: yes`. Return the verdict to the caller in one hop. Never delegate back across tracks.
+Incoming Track B requests (`codex` / default model `gpt-6.3-astra`) keep Track A read-only and respect the production firewall. Check `git status -sb` and `git branch --show-current` before writing. Return advice only on conflicting edits, Track B governance outside clean `main`, or `director_gate: yes`. Return the verdict to the caller in one hop. Delegated children never invoke cross-track `delegate_task` or `t3_thread_send`. Top-level agents may notify an existing milestone owner via `t3_thread_send` for one hop only. Recipients must not relay the notification back across tracks.
 
 ### Apply the aircraft skills at existing work steps
 
