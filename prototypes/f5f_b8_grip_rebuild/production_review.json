@@ -1,0 +1,171 @@
+{
+  "task_id": "f5f-b8-grip-rebuild",
+  "decision": "accepted",
+  "passes": 4,
+  "owner_approval": {
+    "owner": "Max",
+    "decision": "approved",
+    "message": "both look good to me - update in all places",
+    "master_sha256": "f806e2864f61c41bcb7e30f3fd21a9735a00905c87df4d096d9ae335bb2b715c",
+    "scope": "Combined crown and lateral flare study shown from the pilot eye. Preserve the switch positions. Apply to the standalone grip and both stations.",
+    "presented_study_sha256": {
+      "b8-pilot-combined.png": "73420eb12a352f9efc4542018d691e2f70fffdf42b6b5434aa6cf097195b7d19",
+      "b8-side-flare.png": "81698990bd1f515a41c6825ed66ac56a7455e96f8e0619a594198e8a9cf48fdd"
+    },
+    "previous_master_sha256": "ac8f9397fba4c0ae736b346dd438c807f4f22b363c9281a177c476785a3ba017"
+  },
+  "independent_review": "After the original standalone retest, Max approved the combined pilot-view studies. A fresh art reviewer matched the exported outline to the approved pilot study and compared OTTO 04 through 06 with both UE installations. Mild brow and hat faceting and a bright crease at the switch blend remain visible close up. A separate blind reader identified the active warnings, radio digits and radar scales. The top marker disappears with the hood fitted. REVIEW.md compares the blind flight estimates to the four commanded states.",
+  "integration_review": "An independent reviewer verified both digests and compared the master and both installations to 91fd47c. Only the shared mould positions and normals changed. Both grips match the master after joint, index and atlas transforms. The 456 bindings and all 18 sampled stick motions and resets agree in UE. The reviewer reproduced the steering rays and 132 leg extrema. No rigid hardware blocker. Keep both right and left leg cases open for occupied fit.",
+  "ue_method": "REVIEW.md gives the commands. Offscreen UE 5.9.0-61469031 Interchange Python editor runs on Windows 11, D3D12 SM5, RTX 5090. Measurements include the GLB and frame hashes, design eyes, control travel, pixel probes and BasePass counts. The locked packet embeds the complete candidate and a native 240 by 240 pilot grip close-up.",
+  "limitations": "F-5F tandem candidate only. Steering needs a lean. The fitted hood obscures the top of the pilot radar. The wider right shoulder increases modeled thigh overlap in some poses. Keep the earlier engine, seat finish and head pose findings open. Occupied family fit, live camera and electrical controls, Rust avionics, packaging, performance and physical headset behavior remain unverified.",
+  "members": {
+    "F-5F tandem cockpit": {
+      "manifests": [
+        "asset_manifest.toml"
+      ],
+      "observation": "Both hand0 and hand1 show the fuller brow and side projections around the fixed hat and release. The black rocker, trigger and steering plunger remain distinct in profile. Both columns meet the original boots."
+    }
+  },
+  "checks": {
+    "dimensions": "The 171.5 mm master has a 64.7 mm head and retains the roll-frame joint at (0, 113, 30) mm in glTF axes in both seats. Imported bounds agree within 0.000002 cm. The centered thigh gap is at least 17.571 mm in the proxy.",
+    "silhouette": "OTTO views 01 to 06 and the approved pilot study guide the bowed spine, flared shelf and broader head. Pilot and shoulder views show the filled crown, 3.5 mm of additional projection at the right and 1.5 mm at the left. Both UE views preserve the controls.",
+    "construction": "The upper mould retains the narrow red trigger lip, dark slot, recessed pin, rocker gasket, cross bolt and nested trim rings. The shoulder blend preserves shared seam positions. All 87 moved positions shift laterally only.",
+    "completeness": "Single tandem assembly with 456 controls, 31 backed by descendants, 59 needles, 178 instrument records, three display materials and 110 independent lens channels. All non-grip meshes and every binding match P-11c.",
+    "motion": "575 pitch and roll combinations per seat plus child sweeps remain seated and clear of cockpit hardware. UE checks include 18 stick controls at stops, intermediate positions and return, 36 canopy poses and the positive 34 degree compass switch.",
+    "materials": "Maintained dark moulding, checker relief, red caps, satin rocker and worn stock remain distinct. All 736 Interchange slots have matching side flags. The shared lamp atlas passes 18 pixel readbacks.",
+    "texture": "Master texels preserved at native density in the three B-8 maps. Adjacent fittings and boot UVs remain clear. Ten UE normal maps are linear with green inversion. No collapsed UVs or opposed normals. Both blind radio readings match.",
+    "authenticity": "1986 F-2 equipment and owner views 24, 25 and 28 govern the black dogfight rocker. Rear trigger remains electrically inoperative. Live search binding, separate rear cage and the P-11c compass correction remain intact.",
+    "transitions": "Single LOD hero cockpit. No LOD transition applies. Checked intermediate control poses and return, scripted power and target loss, paired dogfight windows, fault recovery and restored hood positions.",
+    "presentation": "Design-eye views at both stations and a left lean show the working grip. Blind reader retained the flight scan in twelve exposed native monitor frames from 1080p through ultrawide. Hood obstruction reproduced in all six fitted pilot frames."
+  },
+  "findings": [
+    {
+      "status": "accepted",
+      "observation": "Max approved the first master before installation and then requested the combined crown and asymmetric flare in every current copy. Both stations carry the revised master.",
+      "evidence": "owner_approval.json records the study and master hashes. See evidence/pilot.png, evidence/shoulder.png, isolated_checks.json and measurements.json."
+    },
+    {
+      "status": "accepted",
+      "observation": "Light catches the blend between the release and trim collar. Slight faceting remains along the palm-side brow and trim rings. The switches read separately at seated distance.",
+      "evidence": "evidence/shoulder.png, evidence/grip1_palm.png, evidence/hand0.png and evidence/hand1.png."
+    },
+    {
+      "status": "accepted",
+      "observation": "Both stations retain the working column, switch directions, sight and radar materials, lamp IDs and original fitting geometry.",
+      "evidence": "fit.json, measurements.json, evidence/sweep1_2.png and the B05 section of REVIEW.md."
+    },
+    {
+      "status": "accepted",
+      "observation": "The exposed monitor view preserves the radar picture. The fitted hood masks the top marker as before.",
+      "evidence": "All 18 B06 comparisons in measurements.json. See evidence/day_1920.png and evidence/fitted_day_1920.png."
+    },
+    {
+      "status": "accepted",
+      "observation": "The 99.9 percent triangle warning leaves 144 triangles. Both complete grips and the full original lower hardware fit the ceiling.",
+      "evidence": "check-asset, measurements.json and review_packet.html. The complete 15,490,764-byte GLB is embedded in the 20,951,624-byte packet."
+    },
+    {
+      "status": "deferred",
+      "required": false,
+      "observation": "The leg model flags the same 18 of 36 postures as 91fd47c, compared with 8 at P-11c. The worst nominal overlap remains 26.290 mm at the left rocker. The right thigh overlap at long/148, +1 pitch and -12 roll increased from 5.081 to 8.559 mm.",
+      "impact": "An occupant may restrict travel on either side. Centered thigh clearance is 17.571 mm and minimum shin clearance fell from 14.190 to 13.227 mm.",
+      "owner": "Astra and Track A",
+      "next_action": "At family fit and W5-1 test both seats with flight gear. Include left long/148 at +11 pitch and +12 roll, right long/148 at +1 and -12, and right long/166 with the larger hip at +11 and -12. Check the receiver and actual hand clearance."
+    },
+    {
+      "status": "deferred",
+      "required": false,
+      "observation": "Steering remains hidden at rest. A left lean exposes 41 of 176 target centers per seat.",
+      "impact": "The small visible edge may complicate mouse acquisition.",
+      "owner": "Track A",
+      "next_action": "Replay picking.json with live hover, press, recenter and field of view in W3-18 and W5-1."
+    },
+    {
+      "status": "deferred",
+      "required": false,
+      "observation": "B05 uses scripted states and the B06 monitor pose is provisional. The fitted hood masks 11.67 mm of radar height.",
+      "impact": "Live timing, rear cage electrical status, optical behavior and physical visibility remain open.",
+      "owner": "Track A and Astra",
+      "next_action": "Preserve hood off on monitors and on in VR. Repeat the occupied scan, live avionics, mirrors, camera and hood controls in family and runtime tests."
+    },
+    {
+      "status": "deferred",
+      "required": false,
+      "observation": "Earlier engine scale references, rear seat finish, fine lettering, extreme head poses and runtime checks remain open.",
+      "impact": "The static editor review cannot establish moving texture stability, frame rate or tracked clearance.",
+      "owner": "Astra and Track A",
+      "next_action": "Carry the P-11 readiness items listed in REVIEW.md into family fit, packaged KTX2 and physical OpenXR review."
+    }
+  ],
+  "ue_captures": [
+    "evidence/A_3440.png",
+    "evidence/B_1920.png",
+    "evidence/cleared_1.png",
+    "evidence/compass_lit.png",
+    "evidence/compass_off.png",
+    "evidence/day_1920.png",
+    "evidence/day_2560.png",
+    "evidence/DG_1.png",
+    "evidence/DM_1.png",
+    "evidence/fault_1.png",
+    "evidence/fitted_day_1920.png",
+    "evidence/grip0_profile.png",
+    "evidence/grip0_thumb.png",
+    "evidence/grip1_pair.png",
+    "evidence/grip1_palm.png",
+    "evidence/hand0.png",
+    "evidence/hand1.png",
+    "evidence/MAN_0.png",
+    "evidence/night_1920.png",
+    "evidence/radio0_seat.png",
+    "evidence/radio1_seat.png",
+    "evidence/shape3.png",
+    "evidence/steer0.png",
+    "evidence/steer1.png",
+    "evidence/sweep0_0.png",
+    "evidence/sweep1_2.png",
+    "evidence/track_0.png",
+    "evidence/track_lean0.png",
+    "evidence/track_lean1.png",
+    "evidence/ue5.png"
+  ],
+  "sha256": {
+    "b8_grip.glb": "f806e2864f61c41bcb7e30f3fd21a9735a00905c87df4d096d9ae335bb2b715c",
+    "f5f_2seat.glb": "a64dd050fb0ae1bd3a2d3e2e5c4d05496a0ce72d866cead26c1442066c27cdef",
+    "review_packet.html": "8f8ec5488ed32e204194eb2e80b00871a350693fb56b0047ef48aeeedb83ff79",
+    "evidence/A_3440.png": "3c38d2ad82d5d2d2cdf1fbde783ea2bd3eaf41e3440b244cddf4f20674caa0d4",
+    "evidence/B_1920.png": "281ac8c2fd238e09e7595450d55623636eb703d762f4158a2dd6b36b34a0766b",
+    "evidence/cleared_1.png": "d449188cc7d97b5037e709cfaa5994cb16dfb864ae5c195efd4e1cd34c6b38e3",
+    "evidence/compass_lit.png": "a8d056003812c4e33ec8d0ee016b8647793f1d3c2213f7fe4a886a0374b283cc",
+    "evidence/compass_off.png": "532ccbe0cc9300ef8b87e4f051ab4e74e3359068e2c9050b02eb408a78014368",
+    "evidence/day_1920.png": "ba88a0a6669aa089e72f0d022eb3c970c306f533e310ae0fdcc5f1246e44b684",
+    "evidence/day_2560.png": "e10fd2ff3c0ad8b735a97b060da0da535127abe0a4775cf7a1d0ac6154244f63",
+    "evidence/DG_1.png": "7da4321f562209df9263576eb5823022285e49237f0d51ac974222ca0caa26fb",
+    "evidence/DM_1.png": "0782743dd1a28a178f0b29d8a209b2229d3144f47724cdca9fc4ea779e588119",
+    "evidence/fault_1.png": "54cdbfb30c10f7048d0e2edcb4587c49288c529f74bdbb3fdef9a8f52c795e1a",
+    "evidence/fitted_day_1920.png": "a693f309f24930b48a8b516aaff21e976bfa9f97efff0f74d30dc292e2c14cb8",
+    "evidence/grip0_profile.png": "2313a9a5ee1ad89437139471259bdff83dbb16fbfe8319795b16a6307796129b",
+    "evidence/grip0_thumb.png": "61485472f72273de7e821173ca51a61db467dfb5c854bf3e1569d11bf143c6a3",
+    "evidence/grip1_pair.png": "e46cc7d88b2546455cd782b800055760b043a538c42389ab16e8f2b6530a8ee0",
+    "evidence/grip1_palm.png": "7fa937bdb4d51699815972bdf6d3790759ff07750ea1ce1627fce0b7028f1508",
+    "evidence/hand0.png": "620646cb3f2dd979c8aed2f3d5b22b060ab5e6b5f397248d4d63bb7cf75699df",
+    "evidence/hand1.png": "a14b8cc7f6ee791c54959d91e072fe94e45f04cc92b7e14a5a1569a4087c1625",
+    "evidence/MAN_0.png": "bf415c5585eae75edf43c01f6840bc3ff8c99faa1524e6198d8669d55d46ec0d",
+    "evidence/night_1920.png": "06b971858c81fbaf751af5a7b957d0292e3a59e548dcff16c58e8b321b109980",
+    "evidence/pilot.png": "0605f833a15b762db7ff8f5a94569f049ca00192bd5ca3e438fcaaa946e24fce",
+    "evidence/radio0_seat.png": "7ac7264b955c0f93220931da7d2ed10d4a314c6e97ca702ef3714ee8916ebae9",
+    "evidence/radio1_seat.png": "28d8d80e580dadcfdb38cf583fab32a734725c143b5246cd16ecb362276fa313",
+    "evidence/shape3.png": "a60c54142c83dfc9e6ba30207e0bfe542885b39df63b57f260319761c7a48b22",
+    "evidence/shoulder.png": "fdbaafbd208f287c0dabaae4cda0982ce548f8ceae6417fc2a419780810121d1",
+    "evidence/steer0.png": "168589042a452278d660f5ff0eebacc683149e9eac96ad3e634dffd1f724e62e",
+    "evidence/steer1.png": "db5908a9d355942e96dc776c5b4fc52e6106165fc615f394dccba285e9052893",
+    "evidence/sweep0_0.png": "59047af50dca5d5a5fe977566c8d0199b2ee7605550b66aefdd8e513989fb1ab",
+    "evidence/sweep1_2.png": "70c600781d9406214518f4b0ac87d464f5e4e9fe6b82b7ff6604815537a1ba39",
+    "evidence/thumb.png": "f297b7c2386cab9ea79746b5f305134f692b796f37a065f0c4fc7bceab6544d9",
+    "evidence/track_0.png": "3a66691ac970a9b8288cc22626f4ced619a55f7b7ee522ae87e3649aa93c64aa",
+    "evidence/track_lean0.png": "e0165f10a87b9ad82a3fe2955c1b303d6d7878a9f9442a7147338688a04da3af",
+    "evidence/track_lean1.png": "ca12d29c5182c326529fe972e1ce718c2c1b6e1221ddffd01c59475f8e8f762b",
+    "evidence/ue5.png": "758d35c67762cdcfcf54447a146c275dd5ba9458e43b0a8d656b9fa47faacb1c",
+    "asset_manifest.toml": "93b9a2fdf97bd5e44a171ce9d8f5e295b9352a27472c5c6859439846aba7694a"
+  }
+}

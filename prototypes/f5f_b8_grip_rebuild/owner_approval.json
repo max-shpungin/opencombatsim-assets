@@ -1,0 +1,12 @@
+{
+  "owner": "Max",
+  "decision": "approved",
+  "message": "both look good to me - update in all places",
+  "master_sha256": "f806e2864f61c41bcb7e30f3fd21a9735a00905c87df4d096d9ae335bb2b715c",
+  "scope": "Combined crown and lateral flare study shown from the pilot eye. Preserve the switch positions. Apply to the standalone grip and both stations.",
+  "presented_study_sha256": {
+    "b8-pilot-combined.png": "73420eb12a352f9efc4542018d691e2f70fffdf42b6b5434aa6cf097195b7d19",
+    "b8-side-flare.png": "81698990bd1f515a41c6825ed66ac56a7455e96f8e0619a594198e8a9cf48fdd"
+  },
+  "previous_master_sha256": "ac8f9397fba4c0ae736b346dd438c807f4f22b363c9281a177c476785a3ba017"
+}

@@ -1,0 +1,6170 @@
+{
+  "sha256": "a64dd050fb0ae1bd3a2d3e2e5c4d05496a0ce72d866cead26c1442066c27cdef",
+  "glb_bytes": 15490764,
+  "geometry": {
+    "source": "a756c2c87b234c6a0c552367b9e140c526bcf4b4e0ff12ddaf68cda93e7f4221",
+    "master": "f806e2864f61c41bcb7e30f3fd21a9735a00905c87df4d096d9ae335bb2b715c",
+    "changed_meshes": [
+      "nosewheel_steering_Front",
+      "radar_search_Front",
+      "stick_trigger_Front",
+      "trim_roll_Front",
+      "weapon_release_Front",
+      "stick_roll_Front",
+      "nosewheel_steering_Rear",
+      "radar_search_Rear",
+      "stick_trigger_Rear",
+      "trim_roll_Rear",
+      "weapon_release_Rear",
+      "stick_roll_Rear"
+    ],
+    "shift_gltf_mm": {
+      "nosewheel_steering_Front": [
+        -3.95,
+        -4.42001,
+        6.44999
+      ],
+      "radar_search_Front": [
+        -10.00992,
+        3.61775,
+        13.78482
+      ],
+      "stick_trigger_Front": [
+        0.0,
+        -0.49998,
+        0.20001
+      ],
+      "trim_pitch_Front": [
+        -1.0,
+        -3.57815,
+        16.59999
+      ],
+      "weapon_release_Front": [
+        -0.9,
+        7.72728,
+        13.93346
+      ],
+      "nosewheel_steering_Rear": [
+        -3.95,
+        -4.42001,
+        6.44999
+      ],
+      "radar_search_Rear": [
+        -10.00992,
+        3.61775,
+        13.78479
+      ],
+      "stick_trigger_Rear": [
+        0.0,
+        -0.49998,
+        0.20001
+      ],
+      "trim_pitch_Rear": [
+        -1.0,
+        -3.57815,
+        16.60005
+      ],
+      "weapon_release_Rear": [
+        -0.9,
+        7.72728,
+        13.93343
+      ]
+    },
+    "stock_faces_per_station": 952,
+    "lens_channels": 110,
+    "needles": 59,
+    "quality": {
+      "triangles": 249856,
+      "collapsed": 0,
+      "collapsed_uv_on_live": 0,
+      "coincident_tub_walls": 0,
+      "uv_float32": 249856,
+      "uv_normalized_u16": 0,
+      "uv_half_invalid": 0,
+      "opposed_normals": 0,
+      "min_normal_length": 0.9999998807907104,
+      "min_tangent_length": 1.0,
+      "min_bitangent_length": 1.0
+    },
+    "seats": [
+      {
+        "bindings": 267,
+        "direct_motion": 208,
+        "indirect": 16,
+        "direct_lamp": 43,
+        "needles": 30
+      },
+      {
+        "bindings": 189,
+        "direct_motion": 121,
+        "direct_lamp": 53,
+        "indirect": 15,
+        "needles": 29
+      }
+    ],
+    "images": {
+      "F2_hardware_Normal": {
+        "sha256": "4a59a438d38d377339f55dc21b76e25c15e305a0ebbc12d0a77489e398379f1e",
+        "bytes": 720498
+      },
+      "F2_hardware_ORM": {
+        "sha256": "f7e23cec44052169d0f1c6bf29fcc8c570b10fda9ac844e2e66631d2b283060c",
+        "bytes": 413837
+      },
+      "F2_hardware_Paint": {
+        "sha256": "00e214c7f16efaad6803abfde09def13832db53d7f82e5e2172205aed0740410",
+        "bytes": 153969
+      },
+      "Console_Normal": {
+        "sha256": "d26845dad9e00cd9ffe157021affddb5b099328ec08c42aaf4ade675dda4f954",
+        "bytes": 317017
+      },
+      "Console_ORM": {
+        "sha256": "f8fcc823c991b27f35be738d88a565c0765fe878f09f50f9fc213d2108cbcecc",
+        "bytes": 411751
+      },
+      "Console_Color": {
+        "sha256": "eb552cacc83369049bebc152b5b6f8813c40ebe30ff0086eea6f9cbe525e85dc",
+        "bytes": 135159
+      },
+      "Instructor_Normal": {
+        "sha256": "800b4cb9027103bc21ec845034bab0e41add4148decb5ced9d05a4f0188c46a8",
+        "bytes": 100941
+      },
+      "Instructor_ORM": {
+        "sha256": "95a9ca896e3da86b57d82fde265a1fc66551f804492dff1d674106d806dce6ef",
+        "bytes": 130983
+      },
+      "Instructor_Color": {
+        "sha256": "e3dedc838cbc94f82f9f47a34d206cb8fe7eb97a5a94a5ab395b8dbbd0c1038b",
+        "bytes": 56011
+      },
+      "Northrop_Normal": {
+        "sha256": "1df29eb907bdb8f2bd14a9b27f0aaa9fdbf6c30a3e00ffb04faa689e8d8b125b",
+        "bytes": 111472
+      },
+      "Northrop_ORM": {
+        "sha256": "2bb1222712cdc264cdd7ea5ce5858f60490af4478e65f370b7907a808242724a",
+        "bytes": 62560
+      },
+      "Northrop_Albedo": {
+        "sha256": "03ef4c8d19fdb8e8690f1793fe33197245ab112e1b584a1ce6491e0f6bdd76ba",
+        "bytes": 216699
+      },
+      "E3_Recesses": {
+        "sha256": "f25acd0575b1e44a3d1547357588b75d9167fba5013e2026935d96df5f2ab4d3",
+        "bytes": 232881
+      },
+      "E3_ORM": {
+        "sha256": "5139d9942ce926015c469221aee8c19b1fd7b2cc83b64b05ffd9d6c2b44d19e7",
+        "bytes": 264260
+      },
+      "E3_Legends": {
+        "sha256": "9f2710a3405bb3264557852793692dc6bd9cbb196240e65ab80b38bed12e2d21",
+        "bytes": 212155
+      },
+      "Quadrant_Normal": {
+        "sha256": "4dfd4ab21bbde2b85d38cdd72c364208e6cfa0cd6a80996921a7c00a4724be81",
+        "bytes": 123361
+      },
+      "Quadrant_ORM": {
+        "sha256": "925767f3d0d9f49b1b0d1fac59e0e18d944d311cc371ee4464d31193d0315341",
+        "bytes": 56159
+      },
+      "Quadrant_Color": {
+        "sha256": "f1e27d6fc69eb471239149262aeb6c14909440a6d3376af42faa6352a22252b0",
+        "bytes": 49509
+      },
+      "B8_Normal": {
+        "sha256": "87a53c10af23db12276f041ef5cf6f7a3a705d3323a0604db52d1595230042fe",
+        "bytes": 314404
+      },
+      "B8_ORM": {
+        "sha256": "974691e0756795c1c52a61d88eb4d5695a5d6dabe39cce8c93b7557823a768b3",
+        "bytes": 238103
+      },
+      "B8_Albedo": {
+        "sha256": "955177e4eb6a845eb4fae0a2153bc211822d59527150fd0cd52fb85ec4129402",
+        "bytes": 298282
+      },
+      "E3_shell_Normal": {
+        "sha256": "fe65ba29b228b920f7bb2ba44541c86fcf2e2cce960a8b16d92062968809ab2a",
+        "bytes": 132265
+      },
+      "E3_shell_ORM": {
+        "sha256": "fa80043a93ec53b422af660c7e7e7f33322f394e4b0cb0034c9bd9dd2e019e0b",
+        "bytes": 115841
+      },
+      "E3_shell_Paint": {
+        "sha256": "f06d472ef4a63775df38537447dbcc6d868985714c0643820f412e3cb6e9964a",
+        "bytes": 196892
+      },
+      "F2_Annunciators_ORM": {
+        "sha256": "3a56f5dc7e63e1ab15a68195b10cfffeb4992d9f2bb60663b07cee1f22f1adf0",
+        "bytes": 45903
+      },
+      "F2_Annunciators_Color": {
+        "sha256": "aaded9b25a77994c9b214b177ee58db5409861930e431fd9f4eafe66e064bd42",
+        "bytes": 85934
+      },
+      "F2_Annunciators_Normal": {
+        "sha256": "a02ff27308ba3760586b4882e78e689f257d08f7dad217a520e0d241ec02fcdc",
+        "bytes": 115366
+      },
+      "F2_Annunciators_Emission": {
+        "sha256": "6e10dadf52b4094b258d1b18b082ec371ddd2953872cda8420e67f790c6d5332",
+        "bytes": 91448
+      },
+      "F2_Finishes_ORM": {
+        "sha256": "4dab9e822ed2a13fea3fea156da55c7726931eec097ff0f250db07ba9c4a9acd",
+        "bytes": 62873
+      },
+      "F2_Finishes_Color": {
+        "sha256": "c10e5284da3f92d71abd0f9e5bf7d6633488a5bd94f2002557489a631df2ee8c",
+        "bytes": 59749
+      },
+      "F2_Finishes_Normal": {
+        "sha256": "d3e18cb8fc3974cbeec355156cb4635a4a617b3119122955f889ee51abcea65d",
+        "bytes": 74105
+      }
+    },
+    "changed_first_hits": 23908
+  },
+  "import_report": {
+    "engine": "5.9.0-61469031+++UE5+Release-5.9",
+    "actors": 705,
+    "method": "InterchangeManager.import_scene",
+    "interaction_fields": 4695,
+    "design_eye_uu": {
+      "Shell_Front": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Shell_Rear": [
+        -142.999995,
+        0.0,
+        13.0
+      ]
+    },
+    "max_translation_error_uu": 8.076294880298582e-07,
+    "normal_maps": {
+      "F2_Finishes_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "F2_hardware_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "F2_Annunciators_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Console_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Northrop_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "E3_Recesses": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Quadrant_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "B8_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "Instructor_Normal": {
+        "flip_green": true,
+        "srgb": false
+      },
+      "E3_shell_Normal": {
+        "flip_green": true,
+        "srgb": false
+      }
+    },
+    "errors": [],
+    "imported_nanite": 0,
+    "interchange_sides": {
+      "slots": 736,
+      "single_sided": 717,
+      "opaque_single_sided": 715,
+      "materials": {
+        "F2_Finishes": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "F2_Finishes",
+          "uses": 332
+        },
+        "F2_hardware_Paint_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "F2_hardware_Paint_PBR",
+          "uses": 53
+        },
+        "F2_Annunciators": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "F2_Annunciators",
+          "uses": 114
+        },
+        "Console_Color_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Console_Color_PBR",
+          "uses": 37
+        },
+        "Northrop_Albedo_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Northrop_Albedo_PBR",
+          "uses": 24
+        },
+        "E3_Legends_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "E3_Legends_PBR",
+          "uses": 82
+        },
+        "OCS_RADAR_REPEATER": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "OCS_RADAR_REPEATER",
+          "uses": 1
+        },
+        "Domed_instrument_crystal": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "Domed instrument crystal",
+          "uses": 6
+        },
+        "OCS_RADAR_SCOPE": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "OCS_RADAR_SCOPE",
+          "uses": 1
+        },
+        "Laminated_glass_edge": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "Laminated glass edge",
+          "uses": 1
+        },
+        "OCS_HUD": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "OCS_HUD",
+          "uses": 1
+        },
+        "Quadrant_Color_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Quadrant_Color_PBR",
+          "uses": 8
+        },
+        "Amber_acrylic": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Amber acrylic",
+          "uses": 2
+        },
+        "AOA_dome_red": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "AOA dome red",
+          "uses": 2
+        },
+        "AOA_dome_green": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "AOA dome green",
+          "uses": 2
+        },
+        "AOA_dome_amber": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "AOA dome amber",
+          "uses": 2
+        },
+        "B8_Albedo_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "B8_Albedo_PBR",
+          "uses": 18
+        },
+        "Instructor_Color_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Instructor_Color_PBR",
+          "uses": 3
+        },
+        "E3_shell_Paint_PBR": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "E3_shell_Paint_PBR",
+          "uses": 36
+        },
+        "Blown_acrylic": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "Blown acrylic",
+          "uses": 2
+        },
+        "OCS_CANOPY_GLASS": {
+          "double_sided": true,
+          "defined_by": "MI_Default_Blend_DS",
+          "source": "OCS_CANOPY_GLASS",
+          "uses": 3
+        },
+        "Silvered_mirror": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Silvered mirror",
+          "uses": 2
+        },
+        "Utility_reflector": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Utility reflector",
+          "uses": 2
+        },
+        "Utility_diffuser": {
+          "double_sided": false,
+          "defined_by": "M_Default",
+          "source": "Utility diffuser",
+          "uses": 2
+        }
+      },
+      "mismatches": []
+    },
+    "bounds_error_cm": 1.4920024895559436e-06,
+    "bindings": 456,
+    "instruments": 178
+  },
+  "visible_base_pass": {
+    "s0_normal": {
+      "commands": 255,
+      "triangles": 107271,
+      "csv": "MeshDrawCommandStats-ue_s0_normal_fixed-2026.12.26-12.08.56.csv",
+      "sha256": "27a3604d29137f73e9f6c5ea5ac2ce9508201149827aaabcb69a3714fa3cc47b"
+    },
+    "s0_console": {
+      "commands": 140,
+      "triangles": 146464,
+      "csv": "MeshDrawCommandStats-ue_s0_console_fixed-2026.12.26-12.09.00.csv",
+      "sha256": "39c1d03d7624022519bca75bd4092267b8306ba24ac916a3e8ba03ca3f00dd3c"
+    },
+    "s1_normal": {
+      "commands": 218,
+      "triangles": 172637,
+      "csv": "MeshDrawCommandStats-ue_s1_normal_fixed-2026.12.26-12.09.04.csv",
+      "sha256": "77a32ab21ea530e53e094bde60b557eee50ccf2c9a30591c0e8bc737a6e96093"
+    },
+    "s1_console": {
+      "commands": 111,
+      "triangles": 137522,
+      "csv": "MeshDrawCommandStats-ue_s1_console_fixed-2026.12.26-12.09.08.csv",
+      "sha256": "1e783cb576d40eeba3096304ef8e275f99c945d6a77162176b458cab82225c76"
+    }
+  },
+  "packet_frame": "ue5",
+  "packet_bytes": 20951624,
+  "packet_sha256": "8f8ec5488ed32e204194eb2e80b00871a350693fb56b0047ef48aeeedb83ff79",
+  "travel": {
+    "canopy_samples": 36,
+    "max_pin_cm": 1.0900765867194837e-05,
+    "max_up_error": 6.196162323368171e-07,
+    "rear_radar_search": [
+      -13.0,
+      -0.0,
+      13.0,
+      -0.0
+    ],
+    "rear_stick_trigger": [
+      0.0,
+      -4.0,
+      -8.0,
+      -0.0
+    ],
+    "rear_sight_cage_button": [
+      0.0,
+      -0.9,
+      -1.8,
+      0.0
+    ]
+  },
+  "frames": {
+    "grip0_control": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -212,
+          330,
+          -464
+        ],
+        "offset_rfu_mm": [
+          -212,
+          330,
+          -464
+        ],
+        "pitch": -15.15604046737842,
+        "yaw": 103.27064387640368,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip0_control",
+      "sha256": "1b97fa2726e3a866942878cbb55f9db2483487099d27cf487a6f993fad1a7c8e"
+    },
+    "grip0_worn": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -115,
+          74,
+          -403
+        ],
+        "offset_rfu_mm": [
+          -115,
+          74,
+          -403
+        ],
+        "pitch": -26.95945527797155,
+        "yaw": 29.172545018359997,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip0_worn",
+      "sha256": "92621f324a5d98503d48c0dc79cccdb7d989fd3060181e6b7c943786358d77a9"
+    },
+    "grip0_profile": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -202,
+          410,
+          -366
+        ],
+        "offset_rfu_mm": [
+          -202,
+          410,
+          -366
+        ],
+        "pitch": -33.16770327914147,
+        "yaw": 122.76388849058367,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip0_profile",
+      "sha256": "2313a9a5ee1ad89437139471259bdff83dbb16fbfe8319795b16a6307796129b"
+    },
+    "grip0_pair": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          214,
+          387,
+          -446
+        ],
+        "offset_rfu_mm": [
+          214,
+          387,
+          -446
+        ],
+        "pitch": -17.839556660876436,
+        "yaw": -116.56505117707799,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip0_pair",
+      "sha256": "3bf988ef7e4b52061c484072b17071fbee4a81e11bc99605d33092303004b28a"
+    },
+    "grip0_thumb": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -152,
+          103,
+          -420
+        ],
+        "offset_rfu_mm": [
+          -152,
+          103,
+          -420
+        ],
+        "pitch": -23.820258404568314,
+        "yaw": 40.65456825077092,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip0_thumb",
+      "sha256": "61485472f72273de7e821173ca51a61db467dfb5c854bf3e1569d11bf143c6a3"
+    },
+    "grip0_palm": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          148,
+          92,
+          -410
+        ],
+        "offset_rfu_mm": [
+          148,
+          92,
+          -410
+        ],
+        "pitch": -25.28036426818215,
+        "yaw": -38.21102542556121,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip0_palm",
+      "sha256": "31f82c2fe3f1f331d63e4e613ceca503bf73a40e7906f40736a105e9f4d8a6d4"
+    },
+    "steer0": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -170,
+          150,
+          -120
+        ],
+        "offset_rfu_mm": [
+          -170,
+          150,
+          -120
+        ],
+        "pitch": -66.24668599268941,
+        "yaw": 46.005086005254185,
+        "hfov": 28.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "steer0",
+      "sha256": "168589042a452278d660f5ff0eebacc683149e9eac96ad3e634dffd1f724e62e"
+    },
+    "hand0": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -61.606980578617005,
+        "yaw": 0.0,
+        "hfov": 36.0,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "hand0",
+      "sha256": "620646cb3f2dd979c8aed2f3d5b22b060ab5e6b5f397248d4d63bb7cf75699df"
+    },
+    "grip1_control": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -212,
+          -1100,
+          -334
+        ],
+        "offset_rfu_mm": [
+          -212,
+          330,
+          -464
+        ],
+        "pitch": -15.15604046737842,
+        "yaw": 103.27064387640368,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip1_control",
+      "sha256": "9473978e2c73336c806751b0c3f79b2fce9883b1f54b5f1ff7ab336d8e7145cd"
+    },
+    "grip1_worn": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -115,
+          -1356,
+          -273
+        ],
+        "offset_rfu_mm": [
+          -115,
+          74,
+          -403
+        ],
+        "pitch": -26.95945527797155,
+        "yaw": 29.172545018359997,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip1_worn",
+      "sha256": "5d0c4cff3511d28dcb6610e5b43939e7ac03605644691ec01dbfa134741b06c2"
+    },
+    "grip1_profile": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -202,
+          -1020,
+          -236
+        ],
+        "offset_rfu_mm": [
+          -202,
+          410,
+          -366
+        ],
+        "pitch": -33.16770327914147,
+        "yaw": 122.76388849058367,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip1_profile",
+      "sha256": "1cb8708cfd2e622f0c9ae9ace044cb59fde50a04528fc65fbb71f5db4036921d"
+    },
+    "grip1_pair": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          214,
+          -1043,
+          -316
+        ],
+        "offset_rfu_mm": [
+          214,
+          387,
+          -446
+        ],
+        "pitch": -17.839556660876436,
+        "yaw": -116.56505117707799,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip1_pair",
+      "sha256": "e46cc7d88b2546455cd782b800055760b043a538c42389ab16e8f2b6530a8ee0"
+    },
+    "grip1_thumb": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -152,
+          -1327,
+          -290
+        ],
+        "offset_rfu_mm": [
+          -152,
+          103,
+          -420
+        ],
+        "pitch": -23.820258404568314,
+        "yaw": 40.65456825077092,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip1_thumb",
+      "sha256": "8738b4aa9af13ef1021d67c26b0074d1033d0e65e094853695a8b594e6c10c84"
+    },
+    "grip1_palm": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          148,
+          -1338,
+          -280
+        ],
+        "offset_rfu_mm": [
+          148,
+          92,
+          -410
+        ],
+        "pitch": -25.28036426818215,
+        "yaw": -38.21102542556121,
+        "hfov": 52.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "grip1_palm",
+      "sha256": "7fa937bdb4d51699815972bdf6d3790759ff07750ea1ce1627fce0b7028f1508"
+    },
+    "steer1": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -170,
+          -1280,
+          10
+        ],
+        "offset_rfu_mm": [
+          -170,
+          150,
+          -120
+        ],
+        "pitch": -66.24668599268941,
+        "yaw": 46.005086005254185,
+        "hfov": 28.0,
+        "size": [
+          1056,
+          1056
+        ],
+        "light": 1.0
+      },
+      "source": "steer1",
+      "sha256": "db5908a9d355942e96dc776c5b4fc52e6106165fc615f394dccba285e9052893"
+    },
+    "hand1": {
+      "test": "grips",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -61.606980578617005,
+        "yaw": 0.0,
+        "hfov": 36.0,
+        "size": [
+          1440,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "hand1",
+      "sha256": "a14b8cc7f6ee791c54959d91e072fe94e45f04cc92b7e14a5a1569a4087c1625"
+    },
+    "shape0": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -340,
+          272,
+          -507
+        ],
+        "offset_rfu_mm": [
+          -340,
+          272,
+          -507
+        ],
+        "pitch": -2.525233506671647,
+        "yaw": 88.48370109959674,
+        "hfov": 38.0,
+        "size": [
+          1024,
+          1024
+        ],
+        "light": 1.4
+      },
+      "source": "shape0",
+      "sha256": "d6333fc43035b3e46553e17e020584ed1228f7a1f725d72a515cfa57fbeaec3a"
+    },
+    "shape1": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          305,
+          400,
+          -457
+        ],
+        "offset_rfu_mm": [
+          305,
+          400,
+          -457
+        ],
+        "pitch": -11.229382416438085,
+        "yaw": -111.31393588713335,
+        "hfov": 38.0,
+        "size": [
+          1024,
+          1024
+        ],
+        "light": 1.4
+      },
+      "source": "shape1",
+      "sha256": "cc4dab8373e280669f6328e246ae99da57823cb0454163f63ace8d12b46cd7d7"
+    },
+    "shape2": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -202,
+          66,
+          -448
+        ],
+        "offset_rfu_mm": [
+          -202,
+          66,
+          -448
+        ],
+        "pitch": -14.081623129404683,
+        "yaw": 43.214378961223574,
+        "hfov": 38.0,
+        "size": [
+          1024,
+          1024
+        ],
+        "light": 1.4
+      },
+      "source": "shape2",
+      "sha256": "7586cc2e2d5136563e3cca9bc20584823fa70e33ffd59f9e0d405a2b2b9b7a46"
+    },
+    "shape3": {
+      "test": "grips",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          310,
+          269,
+          -519
+        ],
+        "offset_rfu_mm": [
+          310,
+          269,
+          -519
+        ],
+        "pitch": -0.5540430586419975,
+        "yaw": -87.78320565925982,
+        "hfov": 38.0,
+        "size": [
+          1024,
+          1024
+        ],
+        "light": 1.4
+      },
+      "source": "shape3",
+      "sha256": "a60c54142c83dfc9e6ba30207e0bfe542885b39df63b57f260319761c7a48b22"
+    },
+    "cold_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "cold_0",
+      "sha256": "76d9448ecefba043abef16df50653530129ed147f705f423c86c621825e788f2"
+    },
+    "cold_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "cold_1",
+      "sha256": "1d6d34d2d5fc0ecb64d40bf2389d115674e9c9da540ed0a40973cb3893a4df88"
+    },
+    "stby_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "stby_0",
+      "sha256": "c274b1a252a53462edd96bf6f80431cdcedbd7815dd84ba51f1fb5035d2ff761"
+    },
+    "stby_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "stby_1",
+      "sha256": "89883adc01ae20233005694e466daa7966c7192dfbaff6b39b2f0634c2ec0fe4"
+    },
+    "search_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "search_0",
+      "sha256": "1fe4a2f40bdf5799335952d053b8d4f6592a061c600aa6f8badf5bf59be98ea5"
+    },
+    "search_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "search_1",
+      "sha256": "a7eac04e03abf37c5f3e25134403a0f5359ecc20d9d9f45d756b8cd6d2a8d09d"
+    },
+    "track_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "track_0",
+      "sha256": "3a66691ac970a9b8288cc22626f4ced619a55f7b7ee522ae87e3649aa93c64aa"
+    },
+    "track_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "track_1",
+      "sha256": "8d01fecd2da95396a233214710163d60c103c19e0650458aa253c876ce0ae6f8"
+    },
+    "track_lean0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -18,
+          40,
+          0
+        ],
+        "offset_rfu_mm": [
+          -18,
+          40,
+          0
+        ],
+        "pitch": -9.752424941653784,
+        "yaw": 0.0,
+        "hfov": 49.0,
+        "size": [
+          1920,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "track_lean0",
+      "sha256": "e0165f10a87b9ad82a3fe2955c1b303d6d7878a9f9442a7147338688a04da3af"
+    },
+    "track_lean1": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          18,
+          40,
+          0
+        ],
+        "offset_rfu_mm": [
+          18,
+          40,
+          0
+        ],
+        "pitch": -9.752424941653784,
+        "yaw": 0.0,
+        "hfov": 49.0,
+        "size": [
+          1920,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "track_lean1",
+      "sha256": "ca12d29c5182c326529fe972e1ce718c2c1b6e1221ddffd01c59475f8e8f762b"
+    },
+    "track_loss_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "track_loss_0",
+      "sha256": "bcb3b6338fa60c793caa1a76ebbb795b41d0a9ab5f081e2398dc2c6547d944d4"
+    },
+    "track_loss_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "track_loss_1",
+      "sha256": "96e1c93a72372ff8beffbad4b9df20d2600de50d814d07de6e8c6704f1493fa9"
+    },
+    "DM_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "DM_0",
+      "sha256": "0c48ab7a131b84747dd10c2f7e93a01bc847d90a1fb417cc9f914b7da661e982"
+    },
+    "DM_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "DM_1",
+      "sha256": "0782743dd1a28a178f0b29d8a209b2229d3144f47724cdca9fc4ea779e588119"
+    },
+    "DM_lean0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -18,
+          40,
+          0
+        ],
+        "offset_rfu_mm": [
+          -18,
+          40,
+          0
+        ],
+        "pitch": -9.752424941653784,
+        "yaw": 0.0,
+        "hfov": 49.0,
+        "size": [
+          1920,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "DM_lean0",
+      "sha256": "7dcd5c4742bb9436b93dd0b083565b27762db7f925b1522bde1e7d4d5c5e5c60"
+    },
+    "DM_lean1": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          18,
+          40,
+          0
+        ],
+        "offset_rfu_mm": [
+          18,
+          40,
+          0
+        ],
+        "pitch": -9.752424941653784,
+        "yaw": 0.0,
+        "hfov": 49.0,
+        "size": [
+          1920,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "DM_lean1",
+      "sha256": "66a90457a207b03856c9538133ce82bf932db6d74cdc3fc1d1a47c29d418acce"
+    },
+    "DM_loss_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "DM_loss_0",
+      "sha256": "2169246bd0904b234cedd2c0be140d67e0352fafbad1bc6ad2f823a61bff5149"
+    },
+    "DM_loss_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "DM_loss_1",
+      "sha256": "661980c0c08e156791f9d930d7b0c65c5fbb24ab4d29b7942ca1a217c69ab763"
+    },
+    "DG_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "DG_0",
+      "sha256": "a0ba89bb7305caff40a0acee4d3d7687bf6b7059598c4098491c6003bc7f4f20"
+    },
+    "DG_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "DG_1",
+      "sha256": "7da4321f562209df9263576eb5823022285e49237f0d51ac974222ca0caa26fb"
+    },
+    "DG_loss_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "DG_loss_0",
+      "sha256": "6d5269261b49d5ac0ef4b19d004f6a29203a27c9366c62ba63763bee25d2ad37"
+    },
+    "DG_loss_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "DG_loss_1",
+      "sha256": "9c0f73872575f1c9acc927c43be6da4290e8f8e391237cf89c38cf0042494afa"
+    },
+    "AA1_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "AA1_0",
+      "sha256": "746fe7dd8072fbf17c20a377bd2d9e057802ab3dffc6adc3b0e3687f2bcb5cbe"
+    },
+    "AA1_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "AA1_1",
+      "sha256": "7232e8bbe9d8ffee5d506607492a4e04c328973d36da3b88c07a3d140a8304e1"
+    },
+    "AA2_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "AA2_0",
+      "sha256": "96bdea7ad2be09daf1d9bc9830065e16185b6abb68958be7b7c46703d28d0bd2"
+    },
+    "AA2_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "AA2_1",
+      "sha256": "40b10cf9f2392c7e094cadc7b3d51cf774589bdb0714a53f0c1d937b0e884687"
+    },
+    "AA_loss_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "AA_loss_0",
+      "sha256": "6c77505611edbe264da4f59521f48b23ee493e8f3a6aa016600b45565d67f86d"
+    },
+    "AA_loss_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "AA_loss_1",
+      "sha256": "7ac272c302d0666d17df7dfdb6edc4981995263581a5722433426734cbd672dc"
+    },
+    "MAN_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "MAN_0",
+      "sha256": "bf415c5585eae75edf43c01f6840bc3ff8c99faa1524e6198d8669d55d46ec0d"
+    },
+    "MAN_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "MAN_1",
+      "sha256": "777a4fbdbabe055db9c3ab4d79dc9f2781cf9ab8b53a001e20319d5bca0822d5"
+    },
+    "cage_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "cage_0",
+      "sha256": "4858cb8b54ffbdb9af5268af878eb2b8208b0fbe8afa72122d2d068d0e9f9eaa"
+    },
+    "cage_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "cage_1",
+      "sha256": "34b029595f028ea16c00d5a08d80f46d8bd5cc439964d53aeb9280435da1f469"
+    },
+    "BIT1_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "BIT1_0",
+      "sha256": "c6a91707498d86c79ea63b0a7910849d2bce8d09f4c60cc1f58cdc70004e7c47"
+    },
+    "BIT1_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "BIT1_1",
+      "sha256": "33683d7b6bab7f88eace096b3cc202e73863e78103015fee20c9f6ee11e8d1dd"
+    },
+    "BIT2_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "BIT2_0",
+      "sha256": "b264d38f794a78d343f2e9843d30b2357d50e42c7ec4928b6b3565f422905973"
+    },
+    "BIT2_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "BIT2_1",
+      "sha256": "35abf65d4f89be2a45300b1d61da49db40df2935309459ed6ea452d1ff498511"
+    },
+    "test_top_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "test_top_0",
+      "sha256": "e80583d011672a9e2196325d300412d6e01b4858ba5b810b4592e41bc5e9e374"
+    },
+    "test_top_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "test_top_1",
+      "sha256": "1512f87dcab2b2a3cfab1462f1e1e056e49e5c924a32558ff9544815e2e3a451"
+    },
+    "test_right_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "test_right_0",
+      "sha256": "724782f12379b92b98268cee7b4d2b9e0ea468145178789b6d46153f3810ba11"
+    },
+    "test_right_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "test_right_1",
+      "sha256": "f44d334eb74dfad988645e3b5b349ff107e55b653fdbe119d904de9fb12310c0"
+    },
+    "fault_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "fault_0",
+      "sha256": "7c0104fd8012b789d32a9c8e804f0112a02eeb42dc60392258762848ec0c179f"
+    },
+    "fault_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "fault_1",
+      "sha256": "54cdbfb30c10f7048d0e2edcb4587c49288c529f74bdbb3fdef9a8f52c795e1a"
+    },
+    "cleared_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "cleared_0",
+      "sha256": "d60be350e1764ca9c451cfed95990bda7dd91ed2a27989cdd36d833a0aec8378"
+    },
+    "cleared_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0
+      },
+      "source": "cleared_1",
+      "sha256": "d449188cc7d97b5037e709cfaa5994cb16dfb864ae5c195efd4e1cd34c6b38e3"
+    },
+    "loss_0": {
+      "test": "display",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "loss_0",
+      "sha256": "24ffa48a2b5c5c6b8e20e01370d17775dc7f890e3f185323e4c1d95193ed99db"
+    },
+    "loss_1": {
+      "test": "display",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095
+      },
+      "source": "loss_1",
+      "sha256": "efec4841f8dee73a8f04b760af7670f4fb4443f2ee9512212a2e437da40491b1"
+    },
+    "sweep0_0": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep0_0",
+      "sha256": "59047af50dca5d5a5fe977566c8d0199b2ee7605550b66aefdd8e513989fb1ab"
+    },
+    "sweep0_1": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep0_1",
+      "sha256": "b18f2066be9ff4eea7d8dd81bfc220193edcb6e6042b420aca5c8c76fdb9c580"
+    },
+    "sweep0_2": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep0_2",
+      "sha256": "46637e9f3b34020e97f4c98cba1bf03ba8aadc31b3a73ab08c4c77110f82e7f1"
+    },
+    "sweep0_3": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep0_3",
+      "sha256": "1ade0aaadd7612207a4ac8d2c53345d880b70601d05fecc8833e452fd8527836"
+    },
+    "sweep1_0": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -230,
+          -1062,
+          -263
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep1_0",
+      "sha256": "8034c23159cbc8aa0a3b98d04da164aa4503c8da56bac75498ed60fd506c6ccd"
+    },
+    "sweep1_1": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -230,
+          -1062,
+          -263
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep1_1",
+      "sha256": "9302237e3f86777de041b74c0fb86a7d3e14c631eff437cf6cd01627c07bb2b9"
+    },
+    "sweep1_2": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -230,
+          -1062,
+          -263
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep1_2",
+      "sha256": "70c600781d9406214518f4b0ac87d464f5e4e9fe6b82b7ff6604815537a1ba39"
+    },
+    "sweep1_3": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -230,
+          -1062,
+          -263
+        ],
+        "offset_rfu_mm": [
+          -230,
+          368,
+          -393
+        ],
+        "pitch": -30.906853796587377,
+        "yaw": 110.50142580856625,
+        "hfov": 66.0,
+        "size": [
+          1056,
+          900
+        ],
+        "light": 1.0
+      },
+      "source": "sweep1_3",
+      "sha256": "dc2d3b84f87de0bcd188627dca4e143c09b5ccdacb14d4e17138f6873c9f73ca"
+    },
+    "compass_off": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_off",
+      "sha256": "532ccbe0cc9300ef8b87e4f051ab4e74e3359068e2c9050b02eb408a78014368"
+    },
+    "compass_middle": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_middle",
+      "sha256": "b4c480920eaf3822465098b3d9ede48de76d7fc78a8d6223054105453b89866d"
+    },
+    "compass_lit": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_lit",
+      "sha256": "a8d056003812c4e33ec8d0ee016b8647793f1d3c2213f7fe4a886a0374b283cc"
+    },
+    "compass_dim": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_dim",
+      "sha256": "95c135522cddbc0e4282e7c51e99c883d7c087e82e60093d7ce807fe2e798448"
+    },
+    "compass_loss": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_loss",
+      "sha256": "c6257a97d0a1d8d4c71da9ade8ff3f88016e64ab327941a5fdd06b496c8c48da"
+    },
+    "compass_zero": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_zero",
+      "sha256": "6a2d7d2e3060d4e2b8919815385502ad722306e89df5f928b583b0993f0bd1ca"
+    },
+    "compass_recover": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_recover",
+      "sha256": "1f83da5653f358292ceeef6f7a732a2f62bcb0c24721c29ce2ca1f2165ca83d8"
+    },
+    "compass_reset": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 48.0,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 0.18
+      },
+      "source": "compass_reset",
+      "sha256": "71deac121dfd54a5b66251b7abdd000cbf71fbbb0d0019771f89a816260ed869"
+    },
+    "radio0_dark": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "offset_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "pitch": -18.54584319415112,
+        "yaw": 3.4970597392982494,
+        "hfov": 40.0,
+        "size": [
+          1536,
+          1080
+        ],
+        "light": 0.07
+      },
+      "source": "radio0_dark",
+      "sha256": "506aa9a0d226469912e8961014190825a9a2faa752d9db3eeb2f55b1fba3de13"
+    },
+    "radio0_dim": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "offset_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "pitch": -18.54584319415112,
+        "yaw": 3.4970597392982494,
+        "hfov": 40.0,
+        "size": [
+          1536,
+          1080
+        ],
+        "light": 0.07
+      },
+      "source": "radio0_dim",
+      "sha256": "5e643abb2dc7b61bcd6e08550953c38187dd9048a57f23000395c1686755bb30"
+    },
+    "radio0_full": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "offset_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "pitch": -18.54584319415112,
+        "yaw": 3.4970597392982494,
+        "hfov": 40.0,
+        "size": [
+          1536,
+          1080
+        ],
+        "light": 0.07
+      },
+      "source": "radio0_full",
+      "sha256": "15c50024c400c45514af8d41377b52e803718653460b24bf2f3260b9e69f9051"
+    },
+    "radio0_seat": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -36.647012197759025,
+        "yaw": 0.0,
+        "hfov": 42.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.07
+      },
+      "source": "radio0_seat",
+      "sha256": "7ac7264b955c0f93220931da7d2ed10d4a314c6e97ca702ef3714ee8916ebae9"
+    },
+    "radio0_lean": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          90,
+          125,
+          -125
+        ],
+        "offset_rfu_mm": [
+          90,
+          125,
+          -125
+        ],
+        "pitch": -34.004897404473375,
+        "yaw": -9.549133928735928,
+        "hfov": 38.0,
+        "size": [
+          2040,
+          1360
+        ],
+        "light": 0.07
+      },
+      "source": "radio0_lean",
+      "sha256": "aeff118fd163ac55cc949951b09cd3de900d7a9aee69f92bf048faf0833cb285"
+    },
+    "left_bank": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -216,
+          -232,
+          -306
+        ],
+        "offset_rfu_mm": [
+          -216,
+          -232,
+          -306
+        ],
+        "pitch": -55.76193834968083,
+        "yaw": -85.06583565943993,
+        "hfov": 49.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 0.07
+      },
+      "source": "left_bank",
+      "sha256": "d085f2880553edb36e36eb8ffc0518542deb2c99a51308d8b2178648a53b2540"
+    },
+    "right_bank": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          216,
+          -221,
+          -323
+        ],
+        "offset_rfu_mm": [
+          216,
+          -221,
+          -323
+        ],
+        "pitch": -52.86667857762336,
+        "yaw": 100.99250758026773,
+        "hfov": 53.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 0.07
+      },
+      "source": "right_bank",
+      "sha256": "cb96aa4addfa72d346bf01d4262f11df4e4c50b7dca7555d96622f31f2f0e0f3"
+    },
+    "radio1_dark": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -22,
+          -1130,
+          -240
+        ],
+        "offset_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "pitch": -18.54584319415112,
+        "yaw": 3.4970597392982494,
+        "hfov": 40.0,
+        "size": [
+          1536,
+          1080
+        ],
+        "light": 0.07
+      },
+      "source": "radio1_dark",
+      "sha256": "1dd2f5e7063c341b962658b4adbb4000faf85b70f0b378561d1110d4e4ffbcd5"
+    },
+    "radio1_dim": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -22,
+          -1130,
+          -240
+        ],
+        "offset_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "pitch": -18.54584319415112,
+        "yaw": 3.4970597392982494,
+        "hfov": 40.0,
+        "size": [
+          1536,
+          1080
+        ],
+        "light": 0.07
+      },
+      "source": "radio1_dim",
+      "sha256": "d27d7ccde4da5c3c7fd65156a2109f08c598cafe7957cb928c062e6a16aff98f"
+    },
+    "radio1_full": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -22,
+          -1130,
+          -240
+        ],
+        "offset_rfu_mm": [
+          -22,
+          300,
+          -370
+        ],
+        "pitch": -18.54584319415112,
+        "yaw": 3.4970597392982494,
+        "hfov": 40.0,
+        "size": [
+          1536,
+          1080
+        ],
+        "light": 0.07
+      },
+      "source": "radio1_full",
+      "sha256": "7d1eec1668245208c0ebc5c4baf2917db769f4cf8d4fd98ef485cc2ce1f43b6b"
+    },
+    "radio1_seat": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -36.647012197759025,
+        "yaw": 0.0,
+        "hfov": 42.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.07
+      },
+      "source": "radio1_seat",
+      "sha256": "28d8d80e580dadcfdb38cf583fab32a734725c143b5246cd16ecb362276fa313"
+    },
+    "radio1_lean": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          90,
+          -1305,
+          5
+        ],
+        "offset_rfu_mm": [
+          90,
+          125,
+          -125
+        ],
+        "pitch": -34.004897404473375,
+        "yaw": -9.549133928735928,
+        "hfov": 38.0,
+        "size": [
+          2040,
+          1360
+        ],
+        "light": 0.07
+      },
+      "source": "radio1_lean",
+      "sha256": "af7c8c5e588d548feb111a735786ea369e9cb67851e6ce7f7a028e09e7c7e5df"
+    },
+    "aft_left_bank": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -246,
+          -1589,
+          -165
+        ],
+        "offset_rfu_mm": [
+          -246,
+          -159,
+          -295
+        ],
+        "pitch": -62.83738271270123,
+        "yaw": -98.86462338841079,
+        "hfov": 56.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 0.07
+      },
+      "source": "aft_left_bank",
+      "sha256": "9166b278421317e53239789c9d64908b90e3fafe22f483068cd6f0fa2da322f3"
+    },
+    "aft_right_bank": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          223,
+          -1616,
+          -140
+        ],
+        "offset_rfu_mm": [
+          223,
+          -186,
+          -270
+        ],
+        "pitch": -60.80898760333569,
+        "yaw": 97.28402365441687,
+        "hfov": 49.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 0.07
+      },
+      "source": "aft_right_bank",
+      "sha256": "7cb61d3da42209072156167feaff506929474759d078f94fd695761c7fc9b9c6"
+    },
+    "engines": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          215,
+          377,
+          -210
+        ],
+        "offset_rfu_mm": [
+          215,
+          377,
+          -210
+        ],
+        "pitch": -6.546219526346483,
+        "yaw": 12.735244278889361,
+        "hfov": 50.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 1.0
+      },
+      "source": "engines",
+      "sha256": "d16b6be6fdd3f05033238e9031a96100d121a5a331594b24d32c89337e2483e0"
+    },
+    "aft_engines": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          212,
+          -1042,
+          -85
+        ],
+        "offset_rfu_mm": [
+          212,
+          388,
+          -215
+        ],
+        "pitch": -9.262088147216202,
+        "yaw": 16.26020470831196,
+        "hfov": 50.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 1.0
+      },
+      "source": "aft_engines",
+      "sha256": "138db6816213debca0accd614717a65a50f8b531a5df18e9532d67d5aefef8b5"
+    },
+    "aft_hood": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          -148,
+          -1167,
+          10
+        ],
+        "offset_rfu_mm": [
+          -148,
+          263,
+          -120
+        ],
+        "pitch": -6.047922260759944,
+        "yaw": -13.691658461974486,
+        "hfov": 50.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 1.0
+      },
+      "source": "aft_hood",
+      "sha256": "c6b27e0e3073b208e1fb9f7b709e8a34104d5c1a66eef8d5d08d5be19ce3779c"
+    },
+    "seat_load": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          95,
+          345,
+          -250
+        ],
+        "offset_rfu_mm": [
+          95,
+          345,
+          -250
+        ],
+        "pitch": -57.91062775296251,
+        "yaw": -160.9422954898717,
+        "hfov": 54.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 1.0
+      },
+      "source": "seat_load",
+      "sha256": "89e3cbcb001b8d5d91a4d09fe2faac3ec4b59f3f5eb2c4533719ff81c08fa597"
+    },
+    "aft_seat_load": {
+      "test": "powered",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          95,
+          -1085,
+          -120
+        ],
+        "offset_rfu_mm": [
+          95,
+          345,
+          -250
+        ],
+        "pitch": -57.91062775296251,
+        "yaw": -160.9422954898717,
+        "hfov": 54.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 1.0
+      },
+      "source": "aft_seat_load",
+      "sha256": "b4223e448a330524ab09249cc67d5092585aaf9bb621486c250f90e763b55b37"
+    },
+    "mag_card": {
+      "test": "powered",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "offset_rfu_mm": [
+          69,
+          399,
+          64
+        ],
+        "pitch": 0.3265012728445567,
+        "yaw": 21.740779054471712,
+        "hfov": 42.0,
+        "size": [
+          1440,
+          960
+        ],
+        "light": 1.0
+      },
+      "source": "mag_card",
+      "sha256": "edf1d7f4be5896ecba9e7405e002e87126b48c9c579a702268df7cf609e3283a"
+    },
+    "static0": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": true
+      },
+      "source": "static0",
+      "sha256": "0428cdf99d7e2cc5402a53f567a919145894412af65acdfda0b5c77ed75a142c"
+    },
+    "static1": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": true
+      },
+      "source": "static1",
+      "sha256": "cdef5a890a8a819f4fec31036e5403887818440667b2db39276351d47dcbc1ae"
+    },
+    "fitted_day_1920": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "fitted_day_1920",
+      "sha256": "a693f309f24930b48a8b516aaff21e976bfa9f97efff0f74d30dc292e2c14cb8"
+    },
+    "fitted_day_2560": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "fitted_day_2560",
+      "sha256": "2711c4b07c1760afd0598c45417012f981aea30f9988166141464f2bae73cb8e"
+    },
+    "fitted_day_3440": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 92.78633,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "fitted_day_3440",
+      "sha256": "b6176f615831f9a9ce50c5a499f3a10efae364e3dfc797610443fb7d46707ba1"
+    },
+    "day_1920": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "day_1920",
+      "sha256": "ba88a0a6669aa089e72f0d022eb3c970c306f533e310ae0fdcc5f1246e44b684"
+    },
+    "day_2560": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "day_2560",
+      "sha256": "e10fd2ff3c0ad8b735a97b060da0da535127abe0a4775cf7a1d0ac6154244f63"
+    },
+    "day_3440": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 92.78633,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "day_3440",
+      "sha256": "4a4abea1105deb98e400f5a057b2798788df2fb678d20f00ec4e09a77b4ccf71"
+    },
+    "monitor_thumbnail": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          384,
+          216
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "ue5",
+      "sha256": "110b378feb13da269a48611c3055d2440bd91bc4425accd0b0f396a7e39cee45"
+    },
+    "lean0": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          28,
+          55,
+          -20
+        ],
+        "offset_rfu_mm": [
+          28,
+          55,
+          -20
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 80.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "lean0",
+      "sha256": "ab0e3aec2c05253ca643749c039e389eaeabeaab1306ad99c5738d04a528ac95"
+    },
+    "close0": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          260,
+          -95
+        ],
+        "offset_rfu_mm": [
+          0,
+          260,
+          -95
+        ],
+        "pitch": -24,
+        "yaw": 0.0,
+        "hfov": 59.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": []
+      },
+      "source": "close0",
+      "sha256": "14ed05ebde05a6e18c022bbb9ee8bb9a89905c884d1e8f4c7f29fb04df61af69"
+    },
+    "restored_day": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "restored_day",
+      "sha256": "104217b123a1f94359d5cb2b5c6faf13dc1a7c2e96e731cbd3f045c53a6fd015"
+    },
+    "fitted_night_1920": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 0.095,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "fitted_night_1920",
+      "sha256": "206dad914008e140208a09476e27f600ba3051db8fca6ceb27b1425ac1be4569"
+    },
+    "fitted_night_2560": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "fitted_night_2560",
+      "sha256": "155712cbeafb38d4254eba4beaaf8c7efa7854090d5fd1e0329095c8736f3c2b"
+    },
+    "fitted_night_3440": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 92.78633,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 0.095,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "fitted_night_3440",
+      "sha256": "4edf97bbd29ad7786bcc360077c694e31c0bfffbd84d5d3e2e35683362ef2368"
+    },
+    "night_1920": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 0.095,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "night_1920",
+      "sha256": "06b971858c81fbaf751af5a7b957d0292e3a59e548dcff16c58e8b321b109980"
+    },
+    "night_2560": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "night_2560",
+      "sha256": "0eaaed65087a867a3e278585a0ff264c12858999ca27a659e06e3c6a75f9f2e2"
+    },
+    "night_3440": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 92.78633,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 0.095,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "night_3440",
+      "sha256": "9e5ccf30465623465a12b78af3e6ad327b82388a6c28c625a93821315726dd83"
+    },
+    "A_1920": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "A_1920",
+      "sha256": "e68597e94d5ab463121e8ea3bb959305d36f4bcc989e4545987fa28a3ec1772a"
+    },
+    "A_2560": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "A_2560",
+      "sha256": "41253068e08622d70e6e497f2a7ef356628bf5a74e4feac6f1ad624a2a4269cd"
+    },
+    "A_3440": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 90.71673,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "A_3440",
+      "sha256": "3c38d2ad82d5d2d2cdf1fbde783ea2bd3eaf41e3440b244cddf4f20674caa0d4"
+    },
+    "lean1": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          80,
+          -1385,
+          160
+        ],
+        "offset_rfu_mm": [
+          80,
+          45,
+          30
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 80.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "lean1",
+      "sha256": "ed30cfb4c37f65de02d6471fd1fdfadd886479b8b3470d80eba17cb336d5217d"
+    },
+    "close1": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          85,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          85,
+          260,
+          -70
+        ],
+        "pitch": -24,
+        "yaw": 0.0,
+        "hfov": 59.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1
+        ]
+      },
+      "source": "close1",
+      "sha256": "cf8058c6afd3f428c9e6b92718a00f9c4fef8c25e2e11f76895b6584884fba18"
+    },
+    "restored_A": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "restored_A",
+      "sha256": "d2fe2fd757e3af71a5b0188a034c064765a0659d238dfbfb8a27e58f941e84c6"
+    },
+    "B_1920": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 0.095,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "B_1920",
+      "sha256": "281ac8c2fd238e09e7595450d55623636eb703d762f4158a2dd6b36b34a0766b"
+    },
+    "B_2560": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          2560,
+          1440
+        ],
+        "light": 0.095,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "B_2560",
+      "sha256": "5bb928dea089df00f25f1872ffc47711d483487d7c18e9de3adf187b284204ad"
+    },
+    "B_3440": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 90.71673,
+        "size": [
+          3440,
+          1440
+        ],
+        "light": 0.095,
+        "hood_fitted": false,
+        "mirrors": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "source": "B_3440",
+      "sha256": "55ac6a272911b01bdf57318c1e811221c0a7aaf1bbd3011c469cfa5da51856de"
+    },
+    "dark": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": []
+      },
+      "source": "dark",
+      "sha256": "104d2904bb4d4ffffee7351a86638f3005d96b50cd637f5dccf6ce0be79b7b66"
+    },
+    "DM": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": []
+      },
+      "source": "DM",
+      "sha256": "a972a6240b28b26a33d0c03d50bed99d13c5434a767f2f066a22c57c981163ed"
+    },
+    "DG": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": []
+      },
+      "source": "DG",
+      "sha256": "3a9441cceaa8e3c3f2a942e8ef064a3a0b23d321b626e4890cb041e59c7d39ee"
+    },
+    "manual": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          115,
+          -1170,
+          60
+        ],
+        "offset_rfu_mm": [
+          115,
+          260,
+          -70
+        ],
+        "pitch": -20.0,
+        "yaw": 0.0,
+        "hfov": 35.89275,
+        "size": [
+          1200,
+          800
+        ],
+        "light": 1.0,
+        "hood_fitted": true,
+        "mirrors": []
+      },
+      "source": "manual",
+      "sha256": "23647484240766e6e1b158dc787aa5e4a4192816671ec6e60bbef0f8afed7bb5"
+    },
+    "s0_normal_fixed": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s0_normal_fixed",
+      "sha256": "25e01bdf53ce8520017ca8be6d3134d6bc2770a6f12e499bc6fa13579c353300"
+    },
+    "s0_normal_live": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s0_normal_live",
+      "sha256": "6d606522f177d13627f357e726cb542d4558daf5fd74f58ba9400ab75de7b647"
+    },
+    "s0_console_fixed": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -52,
+        "yaw": -51,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s0_console_fixed",
+      "sha256": "12d6d77915b44881ad26f74c5817ffb58deb076cacc5540459af583a2f02f211"
+    },
+    "s0_console_live": {
+      "test": "run",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -52,
+        "yaw": -51,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s0_console_live",
+      "sha256": "bcd777a9416c14333876c8e60a4fff0ac26001374073190c75c1d668db88d63b"
+    },
+    "s1_normal_fixed": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s1_normal_fixed",
+      "sha256": "f2c17817ebe0965f52e6a5385ac744e0c74ccbf3fcf32e5fa30ac870be1402df"
+    },
+    "s1_normal_live": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14,
+        "yaw": 0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s1_normal_live",
+      "sha256": "4dbba7ac9d6ec704c2ec1f1eb7b8bff4ac3b6f3c95b26a7f0daeb867e97b9d66"
+    },
+    "s1_console_fixed": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -52,
+        "yaw": -51,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s1_console_fixed",
+      "sha256": "91ea75c6eb817d1c21f94da43ebb4f8ce9ac432ed573609fb58c7fab4c86cffd"
+    },
+    "s1_console_live": {
+      "test": "run",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          130
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -52,
+        "yaw": -51,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 1.0
+      },
+      "source": "s1_console_live",
+      "sha256": "e02d1e86ab6e9bf436a20305b0b9d2c46a8d0abbaf53d415c59fb16183cd20fc"
+    },
+    "ue5": {
+      "test": "packet",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          -202,
+          410,
+          -366
+        ],
+        "offset_rfu_mm": [
+          -202,
+          410,
+          -366
+        ],
+        "pitch": -33.16770327914147,
+        "yaw": 122.76388849058367,
+        "hfov": 52.0,
+        "size": [
+          240,
+          240
+        ],
+        "light": 1.0
+      },
+      "source": "packet_grip",
+      "sha256": "758d35c67762cdcfcf54447a146c275dd5ba9458e43b0a8d656b9fa47faacb1c"
+    }
+  },
+  "lamp_readback": {
+    "lamp_0_0_0": {
+      "sha256": "a55889e08fef2d25348b26f3a5662dee425701eb94ffac441da9ad0f68aaa6d4",
+      "pose": {
+        "seat": 0,
+        "eye_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          0
+        ],
+        "pitch": -14.0,
+        "yaw": 0.0,
+        "hfov": 76.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 0.3,
+        "hood_fitted": false
+      }
+    },
+    "lamp_0_0_35": {
+      "sha256": "dc78b2afa4fab30b07addb93b174ac072ca87697eb57657791f4ddec8b82f606",
+      "lit": [
+        "FCR",
+        "slow"
+      ],
+      "peak_rgb_above_dark": {
+        "FCR": [
+          156,
+          119,
+          46
+        ],
+        "slow": [
+          110,
+          47,
+          26
+        ]
+      },
+      "max_inactive": 3
+    },
+    "lamp_0_0_165": {
+      "sha256": "e6ea990c4c9e2dcd99c20911d6914e5663b37237e6e447addf5f20d2b137fd2c",
+      "lit": [
+        "FCR",
+        "slow"
+      ],
+      "peak_rgb_above_dark": {
+        "FCR": [
+          226,
+          195,
+          82
+        ],
+        "slow": [
+          202,
+          92,
+          54
+        ]
+      },
+      "max_inactive": 2
+    },
+    "lamp_0_1_35": {
+      "sha256": "7abbb8545e9d2ddf8f89045a20197a249d9a77b82ab0c65f29b5ad6e67d306ce",
+      "lit": [
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "onspeed": [
+          59,
+          127,
+          76
+        ]
+      },
+      "max_inactive": 4
+    },
+    "lamp_0_1_165": {
+      "sha256": "3728cc1e6ff507dc5518af51f5618f4e225d0d884adc258ee99546d0afc5011b",
+      "lit": [
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "onspeed": [
+          100,
+          203,
+          142
+        ]
+      },
+      "max_inactive": 3
+    },
+    "lamp_0_2_35": {
+      "sha256": "904fcda362962010e1f8c2700b113fd02a3947f62f00f56de90e62a53320b604",
+      "lit": [
+        "FCR",
+        "fast"
+      ],
+      "peak_rgb_above_dark": {
+        "FCR": [
+          156,
+          119,
+          46
+        ],
+        "fast": [
+          113,
+          104,
+          42
+        ]
+      },
+      "max_inactive": 2
+    },
+    "lamp_0_2_165": {
+      "sha256": "bd6467e3071be485351c6e58e4cb2a8f777d567ca237771a2e8261a087b267b1",
+      "lit": [
+        "FCR",
+        "fast"
+      ],
+      "peak_rgb_above_dark": {
+        "FCR": [
+          226,
+          195,
+          81
+        ],
+        "fast": [
+          188,
+          181,
+          71
+        ]
+      },
+      "max_inactive": 2
+    },
+    "lamp_1_0_0": {
+      "sha256": "d4bf487f2f6395ae97d6d6b836c9a7e525218403795c1e9edf5b5bec2d484de1",
+      "pose": {
+        "seat": 1,
+        "eye_rfu_mm": [
+          0,
+          -1430,
+          215
+        ],
+        "offset_rfu_mm": [
+          0,
+          0,
+          85
+        ],
+        "pitch": -16.0,
+        "yaw": 0.0,
+        "hfov": 74.0,
+        "size": [
+          1920,
+          1080
+        ],
+        "light": 0.3,
+        "hood_fitted": false
+      }
+    },
+    "lamp_1_0_35": {
+      "sha256": "ffd0a0a84a2a2534a0c24c73504c2db76c938fb800ab9ae79626a863f68cd66d",
+      "lit": [
+        "MSL",
+        "slow"
+      ],
+      "peak_rgb_above_dark": {
+        "MSL": [
+          105,
+          100,
+          101
+        ],
+        "slow": [
+          116,
+          46,
+          28
+        ]
+      },
+      "max_inactive": 16
+    },
+    "lamp_1_0_165": {
+      "sha256": "b16e7a42c4434b5a72443f3ccdd5831de6ce77f84b52705558a9157528bd20cc",
+      "lit": [
+        "MSL",
+        "slow"
+      ],
+      "peak_rgb_above_dark": {
+        "MSL": [
+          173,
+          170,
+          172
+        ],
+        "slow": [
+          208,
+          90,
+          55
+        ]
+      },
+      "max_inactive": 16
+    },
+    "lamp_1_1_35": {
+      "sha256": "89e486c63919e88a5efa90a884f94f480b149e6f253db11e24ab68c3e0230485",
+      "lit": [
+        "FCR",
+        "GUNS",
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "FCR": [
+          157,
+          117,
+          44
+        ],
+        "GUNS": [
+          101,
+          98,
+          97
+        ],
+        "onspeed": [
+          55,
+          135,
+          80
+        ]
+      },
+      "max_inactive": 8
+    },
+    "lamp_1_1_165": {
+      "sha256": "359a483060e51fb75ceab493c6cc4383c87799413e289f6df38f0d12727cb474",
+      "lit": [
+        "FCR",
+        "GUNS",
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "FCR": [
+          226,
+          193,
+          79
+        ],
+        "GUNS": [
+          171,
+          170,
+          171
+        ],
+        "onspeed": [
+          98,
+          206,
+          148
+        ]
+      },
+      "max_inactive": 12
+    },
+    "lamp_1_2_35": {
+      "sha256": "c4d7f597d38fe568138d492264b03f1aebffda5eb68fba6273f45851e336c91a",
+      "lit": [
+        "MAN",
+        "fast"
+      ],
+      "peak_rgb_above_dark": {
+        "MAN": [
+          99,
+          96,
+          94
+        ],
+        "fast": [
+          115,
+          106,
+          44
+        ]
+      },
+      "max_inactive": 15
+    },
+    "lamp_1_2_165": {
+      "sha256": "0e23dd5d042a28e98562bf294611e7b3f3eab0c5aa2a8e9262baaf486603b001",
+      "lit": [
+        "MAN",
+        "fast"
+      ],
+      "peak_rgb_above_dark": {
+        "MAN": [
+          168,
+          166,
+          167
+        ],
+        "fast": [
+          188,
+          183,
+          74
+        ]
+      },
+      "max_inactive": 16
+    },
+    "lamp_1_3_35": {
+      "sha256": "a5dfacf1850bb088677aa1c8512739c80a314a98cd7b2551e96b3bf2bf96353d",
+      "lit": [
+        "DF",
+        "FCR",
+        "MSL",
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "DF": [
+          95,
+          94,
+          92
+        ],
+        "FCR": [
+          158,
+          117,
+          44
+        ],
+        "MSL": [
+          104,
+          100,
+          100
+        ],
+        "onspeed": [
+          55,
+          135,
+          80
+        ]
+      },
+      "max_inactive": 16
+    },
+    "lamp_1_3_165": {
+      "sha256": "ea20f023a8977b0d357643a600c2d6f890d6f2a2bca6546af0e58f22be36033f",
+      "lit": [
+        "DF",
+        "FCR",
+        "MSL",
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "DF": [
+          161,
+          159,
+          160
+        ],
+        "FCR": [
+          226,
+          194,
+          79
+        ],
+        "MSL": [
+          173,
+          170,
+          171
+        ],
+        "onspeed": [
+          98,
+          206,
+          148
+        ]
+      },
+      "max_inactive": 0
+    },
+    "lamp_1_4_35": {
+      "sha256": "1dd9c439e2214f4fa864c1b107ceea8b0f239a2e95595197573dc7a9485186db",
+      "lit": [
+        "DF",
+        "GUNS",
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "DF": [
+          95,
+          94,
+          91
+        ],
+        "GUNS": [
+          100,
+          97,
+          96
+        ],
+        "onspeed": [
+          55,
+          134,
+          80
+        ]
+      },
+      "max_inactive": 11
+    },
+    "lamp_1_4_165": {
+      "sha256": "96e69a959e73f41b14c1195e1d62beaf86029aea178c34381c3c48e98800421d",
+      "lit": [
+        "DF",
+        "GUNS",
+        "onspeed"
+      ],
+      "peak_rgb_above_dark": {
+        "DF": [
+          161,
+          159,
+          159
+        ],
+        "GUNS": [
+          171,
+          170,
+          171
+        ],
+        "onspeed": [
+          98,
+          206,
+          148
+        ]
+      },
+      "max_inactive": 12
+    }
+  },
+  "monitor": {
+    "fitted_day_1920": {
+      "cyan": {
+        "center": 77,
+        "top": -8,
+        "bottom": 80,
+        "left": 81,
+        "right": 81
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 18.79
+      }
+    },
+    "fitted_day_2560": {
+      "cyan": {
+        "center": 80,
+        "top": -8,
+        "bottom": 81,
+        "left": 81,
+        "right": 81
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "fitted_day_3440": {
+      "cyan": {
+        "center": 80,
+        "top": -8,
+        "bottom": 81,
+        "left": 80,
+        "right": 80
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "day_1920": {
+      "cyan": {
+        "center": 77,
+        "top": 83,
+        "bottom": 81,
+        "left": 81,
+        "right": 81
+      }
+    },
+    "day_2560": {
+      "cyan": {
+        "center": 80,
+        "top": 80,
+        "bottom": 81,
+        "left": 81,
+        "right": 81
+      }
+    },
+    "day_3440": {
+      "cyan": {
+        "center": 80,
+        "top": 80,
+        "bottom": 80,
+        "left": 80,
+        "right": 80
+      }
+    },
+    "fitted_night_1920": {
+      "cyan": {
+        "center": 63,
+        "top": -4,
+        "bottom": 62,
+        "left": 63,
+        "right": 63
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 18.79
+      }
+    },
+    "fitted_night_2560": {
+      "cyan": {
+        "center": 64,
+        "top": -4,
+        "bottom": 63,
+        "left": 63,
+        "right": 63
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "fitted_night_3440": {
+      "cyan": {
+        "center": 64,
+        "top": -4,
+        "bottom": 63,
+        "left": 63,
+        "right": 64
+      },
+      "obstruction": {
+        "mm": 11.67,
+        "percent_of_height": 14.23,
+        "projected_px": 25.06
+      }
+    },
+    "night_1920": {
+      "cyan": {
+        "center": 64,
+        "top": 64,
+        "bottom": 62,
+        "left": 63,
+        "right": 63
+      }
+    },
+    "night_2560": {
+      "cyan": {
+        "center": 64,
+        "top": 64,
+        "bottom": 63,
+        "left": 63,
+        "right": 63
+      }
+    },
+    "night_3440": {
+      "cyan": {
+        "center": 64,
+        "top": 64,
+        "bottom": 64,
+        "left": 64,
+        "right": 64
+      }
+    },
+    "A_1920": {
+      "cyan": {
+        "center": 79,
+        "top": 81,
+        "bottom": 84,
+        "left": 83,
+        "right": 83
+      }
+    },
+    "A_2560": {
+      "cyan": {
+        "center": 82,
+        "top": 81,
+        "bottom": 84,
+        "left": 82,
+        "right": 82
+      }
+    },
+    "A_3440": {
+      "cyan": {
+        "center": 80,
+        "top": 81,
+        "bottom": 85,
+        "left": 81,
+        "right": 81
+      }
+    },
+    "B_1920": {
+      "cyan": {
+        "center": 63,
+        "top": 63,
+        "bottom": 63,
+        "left": 63,
+        "right": 62
+      }
+    },
+    "B_2560": {
+      "cyan": {
+        "center": 63,
+        "top": 63,
+        "bottom": 63,
+        "left": 63,
+        "right": 62
+      }
+    },
+    "B_3440": {
+      "cyan": {
+        "center": 64,
+        "top": 63,
+        "bottom": 63,
+        "left": 63,
+        "right": 63
+      }
+    },
+    "restored_day": {
+      "reference": "fitted_day_1920",
+      "rgb_change": {
+        "max": 50,
+        "over8": 2039,
+        "over60": 0,
+        "bbox60": null
+      }
+    },
+    "restored_A": {
+      "reference": "A_1920",
+      "rgb_change": {
+        "max": 44,
+        "over8": 1317,
+        "over60": 0,
+        "bbox60": null
+      }
+    }
+  },
+  "monitor_states": {
+    "day": {
+      "state": 1,
+      "scale": 10,
+      "airspeed_kt": 332,
+      "rpm_left_pct": 72,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_fcs_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_10_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fcr_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_10_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "MSL",
+      "authority": 0
+    },
+    "night": {
+      "state": 1,
+      "scale": 20,
+      "airspeed_kt": 224,
+      "rpm_left_pct": 86,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 0.35,
+        "rear_fire_l_lamp": 0.35,
+        "rear_mode_lamp": 0.35,
+        "rear_master_caution_btn": 0.35,
+        "rear_radar_scale_20_lamp": 0.35,
+        "aoa_onspeed_lamp": 0.35,
+        "fcr_lamp": 0.35,
+        "fire_warning_l_lamp": 0.35,
+        "master_caution_btn": 0.35,
+        "radar_scale_20_lamp": 0.35
+      },
+      "power": 0.35,
+      "mode": "GUNS",
+      "authority": 0
+    },
+    "A": {
+      "state": 1,
+      "scale": 10,
+      "airspeed_kt": 386,
+      "rpm_left_pct": 78,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_fcr_lamp": 1.65,
+        "rear_fcs_lamp": 1.65,
+        "rear_fire_r_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_10_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fire_warning_r_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_10_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "MSL",
+      "authority": 1
+    },
+    "B": {
+      "state": 1,
+      "scale": 5,
+      "airspeed_kt": 308,
+      "rpm_left_pct": 62,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 0.35,
+        "rear_fcr_lamp": 0.35,
+        "rear_fire_r_lamp": 0.35,
+        "rear_mode_lamp": 0.35,
+        "rear_master_caution_btn": 0.35,
+        "rear_radar_scale_5_lamp": 0.35,
+        "aoa_onspeed_lamp": 0.35,
+        "fire_warning_r_lamp": 0.35,
+        "master_caution_btn": 0.35,
+        "radar_scale_5_lamp": 0.35
+      },
+      "power": 0.35,
+      "mode": "GUNS",
+      "authority": 1
+    },
+    "dark": {
+      "state": 0,
+      "scale": 0,
+      "airspeed_kt": null,
+      "rpm_left_pct": null,
+      "emitting": {},
+      "power": 0.0,
+      "mode": "",
+      "authority": null
+    },
+    "DM": {
+      "state": 1,
+      "scale": 10,
+      "airspeed_kt": 386,
+      "rpm_left_pct": 78,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_camera_lamp": 1.65,
+        "rear_fcr_lamp": 1.65,
+        "rear_fcs_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_10_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_10_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "DF MSL",
+      "authority": 1
+    },
+    "DG": {
+      "state": 1,
+      "scale": 5,
+      "airspeed_kt": 308,
+      "rpm_left_pct": 62,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_camera_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_mode_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_5_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fcr_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_5_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "DF GUNS",
+      "authority": 0
+    },
+    "manual": {
+      "state": 3,
+      "scale": 40,
+      "airspeed_kt": 283,
+      "rpm_left_pct": 76,
+      "emitting": {
+        "rear_aoa_onspeed_lamp": 1.65,
+        "rear_fcr_lamp": 1.65,
+        "rear_fire_l_lamp": 1.65,
+        "rear_manual_lamp": 1.65,
+        "rear_master_caution_btn": 1.65,
+        "rear_radar_scale_40_lamp": 1.65,
+        "aoa_onspeed_lamp": 1.65,
+        "fire_warning_l_lamp": 1.65,
+        "master_caution_btn": 1.65,
+        "radar_scale_40_lamp": 1.65
+      },
+      "power": 1.65,
+      "mode": "MAN",
+      "authority": 1
+    }
+  },
+  "display_states": {
+    "cold": {
+      "phase": 0,
+      "scale": 0,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [],
+      "gain": 0.0
+    },
+    "stby": {
+      "phase": 1,
+      "scale": 20,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_scale_20_lamp",
+        "fcr_lamp",
+        "radar_scale_20_lamp"
+      ],
+      "gain": 1.0
+    },
+    "search": {
+      "phase": 2,
+      "scale": 20,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_scale_20_lamp",
+        "fcr_lamp",
+        "radar_scale_20_lamp"
+      ],
+      "gain": 1.0
+    },
+    "track": {
+      "phase": 4,
+      "scale": 10,
+      "offset_mil": [
+        11,
+        -9
+      ],
+      "events": [
+        1.65,
+        1,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_in_range_lamp",
+        "rear_radar_lock_on_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_in_range_lamp",
+        "radar_lock_on_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "track_loss": {
+      "phase": 2,
+      "scale": 10,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "DM": {
+      "phase": 4,
+      "scale": 10,
+      "offset_mil": [
+        0,
+        -8
+      ],
+      "events": [
+        0.8,
+        2,
+        1
+      ],
+      "emitting": [
+        "rear_camera_lamp",
+        "rear_fcr_lamp",
+        "rear_fcs_lamp",
+        "rear_radar_ex_g_lamp",
+        "rear_radar_in_range_lamp",
+        "rear_radar_lock_on_lamp",
+        "rear_radar_scale_10_lamp",
+        "radar_ex_g_lamp",
+        "radar_in_range_lamp",
+        "radar_lock_on_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 0.24
+    },
+    "DM_loss": {
+      "phase": 3,
+      "scale": 10,
+      "offset_mil": [
+        0,
+        -8
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_camera_lamp",
+        "rear_fcr_lamp",
+        "rear_fcs_lamp",
+        "rear_radar_scale_10_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 0.24
+    },
+    "DG": {
+      "phase": 4,
+      "scale": 5,
+      "offset_mil": [
+        -9,
+        -10
+      ],
+      "events": [
+        2.3,
+        1,
+        0
+      ],
+      "emitting": [
+        "rear_camera_lamp",
+        "rear_fcr_lamp",
+        "rear_mode_lamp",
+        "rear_radar_in_range_lamp",
+        "rear_radar_lock_on_lamp",
+        "rear_radar_scale_5_lamp",
+        "radar_in_range_lamp",
+        "radar_lock_on_lamp",
+        "radar_scale_5_lamp"
+      ],
+      "gain": 1.0
+    },
+    "DG_loss": {
+      "phase": 3,
+      "scale": 5,
+      "offset_mil": [
+        -5,
+        -6
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_camera_lamp",
+        "rear_fcr_lamp",
+        "rear_mode_lamp",
+        "rear_radar_scale_5_lamp",
+        "radar_scale_5_lamp"
+      ],
+      "gain": 1.0
+    },
+    "AA1": {
+      "phase": 4,
+      "scale": 5,
+      "offset_mil": [
+        -7,
+        -8
+      ],
+      "events": [
+        2.5,
+        2,
+        0
+      ],
+      "emitting": [
+        "rear_mode_lamp",
+        "rear_radar_in_range_lamp",
+        "rear_radar_lock_on_lamp",
+        "rear_radar_scale_5_lamp",
+        "fcr_lamp",
+        "radar_in_range_lamp",
+        "radar_lock_on_lamp",
+        "radar_scale_5_lamp"
+      ],
+      "gain": 1.0
+    },
+    "AA2": {
+      "phase": 4,
+      "scale": 5,
+      "offset_mil": [
+        8,
+        -7
+      ],
+      "events": [
+        2.0,
+        1,
+        0
+      ],
+      "emitting": [
+        "rear_mode_lamp",
+        "rear_radar_in_range_lamp",
+        "rear_radar_lock_on_lamp",
+        "rear_radar_scale_5_lamp",
+        "fcr_lamp",
+        "radar_in_range_lamp",
+        "radar_lock_on_lamp",
+        "radar_scale_5_lamp"
+      ],
+      "gain": 0.24
+    },
+    "AA_loss": {
+      "phase": 2,
+      "scale": 5,
+      "offset_mil": [
+        5,
+        -5
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_mode_lamp",
+        "rear_radar_scale_5_lamp",
+        "fcr_lamp",
+        "radar_scale_5_lamp"
+      ],
+      "gain": 1.0
+    },
+    "MAN": {
+      "phase": 2,
+      "scale": 40,
+      "offset_mil": [
+        0,
+        -18
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_manual_lamp",
+        "rear_radar_scale_40_lamp",
+        "fcr_lamp",
+        "radar_scale_40_lamp"
+      ],
+      "gain": 1.0
+    },
+    "cage": {
+      "phase": 2,
+      "scale": 40,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_manual_lamp",
+        "rear_radar_scale_40_lamp",
+        "fcr_lamp",
+        "radar_scale_40_lamp"
+      ],
+      "gain": 0.24
+    },
+    "BIT1": {
+      "phase": 1,
+      "scale": 10,
+      "offset_mil": [
+        0,
+        -1
+      ],
+      "events": [
+        1.309,
+        1,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "BIT2": {
+      "phase": 1,
+      "scale": 10,
+      "offset_mil": [
+        -7,
+        -8
+      ],
+      "events": [
+        1.309,
+        3,
+        1
+      ],
+      "emitting": [
+        "rear_manual_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "test_top": {
+      "phase": 5,
+      "scale": 10,
+      "offset_mil": [
+        0,
+        8
+      ],
+      "events": [
+        0.92,
+        1,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_in_range_lamp",
+        "rear_radar_lock_on_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_in_range_lamp",
+        "radar_lock_on_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "test_right": {
+      "phase": 6,
+      "scale": 10,
+      "offset_mil": [
+        8,
+        0
+      ],
+      "events": [
+        0.92,
+        1,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_in_range_lamp",
+        "rear_radar_lock_on_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_in_range_lamp",
+        "radar_lock_on_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "fault": {
+      "phase": 1,
+      "scale": 10,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_fail_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_fail_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "cleared": {
+      "phase": 1,
+      "scale": 10,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [
+        "rear_fcs_lamp",
+        "rear_radar_scale_10_lamp",
+        "fcr_lamp",
+        "radar_scale_10_lamp"
+      ],
+      "gain": 1.0
+    },
+    "loss": {
+      "phase": 0,
+      "scale": 0,
+      "offset_mil": [
+        0,
+        0
+      ],
+      "events": [
+        0,
+        0,
+        0
+      ],
+      "emitting": [],
+      "gain": 0.0
+    }
+  },
+  "display_pixels": {
+    "cold": {
+      "green_pixels": [
+        0,
+        0
+      ],
+      "amber_bounds": null
+    },
+    "stby": {
+      "green_pixels": [
+        3023,
+        3018
+      ],
+      "amber_bounds": [
+        1237,
+        266,
+        1327,
+        361
+      ]
+    },
+    "search": {
+      "green_pixels": [
+        3599,
+        3526
+      ],
+      "amber_bounds": [
+        1237,
+        266,
+        1327,
+        361
+      ]
+    },
+    "track": {
+      "green_pixels": [
+        3657,
+        3553
+      ],
+      "amber_bounds": [
+        1256,
+        282,
+        1357,
+        375
+      ],
+      "lean_bounds": [
+        [
+          929,
+          321,
+          1057,
+          438
+        ],
+        [
+          929,
+          321,
+          1057,
+          438
+        ]
+      ]
+    },
+    "track_loss": {
+      "green_pixels": [
+        3596,
+        3578
+      ],
+      "amber_bounds": [
+        1237,
+        266,
+        1327,
+        361
+      ]
+    },
+    "DM": {
+      "green_pixels": [
+        2923,
+        2757
+      ],
+      "amber_bounds": [
+        1237,
+        267,
+        1323,
+        368
+      ],
+      "lean_bounds": [
+        [
+          906,
+          303,
+          1018,
+          445
+        ],
+        [
+          906,
+          303,
+          1018,
+          445
+        ]
+      ]
+    },
+    "DM_loss": {
+      "green_pixels": [
+        2905,
+        2716
+      ],
+      "amber_bounds": [
+        1237,
+        281,
+        1323,
+        368
+      ]
+    },
+    "DG": {
+      "green_pixels": [
+        3614,
+        3566
+      ],
+      "amber_bounds": [
+        1222,
+        283,
+        1323,
+        373
+      ]
+    },
+    "DG_loss": {
+      "green_pixels": [
+        3577,
+        3508
+      ],
+      "amber_bounds": [
+        1229,
+        277,
+        1319,
+        366
+      ]
+    },
+    "AA1": {
+      "green_pixels": [
+        3657,
+        3553
+      ],
+      "amber_bounds": [
+        1225,
+        267,
+        1316,
+        372
+      ]
+    },
+    "AA2": {
+      "green_pixels": [
+        2933,
+        2770
+      ],
+      "amber_bounds": [
+        1252,
+        279,
+        1350,
+        366
+      ]
+    },
+    "AA_loss": {
+      "green_pixels": [
+        3596,
+        3578
+      ],
+      "amber_bounds": [
+        1245,
+        273,
+        1336,
+        368
+      ]
+    },
+    "MAN": {
+      "green_pixels": [
+        3518,
+        3452
+      ],
+      "amber_bounds": [
+        1237,
+        293,
+        1328,
+        379
+      ]
+    },
+    "cage": {
+      "green_pixels": [
+        2842,
+        2708
+      ],
+      "amber_bounds": [
+        1237,
+        267,
+        1323,
+        354
+      ]
+    },
+    "BIT1": {
+      "green_pixels": [
+        3116,
+        3065
+      ],
+      "amber_bounds": [
+        1237,
+        268,
+        1337,
+        361
+      ]
+    },
+    "BIT2": {
+      "green_pixels": [
+        3073,
+        3063
+      ],
+      "amber_bounds": [
+        1225,
+        267,
+        1326,
+        374
+      ]
+    },
+    "test_top": {
+      "green_pixels": [
+        3606,
+        3539
+      ],
+      "amber_bounds": [
+        1237,
+        252,
+        1338,
+        346
+      ]
+    },
+    "test_right": {
+      "green_pixels": [
+        3668,
+        3559
+      ],
+      "amber_bounds": [
+        1250,
+        267,
+        1351,
+        360
+      ]
+    },
+    "fault": {
+      "green_pixels": [
+        3116,
+        3065
+      ],
+      "amber_bounds": [
+        1237,
+        266,
+        1327,
+        361
+      ]
+    },
+    "cleared": {
+      "green_pixels": [
+        3073,
+        3063
+      ],
+      "amber_bounds": [
+        1237,
+        266,
+        1327,
+        361
+      ]
+    },
+    "loss": {
+      "green_pixels": [
+        0,
+        0
+      ],
+      "amber_bounds": null
+    }
+  },
+  "power_readback": {
+    "card_mean_rgb": {
+      "off": 32.7047,
+      "middle": 32.7039,
+      "lit": 46.4793,
+      "dim": 40.6617,
+      "loss": 32.7051,
+      "zero": 32.7051,
+      "recover": 46.4743,
+      "reset": 32.7066
+    },
+    "radio_panel_mean_rgb": {
+      "0": {
+        "dark": 10.1759,
+        "dim": 14.7047,
+        "full": 17.3591
+      },
+      "1": {
+        "dark": 10.9385,
+        "dim": 14.7064,
+        "full": 16.8954
+      }
+    },
+    "fail_vs_clear": {
+      "0": {
+        "bright_pixels": 190,
+        "center_xy": [
+          1468.0,
+          1021.1
+        ]
+      },
+      "1": {
+        "bright_pixels": 197,
+        "center_xy": [
+          1719.6,
+          1070.5
+        ]
+      }
+    }
+  },
+  "compass": {
+    "off": {
+      "command": 0,
+      "bus": 1,
+      "rheostat": 1,
+      "level": 0,
+      "tip_mm": -5.04516,
+      "control_roll": 90.00000000000001
+    },
+    "middle": {
+      "command": 0.5,
+      "bus": 1,
+      "rheostat": 0,
+      "level": 0,
+      "tip_mm": 0.0,
+      "control_roll": 90.00000000000001
+    },
+    "lit": {
+      "command": 1,
+      "bus": 1,
+      "rheostat": 1,
+      "level": 1,
+      "tip_mm": 5.04516,
+      "control_roll": 90.00000000000001
+    },
+    "dim": {
+      "command": 1,
+      "bus": 1,
+      "rheostat": 0.35,
+      "level": 0.35,
+      "tip_mm": 5.04516,
+      "control_roll": 90.00000000000001
+    },
+    "loss": {
+      "command": 1,
+      "bus": 0,
+      "rheostat": 1,
+      "level": 0,
+      "tip_mm": 5.04516,
+      "control_roll": 90.00000000000001
+    },
+    "zero": {
+      "command": 1,
+      "bus": 1,
+      "rheostat": 0,
+      "level": 0,
+      "tip_mm": 5.04516,
+      "control_roll": 90.00000000000001
+    },
+    "recover": {
+      "command": 1,
+      "bus": 1,
+      "rheostat": 1,
+      "level": 1,
+      "tip_mm": 5.04516,
+      "control_roll": 90.00000000000001
+    },
+    "reset": {
+      "command": 0,
+      "bus": 1,
+      "rheostat": 1,
+      "level": 0,
+      "tip_mm": -5.04516,
+      "control_roll": 90.00000000000001
+    }
+  },
+  "grip_poses": {
+    "front_stick_pitch_roll": [
+      -11.0,
+      -0.0,
+      11.0,
+      -0.0
+    ],
+    "front_stick_roll": [
+      12.0,
+      0.0,
+      -12.0,
+      0.0
+    ],
+    "front_trim_pitch": [
+      -7.0,
+      -0.0,
+      7.0,
+      -0.0
+    ],
+    "front_trim_roll": [
+      7.0,
+      0.0,
+      -7.0,
+      0.0
+    ],
+    "front_radar_search": [
+      -13.0,
+      -0.0,
+      13.0,
+      -0.0
+    ],
+    "front_weapon_release": [
+      [
+        -2.5,
+        1.843347,
+        26.987728
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.3
+      ],
+      [
+        0.0,
+        0.0,
+        -2.6
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "front_nosewheel_steering": [
+      [
+        -2.45,
+        1.12,
+        14.17
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.40506,
+        0.63009,
+        0.03751
+      ],
+      [
+        -0.81012,
+        1.26019,
+        0.07501
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "front_stick_trigger": [
+      0.0,
+      -4.0,
+      -8.0,
+      -0.0
+    ],
+    "front_pitch_damper_cutoff": [
+      0.0,
+      3.0,
+      6.0,
+      -0.0
+    ],
+    "rear_stick_pitch_roll": [
+      -11.0,
+      -0.0,
+      11.0,
+      -0.0
+    ],
+    "rear_stick_roll": [
+      12.0,
+      0.0,
+      -12.0,
+      0.0
+    ],
+    "rear_trim_pitch": [
+      -7.0,
+      -0.0,
+      7.0,
+      -0.0
+    ],
+    "rear_trim_roll": [
+      7.0,
+      0.0,
+      -7.0,
+      0.0
+    ],
+    "rear_radar_search": [
+      -13.0,
+      -0.0,
+      13.0,
+      -0.0
+    ],
+    "rear_weapon_release": [
+      [
+        -2.5,
+        1.843347,
+        26.987728
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.3
+      ],
+      [
+        0.0,
+        0.0,
+        -2.6
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "rear_nosewheel_steering": [
+      [
+        -2.45,
+        1.12,
+        14.17
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.40506,
+        0.63009,
+        0.03751
+      ],
+      [
+        -0.81012,
+        1.26019,
+        0.07501
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "rear_stick_trigger": [
+      0.0,
+      -4.0,
+      -8.0,
+      -0.0
+    ],
+    "rear_pitch_damper_cutoff": [
+      0.0,
+      3.0,
+      6.0,
+      -0.0
+    ]
+  },
+  "radio": {
+    "0": {
+      "uhf_100mhz": 3,
+      "uhf_10mhz": 4,
+      "uhf_1mhz": 2,
+      "uhf_100khz": 6,
+      "uhf_25khz": 75,
+      "uhf_preset": 16,
+      "tacan_tens": 9,
+      "tacan_units": 2,
+      "tacan_band": 1
+    },
+    "1": {
+      "uhf_100mhz": 2,
+      "uhf_10mhz": 8,
+      "uhf_1mhz": 6,
+      "uhf_100khz": 3,
+      "uhf_25khz": 25,
+      "uhf_preset": 7,
+      "tacan_tens": 11,
+      "tacan_units": 4,
+      "tacan_band": 0
+    }
+  }
+}

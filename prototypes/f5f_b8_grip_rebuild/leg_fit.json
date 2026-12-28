@@ -1,0 +1,3434 @@
+{
+  "sha256": "a64dd050fb0ae1bd3a2d3e2e5c4d05496a0ce72d866cead26c1442066c27cdef",
+  "fits": {
+    "compact": [
+      420.0,
+      405.0,
+      60.0,
+      56.0,
+      42.0
+    ],
+    "middle": [
+      447.0,
+      428.0,
+      63.0,
+      61.0,
+      45.0
+    ],
+    "long": [
+      476.0,
+      460.0,
+      68.0,
+      66.0,
+      49.0
+    ]
+  },
+  "hip_radius_mm": 76.0,
+  "grid": [
+    23,
+    25,
+    33,
+    14
+  ],
+  "cases": {
+    "0/-1/compact/148": {
+      "thigh": {
+        "mm": 7.95,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 65.2507,
+        "direct_samples": 58508,
+        "surface_mm": [
+          -62.118,
+          -595.136,
+          -248.421
+        ],
+        "centre_mm": [
+          -131.929,
+          -615.226,
+          -239.409
+        ]
+      },
+      "centred": {
+        "mm": 42.017,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 42,
+        "radius_mm": 64.1098,
+        "direct_samples": 4192,
+        "surface_mm": [
+          -33.894,
+          -582.418,
+          -281.063
+        ],
+        "centre_mm": [
+          -135.5,
+          -610.513,
+          -268.82
+        ]
+      },
+      "shin": {
+        "mm": 41.317,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 5840,
+        "surface_mm": [
+          -81.417,
+          -534.706,
+          -323.428
+        ],
+        "centre_mm": [
+          -148.0,
+          -594.017,
+          -371.76
+        ]
+      }
+    },
+    "0/-1/compact/166": {
+      "thigh": {
+        "mm": 20.133,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 66.1064,
+        "direct_samples": 50766,
+        "surface_mm": [
+          -58.728,
+          -598.122,
+          -231.961
+        ],
+        "centre_mm": [
+          -140.5,
+          -620.382,
+          -215.989
+        ]
+      },
+      "centred": {
+        "mm": 55.504,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 40,
+        "radius_mm": 64.6802,
+        "direct_samples": 4654,
+        "surface_mm": [
+          -32.635,
+          -582.556,
+          -273.247
+        ],
+        "centre_mm": [
+          -146.571,
+          -614.723,
+          -252.559
+        ]
+      },
+      "shin": {
+        "mm": 54.39,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 4678,
+        "surface_mm": [
+          -81.842,
+          -534.094,
+          -323.551
+        ],
+        "centre_mm": [
+          -166.0,
+          -596.612,
+          -369.583
+        ]
+      }
+    },
+    "0/-1/compact/184": {
+      "thigh": {
+        "mm": 31.982,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 66.1064,
+        "direct_samples": 36738,
+        "surface_mm": [
+          -58.728,
+          -598.122,
+          -231.961
+        ],
+        "centre_mm": [
+          -151.75,
+          -623.791,
+          -214.374
+        ]
+      },
+      "centred": {
+        "mm": 68.713,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 37,
+        "radius_mm": 65.5359,
+        "direct_samples": 4794,
+        "surface_mm": [
+          -29.303,
+          -582.903,
+          -256.499
+        ],
+        "centre_mm": [
+          -154.821,
+          -621.722,
+          -228.91
+        ]
+      },
+      "shin": {
+        "mm": 69.892,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 4986,
+        "surface_mm": [
+          -80.609,
+          -543.367,
+          -314.416
+        ],
+        "centre_mm": [
+          -184.0,
+          -602.066,
+          -366.998
+        ]
+      }
+    },
+    "0/-1/middle/148": {
+      "thigh": {
+        "mm": -13.781,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 37,
+        "radius_mm": 67.5288,
+        "direct_samples": 28114,
+        "surface_mm": [
+          -82.757,
+          -547.761,
+          -239.761
+        ],
+        "centre_mm": [
+          -131.036,
+          -571.382,
+          -239.787
+        ]
+      },
+      "centred": {
+        "mm": 30.644,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 41,
+        "radius_mm": 66.6018,
+        "direct_samples": 5088,
+        "surface_mm": [
+          -43.518,
+          -528.257,
+          -275.883
+        ],
+        "centre_mm": [
+          -134.607,
+          -561.802,
+          -270.034
+        ]
+      },
+      "shin": {
+        "mm": 23.747,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 3964,
+        "surface_mm": [
+          -78.507,
+          -495.454,
+          -341.149
+        ],
+        "centre_mm": [
+          -148.0,
+          -525.876,
+          -383.462
+        ]
+      }
+    },
+    "0/-1/middle/166": {
+      "thigh": {
+        "mm": -2.584,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 36,
+        "radius_mm": 67.7605,
+        "direct_samples": 18062,
+        "surface_mm": [
+          -83.08,
+          -547.103,
+          -237.362
+        ],
+        "centre_mm": [
+          -141.714,
+          -574.83,
+          -230.942
+        ]
+      },
+      "centred": {
+        "mm": 43.546,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 41,
+        "radius_mm": 66.6018,
+        "direct_samples": 5606,
+        "surface_mm": [
+          -43.518,
+          -528.257,
+          -275.883
+        ],
+        "centre_mm": [
+          -147.786,
+          -563.001,
+          -268.572
+        ]
+      },
+      "shin": {
+        "mm": 38.414,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 6512,
+        "surface_mm": [
+          -78.507,
+          -495.454,
+          -341.149
+        ],
+        "centre_mm": [
+          -166.0,
+          -527.514,
+          -381.465
+        ]
+      }
+    },
+    "0/-1/middle/184": {
+      "thigh": {
+        "mm": 8.966,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 36,
+        "radius_mm": 67.7605,
+        "direct_samples": 14884,
+        "surface_mm": [
+          -83.08,
+          -547.103,
+          -237.362
+        ],
+        "centre_mm": [
+          -153.286,
+          -577.046,
+          -229.511
+        ]
+      },
+      "centred": {
+        "mm": 56.742,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 40,
+        "radius_mm": 66.8336,
+        "direct_samples": 6250,
+        "surface_mm": [
+          -43.535,
+          -528.02,
+          -275.422
+        ],
+        "centre_mm": [
+          -159.429,
+          -567.829,
+          -259.457
+        ]
+      },
+      "shin": {
+        "mm": 53.277,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 8136,
+        "surface_mm": [
+          -81.842,
+          -534.094,
+          -323.551
+        ],
+        "centre_mm": [
+          -184.0,
+          -530.96,
+          -379.24
+        ]
+      }
+    },
+    "0/-1/long/148": {
+      "thigh": {
+        "mm": -26.29,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          9,
+          -12
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 38978,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -129.25,
+          -538.144,
+          -229.594
+        ]
+      },
+      "centred": {
+        "mm": 19.064,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          -16,
+          -6
+        ],
+        "link_step": 39,
+        "radius_mm": 70.5567,
+        "direct_samples": 4248,
+        "surface_mm": [
+          -43.691,
+          -525.957,
+          -271.411
+        ],
+        "centre_mm": [
+          -132.821,
+          -529.658,
+          -262.805
+        ]
+      },
+      "shin": {
+        "mm": 13.227,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 4342,
+        "surface_mm": [
+          -88.251,
+          -468.57,
+          -335.093
+        ],
+        "centre_mm": [
+          -148.0,
+          -461.83,
+          -389.889
+        ]
+      },
+      "hip_66": {
+        "mm": -22.676,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          -8,
+          -11
+        ],
+        "link_step": 36,
+        "radius_mm": 67.4198,
+        "direct_samples": 45516,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -130.143,
+          -534.65,
+          -237.291
+        ]
+      },
+      "hip_86": {
+        "mm": -30.033,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          9,
+          -12
+        ],
+        "link_step": 35,
+        "radius_mm": 74.8707,
+        "direct_samples": 32916,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -129.25,
+          -538.144,
+          -229.594
+        ]
+      }
+    },
+    "0/-1/long/166": {
+      "thigh": {
+        "mm": -14.986,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          -7,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 31754,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -140.5,
+          -538.762,
+          -228.331
+        ]
+      },
+      "centred": {
+        "mm": 31.598,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          -15,
+          -6
+        ],
+        "link_step": 38,
+        "radius_mm": 70.6993,
+        "direct_samples": 4346,
+        "surface_mm": [
+          -43.691,
+          -525.957,
+          -271.411
+        ],
+        "centre_mm": [
+          -144.143,
+          -533.579,
+          -253.628
+        ]
+      },
+      "shin": {
+        "mm": 26.066,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 4286,
+        "surface_mm": [
+          -88.251,
+          -468.57,
+          -335.093
+        ],
+        "centre_mm": [
+          -166.0,
+          -463.048,
+          -387.974
+        ]
+      },
+      "hip_66": {
+        "mm": -11.244,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          -7,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 67.3842,
+        "direct_samples": 36906,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -140.5,
+          -538.762,
+          -228.331
+        ]
+      },
+      "hip_86": {
+        "mm": -18.73,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          -7,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 74.8707,
+        "direct_samples": 28086,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -140.5,
+          -538.762,
+          -228.331
+        ]
+      }
+    },
+    "0/-1/long/184": {
+      "thigh": {
+        "mm": -3.591,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          -8,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 27470,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -151.75,
+          -539.487,
+          -226.634
+        ]
+      },
+      "centred": {
+        "mm": 43.972,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          -6,
+          -5
+        ],
+        "link_step": 38,
+        "radius_mm": 70.6993,
+        "direct_samples": 4500,
+        "surface_mm": [
+          -43.691,
+          -525.957,
+          -271.411
+        ],
+        "centre_mm": [
+          -156.357,
+          -534.39,
+          -251.797
+        ]
+      },
+      "shin": {
+        "mm": 40.085,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 4650,
+        "surface_mm": [
+          -89.983,
+          -469.975,
+          -332.513
+        ],
+        "centre_mm": [
+          -184.0,
+          -465.625,
+          -385.909
+        ]
+      },
+      "hip_66": {
+        "mm": 0.152,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          -8,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 67.3842,
+        "direct_samples": 30270,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -151.75,
+          -539.487,
+          -226.634
+        ]
+      },
+      "hip_86": {
+        "mm": -7.335,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "front_radar_search",
+        "pedal_deg": [
+          -8,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 74.8707,
+        "direct_samples": 25510,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -151.75,
+          -539.487,
+          -226.634
+        ]
+      }
+    },
+    "0/1/compact/148": {
+      "thigh": {
+        "mm": -8.053,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 37,
+        "radius_mm": 65.5359,
+        "direct_samples": 34918,
+        "surface_mm": [
+          75.724,
+          -601.895,
+          -237.916
+        ],
+        "centre_mm": [
+          131.036,
+          -616.404,
+          -232.056
+        ]
+      },
+      "centred": {
+        "mm": 26.952,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 40,
+        "radius_mm": 64.6802,
+        "direct_samples": 3114,
+        "surface_mm": [
+          47.7,
+          -582.657,
+          -263.347
+        ],
+        "centre_mm": [
+          133.714,
+          -612.869,
+          -254.114
+        ]
+      },
+      "shin": {
+        "mm": 41.301,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 12126,
+        "surface_mm": [
+          73.0,
+          -592.283,
+          -303.526
+        ],
+        "centre_mm": [
+          148.0,
+          -594.017,
+          -371.76
+        ]
+      }
+    },
+    "0/1/compact/166": {
+      "thigh": {
+        "mm": 3.843,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 36,
+        "radius_mm": 65.8212,
+        "direct_samples": 33238,
+        "surface_mm": [
+          75.018,
+          -602.516,
+          -234.471
+        ],
+        "centre_mm": [
+          141.714,
+          -619.25,
+          -223.303
+        ]
+      },
+      "centred": {
+        "mm": 39.756,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 39,
+        "radius_mm": 64.9655,
+        "direct_samples": 3380,
+        "surface_mm": [
+          47.7,
+          -582.657,
+          -263.347
+        ],
+        "centre_mm": [
+          145.357,
+          -615.855,
+          -245.245
+        ]
+      },
+      "shin": {
+        "mm": 54.046,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 13596,
+        "surface_mm": [
+          73.0,
+          -592.283,
+          -303.526
+        ],
+        "centre_mm": [
+          166.0,
+          -596.612,
+          -369.583
+        ]
+      }
+    },
+    "0/1/compact/184": {
+      "thigh": {
+        "mm": 16.017,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 66.1064,
+        "direct_samples": 30158,
+        "surface_mm": [
+          75.018,
+          -602.516,
+          -234.471
+        ],
+        "centre_mm": [
+          151.75,
+          -623.791,
+          -214.374
+        ]
+      },
+      "centred": {
+        "mm": 52.878,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 65.2507,
+        "direct_samples": 3506,
+        "surface_mm": [
+          47.0,
+          -582.522,
+          -259.388
+        ],
+        "centre_mm": [
+          156.357,
+          -620.688,
+          -236.177
+        ]
+      },
+      "shin": {
+        "mm": 68.131,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 15374,
+        "surface_mm": [
+          73.0,
+          -592.283,
+          -303.526
+        ],
+        "centre_mm": [
+          184.0,
+          -602.066,
+          -366.998
+        ]
+      }
+    },
+    "0/1/middle/148": {
+      "thigh": {
+        "mm": -13.17,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 35,
+        "radius_mm": 67.9922,
+        "direct_samples": 48162,
+        "surface_mm": [
+          75.879,
+          -601.142,
+          -237.965
+        ],
+        "centre_mm": [
+          129.25,
+          -592.177,
+          -229.21
+        ]
+      },
+      "centred": {
+        "mm": 17.571,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          -15,
+          -2
+        ],
+        "link_step": 38,
+        "radius_mm": 67.297,
+        "direct_samples": 4626,
+        "surface_mm": [
+          47.7,
+          -581.196,
+          -261.692
+        ],
+        "centre_mm": [
+          131.929,
+          -583.844,
+          -251.639
+        ]
+      },
+      "shin": {
+        "mm": 23.904,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 3404,
+        "surface_mm": [
+          75.606,
+          -493.783,
+          -347.384
+        ],
+        "centre_mm": [
+          148.0,
+          -525.876,
+          -383.462
+        ]
+      }
+    },
+    "0/1/middle/166": {
+      "thigh": {
+        "mm": -2.292,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 34,
+        "radius_mm": 68.224,
+        "direct_samples": 43752,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          139.286,
+          -595.088,
+          -220.262
+        ]
+      },
+      "centred": {
+        "mm": 29.759,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          8,
+          0
+        ],
+        "link_step": 37,
+        "radius_mm": 67.5288,
+        "direct_samples": 4808,
+        "surface_mm": [
+          47.693,
+          -581.201,
+          -261.659
+        ],
+        "centre_mm": [
+          142.929,
+          -586.18,
+          -242.413
+        ]
+      },
+      "shin": {
+        "mm": 39.102,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 3628,
+        "surface_mm": [
+          76.091,
+          -494.131,
+          -346.101
+        ],
+        "centre_mm": [
+          166.0,
+          -527.514,
+          -381.465
+        ]
+      }
+    },
+    "0/1/middle/184": {
+      "thigh": {
+        "mm": 8.471,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          -16,
+          0
+        ],
+        "link_step": 34,
+        "radius_mm": 68.224,
+        "direct_samples": 41932,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          150.214,
+          -597.559,
+          -218.899
+        ]
+      },
+      "centred": {
+        "mm": 41.772,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -1
+        ],
+        "link_step": 36,
+        "radius_mm": 67.7605,
+        "direct_samples": 4990,
+        "surface_mm": [
+          47.0,
+          -581.633,
+          -258.341
+        ],
+        "centre_mm": [
+          153.286,
+          -588.362,
+          -232.737
+        ]
+      },
+      "shin": {
+        "mm": 55.623,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 4174,
+        "surface_mm": [
+          76.091,
+          -494.131,
+          -346.101
+        ],
+        "centre_mm": [
+          184.0,
+          -530.96,
+          -379.24
+        ]
+      }
+    },
+    "0/1/long/148": {
+      "thigh": {
+        "mm": -8.559,
+        "stick_deg": [
+          1,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 43,
+        "radius_mm": 69.9863,
+        "direct_samples": 84800,
+        "surface_mm": [
+          77.963,
+          -488.878,
+          -289.916
+        ],
+        "centre_mm": [
+          136.393,
+          -507.834,
+          -290.093
+        ]
+      },
+      "centred": {
+        "mm": 18.49,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 1532,
+        "surface_mm": [
+          47.0,
+          -579.217,
+          -258.341
+        ],
+        "centre_mm": [
+          129.25,
+          -551.988,
+          -235.433
+        ]
+      },
+      "shin": {
+        "mm": 16.42,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 9256,
+        "surface_mm": [
+          73.945,
+          -479.665,
+          -353.198
+        ],
+        "centre_mm": [
+          148.0,
+          -462.709,
+          -390.293
+        ]
+      },
+      "hip_66": {
+        "mm": -6.413,
+        "stick_deg": [
+          -3,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 45,
+        "radius_mm": 67.7406,
+        "direct_samples": 100830,
+        "surface_mm": [
+          78.201,
+          -487.987,
+          -306.331
+        ],
+        "centre_mm": [
+          138.179,
+          -500.756,
+          -305.447
+        ]
+      },
+      "hip_86": {
+        "mm": -11.066,
+        "stick_deg": [
+          10,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 39,
+        "radius_mm": 73.5871,
+        "direct_samples": 66460,
+        "surface_mm": [
+          77.963,
+          -492.519,
+          -253.823
+        ],
+        "centre_mm": [
+          132.821,
+          -521.989,
+          -259.387
+        ]
+      }
+    },
+    "0/1/long/166": {
+      "thigh": {
+        "mm": 3.29,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 70.6993,
+        "direct_samples": 50164,
+        "surface_mm": [
+          77.963,
+          -493.272,
+          -249.859
+        ],
+        "centre_mm": [
+          144.143,
+          -526.354,
+          -250.411
+        ]
+      },
+      "centred": {
+        "mm": 29.022,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 2176,
+        "surface_mm": [
+          47.0,
+          -579.217,
+          -258.341
+        ],
+        "centre_mm": [
+          140.5,
+          -552.677,
+          -234.193
+        ]
+      },
+      "shin": {
+        "mm": 31.475,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 10446,
+        "surface_mm": [
+          74.934,
+          -479.479,
+          -351.139
+        ],
+        "centre_mm": [
+          166.0,
+          -463.048,
+          -387.974
+        ]
+      },
+      "hip_66": {
+        "mm": 6.494,
+        "stick_deg": [
+          10,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 39,
+        "radius_mm": 67.5267,
+        "direct_samples": 63968,
+        "surface_mm": [
+          77.963,
+          -492.519,
+          -253.823
+        ],
+        "centre_mm": [
+          145.357,
+          -522.837,
+          -258.054
+        ]
+      },
+      "hip_86": {
+        "mm": 0.082,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 73.908,
+        "direct_samples": 38026,
+        "surface_mm": [
+          77.963,
+          -493.272,
+          -249.859
+        ],
+        "centre_mm": [
+          144.143,
+          -526.354,
+          -250.411
+        ]
+      }
+    },
+    "0/1/long/184": {
+      "thigh": {
+        "mm": 13.574,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 31,
+        "radius_mm": 71.6975,
+        "direct_samples": 15052,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          145.607,
+          -566.297,
+          -201.631
+        ]
+      },
+      "centred": {
+        "mm": 39.398,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 34,
+        "radius_mm": 71.2697,
+        "direct_samples": 2666,
+        "surface_mm": [
+          47.0,
+          -579.217,
+          -258.341
+        ],
+        "centre_mm": [
+          150.214,
+          -557.229,
+          -225.015
+        ]
+      },
+      "shin": {
+        "mm": 47.186,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 12042,
+        "surface_mm": [
+          74.934,
+          -479.479,
+          -351.139
+        ],
+        "centre_mm": [
+          184.0,
+          -465.625,
+          -385.909
+        ]
+      },
+      "hip_66": {
+        "mm": 17.916,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 32,
+        "radius_mm": 67.2772,
+        "direct_samples": 37536,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          147.143,
+          -563.274,
+          -209.426
+        ]
+      },
+      "hip_86": {
+        "mm": 9.117,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "front_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 31,
+        "radius_mm": 76.1544,
+        "direct_samples": 6386,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          145.607,
+          -566.297,
+          -201.631
+        ]
+      }
+    },
+    "1/-1/compact/148": {
+      "thigh": {
+        "mm": 7.95,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 65.2507,
+        "direct_samples": 58508,
+        "surface_mm": [
+          -62.118,
+          -595.136,
+          -248.421
+        ],
+        "centre_mm": [
+          -131.929,
+          -615.226,
+          -239.409
+        ]
+      },
+      "centred": {
+        "mm": 42.017,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 42,
+        "radius_mm": 64.1098,
+        "direct_samples": 4192,
+        "surface_mm": [
+          -33.894,
+          -582.418,
+          -281.063
+        ],
+        "centre_mm": [
+          -135.5,
+          -610.513,
+          -268.82
+        ]
+      },
+      "shin": {
+        "mm": 41.317,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 5840,
+        "surface_mm": [
+          -81.417,
+          -534.706,
+          -323.428
+        ],
+        "centre_mm": [
+          -148.0,
+          -594.017,
+          -371.76
+        ]
+      }
+    },
+    "1/-1/compact/166": {
+      "thigh": {
+        "mm": 20.133,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 66.1064,
+        "direct_samples": 50766,
+        "surface_mm": [
+          -58.728,
+          -598.122,
+          -231.961
+        ],
+        "centre_mm": [
+          -140.5,
+          -620.382,
+          -215.989
+        ]
+      },
+      "centred": {
+        "mm": 55.504,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 40,
+        "radius_mm": 64.6802,
+        "direct_samples": 4654,
+        "surface_mm": [
+          -32.635,
+          -582.556,
+          -273.247
+        ],
+        "centre_mm": [
+          -146.571,
+          -614.723,
+          -252.559
+        ]
+      },
+      "shin": {
+        "mm": 54.39,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 4678,
+        "surface_mm": [
+          -81.842,
+          -534.094,
+          -323.551
+        ],
+        "centre_mm": [
+          -166.0,
+          -596.612,
+          -369.583
+        ]
+      }
+    },
+    "1/-1/compact/184": {
+      "thigh": {
+        "mm": 31.982,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 66.1064,
+        "direct_samples": 36738,
+        "surface_mm": [
+          -58.728,
+          -598.122,
+          -231.961
+        ],
+        "centre_mm": [
+          -151.75,
+          -623.791,
+          -214.374
+        ]
+      },
+      "centred": {
+        "mm": 68.713,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 37,
+        "radius_mm": 65.5359,
+        "direct_samples": 4794,
+        "surface_mm": [
+          -29.303,
+          -582.903,
+          -256.499
+        ],
+        "centre_mm": [
+          -154.821,
+          -621.722,
+          -228.91
+        ]
+      },
+      "shin": {
+        "mm": 69.892,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 4986,
+        "surface_mm": [
+          -80.609,
+          -543.367,
+          -314.416
+        ],
+        "centre_mm": [
+          -184.0,
+          -602.066,
+          -366.998
+        ]
+      }
+    },
+    "1/-1/middle/148": {
+      "thigh": {
+        "mm": -13.781,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 37,
+        "radius_mm": 67.5288,
+        "direct_samples": 28114,
+        "surface_mm": [
+          -82.757,
+          -547.761,
+          -239.761
+        ],
+        "centre_mm": [
+          -131.036,
+          -571.383,
+          -239.787
+        ]
+      },
+      "centred": {
+        "mm": 30.644,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 41,
+        "radius_mm": 66.6018,
+        "direct_samples": 5088,
+        "surface_mm": [
+          -43.518,
+          -528.257,
+          -275.883
+        ],
+        "centre_mm": [
+          -134.607,
+          -561.802,
+          -270.034
+        ]
+      },
+      "shin": {
+        "mm": 23.747,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 3964,
+        "surface_mm": [
+          -78.507,
+          -495.454,
+          -341.149
+        ],
+        "centre_mm": [
+          -148.0,
+          -525.876,
+          -383.462
+        ]
+      }
+    },
+    "1/-1/middle/166": {
+      "thigh": {
+        "mm": -2.584,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 36,
+        "radius_mm": 67.7605,
+        "direct_samples": 18062,
+        "surface_mm": [
+          -83.08,
+          -547.103,
+          -237.362
+        ],
+        "centre_mm": [
+          -141.714,
+          -574.83,
+          -230.942
+        ]
+      },
+      "centred": {
+        "mm": 43.546,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 41,
+        "radius_mm": 66.6018,
+        "direct_samples": 5606,
+        "surface_mm": [
+          -43.518,
+          -528.257,
+          -275.883
+        ],
+        "centre_mm": [
+          -147.786,
+          -563.001,
+          -268.572
+        ]
+      },
+      "shin": {
+        "mm": 38.414,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 6512,
+        "surface_mm": [
+          -78.507,
+          -495.454,
+          -341.149
+        ],
+        "centre_mm": [
+          -166.0,
+          -527.514,
+          -381.465
+        ]
+      }
+    },
+    "1/-1/middle/184": {
+      "thigh": {
+        "mm": 8.966,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 36,
+        "radius_mm": 67.7605,
+        "direct_samples": 14884,
+        "surface_mm": [
+          -83.08,
+          -547.103,
+          -237.362
+        ],
+        "centre_mm": [
+          -153.286,
+          -577.046,
+          -229.511
+        ]
+      },
+      "centred": {
+        "mm": 56.742,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 40,
+        "radius_mm": 66.8336,
+        "direct_samples": 6250,
+        "surface_mm": [
+          -43.535,
+          -528.02,
+          -275.422
+        ],
+        "centre_mm": [
+          -159.429,
+          -567.829,
+          -259.457
+        ]
+      },
+      "shin": {
+        "mm": 53.277,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 8136,
+        "surface_mm": [
+          -81.842,
+          -534.094,
+          -323.551
+        ],
+        "centre_mm": [
+          -184.0,
+          -530.96,
+          -379.24
+        ]
+      }
+    },
+    "1/-1/long/148": {
+      "thigh": {
+        "mm": -26.29,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -8,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 38978,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -129.25,
+          -538.132,
+          -229.588
+        ]
+      },
+      "centred": {
+        "mm": 19.064,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          -11,
+          -4
+        ],
+        "link_step": 39,
+        "radius_mm": 70.5567,
+        "direct_samples": 4248,
+        "surface_mm": [
+          -43.691,
+          -525.957,
+          -271.411
+        ],
+        "centre_mm": [
+          -132.821,
+          -529.662,
+          -262.806
+        ]
+      },
+      "shin": {
+        "mm": 13.227,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 4342,
+        "surface_mm": [
+          -88.251,
+          -468.57,
+          -335.093
+        ],
+        "centre_mm": [
+          -148.0,
+          -461.83,
+          -389.889
+        ]
+      },
+      "hip_66": {
+        "mm": -22.676,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -8,
+          -11
+        ],
+        "link_step": 36,
+        "radius_mm": 67.4198,
+        "direct_samples": 45516,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -130.143,
+          -534.65,
+          -237.291
+        ]
+      },
+      "hip_86": {
+        "mm": -30.033,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -8,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 74.8707,
+        "direct_samples": 32916,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -129.25,
+          -538.132,
+          -229.588
+        ]
+      }
+    },
+    "1/-1/long/166": {
+      "thigh": {
+        "mm": -14.986,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -7,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 31754,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -140.5,
+          -538.762,
+          -228.331
+        ]
+      },
+      "centred": {
+        "mm": 31.598,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          -15,
+          -6
+        ],
+        "link_step": 38,
+        "radius_mm": 70.6993,
+        "direct_samples": 4346,
+        "surface_mm": [
+          -43.691,
+          -525.957,
+          -271.411
+        ],
+        "centre_mm": [
+          -144.143,
+          -533.579,
+          -253.628
+        ]
+      },
+      "shin": {
+        "mm": 26.066,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 4286,
+        "surface_mm": [
+          -88.251,
+          -468.57,
+          -335.093
+        ],
+        "centre_mm": [
+          -166.0,
+          -463.049,
+          -387.974
+        ]
+      },
+      "hip_66": {
+        "mm": -11.244,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -7,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 67.3842,
+        "direct_samples": 36906,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -140.5,
+          -538.762,
+          -228.331
+        ]
+      },
+      "hip_86": {
+        "mm": -18.73,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -7,
+          -11
+        ],
+        "link_step": 35,
+        "radius_mm": 74.8707,
+        "direct_samples": 28086,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -140.5,
+          -538.762,
+          -228.331
+        ]
+      }
+    },
+    "1/-1/long/184": {
+      "thigh": {
+        "mm": -3.591,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -8,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 27470,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -151.75,
+          -539.487,
+          -226.634
+        ]
+      },
+      "centred": {
+        "mm": 43.972,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          -6,
+          -5
+        ],
+        "link_step": 38,
+        "radius_mm": 70.6993,
+        "direct_samples": 4500,
+        "surface_mm": [
+          -43.691,
+          -525.957,
+          -271.411
+        ],
+        "centre_mm": [
+          -156.357,
+          -534.39,
+          -251.797
+        ]
+      },
+      "shin": {
+        "mm": 40.085,
+        "stick_deg": [
+          -11,
+          12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 4650,
+        "surface_mm": [
+          -89.983,
+          -469.975,
+          -332.513
+        ],
+        "centre_mm": [
+          -184.0,
+          -465.625,
+          -385.909
+        ]
+      },
+      "hip_66": {
+        "mm": 0.152,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -8,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 67.3842,
+        "direct_samples": 30270,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -151.75,
+          -539.487,
+          -226.634
+        ]
+      },
+      "hip_86": {
+        "mm": -7.335,
+        "stick_deg": [
+          11,
+          12
+        ],
+        "part": "rear_radar_search",
+        "pedal_deg": [
+          -8,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 74.8707,
+        "direct_samples": 25510,
+        "surface_mm": [
+          -85.41,
+          -534.261,
+          -238.157
+        ],
+        "centre_mm": [
+          -151.75,
+          -539.487,
+          -226.634
+        ]
+      }
+    },
+    "1/1/compact/148": {
+      "thigh": {
+        "mm": -8.053,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 37,
+        "radius_mm": 65.5359,
+        "direct_samples": 34918,
+        "surface_mm": [
+          75.724,
+          -601.895,
+          -237.916
+        ],
+        "centre_mm": [
+          131.036,
+          -616.404,
+          -232.056
+        ]
+      },
+      "centred": {
+        "mm": 26.952,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 40,
+        "radius_mm": 64.6802,
+        "direct_samples": 3114,
+        "surface_mm": [
+          47.7,
+          -582.657,
+          -263.347
+        ],
+        "centre_mm": [
+          133.714,
+          -612.87,
+          -254.114
+        ]
+      },
+      "shin": {
+        "mm": 41.301,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          12,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 12126,
+        "surface_mm": [
+          73.0,
+          -592.283,
+          -303.526
+        ],
+        "centre_mm": [
+          148.0,
+          -594.017,
+          -371.76
+        ]
+      }
+    },
+    "1/1/compact/166": {
+      "thigh": {
+        "mm": 3.843,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 36,
+        "radius_mm": 65.8212,
+        "direct_samples": 33238,
+        "surface_mm": [
+          75.018,
+          -602.516,
+          -234.471
+        ],
+        "centre_mm": [
+          141.714,
+          -619.25,
+          -223.303
+        ]
+      },
+      "centred": {
+        "mm": 39.757,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 39,
+        "radius_mm": 64.9655,
+        "direct_samples": 3380,
+        "surface_mm": [
+          47.7,
+          -582.657,
+          -263.347
+        ],
+        "centre_mm": [
+          145.357,
+          -615.855,
+          -245.245
+        ]
+      },
+      "shin": {
+        "mm": 54.046,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 13596,
+        "surface_mm": [
+          73.0,
+          -592.283,
+          -303.526
+        ],
+        "centre_mm": [
+          166.0,
+          -596.612,
+          -369.583
+        ]
+      }
+    },
+    "1/1/compact/184": {
+      "thigh": {
+        "mm": 16.017,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 35,
+        "radius_mm": 66.1064,
+        "direct_samples": 30158,
+        "surface_mm": [
+          75.018,
+          -602.516,
+          -234.471
+        ],
+        "centre_mm": [
+          151.75,
+          -623.791,
+          -214.374
+        ]
+      },
+      "centred": {
+        "mm": 52.878,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 65.2507,
+        "direct_samples": 3506,
+        "surface_mm": [
+          47.0,
+          -582.522,
+          -259.388
+        ],
+        "centre_mm": [
+          156.357,
+          -620.688,
+          -236.177
+        ]
+      },
+      "shin": {
+        "mm": 68.131,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          13,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 60.1089,
+        "direct_samples": 15374,
+        "surface_mm": [
+          73.0,
+          -592.283,
+          -303.526
+        ],
+        "centre_mm": [
+          184.0,
+          -602.066,
+          -366.998
+        ]
+      }
+    },
+    "1/1/middle/148": {
+      "thigh": {
+        "mm": -13.17,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 35,
+        "radius_mm": 67.9922,
+        "direct_samples": 48162,
+        "surface_mm": [
+          75.879,
+          -601.142,
+          -237.965
+        ],
+        "centre_mm": [
+          129.25,
+          -592.177,
+          -229.21
+        ]
+      },
+      "centred": {
+        "mm": 17.571,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          -2
+        ],
+        "link_step": 38,
+        "radius_mm": 67.297,
+        "direct_samples": 4626,
+        "surface_mm": [
+          47.7,
+          -581.196,
+          -261.692
+        ],
+        "centre_mm": [
+          131.929,
+          -583.818,
+          -251.632
+        ]
+      },
+      "shin": {
+        "mm": 23.904,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          5,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 3404,
+        "surface_mm": [
+          75.606,
+          -493.783,
+          -347.384
+        ],
+        "centre_mm": [
+          148.0,
+          -525.876,
+          -383.462
+        ]
+      }
+    },
+    "1/1/middle/166": {
+      "thigh": {
+        "mm": -2.292,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 34,
+        "radius_mm": 68.224,
+        "direct_samples": 43752,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          139.286,
+          -595.089,
+          -220.262
+        ]
+      },
+      "centred": {
+        "mm": 29.759,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          -9,
+          0
+        ],
+        "link_step": 37,
+        "radius_mm": 67.5288,
+        "direct_samples": 4808,
+        "surface_mm": [
+          47.693,
+          -581.201,
+          -261.658
+        ],
+        "centre_mm": [
+          142.929,
+          -586.174,
+          -242.412
+        ]
+      },
+      "shin": {
+        "mm": 39.102,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 3628,
+        "surface_mm": [
+          76.091,
+          -494.132,
+          -346.101
+        ],
+        "centre_mm": [
+          166.0,
+          -527.514,
+          -381.465
+        ]
+      }
+    },
+    "1/1/middle/184": {
+      "thigh": {
+        "mm": 8.471,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          -16,
+          0
+        ],
+        "link_step": 34,
+        "radius_mm": 68.224,
+        "direct_samples": 41932,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          150.214,
+          -597.559,
+          -218.899
+        ]
+      },
+      "centred": {
+        "mm": 41.772,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -1
+        ],
+        "link_step": 36,
+        "radius_mm": 67.7605,
+        "direct_samples": 4990,
+        "surface_mm": [
+          47.0,
+          -581.633,
+          -258.341
+        ],
+        "centre_mm": [
+          153.286,
+          -588.362,
+          -232.737
+        ]
+      },
+      "shin": {
+        "mm": 55.623,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 63.1158,
+        "direct_samples": 4174,
+        "surface_mm": [
+          76.091,
+          -494.132,
+          -346.101
+        ],
+        "centre_mm": [
+          184.0,
+          -530.96,
+          -379.24
+        ]
+      }
+    },
+    "1/1/long/148": {
+      "thigh": {
+        "mm": -8.559,
+        "stick_deg": [
+          1,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 43,
+        "radius_mm": 69.9863,
+        "direct_samples": 84800,
+        "surface_mm": [
+          77.963,
+          -488.878,
+          -289.916
+        ],
+        "centre_mm": [
+          136.393,
+          -507.834,
+          -290.093
+        ]
+      },
+      "centred": {
+        "mm": 18.49,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 1532,
+        "surface_mm": [
+          47.0,
+          -579.217,
+          -258.341
+        ],
+        "centre_mm": [
+          129.25,
+          -551.988,
+          -235.433
+        ]
+      },
+      "shin": {
+        "mm": 16.42,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          6,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 9256,
+        "surface_mm": [
+          73.945,
+          -479.665,
+          -353.198
+        ],
+        "centre_mm": [
+          148.0,
+          -462.709,
+          -390.293
+        ]
+      },
+      "hip_66": {
+        "mm": -6.413,
+        "stick_deg": [
+          -3,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 45,
+        "radius_mm": 67.7406,
+        "direct_samples": 100830,
+        "surface_mm": [
+          78.201,
+          -487.987,
+          -306.331
+        ],
+        "centre_mm": [
+          138.179,
+          -500.756,
+          -305.447
+        ]
+      },
+      "hip_86": {
+        "mm": -11.066,
+        "stick_deg": [
+          10,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 39,
+        "radius_mm": 73.5871,
+        "direct_samples": 66460,
+        "surface_mm": [
+          77.963,
+          -492.519,
+          -253.823
+        ],
+        "centre_mm": [
+          132.821,
+          -521.989,
+          -259.387
+        ]
+      }
+    },
+    "1/1/long/166": {
+      "thigh": {
+        "mm": 3.29,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 70.6993,
+        "direct_samples": 50164,
+        "surface_mm": [
+          77.963,
+          -493.272,
+          -249.859
+        ],
+        "centre_mm": [
+          144.143,
+          -526.354,
+          -250.411
+        ]
+      },
+      "centred": {
+        "mm": 29.022,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 35,
+        "radius_mm": 71.1271,
+        "direct_samples": 2176,
+        "surface_mm": [
+          47.0,
+          -579.217,
+          -258.341
+        ],
+        "centre_mm": [
+          140.5,
+          -552.677,
+          -234.193
+        ]
+      },
+      "shin": {
+        "mm": 31.475,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 10446,
+        "surface_mm": [
+          74.934,
+          -479.479,
+          -351.139
+        ],
+        "centre_mm": [
+          166.0,
+          -463.049,
+          -387.974
+        ]
+      },
+      "hip_66": {
+        "mm": 6.494,
+        "stick_deg": [
+          10,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 39,
+        "radius_mm": 67.5267,
+        "direct_samples": 63968,
+        "surface_mm": [
+          77.963,
+          -492.519,
+          -253.823
+        ],
+        "centre_mm": [
+          145.357,
+          -522.837,
+          -258.054
+        ]
+      },
+      "hip_86": {
+        "mm": 0.082,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 38,
+        "radius_mm": 73.908,
+        "direct_samples": 38026,
+        "surface_mm": [
+          77.963,
+          -493.272,
+          -249.859
+        ],
+        "centre_mm": [
+          144.143,
+          -526.354,
+          -250.411
+        ]
+      }
+    },
+    "1/1/long/184": {
+      "thigh": {
+        "mm": 13.574,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 31,
+        "radius_mm": 71.6975,
+        "direct_samples": 15052,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          145.607,
+          -566.297,
+          -201.631
+        ]
+      },
+      "centred": {
+        "mm": 39.398,
+        "stick_deg": [
+          0,
+          0
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 34,
+        "radius_mm": 71.2697,
+        "direct_samples": 2666,
+        "surface_mm": [
+          47.0,
+          -579.217,
+          -258.341
+        ],
+        "centre_mm": [
+          150.214,
+          -557.229,
+          -225.015
+        ]
+      },
+      "shin": {
+        "mm": 47.186,
+        "stick_deg": [
+          -11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          0,
+          -13
+        ],
+        "link_step": 0,
+        "radius_mm": 68.1239,
+        "direct_samples": 12042,
+        "surface_mm": [
+          74.934,
+          -479.479,
+          -351.139
+        ],
+        "centre_mm": [
+          184.0,
+          -465.625,
+          -385.909
+        ]
+      },
+      "hip_66": {
+        "mm": 17.916,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 32,
+        "radius_mm": 67.2772,
+        "direct_samples": 37536,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          147.143,
+          -563.274,
+          -209.426
+        ]
+      },
+      "hip_86": {
+        "mm": 9.117,
+        "stick_deg": [
+          11,
+          -12
+        ],
+        "part": "rear_stick_roll",
+        "pedal_deg": [
+          16,
+          0
+        ],
+        "link_step": 31,
+        "radius_mm": 76.1544,
+        "direct_samples": 6386,
+        "surface_mm": [
+          75.243,
+          -601.411,
+          -234.603
+        ],
+        "centre_mm": [
+          145.607,
+          -566.297,
+          -201.631
+        ]
+      }
+    }
+  },
+  "minima_mm": {
+    "thigh": -26.29,
+    "shin": 13.227,
+    "centred": 17.571,
+    "hip_66": -22.676,
+    "hip_86": -30.033
+  },
+  "possible_contact": [
+    "0/-1/middle/148",
+    "0/-1/middle/166",
+    "0/-1/long/148",
+    "0/-1/long/166",
+    "0/-1/long/184",
+    "0/1/compact/148",
+    "0/1/middle/148",
+    "0/1/middle/166",
+    "0/1/long/148",
+    "1/-1/middle/148",
+    "1/-1/middle/166",
+    "1/-1/long/148",
+    "1/-1/long/166",
+    "1/-1/long/184",
+    "1/1/compact/148",
+    "1/1/middle/148",
+    "1/1/middle/166",
+    "1/1/long/148"
+  ]
+}

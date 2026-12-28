@@ -1,0 +1,44 @@
+{
+  "sha256": "f806e2864f61c41bcb7e30f3fd21a9735a00905c87df4d096d9ae335bb2b715c",
+  "bytes": 238764,
+  "triangles": 6050,
+  "bounds_gltf_mm": [
+    [
+      -43.8083,
+      0.0,
+      -61.92
+    ],
+    [
+      47.7,
+      171.5,
+      25.2
+    ]
+  ],
+  "contacts": {
+    "weapon_release": {
+      "poses": 27,
+      "max_radius_mm": 5.57481,
+      "seated": true
+    },
+    "trim_roll": {
+      "poses": 289,
+      "max_radius_mm": 6.85448,
+      "seated": true
+    },
+    "nosewheel_steering": {
+      "poses": 17,
+      "max_radius_mm": 4.35263,
+      "seated": true
+    },
+    "radar_search": {
+      "poses": 27,
+      "max_radius_mm": 1.35828,
+      "seated": true
+    },
+    "stick_trigger": {
+      "poses": 17,
+      "max_radius_mm": 5.21944,
+      "seated": true
+    }
+  }
+}

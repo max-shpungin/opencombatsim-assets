@@ -1,0 +1,632 @@
+{
+  "sha256": "a64dd050fb0ae1bd3a2d3e2e5c4d05496a0ce72d866cead26c1442066c27cdef",
+  "source": "a756c2c87b234c6a0c552367b9e140c526bcf4b4e0ff12ddaf68cda93e7f4221",
+  "rays": [
+    {
+      "eye_mm": [
+        0,
+        0,
+        0
+      ],
+      "fitted": false,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2381,
+      "examples": [
+        [
+          "(('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'), ('front_stick_roll', 'front_stick_pitch_roll'))",
+          763
+        ],
+        [
+          "(('front_stick_roll', 'front_stick_pitch_roll'), ('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'))",
+          506
+        ],
+        [
+          "(('front_radar_search', 'front_stick_roll', 'front_stick_pitch_roll'), ())",
+          402
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        0,
+        0,
+        0
+      ],
+      "fitted": true,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2381,
+      "examples": [
+        [
+          "(('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'), ('front_stick_roll', 'front_stick_pitch_roll'))",
+          763
+        ],
+        [
+          "(('front_stick_roll', 'front_stick_pitch_roll'), ('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'))",
+          506
+        ],
+        [
+          "(('front_radar_search', 'front_stick_roll', 'front_stick_pitch_roll'), ())",
+          402
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        28,
+        -20,
+        -55
+      ],
+      "fitted": false,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2446,
+      "examples": [
+        [
+          "(('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'), ('front_stick_roll', 'front_stick_pitch_roll'))",
+          875
+        ],
+        [
+          "(('front_stick_roll', 'front_stick_pitch_roll'), ('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'))",
+          603
+        ],
+        [
+          "(('front_radar_search', 'front_stick_roll', 'front_stick_pitch_roll'), ())",
+          307
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        28,
+        -20,
+        -55
+      ],
+      "fitted": true,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2446,
+      "examples": [
+        [
+          "(('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'), ('front_stick_roll', 'front_stick_pitch_roll'))",
+          875
+        ],
+        [
+          "(('front_stick_roll', 'front_stick_pitch_roll'), ('front_trim_roll', 'front_trim_pitch', 'front_stick_roll', 'front_stick_pitch_roll'))",
+          603
+        ],
+        [
+          "(('front_radar_search', 'front_stick_roll', 'front_stick_pitch_roll'), ())",
+          307
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        0,
+        130,
+        1430
+      ],
+      "fitted": false,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2381,
+      "examples": [
+        [
+          "(('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_stick_roll', 'rear_stick_pitch_roll'))",
+          763
+        ],
+        [
+          "(('rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'))",
+          506
+        ],
+        [
+          "(('rear_radar_search', 'rear_stick_roll', 'rear_stick_pitch_roll'), ())",
+          402
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        0,
+        130,
+        1430
+      ],
+      "fitted": true,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2381,
+      "examples": [
+        [
+          "(('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_stick_roll', 'rear_stick_pitch_roll'))",
+          763
+        ],
+        [
+          "(('rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'))",
+          506
+        ],
+        [
+          "(('rear_radar_search', 'rear_stick_roll', 'rear_stick_pitch_roll'), ())",
+          402
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        0,
+        215,
+        1430
+      ],
+      "fitted": false,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2368,
+      "examples": [
+        [
+          "(('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_stick_roll', 'rear_stick_pitch_roll'))",
+          807
+        ],
+        [
+          "(('rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'))",
+          536
+        ],
+        [
+          "(('rear_radar_search', 'rear_stick_roll', 'rear_stick_pitch_roll'), ())",
+          369
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        0,
+        215,
+        1430
+      ],
+      "fitted": true,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2368,
+      "examples": [
+        [
+          "(('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_stick_roll', 'rear_stick_pitch_roll'))",
+          807
+        ],
+        [
+          "(('rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'))",
+          536
+        ],
+        [
+          "(('rear_radar_search', 'rear_stick_roll', 'rear_stick_pitch_roll'), ())",
+          369
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        80,
+        160,
+        1385
+      ],
+      "fitted": false,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2378,
+      "examples": [
+        [
+          "(('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_stick_roll', 'rear_stick_pitch_roll'))",
+          910
+        ],
+        [
+          "(('rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'))",
+          580
+        ],
+        [
+          "(('rear_radar_search', 'rear_stick_roll', 'rear_stick_pitch_roll'), ())",
+          170
+        ]
+      ]
+    },
+    {
+      "eye_mm": [
+        80,
+        160,
+        1385
+      ],
+      "fitted": true,
+      "rays": 93726,
+      "lost": [],
+      "gained": [],
+      "changes": 2378,
+      "examples": [
+        [
+          "(('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_stick_roll', 'rear_stick_pitch_roll'))",
+          910
+        ],
+        [
+          "(('rear_stick_roll', 'rear_stick_pitch_roll'), ('rear_trim_roll', 'rear_trim_pitch', 'rear_stick_roll', 'rear_stick_pitch_roll'))",
+          580
+        ],
+        [
+          "(('rear_radar_search', 'rear_stick_roll', 'rear_stick_pitch_roll'), ())",
+          170
+        ]
+      ]
+    }
+  ],
+  "reachable": {
+    "front_stick_roll": {
+      "eye": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        2.3,
+        -625.7,
+        -281.667
+      ],
+      "chain": [
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_stick_pitch_roll": {
+      "eye": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        2.3,
+        -625.7,
+        -281.667
+      ],
+      "chain": [
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_radar_search": {
+      "eye": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        -29.633,
+        -518.713,
+        -282.854
+      ],
+      "chain": [
+        "front_radar_search",
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_trim_roll": {
+      "eye": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        6.452,
+        -452.275,
+        -269.034
+      ],
+      "chain": [
+        "front_trim_roll",
+        "front_trim_pitch",
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_trim_pitch": {
+      "eye": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        6.452,
+        -452.275,
+        -269.034
+      ],
+      "chain": [
+        "front_trim_roll",
+        "front_trim_pitch",
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_weapon_release": {
+      "eye": [
+        0,
+        0,
+        0
+      ],
+      "target": [
+        -24.038,
+        -454.368,
+        -275.855
+      ],
+      "chain": [
+        "front_weapon_release",
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_pitch_damper_cutoff": {
+      "eye": [
+        120,
+        -120,
+        -160
+      ],
+      "target": [
+        5.194,
+        -596.667,
+        -294.388
+      ],
+      "chain": [
+        "front_pitch_damper_cutoff",
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_nosewheel_steering": {
+      "eye": [
+        -170,
+        -120,
+        -150
+      ],
+      "target": [
+        -28.375,
+        -577.38,
+        -285.447
+      ],
+      "chain": [
+        "front_nosewheel_steering",
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "front_stick_trigger": {
+      "eye": [
+        -206,
+        -204,
+        -124
+      ],
+      "target": [
+        -7.34,
+        -512.733,
+        -320.413
+      ],
+      "chain": [
+        "front_stick_trigger",
+        "front_stick_roll",
+        "front_stick_pitch_roll"
+      ]
+    },
+    "rear_stick_roll": {
+      "eye": [
+        0,
+        130,
+        1430
+      ],
+      "target": [
+        2.3,
+        -495.7,
+        1148.333
+      ],
+      "chain": [
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_stick_pitch_roll": {
+      "eye": [
+        0,
+        130,
+        1430
+      ],
+      "target": [
+        2.3,
+        -495.7,
+        1148.333
+      ],
+      "chain": [
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_radar_search": {
+      "eye": [
+        0,
+        130,
+        1430
+      ],
+      "target": [
+        -29.633,
+        -388.713,
+        1147.146
+      ],
+      "chain": [
+        "rear_radar_search",
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_trim_roll": {
+      "eye": [
+        0,
+        130,
+        1430
+      ],
+      "target": [
+        6.452,
+        -322.275,
+        1160.966
+      ],
+      "chain": [
+        "rear_trim_roll",
+        "rear_trim_pitch",
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_trim_pitch": {
+      "eye": [
+        0,
+        130,
+        1430
+      ],
+      "target": [
+        6.452,
+        -322.275,
+        1160.966
+      ],
+      "chain": [
+        "rear_trim_roll",
+        "rear_trim_pitch",
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_weapon_release": {
+      "eye": [
+        0,
+        130,
+        1430
+      ],
+      "target": [
+        -24.038,
+        -324.368,
+        1154.145
+      ],
+      "chain": [
+        "rear_weapon_release",
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_pitch_damper_cutoff": {
+      "eye": [
+        120,
+        10,
+        1270
+      ],
+      "target": [
+        5.194,
+        -466.667,
+        1135.612
+      ],
+      "chain": [
+        "rear_pitch_damper_cutoff",
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_nosewheel_steering": {
+      "eye": [
+        -170,
+        10,
+        1280
+      ],
+      "target": [
+        -28.375,
+        -447.38,
+        1144.553
+      ],
+      "chain": [
+        "rear_nosewheel_steering",
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    },
+    "rear_stick_trigger": {
+      "eye": [
+        -206,
+        -74,
+        1306
+      ],
+      "target": [
+        -7.34,
+        -382.733,
+        1109.587
+      ],
+      "chain": [
+        "rear_stick_trigger",
+        "rear_stick_roll",
+        "rear_stick_pitch_roll"
+      ]
+    }
+  },
+  "steering": {
+    "front_nosewheel_steering": [
+      {
+        "eye_mm": [
+          0,
+          0,
+          0
+        ],
+        "baseline_rays": 156,
+        "rays": 176,
+        "baseline": 0,
+        "baseline_at_candidate_targets": 0,
+        "candidate_at_baseline_targets": 0,
+        "candidate": 0
+      },
+      {
+        "eye_mm": [
+          -170,
+          -120,
+          -150
+        ],
+        "baseline_rays": 156,
+        "rays": 176,
+        "baseline": 30,
+        "baseline_at_candidate_targets": 0,
+        "candidate_at_baseline_targets": 0,
+        "candidate": 41
+      }
+    ],
+    "rear_nosewheel_steering": [
+      {
+        "eye_mm": [
+          0,
+          130,
+          1430
+        ],
+        "baseline_rays": 156,
+        "rays": 176,
+        "baseline": 0,
+        "baseline_at_candidate_targets": 0,
+        "candidate_at_baseline_targets": 0,
+        "candidate": 0
+      },
+      {
+        "eye_mm": [
+          -170,
+          10,
+          1280
+        ],
+        "baseline_rays": 156,
+        "rays": 176,
+        "baseline": 30,
+        "baseline_at_candidate_targets": 0,
+        "candidate_at_baseline_targets": 0,
+        "candidate": 41
+      }
+    ]
+  }
+}
