@@ -1,0 +1,7 @@
+* -text
+*.py text eol=lf
+*.md text eol=lf
+*.glb binary
+*.png binary
+*.npz binary
+*.pdf binary
