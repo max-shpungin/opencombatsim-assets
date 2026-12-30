@@ -1,0 +1,25 @@
+{
+ "decision": "approved",
+ "fingerprint": "0b9d70e6b54b15f88afe53a741d52f7fc7b86ba22866d305ad2b4468d4e69034",
+ "models": {
+  "E": "f4e411db0465bc7bf2b5e959058c4a7b9c6d5d1beef9264bae7ea28d317e387b",
+  "F": "1c4b67f5aff7d64c70aa2f3ba567358690f0775d6aacdef16e5b2bf3defb26cd"
+ },
+ "owner_approval": {
+  "fingerprint": "0b9d70e6b54b15f88afe53a741d52f7fc7b86ba22866d305ad2b4468d4e69034",
+  "models": {
+   "E": "f4e411db0465bc7bf2b5e959058c4a7b9c6d5d1beef9264bae7ea28d317e387b",
+   "F": "1c4b67f5aff7d64c70aa2f3ba567358690f0775d6aacdef16e5b2bf3defb26cd"
+  },
+  "owner": "Max",
+  "packet_sha256": {
+   "E": "3499f423aa991f276c83ead1a40cfc7658063b9259786f245b0dec30aa64f921",
+   "F": "3851b92f798f864086ab9f7fe140b965221f2861b261d06db92081d2232354ad"
+  },
+  "pdf_sha256": "34f20f0e803eedb8063bd7ed44885785345a8cb6c14937ec615ae7c3988ad390",
+  "recorded": "2026-12-29T18:07:23.203888-08:00",
+  "scope": "Final combined local visual approval of the F-5E E-3 with reconstructed restraints and corrected fixed compass bracket, and the approved F-5F F-2 R8 in both stations. Closes the reconstruction. Runtime, headset, production and publication decisions remain separate.",
+  "verbatim": "approved. lets close the combined cockpit review"
+ },
+ "scope": "One combined local review. R13 needs no individual decision. R8 approval preserved."
+}

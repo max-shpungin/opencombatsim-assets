@@ -1,0 +1,34 @@
+asset_id = "f5e_single"
+asset_class = "cockpit"
+quality_tier = "hero_cockpit"
+display_name = "F-5E Tiger II - 1986 E-3 single-seat cockpit"
+primary_file = "f5e_single.glb"
+generator_script = "build.py"
+license = "CC BY-SA 4.0"
+seat_count = 1
+min_interactive_controls = 268
+required_display_materials = ["OCS_HUD", "OCS_RADAR_SCOPE"]
+required_control_ids = [
+  "lighting_flood_knob", "canopy_air_vane", "canopy_air_aft_tilt", "canopy_air_aft_flow", "canopy_air_fwd_azimuth", "canopy_air_fwd_tilt", "canopy_air_fwd_flow",
+  "sight_mode_selector", "drag_chute_handle", "arresting_hook_btn",
+  "front_throttle_l", "front_throttle_r", "gear_handle", "flap_thumb_switch",
+  "master_arm_sw", "batt_master_sw", "uhf_function_knob", "canopy_lever",
+  "front_stick_pitch_roll", "front_canopy_clamshell", "fire_warning_l_lamp",
+  "fire_warning_r_lamp", "att_hdg_power_sw", "missile_select_sw",
+  "aux_inlet_test_sw", "iff_ant_test_sw",
+  "iff_selector_1", "iff_selector_2", "iff_selector_3", "iff_code_pull_btn", "iff_master_pull_btn",
+  "iff_digit_wheel_1", "iff_digit_wheel_2", "iff_digit_wheel_3", "iff_digit_wheel_4",
+  "iff_digit_wheel_5", "iff_digit_wheel_6", "iff_m1_sw", "iff_m2_sw", "iff_m3_sw", "iff_c_sw",
+  "iff_mode_4_sw", "iff_ident_sw", "iff_mon_sw", "iff_test_sw",
+  "iff_reply_lamp", "iff_test_lamp", "caution_lamp_cabin",
+]
+required_node_names = [
+  "OpticalSight_CombinerGlass", "RadarScope_APQ159", "E3_RubberHood", "CockpitTub_Front",
+  "WindscreenBow_Front", "Clamshell_Front", "EjectionSeat_Front", "Dial_APQ159",
+]
+max_primitives = 480
+max_materials = 24
+max_triangles = 250000
+max_textures = 32
+max_texture_dim = 2048
+max_file_bytes = 20971520

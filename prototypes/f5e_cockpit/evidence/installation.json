@@ -1,0 +1,269 @@
+{
+  "model": "f4e411db0465bc7bf2b5e959058c4a7b9c6d5d1beef9264bae7ea28d317e387b",
+  "editor": "5.9.0-61469031+++UE5+Release-5.9",
+  "method": "InterchangeManager.import_scene",
+  "snapshot": "de5715846bbae5cfafd8577649f171739e7c05d5367ddf9895672cb2d2ff18d2",
+  "import_errors": [],
+  "scene_frame": "Scene yaw +90 degrees. World XYZ in cm = 100 * (-glTF Z, glTF X, glTF Y).",
+  "eyes_cm": {
+    "Shell_Front": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "bindings_by_seat": {
+    "0": 268
+  },
+  "generated_instruments": 99,
+  "normal_maps": {
+    "F2_Finishes_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "F2_hardware_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "F2_Annunciators_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "Console_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "Northrop_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "E3_Recesses": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "Quadrant_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "B8_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "Service_Normal": {
+      "flip_green": true,
+      "srgb": false
+    },
+    "E3_shell_Normal": {
+      "flip_green": true,
+      "srgb": false
+    }
+  },
+  "materials": {
+    "slots": 429,
+    "single_sided": 418,
+    "opaque_single_sided": 417,
+    "materials": {
+      "F2_Finishes": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "F2_Finishes",
+        "uses": 206
+      },
+      "F2_hardware_Paint_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "F2_hardware_Paint_PBR",
+        "uses": 36
+      },
+      "F2_Annunciators": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "F2_Annunciators",
+        "uses": 56
+      },
+      "Console_Color_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Console_Color_PBR",
+        "uses": 24
+      },
+      "Northrop_Albedo_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Northrop_Albedo_PBR",
+        "uses": 12
+      },
+      "E3_Legends_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "E3_Legends_PBR",
+        "uses": 45
+      },
+      "OCS_RADAR_SCOPE": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "OCS_RADAR_SCOPE",
+        "uses": 1
+      },
+      "Laminated_glass_edge": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "Laminated glass edge",
+        "uses": 1
+      },
+      "OCS_HUD": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "OCS_HUD",
+        "uses": 1
+      },
+      "Domed_instrument_crystal": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "Domed instrument crystal",
+        "uses": 3
+      },
+      "Quadrant_Color_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Quadrant_Color_PBR",
+        "uses": 5
+      },
+      "Amber_acrylic": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Amber acrylic",
+        "uses": 1
+      },
+      "B8_Albedo_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "B8_Albedo_PBR",
+        "uses": 9
+      },
+      "AOA_dome_red": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "AOA dome red",
+        "uses": 1
+      },
+      "AOA_dome_green": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "AOA dome green",
+        "uses": 1
+      },
+      "AOA_dome_amber": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "AOA dome amber",
+        "uses": 1
+      },
+      "Service_Color_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Service_Color_PBR",
+        "uses": 1
+      },
+      "E3_shell_Paint_PBR": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "E3_shell_Paint_PBR",
+        "uses": 18
+      },
+      "E3_engraved_breaker_panels": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "E3 engraved breaker panels",
+        "uses": 1
+      },
+      "Silvered_mirror": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Silvered mirror",
+        "uses": 1
+      },
+      "OCS_CANOPY_GLASS": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "OCS_CANOPY_GLASS",
+        "uses": 2
+      },
+      "Utility_reflector": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Utility reflector",
+        "uses": 1
+      },
+      "Utility_diffuser": {
+        "double_sided": false,
+        "defined_by": "M_Default",
+        "source": "Utility diffuser",
+        "uses": 1
+      },
+      "Blown_acrylic": {
+        "double_sided": true,
+        "defined_by": "MI_Default_Blend_DS",
+        "source": "Blown acrylic",
+        "uses": 1
+      }
+    },
+    "mismatches": []
+  },
+  "indexed_native_frames": 494,
+  "cameras": {
+    "0": 222
+  },
+  "uncovered_stations": [],
+  "independent": {
+    "art": {
+      "reviewer": "final_scale_art",
+      "views": 20,
+      "findings": [
+        "Card divisions, support, sight and adjacent instruments read well. No blocking art defect. The fixed index is faint at night. The band is plain and the retainer hardware appears brighter than in study 13.",
+        "Webbing bears on the pad and meets the buckle coherently. Static views alone cannot show the concealed joints or a continuous release.",
+        "The separate view list matches the checked PNGs and GLB. Requested reconciliation with the director fingerprint."
+      ]
+    },
+    "integration": {
+      "reviewer": "final_scale_fit",
+      "views": 18,
+      "findings": [
+        "Clearance around the compass exceeds 2.62 mm throughout rotation except at its central spindle. Card visible in both pupils, lean and night. Installed pictures show one heading.",
+        "All 389 meshes, 268 bindings and 99 instrument definitions loaded. The release lifts and returns. All 226 movable controls have actuation records.",
+        "Retain the earlier limits on occupied fit. Nine leg proxy cases and four inspection-only pick results. A separate line-of-sight check used large offsets. No evidence of hand reach."
+      ]
+    }
+  },
+  "guide_final_frames": {
+    "evidence/final/seat_bench_Entire0.png": "390a576aade5ea69a6d7b4bdbe5c8eed5f94c0fc85d3affb811c6ed97610aa10",
+    "evidence/final/seat_bench_FocusFace0.png": "7b7eb545d255f211df55c5d94ddd4c3e063607291d0a3b6fad4c84ab374a6b1b",
+    "evidence/final/seat_bench_Fold0.png": "a141242d2997cb7056e035750c3fcb54e0770d12631c12647027681aca3bd8ab",
+    "evidence/final/seat_bench_Join0.png": "e264be38e8adfb520474301fd0b145aea82da2f6f7525ab7c69e422eb2c7b0e1",
+    "evidence/final/seat_bench_Tapes0.png": "9dcb566867bccb39a085373b62f0dcbb4226d76afc86a0eac7ee3890450d12ea",
+    "evidence/final/seat_bench_TourFloorLeft0.png": "74d346123afe104bc6a7ab055432e39f93e0f07221b8bc8514b6d4b35b330c71",
+    "evidence/final/seat_bench_TourPortrait0.png": "4c0dd2878a4c89d477f16780f66c8fb2efb76adefd490495f72a87ff5f4305eb",
+    "evidence/final/seat_bench_TourQuadrant0.png": "78d9a4bd6c3d18770bcf23d8a3d4486600d17a7ba21e01776b57bc3e350b75c2",
+    "evidence/final/seat_bench_TourRack0.png": "716c68cdcc8eadb3d34c60312f05f09c1badb9fb38302fa25064bf6326b09dd9",
+    "evidence/final/seat_bench_TourRunLeft0.png": "27e87ce1434cb3464d07e045bef150b7bb484b43828b17cf9b795a460983a552",
+    "evidence/final/seat_bench_TourRunRight0.png": "44abf81bf9eaf3cfb67bc893320ac788c4115a621bd8169e500d7ba6c9503dcc",
+    "evidence/final/seat_day_FocusCompass0.png": "d25704d9e3783f6933ec81a20c5eb5653d3ac8b3c20c851bd8e29293106c4ba1",
+    "evidence/final/seat_day_eye0.png": "00dfad9ae9bee99ba5a0836dee9c6fbd5df6df14f89bb1d477a24e99bb06db4b",
+    "evidence/final/seat_night_panel0.png": "4dd361e6b12b7c319dd5a8fc399e25eb2403140b5dd82720b5b3b31d03e341cd",
+    "evidence/final/seat_raised_TourSeatPan0.png": "dac4119dc120c1b9fa4988656f5d72ee021396cc9ccc16a3c7094cf3d8baf17d",
+    "evidence/final/seat_raised_TourWide0.png": "b6e73f1dff4a50bc3287ba84c7eb38fb03d39f8290191ea5591c2e8b75665fa1",
+    "evidence/final/seat_release_Latch0.png": "906caa9f95aba5ccd9ab3859b9c66932a74be82f6d3347e1be9cc0123af7db75"
+  },
+  "packet_source": "evidence/final/seat_bench_Join0.png",
+  "packet_thumbnail": [
+    272,
+    204
+  ],
+  "packet_change": [
+    "built_utc",
+    "ue5_shot"
+  ],
+  "delivery_packet_sha256": "0d5aa5a4c57fe292bc15d1a006fc763efd29de770b6998929b56725e83b359f4",
+  "approval_packet_sha256": "3499f423aa991f276c83ead1a40cfc7658063b9259786f245b0dec30aa64f921",
+  "approval_record_sha256": "d08fbc1247f11dba9afb6b970a89de727e5d26714783d4b0fbc16acb547ab990"
+}
