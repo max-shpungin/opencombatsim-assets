@@ -1,0 +1,170 @@
+{
+  "streams": [
+    "Pact86_Seated_0_POSITION",
+    "Pact86_Seated_0_NORMAL",
+    "Pact86_Seated_0_TANGENT",
+    "Pact86_Seated_0_TEXCOORD_0",
+    "Pact86_Seated_0_indices"
+  ],
+  "layout": {
+    "asset": {
+      "version": "2.0",
+      "copyright": "Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets). Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/, provided AS-IS without warranties per Section 5).",
+      "generator": "OpenCombatSim seated aircrew / Blender 5.3.1"
+    },
+    "scene": 0,
+    "scenes": [
+      {
+        "nodes": [
+          0
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Pact86_Seated",
+        "mesh": 0,
+        "extras": {
+          "mount": "PilotSocket_0",
+          "pose": "seated_fixed"
+        }
+      }
+    ],
+    "meshes": [
+      {
+        "name": "Pact86_Seated",
+        "primitives": [
+          {
+            "attributes": {
+              "POSITION": 0,
+              "NORMAL": 1,
+              "TANGENT": 2,
+              "TEXCOORD_0": 3
+            },
+            "indices": 4,
+            "material": 0
+          }
+        ]
+      }
+    ],
+    "accessors": [
+      {
+        "bufferView": 0,
+        "componentType": 5126,
+        "type": "VEC3",
+        "count": 440,
+        "min": [
+          -0.28299999237060547,
+          -0.2343229055404663,
+          -0.8655791282653809
+        ],
+        "max": [
+          0.26881730556488037,
+          0.7269999980926514,
+          0.008999999612569809
+        ]
+      },
+      {
+        "bufferView": 1,
+        "componentType": 5126,
+        "type": "VEC3",
+        "count": 440
+      },
+      {
+        "bufferView": 2,
+        "componentType": 5126,
+        "type": "VEC4",
+        "count": 440
+      },
+      {
+        "bufferView": 3,
+        "componentType": 5126,
+        "type": "VEC2",
+        "count": 440
+      },
+      {
+        "bufferView": 4,
+        "componentType": 5123,
+        "type": "SCALAR",
+        "count": 1200
+      }
+    ],
+    "bufferViews": [
+      {
+        "buffer": 0,
+        "byteOffset": 0,
+        "byteLength": 5280
+      },
+      {
+        "buffer": 0,
+        "byteOffset": 5280,
+        "byteLength": 5280
+      },
+      {
+        "buffer": 0,
+        "byteOffset": 10560,
+        "byteLength": 7040
+      },
+      {
+        "buffer": 0,
+        "byteOffset": 17600,
+        "byteLength": 3520
+      },
+      {
+        "buffer": 0,
+        "byteOffset": 21120,
+        "byteLength": 2400
+      }
+    ],
+    "materials": [
+      {
+        "name": "Pact86_Kit",
+        "doubleSided": false,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        },
+        "occlusionTexture": {
+          "index": 2
+        },
+        "normalTexture": {
+          "index": 1
+        }
+      }
+    ],
+    "textures": [
+      {
+        "source": 0
+      },
+      {
+        "source": 1
+      },
+      {
+        "source": 2
+      }
+    ],
+    "images": [
+      {
+        "name": "Pact_Color",
+        "uri": "Pact_Color.ktx2"
+      },
+      {
+        "name": "Pact_Normal",
+        "uri": "Pact_Normal.ktx2"
+      },
+      {
+        "name": "Pact_ORM",
+        "uri": "Pact_ORM.ktx2"
+      }
+    ],
+    "buffers": [
+      {
+        "byteLength": 23520
+      }
+    ]
+  }
+}

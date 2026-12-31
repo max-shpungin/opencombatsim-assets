@@ -1,0 +1,12 @@
+# Keep the approved payload byte-identical on every checkout.
+*.toml -text
+*.json -text
+*.html -text
+*.ktx2 binary
+*.glb binary
+*.mp4 binary
+*.png binary
+*.npz binary
+*.pdf binary
+*.md text eol=lf
+*.py text eol=lf

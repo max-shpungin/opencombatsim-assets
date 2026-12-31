@@ -1,0 +1,35 @@
+asset_id = "pact86_seated_occupied_sandbox"
+asset_class = "prop"
+quality_tier = "crew_infantry"
+display_name = "NVA 1986 seated aircrew, ZSh-5 and KM-34"
+primary_file = "pact86_lod0.glb"
+generator_script = "fitted.py"
+license = "CC BY-SA 4.0"
+lod_screen_sizes = [1.0, 0.354, 0.125, 0.05]
+max_triangles = 6000
+max_primitives = 4
+max_materials = 2
+max_texture_dim = 2048
+max_textures = 3
+max_file_bytes = 8388608
+enforce_single_sided_opaque = true
+required_node_names = ["Pact86_Seated"]
+
+[[lods]]
+level = 1
+file = "pact86_lod1.glb"
+max_triangles = 1500
+screen_size = 0.354
+
+[[lods]]
+level = 2
+file = "pact86_lod2.glb"
+max_triangles = 400
+screen_size = 0.125
+
+[[lods]]
+level = 3
+file = "pact86_lod3.glb"
+max_triangles = 120
+screen_size = 0.05
+

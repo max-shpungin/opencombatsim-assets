@@ -1,0 +1,67 @@
+{
+ "0": {
+  "tag": "packet",
+  "level": 0,
+  "sha256": "e1e94dfe9edda7d6f7aa8b7ebdec3608e85584057fa07ca42d113d6e8de38455",
+  "dimensions": [
+   7.153999940872192,
+   15.759999752044678,
+   4.1250001192092896
+  ],
+  "triangles": 149998,
+  "maps": 10,
+  "occupied": true
+ },
+ "1": {
+  "tag": "packet",
+  "level": 1,
+  "sha256": "f7998b6252df220b2edfc323966aaab1ea55597609ad5d7aabb34ee1ee40b34d",
+  "dimensions": [
+   7.1539998054504395,
+   15.759999752044678,
+   4.125
+  ],
+  "triangles": 29343,
+  "maps": 10,
+  "occupied": true
+ },
+ "2": {
+  "tag": "packet",
+  "level": 2,
+  "sha256": "124912a85bc350efa8f217dc89b7f5d7ec5b18517deba8c4cd2d28c666beb3c5",
+  "dimensions": [
+   7.1539998054504395,
+   15.759999752044678,
+   4.125
+  ],
+  "triangles": 6000,
+  "maps": 10,
+  "occupied": true
+ },
+ "3": {
+  "tag": "packet",
+  "level": 3,
+  "sha256": "e24e5f3994383828a5632da799d85e9c4cca4fd4e203dd05fbb9cf01330c71d8",
+  "dimensions": [
+   7.1539998054504395,
+   15.759999752044678,
+   4.125
+  ],
+  "triangles": 900,
+  "maps": 6,
+  "occupied": true
+ },
+ "4": {
+  "tag": "preview",
+  "level": 0,
+  "sha256": "e1d1065766959c7bfb2633fece6232ade72add94a4de091691fc746b782ea019",
+  "dimensions": [
+   7.153999940872192,
+   15.759999752044678,
+   4.1250001192092896
+  ],
+  "triangles": 149998,
+  "maps": 10,
+  "occupied": true
+ }
+}

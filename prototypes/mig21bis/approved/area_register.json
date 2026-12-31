@@ -1,0 +1,753 @@
+{
+ "glb_sha256": "339457e57d4fc305eb8f459fb234a431baedd326431bece6a1b42e51538465ba",
+ "areas": {
+  "skin_roots": {
+   "reference": "M03 M04 C16",
+   "capture": "evidence/wheel_press_l.png",
+   "crosscheck": "evidence/wheel_press_r_reverse.png",
+   "clay": [
+    "evidence/wheel_press_l_clay.png",
+    "evidence/wheel_press_r_reverse_clay.png",
+    "evidence/airframe_A_clay.png",
+    "evidence/airframe_B_clay.png",
+    "evidence/trailing_clay.png"
+   ],
+   "other_angles": [
+    "evidence/airframe_A.png",
+    "evidence/airframe_B.png",
+    "evidence/trailing.png",
+    "evidence/press_port_ahead_near_000.png",
+    "evidence/press_port_ahead_near_000_clay.png",
+    "evidence/press_port_ahead_near_038.png",
+    "evidence/press_port_ahead_near_038_clay.png",
+    "evidence/press_port_ahead_near_060.png",
+    "evidence/press_port_ahead_near_060_clay.png",
+    "evidence/press_port_ahead_near_082.png",
+    "evidence/press_port_ahead_near_082_clay.png",
+    "evidence/press_port_ahead_orbit_000.png",
+    "evidence/press_port_ahead_orbit_000_clay.png",
+    "evidence/press_port_ahead_orbit_038.png",
+    "evidence/press_port_ahead_orbit_038_clay.png",
+    "evidence/press_port_ahead_orbit_060.png",
+    "evidence/press_port_ahead_orbit_060_clay.png",
+    "evidence/press_port_ahead_orbit_082.png",
+    "evidence/press_port_ahead_orbit_082_clay.png",
+    "evidence/press_port_behind_near_000.png",
+    "evidence/press_port_behind_near_000_clay.png",
+    "evidence/press_port_behind_near_038.png",
+    "evidence/press_port_behind_near_038_clay.png",
+    "evidence/press_port_behind_near_060.png",
+    "evidence/press_port_behind_near_060_clay.png",
+    "evidence/press_port_behind_near_082.png",
+    "evidence/press_port_behind_near_082_clay.png",
+    "evidence/press_port_behind_orbit_000.png",
+    "evidence/press_port_behind_orbit_000_clay.png",
+    "evidence/press_port_behind_orbit_038.png",
+    "evidence/press_port_behind_orbit_038_clay.png",
+    "evidence/press_port_behind_orbit_060.png",
+    "evidence/press_port_behind_orbit_060_clay.png",
+    "evidence/press_port_behind_orbit_082.png",
+    "evidence/press_port_behind_orbit_082_clay.png",
+    "evidence/press_port_above_near_000.png",
+    "evidence/press_port_above_near_000_clay.png",
+    "evidence/press_port_above_near_038.png",
+    "evidence/press_port_above_near_038_clay.png",
+    "evidence/press_port_above_near_060.png",
+    "evidence/press_port_above_near_060_clay.png",
+    "evidence/press_port_above_near_082.png",
+    "evidence/press_port_above_near_082_clay.png",
+    "evidence/press_port_above_orbit_000.png",
+    "evidence/press_port_above_orbit_000_clay.png",
+    "evidence/press_port_above_orbit_038.png",
+    "evidence/press_port_above_orbit_038_clay.png",
+    "evidence/press_port_above_orbit_060.png",
+    "evidence/press_port_above_orbit_060_clay.png",
+    "evidence/press_port_above_orbit_082.png",
+    "evidence/press_port_above_orbit_082_clay.png",
+    "evidence/press_starboard_ahead_near_000.png",
+    "evidence/press_starboard_ahead_near_000_clay.png",
+    "evidence/press_starboard_ahead_near_038.png",
+    "evidence/press_starboard_ahead_near_038_clay.png",
+    "evidence/press_starboard_ahead_near_060.png",
+    "evidence/press_starboard_ahead_near_060_clay.png",
+    "evidence/press_starboard_ahead_near_082.png",
+    "evidence/press_starboard_ahead_near_082_clay.png",
+    "evidence/press_starboard_ahead_orbit_000.png",
+    "evidence/press_starboard_ahead_orbit_000_clay.png",
+    "evidence/press_starboard_ahead_orbit_038.png",
+    "evidence/press_starboard_ahead_orbit_038_clay.png",
+    "evidence/press_starboard_ahead_orbit_060.png",
+    "evidence/press_starboard_ahead_orbit_060_clay.png",
+    "evidence/press_starboard_ahead_orbit_082.png",
+    "evidence/press_starboard_ahead_orbit_082_clay.png",
+    "evidence/press_starboard_behind_near_000.png",
+    "evidence/press_starboard_behind_near_000_clay.png",
+    "evidence/press_starboard_behind_near_038.png",
+    "evidence/press_starboard_behind_near_038_clay.png",
+    "evidence/press_starboard_behind_near_060.png",
+    "evidence/press_starboard_behind_near_060_clay.png",
+    "evidence/press_starboard_behind_near_082.png",
+    "evidence/press_starboard_behind_near_082_clay.png",
+    "evidence/press_starboard_behind_orbit_000.png",
+    "evidence/press_starboard_behind_orbit_000_clay.png",
+    "evidence/press_starboard_behind_orbit_038.png",
+    "evidence/press_starboard_behind_orbit_038_clay.png",
+    "evidence/press_starboard_behind_orbit_060.png",
+    "evidence/press_starboard_behind_orbit_060_clay.png",
+    "evidence/press_starboard_behind_orbit_082.png",
+    "evidence/press_starboard_behind_orbit_082_clay.png",
+    "evidence/press_starboard_above_near_000.png",
+    "evidence/press_starboard_above_near_000_clay.png",
+    "evidence/press_starboard_above_near_038.png",
+    "evidence/press_starboard_above_near_038_clay.png",
+    "evidence/press_starboard_above_near_060.png",
+    "evidence/press_starboard_above_near_060_clay.png",
+    "evidence/press_starboard_above_near_082.png",
+    "evidence/press_starboard_above_near_082_clay.png",
+    "evidence/press_starboard_above_orbit_000.png",
+    "evidence/press_starboard_above_orbit_000_clay.png",
+    "evidence/press_starboard_above_orbit_038.png",
+    "evidence/press_starboard_above_orbit_038_clay.png",
+    "evidence/press_starboard_above_orbit_060.png",
+    "evidence/press_starboard_above_orbit_060_clay.png",
+    "evidence/press_starboard_above_orbit_082.png",
+    "evidence/press_starboard_above_orbit_082_clay.png",
+    "evidence/above_1_lod0_port.png",
+    "evidence/above_1_lod0_starboard.png",
+    "evidence/above_1_lod1_port.png",
+    "evidence/above_1_lod1_starboard.png"
+   ]
+  },
+  "glazing": {
+   "reference": "M04 M07 M09 M11 M12 C15 C16 5305 6324 15123b4 a6e17917 d3a5ba53 f97637b8 M03 M04 M09 C16 Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs",
+   "capture": "evidence/foot_l.png",
+   "crosscheck": "evidence/foot_r.png",
+   "other_angles": [
+    "evidence/starboard_profile.png",
+    "evidence/port_profile.png",
+    "evidence/hood_left.png",
+    "evidence/hood_right.png",
+    "evidence/owner03.png",
+    "evidence/owner05.png"
+   ],
+   "clay": [
+    "evidence/foot_l_clay.png",
+    "evidence/foot_r_clay.png",
+    "evidence/starboard_profile_clay.png",
+    "evidence/port_profile_clay.png",
+    "evidence/hood_left_clay.png",
+    "evidence/hood_right_clay.png",
+    "evidence/owner03_clay.png",
+    "evidence/owner05_clay.png"
+   ]
+  },
+  "intakes": {
+   "reference": "M07 M09 M10",
+   "capture": "evidence/inlet.png",
+   "crosscheck": "evidence/inlet_reverse.png",
+   "clay": [
+    "evidence/inlet_clay.png",
+    "evidence/inlet_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "exhaust": {
+   "reference": "M15 M16 M17",
+   "capture": "evidence/exhaust.png",
+   "crosscheck": "evidence/exhaust_reverse.png",
+   "clay": [
+    "evidence/exhaust_clay.png",
+    "evidence/exhaust_reverse_clay.png",
+    "evidence/tail_arc_clay.png",
+    "evidence/reverse_exhaust_clay.png"
+   ],
+   "other_angles": [
+    "evidence/tail_arc.png",
+    "evidence/reverse_exhaust.png"
+   ]
+  },
+  "sensors": {
+   "reference": "M09 M20 C12",
+   "capture": "evidence/sensors.png",
+   "crosscheck": "evidence/sensors_reverse.png",
+   "clay": [
+    "evidence/sensors_clay.png",
+    "evidence/sensors_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "fairings": {
+   "reference": "M04 M15 C13",
+   "capture": "evidence/fairings.png",
+   "crosscheck": "evidence/fairings_reverse.png",
+   "clay": [
+    "evidence/fairings_clay.png",
+    "evidence/fairings_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "openings": {
+   "reference": "M04 M15 C10",
+   "capture": "evidence/scoop_lip.png",
+   "crosscheck": "evidence/swage_mouth.png",
+   "clay": [
+    "evidence/scoop_lip_clay.png",
+    "evidence/swage_mouth_clay.png"
+   ],
+   "other_angles": []
+  },
+  "belly": {
+   "reference": "M14 M17 M18 M11 M20 M03",
+   "capture": "evidence/bottom_fore.png",
+   "crosscheck": "evidence/bottom_aft.png",
+   "clay": [
+    "evidence/bottom_fore_clay.png",
+    "evidence/bottom_aft_clay.png",
+    "evidence/gear_line_clay.png",
+    "evidence/main_underside_clay.png"
+   ],
+   "other_angles": [
+    "evidence/gear_line.png",
+    "evidence/main_underside.png"
+   ]
+  },
+  "gear_doors": {
+   "reference": "M19 C08 C10",
+   "capture": "evidence/gear_doors.png",
+   "crosscheck": "evidence/gear_doors_reverse.png",
+   "clay": [
+    "evidence/gear_doors_clay.png",
+    "evidence/gear_doors_reverse_clay.png",
+    "evidence/sleeve_R0_clay.png",
+    "evidence/sleeve_L0_clay.png",
+    "evidence/stringer_R2_clay.png",
+    "evidence/stringer_L2_clay.png",
+    "evidence/gear_line_clay.png",
+    "evidence/main_underside_clay.png"
+   ],
+   "other_angles": [
+    "evidence/sleeve_R0.png",
+    "evidence/sleeve_L0.png",
+    "evidence/stringer_R2.png",
+    "evidence/stringer_L2.png",
+    "evidence/gear_line.png",
+    "evidence/main_underside.png",
+    "evidence/joint_left_060_root.png",
+    "evidence/joint_left_060_heel.png",
+    "evidence/joint_left_060_well.png",
+    "evidence/joint_left_060_flank.png",
+    "evidence/joint_right_060_root.png",
+    "evidence/joint_right_060_heel.png",
+    "evidence/joint_right_060_well.png",
+    "evidence/joint_right_060_flank.png",
+    "evidence/joint_belly_060.png"
+   ]
+  },
+  "tail": {
+   "reference": "M04 M15 M17 C13",
+   "capture": "evidence/tail_arc.png",
+   "crosscheck": "evidence/canister_reverse.png",
+   "clay": [
+    "evidence/tail_arc_clay.png",
+    "evidence/canister_reverse_clay.png",
+    "evidence/reverse_exhaust_clay.png",
+    "evidence/trailing_clay.png"
+   ],
+   "other_angles": [
+    "evidence/reverse_exhaust.png",
+    "evidence/trailing.png"
+   ]
+  },
+  "gear_bay": {
+   "reference": "M19 M11 C08",
+   "capture": "evidence/well_l.png",
+   "crosscheck": "evidence/well_l_reverse.png",
+   "other_angles": [
+    "evidence/pocket_0_port_038_bright.png",
+    "evidence/pocket_0_starboard_038_bright.png",
+    "evidence/pocket_1_port_038_bright.png",
+    "evidence/pocket_1_starboard_038_bright.png",
+    "evidence/pocket_2_port_038_bright.png",
+    "evidence/pocket_2_starboard_038_bright.png",
+    "evidence/pocket_3_port_038_bright.png",
+    "evidence/pocket_3_starboard_038_bright.png"
+   ],
+   "clay": [
+    "evidence/well_l_clay.png",
+    "evidence/well_l_reverse_clay.png"
+   ]
+  },
+  "pylons": {
+   "reference": "M14 C08",
+   "capture": "evidence/pylons.png",
+   "crosscheck": "evidence/pylons_reverse.png",
+   "other_angles": [
+    "evidence/inner_l.png",
+    "evidence/inner_r.png",
+    "evidence/outer_l.png",
+    "evidence/outer_r.png"
+   ],
+   "clay": [
+    "evidence/pylons_clay.png",
+    "evidence/pylons_reverse_clay.png",
+    "evidence/inner_l_clay.png",
+    "evidence/inner_r_clay.png",
+    "evidence/outer_l_clay.png",
+    "evidence/outer_r_clay.png"
+   ]
+  },
+  "mission_fit": {
+   "reference": "M04 C06 C13",
+   "configuration": "Parked and unloaded, five empty stations",
+   "capture": "evidence/unloaded.png",
+   "crosscheck": "evidence/belly.png",
+   "clay": [
+    "evidence/unloaded_clay.png",
+    "evidence/belly_clay.png"
+   ],
+   "other_angles": []
+  },
+  "gear_lines": {
+   "reference": "M19 M04 C08",
+   "capture": "evidence/jack_profile_l.png",
+   "crosscheck": "evidence/jack_profile_l_reverse.png",
+   "other_angles": [
+    "evidence/jack_profile_r.png",
+    "evidence/jack_profile_r_reverse.png"
+   ],
+   "clay": [
+    "evidence/jack_profile_l_clay.png",
+    "evidence/jack_profile_l_reverse_clay.png",
+    "evidence/jack_profile_r_clay.png",
+    "evidence/jack_profile_r_reverse_clay.png"
+   ]
+  },
+  "nose_gear": {
+   "reference": "M20 C08 C13",
+   "capture": "evidence/nose_gear.png",
+   "crosscheck": "evidence/nose_gear_reverse.png",
+   "clay": [
+    "evidence/nose_gear_clay.png",
+    "evidence/nose_gear_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "main_gear": {
+   "reference": "M04 M11 C08",
+   "capture": "evidence/main_gear.png",
+   "crosscheck": "evidence/main_gear_reverse.png",
+   "other_angles": [],
+   "clay": [
+    "evidence/main_gear_clay.png",
+    "evidence/main_gear_reverse_clay.png"
+   ]
+  },
+  "wheel_hubs": {
+   "reference": "M17 M20 C08",
+   "capture": "evidence/wheel_hubs.png",
+   "crosscheck": "evidence/wheel_hubs_reverse.png",
+   "clay": [
+    "evidence/wheel_hubs_clay.png",
+    "evidence/wheel_hubs_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "wing_hinges": {
+   "reference": "M14 M02 M03 M04 M11 C08",
+   "capture": "evidence/wing_hinges.png",
+   "crosscheck": "evidence/wing_hinges_reverse.png",
+   "other_angles": [
+    "evidence/flap_tip_l.png",
+    "evidence/flap_tip_l_reverse.png",
+    "evidence/flap_tip.png",
+    "evidence/flap_tip_reverse.png",
+    "evidence/trailing.png"
+   ],
+   "clay": [
+    "evidence/wing_hinges_clay.png",
+    "evidence/wing_hinges_reverse_clay.png",
+    "evidence/flap_tip_l_clay.png",
+    "evidence/flap_tip_l_reverse_clay.png",
+    "evidence/flap_tip_clay.png",
+    "evidence/flap_tip_reverse_clay.png",
+    "evidence/trailing_clay.png"
+   ]
+  },
+  "wing_tips": {
+   "reference": "M01 M02 M03 M04 M07 M08 M11 M14 C08 C10 C16",
+   "capture": "evidence/wing_front_l.png",
+   "crosscheck": "evidence/wing_aft_l.png",
+   "other_angles": [
+    "evidence/wing_tips.png",
+    "evidence/wing_tips_reverse.png",
+    "evidence/wing_front_r.png",
+    "evidence/wing_aft_r.png",
+    "evidence/wing_high_l.png",
+    "evidence/wing_high_r.png",
+    "evidence/wing_under_l.png",
+    "evidence/wing_under_r.png"
+   ],
+   "clay": [
+    "evidence/wing_front_l_clay.png",
+    "evidence/wing_aft_l_clay.png",
+    "evidence/wing_tips_clay.png",
+    "evidence/wing_tips_reverse_clay.png",
+    "evidence/wing_front_r_clay.png",
+    "evidence/wing_aft_r_clay.png",
+    "evidence/wing_high_l_clay.png",
+    "evidence/wing_high_r_clay.png",
+    "evidence/wing_under_l_clay.png",
+    "evidence/wing_under_r_clay.png"
+   ]
+  },
+  "stabilizers": {
+   "reference": "M02 M04 M14 M15 M17",
+   "capture": "evidence/stabilizers.png",
+   "crosscheck": "evidence/stabilizers_reverse.png",
+   "other_angles": [],
+   "clay": [
+    "evidence/stabilizers_clay.png",
+    "evidence/stabilizers_reverse_clay.png"
+   ]
+  },
+  "tail_hinges": {
+   "reference": "M04 M15 C13",
+   "capture": "evidence/tail_hinges.png",
+   "crosscheck": "evidence/tail_hinges_reverse.png",
+   "clay": [
+    "evidence/tail_hinges_clay.png",
+    "evidence/tail_hinges_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "markings": {
+   "reference": "M04 M20 C06 C13",
+   "capture": "evidence/markings.png",
+   "crosscheck": "evidence/markings_reverse.png",
+   "other_angles": [
+    "evidence/door_legend_r.png",
+    "evidence/numeral.png",
+    "evidence/numeral_r.png",
+    "evidence/door_legend.png",
+    "evidence/warning_wide_l.png",
+    "evidence/warning_wide_r.png",
+    "evidence/tail_arc.png"
+   ],
+   "clay": [
+    "evidence/markings_clay.png",
+    "evidence/markings_reverse_clay.png",
+    "evidence/door_legend_r_clay.png",
+    "evidence/numeral_clay.png",
+    "evidence/numeral_r_clay.png",
+    "evidence/door_legend_clay.png",
+    "evidence/warning_wide_l_clay.png",
+    "evidence/warning_wide_r_clay.png",
+    "evidence/tail_arc_clay.png"
+   ]
+  },
+  "sill_spine": {
+   "reference": "M03 M04 M09 M11 C15 C16 5305 Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs",
+   "capture": "evidence/fit_port.png",
+   "crosscheck": "evidence/port_rake.png",
+   "other_angles": [
+    "evidence/owner01.png",
+    "evidence/owner02.png",
+    "evidence/owner04.png",
+    "evidence/upper_spine.png"
+   ],
+   "clay": [
+    "evidence/fit_port_clay.png",
+    "evidence/port_rake_clay.png",
+    "evidence/owner01_clay.png",
+    "evidence/owner02_clay.png",
+    "evidence/owner04_clay.png",
+    "evidence/upper_spine_clay.png"
+   ]
+  },
+  "intake_deflector": {
+   "reference": "M03 M11 C08 C10",
+   "capture": "evidence/intake_deflector.png",
+   "crosscheck": "evidence/intake_deflector_reverse.png",
+   "other_angles": [],
+   "clay": [
+    "evidence/intake_deflector_clay.png",
+    "evidence/intake_deflector_reverse_clay.png"
+   ]
+  },
+  "side_probe": {
+   "reference": "M04 M10 C06 C16",
+   "capture": "evidence/side_probe.png",
+   "crosscheck": "evidence/side_probe_reverse.png",
+   "clay": [
+    "evidence/side_probe_clay.png",
+    "evidence/side_probe_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "ventral_fin": {
+   "reference": "M04 M17 C13",
+   "capture": "evidence/ventral_fin.png",
+   "crosscheck": "evidence/ventral_fin_reverse.png",
+   "clay": [
+    "evidence/ventral_fin_clay.png",
+    "evidence/ventral_fin_reverse_clay.png"
+   ],
+   "other_angles": [
+    "evidence/fin_port_0.png",
+    "evidence/fin_starboard_0.png",
+    "evidence/fin_port_1.png",
+    "evidence/fin_starboard_1.png",
+    "evidence/fin_port_2.png",
+    "evidence/fin_starboard_2.png",
+    "evidence/fin_port_3.png",
+    "evidence/fin_starboard_3.png"
+   ]
+  },
+  "aft_body": {
+   "reference": "M04 M15 M17",
+   "capture": "evidence/aft_body.png",
+   "crosscheck": "evidence/aft_body_reverse.png",
+   "clay": [
+    "evidence/aft_body_clay.png",
+    "evidence/aft_body_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "fin_tip": {
+   "reference": "M04 M15",
+   "capture": "evidence/fin_tip.png",
+   "crosscheck": "evidence/fin_tip_reverse.png",
+   "other_angles": [
+    "evidence/fin_tip_lit.png",
+    "evidence/fin_tip_reverse_lit.png"
+   ],
+   "clay": [
+    "evidence/fin_tip_clay.png",
+    "evidence/fin_tip_reverse_clay.png",
+    "evidence/fin_tip_lit_clay.png",
+    "evidence/fin_tip_reverse_lit_clay.png"
+   ]
+  },
+  "pitot": {
+   "reference": "M09 M10 C12 C13 M09 M10 C12 C13",
+   "capture": "evidence/pitot.png",
+   "crosscheck": "evidence/pitot_reverse.png",
+   "clay": [
+    "evidence/pitot_clay.png",
+    "evidence/pitot_reverse_clay.png",
+    "evidence/pitot_other_clay.png",
+    "evidence/fit_pitot_clay.png",
+    "evidence/entry_A_clay.png",
+    "evidence/entry_B_clay.png"
+   ],
+   "other_angles": [
+    "evidence/pitot_other.png",
+    "evidence/fit_pitot.png",
+    "evidence/entry_A.png",
+    "evidence/entry_B.png"
+   ]
+  },
+  "shock_cone": {
+   "reference": "M09 M20 C12",
+   "capture": "evidence/shock_cone.png",
+   "crosscheck": "evidence/shock_cone_reverse.png",
+   "clay": [
+    "evidence/shock_cone_clay.png",
+    "evidence/shock_cone_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "gun_housing": {
+   "reference": "M18 M14",
+   "capture": "evidence/gun_housing.png",
+   "crosscheck": "evidence/gun_housing_reverse.png",
+   "clay": [
+    "evidence/gun_housing_clay.png",
+    "evidence/gun_housing_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "muzzle": {
+   "reference": "M18",
+   "capture": "evidence/muzzle.png",
+   "crosscheck": "evidence/muzzle_reverse.png",
+   "clay": [
+    "evidence/muzzle_clay.png",
+    "evidence/muzzle_reverse_clay.png"
+   ],
+   "other_angles": []
+  },
+  "speed_brakes": {
+   "reference": "M03 M06 M11 M20 C10 C15 C16",
+   "capture": "evidence/speed_brakes.png",
+   "crosscheck": "evidence/speed_brakes_reverse.png",
+   "other_angles": [
+    "evidence/aft_perimeter.png",
+    "evidence/aft_perimeter_reverse.png",
+    "evidence/lit_left_018.png",
+    "evidence/lit_left_hinge_018.png",
+    "evidence/lit_left_cross_018.png",
+    "evidence/lit_right_018.png",
+    "evidence/lit_right_hinge_018.png",
+    "evidence/lit_right_cross_018.png",
+    "evidence/lit_aft_018.png",
+    "evidence/lit_aft_hinge_018.png",
+    "evidence/lit_aft_cross_018.png",
+    "evidence/lit_left_036.png",
+    "evidence/lit_left_hinge_036.png",
+    "evidence/lit_left_cross_036.png",
+    "evidence/lit_right_036.png",
+    "evidence/lit_right_hinge_036.png",
+    "evidence/lit_right_cross_036.png",
+    "evidence/lit_aft_036.png",
+    "evidence/lit_aft_hinge_036.png",
+    "evidence/lit_aft_cross_036.png"
+   ],
+   "clay": [
+    "evidence/speed_brakes_clay.png",
+    "evidence/speed_brakes_reverse_clay.png",
+    "evidence/aft_perimeter_clay.png",
+    "evidence/aft_perimeter_reverse_clay.png"
+   ]
+  },
+  "wing_fences": {
+   "reference": "M01 M03 M04 M07 M08 M11 M14 C10",
+   "capture": "evidence/boundary_l.png",
+   "crosscheck": "evidence/boundary_l_reverse.png",
+   "other_angles": [
+    "evidence/boundary_r.png",
+    "evidence/boundary_r_reverse.png"
+   ],
+   "clay": [
+    "evidence/boundary_l_clay.png",
+    "evidence/boundary_l_reverse_clay.png",
+    "evidence/boundary_r_clay.png",
+    "evidence/boundary_r_reverse_clay.png"
+   ]
+  },
+  "leading_fittings": {
+   "reference": "M02 M03 M04 M07 M08 M11 C10 C16",
+   "capture": "evidence/edge_fittings_l.png",
+   "crosscheck": "evidence/edge_fittings_l_reverse.png",
+   "other_angles": [
+    "evidence/edge_fittings_r.png",
+    "evidence/edge_fittings_r_reverse.png"
+   ],
+   "clay": [
+    "evidence/edge_fittings_l_clay.png",
+    "evidence/edge_fittings_l_reverse_clay.png",
+    "evidence/edge_fittings_r_clay.png",
+    "evidence/edge_fittings_r_reverse_clay.png"
+   ]
+  },
+  "lower_posts": {
+   "reference": "M03 M04 M06 M07 M08 M11 C10 C16",
+   "capture": "evidence/post_l.png",
+   "crosscheck": "evidence/post_l_reverse.png",
+   "other_angles": [
+    "evidence/post_r.png",
+    "evidence/post_r_reverse.png",
+    "evidence/wing_under_l.png",
+    "evidence/wing_under_r.png"
+   ],
+   "clay": [
+    "evidence/post_l_clay.png",
+    "evidence/post_l_reverse_clay.png",
+    "evidence/post_r_clay.png",
+    "evidence/post_r_reverse_clay.png",
+    "evidence/wing_under_l_clay.png",
+    "evidence/wing_under_r_clay.png"
+   ]
+  },
+  "wing_extensions": {
+   "reference": "M03 M04 M14",
+   "capture": "evidence/wing_stem_l.png",
+   "crosscheck": "evidence/wing_stem_l_reverse.png",
+   "other_angles": [
+    "evidence/wing_stem_r.png",
+    "evidence/wing_stem_r_reverse.png",
+    "evidence/wing_arc.png",
+    "evidence/wing_aft_l.png",
+    "evidence/wing_aft_r.png"
+   ],
+   "clay": [
+    "evidence/wing_stem_l_clay.png",
+    "evidence/wing_stem_l_reverse_clay.png",
+    "evidence/wing_stem_r_clay.png",
+    "evidence/wing_stem_r_reverse_clay.png",
+    "evidence/wing_arc_clay.png",
+    "evidence/wing_aft_l_clay.png",
+    "evidence/wing_aft_r_clay.png"
+   ]
+  },
+  "landing_windows": {
+   "reference": "M02 M03 M07 M08 M11 C10 C15 C16",
+   "capture": "evidence/lower_window_l.png",
+   "crosscheck": "evidence/lower_window_l_reverse.png",
+   "other_angles": [
+    "evidence/lower_window_r.png",
+    "evidence/lower_window_r_reverse.png"
+   ],
+   "clay": [
+    "evidence/lower_window_l_clay.png",
+    "evidence/lower_window_l_reverse_clay.png",
+    "evidence/lower_window_r_clay.png",
+    "evidence/lower_window_r_reverse_clay.png"
+   ]
+  },
+  "transition_fairing": {
+   "reference": "M14 M03 M04 M11",
+   "capture": "evidence/break_l.png",
+   "crosscheck": "evidence/break_l_reverse.png",
+   "other_angles": [
+    "evidence/break_r.png",
+    "evidence/break_r_reverse.png",
+    "evidence/wing_high_l.png",
+    "evidence/wing_high_r.png"
+   ],
+   "clay": [
+    "evidence/break_l_clay.png",
+    "evidence/break_l_reverse_clay.png",
+    "evidence/break_r_clay.png",
+    "evidence/break_r_reverse_clay.png",
+    "evidence/wing_high_l_clay.png",
+    "evidence/wing_high_r_clay.png"
+   ]
+  },
+  "rear_apertures": {
+   "reference": "M03 M06 M11 M20 C10 C15 C16",
+   "capture": "evidence/aft_perimeter.png",
+   "crosscheck": "evidence/aft_perimeter_reverse.png",
+   "other_angles": [],
+   "clay": [
+    "evidence/aft_perimeter_clay.png",
+    "evidence/aft_perimeter_reverse_clay.png"
+   ]
+  },
+  "periscope": {
+   "reference": "M04 M09 M11 C15 C16",
+   "capture": "evidence/periscope.png",
+   "crosscheck": "evidence/periscope_front.png",
+   "other_angles": [
+    "evidence/check_mirror0.png",
+    "evidence/check_mirror1.png"
+   ],
+   "clay": [
+    "evidence/periscope_clay.png",
+    "evidence/periscope_front_clay.png",
+    "evidence/check_mirror0_clay.png",
+    "evidence/check_mirror1_clay.png"
+   ]
+  },
+  "hood_motion": {
+   "reference": "M11 C15 C16 Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs Drawing 07, 116, 5305, 6324 and owner open-side photographs",
+   "capture": "evidence/sweep_port_69.png",
+   "crosscheck": "evidence/sweep_starboard_69.png",
+   "other_angles": [],
+   "clay": [
+    "evidence/sweep_port_69_clay.png",
+    "evidence/sweep_starboard_69_clay.png"
+   ]
+  }
+ }
+}

@@ -1,0 +1,260 @@
+{
+  "parts": [
+    [
+      "Shell_fixed",
+      0
+    ],
+    [
+      "Shell_fixed",
+      1
+    ],
+    [
+      "Shell_fixed",
+      2
+    ],
+    [
+      "Shell_fixed",
+      3
+    ],
+    [
+      "Canopy",
+      1
+    ],
+    [
+      "Canopy",
+      0
+    ],
+    [
+      "Flap_L",
+      0
+    ],
+    [
+      "Stabilator_L",
+      0
+    ],
+    [
+      "Flap_R",
+      0
+    ],
+    [
+      "Stabilator_R",
+      0
+    ],
+    [
+      "Rudder",
+      0
+    ],
+    [
+      "ShockCone",
+      0
+    ],
+    [
+      "Aileron_L",
+      0
+    ],
+    [
+      "Aileron_R",
+      0
+    ],
+    [
+      "LandingGear_Main_L",
+      0
+    ],
+    [
+      "Wheel_L",
+      0
+    ],
+    [
+      "DragBrace_L",
+      0
+    ],
+    [
+      "MainDoor_L",
+      0
+    ],
+    [
+      "LandingGear_Main_R",
+      0
+    ],
+    [
+      "Wheel_R",
+      0
+    ],
+    [
+      "DragBrace_R",
+      0
+    ],
+    [
+      "MainDoor_R",
+      0
+    ],
+    [
+      "LandingGear_Nose",
+      0
+    ],
+    [
+      "Wheel_Nose",
+      0
+    ],
+    [
+      "NoseDoor_L",
+      0
+    ],
+    [
+      "NoseDoor_R",
+      0
+    ],
+    [
+      "SpeedBrake_L",
+      0
+    ],
+    [
+      "SpeedBrake_R",
+      0
+    ],
+    [
+      "SpeedBrake_Aft",
+      0
+    ]
+  ],
+  "layout": {
+    "asset": {
+      "version": "2.0",
+      "copyright": "Copyright (c) 2026 Max Shpungin & OpenCombatSim Contributors (https://github.com/max-shpungin/opencombatsim-assets). Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/, provided AS-IS without warranties per Section 5).",
+      "generator": "OCS Izdeliye 75 section loft"
+    },
+    "scene": 0,
+    "scenes": [
+      {
+        "nodes": [
+          0
+        ]
+      }
+    ],
+    "nodes": [],
+    "meshes": [],
+    "materials": [
+      {
+        "name": "Fishbed_Skin",
+        "doubleSided": false,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        },
+        "normalTexture": {
+          "index": 1
+        },
+        "occlusionTexture": {
+          "index": 2
+        }
+      },
+      {
+        "name": "OCS_CANOPY_GLASS",
+        "doubleSided": true,
+        "alphaMode": "BLEND",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.074,
+            0.197,
+            0.235,
+            0.405
+          ],
+          "metallicFactor": 0.22,
+          "roughnessFactor": 0.128
+        }
+      },
+      {
+        "name": "Replaceable_Identity",
+        "doubleSided": false,
+        "alphaMode": "MASK",
+        "alphaCutoff": 0.47,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicFactor": 0.06,
+          "roughnessFactor": 0.66
+        }
+      },
+      {
+        "name": "Bay_surface",
+        "doubleSided": false,
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicRoughnessTexture": {
+            "index": 6
+          }
+        },
+        "normalTexture": {
+          "index": 5
+        },
+        "occlusionTexture": {
+          "index": 6
+        }
+      }
+    ],
+    "images": [
+      {
+        "name": "Fishbed_Color",
+        "uri": "Fishbed_Color.ktx2"
+      },
+      {
+        "name": "Fishbed_Normal",
+        "uri": "Fishbed_Normal.ktx2"
+      },
+      {
+        "name": "Fishbed_ORM",
+        "uri": "Fishbed_ORM.ktx2"
+      },
+      {
+        "name": "Identity_Color",
+        "uri": "Identity_Color.ktx2"
+      },
+      {
+        "name": "Bay_Color",
+        "uri": "Bay_Color.ktx2"
+      },
+      {
+        "name": "Bay_Normal",
+        "uri": "Bay_Normal.ktx2"
+      },
+      {
+        "name": "Bay_ORM",
+        "uri": "Bay_ORM.ktx2"
+      }
+    ],
+    "textures": [
+      {
+        "source": 0
+      },
+      {
+        "source": 1
+      },
+      {
+        "source": 2
+      },
+      {
+        "source": 3
+      },
+      {
+        "source": 4
+      },
+      {
+        "source": 5
+      },
+      {
+        "source": 6
+      }
+    ],
+    "accessors": [],
+    "bufferViews": [],
+    "skins": [],
+    "buffers": []
+  }
+}

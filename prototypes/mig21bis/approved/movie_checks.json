@@ -1,0 +1,14 @@
+{
+ "motion": {
+  "frames": 413,
+  "film": "2778693abf5293b47c7360fece6be2ad0d9578de3c546e20f955788342c4fadc",
+  "decoded": "883ecff53a18872699d0d249cfb2241c1a9dc75e573ee3ad7a0239e5d2bc2732",
+  "register": "8b2a43d10786c0520373f1d28955d4ae8f2784c9a9202ba9dc8d54987eb6f88d"
+ },
+ "flight": {
+  "frames": 300,
+  "film": "fd70725fc398dec32ff597f898cb63cd2fd64cb145a858968fc0e11b02503101",
+  "decoded": "bdc4cfe4d00b77b39869a64a2437e1d02e2acd35aa438d182cd32732ede7eafb",
+  "register": "95f82f7a113502761c3f35332a90c0de2aa81bbcd2820b18cc8c2cc44b58d3cf"
+ }
+}

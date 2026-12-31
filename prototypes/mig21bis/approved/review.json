@@ -1,0 +1,646 @@
+{
+  "scope": "Approved MiG-21bis exterior snapshot, occupied and unloaded. Off-queue, no production receipt.",
+  "candidate": "cac4036f47fd235031991db6fcf447ed5cc48ed43295e59c9c63c0b6f1c0dbea",
+  "approved_at": "2026-12-31T04:42:11Z",
+  "stage_approvals": [
+    {
+      "stage": 1,
+      "name": "Exterior",
+      "candidate": "a9a6d613dc67169e6456f534a4e5759140f3a834434eef7aa3c4a37cf0d2008e",
+      "approved_at": "2026-12-29T21:39:32Z",
+      "passes": 23,
+      "approved_files": 2897
+    },
+    {
+      "stage": 2,
+      "name": "Empty cockpit",
+      "candidate": "d55ec5d61ec3885eccc6227fc7aba3edf7bc917de59689d80c13b5770eee03ca",
+      "approved_at": "2026-12-30T02:50:54Z",
+      "passes": 6,
+      "approved_files": 358
+    },
+    {
+      "stage": 3,
+      "name": "Seated pilot",
+      "candidate": "25aa96779d93b82d984e7fa5da69a6acfd05990b3544266dc692652cde7f2d36",
+      "approved_at": "2026-12-30T18:07:11Z",
+      "passes": 6,
+      "approved_files": 234
+    },
+    {
+      "stage": 4,
+      "name": "Occupied installation",
+      "candidate": "d247304376c9e33744763a88706025464b415c2118beecb9df08d1007cdf592a",
+      "approved_at": "2026-12-30T21:29:19Z",
+      "passes": 2,
+      "approved_files": 248
+    },
+    {
+      "stage": 5,
+      "name": "Motion, distance changes and final exports",
+      "candidate": "cac4036f47fd235031991db6fcf447ed5cc48ed43295e59c9c63c0b6f1c0dbea",
+      "approved_at": "2026-12-31T04:42:11Z",
+      "passes": 7,
+      "approved_files": 2731
+    }
+  ],
+  "director_revision": 241,
+  "approved_file_count": 2731,
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "installation": {
+    "parent": "PilotSocket_0",
+    "child": "Pact86_Seated",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "axes": "glTF metres right up aft. Attach before orientation. In UE rotate aircraft root +90 yaw once, snap crew root to imported PilotSocket_0, no further rotation."
+  },
+  "independent_review": {
+    "verdict": "passed",
+    "message": "Independent review passed for the occupied, unloaded neutral-metal fleet aircraft in UE 5.9 editor views. Both wings retain one outer fence and the nose stays dark across the first transition. The two raised sliding guards remain seated. Small reduced-level reflection break aft of cockpit, simplified pressed details and brake linkage remain limitations. No packaged, live-input or headset assessment.",
+    "directed": {
+      "verdict": "passed",
+      "verification": "Neutral index, 77 studies, 1739 indexed files and 798 prior controls verified. Cameras, lighting, pose, dimensions and exposure matched. Local movies inspected alongside motion and distance sequences.",
+      "upper": "Opposed above_1_lod0/1, rake, clay and deck pairs confirm one outer fence per wing and dark panel. Extra inboard fence and pale patch visible in originals. Forced fence views and second and third changes confirm the reduction.",
+      "gear": "Both stowed bars are sliding cover guards. Independent native sections give 1.45718 to 1.45720 mm radial clearance, 27 mm initial, 343 mm stroke through 121 preview frames and 12 mm remaining end margin. Both guards and all four feet per side supported. The individual missed foot-to-panel test stays separate from the successful assembly seating checks. No exposed stowed tyre, loose rail or shoulder penetration in joint 053,060,067, pocket, press, guard or motion views.",
+      "brake": "Both 800-triangle forward leaves closed with zero through holes, all 12 old bore centres solid. The aft 1724-triangle shell has four apertures. M03, M11, M20 and B1-B3 support that distinction. Preserve 14 old flags. Internal linkage and exact door relief simplified. M03 shows two pairs of cells in each row separated by a wide web, correcting initial count. M04 and C08 vary in shape and darkness without establishing holes.",
+      "transitions": "Five mounting faces and both pivots retained. Aircraft reads through 58,164,547 m. Pilot stays seated through 5.2,14.8,38 m. Small visor fittings, underside door color and rails simplify. A slight reflection and panel line break above the leading edge behind the cockpit at 58 m remains visible in both profile_1_lod1_*_rake and earlier controls. No silhouette change or close-view occurrence.",
+      "scope": "Neutral replaceable 21 and 7521, no stores. No packaged, live-input or headset verdict."
+    },
+    "coverage": {
+      "skin_roots": {
+        "reference": "M03 M04 C16",
+        "status": "accepted",
+        "observation": "Wheel shoulders blend into the wing roots without tyre or brace breakthrough.",
+        "capture": {
+          "view": "wheel_press_l",
+          "sha256": "c154adfb020be7f0ed050806d94e5af357c7d6f2ec3c7f892fc8c24240273b04",
+          "file": "evidence/wheel_press_l.png"
+        },
+        "crosscheck": {
+          "view": "wheel_press_r_reverse",
+          "sha256": "0fd3255521f46cfb2db8781ea154cbaafc77c5834f682e594622aebc5c96a4ce",
+          "file": "evidence/wheel_press_r_reverse.png"
+        }
+      },
+      "glazing": {
+        "reference": "M04 M07 M09 M11 M12 C15 C16 M03",
+        "status": "accepted",
+        "observation": "Both windscreen feet meet the sill and preserve the pilot sightline. The visor and seat remain distinct through the tint.",
+        "capture": {
+          "view": "foot_l",
+          "sha256": "4e37428aa5ef9cd2e4226d4664c3c1af7dace2b35acd2b393d393d15a8b56b07"
+        },
+        "crosscheck": {
+          "view": "foot_r",
+          "sha256": "e6533434deec77fe54614ed0d40a213dcf2ebc9edee2fb412c90cbc1b7f0a0cb"
+        }
+      },
+      "intakes": {
+        "reference": "M07 M09 M10",
+        "status": "accepted",
+        "observation": "The metal lip surrounds a continuous recessed duct and centered cone.",
+        "capture": {
+          "view": "inlet",
+          "sha256": "f1d5bf2b4bf68d932f278e370168cfed8738518cd3e07b72ac189149c2db4242"
+        },
+        "crosscheck": {
+          "view": "inlet_reverse",
+          "sha256": "debeaa8cbb9e10aca72ba9805e4053b7a36f1cc7738e9abcc12a50cab0de82ad"
+        }
+      },
+      "exhaust": {
+        "reference": "M15 M16 M17",
+        "status": "accepted",
+        "observation": "Nested rings and the recessed throat remain distinct from the heat-darkened outer band.",
+        "capture": {
+          "view": "exhaust",
+          "sha256": "4583347af67d17270d12af47703885cd393e2a8bb6d38116a60314ee09625e8d"
+        },
+        "crosscheck": {
+          "view": "exhaust_reverse",
+          "sha256": "65940a5a9f8cc8d5cfd33dc08c8b17f68ea8564bd34200764c6c4360315815ef"
+        }
+      },
+      "sensors": {
+        "reference": "M09 M20 C12",
+        "status": "accepted",
+        "observation": "The angled vane meets a visible rotating boss on its side pad.",
+        "capture": {
+          "view": "sensors",
+          "sha256": "782ebf6f643eec35488fddb45e5f9f044158a3f9634d6024a09bd276ad84d5c1"
+        },
+        "crosscheck": {
+          "view": "sensors_reverse",
+          "sha256": "1042297a25b198aaa08bda4945f276504b62a6e8fd91abc8511e907bc6f17ead"
+        }
+      },
+      "fairings": {
+        "reference": "M04 M15 C13",
+        "status": "accepted",
+        "observation": "The staggered aft scoops taper into the barrel and clear the tailplane root.",
+        "capture": {
+          "view": "fairings",
+          "sha256": "b25e19a11d19a0121635de3ef25c90c1b499be8f9794520c446adabb7297d517"
+        },
+        "crosscheck": {
+          "view": "fairings_reverse",
+          "sha256": "38b9029118d979676a3f1c9e9bd08430c3c7089e23ecdf7a2490c4a85ca1c8a4"
+        }
+      },
+      "openings": {
+        "reference": "M04 M15 C10",
+        "status": "accepted",
+        "observation": "The leading rims stand above the skin with recessed mouths visible behind them.",
+        "capture": {
+          "view": "scoop_lip",
+          "sha256": "e00bb03c95f135df973c0d5e0c62c82b6e1b5cb94e200882bdf7b089602ad803"
+        },
+        "crosscheck": {
+          "view": "swage_mouth",
+          "sha256": "0388a371b0e80bf6892869293eb87dd4c302b3fad1ff4fea34098d97d209826d"
+        }
+      },
+      "belly": {
+        "reference": "M14 M17 M18 M11 M20 M03",
+        "status": "accepted",
+        "observation": "Nose well, gun, center rack, aft brake and keel follow the centerline in the expected order.",
+        "capture": {
+          "view": "bottom_fore",
+          "sha256": "fcc03bba12eb3541ba6bca657842ccbe55f18d63ade137c40f9cb3f93dede6f2"
+        },
+        "crosscheck": {
+          "view": "bottom_aft",
+          "sha256": "b819cae7ed736e279911665bca55f5874742d1ec724e5d0661d92bb888067570"
+        }
+      },
+      "gear_doors": {
+        "reference": "M19 C08 C10",
+        "status": "accepted",
+        "observation": "Two rows of four pressed cells and jack clevises remain seated. End-cell shaping is simplified.",
+        "capture": {
+          "view": "gear_doors",
+          "sha256": "06784c762f47ab8567b4bfb91c0ea6679ac48c5028705198cb48fc28aa7afa19"
+        },
+        "crosscheck": {
+          "view": "gear_doors_reverse",
+          "sha256": "61dd320b0ccfe5de091f29a4bb49404ed9d0334099f35a94510efdf37e4fcd7b"
+        }
+      },
+      "tail": {
+        "reference": "M04 M15 M17 C13",
+        "status": "accepted",
+        "observation": "The tapered canister seats below the rudder and over the exhaust shroud.",
+        "capture": {
+          "view": "tail_arc",
+          "sha256": "8657069a2cddf1deb410aabf8edc884696e1d23b57f0f46326513ea48d988090"
+        },
+        "crosscheck": {
+          "view": "canister_reverse",
+          "sha256": "a5ca63ffbf96fa6879f252974436e8dfebd27e45d5348f2b7c294977f7597f23"
+        }
+      },
+      "gear_bay": {
+        "reference": "M19 M11 C08",
+        "status": "accepted",
+        "observation": "The ribbed roof, pressed lower wall, yellow duct and manifold occupy separate visible regions.",
+        "capture": {
+          "view": "well_l",
+          "sha256": "ff13023fa5aaa8ab7b54c1dc35e4d1d3d79221f85b99c94aedce464cb77a7791"
+        },
+        "crosscheck": {
+          "view": "well_l_reverse",
+          "sha256": "b7c1641d2a8d61ba29ef81678a84b1244bd4fdaab5de1ff7ee55636d3742b603"
+        }
+      },
+      "pylons": {
+        "reference": "M14 C08",
+        "status": "accepted",
+        "observation": "Rail faces, sway fittings and end caps stay attached at the wing mounts. The central rail is visible in the belly crosscheck.",
+        "capture": {
+          "view": "pylons",
+          "sha256": "9b2b1cd874762bbb8b920368ca696e09e6887f021067b73a1e8dd841263c2ebd"
+        },
+        "crosscheck": {
+          "view": "pylons_reverse",
+          "sha256": "85991072d60b3e232b3520acb9102c5897973045e2f9780273ed2114d32576d3"
+        }
+      },
+      "mission_fit": {
+        "reference": "M04 C06 C13",
+        "status": "not_fitted",
+        "observation": "All five positions are empty as assigned.",
+        "capture": {
+          "view": "unloaded",
+          "sha256": "20258212509d4ce2ad5419dce9fe4f466fd236afee2dde2c64717c8033d0f3e2"
+        },
+        "crosscheck": {
+          "view": "belly",
+          "sha256": "090d670106b204f7c3748a4b78e444a38c3fa11079b8a585ffecb13901e319dc"
+        }
+      },
+      "gear_lines": {
+        "reference": "M19 M04 C08",
+        "status": "accepted",
+        "observation": "The pipe turns into the wall fitting past the collar. Mirrored views retain the supports and terminal fittings.",
+        "capture": {
+          "view": "jack_profile_l",
+          "sha256": "75e5b046770b228b27a53893f080201c42406fe272d07cd4066e181d4cc8618c"
+        },
+        "crosscheck": {
+          "view": "jack_profile_l_reverse",
+          "sha256": "eb59e6d47529d09639c7cbd4c7b7d5f3f76251e9a8659eba22bacb9005b37964"
+        }
+      },
+      "nose_gear": {
+        "reference": "M20 C08 C13",
+        "status": "accepted",
+        "observation": "The fork meets the axle and pivot with the guard clear of the tyre. The nose doors close after retraction.",
+        "capture": {
+          "view": "nose_gear",
+          "sha256": "4b3b831a9b355b6751d1123aa19499bc0f08d66b3f6d249f1fd957adbecb3b6e"
+        },
+        "crosscheck": {
+          "view": "nose_gear_reverse",
+          "sha256": "ccdbc89056f1d342f91add1cf490556f615392d5d01f5fdea6a0902e16a51fce"
+        }
+      },
+      "main_gear": {
+        "reference": "M04 M11 C08",
+        "status": "accepted",
+        "observation": "Braces, leg covers and sliding guards stay with both legs through the cycle.",
+        "capture": {
+          "view": "main_gear",
+          "sha256": "ca3e25be09ff5bb1535ef5cb5781befe3391fd5f3eed22b063d75088b23fb4df"
+        },
+        "crosscheck": {
+          "view": "main_gear_reverse",
+          "sha256": "1f5634d337e6d1958e1173306f6cc59c6a77f5e815862989cf198b04740dfe26"
+        }
+      },
+      "wheel_hubs": {
+        "reference": "M17 M20 C08",
+        "status": "accepted",
+        "observation": "The green dished hubs, rim rings and axle caps remain concentric.",
+        "capture": {
+          "view": "wheel_hubs",
+          "sha256": "04ae5eb4ce7006d4c38c465000b9d2e0d4c6f1a5ca44a7d7ffd5273713bac8b0"
+        },
+        "crosscheck": {
+          "view": "wheel_hubs_reverse",
+          "sha256": "d4a67ce0c3a23402af52091fc4661ba0ab82215152310160ee8723c80ef159b6"
+        }
+      },
+      "wing_hinges": {
+        "reference": "M14 M02 M03 M04 M11 C08",
+        "status": "accepted",
+        "observation": "Paired tapered hinge covers straddle the moving break without obscuring it.",
+        "capture": {
+          "view": "wing_hinges",
+          "sha256": "b4c5f2f96a60d771a586a51b9337247b6967db8c091cf0d3b4e27a05f6de1e3a"
+        },
+        "crosscheck": {
+          "view": "wing_hinges_reverse",
+          "sha256": "93696c322ca0c04bf93d08263534df5d4a3c5c3c34c4f7a9ae256f412b4b183b"
+        }
+      },
+      "wing_tips": {
+        "reference": "M01 M02 M03 M04 M07 M08 M11 M14 C08 C10 C16",
+        "status": "accepted",
+        "observation": "Each side carries one outer fence, a side-colored light, an underside post and a trailing projection.",
+        "capture": {
+          "view": "wing_front_l",
+          "sha256": "8ce9ec0d821e1170ccc0b559fac20f6cec9672202bdc06b259c07325eece3830"
+        },
+        "crosscheck": {
+          "view": "wing_aft_l",
+          "sha256": "c50e3d39cf55ec4fec6176b75c93b45fa1804dfd5faabcfebf2cf095a13b48a2"
+        }
+      },
+      "stabilizers": {
+        "reference": "M02 M04 M14 M15 M17",
+        "status": "accepted",
+        "observation": "Both moving roots remain supported by the aft fairings through positive and negative pitch.",
+        "capture": {
+          "view": "stabilizers",
+          "sha256": "51b927f95bb5b6ce552df623746e530f6f6d8f2a06986f07dc6021583464492f"
+        },
+        "crosscheck": {
+          "view": "stabilizers_reverse",
+          "sha256": "4943525f688d4dc3807b29c3e8fc46a42c890aa62161bf316b8c0d3eb56f111e"
+        }
+      },
+      "tail_hinges": {
+        "reference": "M04 M15 C13",
+        "status": "accepted",
+        "observation": "Rudder hinge fittings bridge the narrow moving separation without a broad exposed gap.",
+        "capture": {
+          "view": "tail_hinges",
+          "sha256": "b41adf1f82d3c460c2f0103e0575f054c074b74b1fbe28498d4505098aa41748"
+        },
+        "crosscheck": {
+          "view": "tail_hinges_reverse",
+          "sha256": "3cb115cc0f64774e44707f260dff35381e4585a96ae740d2fa22ed38dce6555c"
+        }
+      },
+      "markings": {
+        "reference": "M04 M20 C06 C13",
+        "status": "accepted",
+        "observation": "Cyrillic warnings read correctly on each flank. Separate numeral and serial views show clean 21 and 7521 edges.",
+        "capture": {
+          "view": "markings",
+          "sha256": "92c2b7f90327e2b4c858ea04243b2ceccc2f54a6d790bd518caa928e5aeb79c3",
+          "file": "evidence/markings.png"
+        },
+        "crosscheck": {
+          "view": "markings_reverse",
+          "sha256": "2d853ba88f3e0b298c133b4864b5b6b498428f23bc781f322b334e4bb3228c06",
+          "file": "evidence/markings_reverse.png"
+        }
+      },
+      "sill_spine": {
+        "reference": "M03 M04 M09 M11 C15 C16",
+        "status": "accepted",
+        "observation": "The stepped spine flange, access opening and adjacent fasteners stay aligned under changed lighting.",
+        "capture": {
+          "view": "fit_port",
+          "sha256": "5de3290c2034dfe55c838dfa0506fc7fb7d7c28a0e03bf64d36c92946455905b"
+        },
+        "crosscheck": {
+          "view": "port_rake",
+          "sha256": "78211d2630b5746b9e358132fa6e9092dbc71f9afd72322ee3d73cbc8d4a9c85"
+        }
+      },
+      "intake_deflector": {
+        "reference": "M03 M11 C08 C10",
+        "status": "accepted",
+        "observation": "The thin shelf sits beneath the auxiliary opening. Its shadow stays local below the numeral.",
+        "capture": {
+          "view": "intake_deflector",
+          "sha256": "10e5ffd2ea58bc81fa56c426ac4748b347cd0586f21b2557ff9bbdd25f553cfb"
+        },
+        "crosscheck": {
+          "view": "intake_deflector_reverse",
+          "sha256": "c4e38028dba654d7a1af10593b176835273766a5d075a3dc370a776422ec860a"
+        }
+      },
+      "side_probe": {
+        "reference": "M04 M10 C06 C16",
+        "status": "accepted",
+        "observation": "The stepped shaft and collar join the curved saddle without a floating base.",
+        "capture": {
+          "view": "side_probe",
+          "sha256": "8289b115521eaa3bcfc9fa39170d308034a123a1f7fc06304e3e219de324c41a"
+        },
+        "crosscheck": {
+          "view": "side_probe_reverse",
+          "sha256": "3ef755057172f6aabf0f9a5475f51e993aadbb18412705973c8b7dfbcf2e51ef"
+        }
+      },
+      "ventral_fin": {
+        "reference": "M04 M17 C13",
+        "status": "accepted",
+        "observation": "The shallow keel maintains a continuous root and tapered aft return.",
+        "capture": {
+          "view": "ventral_fin",
+          "sha256": "6f6ac653889e7a4c516dcaa297af757d88732e13aada3e3ee35dfc9920090e39"
+        },
+        "crosscheck": {
+          "view": "ventral_fin_reverse",
+          "sha256": "292b18d24a14d8deb4714a164d791c6beb0e6751eb6800bc51736cb1ebb99f82"
+        }
+      },
+      "aft_body": {
+        "reference": "M04 M15 M17",
+        "status": "accepted",
+        "observation": "The long fairing crosses the metallic band cleanly with the smaller upper scoop separate.",
+        "capture": {
+          "view": "aft_body",
+          "sha256": "5af0ef8b6e8eeedccac3517f30d4c62d951cb039788361cd073ae03c251a8d67"
+        },
+        "crosscheck": {
+          "view": "aft_body_reverse",
+          "sha256": "7f885bec54e38fba491527ac181a470ad75a4ce25593ac6b8c562cb329f497f7"
+        }
+      },
+      "fin_tip": {
+        "reference": "M04 M15",
+        "status": "accepted",
+        "observation": "Three short posts, the side housing and green cap retain their order above the rudder.",
+        "capture": {
+          "view": "fin_tip",
+          "sha256": "f6ea5c8502e3682efd2d0c2a5fc1b51b6841ca85323a28468dc17083394dec9b"
+        },
+        "crosscheck": {
+          "view": "fin_tip_reverse",
+          "sha256": "cf30b2630e57d4f8aaaf01bde4effbc166de52bc1bbbc6a91fa84cf71ac23d99"
+        }
+      },
+      "pitot": {
+        "reference": "M09 M10 C12 C13",
+        "status": "accepted",
+        "observation": "The boom emerges from the raised saddle with the collar visible around the shaft and the inlet lip clear.",
+        "capture": {
+          "view": "pitot",
+          "sha256": "412366ec0aa6353a93fe04cde4db47f6360abca61b9b0d6a16afad57caed83eb"
+        },
+        "crosscheck": {
+          "view": "pitot_reverse",
+          "sha256": "bb658da7a7412167962ae5706f555691874b8c16f21080cc86644534bcd66c0e"
+        }
+      },
+      "shock_cone": {
+        "reference": "M09 M20 C12",
+        "status": "accepted",
+        "observation": "The pointed cone and rear band remain centered during travel with clearance around the lip.",
+        "capture": {
+          "view": "shock_cone",
+          "sha256": "43177746b8388e533fa98535070583444ffeb7431dc0702e84f70b6be4dc7bed"
+        },
+        "crosscheck": {
+          "view": "shock_cone_reverse",
+          "sha256": "3700ff95b9a39840568d674bbb71f02c808e99a21379d3931364cd74c79693ae"
+        }
+      },
+      "gun_housing": {
+        "reference": "M18 M14",
+        "status": "accepted",
+        "observation": "The rounded duct, lower opening and rear service cover read as separate features beneath the forward brakes.",
+        "capture": {
+          "view": "gun_housing",
+          "sha256": "2e6abd17bd1245cdb77986aeff00d57b4363a76b046dc85c311ed00117f0ce0a"
+        },
+        "crosscheck": {
+          "view": "gun_housing_reverse",
+          "sha256": "e52e9186193a76f4f65b016968e80defe77ecf2d2de522017a4bf16b0b5f0bca"
+        }
+      },
+      "muzzle": {
+        "reference": "M18",
+        "status": "accepted",
+        "observation": "Two recessed bore rims are visible within the housing, including in the oblique opening view.",
+        "capture": {
+          "view": "muzzle",
+          "sha256": "23c0f3da07d779bb57d05d066aa1dfd674f3310143d76320e7bedea158704349"
+        },
+        "crosscheck": {
+          "view": "muzzle_reverse",
+          "sha256": "356b33d9f519e442e2709597bbcf766f92a40f123bc17fc60c2c952194c4f10b"
+        }
+      },
+      "speed_brakes": {
+        "reference": "M03 M06 M11 M20 C10 C15 C16",
+        "status": "accepted",
+        "observation": "Four aft openings expose backing when closed and open air on extension. Both forward leaves remain solid and return to their seats.",
+        "capture": {
+          "view": "speed_brakes",
+          "sha256": "30e31cd0d4897530226296020274f6489876b7ffed71c0611ec93412e6c22c74"
+        },
+        "crosscheck": {
+          "view": "speed_brakes_reverse",
+          "sha256": "f3dd1ae12222b0decd00ca759f9a0b4f30ee30ef56dbac8ae8448e4b67277b0e"
+        }
+      }
+    },
+    "original_report_sha256": "5a08266cb0a86f128a8623a9f35699b49c576d14640f0092bd03b2cd9d20bbae"
+  },
+  "supervisor": "Native triangle comparison to Pass 6 isolates two disjoint inboard assemblies removed at LOD1, two replacement closed wedges at the proper outer station at LOD2 and 238, 88 and 12 remapped nose triangles on levels 1 to 3. At least 23.74 mm underside cover in 2,772 wedge samples. Upper nose regions above the 45-gray-level change threshold fall from 385/413 to 31/68 in the same 57.99 m port and starboard images. The independent crew and aircraft transitions were exercised from both flanks. Full detail, pilot, maps, motion and preview are preserved. Both proud guide housings are attached. Seven original wing-root rays find skin or fillet. All 96 press views match Pass 6. Historical solid-brake exception remains visible. No store fit or runtime performance claim.",
+  "animated_preview_sha256": "e1d1065766959c7bfb2633fece6232ade72add94a4de091691fc746b782ea019",
+  "rebuild_files": [
+    "Bay_Color.ktx2",
+    "Bay_Normal.ktx2",
+    "Bay_ORM.ktx2",
+    "Fishbed_Color.ktx2",
+    "Fishbed_Normal.ktx2",
+    "Fishbed_ORM.ktx2",
+    "Identity_Color.ktx2",
+    "asset_manifest.toml",
+    "crew/Pact_Color.ktx2",
+    "crew/Pact_Normal.ktx2",
+    "crew/Pact_ORM.ktx2",
+    "crew/asset_manifest.toml",
+    "crew/pact86_lod0.glb",
+    "crew/pact86_lod1.glb",
+    "crew/pact86_lod2.glb",
+    "crew/pact86_lod3.glb",
+    "crew/ranges1.json",
+    "exterior_quality/route_checks.json",
+    "kinematics.json",
+    "mig21bis_lod0.glb",
+    "mig21bis_lod1.glb",
+    "mig21bis_lod2.glb",
+    "mig21bis_lod3.glb",
+    "ranges.json",
+    "schedule.json"
+  ],
+  "sha256": {
+    ".gitattributes": "3bfc1fcbbe544cc6032ae9cd6457021ed474b6cee0e94b4c208ba832a866ac57",
+    "area_register.json": "ac60f8070ed729e770b5b742a7f3fea72061db099d3792d9951409494fced9f1",
+    "asset_manifest.toml": "bbd360015069bfd88881c2ce5f62afaca0f135be8ffbb94eb8c70d80f544c168",
+    "audit.json": "d31e53021dd200d8b22b951b62bf0b473d9910bab29f49fde5c162c495eab678",
+    "Bay_Color.ktx2": "af4b38618e4184af7d7f806cfd2e030b444c598234fd3b002a0accaba5928acc",
+    "Bay_Normal.ktx2": "c53a25c9d1be3829fa1fef490c0a89f959c92bde3fe7e2356a096cd8efae6a86",
+    "Bay_ORM.ktx2": "b58848a3fdb80a78cc8d40a6bbeeb2a651f3f87bfe1db7a54af2b9a1782f7ef0",
+    "build.py": "e396b91b70b658003704280224ad964152eba5b034b587b1eb4d633558796756",
+    "crew/asset_manifest.toml": "55f2a1e26f57dd5e2168b2c6d1328e37d7c9972c5942959a8dd52351966f4585",
+    "crew/fitted.py": "d547899f90a76ec41ae084e1bd1f299c4300e138b9e06b800af7b89e4cd23d2f",
+    "crew/pact86_lod0.glb": "3e1b90e61b1b533b3e18f0cef83e8ea8c41521813787298131c168998c0f00b5",
+    "crew/pact86_lod1.glb": "46fa66f7635964d5aefa5dddeaa1d975a661b71648a3b65efbf182dbc9c2d8f8",
+    "crew/pact86_lod2.glb": "67835ba180b714b2ce6669d9c00c20400eb33c5d0f47579dd082ca04e0ac70a3",
+    "crew/pact86_lod3.glb": "7a9831b00150e87a5dd49f3247cd04f7cf2c60cc3c623517278561a0acb05b9b",
+    "crew/Pact_Color.ktx2": "9c2b5b9660326ce823638adedce2680bcd9e580c1240ae890ca4ceca4769746d",
+    "crew/Pact_Normal.ktx2": "d6db88d4a0711d25e3f21418cc207bc346310c947418470774e4b294421063e9",
+    "crew/Pact_ORM.ktx2": "0c2b37b572e01604beb0ebc9e7c2ccc7fc5a1612377d43d7cf31b40a67b60986",
+    "crew/ranges1.json": "4e086f80e8ed1389a6879f85f247ff6e20a676879d0c489049ac3d94e52c06e4",
+    "evidence/above_1_lod0_port.png": "bb9146b213af6a89b2c2c9c897911087a13c3fa804d46d33100d3db18ffead0b",
+    "evidence/above_1_lod0_starboard.png": "488c8779b50fa59f6dbe1d79f700295e917bfd031fedeee7aae056f7ba7acc9c",
+    "evidence/above_1_lod1_port.png": "b7c85a2008f43bc4b3dbd130d445465710774e9c7ad8fac23894a57548f698c0",
+    "evidence/above_1_lod1_starboard.png": "e0a2bb84b9a319265296f201f7895814de03f72c45c98007a31cb4d621b13730",
+    "evidence/face_level.png": "8b49a40430a82ab1444297f143c942cdb93109a3d0db7a2aa0f62884d4bb5646",
+    "evidence/markings.png": "92c2b7f90327e2b4c858ea04243b2ceccc2f54a6d790bd518caa928e5aeb79c3",
+    "evidence/markings_reverse.png": "2d853ba88f3e0b298c133b4864b5b6b498428f23bc781f322b334e4bb3228c06",
+    "evidence/MiG-21bis-Stage-5-Pass-7-Wing-fences-and-nose-paint.pdf": "cd30b57d104f2778293592aeca13aa60a01928b0369e921ad8df8ed132c5ccc4",
+    "evidence/port_aircraft.png": "ecbaacce8716a3ab3925f4981bfe8e3241620412367a587dabb757f87896ee63",
+    "evidence/port_quarter_closed.png": "00e2c6698aedca2885befbcb2a503374dd2881e7ade8210cecb14ed0bea2aca8",
+    "evidence/port_quarter_open.png": "ffb49a97a51ce2df86bfd832ac42b58e3c952cbd5f030ac492836fb3b634dafa",
+    "evidence/starboard_aircraft.png": "a87d33bfb60b18e874eea0e71ce5704db145cda9092732f8266840de5dc465fc",
+    "evidence/wheel_press_l.png": "c154adfb020be7f0ed050806d94e5af357c7d6f2ec3c7f892fc8c24240273b04",
+    "evidence/wheel_press_r_reverse.png": "0fd3255521f46cfb2db8781ea154cbaafc77c5834f682e594622aebc5c96a4ce",
+    "exterior_quality/optic_checks.json": "312dcdf65b4bf5f56cee6c757b066ed6fef6a1737b531ec9c84b56b210bd3d43",
+    "exterior_quality/route_checks.json": "6d51a097c7bdd694b6e168979e70ecb8b32449015fa6ca8f782d1a1c3803f509",
+    "exterior_quality/station_checks.json": "c9be41657ab774ca4f1c5d5f36688ebec9eae3b29870456863e046587e854acc",
+    "Fishbed_Color.ktx2": "598066ba1d537a137acfab33100c23be240a3c006a5b18785f85207466ebec36",
+    "Fishbed_Normal.ktx2": "d25983312e074e4a1861283891b038c8381aeee413528b27b2e06c7ccc219ac0",
+    "Fishbed_ORM.ktx2": "58ea517bc643f9b1c5f1c6dcb71a11465f3f09bdecc2aa9153e9bb0900ffff3f",
+    "fitted_crew.json": "516b8a01dc44c87f47e51eb2be214be3f6b153870dcb5fb9db207d1232acfed0",
+    "flight.mp4": "fd70725fc398dec32ff597f898cb63cd2fd64cb145a858968fc0e11b02503101",
+    "Identity_Color.ktx2": "9d9fe1022064c5b11755ab88a1c7ac1e709e078609730f3965280999b1042508",
+    "kinematics.json": "4bc5114254afe0056149824bdb599c8cad5cb32aaa79709838a1398eab6b3137",
+    "mig21bis_lod0.contacts.json": "c9482abada4ba4fe0f0613612c88b9475cd7386a14cbabd47a3f4bc97644f54a",
+    "mig21bis_lod0.details.json": "56aea20d1641e6e5b90a6efb0e0c05ced6dbe07859fa1de6c5f4809d18b6c892",
+    "mig21bis_lod0.glb": "339457e57d4fc305eb8f459fb234a431baedd326431bece6a1b42e51538465ba",
+    "mig21bis_lod1.glb": "30863c6f7f1af6c24ff2e1fceae72e392178b2b5fc3ca919b97067e9dcf69155",
+    "mig21bis_lod2.glb": "33155c44d733ada672da004202a0373712138ffe803e96c70855a1461fd16b68",
+    "mig21bis_lod3.glb": "fce4f8cebfd00a696e861d484304b46e86a13cd3cfae811f929273792f36f334",
+    "motion.mp4": "2778693abf5293b47c7360fece6be2ad0d9578de3c546e20f955788342c4fadc",
+    "movie_checks.json": "966650008a1b16828331f2cf17c810abd0f4fc9fdd191ac802798a9bee63155b",
+    "playback.json": "33b761c3ceb46fcb1b357c21c51939074c1c72159c9c07214d81486b851b6403",
+    "ranges.json": "52516ea6542818cd6796b98b53fa6e0da5fd0cbcfdc07540b9bed293e87c5677",
+    "README.md": "7ebb73def89766f7e4e76095d17920855da48057441c498a742e01e717c5ebb3",
+    "review_export.json": "6f2900f8afa7e40e1767a3de0807738f21e6eac095f44199657d018673ca3636",
+    "review_packet.html": "18586684d5e10894a2ac3d669e2e47eeeb8905ddb59aea60b135d84296287676",
+    "schedule.json": "7f0282f90a96e11e36e67623484908968d9bd4c4ad5a81e4e618541ae5cae16e",
+    "source/brake_seats.py": "9926ae85d4e5d21b805473400189188b817e780b01ee1e2b939f6394092f697e",
+    "source/build.py": "2ad186e25550c633c49c3abe4659f8ada6008a628c1232550ddc72c6bb653e59",
+    "source/channels.py": "bf6e1850daaa6ce0bc93f4baddcf724a8b3af20509518cc7152fbfa7a839ed11",
+    "source/coarsen.py": "f67ce46acba70b11dc8bfddf5c9a4469965c16fa745cf58734eca93155d84305",
+    "source/export.py": "95e8e8d9eefcc5e411ecd8b3699fdf30cb87f7f1d7d2ac3405f0f03c0fdf7261",
+    "source/forming.py": "1b30c230e1777a9ee278282b7d8327a1bf6fcdfae0bd6216e9027a254b738dd1",
+    "source/inputs/airframe.json": "fecf82d5df4066a7a204654067fa687e2cc3da42549f2370bb70bed4f89d7ac0",
+    "source/inputs/airframe.npz": "a537aa89a8c0a8cd863f06f7e4da5e21f15556fdc33b548d9d97735eef940e0e",
+    "source/inputs/pilot0.json": "251a0b02fc030f0c360388ca98527b4bc01a502d41044a728b5f614cbdfb8381",
+    "source/inputs/pilot0.npz": "709311c5912a50cc297c3512b405cc6c9699f9ae969f82626c24b7136533a929",
+    "source/inputs/pilot1.json": "fee990a3c0f0bbcbb64cdac2ef49659103fab9bb5bfd92138fe19721033ef0ab",
+    "source/inputs/pilot1.npz": "3442e7c74f330aa1599a8cd8151df2e01e825491d565dddfcaca11bf413961ad",
+    "source/inputs/pilot2.json": "819121b177cc4ab3c914d53db771a5c3a316c2197f95d27441b3133b93635aff",
+    "source/inputs/pilot2.npz": "b2e7507b6d8591d72ce0b2156fa0c2789cda56edcb9c2dbd096f859c5b87b6e7",
+    "source/inputs/pilot3.json": "38a6861de7bd82bb6c1fbaf3e55964fd0178c1886ce38175e31649090af98bc7",
+    "source/inputs/pilot3.npz": "0fa538ac1d76fcb4dbe98f826ff0bcdf2c27a6e8902bd3a30a3efafefb07eb73",
+    "source/inputs/pilot_ranges.json": "164c63aedde6f2bab6c99eeaf8ec2461e3efd2b1c088e2ef30d2887f51369809",
+    "source/inputs/ranges.json": "25b79cb1f9607ec67045d8ef7a869e9fc2c0e6edcb7c8ceef8c88669cf75940e",
+    "source/inputs/reduction1.json": "8576ff2b81716320beb7df364ad677cfb37793b4d03ad7e4f6d5e0e666998722",
+    "source/inputs/reduction1.npz": "05027683c46ad43461092b712ef1dcd7b060d7cafdad10fcc75176c9b16ab4ed",
+    "source/inputs/reduction2.json": "32bab35ae5aab9da882df3e370a93010b168dca6508b8493fc50b32da86e4484",
+    "source/inputs/reduction2.npz": "16550284d92d860c38eda7c5ccdf465a9ff92d49b75bd1d47100803e52b023e1",
+    "source/inputs/reduction3.json": "a90987d31f67b2e36f541006828a47372000d29baf9f1adca4d162eb5a59db0c",
+    "source/inputs/reduction3.npz": "e80814f2e797441c50b228127df7bf9cef689ddb8d6c479c1f6c09353a0a2a22",
+    "source/inputs/routes.json": "c766a9b1d1d526869284fc33338704899c6f50171e1b071b3d0102d71fa02f57",
+    "source/interfaces.py": "f5b78484e7d8e7e8502e24835e0bbcd3bf2873a59377efa76a7f63b1dc1600c9",
+    "source/kin.py": "f60d2d6458f0ddab212d5623b15cc8e09efd6e75052fb2fb79bd73961656216c",
+    "source/levels.py": "43c03329488aa0147db8210a2ac123f7a22112b9769b445c1eaab28791a3acc7",
+    "source/model.py": "987d6402c44fb8a5808123fb4d4d8cfc54c22fa13c9cf63774dd77ae58918946",
+    "source/movement.py": "2ac2e136732a2b390510ad6c7f3756b26093fbcc09470186b2c5c1df3e5ec85d",
+    "source/native.py": "e81d73411af8eef1c5626650fc51adc8357b897f73b9dc34e0fea869d0a15519",
+    "source/partition.py": "17d1f207542cf43d93d81040ed0343071468c1bd2bdb86f735b953ecbc110225",
+    "source/parts.py": "640b9d68c9840d91b30e1670090020f51cd1bbd24dab11c845d4668a548d81d8",
+    "source/preview.py": "2dfe800952168f834a147ccdae736b5df60ed1e9991cc681952b31ade80d0c72",
+    "source/reduce.py": "8a4b9364f4d8ab2cdfb07bcf0c20a9af49dd8412a98476cc45b645ba3cdc150f",
+    "source/rudder.py": "c8121416316bfc5b821f82f6ba3edbbc28ead03405a566ce7c13b0a0a6040800",
+    "source/schedule.py": "a30c9dcbf9116fbc287bf99c88abee70043669a58d28350c333cf4cc84572fd1",
+    "source/silhouette.py": "658e7825e12bd8c4b67a4d3b525a9c0d84a04f9abc400c92c3ea5a8dd2c477fa",
+    "SOURCES.md": "52724270b9280442713047692fdf1cd1d294d8800d82b7af3538467cc3c85ba9"
+  }
+}

@@ -1,0 +1,38 @@
+asset_id = "mig21bis_exterior_occupied_sandbox"
+asset_class = "airframe"
+quality_tier = "fleet_airframe"
+display_name = "1986 MiG-21bis Fishbed-N / neutral study"
+primary_file = "mig21bis_lod0.glb"
+generator_script = "build.py"
+license = "CC BY-SA 4.0"
+seat_count = 1
+lod_screen_sizes = [1.0, 0.354, 0.125, 0.0375]
+max_triangles = 150000
+max_primitives = 30
+max_materials = 6
+max_texture_dim = 4096
+max_textures = 16
+max_file_bytes = 20971520
+enforce_single_sided_opaque = true
+required_node_names = ["MiG21bis_1986","PilotSocket_0","DesignEye_0","Canopy","ShockCone","Shell_fixed",
+ "Aileron_L","Aileron_R","Flap_L","Flap_R","Stabilator_L","Stabilator_R","Rudder","LandingGear_Main_L",
+ "LandingGear_Main_R","LandingGear_Nose","Wheel_L","Wheel_R","Wheel_Nose","MainDoor_L","MainDoor_R",
+ "NoseDoor_L","NoseDoor_R","SpeedBrake_L","SpeedBrake_R","SpeedBrake_Aft","Station_1","Station_2","Station_3","Station_4","Station_5"]
+
+[[lods]]
+level = 1
+file = "mig21bis_lod1.glb"
+max_triangles = 30000
+screen_size = 0.354
+
+[[lods]]
+level = 2
+file = "mig21bis_lod2.glb"
+max_triangles = 6000
+screen_size = 0.125
+
+[[lods]]
+level = 3
+file = "mig21bis_lod3.glb"
+max_triangles = 900
+screen_size = 0.0375

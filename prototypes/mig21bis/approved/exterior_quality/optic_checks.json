@@ -1,0 +1,81 @@
+{
+  "schema": "ocs.annulus.v1",
+  "camera_register": "inspection.json",
+  "expected_checks": 2,
+  "rings": [
+    {
+      "name": "reflector_l",
+      "capture": "evidence/lower_window_l.png",
+      "camera": {
+        "eye_cm": [
+          138.87349,
+          -167.54282,
+          -155.37198
+        ],
+        "aim_cm": [
+          108.2,
+          -146.9,
+          -10.0
+        ],
+        "hfov": 18,
+        "resolution": [
+          1600,
+          900
+        ],
+        "pose": "parked",
+        "lighting": "underwing",
+        "surface": "decoded_native_maps"
+      },
+      "center_px": [
+        800,
+        437
+      ],
+      "radii_px": [
+        92,
+        181
+      ],
+      "limits_luma": [
+        4,
+        1
+      ],
+      "min_span_luma": 16
+    },
+    {
+      "name": "reflector_r",
+      "capture": "evidence/lower_window_r.png",
+      "camera": {
+        "eye_cm": [
+          138.87349,
+          167.54282,
+          -155.37198
+        ],
+        "aim_cm": [
+          108.2,
+          146.9,
+          -10.0
+        ],
+        "hfov": 18,
+        "resolution": [
+          1600,
+          900
+        ],
+        "pose": "parked",
+        "lighting": "underwing",
+        "surface": "decoded_native_maps"
+      },
+      "center_px": [
+        800,
+        437
+      ],
+      "radii_px": [
+        92,
+        181
+      ],
+      "limits_luma": [
+        4,
+        1
+      ],
+      "min_span_luma": 16
+    }
+  ]
+}

@@ -1,0 +1,825 @@
+{
+ "nodes": [
+  {
+   "name": "MiG21bis_1986",
+   "children": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    13,
+    37,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    17,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "name": "Shell_fixed",
+   "mesh": 0
+  },
+  {
+   "name": "ShockCone",
+   "translation": [
+    0.0,
+    -0.015000000000000124,
+    -7.0
+   ],
+   "extras": {
+    "ocs_part": "ShockCone",
+    "ocs_axis": [
+     0,
+     0,
+     -1
+    ],
+    "ocs_travel_m": 0.11
+   },
+   "mesh": 1
+  },
+  {
+   "name": "Canopy",
+   "translation": [
+    0.343,
+    0.6559999999999999,
+    -3.95
+   ],
+   "extras": {
+    "ocs_part": "Canopy",
+    "ocs_axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "ocs_max_deg": 69
+   },
+   "mesh": 2
+  },
+  {
+   "name": "Flap_L",
+   "translation": [
+    -0.61,
+    0.0021111999999998687,
+    1.4342400000000008
+   ],
+   "extras": {
+    "ocs_part": "Flap_L",
+    "ocs_axis": [
+     0.9902857040721664,
+     0.03458077678620005,
+     -0.13467885575381464
+    ],
+    "ocs_max_deg": -26
+   },
+   "mesh": 3
+  },
+  {
+   "name": "Aileron_L",
+   "translation": [
+    -1.996,
+    -0.04628792000000015,
+    1.6227359999999997
+   ],
+   "extras": {
+    "ocs_part": "Aileron_L",
+    "ocs_axis": [
+     0.9902857040721664,
+     0.03458077678620005,
+     -0.13467885575381464
+    ],
+    "ocs_max_deg": -18
+   },
+   "mesh": 4
+  },
+  {
+   "name": "Stabilator_L",
+   "translation": [
+    -0.463,
+    0.09899999999999998,
+    5.212
+   ],
+   "extras": {
+    "ocs_part": "Stabilator_L",
+    "ocs_axis": [
+     1.0,
+     -0.0,
+     -0.0
+    ],
+    "ocs_max_deg": 22
+   },
+   "mesh": 5
+  },
+  {
+   "name": "Flap_R",
+   "translation": [
+    0.61,
+    0.0021111999999998687,
+    1.4342400000000008
+   ],
+   "extras": {
+    "ocs_part": "Flap_R",
+    "ocs_axis": [
+     -0.9902857040721664,
+     0.03458077678620005,
+     -0.13467885575381464
+    ],
+    "ocs_max_deg": -26
+   },
+   "mesh": 6
+  },
+  {
+   "name": "Aileron_R",
+   "translation": [
+    1.996,
+    -0.04628792000000015,
+    1.6227359999999997
+   ],
+   "extras": {
+    "ocs_part": "Aileron_R",
+    "ocs_axis": [
+     -0.9902857040721664,
+     0.03458077678620005,
+     -0.13467885575381464
+    ],
+    "ocs_max_deg": -18
+   },
+   "mesh": 7
+  },
+  {
+   "name": "Stabilator_R",
+   "translation": [
+    0.463,
+    0.09899999999999998,
+    5.212
+   ],
+   "extras": {
+    "ocs_part": "Stabilator_R",
+    "ocs_axis": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "ocs_max_deg": 22
+   },
+   "mesh": 8
+  },
+  {
+   "name": "Rudder",
+   "translation": [
+    0.0,
+    0.78,
+    4.43
+   ],
+   "extras": {
+    "ocs_part": "Rudder",
+    "ocs_axis": [
+     -0.0,
+     -0.7000714109260575,
+     -0.7140728391445786
+    ],
+    "ocs_max_deg": 27
+   },
+   "mesh": 9
+  },
+  {
+   "name": "LandingGear_Main_L",
+   "translation": [
+    -1.545,
+    -0.07000000000000006,
+    0.10899999999999999
+   ],
+   "extras": {
+    "ocs_part": "LandingGear_Main_L",
+    "ocs_axis": [
+     0.1828637184595664,
+     -0.0,
+     0.9831382712879914
+    ],
+    "ocs_max_deg": 91.0,
+    "pose_function": "kin.states.LandingGear_Main"
+   },
+   "children": [
+    12
+   ],
+   "mesh": 10
+  },
+  {
+   "name": "Kingpin_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "ocs_axis": [
+     0.1828637184595664,
+     -0.0,
+     0.9831382712879914
+    ],
+    "ocs_max_deg": -87,
+    "pose_function": "kin.states.Kingpin"
+   },
+   "translation": [
+    0.030000000000000027,
+    -1.043,
+    0.13600000000000012
+   ],
+   "children": [
+    34
+   ]
+  },
+  {
+   "name": "DragBrace_L",
+   "translation": [
+    -1.51,
+    -0.4890000000000001,
+    0.30400000000000027
+   ],
+   "extras": {
+    "ocs_part": "DragBrace_L",
+    "ocs_axis": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "ocs_max_deg": -110,
+    "link": "telescopic",
+    "moving_pin": [
+     1.51,
+     7.304,
+     1.061
+    ],
+    "pose_function": "kin.states.DragBrace"
+   }
+  },
+  {
+   "name": "MainDoor_L",
+   "translation": [
+    -0.20863228743,
+    -0.5592124987,
+    -0.4299999999999997
+   ],
+   "extras": {
+    "ocs_part": "MainDoor_L",
+    "ocs_axis": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "ocs_max_deg": -118,
+    "pose_function": "kin.states.MainDoor"
+   },
+   "mesh": 11
+  },
+  {
+   "name": "LandingGear_Main_R",
+   "translation": [
+    1.545,
+    -0.07000000000000006,
+    0.10899999999999999
+   ],
+   "extras": {
+    "ocs_part": "LandingGear_Main_R",
+    "ocs_axis": [
+     0.1828637184595664,
+     -0.0,
+     -0.9831382712879914
+    ],
+    "ocs_max_deg": 91.0,
+    "pose_function": "kin.states.LandingGear_Main"
+   },
+   "children": [
+    16
+   ],
+   "mesh": 12
+  },
+  {
+   "name": "Kingpin_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "ocs_axis": [
+     0.1828637184595664,
+     -0.0,
+     -0.9831382712879914
+    ],
+    "ocs_max_deg": -87,
+    "pose_function": "kin.states.Kingpin"
+   },
+   "translation": [
+    -0.030000000000000027,
+    -1.043,
+    0.13600000000000012
+   ],
+   "children": [
+    42
+   ]
+  },
+  {
+   "name": "DragBrace_R",
+   "translation": [
+    1.51,
+    -0.4890000000000001,
+    0.30400000000000027
+   ],
+   "extras": {
+    "ocs_part": "DragBrace_R",
+    "ocs_axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "ocs_max_deg": -110,
+    "link": "telescopic",
+    "moving_pin": [
+     1.51,
+     7.304,
+     1.061
+    ],
+    "pose_function": "kin.states.DragBrace"
+   }
+  },
+  {
+   "name": "MainDoor_R",
+   "translation": [
+    0.20863228743,
+    -0.5592124987,
+    -0.4299999999999997
+   ],
+   "extras": {
+    "ocs_part": "MainDoor_R",
+    "ocs_axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "ocs_max_deg": -118,
+    "pose_function": "kin.states.MainDoor"
+   },
+   "mesh": 13
+  },
+  {
+   "name": "LandingGear_Nose",
+   "translation": [
+    0.0,
+    -0.5070000000000001,
+    -4.67
+   ],
+   "extras": {
+    "ocs_part": "LandingGear_Nose",
+    "ocs_axis": [
+     1.0,
+     -0.0,
+     -0.0
+    ],
+    "ocs_max_deg": 124
+   },
+   "children": [
+    20
+   ],
+   "mesh": 14
+  },
+  {
+   "name": "Wheel_Nose",
+   "translation": [
+    0.0,
+    -0.7929999999999999,
+    0.21999999999999975
+   ],
+   "extras": {
+    "ocs_part": "Wheel_Nose",
+    "ocs_axis": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "ocs_max_deg": 360
+   },
+   "mesh": 15
+  },
+  {
+   "name": "NoseDoor_L",
+   "translation": [
+    -0.151,
+    -0.518,
+    -5.84
+   ],
+   "extras": {
+    "ocs_part": "NoseDoor_L",
+    "ocs_axis": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "ocs_max_deg": 87
+   },
+   "mesh": 16
+  },
+  {
+   "name": "NoseDoor_R",
+   "translation": [
+    0.151,
+    -0.518,
+    -5.84
+   ],
+   "extras": {
+    "ocs_part": "NoseDoor_R",
+    "ocs_axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "ocs_max_deg": 87
+   },
+   "mesh": 17
+  },
+  {
+   "name": "SpeedBrake_L",
+   "translation": [
+    -0.42777079671173157,
+    -0.4138143897046711,
+    -2.7300000000000004
+   ],
+   "extras": {
+    "ocs_part": "SpeedBrake_L",
+    "ocs_axis": [
+     0.7097925563621206,
+     -0.7044107657701763,
+     -0.0
+    ],
+    "ocs_max_deg": 38
+   },
+   "mesh": 18
+  },
+  {
+   "name": "SpeedBrake_R",
+   "translation": [
+    0.42777079671173157,
+    -0.4138143897046711,
+    -2.7300000000000004
+   ],
+   "extras": {
+    "ocs_part": "SpeedBrake_R",
+    "ocs_axis": [
+     0.7097925563621206,
+     0.7044107657701763,
+     -0.0
+    ],
+    "ocs_max_deg": 38
+   },
+   "mesh": 19
+  },
+  {
+   "name": "SpeedBrake_Aft",
+   "translation": [
+    7.45022597079071e-17,
+    -0.5923932331419463,
+    1.1989999999999998
+   ],
+   "extras": {
+    "ocs_part": "SpeedBrake_Aft",
+    "ocs_axis": [
+     1.0,
+     1.2246467991473532e-16,
+     -0.0
+    ],
+    "ocs_max_deg": 38
+   },
+   "mesh": 20
+  },
+  {
+   "name": "PilotSocket_0",
+   "translation": [
+    0.0,
+    0.34599999999999986,
+    -3.738
+   ]
+  },
+  {
+   "name": "DesignEye_0",
+   "translation": [
+    0.0,
+    0.9299999999999999,
+    -3.904
+   ]
+  },
+  {
+   "name": "Station_1",
+   "translation": [
+    -2.42,
+    -0.373,
+    0.9699999999999998
+   ]
+  },
+  {
+   "name": "Station_2",
+   "translation": [
+    -1.831,
+    -0.391,
+    0.18900000000000006
+   ]
+  },
+  {
+   "name": "Station_3",
+   "translation": [
+    0.0,
+    -0.8310000000000001,
+    -0.6399999999999997
+   ]
+  },
+  {
+   "name": "Station_4",
+   "translation": [
+    1.831,
+    -0.391,
+    0.18900000000000006
+   ]
+  },
+  {
+   "name": "Station_5",
+   "translation": [
+    2.42,
+    -0.373,
+    0.9699999999999998
+   ]
+  },
+  {
+   "name": "HoodStay",
+   "translation": [
+    0.0,
+    0.988,
+    -4.35
+   ],
+   "rotation": [
+    0.0,
+    -0.5235809683799744,
+    -0.7462805509567261,
+    0.4110089838504791
+   ],
+   "extras": {
+    "passive_link": {
+     "fixed_node": "Shell_fixed",
+     "moving_node": "Canopy",
+     "fixed_local_m": [
+      0.0,
+      0.988,
+      -4.35
+     ],
+     "moving_local_m": [
+      -0.683,
+      0.017,
+      -0.179
+     ],
+     "local_axis": [
+      1,
+      0,
+      0
+     ],
+     "length_m": 0.5134841769714038,
+     "law": "Aim +X at moving endpoint. Set local scale X to endpoint separation / length_m."
+    }
+   },
+   "mesh": 21
+  },
+  {
+   "name": "Wheel_L",
+   "translation": [
+    0.16999999999999993,
+    -0.10699999999999998,
+    0.01499999999999968
+   ],
+   "extras": {
+    "ocs_part": "Wheel_L",
+    "ocs_axis": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "ocs_max_deg": 360,
+    "pose_function": "kin.states.Wheel"
+   }
+  },
+  {
+   "name": "BraceBody_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "pose_function": "kin.states.BraceBody"
+   },
+   "translation": [
+    -0.653,
+    -0.037000000000000144,
+    0.31700000000000017
+   ]
+  },
+  {
+   "name": "Extension_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "pose_function": "kin.states.Extension"
+   },
+   "translation": [
+    -0.653,
+    -0.037000000000000144,
+    0.31700000000000017
+   ]
+  },
+  {
+   "name": "Carriage_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "pose_function": "kin.states.Carriage"
+   },
+   "translation": [
+    -1.677,
+    -0.897,
+    0.22599999999999998
+   ]
+  },
+  {
+   "name": "Shoe_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "pose_function": "kin.states.Shoe"
+   },
+   "translation": [
+    -1.677,
+    -0.897,
+    0.22599999999999998
+   ]
+  },
+  {
+   "name": "DoorJack_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "pose_function": "kin.states.DoorJack"
+   },
+   "translation": [
+    -0.263,
+    0.08199999999999985,
+    -0.38900000000000023
+   ]
+  },
+  {
+   "name": "JackRod_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "pose_function": "kin.states.JackRod"
+   },
+   "translation": [
+    -0.274,
+    -0.771,
+    -0.3849999999999998
+   ]
+  },
+  {
+   "name": "TipDoor_L",
+   "extras": {
+    "driven_by": "LandingGear_Main_L",
+    "pose_function": "kin.states.TipDoor"
+   },
+   "translation": [
+    -1.701,
+    -0.11099999999999999,
+    0.15000000000000036
+   ]
+  },
+  {
+   "name": "Wheel_R",
+   "translation": [
+    -0.16999999999999993,
+    -0.10699999999999998,
+    0.01499999999999968
+   ],
+   "extras": {
+    "ocs_part": "Wheel_R",
+    "ocs_axis": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "ocs_max_deg": 360,
+    "pose_function": "kin.states.Wheel"
+   }
+  },
+  {
+   "name": "BraceBody_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "pose_function": "kin.states.BraceBody"
+   },
+   "translation": [
+    0.653,
+    -0.037000000000000144,
+    0.31700000000000017
+   ]
+  },
+  {
+   "name": "Extension_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "pose_function": "kin.states.Extension"
+   },
+   "translation": [
+    0.653,
+    -0.037000000000000144,
+    0.31700000000000017
+   ]
+  },
+  {
+   "name": "Carriage_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "pose_function": "kin.states.Carriage"
+   },
+   "translation": [
+    1.677,
+    -0.897,
+    0.22599999999999998
+   ]
+  },
+  {
+   "name": "Shoe_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "pose_function": "kin.states.Shoe"
+   },
+   "translation": [
+    1.677,
+    -0.897,
+    0.22599999999999998
+   ]
+  },
+  {
+   "name": "DoorJack_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "pose_function": "kin.states.DoorJack"
+   },
+   "translation": [
+    0.263,
+    0.08199999999999985,
+    -0.38900000000000023
+   ]
+  },
+  {
+   "name": "JackRod_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "pose_function": "kin.states.JackRod"
+   },
+   "translation": [
+    0.274,
+    -0.771,
+    -0.3849999999999998
+   ]
+  },
+  {
+   "name": "TipDoor_R",
+   "extras": {
+    "driven_by": "LandingGear_Main_R",
+    "pose_function": "kin.states.TipDoor"
+   },
+   "translation": [
+    1.701,
+    -0.11099999999999999,
+    0.15000000000000036
+   ]
+  },
+  {
+   "name": "MainLinks",
+   "skin": 0,
+   "mesh": 22
+  }
+ ],
+ "source": "339457e57d4fc305eb8f459fb234a431baedd326431bece6a1b42e51538465ba"
+}

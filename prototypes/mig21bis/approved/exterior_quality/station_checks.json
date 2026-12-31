@@ -1,0 +1,1196 @@
+{
+  "schema": "ocs.stations.v1",
+  "expected_checks": 63,
+  "stations": [
+    {
+      "name": "L_aileron_extension",
+      "reference": "M03 M04 M14",
+      "low_mm": [
+        -3580,
+        -150,
+        2280
+      ],
+      "high_mm": [
+        -3350,
+        -55,
+        2520
+      ],
+      "axis": 2,
+      "nodes": [
+        "Aileron_L"
+      ],
+      "min_solid_mm": 65
+    },
+    {
+      "name": "L_underside_stem",
+      "reference": "M02 M04 M07 M11 C08 C10 C12 C13",
+      "low_mm": [
+        -3480,
+        -296,
+        1120
+      ],
+      "high_mm": [
+        -2920,
+        -160,
+        1820
+      ],
+      "axis": 1,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "min_solid_mm": 48
+    },
+    {
+      "name": "L_underside_crossbar",
+      "reference": "M02 M04 M07 M11 C08 C10 C12 C13",
+      "low_mm": [
+        -3480,
+        -306,
+        1120
+      ],
+      "high_mm": [
+        -2920,
+        -178,
+        1820
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "min_solid_mm": 88
+    },
+    {
+      "name": "L_fence",
+      "reference": "M01 M04 M07 M08 M11 M14 C12",
+      "low_mm": [
+        -3110,
+        -24,
+        420
+      ],
+      "high_mm": [
+        -2700,
+        97,
+        1710
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "min_solid_mm": 240
+    },
+    {
+      "name": "L_former_fence",
+      "reference": "M01 M07 M08 M11 C12",
+      "low_mm": [
+        -2125,
+        52,
+        -492
+      ],
+      "high_mm": [
+        -2020,
+        126,
+        540
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "L_former_dome",
+      "reference": "M03 M04 M11 C12",
+      "low_mm": [
+        -3575,
+        -69,
+        1725
+      ],
+      "high_mm": [
+        -3520,
+        -53,
+        1826
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "L_tail_extension",
+      "reference": "M02 M04 M15 M17",
+      "low_mm": [
+        -1841,
+        90,
+        6575
+      ],
+      "high_mm": [
+        -1814,
+        110,
+        6680
+      ],
+      "axis": 2,
+      "nodes": [
+        "Stabilator_L"
+      ],
+      "min_solid_mm": 76
+    },
+    {
+      "name": "L_control_1350",
+      "reference": "M14 M01",
+      "low_mm": [
+        -1350.25,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        -1349.75,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Flap_L"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "L_control_1750",
+      "reference": "M14 M01",
+      "low_mm": [
+        -1750.25,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        -1749.75,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Flap_L"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "L_control_2100",
+      "reference": "M14 M01",
+      "low_mm": [
+        -2100.25,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        -2099.75,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_L"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "L_control_2510",
+      "reference": "M14 M01",
+      "low_mm": [
+        -2510.25,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        -2509.75,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_L"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "L_control_2700",
+      "reference": "M14 M01",
+      "low_mm": [
+        -2700.25,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        -2699.75,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_L"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "L_control_3320",
+      "reference": "M14 M01",
+      "low_mm": [
+        -3320.25,
+        -145,
+        1379.3
+      ],
+      "high_mm": [
+        -3319.75,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_L"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "L_control_3560",
+      "reference": "M14 M01",
+      "low_mm": [
+        -3560.25,
+        -145,
+        1748.9
+      ],
+      "high_mm": [
+        -3559.75,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_L"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "R_aileron_extension",
+      "reference": "M03 M04 M14",
+      "low_mm": [
+        3350,
+        -150,
+        2280
+      ],
+      "high_mm": [
+        3580,
+        -55,
+        2520
+      ],
+      "axis": 2,
+      "nodes": [
+        "Aileron_R"
+      ],
+      "min_solid_mm": 65
+    },
+    {
+      "name": "R_underside_stem",
+      "reference": "M02 M04 M07 M11 C08 C10 C12 C13",
+      "low_mm": [
+        2920,
+        -296,
+        1120
+      ],
+      "high_mm": [
+        3480,
+        -160,
+        1820
+      ],
+      "axis": 1,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "min_solid_mm": 48
+    },
+    {
+      "name": "R_underside_crossbar",
+      "reference": "M02 M04 M07 M11 C08 C10 C12 C13",
+      "low_mm": [
+        2920,
+        -306,
+        1120
+      ],
+      "high_mm": [
+        3480,
+        -178,
+        1820
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "min_solid_mm": 88
+    },
+    {
+      "name": "R_fence",
+      "reference": "M01 M04 M07 M08 M11 M14 C12",
+      "low_mm": [
+        2700,
+        -24,
+        420
+      ],
+      "high_mm": [
+        3110,
+        97,
+        1710
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "min_solid_mm": 240
+    },
+    {
+      "name": "R_former_fence",
+      "reference": "M01 M07 M08 M11 C12",
+      "low_mm": [
+        2020,
+        52,
+        -492
+      ],
+      "high_mm": [
+        2125,
+        126,
+        540
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "R_former_dome",
+      "reference": "M03 M04 M11 C12",
+      "low_mm": [
+        3520,
+        -69,
+        1725
+      ],
+      "high_mm": [
+        3575,
+        -53,
+        1826
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "R_tail_extension",
+      "reference": "M02 M04 M15 M17",
+      "low_mm": [
+        1814,
+        90,
+        6575
+      ],
+      "high_mm": [
+        1841,
+        110,
+        6680
+      ],
+      "axis": 2,
+      "nodes": [
+        "Stabilator_R"
+      ],
+      "min_solid_mm": 76
+    },
+    {
+      "name": "R_control_1350",
+      "reference": "M14 M01",
+      "low_mm": [
+        1349.75,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        1350.25,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Flap_R"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "R_control_1750",
+      "reference": "M14 M01",
+      "low_mm": [
+        1749.75,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        1750.25,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Flap_R"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "R_control_2100",
+      "reference": "M14 M01",
+      "low_mm": [
+        2099.75,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        2100.25,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_R"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "R_control_2510",
+      "reference": "M14 M01",
+      "low_mm": [
+        2509.75,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        2510.25,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_R"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "R_control_2700",
+      "reference": "M14 M01",
+      "low_mm": [
+        2699.75,
+        -145,
+        1080
+      ],
+      "high_mm": [
+        2700.25,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_R"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "R_control_3320",
+      "reference": "M14 M01",
+      "low_mm": [
+        3319.75,
+        -145,
+        1379.3
+      ],
+      "high_mm": [
+        3320.25,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_R"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "R_control_3560",
+      "reference": "M14 M01",
+      "low_mm": [
+        3559.75,
+        -145,
+        1748.9
+      ],
+      "high_mm": [
+        3560.25,
+        53,
+        2185
+      ],
+      "axis": 2,
+      "nodes": [
+        "Shell_fixed",
+        "Aileron_R"
+      ],
+      "max_clear_mm": 9
+    },
+    {
+      "name": "SpeedBrake_L_perforations",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "node": "SpeedBrake_L",
+      "anchor_mm": [
+        -432,
+        -421,
+        -2321
+      ],
+      "radius_mm": 9,
+      "through_holes": 6
+    },
+    {
+      "name": "SpeedBrake_L_01_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_L"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -308,
+        -538,
+        -1897
+      ],
+      "high_mm": [
+        -294,
+        -512,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_L_01_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -308,
+        -538,
+        -1897
+      ],
+      "high_mm": [
+        -294,
+        -512,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_L_02_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_L"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -364,
+        -502,
+        -1897
+      ],
+      "high_mm": [
+        -350,
+        -476,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_L_02_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -364,
+        -502,
+        -1897
+      ],
+      "high_mm": [
+        -350,
+        -476,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_L_03_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_L"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -417,
+        -460,
+        -1897
+      ],
+      "high_mm": [
+        -403,
+        -434,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_L_03_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -417,
+        -460,
+        -1897
+      ],
+      "high_mm": [
+        -403,
+        -434,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_L_04_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_L"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -464,
+        -413,
+        -1897
+      ],
+      "high_mm": [
+        -450,
+        -387,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_L_04_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -464,
+        -413,
+        -1897
+      ],
+      "high_mm": [
+        -450,
+        -387,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_L_05_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_L"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -506,
+        -361,
+        -1897
+      ],
+      "high_mm": [
+        -492,
+        -335,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_L_05_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -506,
+        -361,
+        -1897
+      ],
+      "high_mm": [
+        -492,
+        -335,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_L_06_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_L"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -543,
+        -305,
+        -1897
+      ],
+      "high_mm": [
+        -529,
+        -279,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_L_06_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -543,
+        -305,
+        -1897
+      ],
+      "high_mm": [
+        -529,
+        -279,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_R_perforations",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "node": "SpeedBrake_R",
+      "anchor_mm": [
+        432,
+        -421,
+        -2321
+      ],
+      "radius_mm": 9,
+      "through_holes": 6
+    },
+    {
+      "name": "SpeedBrake_R_01_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_R"
+      ],
+      "axis": 2,
+      "low_mm": [
+        294,
+        -538,
+        -1897
+      ],
+      "high_mm": [
+        308,
+        -512,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_R_01_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        294,
+        -538,
+        -1897
+      ],
+      "high_mm": [
+        308,
+        -512,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_R_02_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_R"
+      ],
+      "axis": 2,
+      "low_mm": [
+        350,
+        -502,
+        -1897
+      ],
+      "high_mm": [
+        364,
+        -476,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_R_02_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        350,
+        -502,
+        -1897
+      ],
+      "high_mm": [
+        364,
+        -476,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_R_03_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_R"
+      ],
+      "axis": 2,
+      "low_mm": [
+        403,
+        -460,
+        -1897
+      ],
+      "high_mm": [
+        417,
+        -434,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_R_03_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        403,
+        -460,
+        -1897
+      ],
+      "high_mm": [
+        417,
+        -434,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_R_04_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_R"
+      ],
+      "axis": 2,
+      "low_mm": [
+        450,
+        -413,
+        -1897
+      ],
+      "high_mm": [
+        464,
+        -387,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_R_04_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        450,
+        -413,
+        -1897
+      ],
+      "high_mm": [
+        464,
+        -387,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_R_05_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_R"
+      ],
+      "axis": 2,
+      "low_mm": [
+        492,
+        -361,
+        -1897
+      ],
+      "high_mm": [
+        506,
+        -335,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_R_05_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        492,
+        -361,
+        -1897
+      ],
+      "high_mm": [
+        506,
+        -335,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_R_06_bore",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "SpeedBrake_R"
+      ],
+      "axis": 2,
+      "low_mm": [
+        529,
+        -305,
+        -1897
+      ],
+      "high_mm": [
+        543,
+        -279,
+        -1883
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_R_06_seat",
+      "reference": "Pass 10 forward brake controls | six openings each, port and starboard",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        529,
+        -305,
+        -1897
+      ],
+      "high_mm": [
+        543,
+        -279,
+        -1883
+      ],
+      "min_solid_mm": 10.5
+    },
+    {
+      "name": "SpeedBrake_Aft_perforations",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "node": "SpeedBrake_Aft",
+      "anchor_mm": [
+        0,
+        -596,
+        1221
+      ],
+      "radius_mm": 9,
+      "through_holes": 4
+    },
+    {
+      "name": "SpeedBrake_Aft_01_bore",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "SpeedBrake_Aft"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -129,
+        -596,
+        1529
+      ],
+      "high_mm": [
+        -93,
+        -570,
+        1565
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_Aft_01_seat",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -129,
+        -596,
+        1529
+      ],
+      "high_mm": [
+        -93,
+        -570,
+        1565
+      ],
+      "min_solid_mm": 27.0
+    },
+    {
+      "name": "SpeedBrake_Aft_02_bore",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "SpeedBrake_Aft"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -129,
+        -596,
+        1712
+      ],
+      "high_mm": [
+        -93,
+        -570,
+        1748
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_Aft_02_seat",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        -129,
+        -596,
+        1712
+      ],
+      "high_mm": [
+        -93,
+        -570,
+        1748
+      ],
+      "min_solid_mm": 27.0
+    },
+    {
+      "name": "SpeedBrake_Aft_03_bore",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "SpeedBrake_Aft"
+      ],
+      "axis": 2,
+      "low_mm": [
+        93,
+        -596,
+        1529
+      ],
+      "high_mm": [
+        129,
+        -570,
+        1565
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_Aft_03_seat",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        93,
+        -596,
+        1529
+      ],
+      "high_mm": [
+        129,
+        -570,
+        1565
+      ],
+      "min_solid_mm": 27.0
+    },
+    {
+      "name": "SpeedBrake_Aft_04_bore",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "SpeedBrake_Aft"
+      ],
+      "axis": 2,
+      "low_mm": [
+        93,
+        -596,
+        1712
+      ],
+      "high_mm": [
+        129,
+        -570,
+        1748
+      ],
+      "max_solid_mm": 0
+    },
+    {
+      "name": "SpeedBrake_Aft_04_seat",
+      "reference": "M03 M06 M11 M20 C10 C15 C16 | inferred pair on each side, not a measured blueprint",
+      "nodes": [
+        "Shell_fixed"
+      ],
+      "axis": 2,
+      "low_mm": [
+        93,
+        -596,
+        1712
+      ],
+      "high_mm": [
+        129,
+        -570,
+        1748
+      ],
+      "min_solid_mm": 27.0
+    }
+  ]
+}

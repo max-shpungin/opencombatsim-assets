@@ -1,0 +1,3310 @@
+{
+  "schema": "ocs.routes.v1",
+  "groups": [
+    {
+      "mesh": "Shell_fixed",
+      "material": 0,
+      "landmarks_mm": {
+        "left_aft_tube": [
+          -1526.007,
+          -42.413,
+          405.0,
+          0.03
+        ],
+        "left_aft_tube_outlet": [
+          -1544.0,
+          14.257,
+          391.48,
+          0.03
+        ],
+        "left_aft_tube_union": [
+          -676.96,
+          -50.679,
+          397.68,
+          0.03
+        ],
+        "left_bridge": [
+          -416.809,
+          -359.867,
+          380.958,
+          0.03
+        ],
+        "left_bridge_outlet": [
+          -309.581,
+          -379.366,
+          328.868,
+          0.03
+        ],
+        "left_duct": [
+          -347.54,
+          -321.15,
+          -353.1,
+          2
+        ],
+        "left_feed": [
+          -450.58,
+          -79.665,
+          365.2,
+          0.03
+        ],
+        "left_feed_outlet": [
+          -453.818,
+          -109.374,
+          360.56,
+          0.03
+        ],
+        "left_feed_union": [
+          -450.508,
+          -80.079,
+          360.56,
+          0.03
+        ],
+        "left_forward_tube": [
+          -1381.007,
+          -42.413,
+          -117.0,
+          0.03
+        ],
+        "left_forward_tube_outlet": [
+          -1399.0,
+          27.975,
+          -130.52,
+          0.03
+        ],
+        "left_forward_tube_union": [
+          -676.96,
+          -50.679,
+          -124.32,
+          0.03
+        ],
+        "left_inner_keeper_0": [
+          -515.697,
+          -103.887,
+          -274.0,
+          0.03
+        ],
+        "left_inner_keeper_1": [
+          -515.697,
+          -103.887,
+          164.0,
+          0.03
+        ],
+        "left_jack_lead": [
+          -528.257,
+          -176.665,
+          -358.633,
+          0.03
+        ],
+        "left_jack_lead_outlet": [
+          -477.549,
+          -259.363,
+          -349.029,
+          0.03
+        ],
+        "left_jack_lead_union": [
+          -528.24,
+          -163.544,
+          -433.0,
+          0.03
+        ],
+        "left_jack_line": [
+          -409.642,
+          -455.383,
+          -348.822,
+          0.03
+        ],
+        "left_jack_line_outlet": [
+          -400.34,
+          -466.794,
+          -339.227,
+          0.03
+        ],
+        "left_jack_line_union": [
+          -466.324,
+          -286.097,
+          -348.35,
+          0.03
+        ],
+        "left_regulator": [
+          -338.242,
+          -314.253,
+          355.803,
+          0.03
+        ],
+        "left_regulator_outlet": [
+          -293.653,
+          -350.7,
+          355.48,
+          0.03
+        ],
+        "left_regulator_union": [
+          -369.796,
+          -251.982,
+          365.64,
+          0.03
+        ],
+        "left_riser_0": [
+          -254.486,
+          -337.558,
+          404.5,
+          0.03
+        ],
+        "left_riser_0_outlet": [
+          -214.416,
+          -370.054,
+          477.584,
+          0.03
+        ],
+        "left_riser_0_union": [
+          -424.857,
+          -75.553,
+          399.3,
+          0.03
+        ],
+        "left_riser_1": [
+          -289.884,
+          -322.308,
+          430.0,
+          0.03
+        ],
+        "left_riser_1_outlet": [
+          -250.642,
+          -358.984,
+          477.587,
+          0.03
+        ],
+        "left_riser_1_union": [
+          -434.705,
+          -77.29,
+          424.4,
+          0.03
+        ],
+        "left_riser_2": [
+          -325.91,
+          -304.93,
+          456.4,
+          0.03
+        ],
+        "left_riser_2_outlet": [
+          -289.403,
+          -342.895,
+          477.589,
+          0.03
+        ],
+        "left_riser_2_union": [
+          -446.522,
+          -79.372,
+          451.92,
+          0.03
+        ],
+        "left_roof_inner": [
+          -517.21,
+          -106.857,
+          -418.0,
+          0.03
+        ],
+        "left_roof_inner_outlet": [
+          -519.791,
+          -90.265,
+          200.76,
+          0.03
+        ],
+        "left_roof_inner_union": [
+          -509.577,
+          -124.087,
+          -433.0,
+          0.03
+        ],
+        "left_roof_mid": [
+          -539.593,
+          -122.94,
+          -418.0,
+          0.03
+        ],
+        "left_roof_mid_outlet": [
+          -542.442,
+          -94.259,
+          225.92,
+          0.03
+        ],
+        "left_roof_mid_union": [
+          -533.307,
+          -126.21,
+          -433.0,
+          0.03
+        ],
+        "left_roof_outer": [
+          -562.444,
+          -127.749,
+          236.891,
+          0.03
+        ],
+        "left_roof_outer_outlet": [
+          -565.093,
+          -98.253,
+          246.3,
+          0.03
+        ],
+        "left_roof_outer_union": [
+          -555.148,
+          -131.607,
+          -433.0,
+          0.03
+        ],
+        "left_supply_0": [
+          -410.226,
+          -145.714,
+          287.583,
+          0.03
+        ],
+        "left_supply_0_outlet": [
+          -285.588,
+          -341.221,
+          283.869,
+          0.03
+        ],
+        "left_supply_0_union": [
+          -441.818,
+          -77.531,
+          79.306,
+          0.03
+        ],
+        "left_supply_1": [
+          -399.604,
+          -85.355,
+          237.554,
+          0.03
+        ],
+        "left_supply_1_outlet": [
+          -294.154,
+          -353.106,
+          304.339,
+          0.03
+        ],
+        "left_supply_1_union": [
+          -409.146,
+          -72.786,
+          224.086,
+          0.03
+        ],
+        "left_supply_2": [
+          -420.255,
+          -222.029,
+          322.5,
+          0.03
+        ],
+        "left_supply_2_outlet": [
+          -302.797,
+          -365.098,
+          324.733,
+          0.03
+        ],
+        "left_supply_2_union": [
+          -439.27,
+          -86.221,
+          316.705,
+          0.03
+        ],
+        "left_tail-1": [
+          -531.518,
+          -138.616,
+          308.3,
+          0.03
+        ],
+        "left_tail-1_outlet": [
+          -529.641,
+          -119.916,
+          474.58,
+          0.03
+        ],
+        "left_tail-1_union": [
+          -526.361,
+          -150.907,
+          302.452,
+          0.03
+        ],
+        "left_tail1": [
+          -510.351,
+          -241.705,
+          317.928,
+          0.03
+        ],
+        "left_tail1_outlet": [
+          -506.025,
+          -253.85,
+          474.58,
+          0.03
+        ],
+        "left_tail1_union": [
+          -513.264,
+          -225.181,
+          302.452,
+          0.03
+        ],
+        "left_vessel": [
+          -519.42,
+          -188.26,
+          464.0,
+          0.03
+        ],
+        "left_wrap": [
+          -254.375,
+          -452.714,
+          376.768,
+          0.03
+        ],
+        "left_wrap_union": [
+          -320.996,
+          -416.725,
+          475.592,
+          0.03
+        ],
+        "right_aft_tube": [
+          1529.956,
+          -20.758,
+          405.0,
+          0.03
+        ],
+        "right_aft_tube_outlet": [
+          1544.0,
+          14.257,
+          391.48,
+          0.03
+        ],
+        "right_aft_tube_union": [
+          693.4,
+          -50.679,
+          397.68,
+          0.03
+        ],
+        "right_bridge": [
+          440.308,
+          -277.844,
+          382.328,
+          0.03
+        ],
+        "right_bridge_outlet": [
+          330.41,
+          -406.205,
+          345.854,
+          0.03
+        ],
+        "right_duct": [
+          347.54,
+          -321.15,
+          -353.1,
+          2
+        ],
+        "right_feed": [
+          450.58,
+          -79.665,
+          365.2,
+          0.03
+        ],
+        "right_feed_outlet": [
+          461.256,
+          -128.391,
+          360.56,
+          0.03
+        ],
+        "right_feed_union": [
+          453.533,
+          -62.924,
+          360.56,
+          0.03
+        ],
+        "right_forward_tube": [
+          1384.956,
+          -20.758,
+          -117.0,
+          0.03
+        ],
+        "right_forward_tube_outlet": [
+          1399.0,
+          27.975,
+          -130.52,
+          0.03
+        ],
+        "right_forward_tube_union": [
+          693.4,
+          -50.679,
+          -124.32,
+          0.03
+        ],
+        "right_inner_keeper_0": [
+          515.697,
+          -103.887,
+          -274.0,
+          0.03
+        ],
+        "right_inner_keeper_1": [
+          515.697,
+          -103.887,
+          164.0,
+          0.03
+        ],
+        "right_jack_lead": [
+          528.235,
+          -153.979,
+          -418.0,
+          0.03
+        ],
+        "right_jack_lead_outlet": [
+          483.516,
+          -283.026,
+          -357.985,
+          0.03
+        ],
+        "right_jack_lead_union": [
+          536.88,
+          -163.544,
+          -433.0,
+          0.03
+        ],
+        "right_jack_line": [
+          460.411,
+          -307.571,
+          -353.55,
+          0.03
+        ],
+        "right_jack_line_outlet": [
+          403.758,
+          -455.999,
+          -359.78,
+          0.03
+        ],
+        "right_jack_line_union": [
+          469.972,
+          -295.531,
+          -363.158,
+          0.03
+        ],
+        "right_regulator": [
+          349.899,
+          -294.757,
+          369.263,
+          0.03
+        ],
+        "right_regulator_outlet": [
+          303.095,
+          -320.325,
+          355.48,
+          0.03
+        ],
+        "right_regulator_union": [
+          374.122,
+          -283.983,
+          365.64,
+          0.03
+        ],
+        "right_riser_0": [
+          254.486,
+          -337.558,
+          404.5,
+          0.03
+        ],
+        "right_riser_0_outlet": [
+          226.114,
+          -370.047,
+          494.005,
+          0.03
+        ],
+        "right_riser_0_union": [
+          430.066,
+          -57.885,
+          399.3,
+          0.03
+        ],
+        "right_riser_1": [
+          289.884,
+          -322.308,
+          430.0,
+          0.03
+        ],
+        "right_riser_1_outlet": [
+          263.238,
+          -358.971,
+          494.01,
+          0.03
+        ],
+        "right_riser_1_union": [
+          439.905,
+          -59.619,
+          424.4,
+          0.03
+        ],
+        "right_riser_2": [
+          325.91,
+          -304.93,
+          456.4,
+          0.03
+        ],
+        "right_riser_2_outlet": [
+          299.476,
+          -342.873,
+          494.014,
+          0.03
+        ],
+        "right_riser_2_union": [
+          451.711,
+          -61.699,
+          451.92,
+          0.03
+        ],
+        "right_roof_inner": [
+          516.67,
+          -104.289,
+          219.176,
+          0.03
+        ],
+        "right_roof_inner_outlet": [
+          522.104,
+          -77.147,
+          200.76,
+          0.03
+        ],
+        "right_roof_inner_union": [
+          521.817,
+          -124.087,
+          -433.0,
+          0.03
+        ],
+        "right_roof_mid": [
+          539.517,
+          -107.821,
+          241.086,
+          0.03
+        ],
+        "right_roof_mid_outlet": [
+          544.755,
+          -81.141,
+          225.92,
+          0.03
+        ],
+        "right_roof_mid_union": [
+          543.387,
+          -126.21,
+          -433.0,
+          0.03
+        ],
+        "right_roof_outer": [
+          562.02,
+          -112.161,
+          263.903,
+          0.03
+        ],
+        "right_roof_outer_outlet": [
+          567.406,
+          -85.135,
+          246.3,
+          0.03
+        ],
+        "right_roof_outer_union": [
+          566.848,
+          -131.607,
+          -433.0,
+          0.03
+        ],
+        "right_supply_0": [
+          422.305,
+          -118.944,
+          263.612,
+          0.03
+        ],
+        "right_supply_0_outlet": [
+          297.032,
+          -315.333,
+          283.869,
+          0.03
+        ],
+        "right_supply_0_union": [
+          444.843,
+          -60.376,
+          79.306,
+          0.03
+        ],
+        "right_supply_1": [
+          399.604,
+          -85.355,
+          237.554,
+          0.03
+        ],
+        "right_supply_1_outlet": [
+          302.499,
+          -322.919,
+          304.339,
+          0.03
+        ],
+        "right_supply_1_union": [
+          412.171,
+          -55.631,
+          224.086,
+          0.03
+        ],
+        "right_supply_2": [
+          420.255,
+          -222.029,
+          322.5,
+          0.03
+        ],
+        "right_supply_2_outlet": [
+          307.888,
+          -330.397,
+          324.733,
+          0.03
+        ],
+        "right_supply_2_union": [
+          443.511,
+          -62.172,
+          316.705,
+          0.03
+        ],
+        "right_wrap": [
+          254.86,
+          -409.756,
+          337.998,
+          0.03
+        ],
+        "right_wrap_union": [
+          337.191,
+          -416.706,
+          494.017,
+          0.03
+        ]
+      },
+      "separate": [
+        [
+          "left_jack_lead",
+          "left_jack_line"
+        ],
+        [
+          "left_jack_lead",
+          "left_roof_outer"
+        ],
+        [
+          "left_jack_lead",
+          "left_roof_mid"
+        ],
+        [
+          "left_jack_lead",
+          "left_roof_inner"
+        ],
+        [
+          "left_jack_lead",
+          "left_supply_0"
+        ],
+        [
+          "left_jack_lead",
+          "left_supply_1"
+        ],
+        [
+          "left_jack_lead",
+          "left_supply_2"
+        ],
+        [
+          "left_jack_lead",
+          "left_feed"
+        ],
+        [
+          "left_jack_lead",
+          "left_regulator"
+        ],
+        [
+          "left_jack_lead",
+          "left_riser_0"
+        ],
+        [
+          "left_jack_lead",
+          "left_riser_1"
+        ],
+        [
+          "left_jack_lead",
+          "left_riser_2"
+        ],
+        [
+          "left_jack_lead",
+          "left_bridge"
+        ],
+        [
+          "left_jack_lead",
+          "left_wrap"
+        ],
+        [
+          "left_jack_lead",
+          "left_tail-1"
+        ],
+        [
+          "left_jack_lead",
+          "left_tail1"
+        ],
+        [
+          "left_jack_lead",
+          "left_forward_tube"
+        ],
+        [
+          "left_jack_lead",
+          "left_aft_tube"
+        ],
+        [
+          "left_jack_line",
+          "left_roof_outer"
+        ],
+        [
+          "left_jack_line",
+          "left_roof_mid"
+        ],
+        [
+          "left_jack_line",
+          "left_roof_inner"
+        ],
+        [
+          "left_jack_line",
+          "left_supply_0"
+        ],
+        [
+          "left_jack_line",
+          "left_supply_1"
+        ],
+        [
+          "left_jack_line",
+          "left_supply_2"
+        ],
+        [
+          "left_jack_line",
+          "left_feed"
+        ],
+        [
+          "left_jack_line",
+          "left_regulator"
+        ],
+        [
+          "left_jack_line",
+          "left_riser_0"
+        ],
+        [
+          "left_jack_line",
+          "left_riser_1"
+        ],
+        [
+          "left_jack_line",
+          "left_riser_2"
+        ],
+        [
+          "left_jack_line",
+          "left_bridge"
+        ],
+        [
+          "left_jack_line",
+          "left_wrap"
+        ],
+        [
+          "left_jack_line",
+          "left_tail-1"
+        ],
+        [
+          "left_jack_line",
+          "left_tail1"
+        ],
+        [
+          "left_jack_line",
+          "left_forward_tube"
+        ],
+        [
+          "left_jack_line",
+          "left_aft_tube"
+        ],
+        [
+          "left_roof_outer",
+          "left_roof_mid"
+        ],
+        [
+          "left_roof_outer",
+          "left_roof_inner"
+        ],
+        [
+          "left_roof_outer",
+          "left_supply_0"
+        ],
+        [
+          "left_roof_outer",
+          "left_supply_1"
+        ],
+        [
+          "left_roof_outer",
+          "left_supply_2"
+        ],
+        [
+          "left_roof_outer",
+          "left_feed"
+        ],
+        [
+          "left_roof_outer",
+          "left_regulator"
+        ],
+        [
+          "left_roof_outer",
+          "left_riser_0"
+        ],
+        [
+          "left_roof_outer",
+          "left_riser_1"
+        ],
+        [
+          "left_roof_outer",
+          "left_riser_2"
+        ],
+        [
+          "left_roof_outer",
+          "left_bridge"
+        ],
+        [
+          "left_roof_outer",
+          "left_wrap"
+        ],
+        [
+          "left_roof_outer",
+          "left_tail-1"
+        ],
+        [
+          "left_roof_outer",
+          "left_tail1"
+        ],
+        [
+          "left_roof_outer",
+          "left_forward_tube"
+        ],
+        [
+          "left_roof_outer",
+          "left_aft_tube"
+        ],
+        [
+          "left_roof_mid",
+          "left_roof_inner"
+        ],
+        [
+          "left_roof_mid",
+          "left_supply_0"
+        ],
+        [
+          "left_roof_mid",
+          "left_supply_1"
+        ],
+        [
+          "left_roof_mid",
+          "left_supply_2"
+        ],
+        [
+          "left_roof_mid",
+          "left_feed"
+        ],
+        [
+          "left_roof_mid",
+          "left_regulator"
+        ],
+        [
+          "left_roof_mid",
+          "left_riser_0"
+        ],
+        [
+          "left_roof_mid",
+          "left_riser_1"
+        ],
+        [
+          "left_roof_mid",
+          "left_riser_2"
+        ],
+        [
+          "left_roof_mid",
+          "left_bridge"
+        ],
+        [
+          "left_roof_mid",
+          "left_wrap"
+        ],
+        [
+          "left_roof_mid",
+          "left_tail-1"
+        ],
+        [
+          "left_roof_mid",
+          "left_tail1"
+        ],
+        [
+          "left_roof_mid",
+          "left_forward_tube"
+        ],
+        [
+          "left_roof_mid",
+          "left_aft_tube"
+        ],
+        [
+          "left_roof_inner",
+          "left_supply_0"
+        ],
+        [
+          "left_roof_inner",
+          "left_supply_1"
+        ],
+        [
+          "left_roof_inner",
+          "left_supply_2"
+        ],
+        [
+          "left_roof_inner",
+          "left_feed"
+        ],
+        [
+          "left_roof_inner",
+          "left_regulator"
+        ],
+        [
+          "left_roof_inner",
+          "left_riser_0"
+        ],
+        [
+          "left_roof_inner",
+          "left_riser_1"
+        ],
+        [
+          "left_roof_inner",
+          "left_riser_2"
+        ],
+        [
+          "left_roof_inner",
+          "left_bridge"
+        ],
+        [
+          "left_roof_inner",
+          "left_wrap"
+        ],
+        [
+          "left_roof_inner",
+          "left_tail-1"
+        ],
+        [
+          "left_roof_inner",
+          "left_tail1"
+        ],
+        [
+          "left_roof_inner",
+          "left_forward_tube"
+        ],
+        [
+          "left_roof_inner",
+          "left_aft_tube"
+        ],
+        [
+          "left_supply_0",
+          "left_supply_1"
+        ],
+        [
+          "left_supply_0",
+          "left_supply_2"
+        ],
+        [
+          "left_supply_0",
+          "left_feed"
+        ],
+        [
+          "left_supply_0",
+          "left_regulator"
+        ],
+        [
+          "left_supply_0",
+          "left_riser_0"
+        ],
+        [
+          "left_supply_0",
+          "left_riser_1"
+        ],
+        [
+          "left_supply_0",
+          "left_riser_2"
+        ],
+        [
+          "left_supply_0",
+          "left_bridge"
+        ],
+        [
+          "left_supply_0",
+          "left_wrap"
+        ],
+        [
+          "left_supply_0",
+          "left_tail-1"
+        ],
+        [
+          "left_supply_0",
+          "left_tail1"
+        ],
+        [
+          "left_supply_0",
+          "left_forward_tube"
+        ],
+        [
+          "left_supply_0",
+          "left_aft_tube"
+        ],
+        [
+          "left_supply_1",
+          "left_supply_2"
+        ],
+        [
+          "left_supply_1",
+          "left_feed"
+        ],
+        [
+          "left_supply_1",
+          "left_regulator"
+        ],
+        [
+          "left_supply_1",
+          "left_riser_0"
+        ],
+        [
+          "left_supply_1",
+          "left_riser_1"
+        ],
+        [
+          "left_supply_1",
+          "left_riser_2"
+        ],
+        [
+          "left_supply_1",
+          "left_bridge"
+        ],
+        [
+          "left_supply_1",
+          "left_wrap"
+        ],
+        [
+          "left_supply_1",
+          "left_tail-1"
+        ],
+        [
+          "left_supply_1",
+          "left_tail1"
+        ],
+        [
+          "left_supply_1",
+          "left_forward_tube"
+        ],
+        [
+          "left_supply_1",
+          "left_aft_tube"
+        ],
+        [
+          "left_supply_2",
+          "left_feed"
+        ],
+        [
+          "left_supply_2",
+          "left_regulator"
+        ],
+        [
+          "left_supply_2",
+          "left_riser_0"
+        ],
+        [
+          "left_supply_2",
+          "left_riser_1"
+        ],
+        [
+          "left_supply_2",
+          "left_riser_2"
+        ],
+        [
+          "left_supply_2",
+          "left_bridge"
+        ],
+        [
+          "left_supply_2",
+          "left_wrap"
+        ],
+        [
+          "left_supply_2",
+          "left_tail-1"
+        ],
+        [
+          "left_supply_2",
+          "left_tail1"
+        ],
+        [
+          "left_supply_2",
+          "left_forward_tube"
+        ],
+        [
+          "left_supply_2",
+          "left_aft_tube"
+        ],
+        [
+          "left_feed",
+          "left_regulator"
+        ],
+        [
+          "left_feed",
+          "left_riser_0"
+        ],
+        [
+          "left_feed",
+          "left_riser_1"
+        ],
+        [
+          "left_feed",
+          "left_riser_2"
+        ],
+        [
+          "left_feed",
+          "left_bridge"
+        ],
+        [
+          "left_feed",
+          "left_wrap"
+        ],
+        [
+          "left_feed",
+          "left_tail-1"
+        ],
+        [
+          "left_feed",
+          "left_tail1"
+        ],
+        [
+          "left_feed",
+          "left_forward_tube"
+        ],
+        [
+          "left_feed",
+          "left_aft_tube"
+        ],
+        [
+          "left_regulator",
+          "left_riser_0"
+        ],
+        [
+          "left_regulator",
+          "left_riser_1"
+        ],
+        [
+          "left_regulator",
+          "left_riser_2"
+        ],
+        [
+          "left_regulator",
+          "left_bridge"
+        ],
+        [
+          "left_regulator",
+          "left_wrap"
+        ],
+        [
+          "left_regulator",
+          "left_tail-1"
+        ],
+        [
+          "left_regulator",
+          "left_tail1"
+        ],
+        [
+          "left_regulator",
+          "left_forward_tube"
+        ],
+        [
+          "left_regulator",
+          "left_aft_tube"
+        ],
+        [
+          "left_riser_0",
+          "left_riser_1"
+        ],
+        [
+          "left_riser_0",
+          "left_riser_2"
+        ],
+        [
+          "left_riser_0",
+          "left_bridge"
+        ],
+        [
+          "left_riser_0",
+          "left_wrap"
+        ],
+        [
+          "left_riser_0",
+          "left_tail-1"
+        ],
+        [
+          "left_riser_0",
+          "left_tail1"
+        ],
+        [
+          "left_riser_0",
+          "left_forward_tube"
+        ],
+        [
+          "left_riser_0",
+          "left_aft_tube"
+        ],
+        [
+          "left_riser_1",
+          "left_riser_2"
+        ],
+        [
+          "left_riser_1",
+          "left_bridge"
+        ],
+        [
+          "left_riser_1",
+          "left_wrap"
+        ],
+        [
+          "left_riser_1",
+          "left_tail-1"
+        ],
+        [
+          "left_riser_1",
+          "left_tail1"
+        ],
+        [
+          "left_riser_1",
+          "left_forward_tube"
+        ],
+        [
+          "left_riser_1",
+          "left_aft_tube"
+        ],
+        [
+          "left_riser_2",
+          "left_bridge"
+        ],
+        [
+          "left_riser_2",
+          "left_wrap"
+        ],
+        [
+          "left_riser_2",
+          "left_tail-1"
+        ],
+        [
+          "left_riser_2",
+          "left_tail1"
+        ],
+        [
+          "left_riser_2",
+          "left_forward_tube"
+        ],
+        [
+          "left_riser_2",
+          "left_aft_tube"
+        ],
+        [
+          "left_bridge",
+          "left_wrap"
+        ],
+        [
+          "left_bridge",
+          "left_tail-1"
+        ],
+        [
+          "left_bridge",
+          "left_tail1"
+        ],
+        [
+          "left_bridge",
+          "left_forward_tube"
+        ],
+        [
+          "left_bridge",
+          "left_aft_tube"
+        ],
+        [
+          "left_wrap",
+          "left_tail-1"
+        ],
+        [
+          "left_wrap",
+          "left_tail1"
+        ],
+        [
+          "left_wrap",
+          "left_forward_tube"
+        ],
+        [
+          "left_wrap",
+          "left_aft_tube"
+        ],
+        [
+          "left_tail-1",
+          "left_tail1"
+        ],
+        [
+          "left_tail-1",
+          "left_forward_tube"
+        ],
+        [
+          "left_tail-1",
+          "left_aft_tube"
+        ],
+        [
+          "left_tail1",
+          "left_forward_tube"
+        ],
+        [
+          "left_tail1",
+          "left_aft_tube"
+        ],
+        [
+          "left_forward_tube",
+          "left_aft_tube"
+        ],
+        [
+          "left_jack_lead",
+          "left_duct"
+        ],
+        [
+          "left_jack_line",
+          "left_duct"
+        ],
+        [
+          "left_roof_outer",
+          "left_duct"
+        ],
+        [
+          "left_roof_mid",
+          "left_duct"
+        ],
+        [
+          "left_roof_inner",
+          "left_duct"
+        ],
+        [
+          "left_supply_0",
+          "left_duct"
+        ],
+        [
+          "left_supply_1",
+          "left_duct"
+        ],
+        [
+          "left_supply_2",
+          "left_duct"
+        ],
+        [
+          "left_feed",
+          "left_duct"
+        ],
+        [
+          "left_regulator",
+          "left_duct"
+        ],
+        [
+          "left_riser_0",
+          "left_duct"
+        ],
+        [
+          "left_riser_1",
+          "left_duct"
+        ],
+        [
+          "left_riser_2",
+          "left_duct"
+        ],
+        [
+          "left_bridge",
+          "left_duct"
+        ],
+        [
+          "left_wrap",
+          "left_duct"
+        ],
+        [
+          "left_tail-1",
+          "left_duct"
+        ],
+        [
+          "left_tail1",
+          "left_duct"
+        ],
+        [
+          "left_jack_line_union",
+          "left_duct"
+        ],
+        [
+          "left_jack_line_outlet",
+          "left_duct"
+        ],
+        [
+          "left_jack_lead_union",
+          "left_duct"
+        ],
+        [
+          "left_jack_lead_outlet",
+          "left_duct"
+        ],
+        [
+          "left_inner_keeper_0",
+          "left_duct"
+        ],
+        [
+          "left_inner_keeper_1",
+          "left_duct"
+        ],
+        [
+          "left_jack_lead",
+          "left_vessel"
+        ],
+        [
+          "left_jack_line",
+          "left_vessel"
+        ],
+        [
+          "left_roof_outer",
+          "left_vessel"
+        ],
+        [
+          "left_roof_mid",
+          "left_vessel"
+        ],
+        [
+          "left_roof_inner",
+          "left_vessel"
+        ],
+        [
+          "left_supply_0",
+          "left_vessel"
+        ],
+        [
+          "left_supply_1",
+          "left_vessel"
+        ],
+        [
+          "left_supply_2",
+          "left_vessel"
+        ],
+        [
+          "left_feed",
+          "left_vessel"
+        ],
+        [
+          "left_regulator",
+          "left_vessel"
+        ],
+        [
+          "left_riser_0",
+          "left_vessel"
+        ],
+        [
+          "left_riser_1",
+          "left_vessel"
+        ],
+        [
+          "left_riser_2",
+          "left_vessel"
+        ],
+        [
+          "left_bridge",
+          "left_vessel"
+        ],
+        [
+          "left_wrap",
+          "left_vessel"
+        ],
+        [
+          "left_tail-1",
+          "left_vessel"
+        ],
+        [
+          "left_tail1",
+          "left_vessel"
+        ],
+        [
+          "right_jack_lead",
+          "right_jack_line"
+        ],
+        [
+          "right_jack_lead",
+          "right_roof_outer"
+        ],
+        [
+          "right_jack_lead",
+          "right_roof_mid"
+        ],
+        [
+          "right_jack_lead",
+          "right_roof_inner"
+        ],
+        [
+          "right_jack_lead",
+          "right_supply_0"
+        ],
+        [
+          "right_jack_lead",
+          "right_supply_1"
+        ],
+        [
+          "right_jack_lead",
+          "right_supply_2"
+        ],
+        [
+          "right_jack_lead",
+          "right_feed"
+        ],
+        [
+          "right_jack_lead",
+          "right_regulator"
+        ],
+        [
+          "right_jack_lead",
+          "right_riser_0"
+        ],
+        [
+          "right_jack_lead",
+          "right_riser_1"
+        ],
+        [
+          "right_jack_lead",
+          "right_riser_2"
+        ],
+        [
+          "right_jack_lead",
+          "right_bridge"
+        ],
+        [
+          "right_jack_lead",
+          "right_wrap"
+        ],
+        [
+          "right_jack_lead",
+          "right_forward_tube"
+        ],
+        [
+          "right_jack_lead",
+          "right_aft_tube"
+        ],
+        [
+          "right_jack_line",
+          "right_roof_outer"
+        ],
+        [
+          "right_jack_line",
+          "right_roof_mid"
+        ],
+        [
+          "right_jack_line",
+          "right_roof_inner"
+        ],
+        [
+          "right_jack_line",
+          "right_supply_0"
+        ],
+        [
+          "right_jack_line",
+          "right_supply_1"
+        ],
+        [
+          "right_jack_line",
+          "right_supply_2"
+        ],
+        [
+          "right_jack_line",
+          "right_feed"
+        ],
+        [
+          "right_jack_line",
+          "right_regulator"
+        ],
+        [
+          "right_jack_line",
+          "right_riser_0"
+        ],
+        [
+          "right_jack_line",
+          "right_riser_1"
+        ],
+        [
+          "right_jack_line",
+          "right_riser_2"
+        ],
+        [
+          "right_jack_line",
+          "right_bridge"
+        ],
+        [
+          "right_jack_line",
+          "right_wrap"
+        ],
+        [
+          "right_jack_line",
+          "right_forward_tube"
+        ],
+        [
+          "right_jack_line",
+          "right_aft_tube"
+        ],
+        [
+          "right_roof_outer",
+          "right_roof_mid"
+        ],
+        [
+          "right_roof_outer",
+          "right_roof_inner"
+        ],
+        [
+          "right_roof_outer",
+          "right_supply_0"
+        ],
+        [
+          "right_roof_outer",
+          "right_supply_1"
+        ],
+        [
+          "right_roof_outer",
+          "right_supply_2"
+        ],
+        [
+          "right_roof_outer",
+          "right_feed"
+        ],
+        [
+          "right_roof_outer",
+          "right_regulator"
+        ],
+        [
+          "right_roof_outer",
+          "right_riser_0"
+        ],
+        [
+          "right_roof_outer",
+          "right_riser_1"
+        ],
+        [
+          "right_roof_outer",
+          "right_riser_2"
+        ],
+        [
+          "right_roof_outer",
+          "right_bridge"
+        ],
+        [
+          "right_roof_outer",
+          "right_wrap"
+        ],
+        [
+          "right_roof_outer",
+          "right_forward_tube"
+        ],
+        [
+          "right_roof_outer",
+          "right_aft_tube"
+        ],
+        [
+          "right_roof_mid",
+          "right_roof_inner"
+        ],
+        [
+          "right_roof_mid",
+          "right_supply_0"
+        ],
+        [
+          "right_roof_mid",
+          "right_supply_1"
+        ],
+        [
+          "right_roof_mid",
+          "right_supply_2"
+        ],
+        [
+          "right_roof_mid",
+          "right_feed"
+        ],
+        [
+          "right_roof_mid",
+          "right_regulator"
+        ],
+        [
+          "right_roof_mid",
+          "right_riser_0"
+        ],
+        [
+          "right_roof_mid",
+          "right_riser_1"
+        ],
+        [
+          "right_roof_mid",
+          "right_riser_2"
+        ],
+        [
+          "right_roof_mid",
+          "right_bridge"
+        ],
+        [
+          "right_roof_mid",
+          "right_wrap"
+        ],
+        [
+          "right_roof_mid",
+          "right_forward_tube"
+        ],
+        [
+          "right_roof_mid",
+          "right_aft_tube"
+        ],
+        [
+          "right_roof_inner",
+          "right_supply_0"
+        ],
+        [
+          "right_roof_inner",
+          "right_supply_1"
+        ],
+        [
+          "right_roof_inner",
+          "right_supply_2"
+        ],
+        [
+          "right_roof_inner",
+          "right_feed"
+        ],
+        [
+          "right_roof_inner",
+          "right_regulator"
+        ],
+        [
+          "right_roof_inner",
+          "right_riser_0"
+        ],
+        [
+          "right_roof_inner",
+          "right_riser_1"
+        ],
+        [
+          "right_roof_inner",
+          "right_riser_2"
+        ],
+        [
+          "right_roof_inner",
+          "right_bridge"
+        ],
+        [
+          "right_roof_inner",
+          "right_wrap"
+        ],
+        [
+          "right_roof_inner",
+          "right_forward_tube"
+        ],
+        [
+          "right_roof_inner",
+          "right_aft_tube"
+        ],
+        [
+          "right_supply_0",
+          "right_supply_1"
+        ],
+        [
+          "right_supply_0",
+          "right_supply_2"
+        ],
+        [
+          "right_supply_0",
+          "right_feed"
+        ],
+        [
+          "right_supply_0",
+          "right_regulator"
+        ],
+        [
+          "right_supply_0",
+          "right_riser_0"
+        ],
+        [
+          "right_supply_0",
+          "right_riser_1"
+        ],
+        [
+          "right_supply_0",
+          "right_riser_2"
+        ],
+        [
+          "right_supply_0",
+          "right_bridge"
+        ],
+        [
+          "right_supply_0",
+          "right_wrap"
+        ],
+        [
+          "right_supply_0",
+          "right_forward_tube"
+        ],
+        [
+          "right_supply_0",
+          "right_aft_tube"
+        ],
+        [
+          "right_supply_1",
+          "right_supply_2"
+        ],
+        [
+          "right_supply_1",
+          "right_feed"
+        ],
+        [
+          "right_supply_1",
+          "right_regulator"
+        ],
+        [
+          "right_supply_1",
+          "right_riser_0"
+        ],
+        [
+          "right_supply_1",
+          "right_riser_1"
+        ],
+        [
+          "right_supply_1",
+          "right_riser_2"
+        ],
+        [
+          "right_supply_1",
+          "right_bridge"
+        ],
+        [
+          "right_supply_1",
+          "right_wrap"
+        ],
+        [
+          "right_supply_1",
+          "right_forward_tube"
+        ],
+        [
+          "right_supply_1",
+          "right_aft_tube"
+        ],
+        [
+          "right_supply_2",
+          "right_feed"
+        ],
+        [
+          "right_supply_2",
+          "right_regulator"
+        ],
+        [
+          "right_supply_2",
+          "right_riser_0"
+        ],
+        [
+          "right_supply_2",
+          "right_riser_1"
+        ],
+        [
+          "right_supply_2",
+          "right_riser_2"
+        ],
+        [
+          "right_supply_2",
+          "right_bridge"
+        ],
+        [
+          "right_supply_2",
+          "right_wrap"
+        ],
+        [
+          "right_supply_2",
+          "right_forward_tube"
+        ],
+        [
+          "right_supply_2",
+          "right_aft_tube"
+        ],
+        [
+          "right_feed",
+          "right_regulator"
+        ],
+        [
+          "right_feed",
+          "right_riser_0"
+        ],
+        [
+          "right_feed",
+          "right_riser_1"
+        ],
+        [
+          "right_feed",
+          "right_riser_2"
+        ],
+        [
+          "right_feed",
+          "right_bridge"
+        ],
+        [
+          "right_feed",
+          "right_wrap"
+        ],
+        [
+          "right_feed",
+          "right_forward_tube"
+        ],
+        [
+          "right_feed",
+          "right_aft_tube"
+        ],
+        [
+          "right_regulator",
+          "right_riser_0"
+        ],
+        [
+          "right_regulator",
+          "right_riser_1"
+        ],
+        [
+          "right_regulator",
+          "right_riser_2"
+        ],
+        [
+          "right_regulator",
+          "right_bridge"
+        ],
+        [
+          "right_regulator",
+          "right_wrap"
+        ],
+        [
+          "right_regulator",
+          "right_forward_tube"
+        ],
+        [
+          "right_regulator",
+          "right_aft_tube"
+        ],
+        [
+          "right_riser_0",
+          "right_riser_1"
+        ],
+        [
+          "right_riser_0",
+          "right_riser_2"
+        ],
+        [
+          "right_riser_0",
+          "right_bridge"
+        ],
+        [
+          "right_riser_0",
+          "right_wrap"
+        ],
+        [
+          "right_riser_0",
+          "right_forward_tube"
+        ],
+        [
+          "right_riser_0",
+          "right_aft_tube"
+        ],
+        [
+          "right_riser_1",
+          "right_riser_2"
+        ],
+        [
+          "right_riser_1",
+          "right_bridge"
+        ],
+        [
+          "right_riser_1",
+          "right_wrap"
+        ],
+        [
+          "right_riser_1",
+          "right_forward_tube"
+        ],
+        [
+          "right_riser_1",
+          "right_aft_tube"
+        ],
+        [
+          "right_riser_2",
+          "right_bridge"
+        ],
+        [
+          "right_riser_2",
+          "right_wrap"
+        ],
+        [
+          "right_riser_2",
+          "right_forward_tube"
+        ],
+        [
+          "right_riser_2",
+          "right_aft_tube"
+        ],
+        [
+          "right_bridge",
+          "right_wrap"
+        ],
+        [
+          "right_bridge",
+          "right_forward_tube"
+        ],
+        [
+          "right_bridge",
+          "right_aft_tube"
+        ],
+        [
+          "right_wrap",
+          "right_forward_tube"
+        ],
+        [
+          "right_wrap",
+          "right_aft_tube"
+        ],
+        [
+          "right_forward_tube",
+          "right_aft_tube"
+        ],
+        [
+          "right_jack_lead",
+          "right_duct"
+        ],
+        [
+          "right_jack_line",
+          "right_duct"
+        ],
+        [
+          "right_roof_outer",
+          "right_duct"
+        ],
+        [
+          "right_roof_mid",
+          "right_duct"
+        ],
+        [
+          "right_roof_inner",
+          "right_duct"
+        ],
+        [
+          "right_supply_0",
+          "right_duct"
+        ],
+        [
+          "right_supply_1",
+          "right_duct"
+        ],
+        [
+          "right_supply_2",
+          "right_duct"
+        ],
+        [
+          "right_feed",
+          "right_duct"
+        ],
+        [
+          "right_regulator",
+          "right_duct"
+        ],
+        [
+          "right_riser_0",
+          "right_duct"
+        ],
+        [
+          "right_riser_1",
+          "right_duct"
+        ],
+        [
+          "right_riser_2",
+          "right_duct"
+        ],
+        [
+          "right_bridge",
+          "right_duct"
+        ],
+        [
+          "right_wrap",
+          "right_duct"
+        ],
+        [
+          "right_jack_line_union",
+          "right_duct"
+        ],
+        [
+          "right_jack_line_outlet",
+          "right_duct"
+        ],
+        [
+          "right_jack_lead_union",
+          "right_duct"
+        ],
+        [
+          "right_jack_lead_outlet",
+          "right_duct"
+        ],
+        [
+          "right_inner_keeper_0",
+          "right_duct"
+        ],
+        [
+          "right_inner_keeper_1",
+          "right_duct"
+        ]
+      ],
+      "ends": [
+        {
+          "part": "left_jack_lead",
+          "seat": "left_jack_lead_union",
+          "center_mm": [
+            -532.559882,
+            -156.061672,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_jack_lead",
+          "seat": "left_jack_lead_outlet",
+          "center_mm": [
+            -484.075224,
+            -262.608791,
+            -353.687948
+          ],
+          "axis": [
+            0.381363016,
+            -0.92422065,
+            0.019453523
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_jack_line",
+          "seat": "left_jack_line_union",
+          "center_mm": [
+            -464.785082,
+            -309.35781,
+            -352.703948
+          ],
+          "axis": [
+            -0.381363016,
+            0.92422065,
+            -0.019453523
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_jack_line",
+          "seat": "left_jack_line_outlet",
+          "center_mm": [
+            -405.267939,
+            -453.595638,
+            -349.667948
+          ],
+          "axis": [
+            0.381363016,
+            -0.92422065,
+            0.019453523
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_roof_outer",
+          "seat": "left_roof_outer_union",
+          "center_mm": [
+            -560.997931,
+            -121.474429,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_roof_outer",
+          "seat": "left_roof_outer_outlet",
+          "center_mm": [
+            -565.165488,
+            -97.839043,
+            258.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_roof_mid",
+          "seat": "left_roof_mid_union",
+          "center_mm": [
+            -538.347353,
+            -117.480521,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_roof_mid",
+          "seat": "left_roof_mid_outlet",
+          "center_mm": [
+            -542.514909,
+            -93.845135,
+            236.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_roof_inner",
+          "seat": "left_roof_inner_union",
+          "center_mm": [
+            -515.696775,
+            -113.486613,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 6.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_roof_inner",
+          "seat": "left_roof_inner_outlet",
+          "center_mm": [
+            -519.864331,
+            -89.851227,
+            213.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 6.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_supply_0",
+          "seat": "left_supply_0_union",
+          "center_mm": [
+            -441.89087,
+            -77.117829,
+            88.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 5.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_supply_0",
+          "seat": "left_supply_0_outlet",
+          "center_mm": [
+            -300.875049,
+            -321.383668,
+            288.0
+          ],
+          "axis": [
+            0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 5.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_supply_1",
+          "seat": "left_supply_1_union",
+          "center_mm": [
+            -409.218566,
+            -72.372247,
+            236.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 7.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_supply_1",
+          "seat": "left_supply_1_outlet",
+          "center_mm": [
+            -307.891143,
+            -331.118884,
+            310.0
+          ],
+          "axis": [
+            0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 7.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_supply_2",
+          "seat": "left_supply_2_union",
+          "center_mm": [
+            -439.343229,
+            -85.807451,
+            332.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 9.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_supply_2",
+          "seat": "left_supply_2_outlet",
+          "center_mm": [
+            -314.907238,
+            -340.854099,
+            332.0
+          ],
+          "axis": [
+            0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 9.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_feed",
+          "seat": "left_feed_union",
+          "center_mm": [
+            -450.580492,
+            -79.66547,
+            371.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 5.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_feed",
+          "seat": "left_feed_outlet",
+          "center_mm": [
+            -453.970794,
+            -109.765238,
+            371.0
+          ],
+          "axis": [
+            -0.364254328,
+            -0.931299514,
+            0.0
+          ],
+          "radius_mm": 5.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_regulator",
+          "seat": "left_regulator_union",
+          "center_mm": [
+            -366.072635,
+            -279.337977,
+            371.0
+          ],
+          "axis": [
+            -0.460199785,
+            0.887815385,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_regulator",
+          "seat": "left_regulator_outlet",
+          "center_mm": [
+            -308.34433,
+            -328.326999,
+            361.0
+          ],
+          "axis": [
+            0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_riser_0",
+          "seat": "left_riser_0_union",
+          "center_mm": [
+            -424.97549,
+            -75.150618,
+            411.0
+          ],
+          "axis": [
+            -0.282810675,
+            0.959175751,
+            0.0
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_riser_0",
+          "seat": "left_riser_0_outlet",
+          "center_mm": [
+            -220.265817,
+            -359.921632,
+            478.0
+          ],
+          "axis": [
+            0.000100568,
+            0.000438341,
+            0.999999899
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_riser_1",
+          "seat": "left_riser_1_union",
+          "center_mm": [
+            -434.823568,
+            -76.887099,
+            437.0
+          ],
+          "axis": [
+            -0.2823031,
+            0.959325263,
+            0.0
+          ],
+          "radius_mm": 7.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_riser_1",
+          "seat": "left_riser_1_outlet",
+          "center_mm": [
+            -256.941461,
+            -348.071605,
+            478.0
+          ],
+          "axis": [
+            0.000207842,
+            0.000769004,
+            0.999999683
+          ],
+          "radius_mm": 7.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_riser_2",
+          "seat": "left_riser_2_union",
+          "center_mm": [
+            -446.640003,
+            -78.969405,
+            462.0
+          ],
+          "axis": [
+            -0.281729634,
+            0.959493832,
+            0.0
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_riser_2",
+          "seat": "left_riser_2_outlet",
+          "center_mm": [
+            -294.442843,
+            -334.164539,
+            478.0
+          ],
+          "axis": [
+            0.000412283,
+            0.001316041,
+            0.999999049
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_bridge",
+          "seat": "left_bridge_outlet",
+          "center_mm": [
+            -333.272781,
+            -395.413304,
+            340.0
+          ],
+          "axis": [
+            0.962846564,
+            0.190560284,
+            -0.191345949
+          ],
+          "radius_mm": 7.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_wrap",
+          "seat": "left_wrap_union",
+          "center_mm": [
+            -329.096334,
+            -402.694863,
+            476.0
+          ],
+          "axis": [
+            0.000301499,
+            0.00101858,
+            0.999999436
+          ],
+          "radius_mm": 9.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_tail-1",
+          "seat": "left_tail-1_union",
+          "center_mm": [
+            -528.618247,
+            -138.104403,
+            310.0
+          ],
+          "axis": [
+            0.173648178,
+            -0.984807753,
+            0.0
+          ],
+          "radius_mm": 3.4,
+          "rim_count": 6,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_tail-1",
+          "seat": "left_tail-1_outlet",
+          "center_mm": [
+            -532.785803,
+            -114.469017,
+            475.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "radius_mm": 3.4,
+          "rim_count": 6,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_tail1",
+          "seat": "left_tail1_union",
+          "center_mm": [
+            -513.337207,
+            -224.767485,
+            310.0
+          ],
+          "axis": [
+            -0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 3.4,
+          "rim_count": 6,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_tail1",
+          "seat": "left_tail1_outlet",
+          "center_mm": [
+            -509.169651,
+            -248.402871,
+            475.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "radius_mm": 3.4,
+          "rim_count": 6,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_jack_lead",
+          "seat": "right_jack_lead_union",
+          "center_mm": [
+            532.559882,
+            -156.061672,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_jack_lead",
+          "seat": "right_jack_lead_outlet",
+          "center_mm": [
+            484.075224,
+            -262.608791,
+            -353.687948
+          ],
+          "axis": [
+            -0.381363016,
+            -0.92422065,
+            0.019453523
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_jack_line",
+          "seat": "right_jack_line_union",
+          "center_mm": [
+            464.785082,
+            -309.35781,
+            -352.703948
+          ],
+          "axis": [
+            0.381363016,
+            0.92422065,
+            -0.019453523
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_jack_line",
+          "seat": "right_jack_line_outlet",
+          "center_mm": [
+            405.267939,
+            -453.595638,
+            -349.667948
+          ],
+          "axis": [
+            -0.381363016,
+            -0.92422065,
+            0.019453523
+          ],
+          "radius_mm": 4.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_roof_outer",
+          "seat": "right_roof_outer_union",
+          "center_mm": [
+            560.997931,
+            -121.474429,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_roof_outer",
+          "seat": "right_roof_outer_outlet",
+          "center_mm": [
+            565.165488,
+            -97.839043,
+            258.0
+          ],
+          "axis": [
+            0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_roof_mid",
+          "seat": "right_roof_mid_union",
+          "center_mm": [
+            538.347353,
+            -117.480521,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_roof_mid",
+          "seat": "right_roof_mid_outlet",
+          "center_mm": [
+            542.514909,
+            -93.845135,
+            236.0
+          ],
+          "axis": [
+            0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_roof_inner",
+          "seat": "right_roof_inner_union",
+          "center_mm": [
+            515.696775,
+            -113.486613,
+            -418.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "radius_mm": 6.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_roof_inner",
+          "seat": "right_roof_inner_outlet",
+          "center_mm": [
+            519.864331,
+            -89.851227,
+            213.0
+          ],
+          "axis": [
+            0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 6.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_supply_0",
+          "seat": "right_supply_0_union",
+          "center_mm": [
+            441.89087,
+            -77.117829,
+            88.0
+          ],
+          "axis": [
+            0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 5.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_supply_0",
+          "seat": "right_supply_0_outlet",
+          "center_mm": [
+            300.875049,
+            -321.383668,
+            288.0
+          ],
+          "axis": [
+            -0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 5.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_supply_1",
+          "seat": "right_supply_1_union",
+          "center_mm": [
+            409.218566,
+            -72.372247,
+            236.0
+          ],
+          "axis": [
+            0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 7.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_supply_1",
+          "seat": "right_supply_1_outlet",
+          "center_mm": [
+            307.891143,
+            -331.118884,
+            310.0
+          ],
+          "axis": [
+            -0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 7.4,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_supply_2",
+          "seat": "right_supply_2_union",
+          "center_mm": [
+            439.343229,
+            -85.807451,
+            332.0
+          ],
+          "axis": [
+            0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 9.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_supply_2",
+          "seat": "right_supply_2_outlet",
+          "center_mm": [
+            314.907238,
+            -340.854099,
+            332.0
+          ],
+          "axis": [
+            -0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 9.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_feed",
+          "seat": "right_feed_union",
+          "center_mm": [
+            450.580492,
+            -79.66547,
+            371.0
+          ],
+          "axis": [
+            0.173648178,
+            0.984807753,
+            0.0
+          ],
+          "radius_mm": 5.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_feed",
+          "seat": "right_feed_outlet",
+          "center_mm": [
+            453.970794,
+            -109.765238,
+            371.0
+          ],
+          "axis": [
+            0.364254328,
+            -0.931299514,
+            0.0
+          ],
+          "radius_mm": 5.8,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_regulator",
+          "seat": "right_regulator_union",
+          "center_mm": [
+            366.072635,
+            -279.337977,
+            371.0
+          ],
+          "axis": [
+            0.460199785,
+            0.887815385,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_regulator",
+          "seat": "right_regulator_outlet",
+          "center_mm": [
+            308.34433,
+            -328.326999,
+            361.0
+          ],
+          "axis": [
+            -0.811267958,
+            -0.584674525,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_riser_0",
+          "seat": "right_riser_0_union",
+          "center_mm": [
+            424.97549,
+            -75.150618,
+            411.0
+          ],
+          "axis": [
+            0.282810675,
+            0.959175751,
+            0.0
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_riser_0",
+          "seat": "right_riser_0_outlet",
+          "center_mm": [
+            220.265817,
+            -359.921632,
+            478.0
+          ],
+          "axis": [
+            -0.000100568,
+            0.000438341,
+            0.999999899
+          ],
+          "radius_mm": 6.5,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_riser_1",
+          "seat": "right_riser_1_union",
+          "center_mm": [
+            434.823568,
+            -76.887099,
+            437.0
+          ],
+          "axis": [
+            0.2823031,
+            0.959325263,
+            0.0
+          ],
+          "radius_mm": 7.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_riser_1",
+          "seat": "right_riser_1_outlet",
+          "center_mm": [
+            256.941461,
+            -348.071605,
+            478.0
+          ],
+          "axis": [
+            -0.000207842,
+            0.000769004,
+            0.999999683
+          ],
+          "radius_mm": 7.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_riser_2",
+          "seat": "right_riser_2_union",
+          "center_mm": [
+            446.640003,
+            -78.969405,
+            462.0
+          ],
+          "axis": [
+            0.281729634,
+            0.959493832,
+            0.0
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_riser_2",
+          "seat": "right_riser_2_outlet",
+          "center_mm": [
+            294.442843,
+            -334.164539,
+            478.0
+          ],
+          "axis": [
+            -0.000412283,
+            0.001316041,
+            0.999999049
+          ],
+          "radius_mm": 5.6,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_bridge",
+          "seat": "right_bridge_outlet",
+          "center_mm": [
+            333.272781,
+            -395.413304,
+            340.0
+          ],
+          "axis": [
+            -0.962846564,
+            0.190560284,
+            -0.191345949
+          ],
+          "radius_mm": 7.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_wrap",
+          "seat": "right_wrap_union",
+          "center_mm": [
+            329.096334,
+            -402.694863,
+            476.0
+          ],
+          "axis": [
+            -0.000301499,
+            0.00101858,
+            0.999999436
+          ],
+          "radius_mm": 9.0,
+          "rim_count": 7,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_forward_tube",
+          "seat": "left_forward_tube_union",
+          "center_mm": [
+            -696.0,
+            -38.0,
+            -117.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_forward_tube",
+          "seat": "left_forward_tube_outlet",
+          "center_mm": [
+            -1399.0,
+            15.054724,
+            -117.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_aft_tube",
+          "seat": "left_aft_tube_union",
+          "center_mm": [
+            -696.0,
+            -38.0,
+            405.0
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "left_aft_tube",
+          "seat": "left_aft_tube_outlet",
+          "center_mm": [
+            -1544.0,
+            1.336621,
+            405.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_forward_tube",
+          "seat": "right_forward_tube_union",
+          "center_mm": [
+            696.0,
+            -38.0,
+            -117.0
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_forward_tube",
+          "seat": "right_forward_tube_outlet",
+          "center_mm": [
+            1399.0,
+            15.054724,
+            -117.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_aft_tube",
+          "seat": "right_aft_tube_union",
+          "center_mm": [
+            696.0,
+            -38.0,
+            405.0
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        },
+        {
+          "part": "right_aft_tube",
+          "seat": "right_aft_tube_outlet",
+          "center_mm": [
+            1544.0,
+            1.336621,
+            405.0
+          ],
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "radius_mm": 8.0,
+          "rim_count": 8,
+          "max_gap_mm": 0.5
+        }
+      ]
+    }
+  ],
+  "expected_checks": 436
+}

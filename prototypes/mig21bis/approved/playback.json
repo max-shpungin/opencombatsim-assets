@@ -1,0 +1,187 @@
+{
+ "file": "e1d1065766959c7bfb2633fece6232ade72add94a4de091691fc746b782ea019",
+ "engine": "5.3.1",
+ "seat": [
+  0.0,
+  3.73799991607666,
+  0.34599998593330383
+ ],
+ "pilot": "Pact86_Seated",
+ "clips": {
+  "gear_cycle": {
+   "sample_count": 121,
+   "channels": [
+    "LandingGear_Nose",
+    "MainDoor_L",
+    "MainDoor_R",
+    "MiG21bis_1986",
+    "NoseDoor_L",
+    "NoseDoor_R",
+    "Wheel_Nose"
+   ],
+   "max_pivot_error_mm": 0.0004413025068530939,
+   "max_rotation_element_error": 1.5190728390734876e-06,
+   "max_link_error_mm": 0.0,
+   "Wheel_Nose0": [
+    445.0000286102295,
+    0.0,
+    -129.99999523162842
+   ],
+   "Wheel_Nose60": [
+    545.0449466705322,
+    0.0,
+    -24.594813585281372
+   ],
+   "Wheel_Nose120": [
+    445.0000286102295,
+    0.0,
+    -129.99999523162842
+   ]
+  },
+  "control_surfaces": {
+   "sample_count": 97,
+   "channels": [
+    "Aileron_L",
+    "Aileron_R",
+    "Flap_L",
+    "Flap_R",
+    "Rudder",
+    "Stabilator_L",
+    "Stabilator_R"
+   ],
+   "max_pivot_error_mm": 7.756419372717078e-11,
+   "max_rotation_element_error": 1.4901161193847656e-07,
+   "max_link_error_mm": 0.0,
+   "L_flap_delta_mm": -374.62854385375977,
+   "R_flap_delta_mm": -374.62854385375977
+  },
+  "canopy_open": {
+   "sample_count": 73,
+   "channels": [
+    "Canopy",
+    "HoodStay"
+   ],
+   "max_pivot_error_mm": 3.06111178766429e-12,
+   "max_rotation_element_error": 2.384185791015625e-07,
+   "max_link_error_mm": 0.000541847283708355
+  },
+  "shock_cone": {
+   "sample_count": 49,
+   "channels": [
+    "ShockCone"
+   ],
+   "max_pivot_error_mm": 0.0002338006361876592,
+   "max_rotation_element_error": 5.960464477539063e-08,
+   "max_link_error_mm": 0.0,
+   "ShockCone0": [
+    700.0,
+    0.0,
+    -1.4999999664723873
+   ],
+   "ShockCone24": [
+    711.0000133514404,
+    0.0,
+    -1.4999999664723873
+   ],
+   "ShockCone48": [
+    700.0,
+    0.0,
+    -1.4999999664723873
+   ]
+  },
+  "speedbrakes": {
+   "sample_count": 73,
+   "channels": [
+    "SpeedBrake_Aft",
+    "SpeedBrake_L",
+    "SpeedBrake_R"
+   ],
+   "max_pivot_error_mm": 5.684341886080801e-13,
+   "max_rotation_element_error": 1.4901161193847656e-07,
+   "max_link_error_mm": 0.0
+  }
+ },
+ "rigid_vertices": 14125,
+ "groups": [
+  "BraceBody_L",
+  "BraceBody_R",
+  "Carriage_L",
+  "Carriage_R",
+  "DoorJack_L",
+  "DoorJack_R",
+  "DragBrace_L",
+  "DragBrace_R",
+  "Extension_L",
+  "Extension_R",
+  "JackRod_L",
+  "JackRod_R",
+  "Kingpin_L",
+  "Kingpin_R",
+  "Shoe_L",
+  "Shoe_R",
+  "TipDoor_L",
+  "TipDoor_R",
+  "Wheel_L",
+  "Wheel_R"
+ ],
+ "maximum_mm": {
+  "LandingGear_Main_L": 0.0005564612711442463,
+  "Kingpin_L": 0.0006108373836298146,
+  "DragBrace_L": 0.00030264677940846014,
+  "MainDoor_L": 0.0016445502150319142,
+  "LandingGear_Main_R": 0.0006590458104236207,
+  "Kingpin_R": 0.000678864710306417,
+  "DragBrace_R": 0.0003006975671433822,
+  "MainDoor_R": 0.0019432510809663517,
+  "LandingGear_Nose": 0.0006155953005869022,
+  "Wheel_Nose": 0.000756522025298115,
+  "NoseDoor_L": 0.0020752426779333745,
+  "NoseDoor_R": 0.00206941839987657,
+  "Wheel_L": 0.0007135045310752039,
+  "BraceBody_L": 0.00020419334026322905,
+  "Extension_L": 0.000259904172560308,
+  "Carriage_L": 0.0003714330754394298,
+  "Shoe_L": 0.00046727115695384636,
+  "DoorJack_L": 8.748720911122311e-05,
+  "JackRod_L": 0.00016491037008542156,
+  "TipDoor_L": 0.00026603528429730013,
+  "Wheel_R": 0.0008816588145506171,
+  "BraceBody_R": 0.00017572653209400155,
+  "Extension_R": 0.0002519349268549281,
+  "Carriage_R": 0.00042485668464854536,
+  "Shoe_R": 0.0004672767456038176,
+  "DoorJack_R": 8.687051620842644e-05,
+  "JackRod_R": 0.00016491553955905262,
+  "TipDoor_R": 0.0002875831781798715
+ },
+ "rest_mm": {
+  "LandingGear_Main_L": 0.00029924940489698694,
+  "Kingpin_L": 0.0,
+  "DragBrace_L": 2.9802322387695312e-05,
+  "MainDoor_L": 7.034401374802144e-05,
+  "LandingGear_Main_R": 0.0002826799375970388,
+  "Kingpin_R": 0.0,
+  "DragBrace_R": 0.0,
+  "MainDoor_R": 7.034401374802144e-05,
+  "LandingGear_Nose": 0.00032697124143054684,
+  "Wheel_Nose": 0.0005353811160554753,
+  "NoseDoor_L": 0.0003928243302064888,
+  "NoseDoor_R": 0.000392721354794751,
+  "Wheel_L": 3.725290298461914e-06,
+  "BraceBody_L": 0.0,
+  "Extension_L": 0.0,
+  "Carriage_L": 9.313225746154785e-06,
+  "Shoe_L": 1.4901161193847656e-05,
+  "DoorJack_L": 0.0,
+  "JackRod_L": 7.300048299977714e-05,
+  "TipDoor_L": 3.725290298461914e-06,
+  "Wheel_R": 3.725290298461914e-06,
+  "BraceBody_R": 0.0,
+  "Extension_R": 0.0,
+  "Carriage_R": 7.450580596923828e-06,
+  "Shoe_R": 7.450580596923828e-06,
+  "DoorJack_R": 0.0,
+  "JackRod_R": 7.300048299977714e-05,
+  "TipDoor_R": 3.725290298461914e-06
+ }
+}

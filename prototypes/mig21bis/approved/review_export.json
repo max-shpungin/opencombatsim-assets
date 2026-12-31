@@ -1,0 +1,408 @@
+{
+ "levels": {
+  "0": {
+   "aircraft_sha256": "339457e57d4fc305eb8f459fb234a431baedd326431bece6a1b42e51538465ba",
+   "crew_sha256": "3e1b90e61b1b533b3e18f0cef83e8ea8c41521813787298131c168998c0f00b5",
+   "maps": {
+    "Fishbed_Color.ktx2": {
+     "sha256": "598066ba1d537a137acfab33100c23be240a3c006a5b18785f85207466ebec36",
+     "mip": 3,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "aa3163321ae0cf74efb470fb139ba6bb7b224591958be8879e869436ab7127e1"
+    },
+    "Fishbed_Normal.ktx2": {
+     "sha256": "d25983312e074e4a1861283891b038c8381aeee413528b27b2e06c7ccc219ac0",
+     "mip": 3,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "8092ce96fcbc0bcbb9bf559722fcb96880666da32a1f5fc0f87b78197ef72f41"
+    },
+    "Fishbed_ORM.ktx2": {
+     "sha256": "58ea517bc643f9b1c5f1c6dcb71a11465f3f09bdecc2aa9153e9bb0900ffff3f",
+     "mip": 3,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "cb7187f6376f608a8955d182ba958b346f1e144f4faf54d27bea47ca3db22839"
+    },
+    "Identity_Color.ktx2": {
+     "sha256": "9d9fe1022064c5b11755ab88a1c7ac1e709e078609730f3965280999b1042508",
+     "mip": 2,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "6afad48a4480f1026b4ceea6418133662b6bbb6a0d2edd74b7af552f56f6e35e"
+    },
+    "Bay_Color.ktx2": {
+     "sha256": "af4b38618e4184af7d7f806cfd2e030b444c598234fd3b002a0accaba5928acc",
+     "mip": 2,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "84912063560e8932e9b130831c3abfb6adc8a269f1e189365b1382c583497b0a"
+    },
+    "Bay_Normal.ktx2": {
+     "sha256": "c53a25c9d1be3829fa1fef490c0a89f959c92bde3fe7e2356a096cd8efae6a86",
+     "mip": 2,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "df9b1002d69c17be9ea41d7c08dc7461c00ba89aa4da42d580bde95cccdcfd76"
+    },
+    "Bay_ORM.ktx2": {
+     "sha256": "b58848a3fdb80a78cc8d40a6bbeeb2a651f3f87bfe1db7a54af2b9a1782f7ef0",
+     "mip": 2,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "48fc73878931bdb6d8190faa74a4734b7b8ee2dbc46affdc01766f01e96b37f8"
+    },
+    "Pact_Color.ktx2": {
+     "sha256": "9c2b5b9660326ce823638adedce2680bcd9e580c1240ae890ca4ceca4769746d",
+     "mip": 2,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "dd6cfc259120864fae0563fdc34beba05e2f5367121db91940931735b884b0ed"
+    },
+    "Pact_Normal.ktx2": {
+     "sha256": "d6db88d4a0711d25e3f21418cc207bc346310c947418470774e4b294421063e9",
+     "mip": 2,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "2a2189b6376994f0956b833f8c22b2148884101a96b4cd8810e3deff33fce082"
+    },
+    "Pact_ORM.ktx2": {
+     "sha256": "0c2b37b572e01604beb0ebc9e7c2ccc7fc5a1612377d43d7cf31b40a67b60986",
+     "mip": 2,
+     "embedded_px": [
+      512,
+      512
+     ],
+     "png_sha256": "abddf3cc59d2edc8cf96178a8c394815e9da5a057c95bc100f23906fb5a6f95f"
+    }
+   },
+   "seat": {
+    "name": "PilotSocket_0",
+    "translation": [
+     0.0,
+     0.34599999999999986,
+     -3.738
+    ],
+    "children": [
+     51
+    ]
+   },
+   "packet_payload_sha256": "e1e94dfe9edda7d6f7aa8b7ebdec3608e85584057fa07ca42d113d6e8de38455"
+  },
+  "1": {
+   "aircraft_sha256": "30863c6f7f1af6c24ff2e1fceae72e392178b2b5fc3ca919b97067e9dcf69155",
+   "crew_sha256": "7a9831b00150e87a5dd49f3247cd04f7cf2c60cc3c623517278561a0acb05b9b",
+   "maps": {
+    "Fishbed_Color.ktx2": {
+     "sha256": "598066ba1d537a137acfab33100c23be240a3c006a5b18785f85207466ebec36",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "35f455bd6510ff724be402f3a07ce9b71ea709bf9536f5f822ef0f4d77a20259"
+    },
+    "Fishbed_Normal.ktx2": {
+     "sha256": "d25983312e074e4a1861283891b038c8381aeee413528b27b2e06c7ccc219ac0",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "dbb73d9178eae42efab9687fbe1753b46fce83cc4d140838563bdaea821fbe2e"
+    },
+    "Fishbed_ORM.ktx2": {
+     "sha256": "58ea517bc643f9b1c5f1c6dcb71a11465f3f09bdecc2aa9153e9bb0900ffff3f",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "be4f32ac8d7a649a68dee34c3283b25cb45acf56266e6681bfeed31e27155a4b"
+    },
+    "Identity_Color.ktx2": {
+     "sha256": "9d9fe1022064c5b11755ab88a1c7ac1e709e078609730f3965280999b1042508",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "68d3889b672525230d6903e3d08988c2e8be2e87c176479323c6b7fadc4f80a6"
+    },
+    "Bay_Color.ktx2": {
+     "sha256": "af4b38618e4184af7d7f806cfd2e030b444c598234fd3b002a0accaba5928acc",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "df84677d741071cb7b466abd632665dbd700952fb96e2aab45b9006504650090"
+    },
+    "Bay_Normal.ktx2": {
+     "sha256": "c53a25c9d1be3829fa1fef490c0a89f959c92bde3fe7e2356a096cd8efae6a86",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "d391c890125640f4ba4f9538ba04bc1ba365fd0baabdacf137a49ee360357e71"
+    },
+    "Bay_ORM.ktx2": {
+     "sha256": "b58848a3fdb80a78cc8d40a6bbeeb2a651f3f87bfe1db7a54af2b9a1782f7ef0",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "b6b26a2dd294c087d3ed720c3209e637df34c70b85b4f2dc94e4e3e7c593b3b7"
+    },
+    "Pact_Color.ktx2": {
+     "sha256": "9c2b5b9660326ce823638adedce2680bcd9e580c1240ae890ca4ceca4769746d",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "1b16ab2d8b60d98c3dc98c63e74eeee030072d3c830718426540c8e5f4889f0b"
+    },
+    "Pact_Normal.ktx2": {
+     "sha256": "d6db88d4a0711d25e3f21418cc207bc346310c947418470774e4b294421063e9",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "96298de8b610b4a3c7bb200c7c13e76244608d94fa1c13d4ad832353ed4ced55"
+    },
+    "Pact_ORM.ktx2": {
+     "sha256": "0c2b37b572e01604beb0ebc9e7c2ccc7fc5a1612377d43d7cf31b40a67b60986",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "cfd230bdcc9e29efa8fd7eb6996dd689a958a2271ab84e15c72e1cfbb5edefdd"
+    }
+   },
+   "seat": {
+    "name": "PilotSocket_0",
+    "translation": [
+     0.0,
+     0.34599999999999986,
+     -3.738
+    ],
+    "children": [
+     51
+    ]
+   },
+   "packet_payload_sha256": "f7998b6252df220b2edfc323966aaab1ea55597609ad5d7aabb34ee1ee40b34d"
+  },
+  "2": {
+   "aircraft_sha256": "33155c44d733ada672da004202a0373712138ffe803e96c70855a1461fd16b68",
+   "crew_sha256": "7a9831b00150e87a5dd49f3247cd04f7cf2c60cc3c623517278561a0acb05b9b",
+   "maps": {
+    "Fishbed_Color.ktx2": {
+     "sha256": "598066ba1d537a137acfab33100c23be240a3c006a5b18785f85207466ebec36",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "35f455bd6510ff724be402f3a07ce9b71ea709bf9536f5f822ef0f4d77a20259"
+    },
+    "Fishbed_Normal.ktx2": {
+     "sha256": "d25983312e074e4a1861283891b038c8381aeee413528b27b2e06c7ccc219ac0",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "dbb73d9178eae42efab9687fbe1753b46fce83cc4d140838563bdaea821fbe2e"
+    },
+    "Fishbed_ORM.ktx2": {
+     "sha256": "58ea517bc643f9b1c5f1c6dcb71a11465f3f09bdecc2aa9153e9bb0900ffff3f",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "be4f32ac8d7a649a68dee34c3283b25cb45acf56266e6681bfeed31e27155a4b"
+    },
+    "Identity_Color.ktx2": {
+     "sha256": "9d9fe1022064c5b11755ab88a1c7ac1e709e078609730f3965280999b1042508",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "68d3889b672525230d6903e3d08988c2e8be2e87c176479323c6b7fadc4f80a6"
+    },
+    "Bay_Color.ktx2": {
+     "sha256": "af4b38618e4184af7d7f806cfd2e030b444c598234fd3b002a0accaba5928acc",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "df84677d741071cb7b466abd632665dbd700952fb96e2aab45b9006504650090"
+    },
+    "Bay_Normal.ktx2": {
+     "sha256": "c53a25c9d1be3829fa1fef490c0a89f959c92bde3fe7e2356a096cd8efae6a86",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "d391c890125640f4ba4f9538ba04bc1ba365fd0baabdacf137a49ee360357e71"
+    },
+    "Bay_ORM.ktx2": {
+     "sha256": "b58848a3fdb80a78cc8d40a6bbeeb2a651f3f87bfe1db7a54af2b9a1782f7ef0",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "b6b26a2dd294c087d3ed720c3209e637df34c70b85b4f2dc94e4e3e7c593b3b7"
+    },
+    "Pact_Color.ktx2": {
+     "sha256": "9c2b5b9660326ce823638adedce2680bcd9e580c1240ae890ca4ceca4769746d",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "1b16ab2d8b60d98c3dc98c63e74eeee030072d3c830718426540c8e5f4889f0b"
+    },
+    "Pact_Normal.ktx2": {
+     "sha256": "d6db88d4a0711d25e3f21418cc207bc346310c947418470774e4b294421063e9",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "96298de8b610b4a3c7bb200c7c13e76244608d94fa1c13d4ad832353ed4ced55"
+    },
+    "Pact_ORM.ktx2": {
+     "sha256": "0c2b37b572e01604beb0ebc9e7c2ccc7fc5a1612377d43d7cf31b40a67b60986",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "cfd230bdcc9e29efa8fd7eb6996dd689a958a2271ab84e15c72e1cfbb5edefdd"
+    }
+   },
+   "seat": {
+    "name": "PilotSocket_0",
+    "translation": [
+     0.0,
+     0.34599999999999986,
+     -3.738
+    ],
+    "children": [
+     51
+    ]
+   },
+   "packet_payload_sha256": "124912a85bc350efa8f217dc89b7f5d7ec5b18517deba8c4cd2d28c666beb3c5"
+  },
+  "3": {
+   "aircraft_sha256": "fce4f8cebfd00a696e861d484304b46e86a13cd3cfae811f929273792f36f334",
+   "crew_sha256": "7a9831b00150e87a5dd49f3247cd04f7cf2c60cc3c623517278561a0acb05b9b",
+   "maps": {
+    "Fishbed_Color.ktx2": {
+     "sha256": "598066ba1d537a137acfab33100c23be240a3c006a5b18785f85207466ebec36",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "35f455bd6510ff724be402f3a07ce9b71ea709bf9536f5f822ef0f4d77a20259"
+    },
+    "Fishbed_Normal.ktx2": {
+     "sha256": "d25983312e074e4a1861283891b038c8381aeee413528b27b2e06c7ccc219ac0",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "dbb73d9178eae42efab9687fbe1753b46fce83cc4d140838563bdaea821fbe2e"
+    },
+    "Fishbed_ORM.ktx2": {
+     "sha256": "58ea517bc643f9b1c5f1c6dcb71a11465f3f09bdecc2aa9153e9bb0900ffff3f",
+     "mip": 4,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "be4f32ac8d7a649a68dee34c3283b25cb45acf56266e6681bfeed31e27155a4b"
+    },
+    "Pact_Color.ktx2": {
+     "sha256": "9c2b5b9660326ce823638adedce2680bcd9e580c1240ae890ca4ceca4769746d",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "1b16ab2d8b60d98c3dc98c63e74eeee030072d3c830718426540c8e5f4889f0b"
+    },
+    "Pact_Normal.ktx2": {
+     "sha256": "d6db88d4a0711d25e3f21418cc207bc346310c947418470774e4b294421063e9",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "96298de8b610b4a3c7bb200c7c13e76244608d94fa1c13d4ad832353ed4ced55"
+    },
+    "Pact_ORM.ktx2": {
+     "sha256": "0c2b37b572e01604beb0ebc9e7c2ccc7fc5a1612377d43d7cf31b40a67b60986",
+     "mip": 3,
+     "embedded_px": [
+      256,
+      256
+     ],
+     "png_sha256": "cfd230bdcc9e29efa8fd7eb6996dd689a958a2271ab84e15c72e1cfbb5edefdd"
+    }
+   },
+   "seat": {
+    "name": "PilotSocket_0",
+    "translation": [
+     0.0,
+     0.34599999999999986,
+     -3.738
+    ],
+    "children": [
+     51
+    ]
+   },
+   "packet_payload_sha256": "e24e5f3994383828a5632da799d85e9c4cca4fd4e203dd05fbb9cf01330c71d8"
+  }
+ },
+ "packet_sha256": "18586684d5e10894a2ac3d669e2e47eeeb8905ddb59aea60b135d84296287676",
+ "packet_bytes": 18976563,
+ "packet_builder_sha256": "ce3628ac08b9c99dee4f2093b7b27d908fa3d73588ed164d31aaf2e18f62f2f8",
+ "ue_capture": "evidence/port_aircraft.png",
+ "ue_capture_sha256": "ecbaacce8716a3ab3925f4981bfe8e3241620412367a587dabb757f87896ee63",
+ "guide": "Left-Drag: Orbit \u00b7 Right-Drag: Pan \u00b7 Wheel: Zoom \u00b7 WASD: Fly \u00b7 Q/E: Turn \u00b7 C/V: Look Up/Down \u00b7 Z/X: Up/Down \u00b7 Shift/Alt: Speed",
+ "grid_guard": "if (PAYLOAD.asset_class !== \"airframe\" && !tiger) {",
+ "interactive_browser_test": false
+}
